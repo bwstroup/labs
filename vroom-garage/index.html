@@ -37,6 +37,7 @@ img{max-width:100%;-webkit-user-drag:none}
   padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px));
   opacity:0;visibility:hidden;transform:scale(.985);transition:opacity .28s var(--ease),transform .28s var(--ease),visibility 0s linear .28s}
 .screen.on{opacity:1;visibility:visible;transform:none;transition:opacity .28s var(--ease),transform .28s var(--ease)}
+.screen:not(.on) *{animation-play-state:paused!important} /* hidden screens don't animate (flames, pings kept running off-screen) */
 
 /* shared controls */
 .press{transition:transform .14s var(--ease),box-shadow .14s var(--ease)}
@@ -630,10 +631,11 @@ function Renderer(canvas){
   gl.useProgram(pr);const U={};['uM','uVP','uCol','uEmit','uCam','uMet','uRou','uCoat','uAlpha','uUnlit','uHasMap','uMap'].forEach(k=>U[k]=gl.getUniformLocation(pr,k));
   const aP=gl.getAttribLocation(pr,'aP'),aN=gl.getAttribLocation(pr,'aN'),aU=gl.getAttribLocation(pr,'aU');
   gl.enable(gl.DEPTH_TEST);
-  function texOf(m){if(m._t)return m._t;const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);
+  const TX=new Map(); // GL texture per canvas: shared canvases (c.keep) stay cached, the rest are freed with their model
+  function texOf(m){let t=TX.get(m.map);if(t)return t;t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);
     gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,m.map);gl.generateMipmap(gl.TEXTURE_2D);
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
-    return m._t=t}
+    TX.set(m.map,t);return t}
   function upload(model){const b=[1e9,1e9,1e9,-1e9,-1e9,-1e9];
     const walk=(n,W,nf)=>{const M=mul(W,T(...n.p,...n.r));nf=nf||n.nofit;
       for(const [m,gs] of n.b){let chunk=[],cnt=0;const flush=()=>{if(!chunk.length)return;const g=merge(chunk);const V=new Float32Array(g.p.length/3*8);
@@ -662,7 +664,7 @@ function Renderer(canvas){
     gl.depthMask(false);gl.enable(gl.POLYGON_OFFSET_FILL);gl.polygonOffset(-2,-4);for(const [d,M] of all)if(d.m.pass==='decal')draw(d,M);
     gl.disable(gl.POLYGON_OFFSET_FILL);gl.depthMask(true);
     return {P,V:Vw}}
-  function free(model){const w=n=>{for(const d of n.d){gl.deleteBuffer(d.vb);gl.deleteBuffer(d.ib)}n.d=[];n.k.forEach(w)};if(model&&model.root)w(model.root)}
+  function free(model){const w=n=>{for(const d of n.d){gl.deleteBuffer(d.vb);gl.deleteBuffer(d.ib);const c=d.m.map,t=c&&!c.keep&&TX.get(c);if(t){gl.deleteTexture(t);TX.delete(c)}}n.d=[];n.k.forEach(w)};if(model&&model.root)w(model.root)}
   return {gl,upload,render,canvas,free}}
 /* camera that frames a bounding box from a direction */
 function fit(b,az,el,asp,fov,pad=0.06){const dir=[Math.cos(el)*Math.cos(az),Math.sin(el),Math.cos(el)*Math.sin(az)];
@@ -693,11 +695,13 @@ function mats(){MT={
   water:M({c:'#8fd0ff',rough:.04,coat:1,emit:'#3a8fe0',ei:.35}),waterPatch:M({unlit:true,map:waterTex(),alpha:.95,pass:'shadow'}),
   wicker:M({c:'#a8743f',rough:.85}),sail:M({c:'#fbfbf7',rough:.7}),flame:M({c:'#ff9a1a',rough:.5,emit:'#ff7a00',ei:2.2}),smoke:M({c:'#d9dde1',rough:.95})}}
 function waterTex(){const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d'),g=x.createRadialGradient(128,128,0,128,128,128);
+  c.keep=true; // shared material texture: cached, never freed per vehicle
   g.addColorStop(0,'rgba(38,126,206,1)');g.addColorStop(.62,'rgba(46,140,220,.92)');g.addColorStop(1,'rgba(60,150,230,0)');x.fillStyle=g;x.fillRect(0,0,256,256);
   x.strokeStyle='rgba(255,255,255,.28)';x.lineWidth=3;for(const r of [40,64,88]){x.beginPath();x.ellipse(128,128,r,r*.9,0,0,7);x.stroke()}return c}
 const paint=(c,o={})=>M(Object.assign({c,rough:.28,coat:1,metal:.04},o));
 const flash=(c,e)=>M({c,rough:.08,coat:1,emit:e,ei:0});
-function blob(){const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d'),g=x.createRadialGradient(64,64,0,64,64,64);
+function blob(){const c=document.createElement('canvas');c.width=c.height=128;c.keep=true; // shared shadow texture, kept
+ const x=c.getContext('2d'),g=x.createRadialGradient(64,64,0,64,64,64);
   g.addColorStop(0,'rgba(0,0,0,1)');g.addColorStop(.45,'rgba(0,0,0,.65)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,128,128);return c}
 /* ---------- decals ---------- */
 function canvasOf(w,h,fn){const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');fn(x,w,h);return c}
