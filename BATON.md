@@ -10,7 +10,7 @@ Code copies Version and Date into each app with `python3 tools/sync_versions.py`
 
 | App | Folder | Holder | Version | Date |
 |---|---|---|---|---|
-| Word Lab | `/` (top level) | free | v1 | 2026-10-31 |
+| Word Lab | `/` (top level) | Code | v1 | 2026-12-02 |
 | Build Lab | `build-lab` | free | v1 | 2026-11-08 |
 | Orbit Lab | `orbit-lab` | free | v12 | 2026-11-20 |
 | Logic Lab | `logic-lab` | free | v1 | 2026-10-31 |
@@ -31,7 +31,7 @@ Code copies Version and Date into each app with `python3 tools/sync_versions.py`
 | Observatory | `everetts-observatory` | free | v1 | 2026-11-01 |
 | Vehicle Lot | `vehicle-lot` | free | v1 | 2026-11-21 |
 | Alphabet Zoo | `alphabet-zoo` | free | v1 | 2026-11-24 |
-| Launchers | `launcher` | free | v2 | 2026-12-02 |
+| Launchers | `launcher` | Code | v2 | 2026-12-02 |
 
 ## Where the starting versions came from (December 2, 2026)
 
