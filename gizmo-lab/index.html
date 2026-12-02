@@ -479,6 +479,7 @@ ol.steps { margin: 0; padding-left: 1.4em; display: grid; gap: 8px; }
     return M.Body.create(Object.assign({ parts: parts, isStatic: true, friction: 0.02, restitution: 0.2 }, opt || {}));
   }
   function ballish(b) { return !b.isStatic && b.circleRadius && b.circleRadius <= 16; }
+  var BALL_TYPES = { ball: 1, steel: 1, superball: 1, pingpong: 1 };   // every ball part (the plain marble is type 'ball')
   function sigColor(p) { return p.color === undefined ? 0 : p.color; }
   function sigNew(pt, st) { var c = sigColor(pt.data); if (st.sig[c] && !pt.sigSeen) { pt.sigSeen = true; return true; } return false; }
 
@@ -1013,7 +1014,7 @@ ol.steps { margin: 0; padding-left: 1.4em; display: grid; gap: 8px; }
         if (pt.type !== 'screw') return;
         M.Composite.allBodies(world).forEach(function (b) {
           var g = b.plugin && b.plugin.gz;
-          if (!g || (g.type !== 'ball' && g.type !== 'kibble') || b.plugin.lift) return;
+          if (!g || !(BALL_TYPES[g.type] || g.type === 'kibble') || b.plugin.lift) return;   // fix: lift every ball type, not just the plain marble
           if (Math.abs(b.position.x - pt.mouth.x) < 20 && Math.abs(b.position.y - pt.mouth.y) < 22) {
             b.plugin.lift = { pt: pt, phase: 0 }; b.plugin.mask = b.collisionFilter.mask; b.collisionFilter.mask = 0;
             activate(pt); pt.lifted++; note('screw');
@@ -11142,7 +11143,7 @@ function workshop(scene, g, lv, rules) {
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var clean = function (list) { return (list || []).filter(function (p) { return p && Core.PARTS[p.type] && hasPart(p.type); }).map(function (p) { return Object.assign({}, p); }); };
   var pl = clean(S.builds[key]);
-  var sel = -1, run = null, preview = null, bad = [], raf = 0, ended = false, lastEv = 0, replaying = false, lastRun = null, flash = {}, frame = 0;
+  var sel = -1, run = null, preview = null, bad = [], raf = 0, ended = false, lastEv = 0, replaying = false, lastRun = null, flash = {}, frame = 0, acc = 0, lastT = 0;
   var undo = [], redo = [];
   if (S.snap === undefined) S.snap = false;
   var cat = S.trayCat || 'basics';
@@ -11418,10 +11419,13 @@ function workshop(scene, g, lv, rules) {
       else if (e.indexOf('link') === 0) SND.click();
     }
   }
-  function loop() {
+  function loop(now) {
     frame++;
-    var per = replaying ? 1 : 2;
-    for (var k = 0; k < per && !run.done(); k++) run.step();
+    // fix: fixed steps paced by real time (120/s, 60/s in half-speed replay) instead of per frame; dt clamped to 0.1 s so a hidden tab resumes without a burst
+    var rate = replaying ? 60 : 120;
+    if (now === undefined) acc = rate / 60 + 0.5; else acc += Math.min(Math.max(now - lastT, 0), 100) * rate / 1000;
+    lastT = now === undefined ? performance.now() : now;
+    for (; acc >= 1 && !run.done(); acc--) run.step();
     sounds();
     if (replaying) camera();
     else if (g) setStatus('Parts used in the chain: ' + run.linkCount());

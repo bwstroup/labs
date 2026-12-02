@@ -1,0 +1,211 @@
+{
+ "res": {
+  "bell.base": {
+   "types": "plank",
+   "won": true,
+   "wonAt": 206,
+   "steps": 206,
+   "links": "0,1,2",
+   "linkCount": 3,
+   "machines": "ramp",
+   "pass": true,
+   "marble": [
+    "1068.089275",
+    "587.780227"
+   ],
+   "events": "0:go 99:link:0 146:link:1 181:link:2 206:ding 206:win:bell"
+  },
+  "bell.patent": {
+   "types": "plank,screw",
+   "won": true,
+   "wonAt": 348,
+   "steps": 348,
+   "links": "0,1,2,3",
+   "linkCount": 4,
+   "machines": "ramp+screw",
+   "pass": true,
+   "marble": [
+    "1068.355114",
+    "613.101507"
+   ],
+   "events": "0:go 116:link:0 147:link:1 163:screw 261:link:2 317:link:3 348:ding 348:win:bell"
+  },
+  "balloon.base": {
+   "types": "plank,wedge",
+   "won": true,
+   "wonAt": 244,
+   "steps": 244,
+   "links": "0,1,2,3",
+   "linkCount": 4,
+   "machines": "ramp+wedge",
+   "pass": true,
+   "marble": [
+    "1047.831020",
+    "540.333605"
+   ],
+   "events": "0:go 96:link:0 142:link:1 179:link:2 196:link:3 244:pop 244:win:balloon"
+  },
+  "balloon.patent": {
+   "types": "plank,wedge",
+   "won": true,
+   "wonAt": 244,
+   "steps": 244,
+   "links": "0,1,2,3",
+   "linkCount": 4,
+   "machines": "ramp+wedge",
+   "pass": true,
+   "marble": [
+    "1047.831020",
+    "540.333605"
+   ],
+   "events": "0:go 96:link:0 142:link:1 179:link:2 196:link:3 244:pop 244:win:balloon"
+  },
+  "plant.base": {
+   "types": "plank",
+   "won": true,
+   "wonAt": 363,
+   "steps": 363,
+   "links": "0,1,2,3",
+   "linkCount": 4,
+   "machines": "ramp",
+   "pass": true,
+   "marble": [
+    "553.199186",
+    "270.365587"
+   ],
+   "events": "0:go 90:link:0 127:link:1 141:tip 205:link:2 269:link:3 363:win:plant"
+  },
+  "plant.patent": {
+   "types": "cart,plank",
+   "won": true,
+   "wonAt": 360,
+   "steps": 360,
+   "links": "0,1,2,3,4",
+   "linkCount": 5,
+   "machines": "ramp+wheel",
+   "pass": true,
+   "marble": [
+    "494.933783",
+    "270.349869"
+   ],
+   "events": "0:go 94:link:0 116:link:2 119:link:1 137:tip 202:link:3 266:link:4 360:win:plant"
+  },
+  "bowl.base": {
+   "types": "plank",
+   "won": true,
+   "wonAt": 345,
+   "steps": 345,
+   "links": "0,1,2,3,4",
+   "linkCount": 5,
+   "machines": "ramp",
+   "pass": true,
+   "marble": [
+    "863.729654",
+    "258.451765"
+   ],
+   "events": "0:go 83:link:0 121:link:1 158:link:2 192:latch 193:open 230:link:3 279:link:4 345:win:bowl"
+  },
+  "bowl.patent": {
+   "types": "cart,plank",
+   "won": true,
+   "wonAt": 339,
+   "steps": 339,
+   "links": "0,1,2,3,4,5",
+   "linkCount": 6,
+   "machines": "ramp+wheel",
+   "pass": true,
+   "marble": [
+    "794.746845",
+    "246.048507"
+   ],
+   "events": "0:go 83:link:0 121:link:1 158:link:2 167:link:3 181:latch 182:open 219:link:4 267:link:5 339:win:bowl"
+  },
+  "xylophone.base": {
+   "types": "plank,zigzag",
+   "won": true,
+   "wonAt": 355,
+   "steps": 355,
+   "links": "0,1,2",
+   "linkCount": 3,
+   "machines": "ramp",
+   "pass": true,
+   "marble": [
+    "960.165171",
+    "492.119564"
+   ],
+   "events": "0:go 88:link:0 135:link:1 302:link:2 333:note:1 333:note:2 344:note:2 345:note:3 355:note:4 355:win:xylo"
+  },
+  "xylophone.patent": {
+   "types": "lever,plank,steel,trapdoor",
+   "won": true,
+   "wonAt": 229,
+   "steps": 229,
+   "links": "0,1,2,3",
+   "linkCount": 4,
+   "machines": "ramp+lever",
+   "pass": true,
+   "marble": [
+    "372.059593",
+    "766.100605"
+   ],
+   "events": "0:go 99:link:0 131:link:1 135:sig:0 135:flip 135:trap 135:link:2 143:link:3 171:note:1 189:note:2 194:note:2 210:note:3 217:note:3 229:note:4 229:win:xylo"
+  },
+  "lamp.base": {
+   "types": "plank",
+   "won": true,
+   "wonAt": 228,
+   "steps": 228,
+   "links": "0,1,2,3",
+   "linkCount": 4,
+   "machines": "ramp",
+   "pass": true,
+   "marble": [
+    "1162.354344",
+    "460.051775"
+   ],
+   "events": "0:go 99:link:0 138:link:1 173:link:2 207:link:3 228:lamp 228:win:lamp"
+  },
+  "lamp.patent": {
+   "types": "plank,skate",
+   "won": true,
+   "wonAt": 226,
+   "steps": 226,
+   "links": "0,1,2,3,4",
+   "linkCount": 5,
+   "machines": "ramp+wheel",
+   "pass": true,
+   "marble": [
+    "1162.356314",
+    "470.057051"
+   ],
+   "events": "0:go 99:link:0 138:link:1 175:link:2 215:link:4 226:link:3 226:lamp 226:win:lamp"
+  }
+ },
+ "screw": {
+  "ball": {
+   "screwEvents": 1,
+   "linked": true,
+   "maxRisePx": 114,
+   "steps": 821
+  },
+  "steel": {
+   "screwEvents": 1,
+   "linked": true,
+   "maxRisePx": 114,
+   "steps": 790
+  },
+  "superball": {
+   "screwEvents": 1,
+   "linked": true,
+   "maxRisePx": 111,
+   "steps": 900
+  },
+  "pingpong": {
+   "screwEvents": 1,
+   "linked": true,
+   "maxRisePx": 114,
+   "steps": 833
+  }
+ },
+ "errors": []
+}
