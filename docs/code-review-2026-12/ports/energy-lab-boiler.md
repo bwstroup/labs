@@ -1,6 +1,6 @@
 # Energy Lab Boiler fix: port to build/app.tpl.txt
 
-The live Energy Lab artifact is built from `build/app.tpl.txt` (published inside the artifact, not in this repo). The fix below was made in `energy-lab/index.html` (commit "Energy Lab: Boiler chain lags both ways"); apply the same five edits to `rBoiler` in the template before the next artifact build, or the next build will undo it.
+The live Energy Lab artifact is built from `build/app.tpl.txt` (published inside the artifact, not in this repo). The fix below was made in `energy-lab/index.html` (commit ba8d2b4); apply the same five edits to `rBoiler` in the template before the next artifact build, or the next build will undo it.
 
 See `git show <commit> -- energy-lab/index.html` for the exact diff. Summary:
 1. State: `lastTxt=''` replaced by `rdT=0`.
