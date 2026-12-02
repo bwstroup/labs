@@ -1,3 +1,20 @@
+# Bryan's family apps
+
+Every app below lives in this repository and is published at https://bwstroup.github.io/word-lab/. Felix's launcher is at /felix/ and Everett's at /everett/.
+
+## How Claude chat and Claude Code share the apps
+
+- **One current copy.** This repository is the one current copy of every app. A chat artifact is a working draft until it is synced here.
+- **A baton, not an owner.** Chat and Code can both work on any app, but only the side holding that app's baton edits it. `BATON.md` lists each app's holder (Code, Chat or free), version and date.
+- **Start from the current file.** Before editing, read the app's current file from this repository, not an older artifact.
+- **Every hand-off ends with a sync.** A finished chat version comes back here. Code compares version stamps, merges if this copy is newer (never overwrites newer work), commits it as "artifact version of <date>", runs the checks and frees the baton.
+- **Version stamps.** Each app carries its version and date, kept in step with `BATON.md` by `python3 tools/sync_versions.py`. The launchers' Grown-ups sheet (press and hold the gear) lists every app's version. The higher number is the newer copy.
+- **Changelogs.** Each app folder has a `CHANGELOG.md`: one line per change with date, who (Code or Chat) and what changed. Word Lab's is the one at the top level.
+- **Who does what, change by change.** Design and quick visual changes start in chat. Multi-file work, assets, testing and publishing happen in Code. Every finished change ends up here.
+- **Design.** The Lab Design Sheet in chat is the design master. Its values will be copied to `design/tokens.json`. Until Chat sends them, that file does not exist.
+
+The full working rules for Claude Code are in `CLAUDE.md`.
+
 # Felix's Word Lab
 
 A language app for Felix: word twins, wordplay, sounds, alphabets, spelling, and word origins.
