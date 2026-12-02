@@ -870,8 +870,9 @@ function rFuel(st){
 function rBoiler(st){
   const L=S.level, H=labShell(st), RM=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
   const FU=[['Coal',0.33,0.95,'#FF8A3D'],['Natural gas',0.5,0.56,'#5B9BFF']];
-  let f=0, feed=0, fire=0, steam=0, spin=0, ang=0, T=0, last=0, stage=0, litN=-1, coalFull=false, lastTxt='';
-  const fin=()=>feed*25, elec=()=>Math.round(fin()*FU[f][1]), co2=()=>Math.round(fin()*FU[f][2]), houses=()=>Math.min(10,Math.floor(fin()*FU[f][1]/3.3+0.001));
+  let f=0, feed=0, fire=0, steam=0, spin=0, ang=0, T=0, last=0, stage=0, litN=-1, coalFull=false, rdT=0;
+  /* Readings downstream of the feed come from the eased chain, so lag runs both ways: CO2 from the fire, electricity and lit houses from the turbine. */
+  const fin=()=>feed*25, elec=()=>Math.round(Math.round(spin*100)*FU[f][1]), co2=()=>Math.round(Math.round(fire*100)*FU[f][2]), houses=()=>Math.min(10,Math.floor(fin()*FU[f][1]/3.3+0.001));
   let o='<svg viewBox="0 0 360 236" role="img" aria-label="A steam power plant feeding a town of ten houses"><rect width="360" height="236" fill="#EEF0E6"/><rect y="150" width="360" height="86" fill="#D9CDB8"/>'
    +'<rect x="34" y="18" width="16" height="70" fill="#9AA3AA" stroke="#2E2A26" stroke-width="2.5"/><g class="plume">'+[0,1,2].map(k=>'<circle class="pf" cx="42" cy="12" r="7" fill="#C9CED3" opacity="0"/>').join('')+'</g>'
    +'<rect x="18" y="88" width="96" height="62" rx="6" fill="#B4622D" stroke="#2E2A26" stroke-width="3"/><rect x="28" y="96" width="76" height="24" rx="4" fill="#DCEBFF" stroke="#2E2A26" stroke-width="2.5"/><rect class="wtr" x="30" y="104" width="72" height="14" fill="#8FD0EE"/>'+[0,1,2,3].map(k=>'<circle class="bub" cx="'+(40+k*17)+'" cy="114" r="2.5" fill="#fff" opacity="0"/>').join('')
@@ -884,23 +885,27 @@ function rBoiler(st){
   H.box.innerHTML=o+'</svg>';
   const q=s=>H.box.querySelector(s), qa=s=>[...H.box.querySelectorAll(s)], fl=qa('.fl'), bub=qa('.bub'), pf=qa('.pf'), wn=qa('.wn'), stm=q('.stm'), rot=q('.rot'), wire=q('.wire');
   const out=el('output');
-  function refresh(){const m=['Off','Low','Medium','High','Full'][feed]; out.textContent=m; let t;
-    if(L===2)t='Fuel energy in: '+fin()+' units. Electricity out: '+elec()+'. Heat lost: '+(fin()-elec())+'. Carbon dioxide: '+co2()+'.';
-    else t=feed===0?'The fire is out.':'Fuel feed: '+m.toLowerCase()+'.'+(L===1?' Carbon dioxide meter: '+co2()+'.':'');
-    lastTxt=t; H.read.textContent=t+' Houses lit: '+Math.max(0,litN)+' of 10.';}
+  function readout(){const m=['Off','Low','Medium','High','Full'][feed]; let t;
+    if(L===2)t='Fuel energy in: '+fin()+' units. Electricity out: '+elec()+'. Heat lost: '+Math.max(0,fin()-elec())+'. Carbon dioxide: '+co2()+'.';
+    else t=feed===0&&fire<0.03?'The fire is out.':'Fuel feed: '+m.toLowerCase()+'.'+(L===1?' Carbon dioxide meter: '+co2()+'.':'');
+    t+=' Houses lit: '+Math.max(0,litN)+' of 10.'; if(H.read.textContent!==t)H.read.textContent=t;}
+  function refresh(){out.textContent=['Off','Low','Medium','High','Full'][feed]; readout();}
   function build(){H.ctl.textContent='';
     if(L>0){const row=el('div',{class:'seg',role:'group','aria-label':'Fuel'},el('span',null,'Fuel'));FU.forEach((x,i)=>row.append(el('button',{type:'button','aria-pressed':String(f===i),onclick:()=>{f=i;build();refresh();H.check();}},x[0])));H.ctl.append(row);}
     H.ctl.append(el('div',{class:'rider'},el('p',{class:'rn'},'Fuel feed'),el('input',{type:'range',min:'0',max:'4',step:'1',value:String(feed),'aria-label':'Fuel feed',oninput:e=>{feed=+e.target.value;refresh();H.check();}}),out),H.read);}
   function frame(ts){ if(!H.box.isConnected)return; const dt=Math.min(0.05,last?(ts-last)/1000:0); last=ts; T+=dt;
-    const tg=feed/4; fire+=(tg-fire)*Math.min(1,dt*3); steam+=(fire-steam)*Math.min(1,dt*0.9); spin+=(steam-spin)*Math.min(1,dt*1.1);
+    /* Up: slow warm-up (unchanged). Down: the fire dies, steam pressure falls, the turbine coasts to a stop in about two seconds. */
+    const tg=feed/4, ez=(v,t,up,dn)=>v+(t-v)*Math.min(1,dt*(t>v?up:dn)); fire=ez(fire,tg,3,4); steam=ez(steam,fire,0.9,2.5); spin=ez(spin,steam,1.1,2.5);
     fl.forEach((p,k)=>{const s=fire*(RM?1:0.82+0.18*Math.sin(T*5+k*1.7)); p.setAttribute('transform','translate('+(36+k*18)+' 146) scale('+(0.5+0.6*s).toFixed(2)+' '+(1.25*s).toFixed(2)+') translate('+(-(36+k*18))+' -146)'); p.setAttribute('fill',FU[f][3]); p.setAttribute('opacity',fire<0.03?'0':'1');});
     bub.forEach((b,k)=>{if(RM){b.setAttribute('opacity',steam>0.2?'0.8':'0');return;} const ph=(T*(0.5+steam*1.6)+k*0.27)%1; b.setAttribute('cy',(116-ph*11).toFixed(1)); b.setAttribute('opacity',(steam*(1-ph)).toFixed(2));});
     stm.setAttribute('opacity',steam.toFixed(2)); if(!RM)stm.setAttribute('stroke-dashoffset',(-T*50*(0.3+steam)).toFixed(1));
     if(!RM){ang=(ang+spin*540*dt)%360; rot.setAttribute('transform','rotate('+ang.toFixed(1)+' 196 60)');}
     wire.setAttribute('opacity',spin.toFixed(2)); if(!RM)wire.setAttribute('stroke-dashoffset',(-T*30).toFixed(1));
     pf.forEach((c,k)=>{if(RM){c.setAttribute('opacity',fire>0.1&&k===0?'0.3':'0');return;} const ph=(T*0.25+k/3)%1; c.setAttribute('cy',(12-ph*16).toFixed(1)); c.setAttribute('cx',(42+ph*10).toFixed(1)); c.setAttribute('r',(5+ph*5).toFixed(1)); c.setAttribute('opacity',(fire*FU[f][2]*0.4*(1-ph)).toFixed(2));});
-    const n=Math.min(10,Math.floor(houses()*Math.min(1,spin/Math.max(0.01,tg))+0.02)); const lit=tg===0?Math.floor(spin*10*FU[f][1]/0.33*0+0):n;
-    if(lit!==litN){litN=lit; wn.forEach((w,k)=>w.setAttribute('fill',k<lit?'#FFD23F':'#33434D')); H.read.textContent=lastTxt+' Houses lit: '+lit+' of 10.'; H.check();}
+    /* Rising: the town fills in as the turbine reaches this feed's speed (unchanged). Falling: the count follows what the coasting turbine still makes, and never rises. */
+    const n=Math.min(10,Math.floor(houses()*Math.min(1,spin/Math.max(0.01,tg))+0.02)), coast=Math.min(litN<0?10:litN,Math.floor(spin*100*FU[f][1]/3.3+0.02)); const lit=spin>tg+0.005?coast:n;
+    if(lit!==litN){litN=lit; wn.forEach((w,k)=>w.setAttribute('fill',k<lit?'#FFD23F':'#33434D')); rdT=T; readout(); H.check();}
+    else if(T-rdT>=0.25){rdT=T; readout();}
     requestAnimationFrame(frame);}
   H.check=()=>{ if(H.asking)return;
     if(L===0){ if(stage===0&&litN>=10){stage=1;H.ask('All ten houses are lit. Which order does the energy follow?',['Fuel burns, water boils, steam spins the turbine, the generator makes electricity','The generator burns, the turbine boils, the fuel spins','Steam burns the fuel, then the houses spin'],'Stored energy becomes heat, then motion, then electricity.',()=>{H.ask('Where did the energy in the coal first come from?',['Sunlight caught by plants long ago','The boiler','The turbine'],'Coal is ancient sunshine, stored underground for about 300 million years.',()=>award(st));});} }
