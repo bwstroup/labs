@@ -1,0 +1,14 @@
+# Orbit Lab: changelog
+
+Newest first. One line per change: date, who (Code or Chat), what changed.
+
+- 2026-12-02 · Code · Version stamp added (v12, from BATON.md). No change to what the kids see.
+- 2026-11-20 · Code · Orbit Lab batch 12: Fact Trainer, mental math rework and animations
+- 2026-11-20 · Code · Orbit Lab batch 11: four new Space Science zones
+- 2026-11-20 · Code · Orbit Lab batch 10: Shortcut Station (mental math) and pi calculator
+- 2026-11-20 · Code · Orbit Lab batch 9: sync with artifact (Space Science + Solar System Tour) and review fixes
+- 2026-11-02 · Code · Orbit Lab: choose how many flashcards (1-100)
+- 2026-10-31 · Code · Orbit Lab: grown-ups reset panel (press and hold)
+- 2026-10-31 · Code · Orbit Lab: add the Observatory; fit pattern numbers inside their circles
+- 2026-10-30 · Code · Orbit Lab: add Number Ops and Shape Forge
+- 2026-10-30 · Code · Orbit Lab: star map, Flashcard Run, Pattern Nebula, Fuel Depot, Pi Vault

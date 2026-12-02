@@ -1,8 +1,11 @@
 """Builds felix/index.html and everett/index.html from APPS below.
-To add an app to a launcher: add a row, run `python3 launcher/build_launchers.py`, commit.
+To add an app to a launcher: add a row here and a row in BATON.md, run `python3 tools/sync_versions.py`, commit.
 Each row: (folder, name, one-line blurb for Felix's page, who: 'felix'|'everett', icon file in that folder)."""
-import json, html, pathlib
+import json, html, pathlib, sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "tools"))
+from baton import read_baton  # versions come from BATON.md
+BATON = read_baton()
 APPS = [
  ("",                    "Word Lab",     "Homophones, palindromes, word origins and alphabets", "felix", "icon-180.png"),
  ("build-lab",           "Build Lab",    "Blueprints, rooms, maps and a whole city",            "felix", "icon-180.png"),
@@ -29,11 +32,13 @@ APPS = [
 for f, n, b, w, i in APPS:
     assert (ROOT / f / i).exists(), f"missing icon {f}/{i}"
     assert (ROOT / f / "index.html").exists(), f"missing app {f}"
-apps = [dict(id=f or "word-lab", href=f"../{f}/" if f else "../", icon=f"../{f}/{i}" if f else f"../{i}", name=n, blurb=b, who=w) for f, n, b, w, i in APPS]
+    assert f in BATON, f"{n} ({f or 'top level'}) has no row in BATON.md"
+apps = [dict(id=f or "word-lab", href=f"../{f}/" if f else "../", icon=f"../{f}/{i}" if f else f"../{i}", name=n, blurb=b, who=w, version=BATON[f]["version"], date=BATON[f]["date"]) for f, n, b, w, i in APPS]
 TPL = (ROOT / "launcher" / "template.html").read_text()
 for who, title, short in [("felix", "Felix's Apps", "Felix"), ("everett", "Everett's Apps", "Everett")]:
     out = TPL.replace("__WHO__", who).replace("__TITLE__", html.escape(title)).replace("__SHORT__", short)
     out = out.replace("__APPS__", json.dumps(apps, ensure_ascii=False))
+    out = out.replace("__LAUNCHER_VERSION__", html.escape(f'{BATON["launcher"]["version"]} · {BATON["launcher"]["date"]}'))
     d = ROOT / who; d.mkdir(exist_ok=True)
     (d / "index.html").write_text(out)
     print("wrote", d / "index.html", sum(a["who"] == who for a in apps), "apps")

@@ -56,6 +56,7 @@ html[data-who=everett] .keep{display:none}
 .sw:checked{background:#2fa36b}.sw:checked::after{left:23px}
 .btn{font:inherit;font-weight:600;font-size:17px;border:0;border-radius:14px;padding:12px 20px;min-height:48px;background:#18202c;color:#fff;cursor:pointer}
 .links a{color:#1f5fd6}
+.vers{border-collapse:collapse;width:100%;font-size:16px}.vers td{padding:6px 8px 6px 0;border-bottom:1px solid rgba(0,0,0,.12)}.vers td+td{white-space:nowrap;font-variant-numeric:tabular-nums}.vers-note{font-size:16px;opacity:.75}
 @media (prefers-reduced-motion:reduce){.gear.holding .ring{animation:none;clip-path:none}}
 </style></head><body>
 <header>
@@ -76,6 +77,10 @@ html[data-who=everett] .keep{display:none}
   <p>Each app opens in its own window. Tap Done at the top to come back here.</p>
   <h3>Every app</h3>
   <div class="links" id="links"></div>
+  <h3>Versions</h3>
+  <p>Each app's version and the date it last changed. The higher number is the newer copy.</p>
+  <table class="vers" id="vers"></table>
+  <p class="vers-note">Launcher __LAUNCHER_VERSION__</p>
   <p style="margin-top:14px"><button class="btn" id="close">Close</button></p>
 </div></div>
 <script>
@@ -103,6 +108,7 @@ function openGrown(){
   document.getElementById('rows').innerHTML=APPS.filter(a=>a.who===WHO).map(a=>`<label class="row"><img src="${esc(a.icon)}" alt=""><span class="n">${esc(a.name)}</span><input type="checkbox" class="sw" data-id="${esc(a.id)}" ${st.hidden.includes(a.id)?'':'checked'} aria-label="Show ${esc(a.name)}"></label>`).join('');
   const other=WHO==='felix'?'everett':'felix';
   document.getElementById('links').innerHTML=`<p><a href="../${other}/">${other==='felix'?"Felix's":"Everett's"} launcher</a></p>`+APPS.map(a=>`<a href="${esc(a.href)}" target="_blank" rel="noopener">${esc(a.name)}</a>`).join(' · ');
+  document.getElementById('vers').innerHTML=APPS.map(a=>`<tr><td>${esc(a.name)}</td><td>${esc(a.version)}</td><td>${esc(a.date)}</td></tr>`).join('');
   grown.classList.add('open');
 }
 document.getElementById('rows').addEventListener('change',e=>{const id=e.target.dataset.id;if(!id)return;st.hidden=st.hidden.filter(x=>x!==id);if(!e.target.checked)st.hidden.push(id);save();render()});
