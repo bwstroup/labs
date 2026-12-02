@@ -866,13 +866,14 @@ function Renderer(canvas){
   gl.useProgram(pr);const U={};['uM','uVP','uCol','uEmit','uCam','uMet','uRou','uCoat','uAlpha','uUnlit','uHasMap','uMap'].forEach(k=>U[k]=gl.getUniformLocation(pr,k));
   const aP=gl.getAttribLocation(pr,'aP'),aN=gl.getAttribLocation(pr,'aN'),aU=gl.getAttribLocation(pr,'aU');
   gl.enable(gl.DEPTH_TEST);
-  function texOf(m){if(m._t)return m._t;const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);
+  const TX=new Map();   // map canvas -> {t,n}: one texture per canvas in this context, n = uploaded models using it (freed at 0)
+  function texOf(m){let e=TX.get(m.map);if(!e)TX.set(m.map,e={t:null,n:0});if(e.t)return e.t;const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);
     gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,m.map);gl.generateMipmap(gl.TEXTURE_2D);
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
-    return m._t=t}
-  function upload(model){const b=[1e9,1e9,1e9,-1e9,-1e9,-1e9];
+    return e.t=t}
+  function upload(model){const b=[1e9,1e9,1e9,-1e9,-1e9,-1e9],maps=new Set();
     const walk=(n,W,nf)=>{const M=mul(W,T(...n.p,...n.r));nf=nf||n.nofit;
-      for(const [m,gs] of n.b){let chunk=[],cnt=0;const flush=()=>{if(!chunk.length)return;const g=merge(chunk);const V=new Float32Array(g.p.length/3*8);
+      for(const [m,gs] of n.b){if(m.map)maps.add(m.map);let chunk=[],cnt=0;const flush=()=>{if(!chunk.length)return;const g=merge(chunk);const V=new Float32Array(g.p.length/3*8);
           for(let k=0,v=0;k<g.p.length/3;k++){V[v++]=g.p[k*3];V[v++]=g.p[k*3+1];V[v++]=g.p[k*3+2];V[v++]=g.n[k*3];V[v++]=g.n[k*3+1];V[v++]=g.n[k*3+2];V[v++]=g.u[k*2]||0;V[v++]=g.u[k*2+1]||0;
             if(m.pass==='opaque'&&!nf){const w=xp(M,g.p[k*3],g.p[k*3+1],g.p[k*3+2]);for(let j=0;j<3;j++){b[j]=Math.min(b[j],w[j]);b[j+3]=Math.max(b[j+3],w[j])}}}
           const vb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,vb);gl.bufferData(gl.ARRAY_BUFFER,V,gl.STATIC_DRAW);
@@ -880,7 +881,7 @@ function Renderer(canvas){
           n.d.push({m,vb,ib,cnt:g.i.length});chunk=[];cnt=0};
         for(const g of gs){if(cnt+g.p.length/3>65000)flush();chunk.push(g);cnt+=g.p.length/3}flush()}
       n.b=new Map();for(const k of n.k)walk(k,M,nf)};
-    walk(model.root,T());model.bounds=b;return model}
+    walk(model.root,T());model.bounds=b;model._maps=[...maps];for(const c of maps){let e=TX.get(c);if(!e)TX.set(c,e={t:null,n:0});e.n++}return model}
   function collect(n,W,out){if(!n.vis)return;const M=mul(W,T(...n.p,...n.r));n._W=M;for(const d of n.d)out.push([d,M]);for(const k of n.k)collect(k,M,out)}
   function draw(d,M){const m=d.m;gl.uniformMatrix4fv(U.uM,false,M);gl.uniform3fv(U.uCol,m.c);gl.uniform3f(U.uEmit,m.emit[0]*m.ei,m.emit[1]*m.ei,m.emit[2]*m.ei);
     gl.uniform1f(U.uMet,m.metal);gl.uniform1f(U.uRou,m.rough);gl.uniform1f(U.uCoat,m.coat);gl.uniform1f(U.uAlpha,m.alpha);gl.uniform1i(U.uUnlit,m.unlit?1:0);
@@ -898,7 +899,9 @@ function Renderer(canvas){
     gl.depthMask(false);gl.enable(gl.POLYGON_OFFSET_FILL);gl.polygonOffset(-2,-4);for(const [d,M] of all)if(d.m.pass==='decal')draw(d,M);
     gl.disable(gl.POLYGON_OFFSET_FILL);gl.depthMask(true);
     return {P,V:Vw}}
-  function free(model){const w=n=>{for(const d of n.d){gl.deleteBuffer(d.vb);gl.deleteBuffer(d.ib)}n.d=[];n.k.forEach(w)};if(model&&model.root)w(model.root)}
+  function free(model){const w=n=>{for(const d of n.d){gl.deleteBuffer(d.vb);gl.deleteBuffer(d.ib)}n.d=[];n.k.forEach(w)};if(model&&model.root)w(model.root);
+    // release this model's textures; a canvas still used by another live model keeps its texture until its count reaches 0
+    if(model&&model._maps){for(const c of model._maps){const e=TX.get(c);if(e&&--e.n<=0){if(e.t)gl.deleteTexture(e.t);TX.delete(c)}}model._maps=null}}
   return {gl,upload,render,canvas,free}}
 function fit(b,az,el,asp,fov,pad=0.06){const dir=[Math.cos(el)*Math.cos(az),Math.sin(el),Math.cos(el)*Math.sin(az)];
   let tgt=[(b[0]+b[3])/2,(b[1]+b[4])/2,(b[2]+b[5])/2],d=Math.hypot(b[3]-b[0],b[4]-b[1],b[5]-b[2])/2/Math.sin(fov/2);
