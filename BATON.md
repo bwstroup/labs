@@ -10,7 +10,8 @@ Code copies Version and Date into each app with `python3 tools/sync_versions.py`
 
 | App | Folder | Holder | Version | Date |
 |---|---|---|---|---|
-| Word Lab | `/` (top level) | Code | v1 | 2026-12-02 |
+| Front page | `/` (top level) | free | v1 | 2026-12-02 |
+| Word Lab | `word-lab` | free | v2 | 2026-12-02 |
 | Build Lab | `build-lab` | free | v1 | 2026-11-08 |
 | Orbit Lab | `orbit-lab` | free | v12 | 2026-11-20 |
 | Logic Lab | `logic-lab` | free | v1 | 2026-10-31 |
@@ -31,7 +32,7 @@ Code copies Version and Date into each app with `python3 tools/sync_versions.py`
 | Observatory | `everetts-observatory` | free | v1 | 2026-11-01 |
 | Vehicle Lot | `vehicle-lot` | free | v1 | 2026-11-21 |
 | Alphabet Zoo | `alphabet-zoo` | free | v1 | 2026-11-24 |
-| Launchers | `launcher` | Code | v2 | 2026-12-02 |
+| Launchers | `launcher` | free | v3 | 2026-12-02 |
 
 ## Where the starting versions came from (December 2, 2026)
 
@@ -41,6 +42,7 @@ These numbers start the stamps; they do not reset any work.
 - Wild Lab v11, Body Lab v14: the artifact version that was imported.
 - Every other app: v1. If Chat has a higher artifact number for one of these, use Chat's number on the next hand-off.
 - Launchers v2: this change added the version list to their Grown-ups sheet.
+- Word Lab v2, Launchers v3, Front page v1 (later that day): Word Lab moved from the top of the site into `word-lab/`, and a front page with Felix and Everett buttons took its place.
 
 ## Waiting on Chat
 

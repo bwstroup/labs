@@ -9,7 +9,7 @@ Every app below lives in this repository and is published at https://bwstroup.gi
 - **Start from the current file.** Before editing, read the app's current file from this repository, not an older artifact.
 - **Every hand-off ends with a sync.** A finished chat version comes back here. Code compares version stamps, merges if this copy is newer (never overwrites newer work), commits it as "artifact version of <date>", runs the checks and frees the baton.
 - **Version stamps.** Each app carries its version and date, kept in step with `BATON.md` by `python3 tools/sync_versions.py`. The launchers' Grown-ups sheet (press and hold the gear) lists every app's version. The higher number is the newer copy.
-- **Changelogs.** Each app folder has a `CHANGELOG.md`: one line per change with date, who (Code or Chat) and what changed. Word Lab's is the one at the top level.
+- **Changelogs.** Each app folder has a `CHANGELOG.md`: one line per change with date, who (Code or Chat) and what changed.
 - **Who does what, change by change.** Design and quick visual changes start in chat. Multi-file work, assets, testing and publishing happen in Code. Every finished change ends up here.
 - **Design.** The Lab Design Sheet in chat is the design master. Its values will be copied to `design/tokens.json`. Until Chat sends them, that file does not exist.
 
@@ -19,7 +19,7 @@ The full working rules for Claude Code are in `CLAUDE.md`.
 
 A language app for Felix: word twins, wordplay, sounds, alphabets, spelling, and word origins.
 
-Open it at https://bwstroup.github.io/labs/
+Open it at https://bwstroup.github.io/labs/word-lab/
 
 # Felix's Build Lab
 

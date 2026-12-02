@@ -7,7 +7,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 from baton import read_baton  # versions come from BATON.md
 BATON = read_baton()
 APPS = [
- ("",                    "Word Lab",     "Homophones, palindromes, word origins and alphabets", "felix", "icon-180.png"),
+ ("word-lab",            "Word Lab",     "Homophones, palindromes, word origins and alphabets", "felix", "icon-180.png"),
  ("build-lab",           "Build Lab",    "Blueprints, rooms, maps and a whole city",            "felix", "icon-180.png"),
  ("orbit-lab",           "Orbit Lab",    "Space-station math and the Solar System Tour",        "felix", "apple-touch-icon.png"),
  ("logic-lab",           "Logic Lab",    "Clue grids, riddles and dragon games",                "felix", "apple-touch-icon.png"),
