@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kit Demo</title>
+<style>
+  :root { --bg: #FFF8EC; --card: #fff; --ink: #2E2A26; --muted: #6B645C; --accent: #5B7BFF; --warn: #E4572E; --line: #E7DCCB; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #1E1C1A; --card: #2A2724; --ink: #F3EEE6; --muted: #B5ADA3; --line: #3D3934; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.4 system-ui, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 16px; }
+  h1 { font-size: 24px; margin: 4px 0 12px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px; margin: 0 0 14px; }
+  .card h2 { font-size: 17px; margin: 0 0 8px; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  button { font: 600 16px system-ui, sans-serif; min-height: 44px; padding: 8px 14px; border-radius: 12px; border: 0; background: var(--accent); color: #fff; }
+  button.hold { position: relative; overflow: hidden; background: var(--warn); }
+  button.hold::before { content: ''; position: absolute; inset: 0; background: #0004; transform-origin: left; transform: scaleX(var(--hold, 0)); }
+  button.hold span { position: relative; }
+  .muted { color: var(--muted); font-size: 14px; }
+  #scene svg { width: 100%; max-width: 420px; height: auto; display: block; }
+  code { font-size: 13px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Kit demo <span class="muted" id="ver"></span></h1>
+
+  <div class="card"><h2>Audio</h2>
+    <div class="row"><button data-snd="chime">Chime</button><button data-snd="pop">Pop</button><button data-snd="buzz">Buzz</button>
+      <label class="row muted"><input type="checkbox" id="sound" checked> Sound on (saved setting)</label></div>
+  </div>
+
+  <div class="card"><h2>Loop, rotor and a pedaling two-bone IK leg</h2>
+    <div id="scene"></div>
+    <div class="row"><label class="muted">Cadence <input type="range" id="cad" min="0" max="2" step="0.05" value="1"></label>
+      <span class="muted" id="fps">fps</span><button id="remove">Remove scene</button><button id="add">Add scene</button></div>
+  </div>
+
+  <div class="card"><h2>Toast and hold to confirm</h2>
+    <div class="row"><button id="toast">Show toast</button><button class="hold" id="hold"><span>Hold 1.2 s to reset</span></button></div>
+  </div>
+
+  <div class="card"><h2>WebGL tracker</h2>
+    <div class="row"><button id="glMake">Make 3 textures</button><button id="glFree">Dispose</button></div>
+    <p class="muted" id="glOut">No WebGL here.</p>
+  </div>
+</main>
+<script src="./kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (s) { return document.querySelector(s); };
+  Kit.ui.text($('#ver'), 'v' + Kit.VERSION);
+
+  // ---- settings + audio
+  var S = Kit.settings('kitdemo.settings', { sound: true, resets: { def: 0, min: 0, int: true } });
+  Kit.audio.link(S, 'sound'); Kit.audio.unlockOnFirstTap();
+  $('#sound').checked = S.get('sound');
+  $('#sound').addEventListener('change', function (e) { S.set('sound', e.target.checked); });
+  document.querySelectorAll('[data-snd]').forEach(function (b) { b.addEventListener('click', function () { Kit.audio.play(b.dataset.snd); }); });
+
+  // ---- one rig = one source of truth for drawing and posing (Energy Lab's bike, as data)
+  var BIKE = { hip: [49, 44], crank: [58, 74], crankR: 9, thigh: 19, shin: 21, bend: 1, slack: 0.2, wheels: [[26, 74], [94, 74]], wheelR: 17, bob: 0.5 };
+  // Markup reads every coordinate from the rig.
+  function riderSVG(rig) {
+    var w = function (p, cl) { return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + rig.wheelR + '" fill="none" stroke="currentColor" stroke-width="3"/><g class="' + cl + '"><path d="M' + (p[0] - rig.wheelR) + ',' + p[1] + 'h' + 2 * rig.wheelR + 'M' + p[0] + ',' + (p[1] - rig.wheelR) + 'v' + 2 * rig.wheelR + '" stroke="#8C949B" stroke-width="1.5"/></g>'; };
+    return '<svg viewBox="0 0 120 96" role="img" aria-label="A child pedaling a bike">'
+      + '<path class="cf" stroke="#8C949B" stroke-width="3" stroke-linecap="round"/><path class="lf" fill="none" stroke="#56636F" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>'
+      + w(rig.wheels[0], 'wb') + w(rig.wheels[1], 'wf')
+      + '<path d="M58,74L48,48L84,46L58,74L26,74L48,48M84,46L94,74M84,46L86,38h6M43,46h11" fill="none" stroke="#B4622D" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>'
+      + '<g class="bd"><path d="M49,43L69,25" stroke="#6DBE45" stroke-width="11" stroke-linecap="round"/><path d="M68,27L88,38" stroke="#6DBE45" stroke-width="5" stroke-linecap="round"/><circle cx="75" cy="14" r="9" fill="#F2C9A0" stroke="#2E2A26" stroke-width="2.5"/></g>'
+      + '<path class="ln" fill="none" stroke="#2E3A46" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/><path class="cn" stroke="#2E2A26" stroke-width="3" stroke-linecap="round"/></svg>';
+  }
+  var loopCtl = null;
+  // Build the scene once, then drive it from one Kit.anim.loop.
+  function addScene() {
+    if ($('#scene').firstChild) return;
+    var N = Kit.anim.mount($('#scene'), riderSVG(BIKE), { lf: '.lf', cf: '.cf', ln: '.ln', cn: '.cn', wb: '.wb', wf: '.wf', bd: '.bd', svg: 'svg' });
+    var wheels = [Kit.anim.rotor(N.wb, BIKE.wheels[0][0], BIKE.wheels[0][1]), Kit.anim.rotor(N.wf, BIKE.wheels[1][0], BIKE.wheels[1][1])];
+    var far = { leg: N.lf, crank: N.cf }, nearL = { leg: N.ln, crank: N.cn };
+    var th = 0, cad = 0, frames = 0, acc = 0;
+    var fpsOut = Kit.anim.every(2, function (d) { Kit.ui.text($('#fps'), Math.round(frames / d) + ' fps'); window.__demo.fps = frames / d; frames = 0; });
+    loopCtl = Kit.anim.loop(N.svg, function (dt, T) {
+      frames++;
+      cad = Kit.anim.approach2(cad, +$('#cad').value, dt, 1.5, 4);       // spins up slowly, brakes fast
+      if (!Kit.anim.reduced) th += 2 * Math.PI * cad * dt;
+      Kit.anim.poseLimb(BIKE, th + Math.PI, far); Kit.anim.poseLimb(BIKE, th, nearL);
+      wheels.forEach(function (w) { w(dt, cad * 700); });
+      Kit.anim.set(N.bd, 'transform', 'translate(0 ' + (Math.sin(th * 2) * BIKE.bob).toFixed(1) + ')');
+      fpsOut(dt, T); window.__demo.T = T;
+    });
+    window.__demo.loop = loopCtl;
+  }
+  window.__demo = { settings: S };
+  addScene();
+  $('#remove').addEventListener('click', function () { $('#scene').textContent = ''; });
+  $('#add').addEventListener('click', addScene);
+
+  // ---- toast + hold
+  $('#toast').addEventListener('click', function () { Kit.ui.toast('Nice pedaling! Loop clock T = ' + (loopCtl ? loopCtl.T.toFixed(1) : 0) + ' s'); });
+  Kit.ui.holdToConfirm($('#hold'), 1200, function () { S.set('resets', S.get('resets') + 1); Kit.audio.play('pop'); Kit.ui.toast('Reset done (' + S.get('resets') + ')'); window.__demo.resets = S.get('resets'); });
+
+  // ---- GL tracker
+  var gl = null; try { gl = document.createElement('canvas').getContext('webgl'); } catch (e) { gl = null; }
+  if (gl) {
+    var T = Kit.gl.track(gl), owner = Kit.gl.owner(gl);
+    // Show live counts.
+    var show = function () { var c = T.counts().texture; Kit.ui.text($('#glOut'), 'Textures created ' + c.created + ', deleted ' + c.deleted + ', live ' + c.live + '.'); };
+    $('#glMake').addEventListener('click', function () { for (var i = 0; i < 3; i++) owner.texture(); show(); });
+    $('#glFree').addEventListener('click', function () { owner.dispose(); show(); });
+    show(); window.__demo.gl = T;
+  }
+})();
+</script>
+</body>
+</html>
