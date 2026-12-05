@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Matter and Motion: look options</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+/* Look options for Matter and Motion, Stage 1.
+   The hex values below are CANDIDATES drawn from the CLAUDE.md palette names
+   (patina green, copper, dusk purple, warm paper, ink, Slate dark).
+   They are not the Lab Design Sheet. Once Bryan picks an option, the Sheet's
+   real values go into design/tokens.json and the app uses those. */
+:root{
+  --paper:#FBF7EE; --mat:#EFE8DA; --card:#FFFDF8; --ink:#2E2A26; --ink-2:#5C5650; --line:#2E2A26; --rule:#D9CFBD;
+  --patina:#2F6B5A; --copper:#A85A28; --dusk:#4A3566;
+  --body:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:light;
+}
+:root[data-theme="slate"]{
+  --paper:#1F2428; --mat:#171B1E; --card:#272D32; --ink:#ECE7DC; --ink-2:#B5AFA5; --line:#8C8579; --rule:#3E464D;
+  --patina:#79BBA5; --copper:#E39A66; --dusk:#B6A1D8;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.45;
+  padding:env(safe-area-inset-top,0) env(safe-area-inset-right,0) env(safe-area-inset-bottom,0) env(safe-area-inset-left,0);
+  -webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;border-radius:0}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.page{max-width:1180px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:1.5rem;margin:0 0 6px}
+.lede{margin:0 0 6px;max-width:44em}
+.note{margin:0 0 16px;max-width:44em;color:var(--ink-2);font-size:16px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 20px}
+.bar .lab{font-weight:700}
+.seg{display:inline-flex;border:1.5px solid var(--line)}
+.seg button{min-height:44px;min-width:88px;padding:0 14px;background:var(--card);border:0}
+.seg button+button{border-left:1.5px solid var(--line)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper);font-weight:700}
+
+.opts{display:grid;gap:28px;grid-template-columns:1fr}
+@media (min-width:760px){.opts{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:1120px){.opts{grid-template-columns:repeat(3,1fr)}}
+
+/* One option = one museum mat with a label plate under it */
+.opt{display:flex;flex-direction:column}
+.mat{background:var(--mat);padding:18px;border:1px solid var(--line)}
+.screen{background:var(--card);border:1px solid var(--line);padding:16px 16px 18px;max-width:420px;margin:0 auto}
+.plate{align-self:center;margin-top:10px;border:1px solid var(--line);background:var(--card);padding:6px 14px;font-size:16px;text-align:center;min-width:60%}
+.plate b{display:block}
+.pick{margin-top:12px;align-self:center;min-height:48px;padding:0 22px;border:1.5px solid var(--line);background:var(--card);font-weight:700}
+.pick[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+
+/* Accent slots: each option sets --a1 (main) and --a2 (second) */
+.o-a{--a1:var(--patina);--a2:var(--copper)}
+.o-b{--a1:var(--dusk);--a2:var(--copper)}
+.o-c{--a1:var(--patina);--a2:var(--dusk)}
+
+/* Title treatments */
+.t{margin:0 0 14px}
+.t-plate{border:1.5px solid var(--a1);padding:8px 10px;text-align:center}
+.t-plate .w{font-weight:700;letter-spacing:.18em;font-size:17px;color:var(--a1)}
+.t-plate .s{display:block;font-size:16px;color:var(--ink-2);letter-spacing:.04em}
+.t-rule .w{font-weight:700;font-size:28px;line-height:1.1}
+.t-rule hr{border:0;border-top:3px solid var(--a2);width:56px;margin:8px 0 4px}
+.t-rule .s{font-size:16px;color:var(--ink-2)}
+.t-stack{display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:center}
+.t-stack .bar1{width:6px;align-self:stretch;background:var(--a1)}
+.t-stack .w{font-weight:700;font-size:26px;line-height:1.05}
+.t-stack .w i{font-style:normal;font-weight:400;font-size:18px;color:var(--a1)}
+.t-stack .s{grid-column:2;font-size:16px;color:var(--ink-2);margin-top:4px}
+
+/* Rung row (home screen sample) */
+.rungs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}
+.rungs span{border:1px solid var(--line);padding:4px 8px;font-size:16px}
+.rungs span.on{background:var(--a1);color:var(--card);border-color:var(--a1);font-weight:700}
+
+/* Card sample */
+.chips{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 10px}
+.lv{font-weight:700;border:1.5px solid var(--a1);color:var(--a1);padding:2px 8px;font-size:16px}
+.chip{border:1px solid var(--rule);background:transparent;padding:2px 10px;font-size:16px;color:var(--ink-2)}
+.chip::before{content:"Needs: ";color:var(--ink-2)}
+.fig{border:1px solid var(--line);background:var(--card)}
+.fig svg{display:block;width:100%;height:auto;touch-action:none;user-select:none;-webkit-user-select:none}
+.fig .cap{border-top:1px solid var(--rule);padding:6px 10px;font-size:16px;color:var(--ink-2)}
+.read{font-variant-numeric:tabular-nums;font-size:16px;margin:8px 0 0}
+.read b{color:var(--a2)}
+.idea{margin:12px 0}
+.eq{border:1.5px solid var(--a1);margin:0}
+.eq .m{padding:10px 12px;font-size:22px;text-align:center;font-family:"Times New Roman",Times,serif;font-style:italic}
+.eq .m .up{font-style:normal;font-family:var(--body)}
+.eq figcaption{border-top:1px solid var(--rule);padding:6px 10px;font-size:16px;color:var(--ink-2)}
+.tile{display:inline-block;width:14px;height:14px;background:var(--a2);vertical-align:-1px;margin-right:6px}
+.reward{margin:12px 0 0;font-size:16px;color:var(--ink-2)}
+</style>
+</head>
+<body>
+<div class="page">
+  <h1>Matter and Motion: pick a look</h1>
+  <p class="lede">Three looks for the same card. Each one shows a title, the rung buttons, a level tag, a graph you can drag, and a boxed equation. Drag the dot along the sine curve in any of them.</p>
+  <p class="note">The colours are close guesses from the Lab Design Sheet names (patina green, copper, dusk purple on warm paper). Once you pick, the Sheet's exact values replace them.</p>
+  <div class="bar">
+    <span class="lab" id="thlab">Show in:</span>
+    <span class="seg" role="group" aria-labelledby="thlab">
+      <button type="button" data-th="paper" aria-pressed="true">Paper (light)</button>
+      <button type="button" data-th="slate" aria-pressed="false">Slate (dark)</button>
+    </span>
+  </div>
+  <div class="opts" id="opts"></div>
+</div>
+
+<script>
+const OPTIONS=[
+  {id:'a',cls:'o-a',name:'Option A: Patina and Copper',plate:'Engraved plate title',
+   title:'<div class="t t-plate"><span class="w">MATTER AND MOTION</span><span class="s">Physical sciences, hands on</span></div>'},
+  {id:'b',cls:'o-b',name:'Option B: Dusk and Copper',plate:'Bold title over a short rule',
+   title:'<div class="t t-rule"><div class="w">Matter and Motion</div><hr><div class="s">Physical sciences, hands on</div></div>'},
+  {id:'c',cls:'o-c',name:'Option C: Patina and Dusk',plate:'Stacked title beside a bar',
+   title:'<div class="t t-stack"><span class="bar1"></span><div class="w">Matter<br><i>and</i> Motion</div><div class="s">Physical sciences, hands on</div></div>'}
+];
+const W=360,H=200,X0=34,X1=W-12,YM=H/2,YS=70,XMAX=2*Math.PI;
+const sx=x=>X0+(X1-X0)*x/XMAX, xs=px=>(px-X0)/(X1-X0)*XMAX, sy=y=>YM-YS*y;
+function path(f){let d='';for(let i=0;i<=180;i++){const x=XMAX*i/180;d+=(i?'L':'M')+sx(x).toFixed(1)+','+sy(f(x)).toFixed(1);}return d;}
+const SIN=path(Math.sin), COS=path(Math.cos);
+function svg(id){
+  const ticks=[[Math.PI/2,'½π'],[Math.PI,'π'],[1.5*Math.PI,'1½π'],[2*Math.PI,'2π']]
+    .map(([x,l])=>`<line x1="${sx(x)}" y1="${YM-4}" x2="${sx(x)}" y2="${YM+4}" stroke="var(--ink-2)"/><text x="${sx(x)}" y="${YM+20}" text-anchor="middle" font-size="13" fill="var(--ink-2)">${l}</text>`).join('');
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Sine curve with a draggable point and its tangent line">
+  <line x1="${X0}" y1="${YM}" x2="${X1}" y2="${YM}" stroke="var(--rule)" stroke-width="1.5"/>
+  <line x1="${X0}" y1="12" x2="${X0}" y2="${H-12}" stroke="var(--rule)" stroke-width="1.5"/>
+  <text x="${X0-6}" y="${sy(1)+4}" text-anchor="end" font-size="13" fill="var(--ink-2)">1</text>
+  <text x="${X0-6}" y="${sy(-1)+4}" text-anchor="end" font-size="13" fill="var(--ink-2)">−1</text>
+  ${ticks}
+  <path d="${COS}" fill="none" stroke="var(--a2)" stroke-width="2" opacity=".55"/>
+  <path d="${SIN}" fill="none" stroke="var(--ink)" stroke-width="2.5"/>
+  <line id="tan-${id}" stroke="var(--a1)" stroke-width="2.5"/>
+  <circle id="cpt-${id}" r="5" fill="var(--a2)"/>
+  <circle id="pt-${id}" r="9" fill="var(--a1)" stroke="var(--card)" stroke-width="2.5"/>
+  <circle id="hit-${id}" r="26" fill="transparent" style="cursor:grab"/>
+</svg>`;
+}
+function card(o){
+  return `<section class="opt ${o.cls}" aria-label="${o.name}">
+  <div class="mat"><div class="screen">
+    ${o.title}
+    <div class="rungs" aria-hidden="true"><span class="on">Mathematics</span><span>Physics</span><span>Chemistry</span><span>Earth</span><span>Astronomy</span></div>
+    <div class="chips"><span class="lv">L1</span><span class="chip">Turning-wheel sine</span></div>
+    <div class="fig">${svg(o.id)}<div class="cap">Fig. 1 · Drag the dot. The straight line touches the curve there.</div></div>
+    <p class="read" id="rd-${o.id}"></p>
+    <p class="idea">The slope of the sine curve changes as you move along it. Plot that slope and you get the cosine curve, shown faintly.</p>
+    <figure class="eq"><div class="m"><span class="up">d</span>/<span class="up">d</span>x sin x = cos x</div>
+      <figcaption>The rate of change of sine at any point equals cosine at that point.</figcaption></figure>
+    <p class="reward"><span class="tile"></span>A reward looks like this small tile.</p>
+  </div></div>
+  <div class="plate"><b>${o.name}</b>${o.plate}</div>
+  <button type="button" class="pick" data-pick="${o.id}" aria-pressed="false">Choose ${o.name.split(':')[0]}</button>
+</section>`;
+}
+document.getElementById('opts').innerHTML=OPTIONS.map(card).join('');
+
+function place(id,x){
+  x=Math.max(0,Math.min(XMAX,x));
+  const y=Math.sin(x), m=Math.cos(x), L=1.1; // tangent half-length in x units
+  const pt=document.getElementById('pt-'+id), hit=document.getElementById('hit-'+id), t=document.getElementById('tan-'+id), c=document.getElementById('cpt-'+id);
+  for(const e of [pt,hit]){e.setAttribute('cx',sx(x));e.setAttribute('cy',sy(y));}
+  c.setAttribute('cx',sx(x));c.setAttribute('cy',sy(m));
+  t.setAttribute('x1',sx(x-L));t.setAttribute('y1',sy(y-m*L));t.setAttribute('x2',sx(x+L));t.setAttribute('y2',sy(y+m*L));
+  const f=v=>(Math.abs(v)<0.005?0:v).toFixed(2).replace('-','−');
+  document.getElementById('rd-'+id).innerHTML=`At x = ${f(x)}: height sin x = ${f(y)}, slope <b>cos x = ${f(m)}</b>`;
+}
+for(const o of OPTIONS){
+  place(o.id,Math.PI/3);
+  const s=document.querySelector('.'+o.cls+' svg');
+  let drag=false;
+  const go=e=>{const r=s.getBoundingClientRect();place(o.id,xs((e.clientX-r.left)*W/r.width));};
+  s.addEventListener('pointerdown',e=>{drag=true;s.setPointerCapture(e.pointerId);go(e);});
+  s.addEventListener('pointermove',e=>{if(drag)go(e);});
+  s.addEventListener('pointerup',()=>drag=false);
+  s.addEventListener('pointercancel',()=>drag=false);
+}
+
+const root=document.documentElement;
+function theme(t){root.dataset.theme=t;document.querySelectorAll('[data-th]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.th===t)));}
+theme(matchMedia('(prefers-color-scheme: dark)').matches?'slate':'paper');
+document.querySelectorAll('[data-th]').forEach(b=>b.onclick=()=>theme(b.dataset.th));
+
+function pick(id){
+  document.querySelectorAll('[data-pick]').forEach(b=>{const on=b.dataset.pick===id;b.setAttribute('aria-pressed',String(on));
+    b.textContent=on?'Chosen. Tell Chat or Code.':'Choose '+OPTIONS.find(o=>o.id===b.dataset.pick).name.split(':')[0];});
+  try{localStorage.setItem('mm-look',id);}catch(e){}
+}
+document.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>pick(b.dataset.pick));
+try{const p=localStorage.getItem('mm-look');if(p)pick(p);}catch(e){}
+</script>
+</body>
+</html>
