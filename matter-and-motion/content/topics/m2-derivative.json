@@ -1,0 +1,107 @@
+{
+ "id": "m2-derivative",
+ "module": "M2",
+ "title": "The derivative as slope",
+ "level": "L1",
+ "prereqs": [
+  {
+   "id": "m2-limits",
+   "label": "Limits"
+  },
+  {
+   "id": "m2-wheel",
+   "label": "The turning-wheel sine"
+  }
+ ],
+ "interactive": {
+  "tool": "graph",
+  "model": "tangent",
+  "fn": "sin",
+  "x": 1.05,
+  "choices": [
+   "sin",
+   "square"
+  ],
+  "caption": "Fig. 1 · Drag the dot along the curve. The green line just touches it; the copper dot marks its slope.",
+  "eqCaption": "The slope of the touching line at the dot."
+ },
+ "idea": [
+  "The derivative is the slope of a curve at one point: the slope of the line that just touches it there.",
+  "Drag along the sine curve and the slope traces out the cosine curve."
+ ],
+ "mechanism": {
+  "text": [
+   "Take the cutting line from x to x + h and shrink h, as on the Limits card.",
+   "For sine, the angle-sum rule splits the cutting slope into two parts: cos x times (sin h)/h, minus sin x times (1 − cos h)/h. As h shrinks, the first ratio goes to 1 and the second to 0. What is left is cos x."
+  ],
+  "equation": {
+   "html": "<span class=\"fr\"><span>d</span><span>d<i>x</i></span></span> sin <i>x</i> = cos <i>x</i>",
+   "caption": "The slope of the sine curve at any point equals the cosine at that point."
+  },
+  "figure": {
+   "tool": "graph",
+   "model": "tangent",
+   "fn": "sin",
+   "x": 0,
+   "caption": "At 0 the touching line has slope 1, as the Limits card found.",
+   "alt": "Tangent to sine at 0"
+  }
+ },
+ "try": {
+  "q": "Between 0 and one full turn, at which two places is the slope of sine zero? What is the slope halfway round, at about 3.14?",
+  "a": [
+   "At a quarter turn (about 1.57) and three quarters (about 4.71): the peak and the trough.",
+   "Halfway round the slope is cos 3.14, about −1: the curve crosses the axis falling one unit for each unit along."
+  ]
+ },
+ "mission": {
+  "task": "Derive the slope of cos x the same way. Then sketch sin x, cos x and the slope of cos x on one set of axes.",
+  "solution": [
+   {
+    "eq": {
+     "html": "cos(<i>x</i> + <i>h</i>) − cos <i>x</i> = −sin <i>x</i> sin <i>h</i> − cos <i>x</i> (1 − cos <i>h</i>)",
+     "caption": "The angle-sum rule for cosine, with cos x moved across."
+    }
+   },
+   {
+    "t": "Divide by h. As h shrinks, (sin h)/h goes to 1, and (1 − cos h)/h goes to 0."
+   },
+   {
+    "eq": {
+     "html": "<span class=\"fr\"><span>1 − cos <i>h</i></span><span><i>h</i></span></span> = <span class=\"fr\"><span>sin <i>h</i></span><span><i>h</i></span></span> · <span class=\"fr\"><span>sin <i>h</i></span><span>1 + cos <i>h</i></span></span> → 1 · <span class=\"fr\"><span>0</span><span>2</span></span> = 0",
+     "caption": "Why the second ratio vanishes: multiply top and bottom by 1 + cos h."
+    }
+   },
+   {
+    "eq": {
+     "html": "<span class=\"fr\"><span>d</span><span>d<i>x</i></span></span> cos <i>x</i> = −sin <i>x</i>",
+     "caption": "The slope of cosine is minus sine: the sine curve flipped upside down."
+    }
+   }
+  ]
+ },
+ "threads": [
+  {
+   "id": "p1-velocity",
+   "label": "Velocity is the slope of position against time"
+  },
+  {
+   "id": "c2-rate",
+   "label": "Reaction rate is the slope of concentration against time"
+  },
+  {
+   "id": "m3-differential-equations",
+   "label": "Equations that say how a slope depends on the curve"
+  }
+ ],
+ "reading": [
+  {
+   "cite": "Gilbert Strang, Calculus (Wellesley-Cambridge Press, 1991). Free online through MIT OpenCourseWare.",
+   "note": "Chapter 2, on derivatives, including the slope of sine and cosine."
+  },
+  {
+   "cite": "3Blue1Brown, Essence of calculus (video series, 2017).",
+   "note": "The episode on derivative formulas through geometry."
+  }
+ ]
+}

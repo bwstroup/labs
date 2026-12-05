@@ -1,0 +1,86 @@
+{
+ "id": "m2-wheel",
+ "module": "M2",
+ "title": "The turning-wheel sine",
+ "level": "L1",
+ "prereqs": [],
+ "interactive": {
+  "tool": "graph",
+  "model": "wheel-sine",
+  "angle": 1.05,
+  "caption": "Fig. 1 · Drag the dot round the wheel, or along the graph. The copper line is the height.",
+  "eqCaption": "Where the point is now: across, then up."
+ },
+ "idea": [
+  "A point going round a circle of radius 1 rises and falls as it turns.",
+  "Plot its height against the angle it has turned and you draw the sine curve."
+ ],
+ "mechanism": {
+  "text": [
+   "Measure the angle in radians: the distance the point has travelled round the rim. One full turn is two pi, about 6.28.",
+   "The point's height is the sine of the angle and its distance across is the cosine. Because the radius is 1, cosine squared plus sine squared is always 1."
+  ],
+  "equation": {
+   "html": "(<i>x</i>, <i>y</i>) = (cos <i>θ</i>, sin <i>θ</i>)",
+   "caption": "After turning through an angle, the point sits cosine of the angle across and sine of the angle up."
+  },
+  "figure": {
+   "tool": "graph",
+   "model": "wheel-sine",
+   "angle": 2.4,
+   "caption": "The height carried across to the graph.",
+   "alt": "Wheel and sine graph with the point at 2.4 radians"
+  }
+ },
+ "try": {
+  "q": "The point has made a quarter turn. What is its height, and is the height changing at that moment?",
+  "a": [
+   "Height 1: the top of the wheel.",
+   "The point is moving straight sideways there, so for that instant its height is not changing. The sine curve is flat at its peak."
+  ]
+ },
+ "mission": {
+  "task": "Sketch the wheel and mark the point after 0, a quarter, a half and three quarters of a turn. Under it, sketch the sine curve through the same four heights. Then mark how fast the height is changing at each of the four places, if the point moves at 1 radian per second.",
+  "solution": [
+   {
+    "t": "Heights: 0, 1, 0, −1."
+   },
+   {
+    "t": "Rates of change of height: 1 (rising fastest, moving straight up), 0 (top), −1 (falling fastest), 0 (bottom)."
+   },
+   {
+    "t": "Those four rates are the cosine at the same four angles. The next cards show why: the slope of sine is cosine."
+   },
+   {
+    "eq": {
+     "html": "rates at 0, <span class=\"fr\"><span>π</span><span>2</span></span>, π, <span class=\"fr\"><span>3π</span><span>2</span></span> : 1, 0, −1, 0 = cos of each angle",
+     "caption": "The rate the height changes matches the cosine at each quarter turn."
+    }
+   }
+  ]
+ },
+ "threads": [
+  {
+   "id": "p1-circular-motion",
+   "label": "Circular motion and angular speed"
+  },
+  {
+   "id": "p3-waves",
+   "label": "A wave is a turning wheel drawn out in time"
+  },
+  {
+   "id": "x1-radians",
+   "label": "Radians and why angles have no unit"
+  }
+ ],
+ "reading": [
+  {
+   "cite": "Gilbert Strang, Calculus (Wellesley-Cambridge Press, 1991). Free online through MIT OpenCourseWare.",
+   "note": "Chapter 1, on circular motion: the same wheel, with speed and slope."
+  },
+  {
+   "cite": "3Blue1Brown, Essence of calculus (video series, 2017).",
+   "note": "Short, visual and close to this app's approach."
+  }
+ ]
+}

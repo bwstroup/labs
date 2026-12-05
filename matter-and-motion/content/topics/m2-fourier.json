@@ -1,0 +1,100 @@
+{
+ "id": "m2-fourier",
+ "module": "M2",
+ "title": "Fourier series and transform",
+ "level": "L2",
+ "prereqs": [
+  {
+   "id": "m2-wheel",
+   "label": "The turning-wheel sine"
+  },
+  {
+   "id": "m2-integral",
+   "label": "The integral"
+  }
+ ],
+ "interactive": {
+  "tool": "graph",
+  "model": "fourier-square",
+  "waves": 3,
+  "caption": "Fig. 1 · Add sine waves with the slider. Drag the dot to read the sum at any x.",
+  "eqCaption": "The waves added so far: odd frequencies only, each sized one over its frequency."
+ },
+ "idea": [
+  "Any repeating shape can be built by adding sine waves of whole-number frequencies, each with the right size.",
+  "Add more waves and the sum hugs the square wave, except for a small overshoot beside each jump that never goes away."
+ ],
+ "mechanism": {
+  "text": [
+   "To find a wave's size, multiply the shape by that wave and average over one period. Every other wave averages out to zero, so only its own size survives.",
+   "For the square wave only the odd frequencies survive, and their sizes shrink as one over the frequency. Beside each jump the sum overshoots by about 9 percent of the jump, however many waves you add: the Gibbs effect.",
+   "For a shape that never repeats, let the period grow without limit. The whole-number frequencies crowd into a continuous spread, and the list of sizes becomes a function of frequency: the Fourier transform."
+  ],
+  "equation": {
+   "html": "<i>f</i>(<i>x</i>) = <span class=\"fr\"><span>4</span><span>π</span></span><span class=\"sum\"><small>∞</small><b>Σ</b><small><i>k</i>=1</small></span><span class=\"fr\"><span>sin (2<i>k</i> − 1)<i>x</i></span><span>2<i>k</i> − 1</span></span>",
+   "caption": "A square wave of height 1, written as a sum of odd sine waves, each sized one over its frequency."
+  },
+  "figure": {
+   "tool": "graph",
+   "model": "fourier-square",
+   "waves": 12,
+   "caption": "Twelve waves: close everywhere except the overshoot at each jump.",
+   "alt": "Square wave and a twelve-wave Fourier sum"
+  }
+ },
+ "try": {
+  "q": "With three waves, what is the sum at a quarter turn (x about 1.571)?",
+  "a": [
+   "The three sines there are 1, −1 and 1, so the bracket is 1 − 1/3 + 1/5 = 0.8667.",
+   "Times 4 over pi (1.2732): about 1.103. The playground shows the same number."
+  ]
+ },
+ "mission": {
+  "task": "Work out the size of the slowest wave, sin x, in the square wave. The square wave is 1 for the first half turn and −1 for the second.",
+  "solution": [
+   {
+    "eq": {
+     "html": "<i>b</i><sub>1</sub> = <span class=\"fr\"><span>1</span><span>π</span></span><span class=\"int\">∫<span class=\"lims\"><span>2π</span><span>0</span></span></span><i>f</i>(<i>x</i>) sin <i>x</i> d<i>x</i>",
+     "caption": "The size of the sin x wave: multiply by sin x and average."
+    }
+   },
+   {
+    "eq": {
+     "html": "= <span class=\"fr\"><span>1</span><span>π</span></span>( <span class=\"int\">∫<span class=\"lims\"><span>π</span><span>0</span></span></span>sin <i>x</i> d<i>x</i> − <span class=\"int\">∫<span class=\"lims\"><span>2π</span><span>π</span></span></span>sin <i>x</i> d<i>x</i> ) = <span class=\"fr\"><span>1</span><span>π</span></span>(2 + 2) = <span class=\"fr\"><span>4</span><span>π</span></span>",
+     "caption": "Split at the jump. Each half is an arch of area 2, from the Integral card."
+    }
+   },
+   {
+    "t": "So the first wave has size 4 over pi, about 1.27: bigger than the square wave itself, which is why the first sum overshoots."
+   }
+  ]
+ },
+ "threads": [
+  {
+   "id": "p3-spectra",
+   "label": "Waves, sound and spectra"
+  },
+  {
+   "id": "c3-ft-spectroscopy",
+   "label": "FT-IR and FT-NMR turn a time signal into a spectrum"
+  },
+  {
+   "id": "p4-uncertainty",
+   "label": "Position and momentum as a Fourier pair"
+  },
+  {
+   "id": "a4-interferometry",
+   "label": "Radio interferometers measure the sky's Fourier components"
+  }
+ ],
+ "reading": [
+  {
+   "cite": "Elias M. Stein and Rami Shakarchi, Fourier Analysis: An Introduction (Princeton University Press, 2003).",
+   "note": "The L3 treatment, starting from waves on a string."
+  },
+  {
+   "cite": "3Blue1Brown, But what is a Fourier series? From heat flow to drawing with circles (video, 2019).",
+   "note": "Sine waves as turning wheels, built up visually."
+  }
+ ]
+}

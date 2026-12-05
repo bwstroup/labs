@@ -33,6 +33,7 @@ Code copies Version and Date into each app with `python3 tools/sync_versions.py`
 | Vehicle Lot | `vehicle-lot` | free | v1 | 2026-11-21 |
 | Alphabet Zoo | `alphabet-zoo` | free | v1 | 2026-11-24 |
 | Launchers | `launcher` | free | v3 | 2026-12-02 |
+| Matter and Motion | `matter-and-motion` | free | v1 | 2026-12-05 |
 
 ## Where the starting versions came from (December 2, 2026)
 
