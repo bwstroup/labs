@@ -2,7 +2,7 @@
    1. Every graph model against known values.  2. Every topic card against the card format. */
 const path = require('path'), fs = require('fs');
 const ROOT = path.join(__dirname, '..');
-const { N, MODELS } = require(path.join(ROOT, 'engine/models.js'));
+const { N, MODELS } = require(path.join(ROOT, '../shared/study/models.js'));
 let fails = 0, passes = 0;
 const near = (name, got, want, tol = 1e-6) => {
   if (Math.abs(got - want) <= tol) passes++; else { fails++; console.log(`FAIL ${name}: got ${got}, want ${want}`); }
