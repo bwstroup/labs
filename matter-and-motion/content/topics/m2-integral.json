@@ -1,0 +1,88 @@
+{
+ "id": "m2-integral",
+ "module": "M2",
+ "title": "The integral and the fundamental theorem",
+ "level": "L1",
+ "prereqs": [
+  {
+   "id": "m2-derivative",
+   "label": "The derivative as slope"
+  }
+ ],
+ "interactive": {
+  "tool": "graph",
+  "model": "area",
+  "b": 2,
+  "caption": "Fig. 1 · Drag the dot to move the right edge. The shaded area is under y = x squared.",
+  "eqCaption": "The shaded area, worked out from the fundamental theorem."
+ },
+ "idea": [
+  "The integral adds up the area under a curve.",
+  "The fundamental theorem says that as you push the right edge along, the area grows at a rate equal to the height of the curve at the edge."
+ ],
+ "mechanism": {
+  "text": [
+   "Push the right edge from b to b + h. The new sliver is nearly a rectangle h wide and f(b) tall, so the area grows by about f(b) times h.",
+   "Divide by h and shrink it: the slope of the area, as a function of b, is f(b). So to find an area, find any function whose slope is the curve and take its change. For x squared that function is x cubed over 3."
+  ],
+  "equation": {
+   "html": "<span class=\"int\">∫<span class=\"lims\"><span><i>b</i></span><span><i>a</i></span></span></span><i>f</i>(<i>x</i>) d<i>x</i> = <i>F</i>(<i>b</i>) − <i>F</i>(<i>a</i>),  where <i>F</i>′ = <i>f</i>",
+   "caption": "The area between a and b equals the change in any function whose slope is the curve."
+  },
+  "figure": {
+   "tool": "graph",
+   "model": "area",
+   "b": 3,
+   "caption": "From 0 to 3 the area is 27 divided by 3, which is 9.",
+   "alt": "Area under x squared from 0 to 3"
+  }
+ },
+ "try": {
+  "q": "What is the area under y = x squared from x = 1 to x = 2?",
+  "a": [
+   "Take x cubed over 3 at each end: 8/3 − 1/3 = 7/3, about 2.333.",
+   "Check it in the playground: the area to 2 is 2.667, the area to 1 is 0.333, and the difference is 2.333."
+  ]
+ },
+ "mission": {
+  "task": "Find the area under one arch of the sine curve, from 0 to half a turn. Sketch the arch and shade it.",
+  "solution": [
+   {
+    "t": "We need a function whose slope is sin x. The slope of cos x is −sin x, so the slope of −cos x is sin x."
+   },
+   {
+    "eq": {
+     "html": "<span class=\"int\">∫<span class=\"lims\"><span>π</span><span>0</span></span></span>sin <i>x</i> d<i>x</i> = (−cos π) − (−cos 0) = 1 + 1 = 2",
+     "caption": "The area under one arch of sine is exactly 2."
+    }
+   },
+   {
+    "t": "A sanity check: the arch fits in a box about 3.14 wide and 1 tall, and it fills a little under two thirds of that box."
+   }
+  ]
+ },
+ "threads": [
+  {
+   "id": "p1-work",
+   "label": "Work is the area under force against distance"
+  },
+  {
+   "id": "p2-pv-work",
+   "label": "The work a gas does is the area under pressure against volume"
+  },
+  {
+   "id": "m4-density",
+   "label": "A probability is the area under a density curve"
+  }
+ ],
+ "reading": [
+  {
+   "cite": "Gilbert Strang, Calculus (Wellesley-Cambridge Press, 1991). Free online through MIT OpenCourseWare.",
+   "note": "Chapter 5, on integrals and the fundamental theorem."
+  },
+  {
+   "cite": "Michael Spivak, Calculus, 4th edition (Publish or Perish, 2008).",
+   "note": "The chapter on the fundamental theorem of calculus, for the L3 proof."
+  }
+ ]
+}

@@ -1,0 +1,49 @@
+{
+  "title": "Matter and Motion",
+  "subtitle": "Physical sciences, hands on",
+  "comingText": "Coming in a later stage",
+  "levels": { "L1": "orientation", "L2": "mechanics", "L3": "rigor and frontier" },
+  "about": [
+    "A study app for the physical sciences: mathematics, physics, chemistry, earth science, astronomy and cosmology.",
+    "Each card opens on something to drag. Then comes the idea in two lines, then how it works with the equation boxed beside its graph, a question to try, a Pencil mission, threads to other modules and reading.",
+    "Prerequisite chips are suggestions, never locks. Any module opens from any rung.",
+    "Stage 1 has the M2 Calculus and analysis cards. The other modules arrive in later stages."
+  ],
+  "rungs": [
+    { "id": "math", "name": "Mathematics", "modules": ["M1", "M2", "M3", "M4", "M5"] },
+    { "id": "phys", "name": "Physics", "modules": ["P1", "P2", "P3", "P4", "P5"] },
+    { "id": "chem", "name": "Chemistry", "modules": ["C1", "C2", "C3", "C4"] },
+    { "id": "earth", "name": "Earth science", "modules": ["E1", "E2", "E3", "E4"] },
+    { "id": "astro", "name": "Astronomy and cosmology", "modules": ["A1", "A2", "A3", "A4"] }
+  ],
+  "side": { "id": "cross", "name": "Cross-cutting", "note": "Tools and history that run through every rung.", "modules": ["X1", "X2", "X3"] },
+  "modules": {
+    "M1": { "title": "Discrete and number theory", "start": "L1" },
+    "M2": { "title": "Calculus and analysis", "start": "L1",
+            "intro": "From the turning wheel to the slope of sine, then area, series, waves and best paths.",
+            "cards": ["m2-wheel", "m2-limits", "m2-derivative", "m2-integral", "m2-taylor", "m2-fourier", "m2-variations"] },
+    "M3": { "title": "Linear algebra and differential equations", "start": "L1" },
+    "M4": { "title": "Probability and statistics", "start": "L1" },
+    "M5": { "title": "Geometry, topology and foundations", "start": "L1" },
+    "P1": { "title": "Mechanics and least action", "start": "L2" },
+    "P2": { "title": "Thermodynamics and statistical mechanics", "start": "L3" },
+    "P3": { "title": "Waves, optics and electromagnetism", "start": "L2" },
+    "P4": { "title": "Quantum physics", "start": "L2" },
+    "P5": { "title": "Relativity and the limits of nature", "start": "L2" },
+    "C1": { "title": "Atoms and bonds", "start": "L3" },
+    "C2": { "title": "Energy, equilibrium and rate", "start": "L3" },
+    "C3": { "title": "Solutions, electrochemistry and analytical methods", "start": "L3" },
+    "C4": { "title": "Materials science", "start": "L2" },
+    "E1": { "title": "Geology and plate tectonics", "start": "L1" },
+    "E2": { "title": "Atmosphere and climate", "start": "L1" },
+    "E3": { "title": "Oceans and water", "start": "L1" },
+    "E4": { "title": "Deep time and Earth history", "start": "L1" },
+    "A1": { "title": "Solar system and planets", "start": "L1" },
+    "A2": { "title": "Stars and their lives", "start": "L1" },
+    "A3": { "title": "Galaxies and cosmology", "start": "L1" },
+    "A4": { "title": "Observing and instruments", "start": "L1" },
+    "X1": { "title": "Measurement and units", "start": "L1" },
+    "X2": { "title": "Computational methods", "start": "L1" },
+    "X3": { "title": "History of science", "start": "L1" }
+  }
+}

@@ -3,21 +3,35 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
 <title>Matter and Motion</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
+<link rel="stylesheet" href="engine/engine.css">
 <style>
-body{margin:0;background:#FBF7EE;color:#2E2A26;font-family:"Atkinson Hyperlegible",system-ui,sans-serif;font-size:18px;line-height:1.45}
-@media (prefers-color-scheme:dark){body{background:#1F2428;color:#ECE7DC}a{color:#ECE7DC}}
-main{max-width:36em;margin:0 auto;padding:32px 18px}
-a{display:inline-flex;align-items:center;min-height:48px;padding:0 18px;border:1.5px solid currentColor;color:#2E2A26;text-decoration:none;font-weight:700}
+/* Matter and Motion theme: Option A, Patina and Copper, chosen 2026-12-05.
+   Paper (light) with Slate as the automatic dark mode.
+   These hex values are candidates from look-options.html. When design/tokens.json
+   arrives from the Lab Design Sheet, replace them with the Sheet's values. */
+:root{
+  --paper:#FBF7EE; --mat:#EFE8DA; --card:#FFFDF8; --ink:#2E2A26; --ink-2:#5C5650; --line:#2E2A26; --rule:#D9CFBD;
+  --a1:#2F6B5A; --a1-ink:#FFFDF8; --a2:#A85A28;
+  --body:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root{
+  --paper:#1F2428; --mat:#171B1E; --card:#272D32; --ink:#ECE7DC; --ink-2:#B5AFA5; --line:#8C8579; --rule:#3E464D;
+  --a1:#79BBA5; --a1-ink:#171B1E; --a2:#E39A66;
+}}
 </style>
 </head>
 <body>
-<main>
-<h1>Matter and Motion</h1>
-<p>Stage 1 is being built. First step: choose how it looks.</p>
-<p><a href="look-options.html">Open the look options</a></p>
-</main>
+<main id="view"><p>Loading…</p></main>
+<script>window.MM_APP={config:'content/app.json',topics:'content/topics/',store:'mm'};</script>
+<script src="engine/models.js"></script>
+<script src="engine/graph.js"></script>
+<script src="engine/pad.js"></script>
+<script src="engine/engine.js"></script>
 <!-- app-version: start -->
 <!-- Kept in step with BATON.md. To change it, change BATON.md and run tools/sync_versions.py. -->
 <script>window.APP_VERSION={"app": "Matter and Motion", "version": "v1", "date": "2026-12-05"};</script>

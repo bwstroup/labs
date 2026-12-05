@@ -1,0 +1,88 @@
+{
+ "id": "m2-taylor",
+ "module": "M2",
+ "title": "Taylor series",
+ "level": "L2",
+ "prereqs": [
+  {
+   "id": "m2-derivative",
+   "label": "The derivative as slope"
+  }
+ ],
+ "interactive": {
+  "tool": "graph",
+  "model": "taylor-sin",
+  "terms": 2,
+  "x": 2,
+  "caption": "Fig. 1 · Add terms with the slider. Drag the dot to compare the two curves at any x.",
+  "eqCaption": "The polynomial drawn in copper, with the terms you have added."
+ },
+ "idea": [
+  "Near a point, a smooth curve can be copied by a polynomial whose height, slope, bend and higher rates of change all match there.",
+  "Each term you add makes the copy hold good further out."
+ ],
+ "mechanism": {
+  "text": [
+   "At 0, sine has height 0, slope 1, bend 0, third rate of change −1, and then the pattern repeats.",
+   "Each term of the polynomial fixes one more of these. The factorial under each power undoes the numbers that differentiation brings down, so the match is exact at 0.",
+   "One term is the small-angle rule: for small angles, sin x is close to x."
+  ],
+  "equation": {
+   "html": "sin <i>x</i> = <i>x</i> − <span class=\"fr\"><span><i>x</i><sup>3</sup></span><span>3!</span></span> + <span class=\"fr\"><span><i>x</i><sup>5</sup></span><span>5!</span></span> − <span class=\"fr\"><span><i>x</i><sup>7</sup></span><span>7!</span></span> + ⋯",
+   "caption": "Sine as an endless polynomial. Each extra term matches one more rate of change at 0."
+  },
+  "figure": {
+   "tool": "graph",
+   "model": "taylor-sin",
+   "terms": 4,
+   "x": 0,
+   "caption": "Four terms hug the sine curve across almost a full turn each way.",
+   "alt": "Sine and its four-term Taylor polynomial"
+  }
+ },
+ "try": {
+  "q": "Use two terms to estimate sin 0.5. The true value is 0.4794. How big is the error?",
+  "a": [
+   "0.5 − 0.125/6 = 0.5 − 0.02083 = 0.47917.",
+   "The error is about 0.00026, which is the size of the next term: 0.5 to the fifth, over 120."
+  ]
+ },
+ "mission": {
+  "task": "Find the Taylor series of cos x at 0 by taking the slope of sine's series term by term. Then check it against the rates of change of cos x at 0.",
+  "solution": [
+   {
+    "eq": {
+     "html": "<span class=\"fr\"><span>d</span><span>d<i>x</i></span></span>(<i>x</i> − <span class=\"fr\"><span><i>x</i><sup>3</sup></span><span>3!</span></span> + <span class=\"fr\"><span><i>x</i><sup>5</sup></span><span>5!</span></span> − ⋯) = 1 − <span class=\"fr\"><span><i>x</i><sup>2</sup></span><span>2!</span></span> + <span class=\"fr\"><span><i>x</i><sup>4</sup></span><span>4!</span></span> − ⋯",
+     "caption": "The slope of each term: the power comes down and cancels the top number of the factorial."
+    }
+   },
+   {
+    "t": "Check: at 0, cos x has height 1, slope 0, bend −1, third rate 0, fourth rate 1. The series gives exactly these."
+   }
+  ]
+ },
+ "threads": [
+  {
+   "id": "p1-pendulum",
+   "label": "The small-angle pendulum: sin x is close to x"
+  },
+  {
+   "id": "x2-computing-sine",
+   "label": "How a calculator computes sine"
+  },
+  {
+   "id": "p4-perturbation",
+   "label": "Perturbation series in quantum physics"
+  }
+ ],
+ "reading": [
+  {
+   "cite": "Gilbert Strang, Calculus (Wellesley-Cambridge Press, 1991). Free online through MIT OpenCourseWare.",
+   "note": "Chapter 10, on infinite series."
+  },
+  {
+   "cite": "3Blue1Brown, Essence of calculus (video series, 2017).",
+   "note": "The episode on Taylor series."
+  }
+ ]
+}
