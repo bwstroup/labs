@@ -23,8 +23,7 @@
  "mechanism": {
   "text": [
    "The cutting line (the secant) joins the sine curve at 0 and at h. Its slope is rise over run: sin h divided by h.",
-   "At h = 0 that reads 0 divided by 0, which has no value. But the ratio gets as close to 1 as you like once h is small enough, from either side. That settling value is the limit.",
-   "The careful version, with a tolerance and a matching gap, is the L3 definition. The picture is the same."
+   "At h = 0 that reads 0 divided by 0, which has no value. But the ratio gets as close to 1 as you like once h is small enough, from either side. That settling value is the limit."
   ],
   "equation": {
    "html": "<span class=\"lim\">lim<small><i>h</i> → 0</small></span><span class=\"fr\"><span>sin <i>h</i></span><span><i>h</i></span></span> = 1",
@@ -81,5 +80,10 @@
    "cite": "Gilbert Strang, Calculus (Wellesley-Cambridge Press, 1991). Free online through MIT OpenCourseWare.",
    "note": "Chapter 2, on derivatives, which builds them from limits."
   }
- ]
+ ],
+ "extend": {
+  "text": [
+   "The careful version, with a tolerance and a matching gap, is the L3 definition. The picture is the same."
+  ]
+ }
 }

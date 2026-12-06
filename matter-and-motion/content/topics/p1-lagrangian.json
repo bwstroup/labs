@@ -1,0 +1,100 @@
+{
+ "id": "p1-lagrangian",
+ "module": "P1",
+ "title": "The Lagrangian",
+ "level": "L3",
+ "prereqs": [
+  {
+   "id": "p1-least-action",
+   "label": "The principle of least action"
+  }
+ ],
+ "interactive": {
+  "tool": "graph",
+  "model": "pendulum",
+  "L": 1,
+  "th0": 20,
+  "caption": "Fig. 1 · A pendulum. Drag the bob to set how far it swings, and change the length with the slider.",
+  "eqCaption": "The small-swing period from the Lagrangian, for the length you chose."
+ },
+ "idea": [
+  "Write motion energy minus height energy in whatever coordinate suits the problem; that is the Lagrangian.",
+  "The Euler-Lagrange equation then gives the equation of motion directly, with no forces drawn. For a pendulum the natural coordinate is the angle."
+ ],
+ "mechanism": {
+  "text": [
+   "For a bob on a string of length L, the speed is L times the rate of change of the angle and the height is L times one minus the cosine of the angle. The string's pull never appears, because it does no work."
+  ],
+  "equation": {
+   "tex": "\\begin{gathered}\\mathcal L = \\tfrac12 m L^2\\dot\\theta^2 + m g L\\cos\\theta\\\\\\Rightarrow\\; \\ddot\\theta = -\\frac{g}{L}\\sin\\theta\\end{gathered}",
+   "caption": "The pendulum's Lagrangian, and the equation of motion it gives through Euler-Lagrange."
+  },
+  "figure": {
+   "tool": "graph",
+   "model": "pendulum",
+   "L": 4,
+   "th0": 15,
+   "caption": "Four times the length gives twice the period.",
+   "alt": "A long pendulum at a small swing"
+  }
+ },
+ "try": {
+  "q": "A grandfather clock's pendulum ticks once a second, so a full swing there and back takes 2 s. About how long is it?",
+  "a": [
+   "Period 2 s means 2 pi times the square root of L over g is 2, so L is g over pi squared: 9.81 / 9.87, about 0.994 m. Just under a metre."
+  ]
+ },
+ "mission": {
+  "task": "Starting from the Lagrangian in the box, derive the pendulum equation and the small-swing period. Sketch the bob, the string and the angle.",
+  "solution": [
+   {
+    "eq": {
+     "tex": "\\begin{gathered}\\frac{\\partial\\mathcal L}{\\partial\\dot\\theta} = m L^2\\dot\\theta\\\\\\frac{\\partial\\mathcal L}{\\partial\\theta} = -m g L\\sin\\theta\\end{gathered}",
+     "caption": "The two parts of the Euler-Lagrange equation."
+    }
+   },
+   {
+    "eq": {
+     "tex": "\\begin{gathered}\\frac{d}{dt}\\big(m L^2\\dot\\theta\\big) + m g L\\sin\\theta = 0\\\\\\Rightarrow\\; \\ddot\\theta = -\\frac{g}{L}\\sin\\theta\\end{gathered}",
+     "caption": "Euler-Lagrange: the rate of change of the first equals the second."
+    }
+   },
+   {
+    "eq": {
+     "tex": "\\begin{gathered}\\sin\\theta \\approx \\theta \\;\\Rightarrow\\; \\ddot\\theta = -\\frac{g}{L}\\theta\\\\\\Rightarrow\\; T = 2\\pi\\sqrt{\\frac{L}{g}}\\end{gathered}",
+     "caption": "For small swings, a simple oscillator with this period."
+    }
+   }
+  ]
+ },
+ "threads": [
+  {
+   "id": "m2-taylor",
+   "label": "Small angles: sin x is close to x"
+  },
+  {
+   "id": "p1-oscillators",
+   "label": "Every small wobble is an oscillator"
+  },
+  {
+   "id": "p4-hamiltonian",
+   "label": "From the Lagrangian to the Hamiltonian of quantum physics"
+  }
+ ],
+ "reading": [
+  {
+   "cite": "John R. Taylor, Classical Mechanics (University Science Books, 2005).",
+   "note": "Chapter 7, Lagrange's equations, with many worked systems."
+  },
+  {
+   "cite": "Leonard Susskind and George Hrabovsky, The Theoretical Minimum: What You Need to Know to Start Doing Physics (Basic Books, 2013).",
+   "note": "The Lagrangian and its symmetries, in lecture form."
+  }
+ ],
+ "extend": {
+  "text": [
+   "Put those into the Euler-Lagrange equation and out comes the pendulum equation. For small swings the sine of the angle is close to the angle (the Taylor card), the equation becomes a simple oscillator, and the period depends only on the length.",
+   "For larger swings the true period is longer: about 2% at 30 degrees and 7% at 60."
+  ]
+ }
+}

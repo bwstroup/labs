@@ -1,0 +1,99 @@
+{
+ "id": "p1-noether",
+ "module": "P1",
+ "title": "Conservation and Noether's theorem",
+ "level": "L2",
+ "prereqs": [
+  {
+   "id": "p1-newton",
+   "label": "Newton's laws"
+  }
+ ],
+ "interactive": {
+  "tool": "graph",
+  "model": "energy-swing",
+  "th0": 50,
+  "p": 0.6,
+  "caption": "Fig. 1 · A 1 kg bob on a 1 m string. Drag the bob along its swing. The bars show its two kinds of energy and their total.",
+  "eqCaption": "Motion energy plus height energy, at the point you chose."
+ },
+ "idea": [
+  "As the bob swings, height turns into speed and back again, but the total energy never changes.",
+  "Emmy Noether showed why: every symmetry of the laws gives a quantity that is conserved. Energy is conserved because the laws are the same today as tomorrow."
+ ],
+ "mechanism": {
+  "text": [
+   "Height energy is the weight times the height. Motion energy is half the mass times the speed squared. The string pulls across the motion, so it does no work; only gravity does, and it moves energy between the two bars."
+  ],
+  "equation": {
+   "tex": "\\tfrac12 m v^2 + m g h = E = \\text{constant}",
+   "caption": "Motion energy plus height energy stays the same at every point of the swing."
+  },
+  "figure": {
+   "tool": "graph",
+   "model": "energy-swing",
+   "th0": 50,
+   "p": 0,
+   "caption": "At the bottom all the energy is motion energy: the bob is at its fastest.",
+   "alt": "Bob at the bottom of its swing with the speed bar full"
+  }
+ },
+ "try": {
+  "q": "Released from 1 m above its lowest point, how fast is the bob going at the bottom? Does the length of the string matter?",
+  "a": [
+   "All the height energy becomes motion energy: half v squared equals 9.81 times 1, so v is the square root of 19.62, about 4.43 m/s.",
+   "The string length does not matter, only the height dropped. Neither does the mass: it cancels from both sides."
+  ]
+ },
+ "mission": {
+  "task": "Show from Newton's second law that, for a ball moving straight up or down under gravity, motion energy plus height energy cannot change. Then draw the two bars at the top and the middle of a throw.",
+  "solution": [
+   {
+    "eq": {
+     "tex": "\\begin{gathered}\\frac{d}{dt}\\Big(\\tfrac12 m v^2 + m g h\\Big)\\\\= m v \\frac{dv}{dt} + m g \\frac{dh}{dt}\\end{gathered}",
+     "caption": "Take the rate of change of the total, using the chain rule."
+    }
+   },
+   {
+    "eq": {
+     "tex": "\\begin{gathered}\\frac{dh}{dt} = v,\\quad m\\frac{dv}{dt} = -m g\\\\\\Rightarrow\\; m v(-g) + m g v = 0\\end{gathered}",
+     "caption": "Newton's law for falling, put in."
+    }
+   },
+   {
+    "t": "The rate of change is zero, so the total is constant. At the top: all height bar, no motion bar. Halfway up: the two bars are equal."
+   }
+  ]
+ },
+ "threads": [
+  {
+   "id": "p1-least-action",
+   "label": "The action that Noether's symmetries act on"
+  },
+  {
+   "id": "p2-first-law",
+   "label": "The first law of thermodynamics"
+  },
+  {
+   "id": "x3-noether",
+   "label": "Emmy Noether and the Göttingen school"
+  }
+ ],
+ "reading": [
+  {
+   "cite": "Richard Feynman, The Feynman Lectures on Physics, Volume I, chapter 4: Conservation of Energy.",
+   "url": "https://www.feynmanlectures.caltech.edu/I_04.html",
+   "note": "Free to read online."
+  },
+  {
+   "cite": "Dwight E. Neuenschwander, Emmy Noether's Wonderful Theorem (Johns Hopkins University Press, 2011).",
+   "note": "The theorem built up slowly, with the history."
+  }
+ ],
+ "extend": {
+  "text": [
+   "Noether's theorem (1918) links three symmetries to three conserved quantities. Laws that do not change with time conserve energy. Laws that are the same everywhere conserve momentum. Laws that do not care which way you face conserve angular momentum.",
+   "The theorem works inside the least-action picture of the next two cards: a small shift that leaves the action unchanged gives a quantity that stays constant along the real motion."
+  ]
+ }
+}

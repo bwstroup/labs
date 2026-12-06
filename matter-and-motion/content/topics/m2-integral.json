@@ -22,8 +22,7 @@
  ],
  "mechanism": {
   "text": [
-   "Push the right edge from b to b + h. The new sliver is nearly a rectangle h wide and f(b) tall, so the area grows by about f(b) times h.",
-   "Divide by h and shrink it: the slope of the area, as a function of b, is f(b). So to find an area, find any function whose slope is the curve and take its change. For x squared that function is x cubed over 3."
+   "Push the right edge from b to b + h. The new sliver is nearly a rectangle h wide and f(b) tall, so the area grows by about f(b) times h."
   ],
   "equation": {
    "html": "<span class=\"int\">∫<span class=\"lims\"><span><i>b</i></span><span><i>a</i></span></span></span><i>f</i>(<i>x</i>) d<i>x</i> = <i>F</i>(<i>b</i>) − <i>F</i>(<i>a</i>),  where <i>F</i>′ = <i>f</i>",
@@ -84,5 +83,10 @@
    "cite": "Michael Spivak, Calculus, 4th edition (Publish or Perish, 2008).",
    "note": "The chapter on the fundamental theorem of calculus, for the L3 proof."
   }
- ]
+ ],
+ "extend": {
+  "text": [
+   "Divide by h and shrink it: the slope of the area, as a function of b, is f(b). So to find an area, find any function whose slope is the curve and take its change. For x squared that function is x cubed over 3."
+  ]
+ }
 }

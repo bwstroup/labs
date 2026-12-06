@@ -1,0 +1,94 @@
+{
+ "id": "p1-orbits",
+ "module": "P1",
+ "title": "Orbits",
+ "level": "L2",
+ "prereqs": [
+  {
+   "id": "p1-newton",
+   "label": "Newton's laws"
+  },
+  {
+   "id": "m2-wheel",
+   "label": "The turning-wheel sine"
+  }
+ ],
+ "interactive": {
+  "tool": "graph",
+  "model": "orbit",
+  "v": 29.8,
+  "caption": "Fig. 1 · A planet launched sideways at 1 AU from the Sun (copper). The path is worked out step by step from Newton's gravity.",
+  "eqCaption": "The speeds for a circle and for escape at 1 AU."
+ },
+ "idea": [
+  "An orbit is falling sideways fast enough to keep missing. Launch at just the right speed and the path is a circle.",
+  "Go faster and the path stretches into an ellipse; at about 1.41 times circle speed the planet escapes for good."
+ ],
+ "mechanism": {
+  "text": [
+   "The Sun's pull falls off as one over the distance squared. For a circle, that pull must supply exactly the inward acceleration of circular motion, speed squared over radius. Setting the two equal gives the circle speed."
+  ],
+  "equation": {
+   "tex": "\\begin{gathered}\\frac{GMm}{r^2} = \\frac{m v^2}{r}\\\\\\Rightarrow\\; v = \\sqrt{\\frac{GM}{r}}\\end{gathered}",
+   "caption": "Gravity supplies exactly the inward pull a circle needs, which fixes the speed."
+  },
+  "figure": {
+   "tool": "graph",
+   "model": "orbit",
+   "v": 35,
+   "caption": "At 35 km/s the orbit is an ellipse reaching about 2.2 AU, past Mars.",
+   "alt": "An elliptical orbit launched at 35 km/s"
+  }
+ },
+ "try": {
+  "q": "Mars orbits at about 1.52 AU. Using Kepler's third law, how long is a Martian year?",
+  "a": [
+   "Years squared equals AU cubed: 1.52 cubed is 3.51, and its square root is 1.87. A Martian year is about 1.87 Earth years, close to the measured 1.88."
+  ]
+ },
+ "mission": {
+  "task": "Derive the escape speed at distance r from a mass M by setting the total energy to zero. Then sketch the circle, an ellipse and an escape path from the same starting point.",
+  "solution": [
+   {
+    "eq": {
+     "tex": "\\begin{gathered}\\tfrac12 m v^2 - \\frac{GMm}{r} = 0\\\\\\Rightarrow\\; v_{\\text{esc}} = \\sqrt{\\frac{2GM}{r}}\\\\ = \\sqrt2\\,v_{\\text{circle}}\\end{gathered}",
+     "caption": "Just enough motion energy to climb out to infinity and arrive with zero speed."
+    }
+   },
+   {
+    "t": "At 1 AU: 29.8 times 1.414 is 42.1 km/s. Sketch: all three paths start at the same point heading the same way; the faster the launch, the further the far end swings out, until the escape path never closes."
+   }
+  ]
+ },
+ "threads": [
+  {
+   "id": "m2-wheel",
+   "label": "The circle as a turning wheel"
+  },
+  {
+   "id": "a1-kepler",
+   "label": "Kepler's laws and the planets"
+  },
+  {
+   "id": "x2-step-by-step",
+   "label": "Solving motion step by step on a computer"
+  }
+ ],
+ "reading": [
+  {
+   "cite": "Richard Feynman, The Feynman Lectures on Physics, Volume I, chapter 7: The Theory of Gravitation.",
+   "url": "https://www.feynmanlectures.caltech.edu/I_07.html",
+   "note": "Free to read online."
+  },
+  {
+   "cite": "John R. Taylor, Classical Mechanics (University Science Books, 2005).",
+   "note": "Chapter 8, two-body central-force problems: the full ellipse."
+  }
+ ],
+ "extend": {
+  "text": [
+   "At 1 AU that is 29.8 km/s: the Earth's speed. Escape needs the motion energy to beat the gravitational energy, which takes the square root of 2 times as much speed, 42.1 km/s.",
+   "In between, the paths are ellipses with the Sun at one focus, and Kepler's third law holds: the time for one lap, in years, squared, equals the average distance, in AU, cubed."
+  ]
+ }
+}

@@ -24,8 +24,7 @@
  "mechanism": {
   "text": [
    "At 0, sine has height 0, slope 1, bend 0, third rate of change −1, and then the pattern repeats.",
-   "Each term of the polynomial fixes one more of these. The factorial under each power undoes the numbers that differentiation brings down, so the match is exact at 0.",
-   "One term is the small-angle rule: for small angles, sin x is close to x."
+   "Each term of the polynomial fixes one more of these. The factorial under each power undoes the numbers that differentiation brings down, so the match is exact at 0."
   ],
   "equation": {
    "html": "sin <i>x</i> = <i>x</i> − <span class=\"fr\"><span><i>x</i><sup>3</sup></span><span>3!</span></span> + <span class=\"fr\"><span><i>x</i><sup>5</sup></span><span>5!</span></span> − <span class=\"fr\"><span><i>x</i><sup>7</sup></span><span>7!</span></span> + ⋯",
@@ -63,7 +62,7 @@
  },
  "threads": [
   {
-   "id": "p1-pendulum",
+   "id": "p1-lagrangian",
    "label": "The small-angle pendulum: sin x is close to x"
   },
   {
@@ -84,5 +83,10 @@
    "cite": "3Blue1Brown, Essence of calculus (video series, 2017).",
    "note": "The episode on Taylor series."
   }
- ]
+ ],
+ "extend": {
+  "text": [
+   "One term is the small-angle rule: for small angles, sin x is close to x."
+  ]
+ }
 }

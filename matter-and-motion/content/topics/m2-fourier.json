@@ -26,9 +26,7 @@
  ],
  "mechanism": {
   "text": [
-   "To find a wave's size, multiply the shape by that wave and average over one period. Every other wave averages out to zero, so only its own size survives.",
-   "For the square wave only the odd frequencies survive, and their sizes shrink as one over the frequency. Beside each jump the sum overshoots by about 9 percent of the jump, however many waves you add: the Gibbs effect.",
-   "For a shape that never repeats, let the period grow without limit. The whole-number frequencies crowd into a continuous spread, and the list of sizes becomes a function of frequency: the Fourier transform."
+   "To find a wave's size, multiply the shape by that wave and average over one period. Every other wave averages out to zero, so only its own size survives."
   ],
   "equation": {
    "html": "<i>f</i>(<i>x</i>) = <span class=\"fr\"><span>4</span><span>π</span></span><span class=\"sum\"><small>∞</small><b>Σ</b><small><i>k</i>=1</small></span><span class=\"fr\"><span>sin (2<i>k</i> − 1)<i>x</i></span><span>2<i>k</i> − 1</span></span>",
@@ -96,5 +94,11 @@
    "cite": "3Blue1Brown, But what is a Fourier series? From heat flow to drawing with circles (video, 2019).",
    "note": "Sine waves as turning wheels, built up visually."
   }
- ]
+ ],
+ "extend": {
+  "text": [
+   "For the square wave only the odd frequencies survive, and their sizes shrink as one over the frequency. Beside each jump the sum overshoots by about 9 percent of the jump, however many waves you add: the Gibbs effect.",
+   "For a shape that never repeats, let the period grow without limit. The whole-number frequencies crowd into a continuous spread, and the list of sizes becomes a function of frequency: the Fourier transform."
+  ]
+ }
 }
