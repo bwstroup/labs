@@ -26,9 +26,7 @@
  ],
  "mechanism": {
   "text": [
-   "Write the total as an integral along the curve. For length, the piece added at each step is the square root of one plus the slope squared.",
-   "At the best curve, any small bend changes the total by nothing to first order, just as the slope is zero at the bottom of a valley. Working that condition through gives the Euler–Lagrange equation.",
-   "For length, the piece depends only on the slope, so the equation says the slope never changes: the best path is a straight line. Bend it by an amount and the length grows by roughly that amount squared."
+   "Write the total as an integral along the curve. For length, the piece added at each step is the square root of one plus the slope squared."
   ],
   "equation": {
    "html": "<span class=\"fr\"><span>∂<i>F</i></span><span>∂<i>y</i></span></span> − <span class=\"fr\"><span>d</span><span>d<i>x</i></span></span><span class=\"fr\"><span>∂<i>F</i></span><span>∂<i>y</i>′</span></span> = 0",
@@ -96,5 +94,11 @@
    "cite": "I. M. Gelfand and S. V. Fomin, Calculus of Variations (Prentice-Hall, 1963; Dover reprint, 2000).",
    "note": "The standard short L3 text."
   }
- ]
+ ],
+ "extend": {
+  "text": [
+   "At the best curve, any small bend changes the total by nothing to first order, just as the slope is zero at the bottom of a valley. Working that condition through gives the Euler–Lagrange equation.",
+   "For length, the piece depends only on the slope, so the equation says the slope never changes: the best path is a straight line. Bend it by an amount and the length grows by roughly that amount squared."
+  ]
+ }
 }

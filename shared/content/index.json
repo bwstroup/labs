@@ -262,7 +262,79 @@
    "title": "The turning-wheel sine",
    "level": "L1",
    "app": "Matter and Motion"
+  },
+  "matter-and-motion/P1/p1-lagrangian": {
+   "file": "matter-and-motion/content/topics/p1-lagrangian.json",
+   "title": "The Lagrangian",
+   "level": "L3",
+   "app": "Matter and Motion"
+  },
+  "matter-and-motion/P1/p1-least-action": {
+   "file": "matter-and-motion/content/topics/p1-least-action.json",
+   "title": "The principle of least action",
+   "level": "L2",
+   "app": "Matter and Motion"
+  },
+  "matter-and-motion/P1/p1-newton": {
+   "file": "matter-and-motion/content/topics/p1-newton.json",
+   "title": "Newton's laws",
+   "level": "L2",
+   "app": "Matter and Motion"
+  },
+  "matter-and-motion/P1/p1-noether": {
+   "file": "matter-and-motion/content/topics/p1-noether.json",
+   "title": "Conservation and Noether's theorem",
+   "level": "L2",
+   "app": "Matter and Motion"
+  },
+  "matter-and-motion/P1/p1-orbits": {
+   "file": "matter-and-motion/content/topics/p1-orbits.json",
+   "title": "Orbits",
+   "level": "L2",
+   "app": "Matter and Motion"
+  },
+  "matter-and-motion/P1/p1-oscillators": {
+   "file": "matter-and-motion/content/topics/p1-oscillators.json",
+   "title": "Oscillators and resonance",
+   "level": "L2",
+   "app": "Matter and Motion"
   }
  },
- "outside": {}
+ "outside": {
+  "math-lab/MATH/disc": {
+   "url": "https://claude.ai/artifact/VCiTsepR5vmtgXfv3aNVz8",
+   "title": "Discrete math and number theory",
+   "app": "Math Lab"
+  },
+  "math-lab/MATH/geo": {
+   "url": "https://claude.ai/artifact/VCiTsepR5vmtgXfv3aNVz8",
+   "title": "Geometry",
+   "app": "Math Lab"
+  },
+  "math-lab/MATH/lin": {
+   "url": "https://claude.ai/artifact/VCiTsepR5vmtgXfv3aNVz8",
+   "title": "Linear algebra",
+   "app": "Math Lab"
+  },
+  "math-lab/MATH/prob": {
+   "url": "https://claude.ai/artifact/VCiTsepR5vmtgXfv3aNVz8",
+   "title": "Probability and statistics",
+   "app": "Math Lab"
+  },
+  "math-lab/MATH/sets": {
+   "url": "https://claude.ai/artifact/VCiTsepR5vmtgXfv3aNVz8",
+   "title": "Sets and foundations",
+   "app": "Math Lab"
+  },
+  "math-lab/MATH/spine": {
+   "url": "https://claude.ai/artifact/VCiTsepR5vmtgXfv3aNVz8",
+   "title": "Foundations Walk",
+   "app": "Math Lab"
+  },
+  "math-lab/MATH/top": {
+   "url": "https://claude.ai/artifact/VCiTsepR5vmtgXfv3aNVz8",
+   "title": "Topology",
+   "app": "Math Lab"
+  }
+ }
 }

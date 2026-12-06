@@ -61,8 +61,8 @@
  },
  "threads": [
   {
-   "id": "p1-circular-motion",
-   "label": "Circular motion and angular speed"
+   "id": "p1-orbits",
+   "label": "Orbits: circular motion under gravity"
   },
   {
    "id": "p3-waves",

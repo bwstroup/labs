@@ -1,0 +1,35 @@
+{
+ "app": "matter-and-motion",
+ "engine": "v1",
+ "layout": "steps",
+ "look": {
+  "accent1": "patina",
+  "accent2": "copper",
+  "titleFont": {
+   "family": "\"Atkinson Hyperlegible\", system-ui, sans-serif"
+  }
+ },
+ "blocks": [
+  "interactive",
+  "idea",
+  "mechanism",
+  "extend",
+  "try",
+  "mission",
+  "threads",
+  "reading"
+ ],
+ "blockNames": {
+  "interactive": "Play",
+  "idea": "Idea",
+  "mechanism": "How it works",
+  "try": "Try it",
+  "mission": "Pencil",
+  "threads": "Threads",
+  "reading": "Reading",
+  "extend": "Further"
+ },
+ "scripts": [
+  "models.js"
+ ]
+}

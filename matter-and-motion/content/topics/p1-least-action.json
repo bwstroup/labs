@@ -1,0 +1,100 @@
+{
+ "id": "p1-least-action",
+ "module": "P1",
+ "title": "The principle of least action",
+ "level": "L2",
+ "prereqs": [
+  {
+   "id": "m2-variations",
+   "label": "Calculus of variations"
+  },
+  {
+   "id": "p1-noether",
+   "label": "Conservation"
+  }
+ ],
+ "interactive": {
+  "tool": "graph",
+  "model": "action-paths",
+  "a": 1.5,
+  "caption": "Fig. 1 · A ball thrown up and caught 2 s later. Drag the middle of the path up or down to make a different path between the same two moments.",
+  "eqCaption": "The action of the path you made: motion energy minus height energy, added up over the flight."
+ },
+ "idea": [
+  "Of all the paths a ball could take between a throw and a catch, it takes the one with the least action.",
+  "Action adds up motion energy minus height energy over the trip. Bend the path either way and the action only grows."
+ ],
+ "mechanism": {
+  "text": [
+   "Pick a start, an end and the times of both. Every possible path between them has a number, its action. The real path is the one where a small bend changes the action by nothing to first order, like the bottom of a valley."
+  ],
+  "equation": {
+   "tex": "\\begin{gathered}S = \\int_{t_1}^{t_2} \\big(K - V\\big)\\,dt\\\\\\delta S = 0\\end{gathered}",
+   "caption": "The action adds motion energy minus height energy over time; the real path does not change it to first order."
+  },
+  "figure": {
+   "tool": "graph",
+   "model": "action-paths",
+   "a": 0,
+   "caption": "With no bend, your path is the ball's path, and the extra action is zero.",
+   "alt": "The true parabolic path of the ball"
+  }
+ },
+ "try": {
+  "q": "Bend the path up by 1 m, then down by 1 m. Why is the extra action the same both ways?",
+  "a": [
+   "Because there is no first-order change. The extra action grows as the bend squared (here half of pi squared over 4, about 1.23 J·s for 1 m), and a square does not care about the sign."
+  ]
+ },
+ "mission": {
+  "task": "For a ball moving up and down, with motion energy half m v squared and height energy m g y, show that a small bend changes the action only to second order when the path obeys Newton's law.",
+  "solution": [
+   {
+    "eq": {
+     "tex": "\\begin{gathered}\\delta S = \\int m\\,\\dot y\\,\\delta\\dot y\\,dt\\\\- \\int m g\\,\\delta y\\,dt\\end{gathered}",
+     "caption": "First-order change in the action from a bend delta y that is zero at both ends."
+    }
+   },
+   {
+    "eq": {
+     "tex": "\\begin{gathered}= \\Big[m\\dot y\\,\\delta y\\Big]_{t_1}^{t_2}\\\\- \\int \\big(m\\ddot y + m g\\big)\\,\\delta y\\,dt\\end{gathered}",
+     "caption": "Integrate the first term by parts. The end term is zero because the bend is zero at the ends."
+    }
+   },
+   {
+    "t": "For this to vanish for every bend, the bracket must be zero at every moment: m times the acceleration equals minus m g. That is Newton's law for a falling ball."
+   }
+  ]
+ },
+ "threads": [
+  {
+   "id": "m2-variations",
+   "label": "Calculus of variations: the mathematics"
+  },
+  {
+   "id": "p3-fermat",
+   "label": "Fermat's least time for light"
+  },
+  {
+   "id": "p4-path-integral",
+   "label": "Feynman's sum over paths in quantum physics"
+  }
+ ],
+ "reading": [
+  {
+   "cite": "Richard Feynman, The Feynman Lectures on Physics, Volume II, chapter 19: The Principle of Least Action.",
+   "url": "https://www.feynmanlectures.caltech.edu/II_19.html",
+   "note": "Free to read online."
+  },
+  {
+   "cite": "Leonard Susskind and George Hrabovsky, The Theoretical Minimum: What You Need to Know to Start Doing Physics (Basic Books, 2013).",
+   "note": "Least action and Lagrangians from the start, compactly."
+  }
+ ],
+ "extend": {
+  "text": [
+   "This is the calculus of variations from the M2 card, with motion energy minus height energy as the piece added up. Working the condition through gives exactly Newton's second law, so the two pictures agree.",
+   "Strictly the action is stationary, not always least; for short trips like this one it is a true minimum."
+  ]
+ }
+}

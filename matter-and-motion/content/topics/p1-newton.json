@@ -1,0 +1,104 @@
+{
+ "id": "p1-newton",
+ "module": "P1",
+ "title": "Newton's laws",
+ "level": "L2",
+ "prereqs": [
+  {
+   "id": "m2-derivative",
+   "label": "The derivative as slope"
+  }
+ ],
+ "interactive": {
+  "tool": "graph",
+  "model": "projectile",
+  "v": 20,
+  "ang": 50,
+  "f": 0.3,
+  "caption": "Fig. 1 · Drag along the flight. Green arrow: sideways speed. Copper: upward speed.",
+  "eqCaption": "Where the ball lands."
+ },
+ "idea": [
+  "A force changes motion; it does not keep it going. With no force, speed and direction stay as they are.",
+  "Gravity pulls straight down, so a thrown ball keeps its sideways speed and loses upward speed at a steady rate."
+ ],
+ "mechanism": {
+  "text": [
+   "The second law says the rate of change of velocity, the acceleration, equals the force divided by the mass. Velocity is the slope of position against time, so acceleration is the slope of that slope."
+  ],
+  "equation": {
+   "tex": "\\vec F = m\\,\\vec a = m\\,\\frac{d^2\\vec x}{dt^2}",
+   "caption": "Force equals mass times acceleration: the second rate of change of position."
+  },
+  "figure": {
+   "tool": "graph",
+   "model": "projectile",
+   "v": 20,
+   "ang": 45,
+   "f": 0.5,
+   "caption": "At 45 degrees the ball goes furthest. At the top, the upward speed is zero; the sideways speed is unchanged.",
+   "alt": "Projectile path at 45 degrees with the ball at the top"
+  }
+ },
+ "try": {
+  "q": "Thrown at 20 m/s, which angle lands furthest, and does a heavier ball land further?",
+  "a": [
+   "45 degrees: the range depends on the sine of twice the angle, which is largest at 90 degrees, so at a launch of 45. It lands 40.8 m away.",
+   "Mass makes no difference. Weight grows with mass, and so does the resistance to speeding up; they cancel. (Air drag, left out here, does favour the heavier ball.)"
+  ]
+ },
+ "mission": {
+  "task": "Derive the range of a ball thrown at speed v and angle a over flat ground, ignoring air. Sketch the path and the two speeds at the start, the top and the landing.",
+  "solution": [
+   {
+    "t": "Split the launch speed into sideways v cos a and upward v sin a."
+   },
+   {
+    "eq": {
+     "tex": "\\begin{gathered}y(t) = v\\sin a\\; t - \\tfrac12 g t^2 = 0\\\\\\Rightarrow\\; t = \\frac{2v\\sin a}{g}\\end{gathered}",
+     "caption": "Height returns to zero after this flight time."
+    }
+   },
+   {
+    "eq": {
+     "tex": "\\begin{gathered}R = v\\cos a \\cdot \\frac{2v\\sin a}{g}\\\\= \\frac{v^2\\sin 2a}{g}\\end{gathered}",
+     "caption": "Sideways speed times flight time; the double-angle rule tidies it."
+    }
+   },
+   {
+    "t": "Sketch: the sideways arrow is the same length at all three points. The upward arrow points up at the start, is zero at the top, and points down at the landing with the same length as at the start."
+   }
+  ]
+ },
+ "threads": [
+  {
+   "id": "m2-derivative",
+   "label": "Velocity is the slope of position"
+  },
+  {
+   "id": "p1-noether",
+   "label": "What stays the same while things move"
+  },
+  {
+   "id": "x1-units",
+   "label": "Newtons, kilograms and metres per second squared"
+  }
+ ],
+ "reading": [
+  {
+   "cite": "Richard Feynman, The Feynman Lectures on Physics, Volume I, chapter 9: Newton's Laws of Dynamics.",
+   "url": "https://www.feynmanlectures.caltech.edu/I_09.html",
+   "note": "Free to read online."
+  },
+  {
+   "cite": "Daniel Kleppner and Robert Kolenkow, An Introduction to Mechanics, 2nd edition (Cambridge University Press, 2014).",
+   "note": "The standard careful first course, with hard problems."
+  }
+ ],
+ "extend": {
+  "text": [
+   "Near the ground the only force on the ball is its weight, the mass times 9.81. Divide by the mass and every ball, heavy or light, loses 9.81 m/s of upward speed each second. Sideways there is no force, so nothing changes.",
+   "Put the two motions together and the path is a parabola. The first law (no force, no change) and the third (forces come in equal and opposite pairs) complete the set."
+  ]
+ }
+}

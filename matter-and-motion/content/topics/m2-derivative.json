@@ -31,8 +31,7 @@
  ],
  "mechanism": {
   "text": [
-   "Take the cutting line from x to x + h and shrink h, as on the Limits card.",
-   "For sine, the angle-sum rule splits the cutting slope into two parts: cos x times (sin h)/h, minus sin x times (1 − cos h)/h. As h shrinks, the first ratio goes to 1 and the second to 0. What is left is cos x."
+   "Shrink the cutting line from x to x + h, as on the Limits card. For sine, the limit works out to cosine; Further shows the steps."
   ],
   "equation": {
    "html": "<span class=\"fr\"><span>d</span><span>d<i>x</i></span></span> sin <i>x</i> = cos <i>x</i>",
@@ -82,7 +81,7 @@
  },
  "threads": [
   {
-   "id": "p1-velocity",
+   "id": "p1-newton",
    "label": "Velocity is the slope of position against time"
   },
   {
@@ -103,5 +102,10 @@
    "cite": "3Blue1Brown, Essence of calculus (video series, 2017).",
    "note": "The episode on derivative formulas through geometry."
   }
- ]
+ ],
+ "extend": {
+  "text": [
+   "For sine, the angle-sum rule splits the cutting slope into two parts: cos x times (sin h)/h, minus sin x times (1 − cos h)/h. As h shrinks, the first ratio goes to 1 and the second to 0. What is left is cos x."
+  ]
+ }
 }

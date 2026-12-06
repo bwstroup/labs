@@ -1,0 +1,104 @@
+{
+ "id": "p1-oscillators",
+ "module": "P1",
+ "title": "Oscillators and resonance",
+ "level": "L2",
+ "prereqs": [
+  {
+   "id": "p1-lagrangian",
+   "label": "The Lagrangian"
+  },
+  {
+   "id": "m2-wheel",
+   "label": "The turning-wheel sine"
+  }
+ ],
+ "interactive": {
+  "tool": "graph",
+  "model": "resonance",
+  "f": 0.8,
+  "g": 0.6,
+  "caption": "Fig. 1 · A 1 kg mass on a spring, pushed back and forth. Drag the dot along the curve to change how often you push.",
+  "eqCaption": "How much bigger the swing is than the stretch from a steady push."
+ },
+ "idea": [
+  "A spring and a mass swing at their own rate, set by stiffness and mass alone.",
+  "Push in step with that rate and each push adds to the last: the swing grows until damping takes away as much as you put in."
+ ],
+ "mechanism": {
+  "text": [
+   "The spring pulls back in proportion to the stretch, so the acceleration is proportional to minus the position. The solution is a sine wave: the turning wheel again, seen side on."
+  ],
+  "equation": {
+   "tex": "m\\ddot x = -k x \\;\\Rightarrow\\; T = 2\\pi\\sqrt{\\frac{m}{k}}",
+   "caption": "The spring's pull gives an oscillation whose period depends only on mass and stiffness."
+  },
+  "figure": {
+   "tool": "graph",
+   "model": "resonance",
+   "f": 1,
+   "g": 0.4,
+   "caption": "Light damping: pushing at 1 Hz makes the swing about 16 times the steady stretch.",
+   "alt": "A tall narrow resonance peak at 1 Hz"
+  }
+ },
+ "try": {
+  "q": "With this 1 kg mass and a spring of 4 pi squared N/m, what is the period? What happens to it with a 4 kg mass?",
+  "a": [
+   "2 pi times the square root of 1 over 4 pi squared is exactly 1 s.",
+   "Four times the mass gives twice the period, 2 s: the period goes as the square root of the mass."
+  ]
+ },
+ "mission": {
+  "task": "Show that x = A cos(w t) solves m x'' = -k x, and find w. Then sketch the swing size against push rate for light and for heavy damping.",
+  "solution": [
+   {
+    "eq": {
+     "tex": "\\begin{gathered}x = A\\cos\\omega t\\\\\\Rightarrow\\; \\ddot x = -\\omega^2 A\\cos\\omega t\\\\ = -\\omega^2 x\\end{gathered}",
+     "caption": "Two slopes of cosine bring down minus omega squared (the derivative card)."
+    }
+   },
+   {
+    "eq": {
+     "tex": "\\begin{gathered}m(-\\omega^2 x) = -k x\\\\\\Rightarrow\\; \\omega = \\sqrt{k/m}\\end{gathered}",
+     "caption": "Matching the two sides fixes the rate."
+    }
+   },
+   {
+    "t": "Sketch: both curves start at 1 for slow pushes and fall towards 0 for fast ones. Light damping has a tall, narrow peak at the natural rate; heavy damping a low, broad one."
+   }
+  ]
+ },
+ "threads": [
+  {
+   "id": "m2-fourier",
+   "label": "Sums of sine waves"
+  },
+  {
+   "id": "p3-waves",
+   "label": "A wave is a row of coupled oscillators"
+  },
+  {
+   "id": "c3-ir-spectroscopy",
+   "label": "Molecular bonds as springs in infrared spectra"
+  }
+ ],
+ "reading": [
+  {
+   "cite": "Richard Feynman, The Feynman Lectures on Physics, Volume I, chapter 21: The Harmonic Oscillator.",
+   "url": "https://www.feynmanlectures.caltech.edu/I_21.html",
+   "note": "Free to read online."
+  },
+  {
+   "cite": "Richard Feynman, The Feynman Lectures on Physics, Volume I, chapter 23: Resonance.",
+   "url": "https://www.feynmanlectures.caltech.edu/I_23.html",
+   "note": "Free to read online."
+  }
+ ],
+ "extend": {
+  "text": [
+   "Here the mass is 1 kg and the stiffness is 4 pi squared newtons per metre, which makes the natural rate exactly 1 swing per second.",
+   "Push at another rate and the spring fights you part of the time. Push at its own rate and the swing is larger than a steady push by the natural rate divided by the damping. Light damping gives a tall, narrow peak."
+  ]
+ }
+}

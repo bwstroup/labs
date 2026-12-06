@@ -9,32 +9,21 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
 <link rel="stylesheet" href="../shared/engine/v1/engine.css">
-<style>
-/* Matter and Motion theme: Option A, Patina and Copper, chosen 2026-12-05.
-   Paper (light) with Slate as the automatic dark mode.
-   These hex values are candidates from look-options.html. When design/tokens.json
-   arrives from the Lab Design Sheet, replace them with the Sheet's values. */
-:root{
-  --paper:#FBF7EE; --mat:#EFE8DA; --card:#FFFDF8; --ink:#2E2A26; --ink-2:#5C5650; --line:#2E2A26; --rule:#D9CFBD;
-  --a1:#2F6B5A; --a1-ink:#FFFDF8; --a2:#A85A28;
-  --body:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;
-}
-@media (prefers-color-scheme:dark){:root{
-  --paper:#1F2428; --mat:#171B1E; --card:#272D32; --ink:#ECE7DC; --ink-2:#B5AFA5; --line:#8C8579; --rule:#3E464D;
-  --a1:#79BBA5; --a1-ink:#171B1E; --a2:#E39A66;
-}}
-</style>
+<link rel="stylesheet" href="../shared/engine/v1/tokens.css">
+<link rel="stylesheet" href="../shared/engine/v1/theme.css">
+<!-- Look: Option A, Patina and Copper (chosen 2026-12-05). Colours come from design/tokens.json through settings.json. -->
 </head>
 <body>
 <main id="view"><p>Loading…</p></main>
-<script>window.MM_APP={config:'content/app.json',topics:'content/topics/',store:'mm'};</script>
+<script>window.MM_APP={settings:'settings.json'};</script>
 <script src="../shared/engine/v1/models.js"></script>
 <script src="../shared/engine/v1/graph.js"></script>
 <script src="../shared/engine/v1/pad.js"></script>
+<script src="../shared/engine/v1/tex.js"></script>
 <script src="../shared/engine/v1/engine.js"></script>
 <!-- app-version: start -->
 <!-- Kept in step with BATON.md. To change it, change BATON.md and run tools/sync_versions.py. -->
-<script>window.APP_VERSION={"app": "Matter and Motion", "version": "v3", "date": "2026-12-06"};</script>
+<script>window.APP_VERSION={"app": "Matter and Motion", "version": "v4", "date": "2026-12-06"};</script>
 <!-- app-version: end -->
 </body>
 </html>
