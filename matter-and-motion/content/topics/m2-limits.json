@@ -1,0 +1,85 @@
+{
+ "id": "m2-limits",
+ "module": "M2",
+ "title": "Limits",
+ "level": "L1",
+ "prereqs": [
+  {
+   "id": "m2-wheel",
+   "label": "The turning-wheel sine"
+  }
+ ],
+ "interactive": {
+  "tool": "graph",
+  "model": "secant-limit",
+  "h": 1.0,
+  "caption": "Fig. 1 · Drag the dot toward 0, or use the slider. The green line cuts the curve at 0 and at h.",
+  "eqCaption": "The slope of the cutting line, rise over run."
+ },
+ "idea": [
+  "A limit is the value a quantity settles on as you shrink a gap, even when the gap itself cannot be zero.",
+  "Shrink the gap here and the slope of the cutting line settles on 1, the slope of the faint diagonal."
+ ],
+ "mechanism": {
+  "text": [
+   "The cutting line (the secant) joins the sine curve at 0 and at h. Its slope is rise over run: sin h divided by h.",
+   "At h = 0 that reads 0 divided by 0, which has no value. But the ratio gets as close to 1 as you like once h is small enough, from either side. That settling value is the limit.",
+   "The careful version, with a tolerance and a matching gap, is the L3 definition. The picture is the same."
+  ],
+  "equation": {
+   "html": "<span class=\"lim\">lim<small><i>h</i> → 0</small></span><span class=\"fr\"><span>sin <i>h</i></span><span><i>h</i></span></span> = 1",
+   "caption": "As the gap shrinks to nothing, sine of the gap divided by the gap settles on 1."
+  },
+  "figure": {
+   "tool": "graph",
+   "model": "secant-limit",
+   "h": 0.3,
+   "caption": "At a gap of 0.3 the cutting line already lies close to the diagonal.",
+   "alt": "Secant line at gap 0.3"
+  }
+ },
+ "try": {
+  "q": "Take h = 0.1. Estimate the secant slope by hand, using the fact that for small h, sin h is close to h minus h cubed over 6.",
+  "a": [
+   "sin 0.1 ≈ 0.1 − 0.001/6 = 0.1 − 0.000167 = 0.099833.",
+   "Divide by 0.1: the slope is about 0.99833. The true value is 0.998334."
+  ]
+ },
+ "mission": {
+  "task": "On y = x squared, write the slope of the cutting line from x to x + h. Simplify it, then let h shrink to 0.",
+  "solution": [
+   {
+    "eq": {
+     "html": "<span class=\"fr\"><span>(<i>x</i> + <i>h</i>)² − <i>x</i>²</span><span><i>h</i></span></span> = <span class=\"fr\"><span>2<i>x</i><i>h</i> + <i>h</i>²</span><span><i>h</i></span></span> = 2<i>x</i> + <i>h</i>",
+     "caption": "Expand the square; the x squared terms cancel; divide by the gap."
+    }
+   },
+   {
+    "t": "As h shrinks to 0, 2x + h settles on 2x. Nothing was divided by zero: the h cancelled first."
+   },
+   {
+    "t": "So the slope of the x squared curve at x is 2x. Check it on the next card: pick x squared and drag to x = 1; the slope reads 2."
+   }
+  ]
+ },
+ "threads": [
+  {
+   "id": "x2-finite-differences",
+   "label": "Finite differences, and why too small a gap fails on a computer"
+  },
+  {
+   "id": "m5-real-numbers",
+   "label": "The real numbers that make limits work"
+  }
+ ],
+ "reading": [
+  {
+   "cite": "Michael Spivak, Calculus, 4th edition (Publish or Perish, 2008).",
+   "note": "The chapter on limits: the careful L3 version, with many worked examples."
+  },
+  {
+   "cite": "Gilbert Strang, Calculus (Wellesley-Cambridge Press, 1991). Free online through MIT OpenCourseWare.",
+   "note": "Chapter 2, on derivatives, which builds them from limits."
+  }
+ ]
+}

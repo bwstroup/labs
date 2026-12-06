@@ -1,0 +1,181 @@
+{
+ "id": "p1-input-and-text",
+ "module": "P1",
+ "title": "Input and text",
+ "level": "L1",
+ "prereqs": [
+  {
+   "id": "p1-variables",
+   "label": "Variables and math"
+  }
+ ],
+ "predict": {
+  "q": "age = input(\"Age? \") and you type 40. What does print(age + 1) do?",
+  "opts": [
+   "Shows 41",
+   "Shows 401",
+   "Stops with an error",
+   "Shows 40"
+  ],
+  "a": 2,
+  "why": "input() always gives back text, even when you type digits. Text plus a number is an error, so you convert first: int(input(\"Age? \"))."
+ },
+ "interactive": {
+  "tool": "python",
+  "goal": "Ask questions, use the answers, and meet your first error on purpose.",
+  "caption": "Fig. 1 · The answers box plays the part of the person typing. Each line answers one input().",
+  "ti82": ":Prompt A\n:Disp A+1",
+  "code": "name = input(\"Your name? \")\nprint(\"Hello, \" + name)\nage = int(input(\"Your age? \"))\nprint(\"Next year you will be\", age + 1)\n",
+  "inputs": "Ada\n36",
+  "solution": "name = input(\"Your name? \")\nprint(\"Hello, \" + name)\nage = int(input(\"Your age? \"))\nprint(\"Next year you will be\", age + 1)\nprint(f\"{name} is {age} now\")\n",
+  "tasks": [
+   {
+    "text": "Run it with the answers already in the box.",
+    "check": {
+     "out": "Next year you will be 37"
+    }
+   },
+   {
+    "text": "Take out int( and its closing bracket on line 3, run, and read the last line of the error.",
+    "check": {
+     "error": "TypeError"
+    }
+   },
+   {
+    "text": "Put int( ) back. Then add a line using an f-string: print(f\"{name} is {age} now\").",
+    "check": {
+     "out": "is \\d+ now",
+     "code": "f\""
+    }
+   }
+  ]
+ },
+ "idea": [
+  "input() pauses, shows a question and gives back what the person typed, always as text.",
+  "To do math with an answer, convert it: int() for whole numbers, float() for decimals."
+ ],
+ "mechanism": {
+  "text": [
+   "Text and numbers are different types. \"40\" is two characters; 40 is a number. Python will not guess which you meant.",
+   "print can take several things separated by commas and puts a space between them. That is the easy way to mix text and numbers.",
+   "An f-string (f before the quote) lets you drop variables straight into text with curly braces: f\"{name} is {age}\". It is the modern, tidy way."
+  ],
+  "equation": {
+   "code": "age = int(input(\"Age? \"))\n#     ↑    ↑ text the person typed\n#     turned into a whole number",
+   "caption": "Ask, then convert. The inner brackets run first."
+  },
+  "figure": {
+   "tool": "python",
+   "code": "name = \"Ada\"\nage = 36\nprint(\"Hi\", name)\nprint(f\"{name} turns {age + 1} next year\")",
+   "output": "Hi Ada\nAda turns 37 next year",
+   "caption": "Commas put spaces between pieces; f-strings fill in the braces."
+  }
+ },
+ "try": {
+  "q": "Write a program that asks for a width and a height and prints the area of the rectangle.",
+  "a": [
+   "w = int(input(\"Width? \"))",
+   "h = int(input(\"Height? \"))",
+   "print(\"Area:\", w * h)"
+  ]
+ },
+ "practice": {
+  "need": 3,
+  "bank": [
+   {
+    "q": "What type does input() give back?",
+    "opts": [
+     "A number",
+     "Text (a string)",
+     "It depends on what was typed",
+     "True or False"
+    ],
+    "a": 1,
+    "why": "Always text. Convert it yourself."
+   },
+   {
+    "q": "What does int(\"12\") + 1 give?",
+    "opts": [
+     "121",
+     "13",
+     "An error",
+     "\"13\""
+    ],
+    "a": 1,
+    "why": "int turns the text into the number 12 first."
+   },
+   {
+    "q": "What does print(\"Score:\", 5) show?",
+    "opts": [
+     "Score:5",
+     "Score: 5",
+     "\"Score:\" 5",
+     "An error"
+    ],
+    "a": 1,
+    "why": "Commas in print put one space between the pieces."
+   },
+   {
+    "q": "name = \"Bo\". What does print(f\"Hi {name}!\") show?",
+    "opts": [
+     "Hi {name}!",
+     "Hi Bo!",
+     "Hi name!",
+     "An error"
+    ],
+    "a": 1,
+    "why": "The f fills in the braces."
+   },
+   {
+    "q": "What does \"ab\" * 3 give?",
+    "opts": [
+     "ababab",
+     "ab3",
+     "An error",
+     "abab"
+    ],
+    "a": 0,
+    "why": "Text times a number repeats it."
+   },
+   {
+    "q": "Which converts \"3.5\" to a number?",
+    "opts": [
+     "int(\"3.5\")",
+     "float(\"3.5\")",
+     "num(\"3.5\")",
+     "\"3.5\" + 0"
+    ],
+    "a": 1,
+    "why": "float handles decimals; int(\"3.5\") is an error."
+   }
+  ]
+ },
+ "mission": {
+  "heading": "Pencil mission",
+  "task": "Write a three-question quiz program on paper: ask three questions with input(), keep a score, and print the score at the end. You do not need if yet: just print each answer back.",
+  "solution": [
+   {
+    "t": "a1 = input(\"Capital of France? \")"
+   },
+   {
+    "t": "Repeat for a2 and a3, then print(\"You said:\", a1, a2, a3)."
+   },
+   {
+    "t": "To score it you need decisions, which is the next card."
+   }
+  ]
+ },
+ "threads": [
+  {
+   "id": "p1-decisions",
+   "label": "Doing different things depending on the answer"
+  }
+ ],
+ "reading": [
+  {
+   "cite": "Python documentation, The Python Tutorial, section 7.1, \"Fancier Output Formatting\".",
+   "note": "f-strings and more.",
+   "url": "https://docs.python.org/3/tutorial/inputoutput.html"
+  }
+ ]
+}

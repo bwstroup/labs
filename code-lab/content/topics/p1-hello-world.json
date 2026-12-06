@@ -1,0 +1,182 @@
+{
+ "id": "p1-hello-world",
+ "module": "P1",
+ "title": "Hello, world",
+ "level": "L1",
+ "prereqs": [
+  {
+   "id": "f0-terminal",
+   "label": "The terminal"
+  }
+ ],
+ "predict": {
+  "q": "What does print(\"2 + 3\") show?",
+  "opts": [
+   "5",
+   "2 + 3",
+   "An error",
+   "Nothing"
+  ],
+  "a": 1,
+  "why": "The quotes make it text, so Python shows the characters exactly. Without quotes, print(2 + 3) does the math and shows 5."
+ },
+ "interactive": {
+  "tool": "python",
+  "goal": "Run your first program, then change it.",
+  "caption": "Fig. 1 · Real Python, running in this page. Edit main.py and press Run.",
+  "ti82": ":ClrHome\n:Disp \"HELLO, WORLD\"",
+  "code": "print(\"Hello, world!\")\n",
+  "solution": "print(\"Hello, world!\")\nprint(\"I am Bryan\")\nprint(6 * 7)\n",
+  "tasks": [
+   {
+    "text": "Press Run. The first run loads Python, so give it a few seconds.",
+    "check": {
+     "out": "^Hello, world!$"
+    }
+   },
+   {
+    "text": "Add a second print line that shows your name, and run again.",
+    "check": {
+     "out": "^Hello, world!\\n\\S",
+     "code": "print[\\s\\S]*print"
+    }
+   },
+   {
+    "text": "Make Python do math: add print(6 * 7) and run.",
+    "check": {
+     "out": "^42$"
+    }
+   }
+  ]
+ },
+ "idea": [
+  "A program is a text file of instructions that Python carries out from top to bottom, one line at a time.",
+  "print() shows whatever you put in its brackets. Text goes in quotes; numbers and math do not."
+ ],
+ "mechanism": {
+  "text": [
+   "print is a function: a named action. You call it by writing its name, then brackets holding what it should act on.",
+   "Text in quotes is called a string. Python shows it exactly. Without quotes, Python treats what you write as math or names, and works it out first.",
+   "On your TI-82, Disp did the same job. The big difference: Python files are plain text (main.py) that any editor can open, and the same file runs on a Mac, Windows or a server."
+  ],
+  "equation": {
+   "code": "print(\"Hello, world!\")   # a function call\n#  ↑      ↑\n#  name   what to show, in brackets",
+   "caption": "Name, then brackets. A # starts a comment: Python ignores the rest of the line."
+  },
+  "figure": {
+   "tool": "python",
+   "code": "print(\"Hello, world!\")\nprint(2 + 3)\nprint(\"2 + 3\")",
+   "output": "Hello, world!\n5\n2 + 3",
+   "caption": "Same characters, different meaning: math without quotes, text with them."
+  }
+ },
+ "try": {
+  "q": "Predict the output of these two lines, then check in the lab: print(\"7\" + \"7\") and print(7 + 7).",
+  "a": [
+   "\"7\" + \"7\" joins two pieces of text: 77.",
+   "7 + 7 adds numbers: 14.",
+   "The + sign means 'join' for text and 'add' for numbers. Python decides by the type of thing on each side."
+  ]
+ },
+ "practice": {
+  "need": 3,
+  "bank": [
+   {
+    "q": "What does print(10 - 4) show?",
+    "opts": [
+     "10 - 4",
+     "6",
+     "An error",
+     "104"
+    ],
+    "a": 1,
+    "why": "No quotes, so Python does the math."
+   },
+   {
+    "q": "What does print(\"10 - 4\") show?",
+    "opts": [
+     "6",
+     "10 - 4",
+     "An error",
+     "\"10 - 4\""
+    ],
+    "a": 1,
+    "why": "Quotes make it text; the quotes themselves are not shown."
+   },
+   {
+    "q": "What does # do in Python?",
+    "opts": [
+     "Makes a number",
+     "Starts a comment Python ignores",
+     "Prints in bold",
+     "Ends the program"
+    ],
+    "a": 1,
+    "why": "Comments are notes for people."
+   },
+   {
+    "q": "Which file extension does a Python program use?",
+    "opts": [
+     ".txt",
+     ".py",
+     ".exe",
+     ".82p"
+    ],
+    "a": 1,
+    "why": ".py tells the computer it is Python."
+   },
+   {
+    "q": "In what order does Python run the lines of a file?",
+    "opts": [
+     "All at once",
+     "Top to bottom",
+     "Bottom to top",
+     "Random"
+    ],
+    "a": 1,
+    "why": "One after another, from the top, unless the code says otherwise."
+   },
+   {
+    "q": "What does print(\"Hi\" + \"!\") show?",
+    "opts": [
+     "Hi!",
+     "Hi + !",
+     "An error",
+     "Hi !"
+    ],
+    "a": 0,
+    "why": "+ joins text with no space between."
+   }
+  ]
+ },
+ "mission": {
+  "heading": "Bench: on your own computer",
+  "pad": false,
+  "task": "If your work computer has Python, open a terminal and type python (on Windows, try py if python does not answer). At the >>> prompt type print(\"Hello, world!\") and press Return. Type exit() to leave.",
+  "solution": [
+   {
+    "t": "The >>> prompt is Python's own interactive mode: each line runs as soon as you press Return. It is handy for quick math."
+   },
+   {
+    "t": "If neither python nor py works, Python is not installed there. Card T1 covers installing it, and IT may need to do it on a work machine."
+   }
+  ]
+ },
+ "threads": [
+  {
+   "id": "p1-variables",
+   "label": "Giving values names"
+  },
+  {
+   "id": "t1-python-on-your-computer",
+   "label": "Running main.py on a real computer"
+  }
+ ],
+ "reading": [
+  {
+   "cite": "Python documentation, The Python Tutorial, \"An Informal Introduction to Python\".",
+   "note": "Numbers, text and print, with examples to type.",
+   "url": "https://docs.python.org/3/tutorial/introduction.html"
+  }
+ ]
+}

@@ -1,0 +1,170 @@
+/* Shared card engine: layout and parts. Colours come from the app's theme variables:
+   --paper --mat --card --ink --ink-2 --line --rule --a1 (main accent) --a2 (second accent) --a1-ink (text on --a1) --body
+   Frame: museum mat and label plate, square corners, thin ink lines, no dashed borders. */
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.45;
+  padding:env(safe-area-inset-top,0) env(safe-area-inset-right,0) env(safe-area-inset-bottom,0) env(safe-area-inset-left,0);
+  -webkit-tap-highlight-color:transparent}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;border-radius:0}
+:focus-visible{outline:3px solid var(--a1);outline-offset:2px}
+h1,h2{line-height:1.2}
+#view{max-width:1180px;margin:0 auto;padding:14px 16px 40px}
+#view.in{animation:fadein 280ms ease-out}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){#view.in{animation:none}}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border:1.5px solid var(--line);background:var(--card);text-decoration:none;font-weight:700}
+.btn.back::before{content:"\2039";font-size:1.4em;line-height:1;margin-right:6px}
+.topbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 12px}
+.topbar .pos{color:var(--ink-2);font-size:16px}
+.topbar .pn{margin-left:auto;display:flex;gap:8px}
+
+/* Home */
+.apptitle h1{margin:4px 0 16px;border:1.5px solid var(--a1);padding:10px 12px;text-align:center;font-size:inherit}
+.apptitle .w{display:block;font-weight:700;letter-spacing:.18em;font-size:20px;color:var(--a1)}
+.apptitle .s{display:block;font-size:16px;font-weight:400;color:var(--ink-2);letter-spacing:.04em}
+.rungtabs{display:flex;flex-wrap:wrap;gap:8px}
+.rungtabs button{min-height:44px;padding:0 14px;border:1.5px solid var(--line);background:var(--card)}
+.rungtabs button[aria-selected="true"]{background:var(--a1);border-color:var(--a1);color:var(--a1-ink);font-weight:700}
+.rungname{font-size:18px;margin:18px 0 8px;color:var(--ink-2);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.mods{display:grid;gap:10px}
+.mod{display:grid;gap:2px;padding:12px 14px;min-height:44px;border:1px solid var(--line);background:var(--card);text-decoration:none}
+.mod .code{font-weight:700;color:var(--a1);font-size:16px;letter-spacing:.06em}
+.mod .mt{font-weight:700}
+.mod .meta,.meta{font-size:16px;color:var(--ink-2)}
+.homegrid{display:grid;gap:20px}
+@media (min-width:700px){.homegrid{grid-template-columns:1fr 300px;align-items:start}.mods{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}.sidesec .mods{grid-template-columns:1fr}
+  .sidesec{border-left:1px solid var(--rule);padding-left:20px}.sidesec .rungname{margin-top:0}}
+.hint{font-size:16px;color:var(--ink-2)}
+.foot{margin-top:28px;font-size:16px}
+.foot a{display:inline-flex;min-height:44px;align-items:center;color:var(--ink-2)}
+
+/* Mosaic reward tiles: small squares, nothing moves */
+.tiles{display:inline-flex;gap:3px;vertical-align:-1px;margin-left:6px}
+.tiles i,.tile{display:inline-block;width:12px;height:12px;border:1px solid var(--rule);background:transparent}
+.tiles i.on,.tile.on{background:var(--a2);border-color:var(--a2)}
+
+/* Module */
+.mhead .code{font-weight:700;color:var(--a1);letter-spacing:.06em}
+.mhead h1{margin:2px 0 4px;font-size:26px}
+.cardlist{list-style:none;padding:0;margin:16px 0;display:grid;gap:8px;max-width:720px}
+.cardlist a{display:grid;grid-template-columns:32px 1fr auto auto;gap:10px;align-items:center;min-height:52px;padding:8px 12px;border:1px solid var(--line);background:var(--card);text-decoration:none}
+.cardlist .num{color:var(--ink-2)}
+.cardlist .ct{font-weight:700}
+.coming{border:1px solid var(--line);background:var(--card);padding:14px;max-width:560px}
+
+/* Card */
+.lv{display:inline-block;font-weight:700;border:1.5px solid var(--a1);color:var(--a1);padding:1px 8px;font-size:16px}
+.chead h1{margin:0 0 8px;font-size:24px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border:1px solid var(--rule);background:var(--card);text-decoration:none;font-size:16px}
+.chip.need{color:var(--ink-2)}
+.chip b{color:var(--a1)}
+.cgrid{display:grid;gap:0 28px;margin-top:12px}
+@media (min-width:900px){.cgrid{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}}
+.sec{margin:0 0 18px}
+.sec h2{font-size:16px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);margin:0 0 6px}
+.sec p{margin:0 0 8px}
+.idea p{font-size:19px}
+details{border:1px solid var(--line);background:var(--card);margin-top:8px}
+summary{min-height:44px;display:flex;align-items:center;padding:0 12px;cursor:pointer;font-weight:700;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+";width:20px;color:var(--a1)}
+details[open] summary::before{content:"\2212"}
+.rev{padding:4px 12px 10px;border-top:1px solid var(--rule)}
+.reading ul{margin:0;padding-left:20px}
+.reading li{margin-bottom:8px}
+.reading .note{display:block;font-size:16px;color:var(--ink-2)}
+.donebar{margin:8px 0 14px}
+.donebtn{min-height:48px;padding:0 16px;border:1.5px solid var(--line);background:var(--card);font-weight:700;display:inline-flex;align-items:center;gap:10px}
+.bottomnav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.bottomnav .btn{max-width:100%;text-align:left}
+
+/* Equation box: always its own captioned box. Equations use a maths serif; running text never does. */
+.eqbox{border:1.5px solid var(--a1);margin:8px 0;background:var(--card)}
+.eqbox .m{padding:12px;font-size:21px;text-align:center;font-family:"STIX Two Math","Cambria Math","Times New Roman",Times,serif;overflow-x:auto;line-height:1.7}
+.eqbox figcaption{border-top:1px solid var(--rule);padding:6px 10px;font-size:16px;color:var(--ink-2)}
+.eqbox.live .m{font-size:18px}
+@media (min-width:700px){.eqbox.live .m{font-size:21px}}
+.eqrow{display:grid;gap:10px;align-items:start}
+@media (min-width:560px){.eqrow{grid-template-columns:1fr 1fr}}
+.m .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 2px}
+.m .fr>span{padding:0 3px;line-height:1.25}
+.m .fr>span:first-child{border-bottom:1.5px solid currentColor}
+.m .int{display:inline-flex;align-items:center;font-size:1.35em;margin-right:2px}
+.m .int .lims{display:inline-flex;flex-direction:column;font-size:.5em;line-height:1.1;margin-left:1px;justify-content:space-between;height:2.2em}
+.m .lim{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.1;margin-right:4px}
+.m .lim small{font-size:.65em}
+.m .sum{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1;margin:0 3px}
+.m .sum b{font-size:1.5em;font-weight:400}
+.m .sum small{font-size:.6em}
+.m .ov{border-top:1.5px solid currentColor;padding-top:1px}
+.m sup,.m sub{font-size:.65em}
+
+/* Graph playground */
+.fig{margin:0;border:1px solid var(--line);background:var(--card)}
+.fig svg{display:block;width:100%;height:auto;touch-action:none;user-select:none;-webkit-user-select:none;font-family:var(--body)}
+.fig figcaption{border-top:1px solid var(--rule);padding:6px 10px;font-size:16px;color:var(--ink-2)}
+.still .fig svg{touch-action:auto}
+.plot .axis{stroke:var(--rule);stroke-width:1.5}
+.plot .tick{stroke:var(--ink-2);stroke-width:1}
+.plot .tl{font-size:13px;fill:var(--ink-2)}
+.plot .dl{font-size:15px;font-weight:700;fill:var(--ink)}
+.plot path{fill:none;stroke-linejoin:round;stroke-linecap:round}
+.plot .c-main{stroke:var(--ink);stroke-width:2.5}
+.plot .c-second{stroke:var(--a2);stroke-width:2.5}
+.plot .c-ghost{stroke:var(--rule);stroke-width:2.5}
+.plot .area{fill:var(--a1);fill-opacity:.22;stroke:none}
+.plot .l-tool{stroke:var(--a1);stroke-width:2.5}
+.plot .l-ghost{stroke:var(--rule);stroke-width:2}
+.plot .l-height{stroke:var(--a2);stroke-width:3}
+.plot .l-link{stroke:var(--ink-2);stroke-width:1;stroke-dasharray:none;opacity:.6}
+.plot .wheel{fill:none;stroke:var(--ink);stroke-width:2}
+.plot .arc{stroke:var(--ink-2);stroke-width:1.5}
+.plot .d-handle{fill:var(--a1);stroke:var(--card);stroke-width:2.5}
+.plot .d-trace{fill:var(--a2)}
+.plot .d-fixed{fill:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:16px;color:var(--ink-2);margin:6px 0 0}
+.legend:empty{display:none}
+.lg i{display:inline-block;width:18px;height:0;border-top:3px solid;vertical-align:middle;margin-right:6px}
+.lg-main i{border-color:var(--ink)}.lg-second i{border-color:var(--a2)}.lg-ghost i{border-color:var(--rule)}
+.ctl{display:grid;gap:4px;margin-top:8px}
+.sl{display:flex;justify-content:space-between;font-size:16px;font-weight:700}
+.sl output{font-variant-numeric:tabular-nums}
+.ctl input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--a1)}
+.seg{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.seglab{font-size:16px;font-weight:700;margin-right:4px}
+.seg button{min-height:44px;min-width:64px;padding:0 14px;border:1.5px solid var(--line);background:var(--card)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper);font-weight:700}
+.readout{font-size:16px;font-variant-numeric:tabular-nums;margin:8px 0 0}
+.readout b{color:var(--a2)}
+
+/* Pencil pad */
+.pad{position:relative;height:380px;border:1px solid var(--line);background-color:var(--card);
+  background-image:linear-gradient(var(--rule) 1px,transparent 1px),linear-gradient(90deg,var(--rule) 1px,transparent 1px);background-size:28px 28px;background-position:-1px -1px}
+.pad canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.padbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.padbar button{min-height:44px;padding:0 14px;border:1.5px solid var(--line);background:var(--card)}
+.padnote{font-size:16px;color:var(--ink-2)}
+
+.about{max-width:640px}
+.about .stamp{font-weight:700}
+.err{border:1px solid var(--line);padding:14px;background:var(--card)}
+
+/* 1.1.0: predict, lab goal, practice, code boxes */
+.opts{display:grid;gap:8px;margin:6px 0}
+@media (min-width:560px){.opts{grid-template-columns:1fr 1fr}}
+.opts button{min-height:44px;padding:8px 12px;border:1.5px solid var(--line);background:var(--card);text-align:left}
+.opts button:disabled{cursor:default;opacity:.75}
+.opts button.right{border-color:var(--a1);opacity:1;box-shadow:inset 4px 0 0 var(--a1)}
+.opts button.picked{font-weight:700;opacity:1}
+.why{border-left:3px solid var(--a1);padding:4px 10px;margin:8px 0}
+.why .btn{margin-top:8px;display:flex;width:max-content}
+.goal{font-weight:700;display:flex;gap:8px;align-items:baseline}
+.goal .tile{flex:none}
+.pstat{font-size:16px;color:var(--ink-2)}
+.pq{font-weight:700}
+.eqrow.one{grid-template-columns:1fr}
+.codebox pre.m{margin:0;text-align:left;font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:17px;white-space:pre-wrap;word-break:break-word;line-height:1.5}

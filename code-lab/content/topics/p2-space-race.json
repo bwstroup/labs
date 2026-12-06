@@ -1,0 +1,196 @@
+{
+ "id": "p2-space-race",
+ "module": "P2",
+ "title": "Space Race: build a game",
+ "level": "L2",
+ "prereqs": [
+  {
+   "id": "p1-functions",
+   "label": "Functions"
+  },
+  {
+   "id": "p2-lists",
+   "label": "Lists"
+  }
+ ],
+ "predict": {
+  "q": "The ship's position x goes to -1 when you press left at the edge. What does Python do with rows[7][-1]?",
+  "opts": [
+   "Crashes",
+   "Draws the ship in the last column, on the far right",
+   "Ignores it",
+   "Draws it off screen"
+  ],
+  "a": 1,
+  "why": "A negative index counts from the end, so -1 is the last column. The ship 'wraps' to the other side: a real bug you will fix in step 2."
+ },
+ "interactive": {
+  "tool": "python",
+  "goal": "Finish the game in four steps, then play it.",
+  "caption": "Fig. 1 · A 16 by 8 screen like the TI-82's. Press Run, then play with the buttons. The game is two functions: start() and turn(move).",
+  "ti82": ":8→X\n:Lbl A\n:getKey→K\n:If K=24:X-1→X\n:If K=26:X+1→X\n:ClrHome\n:Output(8,X,\"A\")\n:Goto A",
+  "code": "import random\n\nW = 16     # screen width, like the TI-82\nH = 8      # screen height; row 0 shows the score\nWIN = 20   # turns to survive\n\ndef start():\n    global x, rocks, score, over\n    x = 8\n    rocks = []\n    score = 0\n    over = False\n    return draw()\n\ndef draw():\n    rows = [[\" \"] * W for _ in range(H)]\n    for rx, ry in rocks:\n        rows[ry][rx] = \"*\"\n    rows[H - 1][x] = \"A\"\n    if over:\n        top = \"GAME OVER\"\n    elif score >= WIN:\n        top = \"YOU WIN\"\n    else:\n        top = \"SCORE \" + str(score)\n    lines = [\"\".join(r) for r in rows]\n    lines[0] = top.ljust(W)\n    return \"\\n\".join(lines)\n\ndef turn(move):\n    global x, score, over\n    if over or score >= WIN:\n        return draw()\n    if move == \"left\":\n        x = x - 1\n    if move == \"right\":\n        x = x + 1\n    # Step 2: keep x between 0 and W - 1\n\n    for rock in rocks:\n        rock[1] = rock[1] + 1\n    rocks[:] = [r for r in rocks if r[1] < H]\n    if random.random() < 0.6:\n        rocks.append([random.randrange(W), 1])\n    # Step 3: if a rock is at the ship's spot (x, H - 1), set over = True\n\n    score = score + 1\n    return draw()\n",
+  "solution": "import random\n\nW = 16     # screen width, like the TI-82\nH = 8      # screen height; row 0 shows the score\nWIN = 30   # turns to survive\n\ndef start():\n    global x, rocks, score, over\n    x = 8\n    rocks = []\n    score = 0\n    over = False\n    return draw()\n\ndef draw():\n    rows = [[\" \"] * W for _ in range(H)]\n    for rx, ry in rocks:\n        rows[ry][rx] = \"*\"\n    rows[H - 1][x] = \"A\"\n    if over:\n        top = \"GAME OVER \" + str(score)\n    elif score >= WIN:\n        top = \"YOU WIN\"\n    else:\n        top = \"SCORE \" + str(score)\n    lines = [\"\".join(r) for r in rows]\n    lines[0] = top.ljust(W)\n    return \"\\n\".join(lines)\n\ndef turn(move):\n    global x, score, over\n    if over or score >= WIN:\n        return draw()\n    if move == \"left\":\n        x = x - 1\n    if move == \"right\":\n        x = x + 1\n    x = max(0, min(W - 1, x))\n\n    for rock in rocks:\n        rock[1] = rock[1] + 1\n    rocks[:] = [r for r in rocks if r[1] < H]\n    if random.random() < 0.6:\n        rocks.append([random.randrange(W), 1])\n    for rx, ry in rocks:\n        if rx == x and ry == H - 1:\n            over = True\n\n    score = score + 1\n    return draw()\n",
+  "game": {
+   "start": "start",
+   "fn": "turn",
+   "buttons": [
+    [
+     "◀ Left",
+     "left"
+    ],
+    [
+     "Stay",
+     "stay"
+    ],
+    [
+     "Right ▶",
+     "right"
+    ]
+   ]
+  },
+  "tasks": [
+   {
+    "text": "Run it, then play a few turns with the buttons. Rocks fall but cannot hurt you yet.",
+    "check": {
+     "test": "start().splitlines()[-1].strip() == 'A'"
+    }
+   },
+   {
+    "text": "Step 2: stop the ship at the walls. Press left many times to test.",
+    "check": {
+     "test": "start()\nfor _ in range(17):\n    rocks.clear()\n    turn('left')\nleft_edge = x\nstart()\nfor _ in range(17):\n    rocks.clear()\n    turn('right')\n(left_edge, x) == (0, W - 1)"
+    }
+   },
+   {
+    "text": "Step 3: end the game when a rock lands on the ship.",
+    "check": {
+     "test": "start()\nrocks.append([x, H - 2])\nturn('stay')\nover"
+    }
+   },
+   {
+    "text": "Step 4: make it longer (win at 30 turns), and show the score on the GAME OVER line.",
+    "check": {
+     "test": "start()\nscore = 19\nrocks.clear()\nnot_yet = 'YOU WIN' not in turn('stay')\nstart()\nscore = 29\nrocks.clear()\nwon = 'YOU WIN' in turn('stay')\nstart()\nscore = 7\nrocks.append([x, H - 2])\ntop = turn('stay').splitlines()[0]\nnot_yet and won and 'GAME OVER' in top and any(c.isdigit() for c in top)"
+    }
+   }
+  ]
+ },
+ "idea": [
+  "A game is a loop: read the player's move, update the world, check the rules, draw the screen.",
+  "Here the page runs the loop and calls your turn(move) once per button press, so your code only has to say what one turn does."
+ ],
+ "mechanism": {
+  "text": [
+   "The world is a few variables: the ship's column x, a list of rocks (each a [column, row] pair), the score, and whether it is over. global lets the functions change them.",
+   "draw() builds the screen as text: a grid of spaces with * for rocks and A for the ship, then joins it into 8 lines of 16 characters.",
+   "Your TI-82 game used Lbl and Goto to loop and getKey to read keys. In Python, a function per job (start, turn, draw) keeps each part small enough to read and test. The checks in this lab call your functions directly, the way real tests do."
+  ],
+  "equation": {
+   "code": "def turn(move):\n    move the ship\n    keep it on screen          # step 2\n    move the rocks down\n    check for a hit            # step 3\n    count the turn\n    return draw()",
+   "caption": "One turn, in plain words. Each line becomes one or two lines of Python."
+  },
+  "figure": {
+   "tool": "python",
+   "code": "print(start())",
+   "output": "SCORE 0         \n                \n                \n                \n                \n                \n                \n        A       ",
+   "caption": "The empty screen: score on top, the ship (A) on the bottom row."
+  }
+ },
+ "try": {
+  "q": "How would you make rocks fall faster as the score grows? Describe the change in one sentence, then try it.",
+  "a": [
+   "Make the chance of a new rock depend on the score, for example: if random.random() < 0.4 + score / 50.",
+   "Or move each rock down two rows instead of one once score passes 15."
+  ]
+ },
+ "practice": {
+  "need": 3,
+  "bank": [
+   {
+    "q": "In this game, what does turn(move) return?",
+    "opts": [
+     "The score",
+     "The screen as text",
+     "True or False",
+     "Nothing"
+    ],
+    "a": 1,
+    "why": "It ends with return draw()."
+   },
+   {
+    "q": "Why does turn use global x?",
+    "opts": [
+     "To make it faster",
+     "So assigning to x changes the game's x, not a new local one",
+     "To print x",
+     "It is optional"
+    ],
+    "a": 1,
+    "why": "Without global, x = x - 1 inside a function would refer to a new local name and fail."
+   },
+   {
+    "q": "Which line keeps x between 0 and 15?",
+    "opts": [
+     "x = abs(x)",
+     "x = max(0, min(15, x))",
+     "x = x % 15",
+     "x = min(0, max(15, x))"
+    ],
+    "a": 1,
+    "why": "min caps it at 15, then max lifts it to at least 0."
+   },
+   {
+    "q": "A rock is stored as [3, 5]. Which is its row?",
+    "opts": [
+     "3",
+     "5",
+     "Both",
+     "Neither"
+    ],
+    "a": 1,
+    "why": "This game stores [column, row]."
+   },
+   {
+    "q": "The lab's checks call start() and turn('stay') directly. What is that called in real work?",
+    "opts": [
+     "Debugging",
+     "Testing",
+     "Deploying",
+     "Merging"
+    ],
+    "a": 1,
+    "why": "Code that checks other code gives answers you can trust after every change."
+   }
+  ]
+ },
+ "mission": {
+  "heading": "Pencil mission",
+  "task": "Design one new feature on paper: a shield that blocks one hit, or a bonus star worth 5 points. List the variables you would add and which function each change goes in.",
+  "solution": [
+   {
+    "t": "Shield: a variable shield = True in start(). In the hit check: if shield, set shield = False and remove that rock; else over = True. Show it in draw() on the top line."
+   },
+   {
+    "t": "Star: a list stars like rocks; in turn(), if a star lands on the ship, add 5 to score and remove it; draw it as + in draw()."
+   }
+  ]
+ },
+ "threads": [
+  {
+   "id": "t1-python-on-your-computer",
+   "label": "Running your game on a real computer"
+  },
+  {
+   "id": "g0-branches",
+   "label": "Try a feature on a branch first"
+  }
+ ],
+ "reading": [
+  {
+   "cite": "Al Sweigart, Invent Your Own Computer Games with Python, 4th edition (No Starch Press, 2017).",
+   "note": "Free online. Text games much like this one, chapter by chapter.",
+   "url": "https://inventwithpython.com/invent4thed/"
+  }
+ ]
+}

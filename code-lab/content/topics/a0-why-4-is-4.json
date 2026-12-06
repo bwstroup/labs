@@ -1,0 +1,235 @@
+{
+ "id": "a0-why-4-is-4",
+ "module": "A0",
+ "title": "Why 4 is always 4: the audit trail",
+ "level": "L2",
+ "prereqs": [
+  {
+   "id": "c0-calculator",
+   "label": "Inside a calculator"
+  }
+ ],
+ "predict": {
+  "q": "The voltages on a chip's wires wobble all the time. Why does 2 + 2 still come out exactly 4?",
+  "opts": [
+   "The wobble is too small to matter",
+   "Each gate only asks 'above or below the middle?', and sends out a fresh, clean high or low",
+   "The chip works out every sum twice",
+   "It does not; it is 4 most of the time"
+  ],
+  "a": 1,
+  "why": "Digital circuits throw away the small differences at every gate, so noise never piles up."
+ },
+ "interactive": {
+  "tool": "noise",
+  "bits": "0100",
+  "goal": "Find how much noise a digital wire can take, and how errors get caught.",
+  "caption": "Fig. 1 · The 4 from 2 + 2, sent as 0100 down a wire: 5 volts for 1, 0 volts for 0. The receiver reads each bit in the middle of its time slot.",
+  "tasks": [
+   {
+    "text": "Turn the noise up to at least ±1 V. Every bit still reads right.",
+    "check": {
+     "clean": true
+    }
+   },
+   {
+    "text": "Keep turning it up until a bit flips.",
+    "check": {
+     "error": true
+    }
+   },
+   {
+    "text": "Turn on the parity check and see it catch the flip.",
+    "check": {
+     "caught": true
+    }
+   }
+  ]
+ },
+ "idea": [
+  "Digital means each wire is read as one of only two values, with a wide gap between. Small wobbles land on the right side of the line, and every gate sends out a fresh, clean signal, so errors do not add up.",
+  "The audit trail is real. At each clock tick the whole state of the machine is a pattern of voltages, and the same program with the same inputs gives the same patterns every time. A logic analyzer can record them."
+ ],
+ "mechanism": {
+  "text": [
+   "Where the electrons go for 2 + 2: they move on and off a few hundred tiny wires and transistor gates. The key's row and column wires, the register flip-flops, the carry wire into the column worth 4, the result register, then segments b, c, f and g. At each tick, each of those wires is either charged (1) or not (0).",
+   "Engineers watch this. A logic analyzer clips onto dozens of wires and records each one's high or low at every tick, like the trace in the figure. The Visual 6502 project went further: from photographs of the 6502 chip (the Apple I's), it rebuilt all of its 3,510 transistors in a simulator you can run in a browser, and watch every one switch.",
+   "Reliability is engineered. The gap between high and low (the noise margin) absorbs wobble; the clock waits for every signal to settle; and memory in servers adds error-correcting codes, extra bits like the parity bit here (Richard Hamming, 1950) that can find and fix a flipped bit. Cosmic rays really do flip a bit now and then.",
+   "What digital cannot protect against is a wrong design. In 1994 Intel's Pentium had a few missing entries in a lookup table, so some divisions came out slightly wrong, every time. It was reliably wrong, and Intel replaced the chips. Your 4 is reliable because the design is right and the electrons only have to land on the correct side of a line."
+  ],
+  "equation": {
+   "code": "voltage above 2.5 V  ->  1\nvoltage below 2.5 V  ->  0\nparity bit = XOR of the data bits    (an odd number of flips is caught)",
+   "caption": "Two rules that make 4 come out 4."
+  },
+  "figure": {
+   "tool": "noise",
+   "caption": "A simplified logic-analyzer view of 2 + 2 =. Each column is one clock tick; each line is one wire, high or low.",
+   "trace": [
+    {
+     "name": "Clock",
+     "v": [
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "name": "Bit 2",
+     "v": [
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "Carry",
+     "v": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "Bit 4",
+     "v": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1
+     ]
+    }
+   ]
+  }
+ },
+ "try": {
+  "q": "Why doesn't one wobbly gate pass its wobble to the next?",
+  "a": [
+   "Each gate's transistors connect its output fully to the high or the low supply, so the next gate gets a fresh, full-height signal.",
+   "An analog copy, like a cassette of a cassette, passes noise along and it builds up. Digital restores the signal at every step."
+  ]
+ },
+ "practice": {
+  "need": 3,
+  "bank": [
+   {
+    "q": "In the lab, a reading of 3.1 V counts as:",
+    "opts": [
+     "1",
+     "0",
+     "An error",
+     "Half"
+    ],
+    "a": 0,
+    "why": "Above the 2.5 V line."
+   },
+   {
+    "q": "A parity bit can catch:",
+    "opts": [
+     "Any single flipped bit",
+     "Every possible error",
+     "Only errors in the parity bit",
+     "Nothing"
+    ],
+    "a": 0,
+    "why": "Two flips cancel out, which is why memory uses stronger codes."
+   },
+   {
+    "q": "The 1994 Pentium division bug was:",
+    "opts": [
+     "A design error, wrong every time",
+     "Random noise",
+     "A cosmic ray",
+     "A software virus"
+    ],
+    "a": 0,
+    "why": "Digital is reliable, including reliably wrong."
+   },
+   {
+    "q": "What does a logic analyzer record?",
+    "opts": [
+     "Each wire's high or low at each tick",
+     "The temperature",
+     "The program's source code",
+     "Sound"
+    ],
+    "a": 0,
+    "why": "The voltage audit trail."
+   },
+   {
+    "q": "Run the same program on the same inputs twice. The bits at each tick are:",
+    "opts": [
+     "The same",
+     "Different each time",
+     "Random",
+     "Only the same on Tuesdays"
+    ],
+    "a": 0,
+    "why": "Computers are deterministic, which is why the trail is useful."
+   },
+   {
+    "q": "Why do digital errors not pile up from gate to gate?",
+    "opts": [
+     "Each gate outputs a fresh, full high or low",
+     "Wires are perfect",
+     "The clock is fast",
+     "Nobody checks"
+    ],
+    "a": 0,
+    "why": "The signal is restored at every gate."
+   }
+  ]
+ },
+ "mission": {
+  "heading": "Pencil mission",
+  "task": "Write your own answer to 'where do the electrons go when I press 2 + 2 =?' in five lines, one per stage: key, register, adder, result register, display. Then check it against Inside a calculator.",
+  "solution": [
+   {
+    "t": "Key: one row wire meets one column wire. Register X: flip-flops hold 0010. Register Y: another 0010."
+   },
+   {
+    "t": "Adder: the carry wire turns on in the column worth 2 and lands in the column worth 4. Result: 0100 in the display register. Display: the decoder lights segments b, c, f and g."
+   }
+  ]
+ },
+ "threads": [
+  {
+   "id": "c0-calculator",
+   "label": "The stages, one by one"
+  },
+  {
+   "id": "g0-commits",
+   "label": "Git: an audit trail for code"
+  }
+ ],
+ "reading": [
+  {
+   "cite": "Visual 6502 project (Greg James, Barry Silverman and Brian Silverman).",
+   "note": "A transistor-level simulation of the 6502 from chip photos. Press play and watch the electrons' audit trail.",
+   "url": "http://www.visual6502.org/"
+  },
+  {
+   "cite": "Charles Petzold, Code: The Hidden Language of Computer Hardware and Software, 2nd edition (Microsoft Press, 2022).",
+   "note": "The best single book for this unit: from flashlights and relays to a working computer, one step at a time. The companion site has interactive circuits.",
+   "url": "https://www.codehiddenlanguage.com/"
+  }
+ ]
+}

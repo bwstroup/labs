@@ -1,0 +1,267 @@
+{
+ "id": "c0-cpu",
+ "module": "C0",
+ "title": "The CPU: fetch, decode, execute",
+ "level": "L2",
+ "prereqs": [
+  {
+   "id": "c0-calculator",
+   "label": "Inside a calculator"
+  }
+ ],
+ "predict": {
+  "q": "A program sits in memory as numbers. How does the CPU know where it is in the program?",
+  "opts": [
+   "It reads all of memory at once",
+   "A register called the program counter holds the address of the next instruction",
+   "The programmer tells it each time",
+   "It guesses"
+  ],
+  "a": 1,
+  "why": "The program counter is a few flip-flops holding one address. Each fetch adds 1 to it; a jump replaces it."
+ },
+ "interactive": {
+  "tool": "cpu",
+  "goal": "Run 2 + 2 on a tiny computer, then change its program.",
+  "caption": "Fig. 1 · A tiny computer: 16 memory cells, a program counter, an instruction register and one accumulator. The highlighted row is the next instruction.",
+  "intro": "Press Step to watch one phase at a time: fetch, decode, execute.",
+  "programs": [
+   {
+    "name": "2 + 2",
+    "note": "Load 2, add 2, send the result out, stop.",
+    "code": [
+     [
+      "LOAD",
+      2
+     ],
+     [
+      "ADD",
+      2
+     ],
+     [
+      "OUT",
+      0
+     ],
+     [
+      "HALT",
+      0
+     ]
+    ]
+   },
+   {
+    "name": "Count down",
+    "note": "Load 3, then loop: output, subtract 1, jump back while not zero.",
+    "code": [
+     [
+      "LOAD",
+      3
+     ],
+     [
+      "OUT",
+      0
+     ],
+     [
+      "SUB",
+      1
+     ],
+     [
+      "JNZ",
+      1
+     ],
+     [
+      "HALT",
+      0
+     ]
+    ]
+   }
+  ],
+  "tasks": [
+   {
+    "text": "Step through 2 + 2 until it outputs 4 and stops.",
+    "check": {
+     "prog": 0,
+     "out": "4",
+     "halted": true
+    }
+   },
+   {
+    "text": "Change memory 1 to ADD 5 (tap that row, then Number +) and run it again.",
+    "check": {
+     "prog": 0,
+     "out": "7",
+     "halted": true
+    }
+   },
+   {
+    "text": "Switch to Count down and run it. The jump makes a loop.",
+    "check": {
+     "prog": 1,
+     "out": "3 2 1",
+     "halted": true
+    }
+   },
+   {
+    "text": "Make it count down from 9.",
+    "check": {
+     "prog": 1,
+     "out": "9 8 7 6 5 4 3 2 1",
+     "halted": true
+    }
+   }
+  ]
+ },
+ "idea": [
+  "A CPU repeats one loop forever: fetch the instruction the program counter points to, decode what its bits mean, execute it, move on.",
+  "Instructions are just numbers in memory. Change the numbers and you change the program; underneath, that is all programming is."
+ ],
+ "mechanism": {
+  "text": [
+   "This tiny computer has 16 memory cells and an accumulator, its one working register. Each instruction is 8 bits: the first four pick the operation and the last four are a number. 0001 0010 means LOAD 2.",
+   "Fetch: copy the cell the program counter points to into the instruction register, and add 1 to the counter. Decode: gates compare the first four bits with each operation's code and switch on the right part of the chip. Execute: for ADD, route the accumulator and the number through the adder. Each phase takes a clock tick or more.",
+   "Jumps are how loops and if statements work. JNZ (jump if not zero) loads a new address into the program counter. Your Python while loop and your TI-82 Goto both become jumps like this.",
+   "Real CPUs work the same way with more registers and instructions. The Altair 8800 of 1975 had no keyboard: you entered each instruction's bits with toggle switches on its front panel, then flipped Run."
+  ],
+  "equation": {
+   "code": "address  bits        means\n0        0001 0010   LOAD 2\n1        0010 0010   ADD 2\n2        0100 0000   OUT\n3        0000 0000   HALT",
+   "caption": "The 2 + 2 program in memory. Operation codes: 0 HALT, 1 LOAD, 2 ADD, 3 SUB, 4 OUT, 5 JNZ, 6 JMP."
+  },
+  "figure": {
+   "tool": "cpu",
+   "programs": [
+    {
+     "name": "2 + 2",
+     "code": [
+      [
+       "LOAD",
+       2
+      ],
+      [
+       "ADD",
+       2
+      ],
+      [
+       "OUT",
+       0
+      ],
+      [
+       "HALT",
+       0
+      ]
+     ]
+    }
+   ],
+   "caption": "The 2 + 2 program as it sits in memory: eight bits per cell."
+  }
+ },
+ "try": {
+  "q": "Write a program for this computer that outputs 5, 10, 15. You have LOAD, ADD, OUT and HALT.",
+  "a": [
+   "LOAD 5, OUT, ADD 5, OUT, ADD 5, OUT, HALT: seven cells.",
+   "Seven instructions × three phases = 21 steps with the Step button."
+  ]
+ },
+ "practice": {
+  "need": 3,
+  "bank": [
+   {
+    "q": "What does the program counter hold?",
+    "opts": [
+     "The address of the next instruction",
+     "The answer",
+     "The number of programs",
+     "The clock speed"
+    ],
+    "a": 0,
+    "why": "Fetch reads from there, then adds 1."
+   },
+   {
+    "q": "In this tiny computer, an instruction starting 0010 means:",
+    "opts": [
+     "LOAD",
+     "ADD",
+     "SUB",
+     "HALT"
+    ],
+    "a": 1,
+    "why": "Code 2 is ADD."
+   },
+   {
+    "q": "What are the three phases, in order?",
+    "opts": [
+     "Fetch, decode, execute",
+     "Decode, fetch, execute",
+     "Execute, fetch, decode",
+     "Load, add, out"
+    ],
+    "a": 0,
+    "why": "Then it starts again."
+   },
+   {
+    "q": "What does JNZ 1 do when the accumulator is 2?",
+    "opts": [
+     "Jumps to address 1",
+     "Halts",
+     "Subtracts 1",
+     "Outputs 2"
+    ],
+    "a": 0,
+    "why": "Not zero, so jump."
+   },
+   {
+    "q": "A Python while loop becomes what, in machine code?",
+    "opts": [
+     "A jump back to an earlier address",
+     "A HALT",
+     "A new program",
+     "Nothing"
+    ],
+    "a": 0,
+    "why": "Loops are backward jumps."
+   },
+   {
+    "q": "How did you put a program into an Altair 8800 in 1975?",
+    "opts": [
+     "Toggle switches on the front panel",
+     "A touch screen",
+     "A mouse",
+     "Voice"
+    ],
+    "a": 0,
+    "why": "One instruction's bits at a time."
+   }
+  ]
+ },
+ "mission": {
+  "heading": "Pencil mission",
+  "task": "On paper, trace Count down: write the program counter and the accumulator after each instruction. How many instructions run in all?",
+  "solution": [
+   {
+    "t": "LOAD 3 (acc 3), then three passes of OUT, SUB 1, JNZ 1: outputs 3, 2, 1."
+   },
+   {
+    "t": "On the third pass the accumulator is 0, so JNZ falls through to HALT. 1 + 9 + 1 = 11 instructions."
+   }
+  ]
+ },
+ "threads": [
+  {
+   "id": "h0-memory",
+   "label": "Registers are flip-flops"
+  },
+  {
+   "id": "p1-loops",
+   "label": "Loops in Python"
+  },
+  {
+   "id": "c0-layers",
+   "label": "From Python down to this"
+  }
+ ],
+ "reading": [
+  {
+   "cite": "Noam Nisan and Shimon Schocken, The Elements of Computing Systems, 2nd edition (MIT Press, 2021), and the free Nand2Tetris course.",
+   "note": "Build a whole computer, starting from a single NAND gate, in a browser simulator.",
+   "url": "https://www.nand2tetris.org/"
+  }
+ ]
+}

@@ -1,0 +1,162 @@
+{
+ "id": "p2-random-guess",
+ "module": "P2",
+ "title": "Random numbers: guess the number",
+ "level": "L1",
+ "prereqs": [
+  {
+   "id": "p1-loops",
+   "label": "Loops"
+  }
+ ],
+ "predict": {
+  "q": "random.randint(1, 10) picks a number. Can it pick 10?",
+  "opts": [
+   "Yes: both ends are included",
+   "No: it stops before 10, like range",
+   "Only sometimes",
+   "It always picks 10"
+  ],
+  "a": 0,
+  "why": "randint is the exception to 'up to but not including': both 1 and 10 are possible. Python's documentation says so, which is why reading it pays."
+ },
+ "interactive": {
+  "tool": "python",
+  "goal": "Grow a one-guess program into a full guessing game.",
+  "caption": "Fig. 1 · The answers box holds 1 to 10, one per line, so a looping game always finds the number.",
+  "ti82": ":int(10rand)+1→N\n:Prompt G\n:If G=N\n:Disp \"GOT IT\"",
+  "code": "import random\n\nsecret = random.randint(1, 10)\nguess = int(input(\"Guess 1 to 10: \"))\nif guess == secret:\n    print(\"Got it!\")\nelse:\n    print(\"No, it was\", secret)\n",
+  "inputs": "1\n2\n3\n4\n5\n6\n7\n8\n9\n10",
+  "solution": "import random\n\nsecret = random.randint(1, 10)\ntries = 0\nwhile True:\n    guess = int(input(\"Guess 1 to 10: \"))\n    tries = tries + 1\n    if guess == secret:\n        print(\"Got it in\", tries, \"tries\")\n        break\n    elif guess < secret:\n        print(\"Higher\")\n    else:\n        print(\"Lower\")\n",
+  "tasks": [
+   {
+    "text": "Run it a few times. The secret changes each run.",
+    "check": {
+     "out": "Got it!|No, it was \\d+"
+    }
+   },
+   {
+    "text": "Use a while loop so it keeps asking until the guess is right, then prints Got it in N tries.",
+    "check": {
+     "out": "Got it in \\d+ tries",
+     "code": "while"
+    }
+   },
+   {
+    "text": "Add hints: print Higher or Lower after a wrong guess. (If the secret is 1 there is nothing to hint; run again.)",
+    "check": {
+     "out": "Higher|Lower|higher|lower"
+    }
+   }
+  ]
+ },
+ "idea": [
+  "import brings in a module: a toolbox of ready-made functions. random is one of many that come with Python.",
+  "random.randint(a, b) picks a whole number from a to b, both ends included."
+ ],
+ "mechanism": {
+  "text": [
+   "Python ships with a large standard library: random, math, datetime, csv, json and many more. import random, then use random.something.",
+   "while True: loops forever on purpose, and break leaves it when the game is won. It is the usual shape of a game loop.",
+   "Computers make pseudo-random numbers from a starting value called a seed. random.seed(1) makes the same sequence every time, which is handy when testing."
+  ],
+  "equation": {
+   "code": "import random\nsecret = random.randint(1, 10)   # 1 to 10, both included\nroll = random.choice([\"rock\", \"paper\", \"scissors\"])",
+   "caption": "Two everyday tools from the random module."
+  },
+  "figure": {
+   "tool": "python",
+   "code": "import random\nrandom.seed(82)\nprint([random.randint(1, 6) for _ in range(5)])\nrandom.seed(82)\nprint([random.randint(1, 6) for _ in range(5)])",
+   "output": "[2, 4, 5, 3, 2]\n[2, 4, 5, 3, 2]",
+   "caption": "Same seed, same 'random' numbers."
+  }
+ },
+ "try": {
+  "q": "With hints, what is the most guesses a smart player ever needs for 1 to 10? What about 1 to 100?",
+  "a": [
+   "Always guess the middle of what is left: 1 to 10 takes at most 4 guesses.",
+   "1 to 100 takes at most 7, because each guess halves the range and 2 to the 7th is 128. This idea, binary search, is everywhere in computing."
+  ]
+ },
+ "practice": {
+  "need": 3,
+  "bank": [
+   {
+    "q": "Which numbers can random.randint(1, 6) give?",
+    "opts": [
+     "1 to 5",
+     "1 to 6",
+     "0 to 6",
+     "0 to 5"
+    ],
+    "a": 1,
+    "why": "Both ends are included."
+   },
+   {
+    "q": "What does import random do?",
+    "opts": [
+     "Makes the program random",
+     "Loads the random module so you can use its functions",
+     "Installs something from the internet",
+     "Nothing"
+    ],
+    "a": 1,
+    "why": "It brings in a module from the standard library."
+   },
+   {
+    "q": "How do you leave a while True: loop?",
+    "opts": [
+     "end",
+     "break",
+     "stop",
+     "You cannot"
+    ],
+    "a": 1,
+    "why": "break jumps out."
+   },
+   {
+    "q": "random.choice([\"a\", \"b\", \"c\"]) gives…",
+    "opts": [
+     "All three",
+     "One of them, picked at random",
+     "The first",
+     "An error"
+    ],
+    "a": 1,
+    "why": "choice picks one item."
+   },
+   {
+    "q": "Why set random.seed(1) while testing?",
+    "opts": [
+     "It is faster",
+     "To get the same numbers each run, so results repeat",
+     "To make it more random",
+     "It is required"
+    ],
+    "a": 1,
+    "why": "Repeatable runs make bugs easier to chase."
+   }
+  ]
+ },
+ "mission": {
+  "heading": "Pencil mission",
+  "task": "Play guess-the-number in your head for 1 to 100 using the middle guess each time, with a secret of 73. Write down each guess and hint.",
+  "solution": [
+   {
+    "t": "50 Higher, 75 Lower, 62 Higher, 68 Higher, 71 Higher, 73 Got it: six guesses, within the 7 maximum."
+   }
+  ]
+ },
+ "threads": [
+  {
+   "id": "p2-lists",
+   "label": "Keeping a high-score table"
+  }
+ ],
+ "reading": [
+  {
+   "cite": "Python documentation, \"random: Generate pseudo-random numbers\".",
+   "url": "https://docs.python.org/3/library/random.html"
+  }
+ ]
+}

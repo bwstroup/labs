@@ -1,0 +1,759 @@
+{
+ "sounds": {
+  "en": [
+   {
+    "i": "θ",
+    "n": "voiceless dental fricative",
+    "what": "Tongue tip lightly between the teeth, air hissing past. Rare worldwide; French, Mandarin, Hindi and Czech speakers often swap in t, s or f.",
+    "ex": [
+     [
+      "think",
+      "θɪŋk",
+      "think"
+     ],
+     [
+      "bath",
+      "bæθ",
+      "bath"
+     ]
+    ],
+    "w": "Voiceless_dental_fricative"
+   },
+   {
+    "i": "ð",
+    "n": "voiced dental fricative",
+    "what": "The same tongue position as θ with the voice on.",
+    "ex": [
+     [
+      "this",
+      "ðɪs",
+      "this"
+     ],
+     [
+      "mother",
+      "ˈmʌðɚ",
+      "mother"
+     ]
+    ],
+    "w": "Voiced_dental_fricative"
+   },
+   {
+    "i": "ɹ",
+    "n": "approximant r",
+    "what": "English r never touches the roof of the mouth. Most languages trill, tap or use the throat instead.",
+    "ex": [
+     [
+      "red",
+      "ɹɛd",
+      "red"
+     ],
+     [
+      "very",
+      "ˈvɛɹi",
+      "very"
+     ]
+    ],
+    "w": "Voiced_alveolar_and_postalveolar_approximants"
+   }
+  ],
+  "zh": [
+   {
+    "i": "˥ ˧˥ ˨˩˦ ˥˩",
+    "n": "four tones",
+    "what": "Pitch shape is part of the word. The same syllable ma means mother, hemp, horse or scold.",
+    "ex": [
+     [
+      "妈",
+      "mā",
+      "mother"
+     ],
+     [
+      "麻",
+      "má",
+      "hemp"
+     ],
+     [
+      "马",
+      "mǎ",
+      "horse"
+     ],
+     [
+      "骂",
+      "mà",
+      "scold"
+     ]
+    ],
+    "w": "Standard_Chinese_phonology",
+    "big": "ma"
+   },
+   {
+    "i": "ʂ",
+    "n": "retroflex sibilant",
+    "what": "Spelled sh in pinyin. The tongue tip curls back toward the roof of the mouth, giving a darker sound than English sh.",
+    "ex": [
+     [
+      "是",
+      "shì",
+      "to be"
+     ],
+     [
+      "四",
+      "sì",
+      "four"
+     ],
+     [
+      "戏",
+      "xì",
+      "play, opera"
+     ]
+    ],
+    "w": "Voiceless_retroflex_sibilant"
+   },
+   {
+    "i": "y",
+    "n": "close front rounded vowel",
+    "what": "Spelled ü. Say ee, then round your lips without moving your tongue. French tu and Finnish y use the same vowel.",
+    "ex": [
+     [
+      "绿",
+      "lǜ",
+      "green"
+     ],
+     [
+      "鱼",
+      "yú",
+      "fish"
+     ]
+    ],
+    "w": "Close_front_rounded_vowel"
+   }
+  ],
+  "hi": [
+   {
+    "i": "ɖ",
+    "n": "retroflex d",
+    "what": "Tongue tip curled back behind the ridge. Hindi contrasts it with a dental d made against the teeth.",
+    "ex": [
+     [
+      "दाल",
+      "dāl",
+      "lentils"
+     ],
+     [
+      "डाल",
+      "ḍāl",
+      "branch"
+     ]
+    ],
+    "w": "Voiced_retroflex_plosive"
+   },
+   {
+    "i": "kʰ",
+    "n": "aspirated k",
+    "what": "A puff of air after the consonant. English does this by accident; Hindi uses it to tell words apart.",
+    "ex": [
+     [
+      "काल",
+      "kāl",
+      "time"
+     ],
+     [
+      "खाल",
+      "khāl",
+      "skin"
+     ]
+    ],
+    "w": "Aspirated_consonant"
+   },
+   {
+    "i": "bʱ",
+    "n": "breathy-voiced b",
+    "what": "Voice and breath together, a murmured release. Very rare outside South Asia.",
+    "ex": [
+     [
+      "बाल",
+      "bāl",
+      "hair"
+     ],
+     [
+      "भाल",
+      "bhāl",
+      "forehead"
+     ]
+    ],
+    "w": "Breathy_voice"
+   }
+  ],
+  "ar": [
+   {
+    "i": "ʕ",
+    "n": "voiced pharyngeal",
+    "what": "The letter ʿayn. Squeeze the throat as if starting to gag, with voice on.",
+    "ex": [
+     [
+      "عَيْن",
+      "ʿayn",
+      "eye"
+     ],
+     [
+      "أَيْنَ",
+      "ʾayna",
+      "where"
+     ]
+    ],
+    "w": "Voiced_pharyngeal_fricative"
+   },
+   {
+    "i": "ħ",
+    "n": "voiceless pharyngeal",
+    "what": "The letter ḥāʾ. A tight, breathy h from deep in the throat, like fogging a mirror hard.",
+    "ex": [
+     [
+      "حُبّ",
+      "ḥubb",
+      "love"
+     ],
+     [
+      "حَال",
+      "ḥāl",
+      "condition"
+     ]
+    ],
+    "w": "Voiceless_pharyngeal_fricative"
+   },
+   {
+    "i": "q",
+    "n": "uvular stop",
+    "what": "Made further back than k, with the back of the tongue against the uvula.",
+    "ex": [
+     [
+      "كَلْب",
+      "kalb",
+      "dog"
+     ],
+     [
+      "قَلْب",
+      "qalb",
+      "heart"
+     ]
+    ],
+    "w": "Voiceless_uvular_plosive"
+   },
+   {
+    "i": "sˤ",
+    "n": "emphatic s",
+    "what": "An s with the root of the tongue pulled back. It darkens the vowels around it.",
+    "ex": [
+     [
+      "سَيْف",
+      "sayf",
+      "sword"
+     ],
+     [
+      "صَيْف",
+      "ṣayf",
+      "summer"
+     ]
+    ],
+    "w": "Emphatic_consonant"
+   }
+  ],
+  "fr": [
+   {
+    "i": "ɑ̃ ɛ̃ ɔ̃",
+    "n": "nasal vowels",
+    "what": "Air flows through the nose during the vowel, and the n is not pronounced. Three nasal vowels separate three words.",
+    "ex": [
+     [
+      "vent",
+      "vɑ̃",
+      "wind"
+     ],
+     [
+      "vin",
+      "vɛ̃",
+      "wine"
+     ],
+     [
+      "vont",
+      "vɔ̃",
+      "they go"
+     ]
+    ],
+    "w": "Nasal_vowel"
+   },
+   {
+    "i": "y",
+    "n": "close front rounded vowel",
+    "what": "Tongue in ee position, lips rounded. Same vowel as Mandarin ü.",
+    "ex": [
+     [
+      "tu",
+      "ty",
+      "you"
+     ],
+     [
+      "tout",
+      "tu",
+      "all"
+     ]
+    ],
+    "w": "Close_front_rounded_vowel"
+   },
+   {
+    "i": "ʁ",
+    "n": "uvular r",
+    "what": "French r is made at the back of the mouth, a soft gargle.",
+    "ex": [
+     [
+      "rouge",
+      "ʁuʒ",
+      "red"
+     ],
+     [
+      "Paris",
+      "paʁi",
+      "Paris"
+     ]
+    ],
+    "w": "Voiced_uvular_fricative"
+   }
+  ],
+  "zu": [
+   {
+    "i": "ǀ",
+    "n": "dental click · c",
+    "what": "Tongue tip on the back of the upper teeth, then pull away. The English “tsk-tsk” of disapproval.",
+    "ex": [
+     [
+      "cela",
+      "ǀɛ́la",
+      "ask"
+     ]
+    ],
+    "w": "Dental_click",
+    "rec": 1
+   },
+   {
+    "i": "ǃ",
+    "n": "alveolar click · q",
+    "what": "Tongue tip on the ridge behind the teeth, then a sharp pop downward, like pulling a cork.",
+    "ex": [
+     [
+      "qala",
+      "ǃáːla",
+      "begin"
+     ]
+    ],
+    "w": "Alveolar_click",
+    "rec": 1
+   },
+   {
+    "i": "ǁ",
+    "n": "lateral click · x",
+    "what": "Release air off the side of the tongue. The sound used to urge on a horse.",
+    "ex": [
+     [
+      "xoxa",
+      "ǁɔ́ǁa",
+      "chat"
+     ]
+    ],
+    "w": "Alveolar_lateral_click",
+    "rec": 1
+   },
+   {
+    "i": "ɬ",
+    "n": "lateral fricative · hl",
+    "what": "Hold an l and blow. Welsh ll is the same sound.",
+    "ex": [
+     [
+      "hlala",
+      "ɬaːla",
+      "sit, stay"
+     ]
+    ],
+    "w": "Voiceless_alveolar_lateral_fricative",
+    "rec": 1
+   }
+  ],
+  "cs": [
+   {
+    "i": "r̝",
+    "n": "raised trill · ř",
+    "what": "A trilled r and a zh at the same moment. Few languages have it, and Czech children often learn it last.",
+    "ex": [
+     [
+      "rád",
+      "raːt",
+      "glad"
+     ],
+     [
+      "řád",
+      "r̝aːt",
+      "order"
+     ]
+    ],
+    "w": "Voiced_alveolar_fricative_trill"
+   },
+   {
+    "i": "r̩",
+    "n": "syllabic r",
+    "what": "r and l can carry a syllable with no vowel at all.",
+    "ex": [
+     [
+      "krk",
+      "kr̩k",
+      "neck"
+     ],
+     [
+      "vlk",
+      "vl̩k",
+      "wolf"
+     ]
+    ],
+    "w": "Syllabic_consonant"
+   },
+   {
+    "i": "aː",
+    "n": "vowel length",
+    "what": "The acute accent (čárka) marks a long vowel, and length changes meaning.",
+    "ex": [
+     [
+      "dal",
+      "dal",
+      "gave"
+     ],
+     [
+      "dál",
+      "daːl",
+      "further"
+     ]
+    ],
+    "w": "Vowel_length"
+   }
+  ],
+  "fi": [
+   {
+    "i": "uː",
+    "n": "sound length",
+    "what": "Vowels and consonants can be short or long, and length alone changes the word.",
+    "ex": [
+     [
+      "tuli",
+      "tuli",
+      "fire"
+     ],
+     [
+      "tuuli",
+      "tuːli",
+      "wind"
+     ],
+     [
+      "tulli",
+      "tulːi",
+      "customs"
+     ]
+    ],
+    "w": "Vowel_length"
+   },
+   {
+    "i": "æ",
+    "n": "ä vowel",
+    "what": "Close to the a in English cat. Finnish treats ä as its own letter.",
+    "ex": [
+     [
+      "päivä",
+      "ˈpæi̯ʋæ",
+      "day"
+     ]
+    ],
+    "w": "Near-open_front_unrounded_vowel"
+   },
+   {
+    "i": "ä/a",
+    "n": "vowel harmony",
+    "what": "Endings change their vowels to match the word: front vowels with front, back with back.",
+    "ex": [
+     [
+      "talossa",
+      "ˈtɑlosːɑ",
+      "in the house"
+     ],
+     [
+      "kylässä",
+      "ˈkylæsːæ",
+      "in the village"
+     ]
+    ],
+    "w": "Vowel_harmony"
+   }
+  ]
+ },
+ "drills": {
+  "en": [
+   {
+    "t": "Vowel length and quality",
+    "it": [
+     [
+      "ship",
+      "ʃɪp",
+      "ship"
+     ],
+     [
+      "sheep",
+      "ʃiːp",
+      "sheep"
+     ]
+    ]
+   },
+   {
+    "t": "θ or s",
+    "it": [
+     [
+      "thin",
+      "θɪn",
+      "thin"
+     ],
+     [
+      "sin",
+      "sɪn",
+      "sin"
+     ]
+    ]
+   }
+  ],
+  "zh": [
+   {
+    "t": "Four tones on ma",
+    "it": [
+     [
+      "妈",
+      "mā",
+      "mother"
+     ],
+     [
+      "麻",
+      "má",
+      "hemp"
+     ],
+     [
+      "马",
+      "mǎ",
+      "horse"
+     ],
+     [
+      "骂",
+      "mà",
+      "scold"
+     ]
+    ]
+   },
+   {
+    "t": "s, sh or x",
+    "it": [
+     [
+      "四",
+      "sì",
+      "four"
+     ],
+     [
+      "是",
+      "shì",
+      "to be"
+     ],
+     [
+      "戏",
+      "xì",
+      "play"
+     ]
+    ]
+   }
+  ],
+  "hi": [
+   {
+    "t": "Dental or retroflex",
+    "it": [
+     [
+      "दाल",
+      "dāl",
+      "lentils"
+     ],
+     [
+      "डाल",
+      "ḍāl",
+      "branch"
+     ]
+    ]
+   },
+   {
+    "t": "Plain or aspirated",
+    "it": [
+     [
+      "काल",
+      "kāl",
+      "time"
+     ],
+     [
+      "खाल",
+      "khāl",
+      "skin"
+     ]
+    ]
+   },
+   {
+    "t": "Plain or breathy",
+    "it": [
+     [
+      "बाल",
+      "bāl",
+      "hair"
+     ],
+     [
+      "भाल",
+      "bhāl",
+      "forehead"
+     ]
+    ]
+   }
+  ],
+  "ar": [
+   {
+    "t": "k or q",
+    "it": [
+     [
+      "كَلْب",
+      "kalb",
+      "dog"
+     ],
+     [
+      "قَلْب",
+      "qalb",
+      "heart"
+     ]
+    ]
+   },
+   {
+    "t": "Plain or emphatic s",
+    "it": [
+     [
+      "سَيْف",
+      "sayf",
+      "sword"
+     ],
+     [
+      "صَيْف",
+      "ṣayf",
+      "summer"
+     ]
+    ]
+   }
+  ],
+  "fr": [
+   {
+    "t": "Three nasal vowels",
+    "it": [
+     [
+      "vent",
+      "vɑ̃",
+      "wind"
+     ],
+     [
+      "vin",
+      "vɛ̃",
+      "wine"
+     ],
+     [
+      "vont",
+      "vɔ̃",
+      "they go"
+     ]
+    ]
+   },
+   {
+    "t": "y or u",
+    "it": [
+     [
+      "tu",
+      "ty",
+      "you"
+     ],
+     [
+      "tout",
+      "tu",
+      "all"
+     ]
+    ]
+   }
+  ],
+  "cs": [
+   {
+    "t": "r or ř",
+    "it": [
+     [
+      "rád",
+      "raːt",
+      "glad"
+     ],
+     [
+      "řád",
+      "r̝aːt",
+      "order"
+     ]
+    ]
+   },
+   {
+    "t": "Short or long",
+    "it": [
+     [
+      "dal",
+      "dal",
+      "gave"
+     ],
+     [
+      "dál",
+      "daːl",
+      "further"
+     ]
+    ]
+   }
+  ],
+  "fi": [
+   {
+    "t": "Length",
+    "it": [
+     [
+      "tuli",
+      "tuli",
+      "fire"
+     ],
+     [
+      "tuuli",
+      "tuːli",
+      "wind"
+     ],
+     [
+      "tulli",
+      "tulːi",
+      "customs"
+     ]
+    ]
+   },
+   {
+    "t": "Single or double k",
+    "it": [
+     [
+      "kuka",
+      "kuka",
+      "who"
+     ],
+     [
+      "kukka",
+      "kukːa",
+      "flower"
+     ]
+    ]
+   }
+  ]
+ }
+}

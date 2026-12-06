@@ -1,0 +1,190 @@
+{
+ "id": "t1-conventions",
+ "module": "T1",
+ "title": "Conventions: code others can read",
+ "level": "L2",
+ "prereqs": [
+  {
+   "id": "p1-functions",
+   "label": "Functions"
+  }
+ ],
+ "predict": {
+  "q": "Two programs do the same thing. One uses names like T and X; the other total and score. Which runs faster?",
+  "opts": [
+   "The short names",
+   "The long names",
+   "The same",
+   "Neither runs"
+  ],
+  "a": 2,
+  "why": "Names make no difference to Python. They matter to people, including you in six months. Conventions are for readers."
+ },
+ "interactive": {
+  "tool": "python",
+  "goal": "Tidy a working but messy function without changing what it does.",
+  "caption": "Fig. 1 · It works, but it is hard to read. Python checks that it still gives the same answers after each change.",
+  "code": "def AvgScore(L):\n    T=0\n    for X in L: T=T+X\n    return T/len(L)\nprint(AvgScore([120,95,80]))\n",
+  "solution": "def average_score(scores):\n    \"\"\"Return the mean of a list of scores.\"\"\"\n    return sum(scores) / len(scores)\n\n\nprint(average_score([120, 95, 80]))\n",
+  "tasks": [
+   {
+    "text": "Run it and note the answer.",
+    "check": {
+     "out": "^98\\.3333"
+    }
+   },
+   {
+    "text": "Rename the function average_score and its parameter scores (snake_case, words not letters).",
+    "check": {
+     "test": "average_score([1, 2, 3]) == 2",
+     "code": "def average_score\\(scores\\)"
+    }
+   },
+   {
+    "text": "Add a docstring: a line in triple quotes right under def, saying what it returns.",
+    "check": {
+     "test": "bool(average_score.__doc__)"
+    }
+   },
+   {
+    "text": "Replace the loop with Python's built-in sum(), and check the answer is unchanged.",
+    "check": {
+     "code": "sum\\(",
+     "out": "^98\\.3333",
+     "test": "average_score([10, 20]) == 15"
+    }
+   }
+  ]
+ },
+ "idea": [
+  "Conventions are shared habits for naming and layout. PEP 8 is Python's style guide, and most teams follow it.",
+  "Readable code is easier to fix, review and hand over. Clear names and a one-line docstring do most of the work."
+ ],
+ "mechanism": {
+  "text": [
+   "Names: snake_case for variables and functions (average_score), CapWords for classes, UPPER_CASE for constants (WIN = 30). Spell words out.",
+   "Layout: four spaces per level, spaces around = and after commas, two blank lines between top-level functions. Tools called formatters (Black, Ruff) do this automatically.",
+   "A docstring (in triple quotes under def) says what a function does; VS Code shows it when you hover. A README.md says what a whole project is for and how to run it."
+  ],
+  "equation": {
+   "code": "WIN = 30                          # constant: UPPER_CASE\n\ndef average_score(scores):        # function: snake_case\n    \"\"\"Return the mean of a list of scores.\"\"\"\n    return sum(scores) / len(scores)",
+   "caption": "The same function after a tidy: clear names, a docstring and a built-in."
+  },
+  "figure": {
+   "tool": "python",
+   "code": "def average_score(scores):\n    \"\"\"Return the mean of a list of scores.\"\"\"\n    return sum(scores) / len(scores)\n\nhelp(average_score)",
+   "output": "Help on function average_score in module __main__:\n\naverage_score(scores)\n    Return the mean of a list of scores.",
+   "caption": "help() reads the docstring back. So does VS Code."
+  }
+ },
+ "try": {
+  "q": "Rename these to Python style: HighScore (a variable), MAXLIVES (a constant that never changes), getName (a function).",
+  "a": [
+   "high_score",
+   "MAX_LIVES",
+   "get_name"
+  ]
+ },
+ "practice": {
+  "need": 3,
+  "bank": [
+   {
+    "q": "Which follows PEP 8 for a function name?",
+    "opts": [
+     "GetTotal",
+     "get_total",
+     "gettotal",
+     "GET_TOTAL"
+    ],
+    "a": 1,
+    "why": "snake_case for functions."
+   },
+   {
+    "q": "How are constants usually written?",
+    "opts": [
+     "snake_case",
+     "UPPER_CASE",
+     "CapWords",
+     "camelCase"
+    ],
+    "a": 1,
+    "why": "A visual signal: do not change this."
+   },
+   {
+    "q": "What is a docstring?",
+    "opts": [
+     "A comment with #",
+     "A string right under def that describes the function",
+     "A file name",
+     "An error message"
+    ],
+    "a": 1,
+    "why": "help() and editors show it."
+   },
+   {
+    "q": "How many spaces per indent level, by convention?",
+    "opts": [
+     "2",
+     "4",
+     "8",
+     "A tab"
+    ],
+    "a": 1,
+    "why": "Four spaces."
+   },
+   {
+    "q": "What does a formatter such as Black do?",
+    "opts": [
+     "Finds bugs",
+     "Rewrites layout to the standard style automatically",
+     "Runs tests",
+     "Encrypts code"
+    ],
+    "a": 1,
+    "why": "It ends arguments about spacing."
+   },
+   {
+    "q": "Where does a project explain what it is and how to run it?",
+    "opts": [
+     "CLAUDE.md",
+     "README.md",
+     "requirements.txt",
+     ".gitignore"
+    ],
+    "a": 1,
+    "why": "GitHub shows the README on the front page. (Your labs repo also has a CLAUDE.md, for Claude.)"
+   }
+  ]
+ },
+ "mission": {
+  "heading": "Bench: on your own computer",
+  "pad": false,
+  "task": "Open any Python script from work (read only, change nothing). Find one name you would rename, one spot that needs a docstring, and whether it has a README. Note them; do not edit someone else's file without asking.",
+  "solution": [
+   {
+    "t": "Most real code mixes good and bad habits. Spotting them is the first step of code review, which you already did on PR 6 and PR 7."
+   }
+  ]
+ },
+ "threads": [
+  {
+   "id": "g0-pull-requests",
+   "label": "Review: where conventions get checked"
+  },
+  {
+   "id": "s1-what-is-encryption",
+   "label": "Later: data security and encryption"
+  }
+ ],
+ "reading": [
+  {
+   "cite": "PEP 8, \"Style Guide for Python Code\".",
+   "note": "Python's style guide. Read the naming section first.",
+   "url": "https://peps.python.org/pep-0008/"
+  },
+  {
+   "cite": "PEP 257, \"Docstring Conventions\".",
+   "url": "https://peps.python.org/pep-0257/"
+  }
+ ]
+}

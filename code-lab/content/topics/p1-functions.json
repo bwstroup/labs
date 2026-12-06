@@ -1,0 +1,171 @@
+{
+ "id": "p1-functions",
+ "module": "P1",
+ "title": "Functions",
+ "level": "L1",
+ "prereqs": [
+  {
+   "id": "p1-loops",
+   "label": "Loops"
+  }
+ ],
+ "predict": {
+  "q": "def greet(): print(\"hi\") is in a file, and nothing else. What does running the file show?",
+  "opts": [
+   "hi",
+   "Nothing",
+   "An error",
+   "greet"
+  ],
+  "a": 1,
+  "why": "def only defines the function: it teaches Python a new word. Nothing happens until you call it with greet()."
+ },
+ "interactive": {
+  "tool": "python",
+  "goal": "Write two functions of your own that pass Python's checks.",
+  "caption": "Fig. 1 · On the TI-82 you called another program with prgm. In Python you define and call functions in the same file.",
+  "ti82": "PROGRAM:GREET\n:Disp \"HELLO\"\n\nPROGRAM:MAIN\n:prgmGREET",
+  "code": "def greet(name):\n    return \"Hello, \" + name + \"!\"\n\nprint(greet(\"Bryan\"))\n",
+  "solution": "def greet(name):\n    return \"Hello, \" + name + \"!\"\n\ndef double(x):\n    return x * 2\n\ndef area(width, height):\n    return width * height\n\nprint(greet(\"Bryan\"))\nprint(double(21))\nprint(area(3, 4))\n",
+  "tasks": [
+   {
+    "text": "Run it. Then add a second call, greet with another name, if you like.",
+    "check": {
+     "out": "^Hello, Bryan!$"
+    }
+   },
+   {
+    "text": "Write a function double(x) that returns x times 2. Python checks that double(21) is 42.",
+    "check": {
+     "test": "double(21) == 42 and double(0) == 0"
+    }
+   },
+   {
+    "text": "Write area(width, height) that returns the area of a rectangle. Python checks area(3, 4) is 12.",
+    "check": {
+     "test": "area(3, 4) == 12 and area(5, 1) == 5"
+    }
+   }
+  ]
+ },
+ "idea": [
+  "A function is a named block of code you can run whenever you like by calling its name.",
+  "It can take inputs (parameters) and hand back a result with return."
+ ],
+ "mechanism": {
+  "text": [
+   "def name(parameters): starts a function. The indented block is its body. Calling name(values) runs the body with those values.",
+   "return sends a value back to wherever the function was called, so print(double(21)) prints 42. print inside a function only shows text; return lets the caller use the result.",
+   "Functions keep programs tidy: write a thing once, name it well, and use it everywhere. Python's own print, input and int are functions too."
+  ],
+  "equation": {
+   "code": "def area(width, height):     # define: name and inputs\n    return width * height     # hand back the result\n\nprint(area(3, 4))            # call: prints 12",
+   "caption": "Define once, call as often as you like."
+  },
+  "figure": {
+   "tool": "python",
+   "code": "def double(x):\n    return x * 2\n\nprint(double(5))\nprint(double(double(5)))",
+   "output": "10\n20",
+   "caption": "A function's result can feed straight into another call."
+  }
+ },
+ "try": {
+  "q": "Write a function is_even(n) that returns True when n is even.",
+  "a": [
+   "def is_even(n):",
+   "    return n % 2 == 0",
+   "The comparison itself is already True or False, so return it directly."
+  ]
+ },
+ "practice": {
+  "need": 3,
+  "bank": [
+   {
+    "q": "Which line defines a function?",
+    "opts": [
+     "function f():",
+     "def f():",
+     "f = def():",
+     "define f:"
+    ],
+    "a": 1,
+    "why": "def, the name, brackets, colon."
+   },
+   {
+    "q": "def f(x): return x + 1. What is f(f(1))?",
+    "opts": [
+     "2",
+     "3",
+     "1",
+     "Error"
+    ],
+    "a": 1,
+    "why": "f(1) is 2, f(2) is 3."
+   },
+   {
+    "q": "What does a function without return give back?",
+    "opts": [
+     "0",
+     "None",
+     "An error",
+     "Its last line"
+    ],
+    "a": 1,
+    "why": "Python's 'nothing' value."
+   },
+   {
+    "q": "In def area(width, height), what are width and height?",
+    "opts": [
+     "Results",
+     "Parameters (inputs)",
+     "Global names",
+     "Strings"
+    ],
+    "a": 1,
+    "why": "They receive the values passed in the call."
+   },
+   {
+    "q": "Why write functions?",
+    "opts": [
+     "Python requires them",
+     "To reuse and name a piece of work",
+     "They run faster",
+     "To hide errors"
+    ],
+    "a": 1,
+    "why": "Name it once, use it everywhere."
+   }
+  ]
+ },
+ "mission": {
+  "heading": "Pencil mission",
+  "task": "Design a function for the TI-82 game: a name, its inputs and what it returns, for 'did the ship hit a rock?'. Write it in Python on paper.",
+  "solution": [
+   {
+    "t": "def hit(ship_x, rock_x, rock_y):"
+   },
+   {
+    "t": "    return rock_x == ship_x and rock_y == 7"
+   },
+   {
+    "t": "Inputs: where the ship and rock are. Output: True or False. The game's loop can then say if hit(...): game over."
+   }
+  ]
+ },
+ "threads": [
+  {
+   "id": "p1-reading-errors",
+   "label": "When Python stops with a message"
+  },
+  {
+   "id": "p2-space-race",
+   "label": "start() and turn(): the game is two functions"
+  }
+ ],
+ "reading": [
+  {
+   "cite": "Python documentation, The Python Tutorial, section 4.8, \"Defining Functions\".",
+   "url": "https://docs.python.org/3/tutorial/controlflow.html#defining-functions"
+  }
+ ]
+}

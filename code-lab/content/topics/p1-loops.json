@@ -1,0 +1,181 @@
+{
+ "id": "p1-loops",
+ "module": "P1",
+ "title": "Loops",
+ "level": "L1",
+ "prereqs": [
+  {
+   "id": "p1-decisions",
+   "label": "Decisions: if"
+  }
+ ],
+ "predict": {
+  "q": "What numbers does for i in range(1, 4): print(i) show?",
+  "opts": [
+   "1 2 3 4",
+   "1 2 3",
+   "0 1 2 3",
+   "4"
+  ],
+  "a": 1,
+  "why": "range(1, 4) starts at 1 and stops before 4. 'Up to but not including' is a Python habit you will meet often."
+ },
+ "interactive": {
+  "tool": "python",
+  "goal": "Count up with for, then count down with while.",
+  "caption": "Fig. 1 · For( on the TI-82 counted from a start to an end. range() stops one before the end.",
+  "ti82": ":For(I,1,5)\n:Disp I\n:End",
+  "code": "for i in range(1, 6):\n    print(i)\n",
+  "solution": "for i in range(1, 11):\n    print(i)\n\nn = 3\nwhile n > 0:\n    print(n)\n    n = n - 1\nprint(\"Liftoff!\")\n",
+  "tasks": [
+   {
+    "text": "Run it: 1 to 5.",
+    "check": {
+     "out": "^1\\n2\\n3\\n4\\n5$"
+    }
+   },
+   {
+    "text": "Make it count to 10.",
+    "check": {
+     "out": "^10$",
+     "notcode": "print\\(10\\)"
+    }
+   },
+   {
+    "text": "Below it, write a countdown with while: 3, 2, 1, then Liftoff!",
+    "check": {
+     "out": "3\\n2\\n1\\nLiftoff!",
+     "code": "while"
+    }
+   }
+  ]
+ },
+ "idea": [
+  "for repeats its block once for each item: each number in a range, each letter in a word, each score in a list.",
+  "while repeats as long as a condition stays true, so something inside must change it, or it never stops."
+ ],
+ "mechanism": {
+  "text": [
+   "range(1, 6) makes the numbers 1, 2, 3, 4, 5. range(5) alone gives 0 to 4: five numbers starting at zero.",
+   "while is like the TI-82's While or a Goto loop. If nothing in the block changes the condition, it runs forever. Here the lab stops it after five seconds; on a real computer, press Control-C.",
+   "break leaves a loop early. It is how a game loop ends when the player quits."
+  ],
+  "equation": {
+   "code": "n = 3\nwhile n > 0:      # check, then run the block\n    print(n)\n    n = n - 1     # change the thing being checked\nprint(\"Liftoff!\")",
+   "caption": "A while loop needs something inside that moves it toward stopping."
+  },
+  "figure": {
+   "tool": "python",
+   "code": "for letter in \"TI-82\":\n    print(letter)",
+   "output": "T\nI\n-\n8\n2",
+   "caption": "for walks through anything with parts, even a word."
+  }
+ },
+ "try": {
+  "q": "Add up the numbers 1 to 100 with a for loop. What total should you get?",
+  "a": [
+   "total = 0",
+   "for i in range(1, 101): total = total + i (indented on the next line)",
+   "print(total) gives 5050. Python can also do it in one line: sum(range(1, 101))."
+  ]
+ },
+ "practice": {
+  "need": 3,
+  "bank": [
+   {
+    "q": "How many times does for i in range(3): run?",
+    "opts": [
+     "2",
+     "3",
+     "4",
+     "Forever"
+    ],
+    "a": 1,
+    "why": "0, 1, 2: three times."
+   },
+   {
+    "q": "What is the first number from range(2, 5)?",
+    "opts": [
+     "0",
+     "2",
+     "3",
+     "5"
+    ],
+    "a": 1,
+    "why": "range starts at the first number."
+   },
+   {
+    "q": "What is the last number from range(2, 5)?",
+    "opts": [
+     "4",
+     "5",
+     "3",
+     "2"
+    ],
+    "a": 0,
+    "why": "It stops before the end."
+   },
+   {
+    "q": "n = 1; while n < 100: n = n * 2. What is n after the loop?",
+    "opts": [
+     "64",
+     "100",
+     "128",
+     "It never ends"
+    ],
+    "a": 2,
+    "why": "1, 2, 4, … 64, then 128, which is not under 100, so the loop stops."
+   },
+   {
+    "q": "Which ends a loop early?",
+    "opts": [
+     "stop",
+     "break",
+     "end",
+     "exit loop"
+    ],
+    "a": 1,
+    "why": "break jumps out of the nearest loop."
+   },
+   {
+    "q": "A while loop never ends. The most likely cause?",
+    "opts": [
+     "Python is slow",
+     "Nothing inside changes the condition",
+     "Too many prints",
+     "Missing quotes"
+    ],
+    "a": 1,
+    "why": "Something must move the loop toward false."
+   }
+  ]
+ },
+ "mission": {
+  "heading": "Pencil mission",
+  "task": "Trace by hand: total = 0; for i in range(1, 5): total = total + i * i. Write total after each pass. What is printed by print(total)?",
+  "solution": [
+   {
+    "t": "i = 1: total 1. i = 2: total 5. i = 3: total 14. i = 4: total 30."
+   },
+   {
+    "t": "It prints 30, the sum of the first four squares."
+   }
+  ]
+ },
+ "threads": [
+  {
+   "id": "p1-functions",
+   "label": "Naming a block so you can reuse it"
+  },
+  {
+   "id": "p2-space-race",
+   "label": "The loop that runs a game"
+  }
+ ],
+ "reading": [
+  {
+   "cite": "Python documentation, The Python Tutorial, sections 4.2 to 4.4, \"for\", \"range()\" and \"break\".",
+   "url": "https://docs.python.org/3/tutorial/controlflow.html"
+  }
+ ]
+}

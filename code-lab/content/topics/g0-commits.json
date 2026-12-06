@@ -1,0 +1,267 @@
+{
+ "id": "g0-commits",
+ "module": "G0",
+ "title": "Commits are save states",
+ "level": "L1",
+ "prereqs": [
+  {
+   "id": "f0-safe-to-touch",
+   "label": "What's safe to touch"
+  }
+ ],
+ "predict": {
+  "q": "On your TI-82 you kept a working copy of a game before trying a risky change. What is the git word for that kept copy?",
+  "opts": [
+   "A branch",
+   "A commit",
+   "A merge",
+   "A push"
+  ],
+  "a": 1,
+  "why": "A commit is a save point: a snapshot of every file at one moment, with a note saying what changed. You can always go back to it."
+ },
+ "interactive": {
+  "tool": "git",
+  "goal": "Make three save points, travel back to the first, then come home.",
+  "caption": "Fig. 1 · Each circle is a commit (a save point). The ringed one is where you are.",
+  "file": "SPACE.82p",
+  "lines": [
+   ":ClrHome",
+   ":Disp \"SPACE RACE\"",
+   ":5→S",
+   ":0→P",
+   ":Disp \"GO!\""
+  ],
+  "firstMsg": "First version of the game",
+  "edits": [
+   {
+    "label": "Rename the game",
+    "line": 1,
+    "text": ":Disp \"STAR DASH\"",
+    "msg": "Rename the game"
+   },
+   {
+    "label": "Faster ship",
+    "line": 2,
+    "text": ":9→S",
+    "msg": "Make the ship faster"
+   },
+   {
+    "label": "Start with 10 points",
+    "line": 3,
+    "text": ":10→P",
+    "msg": "Start with 10 points"
+   },
+   {
+    "label": "Bigger GO",
+    "line": 4,
+    "text": ":Disp \"READY... GO!\"",
+    "msg": "Bigger start message"
+   }
+  ],
+  "allow": [
+   "edit",
+   "commit",
+   "visit"
+  ],
+  "tasks": [
+   {
+    "text": "Make one edit to the game. It is not saved yet: see the note above the file.",
+    "check": {
+     "edited": true
+    }
+   },
+   {
+    "text": "Commit it. A new circle appears.",
+    "check": {
+     "commits": 2
+    }
+   },
+   {
+    "text": "Make two more edits, committing after each.",
+    "check": {
+     "commits": 4
+    }
+   },
+   {
+    "text": "Go back to c1, the first version. Your later saves are not lost.",
+    "check": {
+     "visited": true
+    }
+   },
+   {
+    "text": "Come home: tap Back to main.",
+    "check": {
+     "back": true
+    }
+   }
+  ]
+ },
+ "idea": [
+  "A commit is a snapshot of your project at one moment, with a short note about what changed.",
+  "Commits line up into a history. You can look at, or go back to, any one of them, so a mistake is never final."
+ ],
+ "mechanism": {
+  "text": [
+   "Git watches a folder. When you edit files, git notices the difference from the last commit. Committing records the new version and links it to the one before.",
+   "Each commit gets an ID (a long code like 5fc6e18; here, c1, c2…), the author, the time and your message. Good messages say what and why: 'Make the ship faster', not 'stuff'.",
+   "Going back to an old commit is like loading an old save: you can look around and even run it, then return to the newest. Nothing is overwritten."
+  ],
+  "equation": {
+   "code": "git add SPACE.82p\ngit commit -m \"Make the ship faster\"\ngit log --oneline",
+   "caption": "Pick the files to save, save them with a message, then list the history."
+  },
+  "figure": {
+   "tool": "git",
+   "file": "SPACE.82p",
+   "lines": [
+    ":ClrHome",
+    ":Disp \"SPACE RACE\"",
+    ":5→S",
+    ":0→P",
+    ":Disp \"GO!\""
+   ],
+   "edits": [
+    {
+     "label": "Rename the game",
+     "line": 1,
+     "text": ":Disp \"STAR DASH\"",
+     "msg": "Rename the game"
+    },
+    {
+     "label": "Faster ship",
+     "line": 2,
+     "text": ":9→S",
+     "msg": "Make the ship faster"
+    },
+    {
+     "label": "Start with 10 points",
+     "line": 3,
+     "text": ":10→P",
+     "msg": "Start with 10 points"
+    },
+    {
+     "label": "Bigger GO",
+     "line": 4,
+     "text": ":Disp \"READY... GO!\"",
+     "msg": "Bigger start message"
+    }
+   ],
+   "demo": [
+    "edit:1",
+    "commit:Make the ship faster",
+    "edit:0",
+    "commit:Rename the game"
+   ],
+   "caption": "Three commits in a row: each one points back to the one before.",
+   "alt": "Three commits in a line"
+  }
+ },
+ "try": {
+  "q": "Why is 'Fixed it' a poor commit message? Write a better one for changing the ship's speed from 5 to 9.",
+  "a": [
+   "In six months 'Fixed it' tells you nothing: fixed what, and why?",
+   "Better: 'Make the ship faster (speed 5 to 9) so level 1 is less slow'. Short first line, the why if it helps."
+  ]
+ },
+ "practice": {
+  "need": 3,
+  "bank": [
+   {
+    "q": "What does a commit hold?",
+    "opts": [
+     "Only the lines you changed",
+     "A snapshot of the project plus a message",
+     "A copy on GitHub",
+     "A backup of your whole disk"
+    ],
+    "a": 1,
+    "why": "Git stores the full state at that moment (cleverly, so unchanged files cost nothing)."
+   },
+   {
+    "q": "You edited a file but did not commit. Is the edit in the history?",
+    "opts": [
+     "Yes",
+     "No, not until you commit",
+     "Only on GitHub",
+     "Only if you saved in the editor"
+    ],
+    "a": 1,
+    "why": "Saving in the editor writes the file; committing records it in history. Two different saves."
+   },
+   {
+    "q": "You go back to an old commit. What happens to the newer ones?",
+    "opts": [
+     "Deleted",
+     "Still there; you can return",
+     "Merged into the old one",
+     "Sent to GitHub"
+    ],
+    "a": 1,
+    "why": "Visiting the past never erases the future in git."
+   },
+   {
+    "q": "Best commit message?",
+    "opts": [
+     "update",
+     "asdf",
+     "Add a score counter to the game",
+     "changes"
+    ],
+    "a": 2,
+    "why": "It says what changed in plain words."
+   },
+   {
+    "q": "What is the hidden folder where git keeps all commits?",
+    "opts": [
+     ".git",
+     "Documents",
+     ".history",
+     "Library"
+    ],
+    "a": 0,
+    "why": "That is why deleting .git loses the history: it is all in there."
+   },
+   {
+    "q": "Your TI-82 game broke after a change. With git, the fix is…",
+    "opts": [
+     "Start over",
+     "Go back to the last commit that worked",
+     "Delete the folder",
+     "Buy a new calculator"
+    ],
+    "a": 1,
+    "why": "Every commit is a restore point."
+   }
+  ]
+ },
+ "mission": {
+  "heading": "Pencil mission",
+  "task": "Draw the history of something you have changed over time (a resume, a recipe, a song) as a row of circles. Give each circle a one-line commit message.",
+  "solution": [
+   {
+    "t": "Example: c1 'First resume', c2 'Add 2024 job', c3 'Cut to one page', c4 'New phone number'."
+   },
+   {
+    "t": "If you could only go back to one of them, which would it be? That is the point of committing often."
+   }
+  ]
+ },
+ "threads": [
+  {
+   "id": "g0-branches",
+   "label": "Commits that split off on their own line"
+  },
+  {
+   "id": "p2-ti82-game",
+   "label": "The Unit 1 game you will commit as you build it"
+  }
+ ],
+ "reading": [
+  {
+   "cite": "Scott Chacon and Ben Straub, Pro Git, 2nd edition (Apress, 2014), chapter 2, \"Git Basics\".",
+   "note": "Free online. Section 2.2 covers recording changes.",
+   "url": "https://git-scm.com/book/en/v2/Git-Basics-Recording-Changes-to-the-Repository"
+  }
+ ]
+}

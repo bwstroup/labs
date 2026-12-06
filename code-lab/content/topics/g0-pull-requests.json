@@ -1,0 +1,273 @@
+{
+ "id": "g0-pull-requests",
+ "module": "G0",
+ "title": "Pull requests",
+ "level": "L1",
+ "prereqs": [
+  {
+   "id": "g0-branches",
+   "label": "Branches"
+  },
+  {
+   "id": "g0-repo-and-github",
+   "label": "Repo, local and GitHub"
+  }
+ ],
+ "predict": {
+  "q": "When you approved and merged Sound Atlas pull request 6 last night, what did the merge actually do?",
+  "opts": [
+   "Copied the app to your iPad",
+   "Joined the branch's commits into main, so the live site updated",
+   "Deleted the old Sound Atlas",
+   "Sent an email to GitHub"
+  ],
+  "a": 1,
+  "why": "A pull request is a request to pull a branch into main. Merging grants it: main gains the branch's commits, and GitHub Pages publishes main."
+ },
+ "interactive": {
+  "tool": "pr",
+  "goal": "Take your real pull request apart, then merge it again.",
+  "caption": "Fig. 1 · Your Sound Atlas pull request 6, as GitHub shows it. Tap each part.",
+  "pr": {
+   "number": 6,
+   "title": "Sound Atlas: move into labs, Shorthand module v0.1, standards pass",
+   "author": "bwstroup",
+   "from": "sound-atlas-shorthand",
+   "to": "main",
+   "body": [
+    "What changed: Sound Atlas joins the repo; Shorthand module v0.1 (fifth tab); standards pass.",
+    "What was checked: 176 checks passed; browser test at iPhone and iPad size.",
+    "Not checked: real iPad Safari; design tokens."
+   ],
+   "commits": [
+    "Sound Atlas: artifact version of 2026-12-05, unchanged",
+    "Sound Atlas v2: Shorthand module v0.1 and standards pass"
+   ],
+   "files": [
+    "BATON.md",
+    "sound-atlas/index.html",
+    "sound-atlas/app.js",
+    "sound-atlas/modules/shorthand/shorthand.json",
+    "sound-atlas/content/sounds.json",
+    "sound-atlas/store.js",
+    "sound-atlas/tests/check.js"
+   ],
+   "checks": [
+    "Reviewer: you (bwstroup).",
+    "Your verdict: no fixes needed."
+   ],
+   "mergedText": "Merged by bwstroup on December 5, 2026, at 11:24 PM your time. The two commits joined main and GitHub Pages published them.",
+   "fileCount": 15
+  },
+  "parts": [
+   {
+    "k": "title",
+    "label": "Title and number",
+    "explain": "A one-line summary, and a number GitHub gives each request in this repo. People say 'PR 6'."
+   },
+   {
+    "k": "state",
+    "label": "Branches",
+    "explain": "The heart of it: merge the commits on sound-atlas-shorthand into main. The arrow always points from the side branch into the trusted one."
+   },
+   {
+    "k": "body",
+    "label": "Description",
+    "explain": "The author explains what changed, what was checked and what was not. Your labs rules ask for exactly these three, so a reviewer knows what to trust."
+   },
+   {
+    "k": "commits",
+    "label": "Commits",
+    "explain": "The save points on the branch. Here, first the untouched artifact (a clean restore point), then the upgrade."
+   },
+   {
+    "k": "files",
+    "label": "Files changed",
+    "explain": "Every changed line, old in one colour and new in another. This tab is where a reviewer reads the actual change."
+   },
+   {
+    "k": "checks",
+    "label": "Review",
+    "explain": "You were asked to review. A reviewer can approve, comment, or request changes. You read it and decided no fixes were needed."
+   },
+   {
+    "k": "merge",
+    "label": "Merge",
+    "explain": "Merging adds a merge commit on main that brings in the branch's commits. The branch's work is now part of main, and the site updates within a minute or two.",
+    "early": "Merge comes last. Look at the other parts first: a reviewer reads before merging."
+   }
+  ],
+  "tasks": [
+   {
+    "text": "Tap every part of the pull request and read what it is.",
+    "check": {
+     "seen": 6
+    }
+   },
+   {
+    "text": "Now press Merge pull request.",
+    "check": {
+     "merged": true
+    }
+   }
+  ]
+ },
+ "idea": [
+  "A pull request asks: please pull the commits on my branch into main. It is a page where the change is described, read and discussed before it joins.",
+  "Reviewing means reading the change and deciding. Merging means saying yes: the branch joins main."
+ ],
+ "mechanism": {
+  "text": [
+   "Pull requests are a GitHub feature, not part of git itself. Git can merge on its own; GitHub adds the page so a person can look first.",
+   "The Files changed tab shows a diff: removed lines and added lines. You do not have to understand every line. Ask: does the description match, was it checked, and is anything surprising?",
+   "After the merge, the branch has done its job. GitHub offers to delete it; that removes only the name tag, because the commits now live in main."
+  ],
+  "equation": {
+   "code": "sound-atlas-shorthand  ──►  main\n  2 commits, 15 files     review, then merge",
+   "caption": "A pull request: a branch, a destination, and a decision."
+  },
+  "figure": {
+   "tool": "pr",
+   "pr": {
+    "number": 6,
+    "title": "Sound Atlas: move into labs, Shorthand module v0.1, standards pass",
+    "author": "bwstroup",
+    "from": "sound-atlas-shorthand",
+    "to": "main",
+    "body": [
+     "What changed: Sound Atlas joins the repo; Shorthand module v0.1 (fifth tab); standards pass.",
+     "What was checked: 176 checks passed; browser test at iPhone and iPad size.",
+     "Not checked: real iPad Safari; design tokens."
+    ],
+    "commits": [
+     "Sound Atlas: artifact version of 2026-12-05, unchanged",
+     "Sound Atlas v2: Shorthand module v0.1 and standards pass"
+    ],
+    "files": [
+     "BATON.md",
+     "sound-atlas/index.html",
+     "sound-atlas/app.js",
+     "sound-atlas/modules/shorthand/shorthand.json",
+     "sound-atlas/content/sounds.json",
+     "sound-atlas/store.js",
+     "sound-atlas/tests/check.js"
+    ],
+    "checks": [
+     "Reviewer: you (bwstroup).",
+     "Your verdict: no fixes needed."
+    ],
+    "mergedText": "Merged by bwstroup on December 5, 2026, at 11:24 PM your time. The two commits joined main and GitHub Pages published them.",
+    "fileCount": 15
+   },
+   "parts": [],
+   "caption": "What the merge did: the branch left main, gained two commits, and came back in a merge commit."
+  }
+ },
+ "try": {
+  "q": "A pull request description says 'Not checked: real iPad Safari'. As the reviewer, what are your choices?",
+  "a": [
+   "Merge anyway, if the risk is small and you can check on your iPad right after (what you did for PR 6).",
+   "Or ask for changes, or open the branch's preview yourself first. Either is fine; the point is that you decide knowing what was and was not tested."
+  ]
+ },
+ "practice": {
+  "need": 3,
+  "bank": [
+   {
+    "q": "In a pull request from sound-atlas-shorthand to main, which branch changes when you merge?",
+    "opts": [
+     "sound-atlas-shorthand",
+     "main",
+     "Both",
+     "Neither"
+    ],
+    "a": 1,
+    "why": "main receives the commits."
+   },
+   {
+    "q": "Is a pull request part of git or of GitHub?",
+    "opts": [
+     "Git",
+     "GitHub (and similar sites)",
+     "Python",
+     "Your iPad"
+    ],
+    "a": 1,
+    "why": "Git merges; GitHub adds the page for review and discussion."
+   },
+   {
+    "q": "Where do you read the actual changed lines?",
+    "opts": [
+     "Title",
+     "Files changed",
+     "Commits list",
+     "Settings"
+    ],
+    "a": 1,
+    "why": "Files changed shows the diff."
+   },
+   {
+    "q": "What does 'approve' mean in a review?",
+    "opts": [
+     "The change is merged",
+     "You read it and are happy for it to merge",
+     "It is deleted",
+     "It is sent to the App Store"
+    ],
+    "a": 1,
+    "why": "Approving and merging are separate steps; one person often does both in a small project."
+   },
+   {
+    "q": "After merging, deleting the branch…",
+    "opts": [
+     "Deletes the work",
+     "Removes only the name tag; the commits are in main",
+     "Breaks the site",
+     "Is required"
+    ],
+    "a": 1,
+    "why": "The commits are part of main now."
+   },
+   {
+    "q": "Why did Claude open a pull request instead of changing main directly?",
+    "opts": [
+     "GitHub forbids direct changes",
+     "So you could see and decide before the live site changed",
+     "To make it slower",
+     "Pull requests are cheaper"
+    ],
+    "a": 1,
+    "why": "Main is the live site. The pull request is your checkpoint."
+   }
+  ]
+ },
+ "mission": {
+  "heading": "Bench: on your own computer",
+  "pad": false,
+  "task": "Open github.com/bwstroup/labs/pull/6 and click the Files changed tab. Find shorthand.json and read three lines of your shorthand vocabulary in the diff.",
+  "solution": [
+   {
+    "t": "Added lines have a + and a green-tinted background. A brand-new file is all added lines."
+   },
+   {
+    "t": "You will see entries from your approved vocabulary, with / for chaining and . for rough draft. That is your own design, now in main."
+   }
+  ]
+ },
+ "threads": [
+  {
+   "id": "g0-merge-and-conflicts",
+   "label": "What the merge does line by line"
+  },
+  {
+   "id": "t1-code-review-at-work",
+   "label": "Pull requests and reviews at work"
+  }
+ ],
+ "reading": [
+  {
+   "cite": "GitHub Docs, \"About pull requests\".",
+   "url": "https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests"
+  }
+ ]
+}

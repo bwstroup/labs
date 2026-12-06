@@ -1,0 +1,150 @@
+{
+  "title": "Code Lab",
+  "subtitle": "How computers work, where things live, then Python",
+  "comingText": "Coming in a later unit",
+  "levels": {
+    "L1": "first look",
+    "L2": "everyday use",
+    "L3": "under the hood"
+  },
+  "about": [
+    "A study app for learning to code from the ground up: how a computer works from the electrons up, then files and folders, git and GitHub, then Python.",
+    "Each card follows the Engineering Lab loop: predict, the idea, a hands-on lab, how it works, try it, practice until three right in a row, then a bench task on your own computer or the Pencil pad.",
+    "The circuits, tiny computer, terminal, folder trees and git labs are pretend and live only on this page. The Python labs run real Python (Pyodide) inside the page, downloaded the first time you press Run; nothing is installed on the device and nothing touches your files.",
+    "Prerequisite chips are suggestions, never locks. Progress is saved in this browser, so the phone and the iPad keep separate progress."
+  ],
+  "rungs": [
+    {
+      "id": "u00",
+      "name": "Unit 00 · How computers work",
+      "modules": [
+        "H0",
+        "C0",
+        "A0"
+      ]
+    },
+    {
+      "id": "u0",
+      "name": "Unit 0 · Where things live",
+      "modules": [
+        "F0",
+        "G0"
+      ]
+    },
+    {
+      "id": "u1",
+      "name": "Unit 1 · Python",
+      "modules": [
+        "P1",
+        "P2",
+        "T1"
+      ]
+    }
+  ],
+  "side": {
+    "id": "later",
+    "name": "Later topics",
+    "note": "Added when the units before them are done.",
+    "modules": [
+      "S1"
+    ]
+  },
+  "modules": {
+    "H0": {
+      "title": "From electrons to logic",
+      "start": "L1",
+      "intro": "Switches, bits, logic gates, an adder that does 2 + 2, and memory that holds the answer.",
+      "cards": [
+        "h0-switches",
+        "h0-bits",
+        "h0-gates",
+        "h0-adder",
+        "h0-memory"
+      ]
+    },
+    "C0": {
+      "title": "The machine",
+      "start": "L1",
+      "intro": "Inside a calculator, a tiny computer you step through, the layers from Python to machine code, and the garages.",
+      "cards": [
+        "c0-calculator",
+        "c0-cpu",
+        "c0-layers",
+        "c0-garages"
+      ]
+    },
+    "A0": {
+      "title": "Programs that play",
+      "start": "L2",
+      "intro": "How arcade chasers pick a target, how Deep Blue searched, and why 4 is always 4.",
+      "cards": [
+        "a0-pac-man",
+        "a0-deep-blue",
+        "a0-why-4-is-4"
+      ]
+    },
+    "F0": {
+      "title": "Files and folders",
+      "start": "L1",
+      "intro": "What a file is, the folder tree, paths, what is safe to touch, and the terminal.",
+      "cards": [
+        "f0-what-is-a-file",
+        "f0-folders-are-a-tree",
+        "f0-paths",
+        "f0-safe-to-touch",
+        "f0-terminal"
+      ]
+    },
+    "G0": {
+      "title": "Git and GitHub",
+      "start": "L1",
+      "intro": "Save points, two copies of a repository, branches, pull requests and merges, ending in a tour of your own repository.",
+      "cards": [
+        "g0-commits",
+        "g0-repo-and-github",
+        "g0-branches",
+        "g0-pull-requests",
+        "g0-merge-and-conflicts",
+        "g0-tour"
+      ]
+    },
+    "P1": {
+      "title": "First programs: Hello, world",
+      "start": "L1",
+      "intro": "From Hello, world to functions and error messages, with your TI-82 BASIC beside the Python that does the same job.",
+      "cards": [
+        "p1-hello-world",
+        "p1-variables",
+        "p1-input-and-text",
+        "p1-decisions",
+        "p1-loops",
+        "p1-functions",
+        "p1-reading-errors"
+      ]
+    },
+    "P2": {
+      "title": "A TI-82-style game",
+      "start": "L1",
+      "intro": "Random numbers, lists, and a 16 by 8 dodge game you finish in four steps.",
+      "cards": [
+        "p2-random-guess",
+        "p2-lists",
+        "p2-space-race"
+      ]
+    },
+    "T1": {
+      "title": "Tools and conventions at work",
+      "start": "L2",
+      "intro": "Running Python on a real computer, installing packages, and the style teams expect.",
+      "cards": [
+        "t1-python-on-your-computer",
+        "t1-packages",
+        "t1-conventions"
+      ]
+    },
+    "S1": {
+      "title": "Data security and encryption",
+      "start": "L2"
+    }
+  }
+}

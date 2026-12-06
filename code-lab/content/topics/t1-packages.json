@@ -1,0 +1,234 @@
+{
+ "id": "t1-packages",
+ "module": "T1",
+ "title": "Packages: pip and virtual environments",
+ "level": "L2",
+ "prereqs": [
+  {
+   "id": "t1-python-on-your-computer",
+   "label": "Python on a real computer"
+  }
+ ],
+ "predict": {
+  "q": "A colleague's script starts with import pandas and fails on your laptop with ModuleNotFoundError. Why?",
+  "opts": [
+   "The script is broken",
+   "pandas is a package that is not installed in your Python yet",
+   "Your Python is too new",
+   "pandas is a typo"
+  ],
+  "a": 1,
+  "why": "pandas is not part of standard Python. Packages are installed separately, with pip, usually inside a virtual environment for the project."
+ },
+ "interactive": {
+  "tool": "terminal",
+  "goal": "Make a project environment, turn it on, install a package and list what is installed.",
+  "caption": "Fig. 1 · A pretend terminal. The (.venv) at the start of the prompt means the environment is on.",
+  "fs": {
+   "Users": {
+    "bryan": {
+     "Documents": {
+      "code-lab": {
+       "hello.py": "print(\"Hello, world!\")",
+       "space_race.py": ""
+      }
+     },
+     "Downloads": {}
+    }
+   }
+  },
+  "home": "/Users/bryan",
+  "start": "/Users/bryan/Documents/code-lab",
+  "user": "bryan",
+  "chips": [
+   "python3 -m venv .venv",
+   "source .venv/bin/activate",
+   "pip install requests",
+   "pip list"
+  ],
+  "fake": [
+   {
+    "cmd": "(python3|python|py) -m venv \\.venv",
+    "out": "(made a hidden folder .venv: a private Python just for this project)"
+   },
+   {
+    "cmd": "source \\.venv/bin/activate|\\.venv\\\\Scripts\\\\activate",
+    "out": "",
+    "prompt": "(.venv) "
+   },
+   {
+    "cmd": "pip3? install requests",
+    "out": "Collecting requests\n  Downloading requests-2.32.3-py3-none-any.whl (64 kB)\nInstalling collected packages: urllib3, idna, charset-normalizer, certifi, requests\nSuccessfully installed certifi charset-normalizer idna requests urllib3"
+   },
+   {
+    "cmd": "pip3? list",
+    "out": "Package            Version\n------------------ ---------\ncertifi            2024.8.30\ncharset-normalizer 3.4.0\nidna               3.10\npip                24.2\nrequests           2.32.3\nurllib3            2.2.3"
+   },
+   {
+    "cmd": "pip3? freeze > requirements\\.txt",
+    "out": "(wrote the list of packages and versions to requirements.txt)"
+   }
+  ],
+  "tasks": [
+   {
+    "text": "Make a virtual environment: python3 -m venv .venv",
+    "check": {
+     "cmd": "(python3|python|py) -m venv \\.venv"
+    }
+   },
+   {
+    "text": "Turn it on: source .venv/bin/activate (Windows: .venv\\Scripts\\activate)",
+    "check": {
+     "cmd": "source \\.venv/bin/activate|\\.venv\\\\Scripts\\\\activate"
+    }
+   },
+   {
+    "text": "Install a package: pip install requests",
+    "check": {
+     "cmd": "pip3? install requests"
+    }
+   },
+   {
+    "text": "See what is installed: pip list. requests brought four helpers with it.",
+    "check": {
+     "cmd": "pip3? list"
+    }
+   },
+   {
+    "text": "Write the list down for teammates: pip freeze > requirements.txt",
+    "check": {
+     "cmd": "pip3? freeze > requirements\\.txt"
+    }
+   }
+  ]
+ },
+ "idea": [
+  "A package is code other people wrote and shared, such as pandas for tables or requests for web pages. pip installs packages from PyPI, Python's package index.",
+  "A virtual environment is a private set of packages for one project, so projects do not fight over versions."
+ ],
+ "mechanism": {
+  "text": [
+   "python3 -m venv .venv makes the environment, a folder inside the project. Activating it makes python and pip in that terminal use the project's own copy.",
+   "requirements.txt lists the packages a project needs. A teammate runs pip install -r requirements.txt to get the same set.",
+   "At work, installs may go through a company mirror or need IT's approval, and only trusted packages should be used: anyone can publish to PyPI."
+  ],
+  "equation": {
+   "code": "python3 -m venv .venv               # once per project\nsource .venv/bin/activate           # each new terminal (Mac)\npip install pandas                  # add a package\npip freeze > requirements.txt       # record what you used",
+   "caption": "Four commands that set up almost every Python project."
+  },
+  "figure": {
+   "tool": "terminal",
+   "caption": "After activating, the prompt shows (.venv).",
+   "demo": [
+    [
+     [
+      "bryan@mac code-lab %",
+      "source .venv/bin/activate"
+     ],
+     ""
+    ],
+    [
+     [
+      "(.venv) bryan@mac code-lab %",
+      "pip install pandas"
+     ],
+     "Successfully installed numpy pandas python-dateutil pytz six tzdata"
+    ]
+   ]
+  }
+ },
+ "try": {
+  "q": "Should the .venv folder go into git? What goes in instead?",
+  "a": [
+   "No. It is large, and it is built for one computer.",
+   "Commit requirements.txt and list .venv in a file called .gitignore, so git skips it. Anyone can rebuild the environment from requirements.txt."
+  ]
+ },
+ "practice": {
+  "need": 3,
+  "bank": [
+   {
+    "q": "What does pip do?",
+    "opts": [
+     "Runs Python",
+     "Installs Python packages",
+     "Makes folders",
+     "Pushes to GitHub"
+    ],
+    "a": 1,
+    "why": "pip installs from PyPI (or a company mirror)."
+   },
+   {
+    "q": "Why use a virtual environment?",
+    "opts": [
+     "Speed",
+     "Each project gets its own packages and versions",
+     "Security from viruses",
+     "Required by Python"
+    ],
+    "a": 1,
+    "why": "No clashes between projects."
+   },
+   {
+    "q": "ModuleNotFoundError: No module named 'pandas' means…",
+    "opts": [
+     "A typo in your code",
+     "pandas is not installed in this environment",
+     "Python is broken",
+     "Your file is missing"
+    ],
+    "a": 1,
+    "why": "Install it, or activate the right environment."
+   },
+   {
+    "q": "What is requirements.txt for?",
+    "opts": [
+     "Passwords",
+     "The list of packages a project needs",
+     "Python's settings",
+     "Test results"
+    ],
+    "a": 1,
+    "why": "pip install -r requirements.txt rebuilds the set."
+   },
+   {
+    "q": "Does random need pip install?",
+    "opts": [
+     "Yes",
+     "No: it is in the standard library"
+    ],
+    "a": 1,
+    "why": "Standard-library modules come with Python."
+   }
+  ]
+ },
+ "mission": {
+  "heading": "Bench: on your own computer",
+  "pad": false,
+  "task": "In your code-lab folder on your computer, make and activate a .venv, then pip install rich and run: python3 -c \"from rich import print; print('[bold]Hello[/bold] from a package')\".",
+  "solution": [
+   {
+    "t": "rich is a popular package for colourful terminal text. Hello prints in bold."
+   },
+   {
+    "t": "Close the terminal and open a new one: the environment is off again until you activate it. VS Code can activate it for you once you pick it as the interpreter."
+   }
+  ]
+ },
+ "threads": [
+  {
+   "id": "t1-conventions",
+   "label": "Conventions teammates expect"
+  },
+  {
+   "id": "s1-what-is-encryption",
+   "label": "Why trusted packages matter for security"
+  }
+ ],
+ "reading": [
+  {
+   "cite": "Python Packaging User Guide, \"Install packages in a virtual environment using pip and venv\".",
+   "url": "https://packaging.python.org/en/latest/guides/installing-using-pip-and-virtual-environments/"
+  }
+ ]
+}

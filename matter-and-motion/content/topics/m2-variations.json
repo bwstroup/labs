@@ -1,0 +1,100 @@
+{
+ "id": "m2-variations",
+ "module": "M2",
+ "title": "Calculus of variations",
+ "level": "L3",
+ "prereqs": [
+  {
+   "id": "m2-derivative",
+   "label": "The derivative as slope"
+  },
+  {
+   "id": "m2-integral",
+   "label": "The integral"
+  }
+ ],
+ "interactive": {
+  "tool": "graph",
+  "model": "bent-path",
+  "bend": 0.25,
+  "caption": "Fig. 1 · Drag the middle dot up or down to bend the path from A to B. The faint line is straight.",
+  "eqCaption": "The length of the path, added up along it."
+ },
+ "idea": [
+  "Ordinary calculus finds the point where a function is smallest. The calculus of variations finds the whole curve that makes a total, such as a length or a travel time, smallest.",
+  "Bend the path either way and its length only grows."
+ ],
+ "mechanism": {
+  "text": [
+   "Write the total as an integral along the curve. For length, the piece added at each step is the square root of one plus the slope squared.",
+   "At the best curve, any small bend changes the total by nothing to first order, just as the slope is zero at the bottom of a valley. Working that condition through gives the Euler–Lagrange equation.",
+   "For length, the piece depends only on the slope, so the equation says the slope never changes: the best path is a straight line. Bend it by an amount and the length grows by roughly that amount squared."
+  ],
+  "equation": {
+   "html": "<span class=\"fr\"><span>∂<i>F</i></span><span>∂<i>y</i></span></span> − <span class=\"fr\"><span>d</span><span>d<i>x</i></span></span><span class=\"fr\"><span>∂<i>F</i></span><span>∂<i>y</i>′</span></span> = 0",
+   "caption": "The Euler–Lagrange equation. F is the piece added up along the curve. The best curve satisfies this at every point."
+  },
+  "figure": {
+   "tool": "graph",
+   "model": "bent-path",
+   "bend": 0.3,
+   "caption": "A bent path and the straight one. The straight one is shorter.",
+   "alt": "Bent path from A to B beside the straight line"
+  }
+ },
+ "try": {
+  "q": "Light leaves a lamp, bounces off a flat mirror and reaches your eye. Which path does it take, and what is being made smallest?",
+  "a": [
+   "It takes the path of least travel time, which here is also the shortest path.",
+   "Reflect your eye in the mirror: the shortest route is a straight line to that image. So the angle in equals the angle out."
+  ]
+ },
+ "mission": {
+  "task": "Use the Euler–Lagrange equation to show that the shortest path between two points in a plane is a straight line. Then sketch two bent paths and the straight one.",
+  "solution": [
+   {
+    "eq": {
+     "html": "<i>F</i> = √<span class=\"ov\">1 + <i>y</i>′²</span>",
+     "caption": "The piece of length added at each step."
+    }
+   },
+   {
+    "t": "F does not depend on y itself, so the first term of the equation is 0. The equation then says the second part does not change along the curve."
+   },
+   {
+    "eq": {
+     "html": "<span class=\"fr\"><span>∂<i>F</i></span><span>∂<i>y</i>′</span></span> = <span class=\"fr\"><span><i>y</i>′</span><span>√<span class=\"ov\">1 + <i>y</i>′²</span></span></span> = constant",
+     "caption": "This is constant only if the slope is constant."
+    }
+   },
+   {
+    "t": "A constant slope means a straight line. Through two given points there is exactly one."
+   }
+  ]
+ },
+ "threads": [
+  {
+   "id": "p1-least-action",
+   "label": "Least action: the same idea picks the path of motion"
+  },
+  {
+   "id": "p3-fermat",
+   "label": "Fermat's least time and the bending of light"
+  },
+  {
+   "id": "p5-geodesics",
+   "label": "Geodesics: the straightest paths in curved spacetime"
+  }
+ ],
+ "reading": [
+  {
+   "cite": "Richard Feynman, The Feynman Lectures on Physics, Volume II, chapter 19: The Principle of Least Action.",
+   "url": "https://www.feynmanlectures.caltech.edu/II_19.html",
+   "note": "A lecture he gave as a special talk. Free to read online."
+  },
+  {
+   "cite": "I. M. Gelfand and S. V. Fomin, Calculus of Variations (Prentice-Hall, 1963; Dover reprint, 2000).",
+   "note": "The standard short L3 text."
+  }
+ ]
+}
