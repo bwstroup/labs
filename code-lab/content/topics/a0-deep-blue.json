@@ -1,0 +1,195 @@
+{
+ "id": "a0-deep-blue",
+ "module": "A0",
+ "title": "How Deep Blue played chess",
+ "level": "L2",
+ "prereqs": [
+  {
+   "id": "c0-cpu",
+   "label": "The CPU"
+  }
+ ],
+ "predict": {
+  "q": "In 1997 IBM's Deep Blue beat the world chess champion. How did it choose its moves?",
+  "opts": [
+   "It learned by playing millions of games against itself",
+   "It searched ahead through possible moves, scored the positions with rules written by people, and picked the best",
+   "It copied grandmaster games",
+   "It guessed"
+  ],
+  "a": 1,
+  "why": "Search plus a hand-built scoring function. Learning by self-play came twenty years later, with AlphaZero."
+ },
+ "interactive": {
+  "tool": "ttt",
+  "depth": 9,
+  "goal": "See how far ahead a computer must look to stop losing.",
+  "caption": "Fig. 1 · Tic-tac-toe against a game-tree search. You are X. Choose how many moves ahead the computer looks.",
+  "tasks": [
+   {
+    "text": "Play a game against the full search. Try to win.",
+    "check": {
+     "depth": 9,
+     "result": "notwin"
+    }
+   },
+   {
+    "text": "Switch to 'Looks 1 move ahead' and beat it.",
+    "check": {
+     "depth": 1,
+     "result": "X"
+    }
+   },
+   {
+    "text": "Beat 'Looks 2 moves ahead'. Hint: make two threats at once.",
+    "check": {
+     "depth": 2,
+     "result": "X"
+    }
+   }
+  ]
+ },
+ "idea": [
+  "A game is a tree: from each position, a branch for every legal move, then every reply, and so on. Searching the tree means imagining each line of play.",
+  "Minimax: assume your opponent always picks the reply worst for you, and choose the move whose worst case is best. Deep Blue did this for chess, faster than anything before it."
+ ],
+ "mechanism": {
+  "text": [
+   "Tic-tac-toe's tree is small, 255,168 possible games, so a computer can search to the end and never lose. Chess is not: Claude Shannon estimated in 1950 that there are about 10^120 possible games, far more than atoms in the universe. So chess programs search a few moves deep, then score the position with an evaluation function: material, king safety, pawn structure and so on.",
+   "Alpha-beta pruning skips branches that cannot change the answer: once one reply refutes a move, the rest of that move's replies need not be checked. It gives exactly the same choice as full minimax while searching far fewer positions.",
+   "Deep Blue ran its search on a 30-node IBM computer plus 480 custom chess chips, up to about 200 million positions a second, typically about 12 plies deep (a ply is one player's move) and much deeper on forcing lines. Its evaluation weighed thousands of features, tuned by the team with grandmaster help. It lost to Garry Kasparov 4 to 2 in 1996 and won the New York rematch in May 1997, 3.5 to 2.5.",
+   "Deep Blue did not learn from its games. AlphaZero (2017) learned its own evaluation by playing itself, and searched far fewer positions."
+  ],
+  "equation": {
+   "code": "def minimax(position, my_turn):\n    if the game is over:\n        return its score\n    scores = [minimax(after(move), not my_turn)\n              for move in legal_moves(position)]\n    return max(scores) if my_turn else min(scores)",
+   "caption": "Minimax in Python-like code: a function that calls itself. Deep Blue added a depth limit, an evaluation function and alpha-beta pruning."
+  },
+  "figure": {
+   "tool": "ttt",
+   "position": [
+    "X",
+    null,
+    null,
+    null,
+    "O",
+    null,
+    null,
+    null,
+    "X"
+   ],
+   "caption": "O to move after X took two opposite corners. The full search labels each empty square: a corner loses, an edge draws."
+  }
+ },
+ "try": {
+  "q": "In 'Looks 1 move ahead' mode, why can a fork (two threats at once) beat it?",
+  "a": [
+   "Looking one move ahead, it only sees its own immediate wins; it does not even see your threats.",
+   "Even at two moves it can block only one of two threats. Seeing the fork coming needs a deeper search."
+  ]
+ },
+ "practice": {
+  "need": 3,
+  "bank": [
+   {
+    "q": "Minimax assumes the opponent will:",
+    "opts": [
+     "Always pick the reply worst for you",
+     "Play randomly",
+     "Copy you",
+     "Resign"
+    ],
+    "a": 0,
+    "why": "Plan for the strongest reply."
+   },
+   {
+    "q": "About how many possible chess games did Shannon estimate?",
+    "opts": [
+     "10^120",
+     "1 million",
+     "255,168",
+     "10^12"
+    ],
+    "a": 0,
+    "why": "Too many to search, so programs stop and score."
+   },
+   {
+    "q": "Alpha-beta pruning changes the move chosen?",
+    "opts": [
+     "No: same answer, fewer positions searched",
+     "Yes, it plays worse",
+     "Yes, it plays better",
+     "It picks at random"
+    ],
+    "a": 0,
+    "why": "It skips only branches that cannot matter."
+   },
+   {
+    "q": "About how many positions per second could Deep Blue examine?",
+    "opts": [
+     "200 million",
+     "200",
+     "2 billion billion",
+     "20 thousand"
+    ],
+    "a": 0,
+    "why": "Thanks to its 480 chess chips."
+   },
+   {
+    "q": "What was the 1997 match result?",
+    "opts": [
+     "Deep Blue 3.5, Kasparov 2.5",
+     "Kasparov 4, Deep Blue 2",
+     "A draw",
+     "Deep Blue 6, Kasparov 0"
+    ],
+    "a": 0,
+    "why": "Kasparov won the 1996 match 4 to 2."
+   },
+   {
+    "q": "A ply is:",
+    "opts": [
+     "One player's move",
+     "A full game",
+     "One chess chip",
+     "A kind of pruning"
+    ],
+    "a": 0,
+    "why": "Two plies make one full move."
+   }
+  ]
+ },
+ "mission": {
+  "heading": "Pencil mission",
+  "task": "Draw the game tree for a tic-tac-toe position with three empty squares. Mark each end win, lose or draw, then work backward with minimax to find the best move.",
+  "solution": [
+   {
+    "t": "Three first moves, two replies each, one last move each: six ends."
+   },
+   {
+    "t": "At each level, the player to move takes the best score for them (max for you, min for the opponent), back to the top."
+   }
+  ]
+ },
+ "threads": [
+  {
+   "id": "p1-functions",
+   "label": "Functions that call themselves"
+  },
+  {
+   "id": "a0-pac-man",
+   "label": "Simple rules, no search"
+  }
+ ],
+ "reading": [
+  {
+   "cite": "IBM, 'Deep Blue' (IBM History).",
+   "note": "IBM's account of the 1996 and 1997 matches and the machine.",
+   "url": "https://www.ibm.com/history/deep-blue"
+  },
+  {
+   "cite": "Murray Campbell, A. Joseph Hoane Jr. and Feng-hsiung Hsu, 'Deep Blue', Artificial Intelligence 134 (2002), 57-83.",
+   "note": "The team's own technical paper: the chess chips, the search and the evaluation.",
+   "url": "https://www.sciencedirect.com/science/article/pii/S0004370201001291"
+  }
+ ]
+}

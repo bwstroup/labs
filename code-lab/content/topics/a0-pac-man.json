@@ -1,0 +1,192 @@
+{
+ "id": "a0-pac-man",
+ "module": "A0",
+ "title": "How Pac-Man works",
+ "level": "L2",
+ "prereqs": [
+  {
+   "id": "c0-cpu",
+   "label": "The CPU"
+  }
+ ],
+ "predict": {
+  "q": "How do the ghosts in Pac-Man decide which way to go?",
+  "opts": [
+   "They work out the shortest path through the maze",
+   "At each tile, they take the exit whose next tile is closest, in a straight line, to a target tile",
+   "They move at random",
+   "The arcade owner steers them"
+  ],
+  "a": 1,
+  "why": "No path-finding at all: one distance check per tile. Each ghost just has a different rule for picking its target tile."
+ },
+ "interactive": {
+  "tool": "chase",
+  "goal": "Add each kind of chaser and see how its rule makes it behave.",
+  "caption": "Fig. 1 · A small maze. You are the yellow circle. Each chaser picks a target square with its own rule (shown as an X), then steps toward it.",
+  "tasks": [
+   {
+    "text": "Add a Direct chaser and move a few squares. Its X sits on you.",
+    "check": {
+     "has": "direct"
+    }
+   },
+   {
+    "text": "Add an Ambusher. Its X sits four squares ahead of you.",
+    "check": {
+     "has": "ambush"
+    }
+   },
+   {
+    "text": "Add a Shy chaser. Watch it turn for home when it gets close.",
+    "check": {
+     "has": "shy"
+    }
+   },
+   {
+    "text": "Survive 15 moves with chasers on the board.",
+    "check": {
+     "turns": 15
+    }
+   },
+   {
+    "text": "With three chasers, play until you are caught or reach 30 moves.",
+    "check": {
+     "endsWith": 30
+    }
+   }
+  ]
+ },
+ "idea": [
+  "Pac-Man is a loop: read the joystick, move everything one step, check for collisions, draw the screen, many times a second.",
+  "Each ghost follows one simple rule for choosing a target tile. Different rules make them look as if they had personalities."
+ ],
+ "mechanism": {
+  "text": [
+   "The maze is a grid of tiles stored as data, like your Space Race screen. Each ghost has a target tile. At each tile it looks at the exits it may take (never turning back) and picks the one whose next tile is closest in a straight line to the target. Ties go up, then left, then down, then right.",
+   "The four rules (Namco, 1980): the red ghost targets Pac-Man's own tile; the pink one targets four tiles ahead of him; the blue one uses a point two tiles ahead of him and the red ghost's position; the orange one chases when more than eight tiles away and heads for his corner when closer. Every so often all four switch to scatter mode and head for their own corners, which gives the player breathing room.",
+   "The lab uses the same idea with three rules (Direct, Ambusher, Shy) in a smaller maze, so Shy turns for home at four squares instead of eight.",
+   "A famous bug: when Pac-Man faces up, the 'four tiles ahead' sum also shifts the pink ghost's target four tiles left, from an overflow in the original code. Expert players learned to use it. The game ran on a Z80 at about 3 MHz, the same chip family as your TI-82."
+  ],
+  "equation": {
+   "code": "each frame:\n    read the joystick\n    move Pac-Man one step\n    for each ghost:\n        at a new tile, pick the exit closest to its target\n        move one step\n    if a ghost shares Pac-Man's tile: lose a life\n    draw the screen",
+   "caption": "The game loop. Your Space Race turn() is the same shape."
+  },
+  "figure": {
+   "tool": "chase",
+   "demo": [
+    "direct",
+    "ambush",
+    "shy"
+   ],
+   "caption": "Three chasers waiting in their corners. Each will aim somewhere different."
+  }
+ },
+ "try": {
+  "q": "Why does the Ambusher sometimes come straight at you head-on?",
+  "a": [
+   "Its target is four squares ahead of you. Walk toward it and the target lies between you, so its path meets yours.",
+   "Rules this simple still make surprising behavior, which is what made the original fun to study."
+  ]
+ },
+ "practice": {
+  "need": 3,
+  "bank": [
+   {
+    "q": "What is a ghost's target tile?",
+    "opts": [
+     "The square it is trying to get closer to",
+     "Its starting square",
+     "A power pellet",
+     "The exit"
+    ],
+    "a": 0,
+    "why": "Each ghost's rule picks one."
+   },
+   {
+    "q": "Can a ghost turn around on its own?",
+    "opts": [
+     "No: it chooses only among the other exits",
+     "Yes, any time",
+     "Only at corners",
+     "Only when red"
+    ],
+    "a": 0,
+    "why": "Reversals happen only when the mode changes."
+   },
+   {
+    "q": "When two exits are equally close, which wins first?",
+    "opts": [
+     "Up",
+     "Right",
+     "Down",
+     "Random"
+    ],
+    "a": 0,
+    "why": "Up, then left, then down, then right."
+   },
+   {
+    "q": "The orange ghost's rule is:",
+    "opts": [
+     "Chase when far, head for his corner when within eight tiles",
+     "Always chase",
+     "Aim four tiles ahead",
+     "Move at random"
+    ],
+    "a": 0,
+    "why": "In the lab, Shy uses four squares."
+   },
+   {
+    "q": "Why do the ghosts seem to have personalities?",
+    "opts": [
+     "Each has a different targeting rule",
+     "Each was trained on players",
+     "They read your mind",
+     "They are random"
+    ],
+    "a": 0,
+    "why": "Simple rules, different behavior."
+   },
+   {
+    "q": "Which chip family ran the Pac-Man arcade game?",
+    "opts": [
+     "Z80",
+     "6502",
+     "8080",
+     "4004"
+    ],
+    "a": 0,
+    "why": "A Z80 at about 3 MHz."
+   }
+  ]
+ },
+ "mission": {
+  "heading": "Pencil mission",
+  "task": "Invent a fourth chaser rule on paper, for example 'aim at the square halfway between you and the Direct chaser'. Predict how it would behave, and describe a test in the lab that would show it.",
+  "solution": [
+   {
+    "t": "Halfway rule: it trails behind the Direct chaser at first, then cuts in from the side as the two close in."
+   },
+   {
+    "t": "Test: add Direct first, walk in a straight line, and watch whether the new chaser arrives from a different direction."
+   }
+  ]
+ },
+ "threads": [
+  {
+   "id": "p2-space-race",
+   "label": "Your game uses the same loop"
+  },
+  {
+   "id": "a0-deep-blue",
+   "label": "Thinking further ahead: game trees"
+  }
+ ],
+ "reading": [
+  {
+   "cite": "Jamey Pittman, The Pac-Man Dossier (Game Developer).",
+   "note": "The full study of the arcade game: tiles, timing, every ghost rule and the overflow bug.",
+   "url": "https://www.gamedeveloper.com/design/the-pac-man-dossier"
+  }
+ ]
+}

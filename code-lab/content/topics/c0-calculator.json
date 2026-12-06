@@ -1,0 +1,181 @@
+{
+ "id": "c0-calculator",
+ "module": "C0",
+ "title": "Inside a calculator: 2 + 2 =",
+ "level": "L1",
+ "prereqs": [
+  {
+   "id": "h0-adder",
+   "label": "The adder"
+  },
+  {
+   "id": "h0-memory",
+   "label": "Memory and the clock"
+  }
+ ],
+ "predict": {
+  "q": "When you press the 2 key on a calculator, what does the chip actually receive?",
+  "opts": [
+   "The number 2",
+   "A connection between one row wire and one column wire",
+   "A picture of a 2",
+   "A sound"
+  ],
+  "a": 1,
+  "why": "The keys sit where row and column wires cross. The chip only learns which row touched which column, and looks the key up from that."
+ },
+ "interactive": {
+  "tool": "calc",
+  "goal": "Press 2 + 2 = and follow each step from key to display.",
+  "caption": "Fig. 1 · A calculator opened up: the keypad grid, two registers shown in binary, the adder, and a seven-segment display. The log explains each press.",
+  "tasks": [
+   {
+    "text": "Press 2 + 2 = and read the log from top to bottom.",
+    "check": {
+     "keys": "2+2=",
+     "result": 4
+    }
+   },
+   {
+    "text": "Press C, then add two numbers that make 10 or more.",
+    "check": {
+     "min": 10
+    }
+   },
+   {
+    "text": "Make the display show 8, with all seven segments lit.",
+    "check": {
+     "result": 8
+    }
+   }
+  ]
+ },
+ "idea": [
+  "Four presses, four small jobs: scan the key grid, store each digit in a register, run the adder, and light the display segments.",
+  "Nothing in it understands numbers. Each stage turns one pattern of voltages into another, and the adder from the last module does the only arithmetic."
+ ],
+ "mechanism": {
+  "text": [
+   "The keys sit where row wires cross column wires. The chip powers one row at a time, many times a second, and listens on the columns. A press connects one row to one column, and that pair names the key.",
+   "Digits go into registers: rows of flip-flops. Most calculators store each decimal digit as its own 4 bits, called binary-coded decimal (BCD), so a number like 0.1 is kept exactly; TI's graphing calculators work this way. The lab shows plain binary so you can see the same adder as the last card.",
+   "On =, the control circuit sends both registers through the adder and puts the result in the display register. A decoder turns each digit into seven on-off signals, one per segment, named a (top) clockwise to f, with g in the middle.",
+   "The first microprocessor, Intel's 4004 of 1971 (about 2,300 transistors), was designed for a Busicom desk calculator. Calculators are where the computer on a chip began."
+  ],
+  "equation": {
+   "code": "key 2   ->  row 3, column 2  ->  digit 2  ->  register X = 0010\nkey +   ->  remember: add\nkey 2   ->  register Y = 0010\nkey =   ->  adder: 0010 + 0010 = 0100  ->  4\ndisplay ->  4 lights segments b, c, f, g",
+   "caption": "2 + 2 = from fingertip to display."
+  },
+  "figure": {
+   "tool": "calc",
+   "show": 4,
+   "caption": "The answer as the display chip sees it: four segments on."
+  }
+ },
+ "try": {
+  "q": "Sketch the seven segments, a at the top, then b, c, d, e, f clockwise, and g across the middle. Shade the ones a 4 needs.",
+  "a": [
+   "b and c (the right side), f (top left) and g (the middle).",
+   "Check a 7 the same way: a, b and c."
+  ]
+ },
+ "practice": {
+  "need": 3,
+  "bank": [
+   {
+    "q": "How does a calculator chip find which key you pressed?",
+    "opts": [
+     "It powers each row in turn and listens on the columns",
+     "Each key has its own chip",
+     "It reads the label",
+     "It measures how hard you press"
+    ],
+    "a": 0,
+    "why": "Row and column together name the key."
+   },
+   {
+    "q": "In binary-coded decimal, how is the digit 9 stored?",
+    "opts": [
+     "1001",
+     "9",
+     "0011",
+     "1111"
+    ],
+    "a": 0,
+    "why": "Each decimal digit gets its own 4 bits."
+   },
+   {
+    "q": "Which segments make a 1?",
+    "opts": [
+     "b and c",
+     "a and d",
+     "f and e",
+     "g only"
+    ],
+    "a": 0,
+    "why": "The two on the right."
+   },
+   {
+    "q": "How many segments light for an 8?",
+    "opts": [
+     "5",
+     "6",
+     "7",
+     "8"
+    ],
+    "a": 2,
+    "why": "All seven."
+   },
+   {
+    "q": "Intel's 4004, the first microprocessor, was designed for:",
+    "opts": [
+     "A calculator",
+     "A game console",
+     "A car",
+     "A phone"
+    ],
+    "a": 0,
+    "why": "Busicom's desk calculator, 1971."
+   },
+   {
+    "q": "What does the = key make the calculator do?",
+    "opts": [
+     "Send both registers through the adder",
+     "Clear the registers",
+     "Scan the keypad",
+     "Turn off the display"
+    ],
+    "a": 0,
+    "why": "Then the result goes to the display."
+   }
+  ]
+ },
+ "mission": {
+  "heading": "Pencil mission",
+  "task": "On paper, list every step for 12 + 9 =, from keypresses to the display, as in the lab's log. Which columns carry?",
+  "solution": [
+   {
+    "t": "12 = 1100 in register X, 9 = 1001 in register Y."
+   },
+   {
+    "t": "Column worth 8: 1 + 1 = 10, carry into the place worth 16. Result 10101 = 21: five bits, so the register needs room for it. The display lights 2 (a, b, d, e, g) and 1 (b, c)."
+   }
+  ]
+ },
+ "threads": [
+  {
+   "id": "h0-adder",
+   "label": "The adder"
+  },
+  {
+   "id": "c0-cpu",
+   "label": "A calculator that follows a program"
+  }
+ ],
+ "reading": [
+  {
+   "cite": "Ken Shirriff's blog, Righto.",
+   "note": "Clear, photo-by-photo teardowns of real chips, including early calculator chips, down to the transistors.",
+   "url": "https://www.righto.com/"
+  }
+ ]
+}

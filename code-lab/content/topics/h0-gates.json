@@ -1,0 +1,195 @@
+{
+ "id": "h0-gates",
+ "module": "H0",
+ "title": "Logic gates",
+ "level": "L1",
+ "prereqs": [
+  {
+   "id": "h0-switches",
+   "label": "Switches"
+  }
+ ],
+ "predict": {
+  "q": "A NAND gate outputs 0 only when both inputs are 1. If you had a bin full of NAND gates and nothing else, how many other kinds of gate would you need to build a whole computer?",
+  "opts": [
+   "None",
+   "Three",
+   "Seven",
+   "Dozens"
+  ],
+  "a": 0,
+  "why": "NAND is universal: NOT, AND, OR and every other gate can be wired from NANDs alone. The Nand2Tetris course builds a full computer this way."
+ },
+ "interactive": {
+  "tool": "gates",
+  "view": "gate",
+  "gates": [
+   "AND",
+   "OR",
+   "NOT",
+   "NAND",
+   "XOR"
+  ],
+  "goal": "Fill in the truth table for all five gates.",
+  "caption": "Fig. 1 · Gate symbols. Pick a gate, then flip the inputs. A wire turns green when it carries a 1.",
+  "tasks": [
+   {
+    "text": "AND: try all four input pairs.",
+    "check": {
+     "fill": "AND"
+    }
+   },
+   {
+    "text": "OR: try all four.",
+    "check": {
+     "fill": "OR"
+    }
+   },
+   {
+    "text": "NOT: try both inputs.",
+    "check": {
+     "fill": "NOT"
+    }
+   },
+   {
+    "text": "XOR: try all four. When is it 1?",
+    "check": {
+     "fill": "XOR"
+    }
+   },
+   {
+    "text": "NAND: try all four. Compare it with AND.",
+    "check": {
+     "fill": "NAND"
+    }
+   }
+  ]
+ },
+ "idea": [
+  "A gate is a few transistors wired so its output follows one rule about its inputs: AND, OR, NOT and friends.",
+  "A truth table lists every input and its output. With two inputs there are only four rows, so you can check a gate completely."
+ ],
+ "mechanism": {
+  "text": [
+   "Gate symbols are shorthand for transistor circuits. In the CMOS chips in your phone, a NAND gate takes four transistors, and an AND gate is a NAND followed by a NOT: six.",
+   "NAND is universal. Tie its two inputs together and it is a NOT. Put a NOT after it and you have AND. Put a NOT on each input first and you have OR.",
+   "XOR is the odd one: 1 when the inputs differ. It is the heart of adding, as the next card shows.",
+   "Python's and, or and not follow the same truth tables, one level up: True and False gives False."
+  ],
+  "equation": {
+   "code": "NOT a    =  a NAND a\na AND b  =  NOT (a NAND b)\na OR b   =  (NOT a) NAND (NOT b)",
+   "caption": "NAND alone can build every other gate. The app's checks test all three lines."
+  },
+  "figure": {
+   "tool": "gates",
+   "view": "gate",
+   "gates": [
+    "XOR"
+   ],
+   "state": [
+    1,
+    0
+   ],
+   "caption": "XOR with inputs 1 and 0: they differ, so the output is 1."
+  }
+ },
+ "try": {
+  "q": "Write the truth table for: the light is on only when exactly one of A and B is on. Which gate is it?",
+  "a": [
+   "A B out: 0 0 0, 0 1 1, 1 0 1, 1 1 0.",
+   "That is XOR."
+  ]
+ },
+ "practice": {
+  "need": 3,
+  "bank": [
+   {
+    "q": "AND with inputs 1 and 0 gives:",
+    "opts": [
+     "0",
+     "1"
+    ],
+    "a": 0,
+    "why": "AND needs both."
+   },
+   {
+    "q": "OR with inputs 0 and 0 gives:",
+    "opts": [
+     "0",
+     "1"
+    ],
+    "a": 0,
+    "why": "OR needs at least one."
+   },
+   {
+    "q": "XOR with inputs 1 and 1 gives:",
+    "opts": [
+     "0",
+     "1"
+    ],
+    "a": 0,
+    "why": "XOR is 1 only when the inputs differ."
+   },
+   {
+    "q": "NAND with inputs 1 and 1 gives:",
+    "opts": [
+     "0",
+     "1"
+    ],
+    "a": 0,
+    "why": "The only 0 in NAND's table."
+   },
+   {
+    "q": "How many rows does a truth table with three inputs have?",
+    "opts": [
+     "3",
+     "6",
+     "8",
+     "9"
+    ],
+    "a": 2,
+    "why": "2 × 2 × 2 = 8."
+   },
+   {
+    "q": "In Python, what is True and not False?",
+    "opts": [
+     "True",
+     "False",
+     "An error",
+     "None"
+    ],
+    "a": 0,
+    "why": "not False is True, and True and True is True."
+   }
+  ]
+ },
+ "mission": {
+  "heading": "Pencil mission",
+  "task": "Using only NAND gates, draw an OR gate. Label every wire with its value when A = 0 and B = 1.",
+  "solution": [
+   {
+    "t": "Gate 1: A NAND A = NOT A = 1. Gate 2: B NAND B = NOT B = 0."
+   },
+   {
+    "t": "Gate 3: 1 NAND 0 = 1, which is A OR B. Three NAND gates in all."
+   }
+  ]
+ },
+ "threads": [
+  {
+   "id": "p1-decisions",
+   "label": "Python's and, or, not"
+  },
+  {
+   "id": "h0-adder",
+   "label": "XOR adds"
+  }
+ ],
+ "reading": [
+  {
+   "cite": "Noam Nisan and Shimon Schocken, The Elements of Computing Systems, 2nd edition (MIT Press, 2021), and the free Nand2Tetris course.",
+   "note": "Build a whole computer, starting from a single NAND gate, in a browser simulator.",
+   "url": "https://www.nand2tetris.org/"
+  }
+ ]
+}

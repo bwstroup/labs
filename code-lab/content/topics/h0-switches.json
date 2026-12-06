@@ -1,0 +1,190 @@
+{
+ "id": "h0-switches",
+ "module": "H0",
+ "title": "Switches: where the electrons go",
+ "level": "L1",
+ "prereqs": [],
+ "predict": {
+  "q": "You flip a light switch and the lamp lights at once. How fast do the electrons in the wire actually move?",
+  "opts": [
+   "Close to the speed of light",
+   "About walking pace",
+   "Less than a millimeter per second",
+   "They do not move at all"
+  ],
+  "a": 2,
+  "why": "The push travels down the wire almost at light speed, but each electron only drifts, slower than a snail. Think of a pipe already full of marbles: push one in and one falls out the far end at once."
+ },
+ "interactive": {
+  "tool": "gates",
+  "view": "switch",
+  "gates": [
+   "AND",
+   "OR",
+   "NOT"
+  ],
+  "goal": "Light the lamp, then try every switch setting for each circuit.",
+  "caption": "Fig. 1 · A battery, a lamp and switches. Tap the inputs to open and close the switches. The truth table fills in as you try each setting.",
+  "tasks": [
+   {
+    "text": "Series circuit (AND): close both switches and light the lamp.",
+    "check": {
+     "lit": "AND"
+    }
+   },
+   {
+    "text": "Try all four settings of the two switches.",
+    "check": {
+     "fill": "AND"
+    }
+   },
+   {
+    "text": "Pick OR (side by side) and try all four settings.",
+    "check": {
+     "fill": "OR"
+    }
+   },
+   {
+    "text": "Pick NOT and try both settings. Closing this switch turns the lamp off.",
+    "check": {
+     "fill": "NOT"
+    }
+   }
+  ]
+ },
+ "idea": [
+  "A computer is billions of switches. Each one either lets current through or not: on or off, 1 or 0.",
+  "A transistor is a switch with no moving parts. A small voltage on one wire opens or closes the path between two others, so one switch can flip the next."
+ ],
+ "mechanism": {
+  "text": [
+   "In a wire the electrons barely move: they drift less than a millimeter per second. What moves fast is the push, passed from electron to electron. That is why the lamp lights the instant you close the switch.",
+   "Electrons leave the battery's minus side, pass through every closed switch and the lamp, and return to the plus side. (Circuit diagrams draw current the other way, a convention chosen before anyone knew about electrons.) Two switches in a row (series) need both closed: that is AND. Two side by side (parallel) need either one: that is OR.",
+   "Claude Shannon showed in his 1937 master's thesis that circuits of switches can do logic: true or false, AND, OR, NOT. Early computers used relays (switches thrown by electromagnets) and vacuum tubes. Bell Labs built the first transistor in 1947.",
+   "In the kind of transistor in your phone (a MOSFET), a voltage on the gate pulls electrons into a thin channel between two terminals, and current can flow. Remove the voltage and the channel closes. That voltage comes from another transistor's output, which is how switches control switches. A modern phone chip holds more than 15 billion of them."
+  ],
+  "equation": {
+   "code": "switch closed  ->  current flows  ->  1\nswitch open    ->  no current     ->  0\n\nA and B in a row (series)        ->  AND\nA or B side by side (parallel)   ->  OR",
+   "caption": "Two switches are enough to start doing logic."
+  },
+  "figure": {
+   "tool": "gates",
+   "view": "switch",
+   "gates": [
+    "AND"
+   ],
+   "state": [
+    1,
+    1
+   ],
+   "caption": "Both switches closed: a complete path, and the lamp lights."
+  }
+ },
+ "try": {
+  "q": "A hallway light has a switch at each end, and either switch can turn it on or off. Which gate does that behave like?",
+  "a": [
+   "XOR (or its opposite, depending on the wiring): flipping either switch flips the light.",
+   "The output depends on whether the two switches match, which is exactly XOR's rule. You will meet XOR in the gates card."
+  ]
+ },
+ "practice": {
+  "need": 3,
+  "bank": [
+   {
+    "q": "Electrons in a copper wire carrying a lamp's current drift at about:",
+    "opts": [
+     "The speed of light",
+     "The speed of sound",
+     "Less than a millimeter per second",
+     "One meter per second"
+    ],
+    "a": 2,
+    "why": "The signal is fast; the electrons themselves are slow."
+   },
+   {
+    "q": "Two switches in a row (series) act like which gate?",
+    "opts": [
+     "AND",
+     "OR",
+     "NOT",
+     "XOR"
+    ],
+    "a": 0,
+    "why": "Current needs both closed."
+   },
+   {
+    "q": "Two switches side by side (parallel) act like which gate?",
+    "opts": [
+     "AND",
+     "OR",
+     "NOT",
+     "NAND"
+    ],
+    "a": 1,
+    "why": "Either path will do."
+   },
+   {
+    "q": "What turns a MOSFET transistor on?",
+    "opts": [
+     "A voltage on its gate",
+     "A magnet",
+     "Heat",
+     "A spring"
+    ],
+    "a": 0,
+    "why": "The gate voltage opens a channel for current."
+   },
+   {
+    "q": "Why did transistors replace relays and vacuum tubes?",
+    "opts": [
+     "They are smaller, faster, cooler and have no moving parts",
+     "They glow",
+     "They are louder",
+     "They store more electricity"
+    ],
+    "a": 0,
+    "why": "Relays click and wear out; tubes run hot and burn out."
+   },
+   {
+    "q": "In the lab's circuit, which way do the electrons travel?",
+    "opts": [
+     "From the battery's minus side, through the switches and lamp, to the plus side",
+     "From plus to minus",
+     "Back and forth",
+     "They stay in the battery"
+    ],
+    "a": 0,
+    "why": "Diagram arrows (conventional current) point the other way, by an old convention."
+   }
+  ]
+ },
+ "mission": {
+  "heading": "Pencil mission",
+  "task": "Draw a circuit with a battery, a lamp and three switches A, B and C, so the lamp lights when A is closed and either B or C is closed. Then write it as a logic rule.",
+  "solution": [
+   {
+    "t": "A in series with a pair of parallel switches B and C."
+   },
+   {
+    "t": "Lamp = A AND (B OR C)."
+   }
+  ]
+ },
+ "threads": [
+  {
+   "id": "h0-gates",
+   "label": "Switches become gates"
+  },
+  {
+   "id": "a0-why-4-is-4",
+   "label": "The real audit trail"
+  }
+ ],
+ "reading": [
+  {
+   "cite": "Charles Petzold, Code: The Hidden Language of Computer Hardware and Software, 2nd edition (Microsoft Press, 2022).",
+   "note": "The best single book for this unit: from flashlights and relays to a working computer, one step at a time. The companion site has interactive circuits.",
+   "url": "https://www.codehiddenlanguage.com/"
+  }
+ ]
+}
