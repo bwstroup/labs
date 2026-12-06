@@ -1,0 +1,185 @@
+{
+ "id": "p1-reading-errors",
+ "module": "P1",
+ "title": "Reading errors",
+ "level": "L1",
+ "prereqs": [
+  {
+   "id": "p1-functions",
+   "label": "Functions"
+  }
+ ],
+ "predict": {
+  "q": "Python stops and prints a long red block called a traceback. Where is the most useful line?",
+  "opts": [
+   "The first line",
+   "The last line: the error's type and message",
+   "There is none",
+   "The middle"
+  ],
+  "a": 1,
+  "why": "The last line names the kind of error and says what went wrong. The lines above it say where: file, line number, and the code on that line."
+ },
+ "interactive": {
+  "tool": "python",
+  "goal": "Cause three kinds of error on purpose and fix them.",
+  "caption": "Fig. 1 · ERR:SYNTAX and ERR:DATA TYPE on the TI-82 meant the same things. Python says more.",
+  "ti82": ":5→S\n:Disp \"SPEED\"+S\n\nERR:DATA TYPE\n1:Goto\n2:Quit",
+  "code": "speed = 5\nprint(\"Speed is \" + speed)\n",
+  "solution": "speed = 5\nprint(\"Speed is \" + str(speed))\n",
+  "tasks": [
+   {
+    "text": "Run it and read the last line of the error.",
+    "check": {
+     "error": "TypeError"
+    }
+   },
+   {
+    "text": "Fix it: wrap speed in str( ), or use a comma instead of +.",
+    "check": {
+     "out": "^Speed is ?5$"
+    }
+   },
+   {
+    "text": "Now misspell a name on purpose: print(sped). Run and read what Python suggests.",
+    "check": {
+     "error": "NameError"
+    }
+   },
+   {
+    "text": "Fix that, then delete the last closing bracket of a print line and run.",
+    "check": {
+     "error": "SyntaxError"
+    }
+   }
+  ]
+ },
+ "idea": [
+  "An error message is Python telling you exactly what confused it and where. It is a clue, not a judgment.",
+  "Read from the bottom: the error type and message first, then the line number above it."
+ ],
+ "mechanism": {
+  "text": [
+   "SyntaxError: the grammar is wrong (a missing bracket, quote or colon). Python cannot even start.",
+   "NameError: a name Python has never seen, usually a typo or a variable used before it is set. New versions of Python add 'Did you mean…?'.",
+   "TypeError: the right names, but the wrong kinds of thing together, like text + number. ValueError: the right kind but a bad value, like int(\"abc\")."
+  ],
+  "equation": {
+   "code": "Traceback (most recent call last):\n  File \"main.py\", line 2, in <module>\n    print(\"Speed is \" + speed)\nTypeError: can only concatenate str (not \"int\") to str",
+   "caption": "Where (file and line), the code on that line, then what went wrong. Concatenate means join."
+  },
+  "figure": {
+   "tool": "python",
+   "code": "speed = 5\nprint(sped)",
+   "output": "NameError: name 'sped' is not defined. Did you mean: 'speed'?",
+   "caption": "A typo, caught and diagnosed. (The full message also shows the file and line.)"
+  }
+ },
+ "try": {
+  "q": "int(\"twelve\") stops the program. Which error type, and why not a TypeError?",
+  "a": [
+   "ValueError.",
+   "int accepts text (the right type), but this text is not a number (a bad value). TypeError is for the wrong type, like int([1, 2])."
+  ]
+ },
+ "practice": {
+  "need": 3,
+  "bank": [
+   {
+    "q": "print(\"hi\" is missing its last bracket. Which error?",
+    "opts": [
+     "NameError",
+     "SyntaxError",
+     "TypeError",
+     "ValueError"
+    ],
+    "a": 1,
+    "why": "Grammar."
+   },
+   {
+    "q": "print(scroe) where score exists. Which error?",
+    "opts": [
+     "SyntaxError",
+     "NameError",
+     "TypeError",
+     "None"
+    ],
+    "a": 1,
+    "why": "Python has never seen scroe."
+   },
+   {
+    "q": "\"Lives: \" + 3. Which error?",
+    "opts": [
+     "TypeError",
+     "ValueError",
+     "NameError",
+     "SyntaxError"
+    ],
+    "a": 0,
+    "why": "Text and number cannot be joined with +."
+   },
+   {
+    "q": "int(\"3.5\"). Which error?",
+    "opts": [
+     "TypeError",
+     "ValueError",
+     "SyntaxError",
+     "None: it gives 3"
+    ],
+    "a": 1,
+    "why": "Text is allowed, but this text is not a whole number."
+   },
+   {
+    "q": "Which part of a traceback do you read first?",
+    "opts": [
+     "The top line",
+     "The last line",
+     "The middle",
+     "None"
+    ],
+    "a": 1,
+    "why": "The last line names the problem."
+   },
+   {
+    "q": "if x > 3 with no colon. Which error?",
+    "opts": [
+     "SyntaxError",
+     "NameError",
+     "TypeError",
+     "IndentationError"
+    ],
+    "a": 0,
+    "why": "A missing colon is grammar. (A wrongly indented block gives IndentationError, a kind of SyntaxError.)"
+   }
+  ]
+ },
+ "mission": {
+  "heading": "Bench: on your own computer",
+  "pad": false,
+  "task": "Next time a program at work stops with an error, copy only the last line of the traceback and its line number. Search the error type with the word python, or paste the whole traceback to Claude and ask what it means.",
+  "solution": [
+   {
+    "t": "The last line is usually enough to find the cause. The line number tells you where to look."
+   },
+   {
+    "t": "Pasting the full traceback (not a screenshot) gives Claude or a colleague everything at once."
+   }
+  ]
+ },
+ "threads": [
+  {
+   "id": "p2-random-guess",
+   "label": "Your first game"
+  },
+  {
+   "id": "t1-conventions",
+   "label": "Writing code that is easy to debug"
+  }
+ ],
+ "reading": [
+  {
+   "cite": "Python documentation, The Python Tutorial, chapter 8, \"Errors and Exceptions\".",
+   "url": "https://docs.python.org/3/tutorial/errors.html"
+  }
+ ]
+}

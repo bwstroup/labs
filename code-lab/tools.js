@@ -5,12 +5,14 @@
      git       save points (commits), branches, merges and conflicts on one small file
      remote    your computer and GitHub side by side: clone, commit, push, pull
      pr        a real pull request taken apart, then merged
+     python    a real Python editor with Run; checks run in Python after each run; optional TI-82 column and game buttons
    Every tool takes (el, cfg, opt). opt.still draws a figure with no controls. opt.onGoal() is called
    when the lab's tasks are all done. Content (names, tasks, explanations) lives in the topic files. */
 (function () {
   const T = (window.MMTools = window.MMTools || {});
   const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const noop = () => {};
+  const WORKER_URL = typeof document === 'undefined' ? '' : new URL('py-worker.js', (document.currentScript && document.currentScript.src) || location.href).href;
 
   /* ---------- Tasks list shared by every tool ---------- */
   function taskList(el, tasks, onAll) {
@@ -180,7 +182,8 @@
     const root = parseFs(cfg.fs), home = cfg.home || '/';
     let cwd = cfg.start || home;
     const user = cfg.user || 'you';
-    const prompt = () => `${user}@codelab ${tilde(cwd, home)} %`;
+    let user_ = '';
+    const prompt = () => `${user_}${user}@codelab ${tilde(cwd, home)} %`;
     if (opt.still) {
       el.innerHTML = fig(`<pre class="term still">${(cfg.demo || []).map(([c, out]) => `<span class="pr">${esc(c[0])}</span> ${esc(c[1])}\n${out ? esc(out) + '\n' : ''}`).join('')}</pre>`, cfg.caption);
       return;
@@ -246,12 +249,21 @@
       const words = line.trim().split(/\s+/).filter(Boolean);
       if (!words.length) return;
       const [cmd, ...args] = words;
-      if (CMDS[cmd]) { CMDS[cmd](args.filter(x => !x.startsWith('-'))); flags.ran.add(cmd); }
+      const fake = (cfg.fake || []).find(f => new RegExp('^' + f.cmd + '$').test(line.trim()));
+      if (fake) {
+        const where = !fake.cwd || cwd === fake.cwd;
+        say(where ? fake.out : (fake.elsewhere || `${cmd}: cannot find that from here (${tilde(cwd, home)})`));
+        if (where) { flags.ran.add(cmd); flags.last = line.trim(); } else flags.failed = line.trim();
+        if (where && fake.prompt) user_ = fake.prompt;
+      }
+      else if (CMDS[cmd]) { CMDS[cmd](args.filter(x => !x.startsWith('-'))); flags.ran.add(cmd); flags.last = line.trim(); }
       else if (/^(sudo|format|diskutil|del|rmdir)$/.test(cmd)) say(`${cmd}: not in this pretend terminal. Some real commands like this can wipe a disk, so check before you copy one from the internet.`);
       else say(`command not found: ${cmd}. Type help for the list.`);
       tasks.check(t => {
         const c = t.check || {};
         if (c.ran && !flags.ran.has(c.ran)) return false;
+        if (c.failed && !(flags.failed && new RegExp('^' + c.failed + '$').test(flags.failed))) return false;
+        if (c.cmd && !(flags.last && new RegExp('^' + c.cmd + '$').test(flags.last))) return false;
         if (c.cwd && cwd !== c.cwd) return false;
         if (c.exists && !lookup(root, c.exists)) return false;
         if (c.gone && lookup(root, c.gone)) return false;
@@ -537,6 +549,109 @@
       const again = el.querySelector(`.prpart[data-k="${k}"]`); if (again) { again.setAttribute('aria-expanded', 'true'); again.focus(); }
     });
     draw();
+  };
+
+  /* ---------- python: a real Python editor (Pyodide in a worker, loaded on first Run) ---------- */
+  const Py = (() => {
+    let w = null, readyP = null, n = 0;
+    const q = new Map();
+    function boot() {
+      if (readyP) return readyP;
+      readyP = new Promise((res, rej) => {
+        try { w = new Worker(WORKER_URL, { type: 'module' }); } catch (e) { readyP = null; return rej(e); }
+        w.onmessage = e => {
+          const m = e.data;
+          if (m.type === 'ready') return res();
+          if (m.type === 'failed') { readyP = null; w.terminate(); w = null; return rej(new Error(m.error)); }
+          const cb = q.get(m.id); if (cb) { q.delete(m.id); cb(m); }
+        };
+        w.onerror = e => { readyP = null; rej(new Error(e.message || 'The Python worker failed to start.')); };
+      });
+      return readyP;
+    }
+    async function send(msg, limit = 5000) {
+      await boot();
+      return new Promise(res => {
+        const id = ++n;
+        const t = setTimeout(() => {
+          q.delete(id); if (w) w.terminate(); w = null; readyP = null;
+          res({ id, out: '', error: `Stopped after ${limit / 1000} seconds. The program may be stuck in a loop that never ends.`, tests: [], stopped: true });
+        }, limit);
+        q.set(id, m => { clearTimeout(t); res(m); });
+        w.postMessage({ ...msg, id });
+      });
+    }
+    return { boot, send, get loaded() { return !!w && !!readyP; } };
+  })();
+  T.python = function (el, cfg, opt = {}) {
+    const ti = cfg.ti82 ? `<figure class="ti"><figcaption>On the TI-82</figcaption><pre>${esc(cfg.ti82)}</pre></figure>` : '';
+    if (opt.still) {
+      el.innerHTML = fig(`<div class="pystill ${cfg.ti82 ? 'two' : ''}">${ti}<div><pre class="code">${esc(cfg.code)}</pre>${cfg.output !== undefined ? `<pre class="pyout">${esc(cfg.output)}</pre>` : ''}</div></div>`, cfg.caption);
+      return;
+    }
+    const rows = Math.max(4, Math.min(18, cfg.code.split('\n').length + 1));
+    el.innerHTML = fig(`<div class="pylab ${cfg.ti82 ? 'two' : ''}">${ti}<div class="pyed">
+        <label class="pyl" for="py-${opt.id}">main.py</label>
+        <textarea id="py-${opt.id}" class="code" rows="${rows}" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off" wrap="off"></textarea>
+        ${cfg.inputs !== undefined ? `<label class="pyl" for="pyin-${opt.id}">Answers for input(), one per line</label><textarea id="pyin-${opt.id}" class="code pyin" rows="2" spellcheck="false" autocapitalize="off" autocorrect="off"></textarea>` : ''}
+        <div class="pybar"><button type="button" class="btn primary" data-a="run">Run</button><button type="button" class="btn" data-a="reset">Start over</button>${cfg.solution ? '<button type="button" class="btn" data-a="sol">Show a solution</button>' : ''}</div>
+        <p class="pystat" aria-live="polite"></p>
+        <pre class="pyout" aria-live="polite" aria-label="Output"></pre>
+        ${cfg.game ? `<div class="game" hidden><pre class="screen" aria-live="polite"></pre><div class="gbtns">${cfg.game.buttons.map(([label, arg]) => `<button type="button" class="btn" data-move="${esc(arg)}">${esc(label)}</button>`).join('')}</div></div>` : ''}
+      </div></div>`, cfg.caption) + '<div class="tk"></div>';
+    const ed = el.querySelector('textarea.code:not(.pyin)'), inp = el.querySelector('.pyin');
+    const key = 'code-' + opt.id;
+    const saved = opt.store ? opt.store.get(key, null) : null;
+    ed.value = saved || cfg.code;
+    if (inp) inp.value = cfg.inputs || '';
+    const tasks = taskList(el.querySelector('.tk'), cfg.tasks || [], opt.onGoal || noop);
+    const stat = el.querySelector('.pystat'), outEl = el.querySelector('.pyout');
+    ed.addEventListener('keydown', e => {
+      if (e.key === 'Tab') { e.preventDefault(); const s = ed.selectionStart; ed.setRangeText('    ', s, ed.selectionEnd, 'end'); }
+    });
+    ed.addEventListener('input', () => opt.store && opt.store.set(key, ed.value));
+    let busy = false;
+    async function run() {
+      if (busy) return; busy = true;
+      const btn = el.querySelector('[data-a="run"]'); btn.disabled = true;
+      stat.textContent = Py.loaded ? 'Running…' : 'Loading Python. The first run takes a few seconds…';
+      const code = ed.value;
+      const tests = (cfg.tasks || []).map(t => (t.check && t.check.test) || 'True');
+      let r;
+      try { r = await Py.send({ type: 'run', code, inputs: inp ? inp.value.split('\n').filter((l, i, a) => i < a.length - 1 || l !== '') : [], tests }, Py.loaded ? 5000 : 60000); }
+      catch (e) { r = { out: '', error: 'Python could not load: ' + e.message + '. Check the internet connection and try again.', tests: [] }; }
+      outEl.textContent = (r.out || '') + (r.error ? (r.out ? '\n' : '') + r.error : '');
+      outEl.classList.toggle('err', !!r.error);
+      stat.textContent = r.error ? (r.stopped ? 'Stopped.' : 'Python stopped with a message. Read the last line first.') : (r.out ? 'Done.' : 'Done. Nothing was printed.');
+      tasks.check((t, i) => {
+        const c = t.check || {};
+        if (r.error && !c.error) return false;
+        if (c.error && !(r.error && new RegExp(c.error).test(r.error))) return false;
+        if (c.out && !new RegExp(c.out, 'm').test(r.out || '')) return false;
+        if (c.code && !new RegExp(c.code, 'm').test(code)) return false;
+        if (c.notcode && new RegExp(c.notcode, 'm').test(code)) return false;
+        return c.error ? true : !!r.tests[i];
+      });
+      if (cfg.game && !r.error) startGame();
+      busy = false; btn.disabled = false;
+    }
+    async function call(fn, args) {
+      const r = await Py.send({ type: 'call', fn, args });
+      const scr = el.querySelector('.screen');
+      scr.textContent = r.error ? r.error : r.value;
+      if (r.out) { outEl.textContent = r.out; outEl.classList.remove('err'); }
+      if (r.error) outEl.classList.add('err');
+      const g = cfg.game;
+      if (!r.error && g.win && new RegExp(g.win).test(r.value)) tasks.check(t => !!(t.check && t.check.played));
+    }
+    function startGame() { el.querySelector('.game').hidden = false; call(cfg.game.start, []); }
+    el.querySelector('.pybar').addEventListener('click', e => {
+      const a = e.target.closest('[data-a]'); if (!a) return;
+      if (a.dataset.a === 'run') run();
+      if (a.dataset.a === 'reset') { ed.value = cfg.code; opt.store && opt.store.set(key, null); outEl.textContent = ''; stat.textContent = ''; }
+      if (a.dataset.a === 'sol') { ed.value = cfg.solution; opt.store && opt.store.set(key, ed.value); stat.textContent = 'A solution is in the editor. Press Run to try it.'; }
+    });
+    if (cfg.game) el.querySelector('.gbtns').addEventListener('click', e => { const b = e.target.closest('[data-move]'); if (b) call(cfg.game.fn, [b.dataset.move]); });
   };
 
   window.CodeLabTools = { parseFs, resolve, lookup, Repo, replay };

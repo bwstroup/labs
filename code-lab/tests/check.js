@@ -65,7 +65,7 @@ for (const id of ids) {
 }
 const files = fs.readdirSync(path.join(ROOT, 'content/topics')).filter(f => f.endsWith('.json'));
 eq('no stray card files', files.length, ids.length);
-const TOOLS = ['sorter', 'tree', 'terminal', 'git', 'remote', 'pr'];
+const TOOLS = ['sorter', 'tree', 'terminal', 'git', 'remote', 'pr', 'python'];
 const linkOk = r => cards[r.id] || app.modules[r.id.split('-')[0].toUpperCase()];
 const choice = (name, q) => { ok(name + ' has options', Array.isArray(q.opts) && q.opts.length >= 2); ok(name + ' answer in range', Number.isInteger(q.a) && q.a >= 0 && q.a < q.opts.length); ok(name + ' has a reason', !!q.why); };
 for (const [id, t] of Object.entries(cards)) {

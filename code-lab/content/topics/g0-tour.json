@@ -82,12 +82,27 @@
        "g0-merge-and-conflicts.json": "",
        "g0-pull-requests.json": "",
        "g0-repo-and-github.json": "",
-       "g0-tour.json": ""
+       "g0-tour.json": "",
+       "p1-decisions.json": "",
+       "p1-functions.json": "",
+       "p1-hello-world.json": "",
+       "p1-input-and-text.json": "",
+       "p1-loops.json": "",
+       "p1-reading-errors.json": "",
+       "p1-variables.json": "",
+       "p2-lists.json": "",
+       "p2-random-guess.json": "",
+       "p2-space-race.json": "",
+       "t1-conventions.json": "",
+       "t1-packages.json": "",
+       "t1-python-on-your-computer.json": ""
       }
      },
      "index.html": "",
+     "py-worker.js": "",
      "tests": {
-      "check.js": ""
+      "check.js": "",
+      "check_python.py": ""
      },
      "tools.js": ""
     },
@@ -372,12 +387,27 @@
         "g0-merge-and-conflicts.json": "",
         "g0-pull-requests.json": "",
         "g0-repo-and-github.json": "",
-        "g0-tour.json": ""
+        "g0-tour.json": "",
+        "p1-decisions.json": "",
+        "p1-functions.json": "",
+        "p1-hello-world.json": "",
+        "p1-input-and-text.json": "",
+        "p1-loops.json": "",
+        "p1-reading-errors.json": "",
+        "p1-variables.json": "",
+        "p2-lists.json": "",
+        "p2-random-guess.json": "",
+        "p2-space-race.json": "",
+        "t1-conventions.json": "",
+        "t1-packages.json": "",
+        "t1-python-on-your-computer.json": ""
        }
       },
       "index.html": "",
+      "py-worker.js": "",
       "tests": {
-       "check.js": ""
+       "check.js": "",
+       "check_python.py": ""
       },
       "tools.js": ""
      },
