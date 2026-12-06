@@ -1,0 +1,190 @@
+{
+ "id": "p1-variables",
+ "module": "P1",
+ "title": "Variables and math",
+ "level": "L1",
+ "prereqs": [
+  {
+   "id": "p1-hello-world",
+   "label": "Hello, world"
+  }
+ ],
+ "predict": {
+  "q": "After these lines, what is points?  points = 0  then  points = points + 5",
+  "opts": [
+   "0",
+   "5",
+   "An error: points cannot equal itself plus 5",
+   "points + 5"
+  ],
+  "a": 1,
+  "why": "= means store, not 'is equal to'. Python works out the right side first (0 + 5), then stores 5 in points. Exactly like 0→P then P+5→P on the TI-82."
+ },
+ "interactive": {
+  "tool": "python",
+  "goal": "Store values, change them, and do math with them.",
+  "caption": "Fig. 1 · On the TI-82 the arrow stored a value. In Python, the name goes on the left of =.",
+  "ti82": ":5→S\n:0→P\n:P+S→P\n:Disp P",
+  "code": "speed = 5\npoints = 0\npoints = points + speed\nprint(points)\n",
+  "solution": "speed = 9\npoints = 0\npoints = points + speed\nprint(points)\nlives = 3\nprint(speed * lives)\nprint(7 / 2, 7 // 2, 7 % 2)\n",
+  "tasks": [
+   {
+    "text": "Run it. It prints 5.",
+    "check": {
+     "out": "^5$"
+    }
+   },
+   {
+    "text": "Change speed to 9 and run again.",
+    "check": {
+     "out": "^9$",
+     "test": "speed == 9"
+    }
+   },
+   {
+    "text": "Add a variable lives = 3, and print speed * lives.",
+    "check": {
+     "out": "^27$",
+     "test": "lives == 3"
+    }
+   },
+   {
+    "text": "Add print(7 / 2, 7 // 2, 7 % 2) and see three kinds of division.",
+    "check": {
+     "out": "^3\\.5 3 1$"
+    }
+   }
+  ]
+ },
+ "idea": [
+  "A variable is a name that holds a value. = stores the value on the right under the name on the left.",
+  "Python does the usual math, with * for times, / for divide, // for whole-number divide and % for the remainder."
+ ],
+ "mechanism": {
+  "text": [
+   "Read speed = 5 as 'speed gets 5'. The TI-82 wrote it the other way round, 5→S, but it is the same store.",
+   "Names can be whole words. speed is clearer than S, and Python is happy with any length. Use lowercase with underscores for long ones: high_score.",
+   "Whole numbers (5) are ints; numbers with a point (3.5) are floats. 7 / 2 always gives a float, 3.5. 7 // 2 drops the fraction, 3, and 7 % 2 is what is left over, 1."
+  ],
+  "equation": {
+   "code": "high_score = 120     # store\nhigh_score = high_score + 10\nprint(high_score)    # 130",
+   "caption": "The right side is worked out first, then stored. Reusing the name updates it."
+  },
+  "figure": {
+   "tool": "python",
+   "ti82": ":120→H\n:H+10→H\n:Disp H",
+   "code": "high_score = 120\nhigh_score = high_score + 10\nprint(high_score)",
+   "output": "130",
+   "caption": "The same three steps on the TI-82 and in Python."
+  }
+ },
+ "try": {
+  "q": "A game gives 15 points per level. Write the lines that store levels = 4 and print the total points.",
+  "a": [
+   "levels = 4",
+   "print(levels * 15)",
+   "It prints 60. You could also store the result first: total = levels * 15, then print(total)."
+  ]
+ },
+ "practice": {
+  "need": 3,
+  "bank": [
+   {
+    "q": "x = 3, then x = x + 2. What is x?",
+    "opts": [
+     "3",
+     "5",
+     "x + 2",
+     "Error"
+    ],
+    "a": 1,
+    "why": "The right side becomes 5, which is stored back in x."
+   },
+   {
+    "q": "What does print(9 // 2) show?",
+    "opts": [
+     "4.5",
+     "4",
+     "1",
+     "5"
+    ],
+    "a": 1,
+    "why": "// drops the fraction."
+   },
+   {
+    "q": "What does print(9 % 2) show?",
+    "opts": [
+     "4",
+     "1",
+     "4.5",
+     "0"
+    ],
+    "a": 1,
+    "why": "% gives the remainder: 9 is 4 twos and 1 left over."
+   },
+   {
+    "q": "Which is the TI-82 line 5→S in Python?",
+    "opts": [
+     "5 = S",
+     "S = 5",
+     "S → 5",
+     "S == 5"
+    ],
+    "a": 1,
+    "why": "In Python the name goes on the left."
+   },
+   {
+    "q": "Which name follows Python style?",
+    "opts": [
+     "HighScore",
+     "high_score",
+     "highscore!",
+     "2score"
+    ],
+    "a": 1,
+    "why": "Lowercase with underscores. Names cannot start with a digit or contain !."
+   },
+   {
+    "q": "What does print(2 ** 3) show?",
+    "opts": [
+     "6",
+     "8",
+     "5",
+     "23"
+    ],
+    "a": 1,
+    "why": "** is 'to the power of': 2 × 2 × 2."
+   }
+  ]
+ },
+ "mission": {
+  "heading": "Pencil mission",
+  "task": "Trace this by hand, writing each variable's value after every line: a = 4, b = a * 2, a = b - 1, b = a + b. What are a and b at the end?",
+  "solution": [
+   {
+    "t": "After line 1: a = 4."
+   },
+   {
+    "t": "Line 2: b = 8."
+   },
+   {
+    "t": "Line 3: a = 8 - 1 = 7."
+   },
+   {
+    "t": "Line 4: b = 7 + 8 = 15. So a = 7 and b = 15."
+   }
+  ]
+ },
+ "threads": [
+  {
+   "id": "p1-input-and-text",
+   "label": "Values that come from the person using the program"
+  }
+ ],
+ "reading": [
+  {
+   "cite": "Python documentation, The Python Tutorial, section 3.1.1, \"Numbers\".",
+   "url": "https://docs.python.org/3/tutorial/introduction.html#numbers"
+  }
+ ]
+}

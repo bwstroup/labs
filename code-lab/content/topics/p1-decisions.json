@@ -1,0 +1,176 @@
+{
+ "id": "p1-decisions",
+ "module": "P1",
+ "title": "Decisions: if",
+ "level": "L1",
+ "prereqs": [
+  {
+   "id": "p1-input-and-text",
+   "label": "Input and text"
+  }
+ ],
+ "predict": {
+  "q": "In Python, how does it know which lines belong to an if?",
+  "opts": [
+   "An End line, like the TI-82",
+   "The lines are indented (pushed right)",
+   "Curly braces",
+   "It guesses"
+  ],
+  "a": 1,
+  "why": "Python uses indentation instead of Then and End. The lines pushed right by four spaces belong to the if above them."
+ },
+ "interactive": {
+  "tool": "python",
+  "goal": "Make the program choose between three answers.",
+  "caption": "Fig. 1 · If, Then, Else and End on the TI-82 become if, else and indentation in Python.",
+  "ti82": ":Prompt S\n:If S>100\n:Then\n:Disp \"HIGH SCORE\"\n:Else\n:Disp \"TRY AGAIN\"\n:End",
+  "code": "score = int(input(\"Score? \"))\nif score > 100:\n    print(\"High score!\")\nelse:\n    print(\"Try again\")\n",
+  "inputs": "120",
+  "checkInputs": "100",
+  "solution": "score = int(input(\"Score? \"))\nif score > 100:\n    print(\"High score!\")\nelif score == 100:\n    print(\"So close\")\nelse:\n    print(\"Try again\")\n",
+  "tasks": [
+   {
+    "text": "Run it with 120 in the answers box.",
+    "check": {
+     "out": "^High score!$"
+    }
+   },
+   {
+    "text": "Change the answer to 50 and run again.",
+    "check": {
+     "out": "^Try again$"
+    }
+   },
+   {
+    "text": "Add an elif branch for exactly 100 that prints So close, and test it with 100.",
+    "check": {
+     "out": "^So close$",
+     "code": "elif"
+    }
+   }
+  ]
+ },
+ "idea": [
+  "if runs its indented lines only when a condition is true. else covers every other case.",
+  "elif (else if) adds more cases in between. Python checks them top to bottom and runs the first one that is true."
+ ],
+ "mechanism": {
+  "text": [
+   "A condition is a question with a yes-or-no answer: score > 100, name == \"Ada\". == asks 'is it equal?'; a single = stores.",
+   "The colon at the end of if, elif and else says 'a block follows'. The block is every line indented under it. Four spaces is the convention.",
+   "Combine conditions with and, or and not: if score > 100 and lives > 0."
+  ],
+  "equation": {
+   "code": "if score > 100:\n    print(\"High score!\")   # only when true\nelif score == 100:\n    print(\"So close\")\nelse:\n    print(\"Try again\")      # everything else",
+   "caption": "First true branch wins; the rest are skipped."
+  },
+  "figure": {
+   "tool": "python",
+   "code": "for s in [120, 100, 50]:\n    if s > 100:\n        print(s, \"High score!\")\n    elif s == 100:\n        print(s, \"So close\")\n    else:\n        print(s, \"Try again\")",
+   "output": "120 High score!\n100 So close\n50 Try again",
+   "caption": "Three scores through the same three branches."
+  }
+ },
+ "try": {
+  "q": "Write the condition that is true when a number n is even.",
+  "a": [
+   "n % 2 == 0",
+   "The remainder after dividing by 2 is zero exactly for even numbers."
+  ]
+ },
+ "practice": {
+  "need": 3,
+  "bank": [
+   {
+    "q": "Which asks 'is x equal to 5?'",
+    "opts": [
+     "x = 5",
+     "x == 5",
+     "x := 5",
+     "x is equal 5"
+    ],
+    "a": 1,
+    "why": "== compares; = stores."
+   },
+   {
+    "q": "score = 100. Which branch runs: if score > 100 … elif score >= 100 … else?",
+    "opts": [
+     "The if",
+     "The elif",
+     "The else",
+     "None"
+    ],
+    "a": 1,
+    "why": "100 > 100 is false; 100 >= 100 is true."
+   },
+   {
+    "q": "What marks the lines inside an if in Python?",
+    "opts": [
+     "End",
+     "Indentation",
+     "Then",
+     "Brackets"
+    ],
+    "a": 1,
+    "why": "The indented block belongs to the if."
+   },
+   {
+    "q": "x = 5. Is x > 3 and x < 4 true?",
+    "opts": [
+     "True",
+     "False"
+    ],
+    "a": 1,
+    "why": "and needs both; 5 < 4 is false."
+   },
+   {
+    "q": "x = 5. Is x > 3 or x < 4 true?",
+    "opts": [
+     "True",
+     "False"
+    ],
+    "a": 0,
+    "why": "or needs just one."
+   },
+   {
+    "q": "What happens if you forget the colon after if x > 3?",
+    "opts": [
+     "It still runs",
+     "SyntaxError",
+     "It prints x",
+     "It skips the if"
+    ],
+    "a": 1,
+    "why": "The colon is required grammar."
+   }
+  ]
+ },
+ "mission": {
+  "heading": "Pencil mission",
+  "task": "Draw a flowchart for a thermostat: if the room is below 19 degrees, heat; if above 23, cool; otherwise do nothing. Then write it as if / elif / else.",
+  "solution": [
+   {
+    "t": "if temp < 19: print(\"heat\")"
+   },
+   {
+    "t": "elif temp > 23: print(\"cool\")"
+   },
+   {
+    "t": "else: print(\"off\")"
+   }
+  ]
+ },
+ "threads": [
+  {
+   "id": "p1-loops",
+   "label": "Doing something again and again"
+  }
+ ],
+ "reading": [
+  {
+   "cite": "Python documentation, The Python Tutorial, section 4.1, \"if Statements\".",
+   "url": "https://docs.python.org/3/tutorial/controlflow.html"
+  }
+ ]
+}

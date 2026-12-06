@@ -1,0 +1,241 @@
+{
+ "id": "t1-python-on-your-computer",
+ "module": "T1",
+ "title": "Python on a real computer",
+ "level": "L2",
+ "prereqs": [
+  {
+   "id": "f0-terminal",
+   "label": "The terminal"
+  },
+  {
+   "id": "p1-hello-world",
+   "label": "Hello, world"
+  }
+ ],
+ "predict": {
+  "q": "You type python hello.py in the terminal and get 'No such file or directory'. The file exists. Why?",
+  "opts": [
+   "Python is broken",
+   "The terminal is in a different folder from the file",
+   "The file is too big",
+   "You need administrator rights"
+  ],
+  "a": 1,
+  "why": "python looks for hello.py in the folder you are standing in. cd to the file's folder first, or give its path."
+ },
+ "interactive": {
+  "tool": "terminal",
+  "goal": "Check Python's version, find your file, run it, and open the folder in VS Code.",
+  "caption": "Fig. 1 · A pretend Mac terminal with Python installed. On Windows the command is usually py instead of python3.",
+  "fs": {
+   "Users": {
+    "bryan": {
+     "Documents": {
+      "code-lab": {
+       "hello.py": "print(\"Hello, world!\")",
+       "space_race.py": ""
+      }
+     },
+     "Downloads": {}
+    }
+   }
+  },
+  "home": "/Users/bryan",
+  "start": "/Users/bryan",
+  "user": "bryan",
+  "chips": [
+   "python3 --version",
+   "python3 hello.py",
+   "cd Documents/code-lab",
+   "ls",
+   "code ."
+  ],
+  "fake": [
+   {
+    "cmd": "(python3|python|py) (--version|-V)",
+    "out": "Python 3.13.5"
+   },
+   {
+    "cmd": "(python3|python|py) hello\\.py",
+    "cwd": "/Users/bryan/Documents/code-lab",
+    "out": "Hello, world!",
+    "elsewhere": "python3: can't open file 'hello.py': [Errno 2] No such file or directory"
+   },
+   {
+    "cmd": "(python3|python|py) space_race\\.py",
+    "cwd": "/Users/bryan/Documents/code-lab",
+    "out": "(This copy is empty: paste your game from P2 into it in VS Code first.)",
+    "elsewhere": "python3: can't open file 'space_race.py': [Errno 2] No such file or directory"
+   },
+   {
+    "cmd": "code \\.",
+    "out": "(Visual Studio Code opens this folder in a new window. The file list on its left is the same folder tree.)"
+   }
+  ],
+  "tasks": [
+   {
+    "text": "Check which Python is installed: python3 --version",
+    "check": {
+     "cmd": "(python3|python|py) (--version|-V)"
+    }
+   },
+   {
+    "text": "Try python3 hello.py from your home folder and read the error.",
+    "check": {
+     "failed": "(python3|python|py) hello\\.py"
+    }
+   },
+   {
+    "text": "Go to the file's folder (cd Documents/code-lab), then run python3 hello.py again.",
+    "check": {
+     "cmd": "(python3|python|py) hello\\.py"
+    }
+   },
+   {
+    "text": "Open the folder in VS Code: code .",
+    "check": {
+     "cmd": "code \\."
+    }
+   }
+  ]
+ },
+ "idea": [
+  "Python on a computer is a program that reads your .py file and runs it: python3 hello.py in a terminal.",
+  "An editor such as VS Code is where you write the file; the terminal (built into VS Code too) is where you run it."
+ ],
+ "mechanism": {
+  "text": [
+   "Install Python from python.org (Mac or Windows) or the Microsoft Store; at work, IT may manage it. Check with python3 --version on a Mac, py --version on Windows.",
+   "VS Code is a free editor from Microsoft. Open a folder in it (File, Open Folder, or code . in a terminal), install its Python extension, and press the Run button above a file.",
+   "The terminal runs python in the current folder, which is why the paths lessons matter. 'No such file' almost always means you are in the wrong folder."
+  ],
+  "equation": {
+   "code": "cd ~/Documents/code-lab     # go where the file is\npython3 hello.py            # Mac and Linux\npy hello.py                 # Windows",
+   "caption": "Stand in the file's folder, then hand the file to Python."
+  },
+  "figure": {
+   "tool": "terminal",
+   "caption": "The same steps on a real Mac.",
+   "demo": [
+    [
+     [
+      "bryan@mac ~ %",
+      "python3 --version"
+     ],
+     "Python 3.13.5"
+    ],
+    [
+     [
+      "bryan@mac ~ %",
+      "cd Documents/code-lab"
+     ],
+     ""
+    ],
+    [
+     [
+      "bryan@mac code-lab %",
+      "python3 hello.py"
+     ],
+     "Hello, world!"
+    ]
+   ]
+  }
+ },
+ "try": {
+  "q": "Your work laptop runs Windows and typing python opens the Microsoft Store. What is happening, and what do you try?",
+  "a": [
+   "Windows ships a shortcut named python that points to the Store when Python is not installed.",
+   "Try py --version: the py launcher comes with the python.org installer. If neither works, Python is not installed; ask IT, since work machines often control installs."
+  ]
+ },
+ "practice": {
+  "need": 3,
+  "bank": [
+   {
+    "q": "On Windows, which command usually runs Python from python.org?",
+    "opts": [
+     "python3",
+     "py",
+     "run",
+     "snake"
+    ],
+    "a": 1,
+    "why": "The py launcher."
+   },
+   {
+    "q": "python3 hello.py says No such file. First thing to check?",
+    "opts": [
+     "Reinstall Python",
+     "Which folder you are in (pwd, ls)",
+     "Restart the computer",
+     "Rename the file"
+    ],
+    "a": 1,
+    "why": "Almost always the wrong folder."
+   },
+   {
+    "q": "What does code . do (with VS Code installed)?",
+    "opts": [
+     "Runs Python",
+     "Opens the current folder in VS Code",
+     "Deletes code",
+     "Compiles the folder"
+    ],
+    "a": 1,
+    "why": "The dot means 'this folder'."
+   },
+   {
+    "q": "Where do you write a Python program?",
+    "opts": [
+     "In the terminal only",
+     "In an editor such as VS Code, saved as a .py file",
+     "In Excel",
+     "In a browser address bar"
+    ],
+    "a": 1,
+    "why": "Write in an editor, run in a terminal."
+   },
+   {
+    "q": "python3 --version prints Python 3.13.5. What is 13?",
+    "opts": [
+     "The patch",
+     "The minor version",
+     "The major version",
+     "The year"
+    ],
+    "a": 1,
+    "why": "Major 3, minor 13, patch 5. New minor versions come out yearly."
+   }
+  ]
+ },
+ "mission": {
+  "heading": "Bench: on your own computer",
+  "pad": false,
+  "task": "On your own computer, install VS Code (code.visualstudio.com) and Python if missing. Make a folder Documents/code-lab, create hello.py in VS Code, and run it from VS Code's terminal (View, Terminal) with python3 hello.py or py hello.py.",
+  "solution": [
+   {
+    "t": "When Hello, world! appears in VS Code's terminal, your computer is set up for everything in this course."
+   },
+   {
+    "t": "Copy your Space Race code from P2 into space_race.py there. It needs one small change to play in a terminal, which a later card covers."
+   }
+  ]
+ },
+ "threads": [
+  {
+   "id": "t1-packages",
+   "label": "Adding other people's code with pip"
+  }
+ ],
+ "reading": [
+  {
+   "cite": "Visual Studio Code documentation, \"Getting Started with Python in VS Code\".",
+   "url": "https://code.visualstudio.com/docs/python/python-tutorial"
+  },
+  {
+   "cite": "Python documentation, \"Using Python on Windows\".",
+   "url": "https://docs.python.org/3/using/windows.html"
+  }
+ ]
+}

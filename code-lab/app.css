@@ -140,3 +140,25 @@ code{font-size:.92em;background:var(--mat);padding:0 4px;word-break:break-word}
 .still .fig svg.gitg{max-width:100%}
 /* Code boxes need the full width so their comments line up */
 .eqrow:has(.codebox){grid-template-columns:minmax(0,1fr)}
+
+/* Python lab */
+.pylab,.pystill{display:grid;gap:12px;padding:10px}
+.ti{margin:0;border:1px solid var(--rule);background:var(--mat)}
+.ti figcaption{font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);padding:6px 10px;border-bottom:1px solid var(--rule)}
+.ti pre{margin:0;padding:8px 10px;font:15px/1.45 var(--mono);white-space:pre-wrap}
+.pyl{display:block;font-size:15px;font-weight:700;color:var(--ink-2);margin:0 0 4px}
+textarea.code{display:block;width:100%;font:16px/1.5 var(--mono);padding:8px 10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:0;resize:vertical;tab-size:4;white-space:pre;overflow:auto}
+textarea.pyin{margin-bottom:4px}
+.pyed>textarea+label{margin-top:8px}
+.pybar{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.pystat{font-size:16px;color:var(--ink-2);min-height:1.4em;margin:6px 0 4px}
+pre.code{margin:0;padding:8px 10px;font:15px/1.5 var(--mono);white-space:pre-wrap;border:1px solid var(--rule);background:var(--card)}
+.pyout{margin:0;min-height:44px;max-height:260px;overflow:auto;padding:8px 10px;font:15px/1.45 var(--mono);white-space:pre-wrap;word-break:break-word;background:var(--ink);color:var(--paper)}
+.pyout:empty::before{content:"Output appears here.";opacity:.6}
+.pyout.err{box-shadow:inset 4px 0 0 var(--a2)}
+.pystill .pyout{margin-top:6px}
+.game{margin-top:10px;display:grid;gap:8px;justify-items:start}
+.game[hidden]{display:none}
+.screen{margin:0;font:18px/1.25 var(--mono);padding:10px 12px;background:var(--mat);border:1.5px solid var(--line);min-width:16.5ch;min-height:calc(8 * 1.25em + 20px);white-space:pre}
+.gbtns{display:flex;gap:8px}
+.gbtns .btn{min-width:64px}
