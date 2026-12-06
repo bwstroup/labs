@@ -1,0 +1,1 @@
+KaTeX 0.19.1, copied from the npm package on 2026-12-06: dist/katex.min.js, dist/katex.min.css, the woff2 and woff fonts, and LICENSE (MIT). Not loaded from a CDN. Upgrade by copying a newer release over these files and running the checks of every app that uses the engine.
