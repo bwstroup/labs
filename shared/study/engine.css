@@ -152,3 +152,19 @@ details[open] summary::before{content:"\2212"}
 .about{max-width:640px}
 .about .stamp{font-weight:700}
 .err{border:1px solid var(--line);padding:14px;background:var(--card)}
+
+/* 1.1.0: predict, lab goal, practice, code boxes */
+.opts{display:grid;gap:8px;margin:6px 0}
+@media (min-width:560px){.opts{grid-template-columns:1fr 1fr}}
+.opts button{min-height:44px;padding:8px 12px;border:1.5px solid var(--line);background:var(--card);text-align:left}
+.opts button:disabled{cursor:default;opacity:.75}
+.opts button.right{border-color:var(--a1);opacity:1;box-shadow:inset 4px 0 0 var(--a1)}
+.opts button.picked{font-weight:700;opacity:1}
+.why{border-left:3px solid var(--a1);padding:4px 10px;margin:8px 0}
+.why .btn{margin-top:8px;display:flex;width:max-content}
+.goal{font-weight:700;display:flex;gap:8px;align-items:baseline}
+.goal .tile{flex:none}
+.pstat{font-size:16px;color:var(--ink-2)}
+.pq{font-weight:700}
+.eqrow.one{grid-template-columns:1fr}
+.codebox pre.m{margin:0;text-align:left;font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:17px;white-space:pre-wrap;word-break:break-word;line-height:1.5}

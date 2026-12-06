@@ -1,0 +1,662 @@
+{
+ "id": "g0-tour",
+ "module": "G0",
+ "title": "Capstone: a tour of your repo",
+ "level": "L1",
+ "prereqs": [
+  {
+   "id": "g0-pull-requests",
+   "label": "Pull requests"
+  },
+  {
+   "id": "f0-paths",
+   "label": "Paths"
+  }
+ ],
+ "predict": {
+  "q": "Your site's address is bwstroup.github.io/labs/sound-atlas/. Which file in the repo does that address open?",
+  "opts": [
+   "labs/sound-atlas/index.html",
+   "labs/index.html",
+   "labs/sound-atlas/app.js",
+   "labs/README.md"
+  ],
+  "a": 0,
+  "why": "A web address ending in a folder opens that folder's index.html. The address is a path into your repository."
+ },
+ "interactive": {
+  "tool": "tree",
+  "goal": "Find five things in your real labs repository.",
+  "caption": "Fig. 1 · Your bwstroup/labs repository as it is today (big app folders shortened). Tap to open.",
+  "fs": {
+   "labs": {
+    "BATON.md": "",
+    "CHANGELOG.md": "",
+    "CLAUDE.md": "",
+    "README.md": "",
+    "alphabet-zoo": {
+     "img": {},
+     "CHANGELOG.md": "",
+     "apple-touch-icon.png": "",
+     "index.html": "",
+     "voice.json": ""
+    },
+    "behavior-lab": {
+     "CHANGELOG.md": "",
+     "apple-touch-icon.png": "",
+     "icon-512.png": "",
+     "index.html": ""
+    },
+    "body-lab": {
+     "CHANGELOG.md": "",
+     "apple-touch-icon.png": "",
+     "index.html": ""
+    },
+    "build-lab": {
+     "CHANGELOG.md": "",
+     "icon-180.png": "",
+     "index.html": ""
+    },
+    "chess-lab": {
+     "CHANGELOG.md": "",
+     "CHESS-JS-LICENSE.txt": "",
+     "apple-touch-icon.png": "",
+     "chess.js": "",
+     "index.html": "",
+     "kpk.js": ""
+    },
+    "code-lab": {
+     "CHANGELOG.md": "",
+     "README.md": "",
+     "app.css": "",
+     "content": {
+      "app.json": "",
+      "topics": {
+       "f0-folders-are-a-tree.json": "",
+       "f0-paths.json": "",
+       "f0-safe-to-touch.json": "",
+       "f0-terminal.json": "",
+       "f0-what-is-a-file.json": "",
+       "g0-branches.json": "",
+       "g0-commits.json": "",
+       "g0-merge-and-conflicts.json": "",
+       "g0-pull-requests.json": "",
+       "g0-repo-and-github.json": "",
+       "g0-tour.json": ""
+      }
+     },
+     "index.html": "",
+     "tests": {
+      "check.js": ""
+     },
+     "tools.js": ""
+    },
+    "culture-lab": {
+     "CHANGELOG.md": "",
+     "apple-touch-icon.png": "",
+     "index.html": ""
+    },
+    "data-lab": {
+     "CHANGELOG.md": "",
+     "apple-touch-icon.png": "",
+     "index.html": ""
+    },
+    "dino-world": {
+     "CHANGELOG.md": "",
+     "apple-touch-icon.png": "",
+     "index.html": ""
+    },
+    "energy-lab": {
+     "CHANGELOG.md": "",
+     "apple-touch-icon.png": "",
+     "content.js": "",
+     "icon-512.png": "",
+     "index.html": ""
+    },
+    "everett": {
+     "apple-touch-icon.png": "",
+     "index.html": ""
+    },
+    "everetts-observatory": {
+     "CHANGELOG.md": "",
+     "apple-touch-icon.png": "",
+     "index.html": ""
+    },
+    "felix": {
+     "apple-touch-icon.png": "",
+     "index.html": ""
+    },
+    "gizmo-lab": {
+     "CANNON-LICENSE.txt": "",
+     "CHANGELOG.md": "",
+     "MATTER-LICENSE.txt": "",
+     "THREE-LICENSE.txt": "",
+     "apple-touch-icon.png": "",
+     "index.html": ""
+    },
+    "history-lab": {
+     "CHANGELOG.md": "",
+     "apple-touch-icon.png": "",
+     "index.html": ""
+    },
+    "index.html": "",
+    "launcher": {
+     "CHANGELOG.md": "",
+     "build_launchers.py": "",
+     "template.html": ""
+    },
+    "logic-lab": {
+     "CHANGELOG.md": "",
+     "apple-touch-icon.png": "",
+     "index.html": ""
+    },
+    "matter-and-motion": {
+     "CHANGELOG.md": "",
+     "content": {
+      "app.json": "",
+      "topics": {
+       "README.md": "",
+       "m2-derivative.json": "",
+       "m2-fourier.json": "",
+       "m2-integral.json": "",
+       "m2-limits.json": "",
+       "m2-taylor.json": "",
+       "m2-variations.json": "",
+       "m2-wheel.json": ""
+      }
+     },
+     "index.html": "",
+     "look-options.html": "",
+     "tests": {
+      "check.js": ""
+     }
+    },
+    "money-lab": {
+     "CHANGELOG.md": "",
+     "apple-touch-icon.png": "",
+     "index.html": ""
+    },
+    "orbit-lab": {
+     "crew": {},
+     "CHANGELOG.md": "",
+     "apple-touch-icon.png": "",
+     "index.html": ""
+    },
+    "science-exploration": {
+     "CHANGELOG.md": "",
+     "apple-touch-icon.png": "",
+     "index.html": ""
+    },
+    "shared": {
+     "CHANGELOG.md": "",
+     "README.md": "",
+     "VERSION": "",
+     "study": {
+      "engine.css": "",
+      "engine.js": "",
+      "graph.js": "",
+      "models.js": "",
+      "pad.js": ""
+     }
+    },
+    "sound-atlas": {
+     "CHANGELOG.md": "",
+     "README.md": "",
+     "app.css": "",
+     "app.js": "",
+     "content": {
+      "app.json": "",
+      "scripts.json": "",
+      "sounds.json": "",
+      "unit-1.json": ""
+     },
+     "credits.json": "",
+     "index.html": "",
+     "modules": {
+      "shorthand": {
+       "module.js": "",
+       "shorthand.json": ""
+      }
+     },
+     "store.js": "",
+     "tests": {
+      "check.js": ""
+     }
+    },
+    "time-lab": {
+     "photos": {},
+     "CHANGELOG.md": "",
+     "apple-touch-icon.png": "",
+     "index.html": ""
+    },
+    "tools": {
+     "baton.py": "",
+     "sync_versions.py": ""
+    },
+    "vehicle-lot": {
+     "CHANGELOG.md": "",
+     "apple-touch-icon.png": "",
+     "index.html": ""
+    },
+    "vroom-garage": {
+     "CHANGELOG.md": "",
+     "apple-touch-icon.png": "",
+     "index.html": ""
+    },
+    "wild-lab": {
+     "img": {},
+     "CHANGELOG.md": "",
+     "apple-touch-icon.png": "",
+     "index.html": ""
+    },
+    "word-lab": {
+     "CHANGELOG.md": "",
+     "content.json": "",
+     "icon-180.png": "",
+     "index.html": "",
+     "voice-bella.json": "",
+     "voice-michael.json": ""
+    }
+   }
+  },
+  "home": "/labs",
+  "open": [
+   "/labs"
+  ],
+  "notes": {
+   "/labs": "The repository: one folder holding every app and its history.",
+   "/labs/BATON.md": "Who is editing which app right now, and each app's version.",
+   "/labs/CLAUDE.md": "Your rules for Claude in this repo. Claude reads it before any change.",
+   "/labs/README.md": "The front page GitHub shows for the repo.",
+   "/labs/index.html": "The front page of your site, with the Felix and Everett buttons.",
+   "/labs/shared": "Parts more than one app uses, kept once. Code Lab's cards are drawn by shared/study.",
+   "/labs/shared/study/engine.js": "The card engine: home, module and card screens for the study apps.",
+   "/labs/tools": "Small Python helpers Claude runs, such as the version stamper.",
+   "/labs/code-lab": "This app.",
+   "/labs/code-lab/tools.js": "The labs in this app: tree, terminal, git graph and the pull request you just took apart.",
+   "/labs/code-lab/content/topics": "One file per lesson card. Content lives in data files, separate from code.",
+   "/labs/sound-atlas": "Sound Atlas, merged in pull request 6.",
+   "/labs/sound-atlas/modules/shorthand/shorthand.json": "Your shorthand vocabulary, v0.1.",
+   "/labs/matter-and-motion": "Your physical-sciences study app."
+  },
+  "tasks": [
+   {
+    "text": "Find the baton file, where Claude records who is editing which app.",
+    "target": "/labs/BATON.md"
+   },
+   {
+    "text": "Find your rules for Claude.",
+    "target": "/labs/CLAUDE.md"
+   },
+   {
+    "text": "Find your shorthand vocabulary inside Sound Atlas.",
+    "target": "/labs/sound-atlas/modules/shorthand/shorthand.json"
+   },
+   {
+    "text": "Find the shared card engine that draws this very page.",
+    "target": "/labs/shared/study/engine.js"
+   },
+   {
+    "text": "Find this card's own file: g0-tour.json in Code Lab's topics.",
+    "target": "/labs/code-lab/content/topics/g0-tour.json"
+   }
+  ]
+ },
+ "idea": [
+  "Your labs repository is an ordinary folder tree with a history. Every app is a folder; every lesson, word list and rule is a file you can find by its path.",
+  "Everything in Unit 0 meets here: files, folders, paths, commits, branches, pull requests and merges."
+ ],
+ "mechanism": {
+  "text": [
+   "The top holds the rules (CLAUDE.md, BATON.md, README.md) and the front page. Each app has its own folder with an index.html, which is what its web address opens.",
+   "Shared parts live once in shared/, and apps link to them with ../shared/, a relative path meaning 'up one, then into shared'.",
+   "This Code Lab arrived the same way Sound Atlas did: on a branch, in a pull request you review and merge. When you merge it, you will have shipped a change with every step from this unit."
+  ],
+  "equation": {
+   "code": "bwstroup.github.io/labs/code-lab/\n        ↓\nlabs/code-lab/index.html  (on the main branch)",
+   "caption": "A web address on your site is a path into the repository's main branch."
+  },
+  "figure": {
+   "tool": "tree",
+   "fs": {
+    "labs": {
+     "BATON.md": "",
+     "CHANGELOG.md": "",
+     "CLAUDE.md": "",
+     "README.md": "",
+     "alphabet-zoo": {
+      "img": {},
+      "CHANGELOG.md": "",
+      "apple-touch-icon.png": "",
+      "index.html": "",
+      "voice.json": ""
+     },
+     "behavior-lab": {
+      "CHANGELOG.md": "",
+      "apple-touch-icon.png": "",
+      "icon-512.png": "",
+      "index.html": ""
+     },
+     "body-lab": {
+      "CHANGELOG.md": "",
+      "apple-touch-icon.png": "",
+      "index.html": ""
+     },
+     "build-lab": {
+      "CHANGELOG.md": "",
+      "icon-180.png": "",
+      "index.html": ""
+     },
+     "chess-lab": {
+      "CHANGELOG.md": "",
+      "CHESS-JS-LICENSE.txt": "",
+      "apple-touch-icon.png": "",
+      "chess.js": "",
+      "index.html": "",
+      "kpk.js": ""
+     },
+     "code-lab": {
+      "CHANGELOG.md": "",
+      "README.md": "",
+      "app.css": "",
+      "content": {
+       "app.json": "",
+       "topics": {
+        "f0-folders-are-a-tree.json": "",
+        "f0-paths.json": "",
+        "f0-safe-to-touch.json": "",
+        "f0-terminal.json": "",
+        "f0-what-is-a-file.json": "",
+        "g0-branches.json": "",
+        "g0-commits.json": "",
+        "g0-merge-and-conflicts.json": "",
+        "g0-pull-requests.json": "",
+        "g0-repo-and-github.json": "",
+        "g0-tour.json": ""
+       }
+      },
+      "index.html": "",
+      "tests": {
+       "check.js": ""
+      },
+      "tools.js": ""
+     },
+     "culture-lab": {
+      "CHANGELOG.md": "",
+      "apple-touch-icon.png": "",
+      "index.html": ""
+     },
+     "data-lab": {
+      "CHANGELOG.md": "",
+      "apple-touch-icon.png": "",
+      "index.html": ""
+     },
+     "dino-world": {
+      "CHANGELOG.md": "",
+      "apple-touch-icon.png": "",
+      "index.html": ""
+     },
+     "energy-lab": {
+      "CHANGELOG.md": "",
+      "apple-touch-icon.png": "",
+      "content.js": "",
+      "icon-512.png": "",
+      "index.html": ""
+     },
+     "everett": {
+      "apple-touch-icon.png": "",
+      "index.html": ""
+     },
+     "everetts-observatory": {
+      "CHANGELOG.md": "",
+      "apple-touch-icon.png": "",
+      "index.html": ""
+     },
+     "felix": {
+      "apple-touch-icon.png": "",
+      "index.html": ""
+     },
+     "gizmo-lab": {
+      "CANNON-LICENSE.txt": "",
+      "CHANGELOG.md": "",
+      "MATTER-LICENSE.txt": "",
+      "THREE-LICENSE.txt": "",
+      "apple-touch-icon.png": "",
+      "index.html": ""
+     },
+     "history-lab": {
+      "CHANGELOG.md": "",
+      "apple-touch-icon.png": "",
+      "index.html": ""
+     },
+     "index.html": "",
+     "launcher": {
+      "CHANGELOG.md": "",
+      "build_launchers.py": "",
+      "template.html": ""
+     },
+     "logic-lab": {
+      "CHANGELOG.md": "",
+      "apple-touch-icon.png": "",
+      "index.html": ""
+     },
+     "matter-and-motion": {
+      "CHANGELOG.md": "",
+      "content": {
+       "app.json": "",
+       "topics": {
+        "README.md": "",
+        "m2-derivative.json": "",
+        "m2-fourier.json": "",
+        "m2-integral.json": "",
+        "m2-limits.json": "",
+        "m2-taylor.json": "",
+        "m2-variations.json": "",
+        "m2-wheel.json": ""
+       }
+      },
+      "index.html": "",
+      "look-options.html": "",
+      "tests": {
+       "check.js": ""
+      }
+     },
+     "money-lab": {
+      "CHANGELOG.md": "",
+      "apple-touch-icon.png": "",
+      "index.html": ""
+     },
+     "orbit-lab": {
+      "crew": {},
+      "CHANGELOG.md": "",
+      "apple-touch-icon.png": "",
+      "index.html": ""
+     },
+     "science-exploration": {
+      "CHANGELOG.md": "",
+      "apple-touch-icon.png": "",
+      "index.html": ""
+     },
+     "shared": {
+      "CHANGELOG.md": "",
+      "README.md": "",
+      "VERSION": "",
+      "study": {
+       "engine.css": "",
+       "engine.js": "",
+       "graph.js": "",
+       "models.js": "",
+       "pad.js": ""
+      }
+     },
+     "sound-atlas": {
+      "CHANGELOG.md": "",
+      "README.md": "",
+      "app.css": "",
+      "app.js": "",
+      "content": {
+       "app.json": "",
+       "scripts.json": "",
+       "sounds.json": "",
+       "unit-1.json": ""
+      },
+      "credits.json": "",
+      "index.html": "",
+      "modules": {
+       "shorthand": {
+        "module.js": "",
+        "shorthand.json": ""
+       }
+      },
+      "store.js": "",
+      "tests": {
+       "check.js": ""
+      }
+     },
+     "time-lab": {
+      "photos": {},
+      "CHANGELOG.md": "",
+      "apple-touch-icon.png": "",
+      "index.html": ""
+     },
+     "tools": {
+      "baton.py": "",
+      "sync_versions.py": ""
+     },
+     "vehicle-lot": {
+      "CHANGELOG.md": "",
+      "apple-touch-icon.png": "",
+      "index.html": ""
+     },
+     "vroom-garage": {
+      "CHANGELOG.md": "",
+      "apple-touch-icon.png": "",
+      "index.html": ""
+     },
+     "wild-lab": {
+      "img": {},
+      "CHANGELOG.md": "",
+      "apple-touch-icon.png": "",
+      "index.html": ""
+     },
+     "word-lab": {
+      "CHANGELOG.md": "",
+      "content.json": "",
+      "icon-180.png": "",
+      "index.html": "",
+      "voice-bella.json": "",
+      "voice-michael.json": ""
+     }
+    }
+   },
+   "home": "/labs",
+   "open": [
+    "/labs"
+   ],
+   "highlight": [
+    "/labs/code-lab/index.html"
+   ],
+   "caption": "The file your browser opened to show you this card."
+  }
+ },
+ "try": {
+  "q": "Code Lab's index.html loads ../shared/study/engine.css. Starting from the code-lab folder, which file is that?",
+  "a": [
+   ".. climbs from code-lab to labs. Then shared, then study, then engine.css.",
+   "So it is labs/shared/study/engine.css: the same stylesheet Matter and Motion uses."
+  ]
+ },
+ "practice": {
+  "need": 3,
+  "bank": [
+   {
+    "q": "Which file does the address bwstroup.github.io/labs/matter-and-motion/ open?",
+    "opts": [
+     "labs/matter-and-motion/index.html",
+     "labs/index.html",
+     "labs/matter-and-motion/README.md",
+     "labs/shared/study/engine.js"
+    ],
+    "a": 0,
+    "why": "A folder address opens its index.html."
+   },
+   {
+    "q": "Where do lesson words live in Code Lab: in code or in data?",
+    "opts": [
+     "In tools.js",
+     "In one JSON data file per card",
+     "In CLAUDE.md",
+     "On GitHub only"
+    ],
+    "a": 1,
+    "why": "Your rules keep content in data files, separate from code."
+   },
+   {
+    "q": "What does BATON.md track?",
+    "opts": [
+     "Passwords",
+     "Which app is being edited, by whom, and its version",
+     "Pictures",
+     "Commits"
+    ],
+    "a": 1,
+    "why": "Only the baton holder edits an app."
+   },
+   {
+    "q": "From labs/sound-atlas, what does ../shared point to?",
+    "opts": [
+     "labs/sound-atlas/shared",
+     "labs/shared",
+     "/shared",
+     "Nothing"
+    ],
+    "a": 1,
+    "why": ".. climbs to labs, then into shared."
+   },
+   {
+    "q": "When does a change to the Code Lab files appear on your live site?",
+    "opts": [
+     "As soon as Claude edits them",
+     "After the pull request is merged into main",
+     "After a day",
+     "Never"
+    ],
+    "a": 1,
+    "why": "GitHub Pages publishes main."
+   }
+  ]
+ },
+ "mission": {
+  "heading": "Bench: on your own computer",
+  "pad": false,
+  "task": "Review and merge this Code Lab pull request yourself. Read the description, open Files changed, find one lesson card file you have just studied, then merge. Afterwards open bwstroup.github.io/labs/code-lab/ and find your Unit 0 tiles.",
+  "solution": [
+   {
+    "t": "The description lists what changed, what was checked and what was not, like PR 6."
+   },
+   {
+    "t": "Once merged, the site updates within a few minutes. Reload the page if you see the old one."
+   },
+   {
+    "t": "That is the whole loop: branch, commits, pull request, review, merge, publish."
+   }
+  ]
+ },
+ "threads": [
+  {
+   "id": "p1-hello-world",
+   "label": "Unit 1: your first Python program"
+  },
+  {
+   "id": "s1-what-is-encryption",
+   "label": "Later: data security and encryption"
+  }
+ ],
+ "reading": [
+  {
+   "cite": "GitHub Docs, \"What is GitHub Pages?\".",
+   "note": "How main becomes your website.",
+   "url": "https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages"
+  }
+ ]
+}

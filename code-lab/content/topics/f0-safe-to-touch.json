@@ -1,0 +1,257 @@
+{
+ "id": "f0-safe-to-touch",
+ "module": "F0",
+ "title": "What's safe to touch",
+ "level": "L1",
+ "prereqs": [
+  {
+   "id": "f0-folders-are-a-tree",
+   "label": "Folders are a tree"
+  }
+ ],
+ "predict": {
+  "q": "You delete a folder in C:\\Windows that you never open. What happens next time you start the PC?",
+  "opts": [
+   "Nothing: you never used it",
+   "It might not start, because Windows itself reads those files",
+   "It runs faster",
+   "Windows asks you to restore it"
+  ],
+  "a": 1,
+  "why": "You never open those files, but the computer does, every second. That is how a tidy-up turned into a reinstall."
+ },
+ "interactive": {
+  "tool": "sorter",
+  "goal": "Sort every item into mine, system, or ask first.",
+  "caption": "Fig. 1 · Three bins. When in doubt, ask first.",
+  "prompt": "Can you tidy this away?",
+  "bins": [
+   "Mine: tidy freely",
+   "System: leave alone",
+   "Ask first"
+  ],
+  "items": [
+   {
+    "name": "C:\\Windows\\System32",
+    "sub": "Windows",
+    "a": 1,
+    "why": "Windows itself lives here. This is the folder from the reinstall story."
+   },
+   {
+    "name": "~/Documents/resume.docx",
+    "sub": "Mac",
+    "a": 0,
+    "why": "Your home folder, your document. Move, rename or delete as you like."
+   },
+   {
+    "name": "/System/Library",
+    "sub": "Mac",
+    "a": 1,
+    "why": "The Mac's own parts. macOS protects most of it, and for good reason."
+   },
+   {
+    "name": "~/Downloads/setup.dmg",
+    "sub": "Mac installer",
+    "a": 0,
+    "why": "An installer you downloaded. Once the app is installed, it is safe to delete."
+   },
+   {
+    "name": "C:\\Program Files\\Python312",
+    "sub": "Windows",
+    "a": 2,
+    "why": "An installed program. Remove it with Settings, Apps (the uninstaller), never by deleting the folder."
+   },
+   {
+    "name": "~/Library",
+    "sub": "Mac, hidden",
+    "a": 2,
+    "why": "Settings and saved data for your apps. It is hidden on purpose. Only change it when a guide tells you exactly what to change."
+   },
+   {
+    "name": "my-project/.git",
+    "sub": "a hidden folder in a project",
+    "a": 2,
+    "why": "This holds the project's entire history. Delete it and every save point is gone. Names that start with a dot are hidden for a reason."
+   },
+   {
+    "name": "~/Desktop/screenshot.png",
+    "sub": "Mac",
+    "a": 0,
+    "why": "Yours. Screenshots pile up on the Desktop; clear them freely."
+   },
+   {
+    "name": "/Applications/Safari.app",
+    "sub": "Mac",
+    "a": 1,
+    "why": "Safari comes with macOS and is protected. Apps you installed yourself can go to the Trash; built-in ones stay."
+   },
+   {
+    "name": "~/.zshrc",
+    "sub": "Mac, hidden",
+    "a": 2,
+    "why": "Your terminal's settings file. Edit it only when following exact steps; keep a copy first."
+   }
+  ],
+  "doneText": "The rule of thumb: inside your home folder is yours, except names starting with a dot and the Library. Outside it, ask first."
+ },
+ "idea": [
+  "Your home folder is yours. Almost everything outside it belongs to the system or to installed apps, and the computer reads those files even when you never do.",
+  "Before you delete, ask two questions: whose is this, and can I get it back?"
+ ],
+ "mechanism": {
+  "text": [
+   "Systems protect their own files: macOS locks most of /System, and Windows asks for an administrator before changing C:\\Windows. When a computer asks for your password to move a file, treat it as a warning.",
+   "Files whose names start with a dot (.git, .zshrc) are hidden. They hold settings and history. Hidden means 'not for tidying', not 'not important'.",
+   "Your safety nets are the Trash (or Recycle Bin), undo right after a move, and backups: Time Machine on a Mac, File History or OneDrive on Windows. Git, which you meet next, is a safety net for code."
+  ],
+  "equation": {
+   "code": "Whose is it?    inside ~ and not .hidden  → mine\n                system or app folder      → leave it\nCan I undo it?  Trash, backup, git        → go ahead\n                no                        → ask first",
+   "caption": "Two questions to ask before any delete."
+  },
+  "figure": {
+   "tool": "sorter",
+   "caption": "A few examples sorted.",
+   "stillCount": 2,
+   "bins": [
+    "Mine",
+    "System",
+    "Ask first"
+   ],
+   "items": [
+    {
+     "name": "~/Documents",
+     "a": 0
+    },
+    {
+     "name": "~/Desktop",
+     "a": 0
+    },
+    {
+     "name": "C:\\Windows",
+     "a": 1
+    },
+    {
+     "name": "/System",
+     "a": 1
+    },
+    {
+     "name": ".git",
+     "a": 2
+    },
+    {
+     "name": "~/Library",
+     "a": 2
+    }
+   ]
+  }
+ },
+ "try": {
+  "q": "Your disk is full. Name two safe places to free space, and one place you should not touch.",
+  "a": [
+   "Safe: your Downloads folder (old installers and zips) and the Trash itself, which still takes space until you empty it.",
+   "Also safe: the built-in tools (Storage on a Mac, Disk Cleanup on Windows), because they know what can go.",
+   "Not safe: System, Windows, Program Files, or any Library folder, however big they look."
+  ]
+ },
+ "practice": {
+  "need": 3,
+  "bank": [
+   {
+    "q": "Which is yours to tidy freely?",
+    "opts": [
+     "C:\\Windows",
+     "~/Downloads",
+     "/System",
+     "C:\\Program Files"
+    ],
+    "a": 1,
+    "why": "Downloads sits in your home folder and holds things you fetched."
+   },
+   {
+    "q": "How should you remove an installed Windows program?",
+    "opts": [
+     "Delete its folder",
+     "Settings, Apps, Uninstall",
+     "Rename it",
+     "Move it to the Desktop"
+    ],
+    "a": 1,
+    "why": "The uninstaller removes all its parts and settings cleanly."
+   },
+   {
+    "q": "What does a dot at the start of a name (.git) mean?",
+    "opts": [
+     "The file is empty",
+     "It is hidden, usually settings or history",
+     "It is a virus",
+     "It is temporary"
+    ],
+    "a": 1,
+    "why": "Hidden files hold settings and history. Leave them unless you know exactly why."
+   },
+   {
+    "q": "The computer asks for your password to move a file. What does that tell you?",
+    "opts": [
+     "Normal, type it",
+     "The file belongs to the system: stop and check",
+     "The file is a picture",
+     "The disk is full"
+    ],
+    "a": 1,
+    "why": "A password prompt means you are reaching outside your own files."
+   },
+   {
+    "q": "Which is a safety net for code?",
+    "opts": [
+     "Git",
+     "Disk Cleanup",
+     "A screenshot",
+     "Renaming files"
+    ],
+    "a": 0,
+    "why": "Git keeps every save point, so a mistake can be rolled back."
+   },
+   {
+    "q": "Deleting a project's .git folder removes…",
+    "opts": [
+     "Nothing important",
+     "Its whole history of saves",
+     "Only pictures",
+     "The project from GitHub"
+    ],
+    "a": 1,
+    "why": "The files you see stay, but every commit is gone locally."
+   }
+  ]
+ },
+ "mission": {
+  "heading": "Bench: on your own computer",
+  "pad": false,
+  "task": "Check that a backup is running. On a Mac: System Settings, General, Time Machine. On Windows: Settings, Accounts, Windows backup (or check OneDrive). Note when the last backup ran.",
+  "solution": [
+   {
+    "t": "If a backup ran in the last day or so, deleting your own files is low-risk: you can get them back."
+   },
+   {
+    "t": "If nothing is set up, that is the single most useful fix today. A backup is the undo button for your whole disk."
+   }
+  ]
+ },
+ "threads": [
+  {
+   "id": "g0-commits",
+   "label": "Git: the undo button for code"
+  },
+  {
+   "id": "s1-what-is-encryption",
+   "label": "Keeping files safe from other people, not just from mistakes"
+  }
+ ],
+ "reading": [
+  {
+   "cite": "Apple Support, \"Back up your Mac with Time Machine\".",
+   "note": "Apple's own steps.",
+   "url": "https://support.apple.com/en-us/104984"
+  }
+ ]
+}

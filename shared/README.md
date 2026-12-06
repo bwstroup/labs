@@ -4,7 +4,7 @@ Parts that more than one app uses, kept once. Apps link to them with `../shared/
 
 | Folder | What it is | Used by |
 |---|---|---|
-| `study/` | The study-app engine: shell (home, rung, module, card, about), card renderer, graph playground, slider models with their formulas, Pencil pad, and its stylesheet. | Matter and Motion |
+| `study/` | The study-app engine: shell (home, rung, module, card, about), card renderer, graph playground, slider models with their formulas, Pencil pad, and its stylesheet. | Matter and Motion, Code Lab |
 
 More folders (design, core, vendor, kids, art) come later, one step at a time, following the shared architecture plan.
 

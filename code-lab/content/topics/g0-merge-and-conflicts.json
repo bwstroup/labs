@@ -1,0 +1,271 @@
+{
+ "id": "g0-merge-and-conflicts",
+ "module": "G0",
+ "title": "Merge and conflicts",
+ "level": "L1",
+ "prereqs": [
+  {
+   "id": "g0-branches",
+   "label": "Branches"
+  }
+ ],
+ "predict": {
+  "q": "On main someone sets the ship speed to 7. On faster-ship you set the same line to 9. You merge. What does git do?",
+  "opts": [
+   "Picks 9, the newest",
+   "Picks 7, main's",
+   "Stops and asks you: it is a conflict",
+   "Averages them to 8"
+  ],
+  "a": 2,
+  "why": "When both sides changed the same line differently, git refuses to guess. It marks the clash and lets a person decide."
+ },
+ "interactive": {
+  "tool": "git",
+  "goal": "Merge one branch cleanly, then settle a clash.",
+  "caption": "Fig. 1 · Two branches are waiting. new-title changed the name. faster-ship changed the speed, and so did main.",
+  "file": "SPACE.82p",
+  "lines": [
+   ":ClrHome",
+   ":Disp \"SPACE RACE\"",
+   ":5→S",
+   ":0→P",
+   ":Disp \"GO!\""
+  ],
+  "firstMsg": "First version of the game",
+  "edits": [
+   {
+    "label": "Ship speed 9",
+    "line": 2,
+    "text": ":9→S",
+    "msg": "Ship speed 9"
+   },
+   {
+    "label": "Ship speed 7",
+    "line": 2,
+    "text": ":7→S",
+    "msg": "Ship speed 7"
+   },
+   {
+    "label": "Rename the game",
+    "line": 1,
+    "text": ":Disp \"STAR DASH\"",
+    "msg": "Rename the game"
+   }
+  ],
+  "setup": [
+   "branch:new-title",
+   "edit:2",
+   "commit:Rename the game",
+   "go:main",
+   "branch:faster-ship",
+   "edit:0",
+   "commit:Ship speed 9",
+   "go:main",
+   "edit:1",
+   "commit:Ship speed 7"
+  ],
+  "allow": [
+   "merge"
+  ],
+  "tasks": [
+   {
+    "text": "Merge new-title into main. Different lines changed, so git does it alone.",
+    "check": {
+     "merged": true
+    }
+   },
+   {
+    "text": "Merge faster-ship into main. Both changed the speed line.",
+    "check": {
+     "clashed": true
+    }
+   },
+   {
+    "text": "Pick which speed to keep, then finish the merge.",
+    "check": {
+     "resolved": true
+    }
+   }
+  ]
+ },
+ "idea": [
+  "A merge brings two lines of commits together into one commit that has both as parents.",
+  "If both sides changed different lines, git combines them by itself. If both changed the same line, that is a conflict, and a person picks."
+ ],
+ "mechanism": {
+  "text": [
+   "Git finds the last commit the two branches share (the base). For each line it compares base, yours and theirs. Changed on one side only: take that change. Changed the same way on both: fine. Changed differently on both: conflict.",
+   "A conflict is marked in the file between <<<<<<<, ======= and >>>>>>> lines. You edit the file to what it should be, delete the markers and commit. GitHub has a button to do this in the browser for simple cases.",
+   "Conflicts are normal, not errors. Small, frequent merges keep them small."
+  ],
+  "equation": {
+   "code": "<<<<<<< main\n:7→S\n=======\n:9→S\n>>>>>>> faster-ship",
+   "caption": "The clash as git writes it: main's line on top, the branch's below. Keep one and delete the markers."
+  },
+  "figure": {
+   "tool": "git",
+   "file": "SPACE.82p",
+   "lines": [
+    ":ClrHome",
+    ":Disp \"SPACE RACE\"",
+    ":5→S",
+    ":0→P",
+    ":Disp \"GO!\""
+   ],
+   "edits": [
+    {
+     "label": "Ship speed 9",
+     "line": 2,
+     "text": ":9→S",
+     "msg": "Ship speed 9"
+    },
+    {
+     "label": "Ship speed 7",
+     "line": 2,
+     "text": ":7→S",
+     "msg": "Ship speed 7"
+    },
+    {
+     "label": "Rename the game",
+     "line": 1,
+     "text": ":Disp \"STAR DASH\"",
+     "msg": "Rename the game"
+    }
+   ],
+   "setup": [
+    "branch:new-title",
+    "edit:2",
+    "commit:Rename the game",
+    "go:main",
+    "branch:faster-ship",
+    "edit:0",
+    "commit:Ship speed 9",
+    "go:main",
+    "edit:1",
+    "commit:Ship speed 7"
+   ],
+   "demo": [
+    "merge:new-title",
+    "merge:faster-ship",
+    "pick:theirs",
+    "finish"
+   ],
+   "caption": "After both merges: two merge commits (filled) on main, each with two parents.",
+   "alt": "Two branches merged back into main"
+  }
+ },
+ "try": {
+  "q": "Two people edit the same file: one fixes a typo on line 2, the other adds a line at line 40. Conflict or not?",
+  "a": [
+   "No conflict. They changed different lines, so git keeps both changes.",
+   "Conflicts come only from the same lines (or lines right next to each other) changed in different ways."
+  ]
+ },
+ "practice": {
+  "need": 3,
+  "bank": [
+   {
+    "q": "Branch A changes line 1, branch B changes line 5. Merge?",
+    "opts": [
+     "Conflict",
+     "Clean merge: both changes kept",
+     "Only A is kept",
+     "Git refuses"
+    ],
+    "a": 1,
+    "why": "Different lines: git combines them."
+   },
+   {
+    "q": "Both branches change line 3 to the same new text. Merge?",
+    "opts": [
+     "Conflict",
+     "Clean: they agree",
+     "Git deletes line 3",
+     "Git picks one at random"
+    ],
+    "a": 1,
+    "why": "Identical changes are not a clash."
+   },
+   {
+    "q": "Both change line 3 to different text. Merge?",
+    "opts": [
+     "Clean",
+     "Conflict: you choose",
+     "Git keeps the newest",
+     "Git keeps main's"
+    ],
+    "a": 1,
+    "why": "Git never guesses between two different edits."
+   },
+   {
+    "q": "What does <<<<<<< mark in a file?",
+    "opts": [
+     "A comment",
+     "The start of a conflict",
+     "A Python error",
+     "The end of the file"
+    ],
+    "a": 1,
+    "why": "The section up to ======= is one side; after it, the other side, up to >>>>>>>."
+   },
+   {
+    "q": "How many parents does a merge commit have?",
+    "opts": [
+     "0",
+     "1",
+     "2",
+     "As many as files"
+    ],
+    "a": 2,
+    "why": "One from each line of work it joins."
+   },
+   {
+    "q": "Best way to keep conflicts small?",
+    "opts": [
+     "Never merge",
+     "Merge small changes often",
+     "Use one giant branch",
+     "Delete main"
+    ],
+    "a": 1,
+    "why": "Less time apart means fewer overlapping edits."
+   }
+  ]
+ },
+ "mission": {
+  "heading": "Pencil mission",
+  "task": "Write a three-line file twice, as two people would edit it: change line 1 in both versions, differently, and line 3 in only one. Then write the merged result with conflict markers where git would stop.",
+  "solution": [
+   {
+    "t": "Line 3 merges cleanly: take the one changed version."
+   },
+   {
+    "t": "Line 1 becomes: <<<<<<< yours, your line, =======, their line, >>>>>>> theirs."
+   },
+   {
+    "t": "Line 2, unchanged on both sides, stays as it was."
+   }
+  ]
+ },
+ "threads": [
+  {
+   "id": "g0-tour",
+   "label": "Your own repo, with every merge in its history"
+  },
+  {
+   "id": "t1-git-at-work",
+   "label": "Conflicts in a team at work"
+  }
+ ],
+ "reading": [
+  {
+   "cite": "Scott Chacon and Ben Straub, Pro Git, 2nd edition, section 3.2, \"Basic Branching and Merging\".",
+   "url": "https://git-scm.com/book/en/v2/Git-Branching-Basic-Branching-and-Merging"
+  },
+  {
+   "cite": "GitHub Docs, \"Resolving a merge conflict on GitHub\".",
+   "url": "https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/addressing-merge-conflicts/resolving-a-merge-conflict-on-github"
+  }
+ ]
+}
