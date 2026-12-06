@@ -1,0 +1,394 @@
+{
+ "id": "sound-atlas/unit-1",
+ "units": [
+  {
+   "n": 1,
+   "title": "Who did what to whom",
+   "about": "Word order, case, agreement",
+   "open": true
+  },
+  {
+   "n": 2,
+   "title": "Places in the mouth",
+   "about": "Where sounds are made",
+   "open": false
+  },
+  {
+   "n": 3,
+   "title": "Pitch",
+   "about": "Tone, stress and intonation",
+   "open": false
+  },
+  {
+   "n": 4,
+   "title": "Time",
+   "about": "Tense versus aspect",
+   "open": false
+  },
+  {
+   "n": 5,
+   "title": "Sorting the world",
+   "about": "Gender, noun classes, measure words",
+   "open": false
+  },
+  {
+   "n": 6,
+   "title": "Building words",
+   "about": "Isolating to agglutinative to fusional",
+   "open": false
+  },
+  {
+   "n": 7,
+   "title": "Questions and no",
+   "about": "Asking and negating",
+   "open": false
+  },
+  {
+   "n": 8,
+   "title": "Space",
+   "about": "Location and direction",
+   "open": false
+  },
+  {
+   "n": 9,
+   "title": "Who is speaking to whom",
+   "about": "Politeness and honorifics",
+   "open": false
+  },
+  {
+   "n": 10,
+   "title": "How do you know?",
+   "about": "Evidence and certainty",
+   "open": false
+  },
+  {
+   "n": 11,
+   "title": "Writing systems",
+   "about": "Alphabet, abjad, abugida, logograms",
+   "open": false
+  },
+  {
+   "n": 12,
+   "title": "Counting",
+   "about": "Numbers and number",
+   "open": false
+  }
+ ],
+ "strategies": [
+  {
+   "t": "Word order",
+   "p": "Position alone says who acts.",
+   "l": [
+    "en",
+    "zh",
+    "fr"
+   ]
+  },
+  {
+   "t": "Case endings",
+   "p": "The noun's ending marks its role.",
+   "l": [
+    "ar",
+    "cs",
+    "fi"
+   ]
+  },
+  {
+   "t": "A marker word",
+   "p": "A small word follows the doer.",
+   "l": [
+    "hi"
+   ]
+  },
+  {
+   "t": "Verb agreement",
+   "p": "The verb's prefix points to its subject's class.",
+   "l": [
+    "zu"
+   ]
+  }
+ ],
+ "sentences": [
+  {
+   "id": "sound-atlas/unit-1/en",
+   "l": "en",
+   "say": "The boy ate the fish.",
+   "g": [
+    [
+     "The",
+     "",
+     "DEF"
+    ],
+    [
+     "boy",
+     "",
+     "boy"
+    ],
+    [
+     "ate",
+     "",
+     "eat.PST"
+    ],
+    [
+     "the",
+     "",
+     "DEF"
+    ],
+    [
+     "fish",
+     "",
+     "fish"
+    ]
+   ],
+   "how": "Roles come from position: the noun before the verb is the eater.",
+   "swap": [
+    "The fish ate the boy.",
+    "The meaning flips. Order is all English has."
+   ]
+  },
+  {
+   "id": "sound-atlas/unit-1/zh",
+   "l": "zh",
+   "say": "男孩吃了鱼。",
+   "g": [
+    [
+     "男孩",
+     "nánhái",
+     "boy"
+    ],
+    [
+     "吃",
+     "chī",
+     "eat"
+    ],
+    [
+     "了",
+     "le",
+     "PFV"
+    ],
+    [
+     "鱼",
+     "yú",
+     "fish"
+    ]
+   ],
+   "lit": "Boy eat (done) fish.",
+   "how": "Like English, order marks the roles. No articles, no plural, no tense ending; 了 marks the action as complete.",
+   "swap": [
+    "鱼吃了男孩。",
+    "The meaning flips, just as in English."
+   ]
+  },
+  {
+   "id": "sound-atlas/unit-1/hi",
+   "l": "hi",
+   "say": "लड़के ने मछली खाई।",
+   "g": [
+    [
+     "लड़के",
+     "laṛke",
+     "boy.OBL"
+    ],
+    [
+     "ने",
+     "ne",
+     "ERG"
+    ],
+    [
+     "मछली",
+     "machlī",
+     "fish(F)"
+    ],
+    [
+     "खाई",
+     "khāī",
+     "eat.PFV.F"
+    ]
+   ],
+   "lit": "Boy (by) fish ate.",
+   "how": "Verb last. ने marks the doer of a completed action (ergative), and the verb agrees with the feminine fish, not the boy.",
+   "swap": [
+    "मछली लड़के ने खाई।",
+    "Same meaning. ने stays on the boy, so the fish can move to the front for emphasis."
+   ]
+  },
+  {
+   "id": "sound-atlas/unit-1/ar",
+   "l": "ar",
+   "say": "أَكَلَ الوَلَدُ السَّمَكَةَ.",
+   "rtl": 1,
+   "g": [
+    [
+     "أَكَلَ",
+     "akala",
+     "eat.PST.3MS"
+    ],
+    [
+     "الوَلَدُ",
+     "al-walad-u",
+     "DEF-boy-NOM"
+    ],
+    [
+     "السَّمَكَةَ",
+     "as-samakat-a",
+     "DEF-fish-ACC"
+    ]
+   ],
+   "lit": "Ate the-boy the-fish.",
+   "how": "Verb first. The ending -u marks the eater and -a the thing eaten. The root ʾ-k-l (eating) also gives أُكْل ʾukl, food.",
+   "swap": [
+    "الوَلَدُ أَكَلَ السَّمَكَةَ.",
+    "Also correct, subject first. The endings keep the roles; spoken dialects dropped them and lean on order."
+   ]
+  },
+  {
+   "id": "sound-atlas/unit-1/fr",
+   "l": "fr",
+   "say": "Le garçon a mangé le poisson.",
+   "g": [
+    [
+     "Le",
+     "",
+     "DEF.M"
+    ],
+    [
+     "garçon",
+     "",
+     "boy"
+    ],
+    [
+     "a",
+     "",
+     "has"
+    ],
+    [
+     "mangé",
+     "",
+     "eaten"
+    ],
+    [
+     "le",
+     "",
+     "DEF.M"
+    ],
+    [
+     "poisson",
+     "",
+     "fish"
+    ]
+   ],
+   "lit": "The boy has eaten the fish.",
+   "how": "Order marks the roles, as in English. Every noun carries gender, shown on the article.",
+   "swap": [
+    "Le poisson a mangé le garçon.",
+    "The meaning flips."
+   ]
+  },
+  {
+   "id": "sound-atlas/unit-1/zu",
+   "l": "zu",
+   "say": "Umfana udle inhlanzi.",
+   "g": [
+    [
+     "Umfana",
+     "um-fana",
+     "CL1-boy"
+    ],
+    [
+     "udle",
+     "u-dl-e",
+     "SC1-eat-PST"
+    ],
+    [
+     "inhlanzi",
+     "in-hlanzi",
+     "CL9-fish"
+    ]
+   ],
+   "lit": "Boy he-ate fish.",
+   "how": "The prefix um- puts boy in noun class 1, and the verb starts with u- to agree with it. Fish is class 9.",
+   "swap": [
+    "Inhlanzi idle umfana.",
+    "Now the fish is the eater, and the verb prefix changes to i- to agree with class 9."
+   ]
+  },
+  {
+   "id": "sound-atlas/unit-1/cs",
+   "l": "cs",
+   "say": "Chlapec snědl rybu.",
+   "g": [
+    [
+     "Chlapec",
+     "",
+     "boy.NOM"
+    ],
+    [
+     "snědl",
+     "",
+     "eat.PFV.PST.M"
+    ],
+    [
+     "rybu",
+     "",
+     "fish.ACC"
+    ]
+   ],
+   "lit": "Boy ate-up fish.",
+   "how": "Case endings mark the roles: ryba (fish) becomes rybu as the object. The verb also agrees with the boy's gender.",
+   "swap": [
+    "Rybu snědl chlapec.",
+    "Same meaning. Order now carries focus: it was the boy who ate it."
+   ]
+  },
+  {
+   "id": "sound-atlas/unit-1/fi",
+   "l": "fi",
+   "say": "Poika söi kalan.",
+   "g": [
+    [
+     "Poika",
+     "",
+     "boy.NOM"
+    ],
+    [
+     "söi",
+     "",
+     "eat.PST.3SG"
+    ],
+    [
+     "kalan",
+     "",
+     "fish.ACC"
+    ]
+   ],
+   "lit": "Boy ate fish (whole).",
+   "how": "Case endings mark the roles: kala (fish) becomes kalan, the object of a completed action.",
+   "swap": [
+    "Kalan söi poika.",
+    "Same meaning, different focus."
+   ]
+  }
+ ],
+ "think": [
+  {
+   "t": "Finnish: whole or part",
+   "h": "<span class=\"scr\">Poika söi kalan</span> means he ate the whole fish. <span class=\"scr\">Poika söi kalaa</span> means he was eating fish, or ate some. The object's case says whether the action finished."
+  },
+  {
+   "t": "Czech: every verb is a pair",
+   "h": "<span class=\"scr\">snědl</span> (ate it up) and <span class=\"scr\">jedl</span> (was eating) are two verbs. Czech speakers must choose a view of time each time they speak."
+  },
+  {
+   "t": "Hindi: completion changes grammar",
+   "h": "<span class=\"scr\">ने</span> appears only when the action is complete. Then the verb stops agreeing with the boy and agrees with the fish."
+  },
+  {
+   "t": "Mandarin: no tense",
+   "h": "<span class=\"scr\">了</span> marks completion, not past. Time comes from context or words like 昨天 (yesterday)."
+  },
+  {
+   "t": "The takeaway",
+   "h": "The linguist Roman Jakobson put it this way: languages differ in what they must express, not in what they can. Each grammar forces its speakers to notice different things."
+  }
+ ]
+}
