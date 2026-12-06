@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240" width="400" height="240">
+ <title>A square of side s with its diagonal d</title>
+ <rect x="130" y="40" width="160" height="160" style="fill:none;stroke:var(--ink,#1D2924);stroke-width:2"/>
+ <line x1="130" y1="200" x2="290" y2="40" style="stroke:var(--a1,#2F5D4B);stroke-width:3"/>
+ <g style="fill:var(--ink,#1D2924);font:700 18px sans-serif" text-anchor="middle"><text x="210" y="226">s</text><text x="196" y="112">d</text></g>
+</svg>

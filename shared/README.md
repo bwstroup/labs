@@ -4,14 +4,16 @@ Parts that more than one app uses, kept once. Apps link to them with `../shared/
 
 | Folder | What it is | Used by |
 |---|---|---|
-| `study/` | The study-app engine: shell (home, rung, module, card, about), card renderer, graph playground, slider models with their formulas, Pencil pad, and its stylesheet. | Matter and Motion, Code Lab |
+| `engine/` | The study-app engine, by version (`engine/v1/`): shell, card blocks, graph playground and slider models, Pencil pad with label-the-diagram, KaTeX equations, the Lab Design Sheet look. Its own `README.md`, `CHANGELOG.md` and `VERSION`. | Matter and Motion, Code Lab; Life Lab next |
+| `content/index.json` | The address book: every study card's address (`app/module/card`) mapped to its file or an outside link. Built by `tools/build_index.py`. | The engine, for chips between apps |
+| `vendor/` | Third-party code, copied in with its licence, never loaded from a CDN. `vendor/katex/` (MIT). | The engine |
 
-More folders (design, core, vendor, kids, art) come later, one step at a time, following the shared architecture plan.
+More folders (core, kids, art) come later, one step at a time, following the shared architecture plan.
 
 ## Rules
 
-- **One baton.** `shared/` has its own row in `BATON.md` ("Shared engine"). Only the holder edits anything in this folder.
+- **One baton.** The engine has its own row in `BATON.md` ("Shared engine", folder `shared/engine`). It covers `shared/content/` and `shared/vendor/` too. Only the holder edits anything in this folder.
 - **Code owns engine code.** Chat drafts content, design values and art, and they come back as data files, not engine edits.
-- **Two numbers.** The baton version (v1, v2, ...) counts hand-offs, like every other row. `VERSION` (1.0.0) is the engine release. Each app's changelog says which release it was tested with, and apps move to a new release one at a time.
+- **Three numbers.** The baton version (v1, v2, ...) counts hand-offs, like every other row. The folder (`engine/v1/`) is the engine version an app names in its settings; a breaking change makes `engine/v2/`. `engine/VERSION` (1.2.0) is the release within it. Each app's changelog says which release it was tested with.
 - **Nothing private.** This repository is public. No family data goes in `shared/`.
-- **Check before publishing.** A change here can break every app that uses it. Run the checks of every app in the "Used by" column.
+- **Check before publishing.** A change here can break every app that uses it. Run `python3 tools/check_content.py`, `node tools/check_numbers.js` and `node tools/device_test.js`; they cover every app on the engine.

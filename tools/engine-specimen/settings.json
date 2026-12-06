@@ -1,0 +1,12 @@
+{
+ "app": "engine-specimen",
+ "engine": "v1",
+ "specimen": true,
+ "root": "../../",
+ "layout": "steps",
+ "look": { "accent1": "patina", "accent2": "copper", "titleFont": { "family": "\"Zilla Slab\", Georgia, serif" } },
+ "blocks": ["predict", "interactive", "figure", "idea", "mechanism", "try", "practice", "mission", "extend", "threads", "reading"],
+ "blockNames": { "interactive": "Model" },
+ "scripts": ["models.js"],
+ "credits": "credits.json"
+}

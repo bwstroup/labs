@@ -1,0 +1,8 @@
+{
+ "id": "sparse",
+ "module": "S1",
+ "title": "A card with almost nothing",
+ "level": "L3",
+ "idea": ["A card may leave out any block.", "The engine shows only the parts the card has."],
+ "reading": [ { "cite": "No reading needed." } ]
+}

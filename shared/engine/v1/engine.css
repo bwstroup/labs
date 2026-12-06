@@ -168,3 +168,46 @@ details[open] summary::before{content:"\2212"}
 .pq{font-weight:700}
 .eqrow.one{grid-template-columns:1fr}
 .codebox pre.m{margin:0;text-align:left;font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:17px;white-space:pre-wrap;word-break:break-word;line-height:1.5}
+
+/* 1.2.0: notices, address chips, link-out modules, one part per screen, pictures with credits,
+   number answers, label-the-diagram. Older apps never produce these classes, so nothing changes for them. */
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.notice{border:1px solid var(--line);border-left:4px solid var(--a1);background:var(--card);padding:8px 12px;font-size:16px;margin:0 0 12px;max-width:720px}
+.chip .in{color:var(--ink-2);font-size:16px}
+.chip.coming{color:var(--ink-2);background:transparent}
+.elsewhere{max-width:640px}
+.linkouts{margin:12px 0}
+.sgrid{display:grid;gap:0 28px;margin-top:12px}
+@media (min-width:900px){.sgrid.pinned{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}.pinpane{position:sticky;top:12px;align-self:start}}
+.steptabs{display:flex;gap:6px;overflow-x:auto;margin:0 0 12px;padding-bottom:4px;-webkit-overflow-scrolling:touch}
+.steptabs a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border:1px solid var(--rule);background:var(--card);text-decoration:none;font-size:16px;white-space:nowrap}
+.steptabs a[aria-current]{border-color:var(--a1);box-shadow:inset 0 -3px 0 var(--a1);font-weight:700}
+.stepnav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:14px}
+.stepnav .btn{max-width:100%;text-align:left}
+.tryq+.tryq{margin-top:14px}
+.pic img{display:block;width:100%;height:auto;max-height:56vh;object-fit:contain}
+.credit{display:block;font-size:13px;line-height:18px;margin-top:2px}
+.credits{padding-left:20px}.credits li{margin-bottom:8px}.credits .note{display:block;font-size:16px;color:var(--ink-2)}
+.numans{display:flex;gap:8px;align-items:end;flex-wrap:wrap;margin:6px 0}
+.numans label{display:grid;gap:4px;font-size:16px;font-weight:700}
+.numans input{min-height:44px;font:inherit;padding:0 10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);width:10em}
+.eqbox .katex-display{margin:0}
+.eqbox .m.tex-on{font-family:inherit}
+.pad.haspic{height:auto;aspect-ratio:4/3;background-image:none}
+.padpic{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;user-select:none;-webkit-user-select:none}
+.pad canvas{z-index:1}
+.bank{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0;min-height:44px}
+.plabel{min-height:44px;padding:0 12px;border:1.5px solid var(--line);background:var(--card);touch-action:none;font-size:16px;user-select:none;-webkit-user-select:none}
+.pad .plabel{position:absolute;transform:translate(-50%,-50%);z-index:2;white-space:nowrap;padding:0 10px}
+.plabel.good{border-color:var(--good,var(--a1));color:var(--good,var(--a1));font-weight:700}
+.plabel.good::before{content:"\2713\00a0"}
+.plabel.notyet{border-color:var(--not-yet,var(--ink-2));color:var(--not-yet,var(--ink-2))}
+.plabel.notyet::before{content:"\25CB\00a0"}
+.labstat{font-size:16px;color:var(--ink-2);margin:4px 0}
+.pic .svgfig{display:block;width:100%;height:auto;max-height:56vh}
+.pad .svgfig.padpic{position:absolute;inset:0;width:100%;height:100%}
+.sgrid{grid-template-columns:minmax(0,1fr)}
+.stepcol,.pinpane{min-width:0}
+.pad.haspic{width:min(100%,calc(58vh * var(--asp,1.3333)))}
+@media (min-width:700px){.steptabs{flex-wrap:wrap;overflow:visible}}
+.chip>span{display:block;padding:6px 0;line-height:1.3}

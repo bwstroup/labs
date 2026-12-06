@@ -203,15 +203,33 @@
      "index.html": ""
     },
     "shared": {
-     "CHANGELOG.md": "",
      "README.md": "",
-     "VERSION": "",
-     "study": {
-      "engine.css": "",
-      "engine.js": "",
-      "graph.js": "",
-      "models.js": "",
-      "pad.js": ""
+     "content": {
+      "index.json": ""
+     },
+     "engine": {
+      "CHANGELOG.md": "",
+      "README.md": "",
+      "VERSION": "",
+      "v1": {
+       "engine.css": "",
+       "engine.js": "",
+       "graph.js": "",
+       "models.js": "",
+       "pad.js": "",
+       "tex.js": "",
+       "theme.css": "",
+       "tokens.css": ""
+      }
+     },
+     "vendor": {
+      "katex": {
+       "LICENSE": "",
+       "README.txt": "",
+       "fonts": {},
+       "katex.min.css": "",
+       "katex.min.js": ""
+      }
      }
     },
     "sound-atlas": {

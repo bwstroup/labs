@@ -1,0 +1,16 @@
+{
+ "id": "slider-model",
+ "module": "S1",
+ "title": "A model that draws its own picture",
+ "level": "L2",
+ "interactive": { "tool": "graph", "model": "circle-measure", "r": 10, "caption": "Fig. 1 · The radius slider moves evenly through powers of ten, from 1 to 100 cm.", "eqCaption": "The area for the radius you chose." },
+ "idea": ["An app's own model can draw any picture and still use the engine's sliders, readout and equation box.", "This slider is on a log scale, so 1 to 10 takes as much travel as 10 to 100."],
+ "mechanism": { "text": ["Area grows with the square of the radius."], "equation": { "tex": "A = \\pi r^2", "caption": "Area of a circle of radius r." } },
+ "try": { "q": "The radius goes from 10 cm to 100 cm. By how much does the area grow?", "a": ["A hundred times: ten squared."] },
+ "mission": {
+  "task": "Draw a circle and mark its radius and diameter from memory.",
+  "answer": { "src": "figures/square.svg", "alt": "Stand-in answer figure", "caption": "A stand-in answer figure, to test the reveal.", "credit": "Hand-built SVG for this specimen · Code" }
+ },
+ "threads": [ { "id": "engine-specimen/S1/every-block", "label": "Every block" } ],
+ "reading": [ { "cite": "Archimedes, Measurement of a Circle." } ]
+}

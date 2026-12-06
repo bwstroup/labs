@@ -226,7 +226,91 @@
     drag: (cfg, s, x, y) => ({ ...s, bend: clamp(snap(y - 0.5, 0.01), -0.4, 0.4) })
   };
 
-  const api = { N, MODELS: M, fmt };
+  /* ---------- 1.2.0: formulas written as data ----------
+     N.compile("a*sin(b*x)", ["x","a","b"]) -> a function of those names, or throws with a plain message.
+     Allowed: numbers, the given names, pi, e, + - * / ^, brackets, and
+     sin cos tan asin acos atan sinh cosh tanh exp ln log10 sqrt abs. No other code can run. */
+  const FUN = { sin: Math.sin, cos: Math.cos, tan: Math.tan, asin: Math.asin, acos: Math.acos, atan: Math.atan,
+    sinh: Math.sinh, cosh: Math.cosh, tanh: Math.tanh, exp: Math.exp, ln: Math.log, log10: Math.log10, sqrt: Math.sqrt, abs: Math.abs };
+  N.compile = (src, names) => {
+    const toks = String(src).match(/\d*\.?\d+(?:e[+-]?\d+)?|[A-Za-z_]\w*|[-+*/^(),]|\S/g) || [];
+    let i = 0;
+    const peek = () => toks[i], take = t => { if (t !== undefined && toks[i] !== t) throw new Error(`expected "${t}" in ${src}`); return toks[i++]; };
+    // expr := term (('+'|'-') term)* ; term := unary (('*'|'/') unary)* ; unary := '-' unary | power ; power := atom ('^' unary)?
+    function expr() { let a = term(); while (peek() === '+' || peek() === '-') { const op = take(), b = term(), l = a; a = op === '+' ? v => l(v) + b(v) : v => l(v) - b(v); } return a; }
+    function term() { let a = unary(); while (peek() === '*' || peek() === '/') { const op = take(), b = unary(), l = a; a = op === '*' ? v => l(v) * b(v) : v => l(v) / b(v); } return a; }
+    function unary() { if (peek() === '-') { take(); const a = unary(); return v => -a(v); } if (peek() === '+') { take(); return unary(); } return power(); }
+    function power() { const a = atom(); if (peek() === '^') { take(); const b = unary(); return v => Math.pow(a(v), b(v)); } return a; }
+    function atom() {
+      const t = take();
+      if (t === undefined) throw new Error('formula ends too soon: ' + src);
+      if (t === '(') { const a = expr(); take(')'); return a; }
+      if (/^\d|^\./.test(t)) { const n = parseFloat(t); return () => n; }
+      if (t === 'pi') return () => PI;
+      if (t === 'e') return () => Math.E;
+      if (Object.prototype.hasOwnProperty.call(FUN, t)) { take('('); const a = expr(); take(')'); const f = FUN[t]; return v => f(a(v)); }
+      const k = names.indexOf(t);
+      if (k >= 0) return v => v[t];
+      throw new Error(`unknown word "${t}" in ${src}`);
+    }
+    const f = expr();
+    if (i < toks.length) throw new Error(`unexpected "${toks[i]}" in ${src}`);
+    return f;
+  };
+  // Fill {key} or {key:d} in a TeX string with numbers, true minus signs included.
+  const fill = (tex, vals, dflt = 2) => String(tex).replace(/\{(\w+)(?::(\d))?\}/g, (m, k, d) => (k in vals ? fmt(vals[k], d === undefined ? dflt : +d).replace('−', '-') : m));
+
+  /* General graph playground. Everything comes from the card's data:
+     {tool:"graph", model:"plot", f:"a*x^2", params:[{key:"a",label:"Steepness a",min:0,max:3,step:0.1,value:1,d:1}],
+      x:[-2,2], y:[-1,5], at:1, tangent:true, area:{from:0}, tex:"y = {a}x^2", xstep:1, ystep:1, fname:"y"}
+     Drag the dot along the curve; sliders change the parameters; the tangent and the shaded area follow. */
+  M['plot'] = {
+    _f(cfg) { if (!cfg._fn) Object.defineProperty(cfg, '_fn', { value: N.compile(cfg.f || 'x', ['x', ...(cfg.params || []).map(p => p.key)]) }); return cfg._fn; },
+    init(cfg) { const s = { x: cfg.at ?? ((cfg.x || [0, 1])[0] + (cfg.x || [0, 1])[1]) / 2 }; for (const p of cfg.params || []) s[p.key] = p.value ?? p.min; return s; },
+    controls: cfg => (cfg.params || []).map(p => ({ key: p.key, label: p.label, min: p.min, max: p.max, step: p.step || 0.1, d: p.d ?? 1, scale: p.scale })),
+    scene(cfg, s) {
+      const F = this._f(cfg), f = x => F({ ...s, x });
+      const X = cfg.x || [-1, 1], Y = cfg.y || [-1, 1], x = clamp(s.x, X[0], X[1]), y = f(x), name = cfg.fname || 'y';
+      const sc = {
+        x: X, y: Y, xticks: NUM_TICKS(X[0], X[1], cfg.xstep || 1), yticks: NUM_TICKS(Y[0], Y[1], cfg.ystep || 1),
+        curves: [{ f, cls: 'main' }], lines: [], dots: [], handle: { x, y, drag: 'x' }
+      };
+      const bits = [`At x = ${fmt(x)}: ${esc(name)} = ${fmt(y)}`];
+      const vals = { ...s, x, y };
+      if (cfg.tangent) {
+        const m = N.deriv(f, x), L = (X[1] - X[0]) * 0.16;
+        sc.lines.push({ x1: x - L, y1: y - m * L, x2: x + L, y2: y + m * L, cls: 'tool' });
+        bits.push(`<b>slope ${fmt(m)}</b>`); vals.slope = m;
+      }
+      if (cfg.area) {
+        const a = cfg.area.from ?? 0, A = N.simpson(f, Math.min(a, x), Math.max(a, x)) * (x < a ? -1 : 1);
+        sc.area = { f, a: Math.min(a, x), b: Math.max(a, x) };
+        bits.push(`<b>area ${fmt(A)}</b> (from ${fmt(a)})`); vals.area = A;
+      }
+      sc.dots.push({ x, y, cls: 'handle' });
+      sc.readout = bits.join(' · ');
+      sc.tex = fill(cfg.tex || `${name} = ${cfg.f || 'x'}`, vals);
+      sc.eq = esc(sc.tex); // plain fallback until KaTeX has loaded
+      return sc;
+    },
+    drag: (cfg, s, x) => ({ ...s, x: clamp(x, (cfg.x || [-1, 1])[0], (cfg.x || [-1, 1])[1]) })
+  };
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+  // Checks the number checker runs (tools/check_numbers.js). Each: [what, got, want, tolerance].
+  M['plot'].checks = (() => {
+    const sq = N.compile('a*x^2', ['x', 'a']), sn = N.compile('-sin(pi*x/2)^2 + 2^3', ['x']);
+    const sc = M['plot'].scene({ f: 'x^2', x: [0, 3], y: [0, 9], tangent: true, area: { from: 0 } }, { x: 3 });
+    return [
+      ['formula a*x^2 at x = 3, a = 2', sq({ x: 3, a: 2 }), 18, 1e-12],
+      ['formula -sin(pi x/2)^2 + 2^3 at x = 1', sn({ x: 1 }), 7, 1e-12],
+      ['plot: slope of x^2 at 3', (sc.lines[0].y2 - sc.lines[0].y1) / (sc.lines[0].x2 - sc.lines[0].x1), 6, 1e-6],
+      ['plot: area under x^2 from 0 to 3', N.simpson(x => x * x, 0, 3), 9, 1e-9],
+      ['fill: {a} with 2 decimals', fill('y = {a}x', { a: -1.5 }) === 'y = -1.50x' ? 1 : 0, 1, 0]
+    ];
+  })();
+
+  const api = { N, MODELS: M, fmt, fill, clamp, snap, NUM_TICKS, PI_TICKS };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.MMModels = api;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -1,7 +1,11 @@
 /* Shared card engine: the graph playground.
    MMGraph.mount(el, cfg)          interactive: graph, controls, readout and a live boxed equation
    MMGraph.mount(el, cfg, {still:true})  a still figure (no controls), used beside a boxed equation
-   cfg comes from a topic file: {tool:"graph", model:"tangent", caption:"...", eqCaption:"...", ...model settings} */
+   cfg comes from a topic file: {tool:"graph", model:"tangent", caption:"...", eqCaption:"...", ...model settings}
+   1.2.0 (all optional, older models draw as before):
+     scene.tex            the live equation as TeX, drawn by KaTeX (scene.eq is the plain fallback)
+     scene.svg, scene.viewBox   a picture the app's model draws itself instead of axes; drag gives SVG coordinates
+     control.scale "log"  a slider that moves evenly through powers of ten (for 1 to 100 µm and the like) */
 (function () {
   const { MODELS, fmt } = window.MMModels;
   const NS = 'http://www.w3.org/2000/svg';
@@ -37,6 +41,12 @@
   }
 
   function draw(svg, sc, still) {
+    if (sc.svg !== undefined) {
+      const [, , W, H] = (sc.viewBox || '0 0 360 220').split(/\s+/).map(Number);
+      svg.setAttribute('viewBox', sc.viewBox || '0 0 360 220');
+      svg.innerHTML = sc.svg;
+      return { W, H, custom: true, ix: x => x, iy: y => y };
+    }
     const L = layout(sc);
     svg.setAttribute('viewBox', `0 0 ${L.W} ${L.H}`);
     const cid = svg.dataset.cid || (svg.dataset.cid = 'clip' + ++uid);
@@ -99,8 +109,14 @@
     if (!still) {
       ctl.innerHTML = controls.map((c, i) => c.choices
         ? `<div class="seg" role="group" aria-label="${esc(c.label)}"><span class="seglab">${esc(c.label)}</span>${c.choices.map(([v, t]) => `<button type="button" data-k="${c.key}" data-v="${esc(v)}">${esc(t)}</button>`).join('')}</div>`
-        : `<label class="sl" for="${id}-${i}"><span>${esc(c.label)}</span><output id="${id}-o${i}"></output></label><input type="range" id="${id}-${i}" data-k="${c.key}" min="${c.min}" max="${c.max}" step="${c.step}">`).join('');
-      ctl.addEventListener('input', e => { const k = e.target.dataset.k; if (k) set({ ...state, [k]: parseFloat(e.target.value) }); });
+        : c.scale === 'log'
+          ? `<label class="sl" for="${id}-${i}"><span>${esc(c.label)}</span><output id="${id}-o${i}"></output></label><input type="range" id="${id}-${i}" data-k="${c.key}" data-log="${i}" min="0" max="1000" step="1">`
+          : `<label class="sl" for="${id}-${i}"><span>${esc(c.label)}</span><output id="${id}-o${i}"></output></label><input type="range" id="${id}-${i}" data-k="${c.key}" min="${c.min}" max="${c.max}" step="${c.step}">`).join('');
+      ctl.addEventListener('input', e => {
+        const k = e.target.dataset.k; if (!k) return;
+        const c = e.target.dataset.log !== undefined ? controls[+e.target.dataset.log] : null;
+        set({ ...state, [k]: c ? logValue(c, +e.target.value) : parseFloat(e.target.value) });
+      });
       ctl.addEventListener('click', e => { const b = e.target.closest('button[data-k]'); if (b) set({ ...state, [b.dataset.k]: b.dataset.v }); });
     }
     function render() {
@@ -109,10 +125,13 @@
       if (still) return;
       controls.forEach((c, i) => {
         if (c.choices) ctl.querySelectorAll(`button[data-k="${c.key}"]`).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === state[c.key])));
-        else { const r = ctl.querySelector(`#${id}-${i}`); if (document.activeElement !== r) r.value = state[c.key]; ctl.querySelector(`#${id}-o${i}`).textContent = fmt(state[c.key], c.d); }
+        else { const r = ctl.querySelector(`#${id}-${i}`); if (document.activeElement !== r) r.value = c.scale === 'log' ? logPos(c, state[c.key]) : state[c.key]; ctl.querySelector(`#${id}-o${i}`).textContent = fmt(state[c.key], c.d) + (c.unit ? ' ' + c.unit : ''); }
       });
       el.querySelector('.readout').innerHTML = sc.readout || '';
-      el.querySelector('.eqbox .m').innerHTML = sc.eq || '';
+      const m = el.querySelector('.eqbox .m');
+      if (sc.tex && window.MMTex) window.MMTex.render(m, sc.tex, sc.eq);
+      else m.innerHTML = sc.eq || '';
+      m.parentNode.hidden = !(sc.tex || sc.eq);
       el.querySelector('.legend').innerHTML = (sc.legend || []).map(([k, t]) => `<span class="lg lg-${k}"><i></i>${esc(t)}</span>`).join('');
     }
     function set(s) { state = s; render(); }
@@ -124,7 +143,8 @@
       };
       const move = e => {
         const [x, y] = pt(e);
-        if (L.circ && x < L.X0 - 10 && model.dragCircle) {
+        if (L.custom) { if (model.drag) set(model.drag(cfg, state, x, y)); }
+        else if (L.circ && x < L.X0 - 10 && model.dragCircle) {
           const cx = 100, cy = L.py(0);
           set(model.dragCircle(cfg, state, Math.atan2(cy - y, x - cx)));
         } else set(model.drag(cfg, state, L.ix(x), L.iy(y)));
@@ -138,5 +158,9 @@
     return { get state() { return state; }, set };
   }
 
-  window.MMGraph = { mount };
+  /* Log slider: position 0..1000 <-> value from min to max, rounded to the control's step. */
+  function logValue(c, p) { const v = c.min * Math.pow(c.max / c.min, p / 1000); const st = c.step || 0; return st ? Math.max(c.min, Math.min(c.max, Math.round(v / st) * st)) : v; }
+  function logPos(c, v) { return Math.round((1000 * Math.log(v / c.min)) / Math.log(c.max / c.min)); }
+
+  window.MMGraph = { mount, logValue, logPos };
 })();

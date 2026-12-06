@@ -1,0 +1,268 @@
+{
+ "about": "The address book of the study apps. Built by tools/build_index.py: edit only \"outside\" by hand.",
+ "apps": {
+  "code-lab": "Code Lab",
+  "matter-and-motion": "Matter and Motion"
+ },
+ "cards": {
+  "code-lab/A0/a0-deep-blue": {
+   "file": "code-lab/content/topics/a0-deep-blue.json",
+   "title": "How Deep Blue played chess",
+   "level": "L2",
+   "app": "Code Lab"
+  },
+  "code-lab/A0/a0-pac-man": {
+   "file": "code-lab/content/topics/a0-pac-man.json",
+   "title": "How Pac-Man works",
+   "level": "L2",
+   "app": "Code Lab"
+  },
+  "code-lab/A0/a0-why-4-is-4": {
+   "file": "code-lab/content/topics/a0-why-4-is-4.json",
+   "title": "Why 4 is always 4: the audit trail",
+   "level": "L2",
+   "app": "Code Lab"
+  },
+  "code-lab/C0/c0-calculator": {
+   "file": "code-lab/content/topics/c0-calculator.json",
+   "title": "Inside a calculator: 2 + 2 =",
+   "level": "L1",
+   "app": "Code Lab"
+  },
+  "code-lab/C0/c0-cpu": {
+   "file": "code-lab/content/topics/c0-cpu.json",
+   "title": "The CPU: fetch, decode, execute",
+   "level": "L2",
+   "app": "Code Lab"
+  },
+  "code-lab/C0/c0-garages": {
+   "file": "code-lab/content/topics/c0-garages.json",
+   "title": "The garages: Woz, Jobs, Gates and Allen",
+   "level": "L1",
+   "app": "Code Lab"
+  },
+  "code-lab/C0/c0-layers": {
+   "file": "code-lab/content/topics/c0-layers.json",
+   "title": "The layers: Python down to machine code",
+   "level": "L2",
+   "app": "Code Lab"
+  },
+  "code-lab/F0/f0-folders-are-a-tree": {
+   "file": "code-lab/content/topics/f0-folders-are-a-tree.json",
+   "title": "Folders are a tree",
+   "level": "L1",
+   "app": "Code Lab"
+  },
+  "code-lab/F0/f0-paths": {
+   "file": "code-lab/content/topics/f0-paths.json",
+   "title": "Paths",
+   "level": "L1",
+   "app": "Code Lab"
+  },
+  "code-lab/F0/f0-safe-to-touch": {
+   "file": "code-lab/content/topics/f0-safe-to-touch.json",
+   "title": "What's safe to touch",
+   "level": "L1",
+   "app": "Code Lab"
+  },
+  "code-lab/F0/f0-terminal": {
+   "file": "code-lab/content/topics/f0-terminal.json",
+   "title": "The terminal",
+   "level": "L1",
+   "app": "Code Lab"
+  },
+  "code-lab/F0/f0-what-is-a-file": {
+   "file": "code-lab/content/topics/f0-what-is-a-file.json",
+   "title": "What a file is",
+   "level": "L1",
+   "app": "Code Lab"
+  },
+  "code-lab/G0/g0-branches": {
+   "file": "code-lab/content/topics/g0-branches.json",
+   "title": "Branches",
+   "level": "L1",
+   "app": "Code Lab"
+  },
+  "code-lab/G0/g0-commits": {
+   "file": "code-lab/content/topics/g0-commits.json",
+   "title": "Commits are save states",
+   "level": "L1",
+   "app": "Code Lab"
+  },
+  "code-lab/G0/g0-merge-and-conflicts": {
+   "file": "code-lab/content/topics/g0-merge-and-conflicts.json",
+   "title": "Merge and conflicts",
+   "level": "L1",
+   "app": "Code Lab"
+  },
+  "code-lab/G0/g0-pull-requests": {
+   "file": "code-lab/content/topics/g0-pull-requests.json",
+   "title": "Pull requests",
+   "level": "L1",
+   "app": "Code Lab"
+  },
+  "code-lab/G0/g0-repo-and-github": {
+   "file": "code-lab/content/topics/g0-repo-and-github.json",
+   "title": "Repo, local and GitHub",
+   "level": "L1",
+   "app": "Code Lab"
+  },
+  "code-lab/G0/g0-tour": {
+   "file": "code-lab/content/topics/g0-tour.json",
+   "title": "Capstone: a tour of your repo",
+   "level": "L1",
+   "app": "Code Lab"
+  },
+  "code-lab/H0/h0-adder": {
+   "file": "code-lab/content/topics/h0-adder.json",
+   "title": "The adder: 2 + 2 = 4 in gates",
+   "level": "L2",
+   "app": "Code Lab"
+  },
+  "code-lab/H0/h0-bits": {
+   "file": "code-lab/content/topics/h0-bits.json",
+   "title": "Bits and binary",
+   "level": "L1",
+   "app": "Code Lab"
+  },
+  "code-lab/H0/h0-gates": {
+   "file": "code-lab/content/topics/h0-gates.json",
+   "title": "Logic gates",
+   "level": "L1",
+   "app": "Code Lab"
+  },
+  "code-lab/H0/h0-memory": {
+   "file": "code-lab/content/topics/h0-memory.json",
+   "title": "Memory and the clock",
+   "level": "L2",
+   "app": "Code Lab"
+  },
+  "code-lab/H0/h0-switches": {
+   "file": "code-lab/content/topics/h0-switches.json",
+   "title": "Switches: where the electrons go",
+   "level": "L1",
+   "app": "Code Lab"
+  },
+  "code-lab/P1/p1-decisions": {
+   "file": "code-lab/content/topics/p1-decisions.json",
+   "title": "Decisions: if",
+   "level": "L1",
+   "app": "Code Lab"
+  },
+  "code-lab/P1/p1-functions": {
+   "file": "code-lab/content/topics/p1-functions.json",
+   "title": "Functions",
+   "level": "L1",
+   "app": "Code Lab"
+  },
+  "code-lab/P1/p1-hello-world": {
+   "file": "code-lab/content/topics/p1-hello-world.json",
+   "title": "Hello, world",
+   "level": "L1",
+   "app": "Code Lab"
+  },
+  "code-lab/P1/p1-input-and-text": {
+   "file": "code-lab/content/topics/p1-input-and-text.json",
+   "title": "Input and text",
+   "level": "L1",
+   "app": "Code Lab"
+  },
+  "code-lab/P1/p1-loops": {
+   "file": "code-lab/content/topics/p1-loops.json",
+   "title": "Loops",
+   "level": "L1",
+   "app": "Code Lab"
+  },
+  "code-lab/P1/p1-reading-errors": {
+   "file": "code-lab/content/topics/p1-reading-errors.json",
+   "title": "Reading errors",
+   "level": "L1",
+   "app": "Code Lab"
+  },
+  "code-lab/P1/p1-variables": {
+   "file": "code-lab/content/topics/p1-variables.json",
+   "title": "Variables and math",
+   "level": "L1",
+   "app": "Code Lab"
+  },
+  "code-lab/P2/p2-lists": {
+   "file": "code-lab/content/topics/p2-lists.json",
+   "title": "Lists: a high-score table",
+   "level": "L1",
+   "app": "Code Lab"
+  },
+  "code-lab/P2/p2-random-guess": {
+   "file": "code-lab/content/topics/p2-random-guess.json",
+   "title": "Random numbers: guess the number",
+   "level": "L1",
+   "app": "Code Lab"
+  },
+  "code-lab/P2/p2-space-race": {
+   "file": "code-lab/content/topics/p2-space-race.json",
+   "title": "Space Race: build a game",
+   "level": "L2",
+   "app": "Code Lab"
+  },
+  "code-lab/T1/t1-conventions": {
+   "file": "code-lab/content/topics/t1-conventions.json",
+   "title": "Conventions: code others can read",
+   "level": "L2",
+   "app": "Code Lab"
+  },
+  "code-lab/T1/t1-packages": {
+   "file": "code-lab/content/topics/t1-packages.json",
+   "title": "Packages: pip and virtual environments",
+   "level": "L2",
+   "app": "Code Lab"
+  },
+  "code-lab/T1/t1-python-on-your-computer": {
+   "file": "code-lab/content/topics/t1-python-on-your-computer.json",
+   "title": "Python on a real computer",
+   "level": "L2",
+   "app": "Code Lab"
+  },
+  "matter-and-motion/M2/m2-derivative": {
+   "file": "matter-and-motion/content/topics/m2-derivative.json",
+   "title": "The derivative as slope",
+   "level": "L1",
+   "app": "Matter and Motion"
+  },
+  "matter-and-motion/M2/m2-fourier": {
+   "file": "matter-and-motion/content/topics/m2-fourier.json",
+   "title": "Fourier series and transform",
+   "level": "L2",
+   "app": "Matter and Motion"
+  },
+  "matter-and-motion/M2/m2-integral": {
+   "file": "matter-and-motion/content/topics/m2-integral.json",
+   "title": "The integral and the fundamental theorem",
+   "level": "L1",
+   "app": "Matter and Motion"
+  },
+  "matter-and-motion/M2/m2-limits": {
+   "file": "matter-and-motion/content/topics/m2-limits.json",
+   "title": "Limits",
+   "level": "L1",
+   "app": "Matter and Motion"
+  },
+  "matter-and-motion/M2/m2-taylor": {
+   "file": "matter-and-motion/content/topics/m2-taylor.json",
+   "title": "Taylor series",
+   "level": "L2",
+   "app": "Matter and Motion"
+  },
+  "matter-and-motion/M2/m2-variations": {
+   "file": "matter-and-motion/content/topics/m2-variations.json",
+   "title": "Calculus of variations",
+   "level": "L3",
+   "app": "Matter and Motion"
+  },
+  "matter-and-motion/M2/m2-wheel": {
+   "file": "matter-and-motion/content/topics/m2-wheel.json",
+   "title": "The turning-wheel sine",
+   "level": "L1",
+   "app": "Matter and Motion"
+  }
+ },
+ "outside": {}
+}

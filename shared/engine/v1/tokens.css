@@ -1,0 +1,55 @@
+/* Generated from design/tokens.json (Lab Design Sheet version 1) by tools/build_tokens.py. Do not edit by hand. */
+:root{
+  --t-paper:#F6F7F3;
+  --t-mat:#DFE7E1;
+  --t-ink:#1D2924;
+  --t-ink-muted:#55645D;
+  --t-line:#CBD3CC;
+  --t-patina:#2F5D4B;
+  --t-copper:#A8704F;
+  --t-copper-deep:#8A4B2E;
+  --t-dusk-purple:#6B3FA0;
+  --t-brass:#B39A5A;
+  --t-glow:#F4A259;
+  --t-good:#2F7A4A;
+  --t-not-yet:#8A4B2E;
+  --t-space-1:4px;
+  --t-space-2:8px;
+  --t-space-3:12px;
+  --t-space-4:16px;
+  --t-space-6:24px;
+  --t-space-9:36px;
+  --t-radius-frame:0px;
+  --t-radius-control:8px;
+  --t-radius-object:22px;
+}
+:root[data-theme=dusk]{
+  --t-paper:#14222B;
+  --t-mat:#0E1A21;
+  --t-ink:#ECE7DC;
+  --t-ink-muted:#A9B5B0;
+  --t-line:#2E434E;
+  --t-patina:#6FB59A;
+  --t-copper:#D9925F;
+  --t-copper-deep:#E6A877;
+  --t-dusk-purple:#B79CE0;
+  --t-brass:#D9C58A;
+  --t-glow:#F4A259;
+  --t-good:#6FD39A;
+  --t-not-yet:#E6A877;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme=day]){
+  --t-paper:#14222B;
+  --t-mat:#0E1A21;
+  --t-ink:#ECE7DC;
+  --t-ink-muted:#A9B5B0;
+  --t-line:#2E434E;
+  --t-patina:#6FB59A;
+  --t-copper:#D9925F;
+  --t-copper-deep:#E6A877;
+  --t-dusk-purple:#B79CE0;
+  --t-brass:#D9C58A;
+  --t-glow:#F4A259;
+  --t-good:#6FD39A;
+  --t-not-yet:#E6A877;
+}}

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+ <title>A compass rose with four unlabelled points</title>
+ <circle cx="200" cy="150" r="110" style="fill:none;stroke:var(--ink,#1D2924);stroke-width:2"/>
+ <path d="M200 40 L214 150 L200 260 L186 150 Z M90 150 L200 136 L310 150 L200 164 Z" style="fill:var(--rule,#CBD3CC);stroke:var(--ink,#1D2924);stroke-width:1.5"/>
+ <g style="fill:var(--ink,#1D2924)"><circle cx="200" cy="40" r="5"/><circle cx="310" cy="150" r="5"/><circle cx="200" cy="260" r="5"/><circle cx="90" cy="150" r="5"/></g>
+</svg>

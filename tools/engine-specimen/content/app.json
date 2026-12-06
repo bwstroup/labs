@@ -1,0 +1,19 @@
+{
+ "title": "Engine specimen",
+ "subtitle": "Every part of the shared engine, for checking",
+ "about": ["A test page for the shared study engine. Each part of the engine appears on at least one card here, so the checks can open it on iPhone and iPad sizes."],
+ "rungs": [
+  { "id": "r1", "name": "First rung", "modules": ["S1", "S2"] },
+  { "id": "r2", "name": "Second rung", "modules": ["S3", "S4"] }
+ ],
+ "modules": {
+  "S1": { "title": "Every block", "start": "L1", "intro": "Three cards: every block, a picture model, and a card with almost nothing on it.",
+          "cards": ["every-block", "slider-model", "sparse"] },
+  "S2": { "title": "A link-out module", "start": "L1",
+          "elsewhere": { "app": "Matter and Motion", "note": "Its cards are listed here as links.",
+                         "topics": [ { "id": "matter-and-motion/M2/m2-derivative", "label": "The derivative as slope" },
+                                     { "id": "math-lab/calculus/derivative", "label": "A card with no address yet" } ] } },
+  "S3": { "title": "An empty module with a notice", "start": "L2", "notice": "Specimen notice: modules can carry one fixed line, such as Education, not medical advice." },
+  "S4": { "title": "An empty module", "start": "L3" }
+ }
+}

@@ -1,0 +1,36 @@
+/* Shared card engine 1.2.0: the Lab Design Sheet look for apps with a settings file.
+   Load after engine.css and tokens.css. It maps the sheet's colours (--t-*) onto the engine's roles,
+   and draws the frame: the mat fills the page, the screen is the paper with a 1px ink line and a 6px inner bevel,
+   and a label plate sits under it. The app's settings choose the two accents and the title font. */
+:root{
+  --paper:var(--t-mat); --mat:var(--t-mat); --card:var(--t-paper);
+  --ink:var(--t-ink); --ink-2:var(--t-ink-muted); --line:var(--t-ink); --rule:var(--t-line);
+  --a1:var(--t-patina); --a2:var(--t-copper); --a1-ink:var(--t-paper);
+  --good:var(--t-good); --not-yet:var(--t-not-yet);
+  --body:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --plate-font:"Zilla Slab",Georgia,serif; --title-font:var(--plate-font);
+}
+:root[data-theme=dusk]{--a1-ink:var(--t-mat)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=day]){--a1-ink:var(--t-mat)}}
+:root{color-scheme:light}
+:root[data-theme=dusk]{color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme=day]){color-scheme:dark}}
+
+body.framed{background:var(--t-mat)}
+.framed #view{padding:12px 16px 32px}
+.framed .paper{background:var(--t-paper);border:1px solid var(--t-ink);box-shadow:inset 0 0 0 6px var(--t-line);padding:20px 18px}
+@media (min-width:700px){.framed #view{padding:20px 36px 40px}.framed .paper{padding:30px}}
+.framed .plate{display:inline-grid;margin:12px 0 0;background:var(--t-paper);border:1px solid var(--t-brass);padding:6px 12px;gap:1px}
+.framed .plate b{font-family:var(--plate-font);font-size:14px;line-height:18px}
+.framed .plate span{font-size:13px;line-height:18px;color:var(--t-ink-muted)}
+
+/* Title: the app's own face */
+.framed .apptitle .w{font-family:var(--title-font);letter-spacing:.04em;font-size:30px;line-height:1.15;text-transform:none}
+
+/* Controls a finger presses get the sheet's 8px corners; the frame stays square. */
+.framed .btn,.framed .mod,.framed .chip,.framed .cardlist a,.framed .rungtabs button,.framed .seg button,.framed .opts button,
+.framed .padbar button,.framed .donebtn,.framed .steptabs a,.framed .plabel,.framed details,.framed .numans input{border-radius:var(--t-radius-control)}
+
+/* Copper is for marks and large numerals; small copper text uses copper-deep. */
+.framed .readout b{color:var(--a2-text,var(--a2))}
+.framed .opts button.right{box-shadow:inset 4px 0 0 var(--good);border-color:var(--good)}
