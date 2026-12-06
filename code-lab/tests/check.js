@@ -5,6 +5,7 @@ const path = require('path'), fs = require('fs');
 const ROOT = path.join(__dirname, '..');
 global.window = {};
 const { parseFs, resolve, lookup, Repo, replay } = require(path.join(ROOT, 'tools.js'));
+const HW = require(path.join(ROOT, 'hw.js'));
 let fails = 0, passes = 0;
 const ok = (name, cond) => { if (cond) passes++; else { fails++; console.log('FAIL ' + name); } };
 const eq = (name, got, want) => ok(`${name}: got ${JSON.stringify(got)}, want ${JSON.stringify(want)}`, JSON.stringify(got) === JSON.stringify(want));
@@ -53,6 +54,46 @@ R.pick(0, 'theirs'); eq('finish', R.finish(), null);
 eq('picked theirs', R.C(R.headId()).lines, ['Z', 'b', 'c']);
 ok('resolved flag', R.S.flags.resolved);
 
+
+// --- Unit 00 logic: gates, adder, display, tiny CPU, chasers, game-tree search
+const G = HW.GATES;
+eq('AND table', [[0,0],[0,1],[1,0],[1,1]].map(([a,b]) => G.AND.f(a,b)), [0,0,0,1]);
+eq('OR table', [[0,0],[0,1],[1,0],[1,1]].map(([a,b]) => G.OR.f(a,b)), [0,1,1,1]);
+eq('XOR table', [[0,0],[0,1],[1,0],[1,1]].map(([a,b]) => G.XOR.f(a,b)), [0,1,1,0]);
+eq('NAND table', [[0,0],[0,1],[1,0],[1,1]].map(([a,b]) => G.NAND.f(a,b)), [1,1,1,0]);
+eq('NOT table', [0,1].map(a => G.NOT.f(a)), [1,0]);
+const nand = G.NAND.f;
+ok('NAND makes NOT, AND and OR', [0,1].every(a => nand(a,a) === 1-a) && [[0,0],[0,1],[1,0],[1,1]].every(([a,b]) => nand(nand(a,b),nand(a,b)) === (a&b) && nand(nand(a,a),nand(b,b)) === (a|b)));
+eq('2 + 2 in the adder', HW.addBits(2, 2, 4).sum, 4);
+let addAll = true; for (let a = 0; a < 16; a++) for (let b = 0; b < 16; b++) { const r = HW.addBits(a, b, 4); if (r.sum + (r.carry << 4) !== a + b) addAll = false; }
+ok('adder right for all 256 pairs', addAll);
+eq('9 + 9 overflows 4 bits', HW.addBits(9, 9, 4).carry, 1);
+eq('segments for 4', HW.SEG[4], 'bcfg');
+eq('segments for 8 use all seven', HW.SEG[8].length, 7);
+eq('every digit has distinct segments', new Set(Object.values(HW.SEG)).size, 10);
+eq('tiny CPU adds', HW.cpuRun([['LOAD',2],['ADD',2],['OUT',0],['HALT',0]]), [4]);
+eq('tiny CPU counts down', HW.cpuRun([['LOAD',3],['OUT',0],['SUB',1],['JNZ',1],['HALT',0]]), [3,2,1]);
+{ // chasers: the direct chaser closes in; nobody walks through walls
+  const M = HW.chase.maze(11, 15); const ch = { r: 1, c: 1, dir: null }; const P = { r: 5, c: 7, dir: 'left' };
+  let okWalls = true, reached = false; for (let i = 0; i < 20; i++) { HW.chase.chaseStep(M, ch, HW.chase.chaseTarget('direct', ch, P)); if (M[ch.r][ch.c]) okWalls = false; if (ch.r === 5 && ch.c === 7) reached = true; }
+  ok('direct chaser stays in the open', okWalls);
+  ok('direct chaser reaches you when you stand still', reached);
+  eq('ambusher aims 4 ahead', HW.chase.chaseTarget('ambush', ch, { r: 5, c: 7, dir: 'right' }), [5, 11]);
+  eq('shy one heads home when close', HW.chase.chaseTarget('shy', { r: 5, c: 8 }, P, 11, 15, [9, 1]), [9, 1]);
+  eq('shy one chases when far', HW.chase.chaseTarget('shy', { r: 1, c: 13 }, P, 11, 15, [9, 1]), [5, 7]);
+}
+{ // game tree: the full search never loses; the shallow ones can be beaten
+  const T3 = HW.ttt;
+  function play(depth, xMoves) { // X tries every line of play; returns true if X can win somewhere
+    const b = Array(9).fill(null);
+    function xTurn() { for (let i = 0; i < 9; i++) if (!b[i]) { b[i] = 'X'; let w = T3.winner(b); if (w === 'X') { b[i] = null; return true; } if (!w) { const m = T3.bestMove(b, depth).move; b[m] = 'O'; const w2 = T3.winner(b); const r = !w2 && xTurn(); b[m] = null; if (r) { b[i] = null; return true; } } b[i] = null; } return false; }
+    return xTurn();
+  }
+  ok('full search (depth 9) never loses', !play(9));
+  ok('one move ahead can be beaten', play(1));
+  ok('two moves ahead can be beaten', play(2));
+}
+
 // --- cards
 const app = JSON.parse(fs.readFileSync(path.join(ROOT, 'content/app.json'), 'utf8'));
 const ids = Object.values(app.modules).flatMap(m => m.cards || []);
@@ -65,7 +106,7 @@ for (const id of ids) {
 }
 const files = fs.readdirSync(path.join(ROOT, 'content/topics')).filter(f => f.endsWith('.json'));
 eq('no stray card files', files.length, ids.length);
-const TOOLS = ['sorter', 'tree', 'terminal', 'git', 'remote', 'pr', 'python'];
+const TOOLS = ['sorter', 'tree', 'terminal', 'git', 'remote', 'pr', 'python', 'gates', 'binary', 'adder', 'latch', 'calc', 'cpu', 'chase', 'ttt', 'noise'];
 const linkOk = r => cards[r.id] || app.modules[r.id.split('-')[0].toUpperCase()];
 const choice = (name, q) => { ok(name + ' has options', Array.isArray(q.opts) && q.opts.length >= 2); ok(name + ' answer in range', Number.isInteger(q.a) && q.a >= 0 && q.a < q.opts.length); ok(name + ' has a reason', !!q.why); };
 for (const [id, t] of Object.entries(cards)) {

@@ -36,7 +36,7 @@ Code copies Version and Date into each app with `python3 tools/sync_versions.py`
 | Matter and Motion | `matter-and-motion` | free | v2 | 2026-12-05 |
 | Shared engine | `shared` | free | v2 | 2026-12-05 |
 | Sound Atlas | `sound-atlas` | free | v2 | 2026-12-05 |
-| Code Lab | `code-lab` | free | v2 | 2026-12-06 |
+| Code Lab | `code-lab` | free | v3 | 2026-12-06 |
 
 ## Where the starting versions came from (December 2, 2026)
 

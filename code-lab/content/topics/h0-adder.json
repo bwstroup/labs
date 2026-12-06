@@ -1,0 +1,189 @@
+{
+ "id": "h0-adder",
+ "module": "H0",
+ "title": "The adder: 2 + 2 = 4 in gates",
+ "level": "L2",
+ "prereqs": [
+  {
+   "id": "h0-bits",
+   "label": "Bits and binary"
+  },
+  {
+   "id": "h0-gates",
+   "label": "Logic gates"
+  }
+ ],
+ "predict": {
+  "q": "In binary, what is 1 + 1?",
+  "opts": [
+   "2",
+   "11",
+   "10",
+   "0"
+  ],
+  "a": 2,
+  "why": "There is no digit 2 in binary, so write 0 and carry 1, just as 5 + 5 = 10 in decimal."
+ },
+ "interactive": {
+  "tool": "adder",
+  "width": 4,
+  "a": 2,
+  "b": 2,
+  "goal": "Make the adder carry, fill every bit, and overflow, then come back to 2 + 2.",
+  "caption": "Fig. 1 · A 4-bit adder, set to 2 + 2. Tap the bits of A and B. The top row shows each column's carry.",
+  "tasks": [
+   {
+    "text": "Set A to 3 and B to 1, and watch the carry ripple left.",
+    "check": {
+     "a": 3,
+     "b": 1
+    }
+   },
+   {
+    "text": "Make the sum 15: all four bits on.",
+    "check": {
+     "sum": 15
+    }
+   },
+   {
+    "text": "Make a sum too big for 4 bits (overflow).",
+    "check": {
+     "overflow": true
+    }
+   },
+   {
+    "text": "Set it back to 2 + 2.",
+    "check": {
+     "a": 2,
+     "b": 2
+    }
+   }
+  ]
+ },
+ "idea": [
+  "Adding binary works like adding on paper: column by column from the right, carrying 1 when a column overflows.",
+  "One column is a full adder: XOR gates make the sum bit, and AND and OR gates make the carry. Chain four of them and you can add 2 + 2."
+ ],
+ "mechanism": {
+  "text": [
+   "A half adder handles the rightmost column: sum = A XOR B, carry = A AND B. Every other column also takes the carry coming in from its right, so it needs a full adder: two half adders and an OR gate.",
+   "2 + 2 is 0010 + 0010. Column worth 1: 0 + 0 = 0. Column worth 2: 1 + 1 = 10, so write 0 and carry 1. Column worth 4: 0 + 0 + carry 1 = 1. Column worth 8: 0. Result 0100 = 4. That is the whole calculation.",
+   "This is a ripple-carry adder: each column waits for the carry from its right. Real CPUs look ahead to work out carries faster, but the answer is the same. A 4-bit adder like this one takes around a hundred transistors.",
+   "When the last column carries out, a 4-bit adder has nowhere to put it. CPUs keep that bit in a carry (overflow) flag so a program can notice."
+  ],
+  "equation": {
+   "code": "sum   = A XOR B XOR carry_in\ncarry = (A AND B) OR (carry_in AND (A XOR B))",
+   "caption": "One full adder, for one column. The lab chains four."
+  },
+  "figure": {
+   "tool": "adder",
+   "width": 4,
+   "a": 2,
+   "b": 2,
+   "caption": "2 + 2: one carry, and the 1 lands in the place worth 4."
+  }
+ },
+ "try": {
+  "q": "Add 0111 + 0001 by hand. How many carries ripple?",
+  "a": [
+   "0111 + 0001 = 1000 (7 + 1 = 8).",
+   "Three carries ripple left, one column at a time, before the top bit settles. That wait is why adders have a speed limit."
+  ]
+ },
+ "practice": {
+  "need": 3,
+  "bank": [
+   {
+    "q": "In binary, 0011 + 0001 = ?",
+    "opts": [
+     "0100",
+     "0012",
+     "0101",
+     "1000"
+    ],
+    "a": 0,
+    "why": "3 + 1 = 4."
+   },
+   {
+    "q": "For one column with A = 1 and B = 1 and no carry in, the sum bit is:",
+    "opts": [
+     "0",
+     "1"
+    ],
+    "a": 0,
+    "why": "1 + 1 = 10: write 0."
+   },
+   {
+    "q": "…and the carry out is:",
+    "opts": [
+     "0",
+     "1"
+    ],
+    "a": 1,
+    "why": "Carry 1 to the next column."
+   },
+   {
+    "q": "Which gate gives the sum bit of a half adder?",
+    "opts": [
+     "AND",
+     "OR",
+     "XOR",
+     "NOT"
+    ],
+    "a": 2,
+    "why": "1 when exactly one input is 1."
+   },
+   {
+    "q": "Which gate gives the carry of a half adder?",
+    "opts": [
+     "AND",
+     "OR",
+     "XOR",
+     "NAND"
+    ],
+    "a": 0,
+    "why": "Carry only when both are 1."
+   },
+   {
+    "q": "A 4-bit adder adds 9 + 9. What happens?",
+    "opts": [
+     "It shows 18",
+     "The answer needs 5 bits, so the top carry falls off and a carry flag is raised",
+     "It crashes",
+     "It shows 99"
+    ],
+    "a": 1,
+    "why": "18 is 10010, five bits."
+   }
+  ]
+ },
+ "mission": {
+  "heading": "Pencil mission",
+  "task": "Add 6 + 7 in binary on paper, writing every carry above its column. Convert the answer back to decimal to check it.",
+  "solution": [
+   {
+    "t": "0110 + 0111. Column 1: 0 + 1 = 1. Column 2: 1 + 1 = 10, carry. Column 4: 1 + 1 + 1 = 11, carry. Column 8: 0 + 0 + 1 = 1."
+   },
+   {
+    "t": "1101 = 8 + 4 + 1 = 13."
+   }
+  ]
+ },
+ "threads": [
+  {
+   "id": "c0-calculator",
+   "label": "The adder inside a calculator"
+  },
+  {
+   "id": "c0-cpu",
+   "label": "The adder inside a CPU"
+  }
+ ],
+ "reading": [
+  {
+   "cite": "Charles Petzold, Code: The Hidden Language of Computer Hardware and Software, 2nd edition (Microsoft Press, 2022).",
+   "note": "The best single book for this unit: from flashlights and relays to a working computer, one step at a time. The companion site has interactive circuits.",
+   "url": "https://www.codehiddenlanguage.com/"
+  }
+ ]
+}

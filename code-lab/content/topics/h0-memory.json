@@ -1,0 +1,187 @@
+{
+ "id": "h0-memory",
+ "module": "H0",
+ "title": "Memory and the clock",
+ "level": "L2",
+ "prereqs": [
+  {
+   "id": "h0-gates",
+   "label": "Logic gates"
+  }
+ ],
+ "predict": {
+  "q": "A gate's output depends only on its inputs right now. So how can a circuit remember anything?",
+  "opts": [
+   "It cannot; memory needs a disk",
+   "Feed a gate's output back into its own input, in a loop",
+   "Store the electricity in a battery",
+   "Write it on magnetic tape every time"
+  ],
+  "a": 1,
+  "why": "A loop of two gates can hold itself on or off. That is one bit of memory."
+ },
+ "interactive": {
+  "tool": "latch",
+  "goal": "Store a bit, clear it, clock one in, and see what a power cut does.",
+  "caption": "Fig. 1 · Top: a set-reset latch made of two NOR gates. Bottom: a flip-flop that only takes a new value on the clock tick.",
+  "tasks": [
+   {
+    "text": "Press Set. The lamp stays on after you let go.",
+    "check": {
+     "set": true
+    }
+   },
+   {
+    "text": "Press Reset to clear the bit.",
+    "check": {
+     "reset": true
+    }
+   },
+   {
+    "text": "Change D. The stored bit does not change yet.",
+    "check": {
+     "dwait": true
+    }
+   },
+   {
+    "text": "Press Clock tick to store D.",
+    "check": {
+     "tick": true
+    }
+   },
+   {
+    "text": "Cut the power and see what is lost.",
+    "check": {
+     "power": true
+    }
+   }
+  ]
+ },
+ "idea": [
+  "Wire two gates in a loop and the output holds itself: one bit of memory, called a latch.",
+  "A clock ticks millions of times a second. A flip-flop takes in a new value only on the tick, so every part of the chip moves in step."
+ ],
+ "mechanism": {
+  "text": [
+   "The latch here is two NOR gates, each feeding the other. Set turns Q on; Q keeps the other gate's output off, and that keeps Q on. Nothing outside holds it: the loop does.",
+   "The fast memory inside a processor (SRAM) uses six transistors per bit in a loop like this. Main memory (DRAM) is cheaper: one transistor and a tiny capacitor per bit. The capacitor leaks, so the chip rereads and rewrites every bit about every 64 milliseconds.",
+   "Both kinds forget when the power goes. That is why your TI-82 had a backup battery to keep its programs, and why a computer saves files to a drive that remembers without power.",
+   "The clock is a crystal vibrating at a fixed rate. The TI-82's Z80 ticked 6 million times a second; a laptop today ticks 3 to 5 billion. Between ticks, signals ripple through the adders and settle; on the tick, flip-flops store the settled results. The slowest path must settle before the next tick, which limits clock speed."
+  ],
+  "equation": {
+   "code": "Q_next = S OR (Q AND NOT R)    latch: Set, Reset, or hold\non each tick:  stored = D       flip-flop: copy D only on the tick",
+   "caption": "Memory is a loop; the clock decides when the loop takes a new value."
+  },
+  "figure": {
+   "tool": "latch",
+   "caption": "The latch holding a 1: Q feeds back round the loop to keep itself on."
+  }
+ },
+ "try": {
+  "q": "Why must the clock wait for the slowest adder before it ticks?",
+  "a": [
+   "If it ticks early, the flip-flops store a carry that has not finished rippling: a wrong answer.",
+   "So chip designers find the slowest path and set the clock speed to fit it."
+  ]
+ },
+ "practice": {
+  "need": 3,
+  "bank": [
+   {
+    "q": "What lets a latch remember?",
+    "opts": [
+     "A feedback loop between its gates",
+     "A magnet",
+     "A capacitor that never leaks",
+     "The clock"
+    ],
+    "a": 0,
+    "why": "Each gate's output holds the other in place."
+   },
+   {
+    "q": "Why must DRAM be refreshed?",
+    "opts": [
+     "Its capacitors leak charge",
+     "The clock stops",
+     "It overheats",
+     "Python asks it to"
+    ],
+    "a": 0,
+    "why": "Every bit is rewritten about every 64 ms."
+   },
+   {
+    "q": "When does a flip-flop take in the value on D?",
+    "opts": [
+     "Whenever D changes",
+     "On the clock tick",
+     "When the power is cut",
+     "Never"
+    ],
+    "a": 1,
+    "why": "That keeps everything in step."
+   },
+   {
+    "q": "The TI-82's clock ran at 6 MHz. How many ticks per second is that?",
+    "opts": [
+     "6",
+     "6 thousand",
+     "6 million",
+     "6 billion"
+    ],
+    "a": 2,
+    "why": "Mega means million."
+   },
+   {
+    "q": "What happens to latches and DRAM when power is cut?",
+    "opts": [
+     "They keep their bits",
+     "They lose their bits",
+     "They save to disk",
+     "They double"
+    ],
+    "a": 1,
+    "why": "No current, no loop."
+   },
+   {
+    "q": "How many transistors does a typical SRAM bit use?",
+    "opts": [
+     "1",
+     "2",
+     "6",
+     "64"
+    ],
+    "a": 2,
+    "why": "Two cross-coupled inverters plus two access transistors."
+   }
+  ]
+ },
+ "mission": {
+  "heading": "Pencil mission",
+  "task": "In the flip-flop part of the lab, write what is stored after each step: set D to 1, tick, tick, set D to 0, wait without ticking, tick.",
+  "solution": [
+   {
+    "t": "After the first tick: 1. Second tick: still 1. Set D to 0 and wait: still 1, because it waits for the clock."
+   },
+   {
+    "t": "Final tick: 0."
+   }
+  ]
+ },
+ "threads": [
+  {
+   "id": "c0-cpu",
+   "label": "Registers are rows of flip-flops"
+  },
+  {
+   "id": "f0-what-is-a-file",
+   "label": "Files live on a drive that remembers"
+  }
+ ],
+ "reading": [
+  {
+   "cite": "Charles Petzold, Code: The Hidden Language of Computer Hardware and Software, 2nd edition (Microsoft Press, 2022).",
+   "note": "The best single book for this unit: from flashlights and relays to a working computer, one step at a time. The companion site has interactive circuits.",
+   "url": "https://www.codehiddenlanguage.com/"
+  }
+ ]
+}

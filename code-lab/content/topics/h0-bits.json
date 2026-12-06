@@ -1,0 +1,185 @@
+{
+ "id": "h0-bits",
+ "module": "H0",
+ "title": "Bits and binary",
+ "level": "L1",
+ "prereqs": [
+  {
+   "id": "h0-switches",
+   "label": "Switches"
+  }
+ ],
+ "predict": {
+  "q": "With 8 switches, each on or off, how many different patterns can you make?",
+  "opts": [
+   "8",
+   "16",
+   "64",
+   "256"
+  ],
+  "a": 3,
+  "why": "Each switch doubles the count: 2 × 2 × 2 × 2 × 2 × 2 × 2 × 2 = 256. That is why one byte holds 0 to 255."
+ },
+ "interactive": {
+  "tool": "binary",
+  "width": 8,
+  "start": 0,
+  "goal": "Build four numbers from bits, ending with every bit on.",
+  "caption": "Fig. 1 · Eight bits, one byte. Each place is worth twice the place to its right. Tap a bit to flip it.",
+  "tasks": [
+   {
+    "text": "Make 4.",
+    "check": {
+     "value": 4
+    }
+   },
+   {
+    "text": "Make 9 (8 + 1).",
+    "check": {
+     "value": 9
+    }
+   },
+   {
+    "text": "Make 65, the code for the letter A.",
+    "check": {
+     "value": 65
+    }
+   },
+   {
+    "text": "Make 255: every bit on.",
+    "check": {
+     "value": 255
+    }
+   }
+  ]
+ },
+ "idea": [
+  "One switch holds one bit: 0 or 1. A row of bits is a number, where each place is worth twice the place to its right.",
+  "Everything a computer stores is bits: numbers, letters (A is 65), colors, sound, and your Python code."
+ ],
+ "mechanism": {
+  "text": [
+   "In decimal the places are worth 1, 10, 100, 1000. In binary they are worth 1, 2, 4, 8, 16, and so on. To read a binary number, add up the places that hold a 1: 0100 is 4, and 1001 is 8 + 1 = 9.",
+   "Binary suits switches because each place needs only two states. A wire is either charged or not; nobody has to tell 7 volts from 8.",
+   "Eight bits make a byte, with 256 patterns (0 to 255). Letters are agreed-upon numbers: in ASCII, and in Python's ord('A'), the letter A is 65, or 01000001.",
+   "Doubling a number slides every bit one place left, the way multiplying by 10 adds a 0 in decimal: 2 is 0010 and 4 is 0100."
+  ],
+  "equation": {
+   "code": "place:  128  64  32  16   8   4   2   1\n2   =     0   0   0   0   0   0   1   0\n4   =     0   0   0   0   0   1   0   0\n65  =     0   1   0   0   0   0   0   1   (the letter A)",
+   "caption": "Read across: add the places that hold a 1."
+  },
+  "figure": {
+   "tool": "binary",
+   "width": 8,
+   "value": 65,
+   "caption": "65 stored as 01000001: the letter A."
+  }
+ },
+ "try": {
+  "q": "Write 13 in binary. Then double it. What happens to the bits?",
+  "a": [
+   "13 = 8 + 4 + 1 = 1101.",
+   "26 = 11010: every bit slid one place left, and a 0 came in on the right."
+  ]
+ },
+ "practice": {
+  "need": 3,
+  "bank": [
+   {
+    "q": "What is binary 101 in decimal?",
+    "opts": [
+     "3",
+     "5",
+     "101",
+     "6"
+    ],
+    "a": 1,
+    "why": "4 + 1 = 5."
+   },
+   {
+    "q": "What is binary 1000 in decimal?",
+    "opts": [
+     "8",
+     "1000",
+     "4",
+     "16"
+    ],
+    "a": 0,
+    "why": "A single 1 in the place worth 8."
+   },
+   {
+    "q": "The largest number in 4 bits is:",
+    "opts": [
+     "4",
+     "8",
+     "15",
+     "16"
+    ],
+    "a": 2,
+    "why": "1111 = 8 + 4 + 2 + 1 = 15."
+   },
+   {
+    "q": "How many bits are in a byte?",
+    "opts": [
+     "4",
+     "8",
+     "10",
+     "16"
+    ],
+    "a": 1,
+    "why": "Eight bits, 256 patterns."
+   },
+   {
+    "q": "Which is 10 in binary?",
+    "opts": [
+     "1010",
+     "1100",
+     "0110",
+     "1001"
+    ],
+    "a": 0,
+    "why": "8 + 2 = 10."
+   },
+   {
+    "q": "In Python, ord('A') returns:",
+    "opts": [
+     "1",
+     "65",
+     "'A'",
+     "97"
+    ],
+    "a": 1,
+    "why": "65 is A in ASCII; 97 is lowercase a."
+   }
+  ]
+ },
+ "mission": {
+  "heading": "Pencil mission",
+  "task": "Count from 0 to 15 in binary on paper, one number per row in a column. Look down the rightmost column of bits, then the next. What pattern does each column make?",
+  "solution": [
+   {
+    "t": "The rightmost bit flips every row: 0, 1, 0, 1."
+   },
+   {
+    "t": "The next flips every 2 rows, then every 4, then every 8. Each column is a slower clock than the one to its right; counter circuits work exactly this way."
+   }
+  ]
+ },
+ "threads": [
+  {
+   "id": "p1-variables",
+   "label": "Python variables hold these bits"
+  },
+  {
+   "id": "h0-adder",
+   "label": "Adding in binary"
+  }
+ ],
+ "reading": [
+  {
+   "cite": "Noam Nisan and Shimon Schocken, The Elements of Computing Systems, 2nd edition (MIT Press, 2021), and the free Nand2Tetris course.",
+   "note": "Build a whole computer, starting from a single NAND gate, in a browser simulator.",
+   "url": "https://www.nand2tetris.org/"
+  }
+ ]
+}

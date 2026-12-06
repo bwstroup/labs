@@ -1,0 +1,256 @@
+{
+ "id": "c0-garages",
+ "module": "C0",
+ "title": "The garages: Woz, Jobs, Gates and Allen",
+ "level": "L1",
+ "prereqs": [
+  {
+   "id": "c0-cpu",
+   "label": "The CPU"
+  }
+ ],
+ "predict": {
+  "q": "When Bill Gates and Paul Allen wrote BASIC for the Altair computer in 1975, how did they test it?",
+  "opts": [
+   "On an Altair in their garage",
+   "On an Altair at the factory",
+   "On a simulated Altair running on Harvard's big PDP-10 computer",
+   "They did not test it"
+  ],
+  "a": 2,
+  "why": "They had no Altair. Allen adapted a simulator of Intel's chips on the PDP-10. BASIC first ran on a real Altair when Allen flew to Albuquerque in March 1975."
+ },
+ "interactive": {
+  "tool": "sorter",
+  "goal": "Sort ten milestones by who did them.",
+  "caption": "Fig. 1 · Hardware, software, and the people around them.",
+  "prompt": "Who did it?",
+  "bins": [
+   "Wozniak and Jobs",
+   "Gates and Allen",
+   "Someone else"
+  ],
+  "items": [
+   {
+    "name": "Designed the Apple I circuit board",
+    "a": 0,
+    "why": "Steve Wozniak, 1976, around the MOS 6502 chip, with a keyboard and TV screen instead of switches and lights."
+   },
+   {
+    "name": "Wrote a BASIC for the Apple I, by hand",
+    "a": 0,
+    "why": "Wozniak wrote it himself, much of it in machine code on paper."
+   },
+   {
+    "name": "Sold the Byte Shop on an order of 50 computers",
+    "a": 0,
+    "why": "Steve Jobs. The order turned a hobby board into a business."
+   },
+   {
+    "name": "Wrote BASIC for the Altair 8800 on Harvard's PDP-10",
+    "a": 1,
+    "why": "Gates and Allen, early 1975, in about eight weeks."
+   },
+   {
+    "name": "Wrote a loader program on the plane to Albuquerque",
+    "a": 1,
+    "why": "Paul Allen, so the Altair could read BASIC from paper tape."
+   },
+   {
+    "name": "Built the Altair 8800",
+    "a": 2,
+    "why": "MITS, a small Albuquerque company run by Ed Roberts."
+   },
+   {
+    "name": "Designed the 6502 chip inside the Apple I",
+    "a": 2,
+    "why": "MOS Technology. Its low price is why the Apple I was affordable."
+   },
+   {
+    "name": "Wrote Altair BASIC's floating-point math",
+    "a": 2,
+    "why": "Monte Davidoff, a Harvard student Gates and Allen hired."
+   },
+   {
+    "name": "Designed the 8080 chip inside the Altair",
+    "a": 2,
+    "why": "Intel."
+   },
+   {
+    "name": "Started a company in a Palo Alto garage in 1939",
+    "a": 2,
+    "why": "Bill Hewlett and David Packard. Wozniak later worked at their company, HP."
+   }
+  ],
+  "doneText": "Hardware and software, and plenty of other people in each story."
+ },
+ "idea": [
+  "Woz and Jobs built hardware: a cheap, complete computer board, the Apple I, sold in 1976. Gates and Allen wrote software: a BASIC interpreter for a kit computer, the Altair, in 1975.",
+  "Both bets were that ordinary people would want a computer of their own, and that a computer becomes useful once it runs a language people can type."
+ ],
+ "mechanism": {
+  "text": [
+   "The Altair 8800, from MITS, was on the January 1975 cover of Popular Electronics: a box of switches and lights around an Intel 8080. You programmed it by flipping front-panel switches, one instruction's bits at a time, as in the tiny CPU lab.",
+   "Gates and Allen, then in Boston, told MITS they had BASIC for it before they had written it. They wrote it in about eight weeks on Harvard's PDP-10, testing on Allen's simulator; it fit in 4 KB. Allen flew to Albuquerque in March 1975, wrote the loader on the plane, and BASIC ran on the real machine. They founded Micro-Soft there that year.",
+   "Wozniak designed the Apple I at home and at his desk at Hewlett-Packard, around the cheap MOS 6502, with a keyboard and a TV screen instead of switches and lights. Jobs saw the business: the Byte Shop ordered 50, and the Apple I sold for $666.66 in 1976. About 200 were made.",
+   "The garage? Wozniak has called it 'a bit of a myth': some boards were assembled at Jobs's family home in Los Altos, but the design work happened elsewhere. Microsoft started in Albuquerque, near MITS, not in a garage."
+  ],
+  "equation": {
+   "code": "1971  Intel 4004, the first microprocessor (for a calculator)\n1974  Intel 8080\n1975  Altair 8800 on Popular Electronics' cover (January)\n1975  Altair BASIC runs in Albuquerque (March); Micro-Soft founded\n1976  Apple I, designed by Wozniak, sold for $666.66\n1977  Apple II",
+   "caption": "From a calculator chip to computers in homes in six years."
+  },
+  "figure": {
+   "tool": "sorter",
+   "stillCount": 2,
+   "bins": [
+    "Wozniak and Jobs",
+    "Gates and Allen",
+    "Someone else"
+   ],
+   "items": [
+    {
+     "name": "Apple I board",
+     "a": 0
+    },
+    {
+     "name": "Byte Shop order",
+     "a": 0
+    },
+    {
+     "name": "Altair BASIC",
+     "a": 1
+    },
+    {
+     "name": "Paper-tape loader",
+     "a": 1
+    },
+    {
+     "name": "Altair 8800",
+     "a": 2
+    },
+    {
+     "name": "6502 chip",
+     "a": 2
+    }
+   ],
+   "caption": "What each pair built, and some of what others built around them."
+  }
+ },
+ "try": {
+  "q": "Why did a BASIC interpreter matter so much to Altair owners?",
+  "a": [
+   "Without it, the only way in was flipping switches in machine code.",
+   "With it, owners could type a line like PRINT 2+2 and see 4, and write programs like your TI-82 ones. Software made the box useful."
+  ]
+ },
+ "practice": {
+  "need": 3,
+  "bank": [
+   {
+    "q": "How did you enter a program into an early Altair?",
+    "opts": [
+     "Front-panel toggle switches",
+     "A keyboard",
+     "A mouse",
+     "A floppy disk"
+    ],
+    "a": 0,
+    "why": "Bits, one switch at a time."
+   },
+   {
+    "q": "Which chip was in the Apple I?",
+    "opts": [
+     "MOS 6502",
+     "Intel 8080",
+     "Zilog Z80",
+     "Intel 4004"
+    ],
+    "a": 0,
+    "why": "Cheap enough to make the board affordable."
+   },
+   {
+    "q": "Which chip was in the Altair 8800?",
+    "opts": [
+     "Intel 8080",
+     "MOS 6502",
+     "Zilog Z80",
+     "Motorola 68000"
+    ],
+    "a": 0,
+    "why": "Intel's 1974 processor."
+   },
+   {
+    "q": "Where did Gates and Allen test Altair BASIC before they had an Altair?",
+    "opts": [
+     "A simulator on Harvard's PDP-10",
+     "A friend's Altair",
+     "An Apple I",
+     "They did not"
+    ],
+    "a": 0,
+    "why": "Allen adapted the simulator."
+   },
+   {
+    "q": "What was the Apple I's price in 1976?",
+    "opts": [
+     "$666.66",
+     "$99",
+     "$2,000",
+     "$10"
+    ],
+    "a": 0,
+    "why": "Wozniak liked repeating digits."
+   },
+   {
+    "q": "Who called the Apple garage 'a bit of a myth'?",
+    "opts": [
+     "Steve Wozniak",
+     "Bill Gates",
+     "Ed Roberts",
+     "Paul Allen"
+    ],
+    "a": 0,
+    "why": "In a 2014 interview."
+   }
+  ]
+ },
+ "mission": {
+  "heading": "Pencil mission",
+  "task": "From memory, sketch a timeline from 1971 to 1977 with the five or six events in the box. Then check it and mark what you missed.",
+  "solution": [
+   {
+    "t": "1971 4004; 1974 8080; 1975 Altair (January) and Altair BASIC (March); 1976 Apple I; 1977 Apple II."
+   },
+   {
+    "t": "The thread: a calculator chip became a general processor, then a kit, then a finished computer with a keyboard and a language."
+   }
+  ]
+ },
+ "threads": [
+  {
+   "id": "c0-cpu",
+   "label": "Programming by switches"
+  },
+  {
+   "id": "p1-hello-world",
+   "label": "Your own first BASIC and Python"
+  }
+ ],
+ "reading": [
+  {
+   "cite": "Smithsonian National Museum of American History, Apple I microcomputer.",
+   "note": "The museum's own Apple I, with its history.",
+   "url": "https://www.si.edu/object/nmah_1692121"
+  },
+  {
+   "cite": "Computer History Museum, Altair BASIC interpreter source tape.",
+   "note": "The paper tape Allen carried to Albuquerque, and the story around it.",
+   "url": "https://www.computerhistory.org/revolution/personal-computers/17/312/1142"
+  },
+  {
+   "cite": "Engadget, 'Wozniak: Apple's famed garage start is only a myth' (December 2014).",
+   "note": "Wozniak's own account of the garage.",
+   "url": "https://www.engadget.com/2014/12/04/wozniak-apples-famed-garage-start-is-only-a-myth/"
+  }
+ ]
+}

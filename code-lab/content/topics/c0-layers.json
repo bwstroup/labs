@@ -1,0 +1,269 @@
+{
+ "id": "c0-layers",
+ "module": "C0",
+ "title": "The layers: Python down to machine code",
+ "level": "L2",
+ "prereqs": [
+  {
+   "id": "c0-cpu",
+   "label": "The CPU"
+  }
+ ],
+ "predict": {
+  "q": "Your TI-82 ran BASIC. What actually ran it?",
+  "opts": [
+   "A chip that understands BASIC",
+   "A Z80 processor running machine code, including a BASIC interpreter stored in ROM",
+   "Python",
+   "The screen"
+  ],
+  "a": 1,
+  "why": "The Z80 only knows its own machine code. The BASIC interpreter is a machine-code program that reads your BASIC and does what it says."
+ },
+ "interactive": {
+  "tool": "sorter",
+  "goal": "Sort each line into its layer.",
+  "caption": "Fig. 1 · Four layers, from what you type down to what switches.",
+  "prompt": "Which layer is this?",
+  "bins": [
+   "Python",
+   "TI-82 BASIC",
+   "Machine code",
+   "Hardware"
+  ],
+  "items": [
+   {
+    "name": "x = 2 + 2",
+    "a": 0,
+    "why": "Python: a name, an equals sign, an expression."
+   },
+   {
+    "name": "2+2→X",
+    "a": 1,
+    "why": "TI-82 BASIC stores with the arrow, right to left the other way round from Python."
+   },
+   {
+    "name": "3E 02 C6 02",
+    "sub": "Z80, in hexadecimal",
+    "a": 2,
+    "why": "Z80 machine code: 3E 02 loads 2 into register A, C6 02 adds 2 to it."
+   },
+   {
+    "name": "11000110",
+    "sub": "one byte",
+    "a": 2,
+    "why": "One Z80 instruction byte, C6 in hexadecimal: 'add the next byte to A'."
+   },
+   {
+    "name": "print(\"Hello\")",
+    "a": 0,
+    "why": "Python's print function."
+   },
+   {
+    "name": "Disp \"HELLO\"",
+    "a": 1,
+    "why": "The TI-82's display command."
+   },
+   {
+    "name": "NAND gate",
+    "a": 3,
+    "why": "Four transistors on the chip."
+   },
+   {
+    "name": "6 MHz clock crystal",
+    "a": 3,
+    "why": "The TI-82's heartbeat: a physical part."
+   },
+   {
+    "name": "for i in range(3):",
+    "a": 0,
+    "why": "A Python loop."
+   },
+   {
+    "name": ":For(I,1,3)",
+    "a": 1,
+    "why": "The TI-82's For loop."
+   },
+   {
+    "name": "LOAD 2",
+    "sub": "tiny computer",
+    "a": 2,
+    "why": "Machine code for this unit's tiny computer (written as a name; 0001 0010 in bits)."
+   },
+   {
+    "name": "Register of 8 flip-flops",
+    "a": 3,
+    "why": "Circuitry that holds one byte."
+   }
+  ],
+  "doneText": "Every line you write ends up in the bottom two layers."
+ },
+ "idea": [
+  "Every program you write ends up as machine code: numbers the CPU fetches, decodes and executes.",
+  "Each layer is a program written in the layer below. Python is a C program compiled to machine code; TI-82 BASIC is a machine-code program in the calculator's ROM."
+ ],
+ "mechanism": {
+  "text": [
+   "Machine code is numbers that mean instructions, for one family of chips. On the Z80 in your TI-82, the bytes 3E 02 mean 'load 2 into register A' and C6 02 mean 'add 2 to it'. Assembly language is the same thing with names, LD A,2, written for people.",
+   "An interpreter is a machine-code program that reads another program and does what it says. Your TI-82 BASIC was interpreted: each run, the ROM read your program and called its own routines, which add in decimal floating point, far more work than ADD A,2.",
+   "Python first compiles your file to bytecode, a simpler list of instructions. Then a loop inside the Python program (written in C and compiled to machine code) fetches and executes each one: fetch, decode, execute, one layer up. You can look: import dis, then dis.dis('x = a + b'). Python even works out x = 2 + 2 before running and stores 4 directly.",
+   "Layers cost speed but buy clarity: one Python line can become hundreds of machine instructions. That trade is almost always worth it, which is why almost nobody writes machine code by hand any more."
+  ],
+  "equation": {
+   "code": "Python        x = 2 + 2\nTI-82 BASIC   2+2→X\nZ80 assembly  LD A,2\n              ADD A,2\nmachine code  3E 02 C6 02\nbits          00111110 00000010 11000110 00000010",
+   "caption": "The same idea at each layer. (A real TI-82 adds in decimal floating point, so its true path is longer.)"
+  },
+  "figure": {
+   "tool": "sorter",
+   "stillCount": 2,
+   "bins": [
+    "Python",
+    "TI-82 BASIC",
+    "Machine code",
+    "Hardware"
+   ],
+   "items": [
+    {
+     "name": "x = 2 + 2",
+     "a": 0
+    },
+    {
+     "name": "print(\"Hello\")",
+     "a": 0
+    },
+    {
+     "name": "2+2→X",
+     "a": 1
+    },
+    {
+     "name": "Disp \"HELLO\"",
+     "a": 1
+    },
+    {
+     "name": "3E 02 C6 02",
+     "a": 2
+    },
+    {
+     "name": "LOAD 2",
+     "a": 2
+    },
+    {
+     "name": "NAND gate",
+     "a": 3
+    },
+    {
+     "name": "clock crystal",
+     "a": 3
+    }
+   ],
+   "caption": "Two examples from each layer."
+  }
+ },
+ "try": {
+  "q": "Python's dis module shows the bytecode. Roughly what do you think dis.dis('x = a + b') prints?",
+  "a": [
+   "Load a, load b, add them (BINARY_OP +), store the result in x.",
+   "Much like LOAD, ADD and STORE on this unit's tiny computer. Try it in a Python lab: import dis, then dis.dis('x = a + b')."
+  ]
+ },
+ "practice": {
+  "need": 3,
+  "bank": [
+   {
+    "q": "What is an interpreter?",
+    "opts": [
+     "A program that reads another program and carries it out",
+     "A chip that speaks BASIC",
+     "A translator for people",
+     "A kind of transistor"
+    ],
+    "a": 0,
+    "why": "TI-82 BASIC and Python bytecode are both run this way."
+   },
+   {
+    "q": "Which processor is in the TI-82?",
+    "opts": [
+     "Zilog Z80",
+     "Intel 4004",
+     "MOS 6502",
+     "Apple M1"
+    ],
+    "a": 0,
+    "why": "At 6 MHz."
+   },
+   {
+    "q": "Will the Z80 machine code 3E 02 run on a modern laptop's chip?",
+    "opts": [
+     "Yes, all chips share machine code",
+     "No, machine code belongs to one family of chips",
+     "Only on Tuesdays",
+     "Only in Python"
+    ],
+    "a": 1,
+    "why": "That is why Python and BASIC exist: one program, many chips."
+   },
+   {
+    "q": "Assembly language is:",
+    "opts": [
+     "Machine code written with names instead of numbers",
+     "A kind of Python",
+     "A circuit diagram",
+     "Binary-coded decimal"
+    ],
+    "a": 0,
+    "why": "LD A,2 instead of 3E 02."
+   },
+   {
+    "q": "What runs your Python bytecode?",
+    "opts": [
+     "A loop inside the Python program, itself machine code",
+     "The keyboard",
+     "The display",
+     "Git"
+    ],
+    "a": 0,
+    "why": "Fetch, decode, execute, one layer up."
+   },
+   {
+    "q": "Why write in Python rather than machine code?",
+    "opts": [
+     "It is shorter, clearer and runs on many chips",
+     "It is faster",
+     "Machine code is illegal",
+     "No reason"
+    ],
+    "a": 0,
+    "why": "Speed is the price; it is usually worth it."
+   }
+  ]
+ },
+ "mission": {
+  "heading": "Pencil mission",
+  "task": "Pick a short TI-82 program you remember. Write it in Python, then as far as you can in this unit's tiny-computer instructions. Where does the tiny computer run out of instructions?",
+  "solution": [
+   {
+    "t": "Anything with only adding, subtracting, loops and output fits."
+   },
+   {
+    "t": "It runs out at multiplication, input, text and drawing: each would need many instructions, or new hardware. That gap is what interpreters and libraries fill."
+   }
+  ]
+ },
+ "threads": [
+  {
+   "id": "p1-hello-world",
+   "label": "Hello, world in Python and BASIC"
+  },
+  {
+   "id": "c0-garages",
+   "label": "The people who wrote the first BASICs"
+  }
+ ],
+ "reading": [
+  {
+   "cite": "Charles Petzold, Code: The Hidden Language of Computer Hardware and Software, 2nd edition (Microsoft Press, 2022).",
+   "note": "The best single book for this unit: from flashlights and relays to a working computer, one step at a time. The companion site has interactive circuits.",
+   "url": "https://www.codehiddenlanguage.com/"
+  }
+ ]
+}
