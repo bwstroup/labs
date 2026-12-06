@@ -1,0 +1,2 @@
+# Python writes these caches whenever the tools run; they are not source.
+__pycache__/engine_apps.*.pyc
