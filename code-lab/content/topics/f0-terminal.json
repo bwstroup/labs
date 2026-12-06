@@ -1,0 +1,285 @@
+{
+ "id": "f0-terminal",
+ "module": "F0",
+ "title": "The terminal",
+ "level": "L1",
+ "prereqs": [
+  {
+   "id": "f0-paths",
+   "label": "Paths"
+  }
+ ],
+ "predict": {
+  "q": "In a terminal you type cd Documents and press Return. What changes?",
+  "opts": [
+   "A new window opens",
+   "You are now standing in Documents; nothing else moves",
+   "Documents is copied",
+   "The Documents folder is renamed"
+  ],
+  "a": 1,
+  "why": "cd means change directory. It moves where you stand in the tree, like double-clicking a folder in Finder."
+ },
+ "interactive": {
+  "tool": "terminal",
+  "goal": "Do six jobs in a pretend terminal, from pwd to rescuing the homework.",
+  "caption": "Fig. 1 · A pretend terminal. Type a command and press Go (or Return). Nothing here touches your real computer.",
+  "fs": {
+   "Applications": {
+    "Calculator.app": "",
+    "Safari.app": ""
+   },
+   "System": {
+    "Library": {
+     "CoreServices": {}
+    }
+   },
+   "Users": {
+    "bryan": {
+     "Desktop": {
+      "screenshot.png": ""
+     },
+     "Documents": {
+      "taxes": {
+       "2025-return.pdf": ""
+      },
+      "resume.docx": "",
+      "notes.txt": "Buy milk. Call Mom. Learn git."
+     },
+     "Downloads": {
+      "homework1.cpp": "// Lost homework, 2001. int main() { return 0; }",
+      "setup.dmg": ""
+     },
+     "Music": {},
+     "Pictures": {
+      "beach.jpg": ""
+     }
+    }
+   }
+  },
+  "home": "/Users/bryan",
+  "start": "/Users/bryan",
+  "user": "bryan",
+  "protect": [
+   "/System",
+   "/Applications"
+  ],
+  "chips": [
+   "help",
+   "pwd",
+   "ls",
+   "cd ..",
+   "cd ~"
+  ],
+  "tasks": [
+   {
+    "text": "Ask where you are: pwd",
+    "check": {
+     "ran": "pwd"
+    }
+   },
+   {
+    "text": "List what is here: ls",
+    "check": {
+     "ran": "ls"
+    }
+   },
+   {
+    "text": "Go into Documents: cd Documents",
+    "check": {
+     "cwd": "/Users/bryan/Documents"
+    }
+   },
+   {
+    "text": "Make a folder for this course: mkdir code-lab",
+    "check": {
+     "dir": "/Users/bryan/Documents/code-lab"
+    }
+   },
+   {
+    "text": "Rescue the homework: mv ~/Downloads/homework1.cpp code-lab",
+    "check": {
+     "exists": "/Users/bryan/Documents/code-lab/homework1.cpp"
+    }
+   },
+   {
+    "text": "Go into code-lab and make your first Python file: touch hello.py",
+    "check": {
+     "exists": "/Users/bryan/Documents/code-lab/hello.py"
+    }
+   }
+  ]
+ },
+ "idea": [
+  "The terminal is the same folder tree, driven by typing instead of clicking.",
+  "It is how programmers run code, use git and talk to servers, because a typed command can be repeated, shared and put in a script."
+ ],
+ "mechanism": {
+  "text": [
+   "The prompt (bryan@codelab ~ %) tells you who you are and where you stand. Every command runs in that folder unless you give a path.",
+   "A command is a verb followed by what it acts on: cd Documents, mkdir code-lab, mv old new. Words are split at spaces.",
+   "The terminal does exactly what you type, with no Trash and no 'are you sure?'. rm deletes for good. Read any command copied from the internet before you run it."
+  ],
+  "equation": {
+   "code": "pwd                 where am I?\nls                  what is here?\ncd Documents        go in\ncd ..               go up one\nmkdir code-lab      make a folder\nmv a.txt code-lab   move a file",
+   "caption": "Six commands cover most daily moving around."
+  },
+  "figure": {
+   "tool": "terminal",
+   "caption": "A short session: where am I, what is here, go in.",
+   "demo": [
+    [
+     [
+      "bryan@codelab ~ %",
+      "pwd"
+     ],
+     "/Users/bryan"
+    ],
+    [
+     [
+      "bryan@codelab ~ %",
+      "ls"
+     ],
+     "Desktop/   Documents/   Downloads/   Music/   Pictures/"
+    ],
+    [
+     [
+      "bryan@codelab ~ %",
+      "cd Documents"
+     ],
+     ""
+    ],
+    [
+     [
+      "bryan@codelab ~/Documents %",
+      "ls"
+     ],
+     "taxes/   resume.docx   notes.txt"
+    ]
+   ]
+  }
+ },
+ "try": {
+  "q": "You are in ~/Documents. Write the commands to make a folder called games inside code-lab and go into it.",
+  "a": [
+   "mkdir code-lab/games",
+   "cd code-lab/games",
+   "Or step by step: cd code-lab, then mkdir games, then cd games. Both work; paths save steps."
+  ]
+ },
+ "practice": {
+  "need": 3,
+  "bank": [
+   {
+    "q": "Which command shows where you are?",
+    "opts": [
+     "ls",
+     "pwd",
+     "cd",
+     "mv"
+    ],
+    "a": 1,
+    "why": "pwd: print working directory."
+   },
+   {
+    "q": "Which command lists the files in the current folder?",
+    "opts": [
+     "ls",
+     "pwd",
+     "cat",
+     "mkdir"
+    ],
+    "a": 0,
+    "why": "ls: list."
+   },
+   {
+    "q": "You type cd .. in ~/Documents. Where are you now?",
+    "opts": [
+     "~/Documents",
+     "~ (your home folder)",
+     "/",
+     "Downloads"
+    ],
+    "a": 1,
+    "why": ".. is one level up."
+   },
+   {
+    "q": "What does rm do to a file?",
+    "opts": [
+     "Moves it to the Trash",
+     "Deletes it for good",
+     "Renames it",
+     "Hides it"
+    ],
+    "a": 1,
+    "why": "No Trash, no undo. That is why git and backups matter."
+   },
+   {
+    "q": "mv notes.txt old-notes.txt does what?",
+    "opts": [
+     "Copies the file",
+     "Renames it",
+     "Deletes it",
+     "Opens it"
+    ],
+    "a": 1,
+    "why": "Moving a file to a new name in the same folder is a rename."
+   },
+   {
+    "q": "Which makes a new folder?",
+    "opts": [
+     "touch",
+     "mkdir",
+     "cd",
+     "cat"
+    ],
+    "a": 1,
+    "why": "mkdir: make directory. touch makes an empty file."
+   },
+   {
+    "q": "Someone online says to paste sudo rm -rf / to fix your Mac. What do you do?",
+    "opts": [
+     "Run it",
+     "Do not run it: it tries to delete everything",
+     "Run it twice",
+     "Run it without sudo"
+    ],
+    "a": 1,
+    "why": "sudo means 'as administrator', rm -rf means 'delete folders without asking', and / is the root. Always read before you paste."
+   }
+  ]
+ },
+ "mission": {
+  "heading": "Bench: on your own computer",
+  "pad": false,
+  "task": "Open the real Terminal (Mac: Spotlight, type Terminal; Windows: Start, type Terminal). Type pwd, then ls, then cd Documents, then ls again. Nothing you do with these four commands can change a file.",
+  "solution": [
+   {
+    "t": "pwd prints your home folder, such as /Users/your-name (Mac) or C:\\Users\\your-name (Windows)."
+   },
+   {
+    "t": "On Windows, the terminal opens PowerShell. pwd, ls and cd work there too, with slightly different-looking output."
+   },
+   {
+    "t": "Type exit, or just close the window, when you are done."
+   }
+  ]
+ },
+ "threads": [
+  {
+   "id": "p1-hello-world",
+   "label": "Running python hello.py from this same prompt"
+  },
+  {
+   "id": "g0-commits",
+   "label": "git commands are typed here too"
+  }
+ ],
+ "reading": [
+  {
+   "cite": "MIT, The Missing Semester of Your CS Education, lecture 1, \"Course overview + the shell\".",
+   "note": "The best short introduction to the terminal. Free video and notes.",
+   "url": "https://missing.csail.mit.edu/2020/course-shell/"
+  }
+ ]
+}

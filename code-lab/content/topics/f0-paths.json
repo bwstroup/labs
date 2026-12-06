@@ -1,0 +1,272 @@
+{
+ "id": "f0-paths",
+ "module": "F0",
+ "title": "Paths",
+ "level": "L1",
+ "prereqs": [
+  {
+   "id": "f0-folders-are-a-tree",
+   "label": "Folders are a tree"
+  }
+ ],
+ "predict": {
+  "q": "You are in the Documents folder. What does .. mean?",
+  "opts": [
+   "The folder you are in",
+   "The folder one level up (your home folder)",
+   "The root",
+   "Every folder"
+  ],
+  "a": 1,
+  "why": "Two dots mean the parent: one step up the tree. One dot means right here."
+ },
+ "interactive": {
+  "tool": "tree",
+  "goal": "Type four paths that land on the right file or folder.",
+  "typing": true,
+  "caption": "Fig. 1 · Type a path and press Go. The tree shows where it lands.",
+  "fs": {
+   "Applications": {
+    "Calculator.app": "",
+    "Safari.app": ""
+   },
+   "System": {
+    "Library": {
+     "CoreServices": {}
+    }
+   },
+   "Users": {
+    "bryan": {
+     "Desktop": {
+      "screenshot.png": ""
+     },
+     "Documents": {
+      "taxes": {
+       "2025-return.pdf": ""
+      },
+      "resume.docx": "",
+      "notes.txt": "Buy milk. Call Mom. Learn git."
+     },
+     "Downloads": {
+      "homework1.cpp": "// Lost homework, 2001. int main() { return 0; }",
+      "setup.dmg": ""
+     },
+     "Music": {},
+     "Pictures": {
+      "beach.jpg": ""
+     }
+    }
+   }
+  },
+  "home": "/Users/bryan",
+  "here": "/Users/bryan/Documents",
+  "tasks": [
+   {
+    "text": "Type the full path to resume.docx, starting at the root with /.",
+    "target": "/Users/bryan/Documents/resume.docx",
+    "how": "type",
+    "form": "full"
+   },
+   {
+    "text": "You are in Documents. Type the short (relative) path to the taxes folder: just its name.",
+    "target": "/Users/bryan/Documents/taxes",
+    "how": "type",
+    "form": "relative"
+   },
+   {
+    "text": "From Documents, reach the homework in Downloads using .. to step up first.",
+    "target": "/Users/bryan/Downloads/homework1.cpp",
+    "how": "type",
+    "form": "relative"
+   },
+   {
+    "text": "Use the home shortcut ~ to reach your Pictures folder.",
+    "target": "/Users/bryan/Pictures",
+    "how": "type",
+    "form": "home"
+   }
+  ]
+ },
+ "idea": [
+  "A path is the list of folders you pass through to reach a file, joined by slashes.",
+  "A full path starts at the root and works from anywhere. A relative path starts from where you are now."
+ ],
+ "mechanism": {
+  "text": [
+   "Read a path left to right as directions: start at the root, go into Users, then bryan, then Documents, and take resume.docx.",
+   "Three shortcuts save typing. ~ means your home folder. .. means one folder up. . means right here.",
+   "Capitals and spaces count. On a Mac or in git, Resume.docx and resume.docx can be different files. A name with spaces needs quotes in a terminal, which is why programmers name files like-this or like_this."
+  ],
+  "equation": {
+   "code": "/Users/bryan/Documents/resume.docx   full path\n~/Documents/resume.docx              same file, from home\n../Downloads/homework1.cpp           relative, from Documents",
+   "caption": "Three ways to write directions. The first works from anywhere; the last only from Documents."
+  },
+  "figure": {
+   "tool": "tree",
+   "fs": {
+    "Applications": {
+     "Calculator.app": "",
+     "Safari.app": ""
+    },
+    "System": {
+     "Library": {
+      "CoreServices": {}
+     }
+    },
+    "Users": {
+     "bryan": {
+      "Desktop": {
+       "screenshot.png": ""
+      },
+      "Documents": {
+       "taxes": {
+        "2025-return.pdf": ""
+       },
+       "resume.docx": "",
+       "notes.txt": "Buy milk. Call Mom. Learn git."
+      },
+      "Downloads": {
+       "homework1.cpp": "// Lost homework, 2001. int main() { return 0; }",
+       "setup.dmg": ""
+      },
+      "Music": {},
+      "Pictures": {
+       "beach.jpg": ""
+      }
+     }
+    }
+   },
+   "home": "/Users/bryan",
+   "here": "/Users/bryan/Documents",
+   "highlight": [
+    "/Users/bryan/Downloads/homework1.cpp"
+   ],
+   "caption": "From Documents, .. climbs to bryan, then Downloads leads to the homework."
+  }
+ },
+ "try": {
+  "q": "Write the Windows full path of resume.docx for the user bryan, and the Mac one beside it.",
+  "a": [
+   "Windows: C:\\Users\\bryan\\Documents\\resume.docx",
+   "Mac: /Users/bryan/Documents/resume.docx",
+   "Same directions; Windows starts with a drive letter and uses backslashes. Python accepts forward slashes on Windows too, which helps."
+  ]
+ },
+ "practice": {
+  "need": 3,
+  "bank": [
+   {
+    "q": "You are in /Users/bryan/Documents. Where does ../Music point?",
+    "opts": [
+     "/Users/bryan/Documents/Music",
+     "/Users/bryan/Music",
+     "/Music",
+     "Nowhere"
+    ],
+    "a": 1,
+    "why": ".. climbs to /Users/bryan, then Music."
+   },
+   {
+    "q": "What does ~ stand for?",
+    "opts": [
+     "The root",
+     "Your home folder",
+     "The current folder",
+     "The Trash"
+    ],
+    "a": 1,
+    "why": "~ is the home shortcut: /Users/bryan here."
+   },
+   {
+    "q": "Which is a full path?",
+    "opts": [
+     "Documents/notes.txt",
+     "../notes.txt",
+     "/Users/bryan/Documents/notes.txt",
+     "notes.txt"
+    ],
+    "a": 2,
+    "why": "A full path starts at the root, with /."
+   },
+   {
+    "q": "You are in /Users/bryan. Where does Documents/taxes point?",
+    "opts": [
+     "/Documents/taxes",
+     "/Users/bryan/Documents/taxes",
+     "/Users/taxes",
+     "/taxes"
+    ],
+    "a": 1,
+    "why": "A relative path is added onto where you are."
+   },
+   {
+    "q": "You are in /Users/bryan/Documents/taxes. Where does ../.. point?",
+    "opts": [
+     "/Users/bryan",
+     "/Users",
+     "/Users/bryan/Documents",
+     "/"
+    ],
+    "a": 0,
+    "why": "Each .. climbs one level: taxes to Documents, Documents to bryan."
+   },
+   {
+    "q": "Why do programmers avoid spaces in file names?",
+    "opts": [
+     "Spaces are illegal",
+     "Commands split words at spaces, so a name with spaces needs quotes",
+     "Spaces make files bigger",
+     "Git deletes them"
+    ],
+    "a": 1,
+    "why": "my notes.txt looks like two names to a terminal. my-notes.txt does not."
+   },
+   {
+    "q": "Which path points to the same place as ~/Pictures?",
+    "opts": [
+     "/Pictures",
+     "/Users/bryan/Pictures",
+     "./Pictures",
+     "../Pictures"
+    ],
+    "a": 1,
+    "why": "~ expands to /Users/bryan."
+   }
+  ]
+ },
+ "mission": {
+  "heading": "Bench: on your own computer",
+  "pad": false,
+  "task": "Find the full path of one real file. On a Mac: in Finder, right-click (Control-click) the file, hold Option, and choose Copy as Pathname; paste it into Notes. On Windows 11: right-click the file and choose Copy as path (on Windows 10, hold Shift as you right-click). Read the path aloud as directions.",
+  "solution": [
+   {
+    "t": "A Mac answer looks like /Users/your-name/Documents/something.pdf. A Windows answer looks like \"C:\\Users\\your-name\\Documents\\something.pdf\" with quotes around it."
+   },
+   {
+    "t": "Keep this trick. When code asks for a file, you will paste a path like this."
+   }
+  ]
+ },
+ "threads": [
+  {
+   "id": "p1-files-in-python",
+   "label": "Python's pathlib, which builds paths for you"
+  },
+  {
+   "id": "f0-terminal",
+   "label": "Moving along paths in the terminal"
+  }
+ ],
+ "reading": [
+  {
+   "cite": "Microsoft Learn, \"File path formats on Windows systems\".",
+   "note": "Drive letters, backslashes and relative paths on Windows.",
+   "url": "https://learn.microsoft.com/en-us/dotnet/standard/io/file-path-formats"
+  },
+  {
+   "cite": "Python documentation, \"pathlib: Object-oriented filesystem paths\".",
+   "note": "For Unit 1: the Python way to handle paths on any system.",
+   "url": "https://docs.python.org/3/library/pathlib.html"
+  }
+ ]
+}

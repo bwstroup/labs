@@ -1,0 +1,142 @@
+/* Code Lab: its own parts on top of the shared engine stylesheet.
+   Theme candidates (Dusk purple and Patina) until design/tokens.json arrives from the Lab Design Sheet. */
+:root{
+  --paper:#FAF7F1; --mat:#ECE6DC; --card:#FFFDF9; --ink:#2B2830; --ink-2:#5E5866; --line:#2B2830; --rule:#D8D0C6;
+  --a1:#5B4B82; --a1-ink:#FFFDF9; --a2:#2F6B5A;
+  --body:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root{
+  --paper:#1E2126; --mat:#16181C; --card:#262A30; --ink:#ECE8E1; --ink-2:#B6B0A8; --line:#8A8478; --rule:#3D434B;
+  --a1:#B4A3DE; --a1-ink:#16181C; --a2:#7DBDA8;
+}}
+/* Title font for this Lab: monospace, like a terminal */
+.apptitle .w,.mhead h1,.chead h1{font-family:var(--mono);letter-spacing:.02em}
+.apptitle .w{letter-spacing:.12em}
+code,.term,.mark{font-family:var(--mono)}
+code{font-size:.92em;background:var(--mat);padding:0 4px;word-break:break-word}
+
+/* Figures and tasks */
+.fig.cl{padding:0}
+.tasks{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.tasks li{display:flex;gap:10px;align-items:baseline;color:var(--ink-2)}
+.tasks li.cur{color:var(--ink);font-weight:700}
+.tasks li.ok{color:var(--ink)}
+.tasks .tile{flex:none}
+
+/* Tree */
+.tree{list-style:none;margin:0;padding:6px 0;max-height:420px;overflow:auto}
+.tree li{margin:0}
+.tree .row{display:flex;align-items:center;gap:6px;width:100%;min-height:44px;border:0;background:none;text-align:left;padding:0 10px}
+.tree .row .ic{width:14px;color:var(--a1)}
+.tree .row.dir .nm{font-weight:700}
+.tree .row.file .nm::before{content:"";display:inline-block;width:9px;height:11px;border:1.5px solid var(--ink-2);margin-right:8px;vertical-align:-1px}
+.tree .row.sel{background:var(--mat);box-shadow:inset 4px 0 0 var(--a1)}
+.tree .row.hit{box-shadow:inset 4px 0 0 var(--a2);font-weight:700}
+.tree .here{margin-left:8px;font-size:14px;border:1.5px solid var(--a2);color:var(--a2);padding:0 6px;font-weight:700}
+.tree .tnote{display:block;font-size:15px;color:var(--ink-2);padding:0 12px 6px 40px}
+.still .tree .row{min-height:30px;cursor:default}
+.pathbar{border-top:1px solid var(--rule);padding:8px 10px;font-size:16px;min-height:44px}
+.pathbar .tnote{display:block;color:var(--ink-2);margin-top:4px}
+.pathline{margin:0;padding:6px 10px;border-top:1px solid var(--rule)}
+.typer{margin-top:10px}
+.typer label{display:block;font-size:16px;font-weight:700;margin-bottom:4px}
+.trow{display:flex;gap:8px}
+.trow input,.tline input{flex:1;min-width:0;min-height:44px;font:16px var(--mono);padding:0 10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:0}
+
+/* Sorter */
+.sortbox{padding:12px}
+.sprompt{font-weight:700;margin:0 0 8px}
+.item{min-height:60px;display:flex;flex-direction:column;justify-content:center;gap:2px;margin-bottom:6px}
+.item .big{font-size:21px;background:none;padding:0}
+.item .sub{font-size:16px;color:var(--ink-2)}
+.score{font-size:16px;color:var(--ink-2);margin:8px 0 0}
+.bins{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:0}
+.bin{padding:8px 10px;border-right:1px solid var(--rule)}
+.bin:last-child{border-right:0}
+.bin h3{font-size:16px;margin:0 0 4px;color:var(--a1)}
+.bin ul{margin:0;padding:0;list-style:none;font-size:15px}
+.bin li{margin:3px 0}
+
+/* Terminal */
+.termwrap{display:grid;gap:12px}
+@media (min-width:700px){.termwrap{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}}
+.term{margin:0;height:260px;overflow:auto;padding:10px;font-size:15px;line-height:1.45;white-space:pre-wrap;word-break:break-word;background:var(--ink);color:var(--paper)}
+.term.still{height:auto}
+.term .pr{color:var(--a1-ink);opacity:.75}
+.tline{display:flex;align-items:center;gap:8px;padding:6px 8px;border-top:1px solid var(--rule)}
+.tline .pr{font:15px var(--mono);color:var(--ink-2);white-space:nowrap}
+.chipsrow{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chipsrow .chip{font-family:var(--mono);cursor:pointer}
+.minitree{border:1px solid var(--rule);background:var(--card)}
+.mtl{margin:0;padding:6px 10px;font-size:15px;color:var(--ink-2);border-bottom:1px solid var(--rule)}
+.minitree .tree{max-height:300px}
+.minitree .row{min-height:28px;font-size:15px}
+
+/* Git graph */
+.gscroll{overflow-x:auto;padding:6px 4px}
+.gitg{display:block;max-width:none;height:auto;font-family:var(--body)}
+.still .gitg{max-width:100%}
+.gitg .e{stroke:var(--ink-2);stroke-width:2.5;fill:none}
+.gitg .cm{fill:var(--card);stroke:var(--ink);stroke-width:2.5}
+.gitg .cm.mg{fill:var(--a2);stroke:var(--a2)}
+.gitg .cm.hd{stroke:var(--a1);stroke-width:4}
+.gitg .cid{font-size:12px;fill:var(--ink-2)}
+.gitg .bl{font-size:14px;font-weight:700;fill:var(--ink-2);paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round}
+.gitg .cid{paint-order:stroke;stroke:var(--card);stroke-width:4px}
+.gitg .bl.on{fill:var(--a1)}
+.gpanel{margin-top:10px}
+.where{margin:0 0 8px}
+.file{border:1px solid var(--line);background:var(--card);margin-bottom:10px}
+.fh{padding:6px 10px;border-bottom:1px solid var(--rule);font-size:16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.dirty{color:var(--a2);font-weight:700}
+.clean{color:var(--ink-2)}
+.file ol{margin:0;padding:6px 10px 6px 40px}
+.file li{min-height:26px}
+.file li code{background:none;padding:0}
+.file li.chg{background:var(--mat);box-shadow:inset 4px 0 0 var(--a2)}
+.grow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
+.gl{width:100%;font-size:15px;font-weight:700;color:var(--ink-2);text-transform:uppercase;letter-spacing:.06em}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.primary{background:var(--a1);border-color:var(--a1);color:var(--a1-ink)}
+.gmsg{min-height:1.4em;font-weight:700;color:var(--a1);margin:6px 0}
+.clash{border:1.5px solid var(--a2);padding:10px;background:var(--card)}
+.mark{margin:8px 0;padding:8px;background:var(--mat);font-size:15px;white-space:pre-wrap;word-break:break-word}
+.clash .opts button[aria-pressed="true"]{box-shadow:inset 4px 0 0 var(--a1);font-weight:700}
+
+/* Remote */
+.remote{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;padding:12px;align-items:center}
+.remote h3{font-size:16px;margin:0 0 6px}
+.arrows{display:flex;flex-direction:column;gap:6px;font-size:15px;color:var(--ink-2);text-align:center}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:0}
+.chain .dot{display:inline-flex;align-items:center;justify-content:center;min-width:36px;height:30px;border:2px solid var(--ink);font-size:14px;background:var(--card)}
+.chain .dot.new{border-color:var(--a2);background:var(--a2);color:var(--a1-ink)}
+.chain .ln{display:inline-block;width:8px;height:2px;background:var(--ink-2)}
+.rbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+
+/* Pull request */
+.prpage{display:grid;gap:0}
+.prpart{display:grid;gap:2px;text-align:left;border:0;border-bottom:1px solid var(--rule);background:none;padding:10px 12px;min-height:44px}
+.prpart .pl{font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);font-weight:700}
+.prpart.seen .pl::after{content:" \2713";color:var(--a2)}
+.prpart[aria-expanded="true"]{background:var(--mat)}
+.prt{font-size:20px;font-weight:700}
+.prt .num{color:var(--ink-2);font-weight:400}
+.st{display:inline-block;padding:0 10px;border:1.5px solid var(--a2);color:var(--a2);font-weight:700;margin-right:6px}
+.st.m{background:var(--a1);border-color:var(--a1);color:var(--a1-ink)}
+.prb{font-size:16px}
+.ci{display:block;font-size:16px}
+.mbtn{display:inline-block;padding:8px 14px;background:var(--a2);color:var(--a1-ink);font-weight:700;width:max-content}
+.prexp{border-top:1.5px solid var(--a1);padding:8px 12px;min-height:60px}
+.prexp p{margin:0}
+/* Keep long prompts and paths inside the phone screen */
+.cgrid{grid-template-columns:minmax(0,1fr)}
+@media (min-width:900px){.cgrid{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}}
+.tline{flex-wrap:wrap}
+.tline .pr{white-space:normal;word-break:break-all}
+.tline input{flex:1 1 160px}
+/* Git graphs keep their natural size instead of stretching to the column */
+.fig svg.gitg{width:auto;max-width:none}
+.still .fig svg.gitg{max-width:100%}
+/* Code boxes need the full width so their comments line up */
+.eqrow:has(.codebox){grid-template-columns:minmax(0,1fr)}

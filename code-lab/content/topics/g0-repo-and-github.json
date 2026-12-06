@@ -1,0 +1,194 @@
+{
+ "id": "g0-repo-and-github",
+ "module": "G0",
+ "title": "Repo, local and GitHub",
+ "level": "L1",
+ "prereqs": [
+  {
+   "id": "g0-commits",
+   "label": "Commits are save states"
+  }
+ ],
+ "predict": {
+  "q": "You commit on your laptop. Can someone looking at GitHub see the commit yet?",
+  "opts": [
+   "Yes, at once",
+   "No: it is only on your laptop until you push",
+   "Only after a day",
+   "Only if you email it"
+  ],
+  "a": 1,
+  "why": "A commit is local. Push is the separate step that sends your commits up to GitHub."
+ },
+ "interactive": {
+  "tool": "remote",
+  "goal": "Clone, commit, push, get refused, pull, and push again.",
+  "caption": "Fig. 1 · Two copies of one repository. Filled boxes are saves the other side does not have yet.",
+  "tasks": [
+   {
+    "text": "Clone the repository from GitHub to your computer.",
+    "check": {
+     "cloned": 1
+    }
+   },
+   {
+    "text": "Commit on your computer.",
+    "check": {
+     "committed": 1
+    }
+   },
+   {
+    "text": "Push it to GitHub.",
+    "check": {
+     "pushed": 1
+    }
+   },
+   {
+    "text": "Let Claude push a change from the cloud, then commit again yourself and try to push.",
+    "check": {
+     "rejected": 1
+    }
+   },
+   {
+    "text": "Pull to bring Claude's save down.",
+    "check": {
+     "pulled": 1
+    }
+   },
+   {
+    "text": "Push again. Both copies now match.",
+    "check": {
+     "pushed": 2
+    }
+   }
+  ]
+ },
+ "idea": [
+  "A repository (repo) is a project folder plus its whole history of commits. GitHub keeps one copy online; your computer can keep another.",
+  "Clone makes your copy, push sends your new commits up, and pull brings other people's commits down."
+ ],
+ "mechanism": {
+  "text": [
+   "Git is the program that makes commits. GitHub is a website that stores repositories and adds pages for reviewing and discussing them. Git works without GitHub; GitHub is built on git.",
+   "Every copy is complete: your clone has every commit, not just the latest files. That is why you can commit with no internet.",
+   "GitHub refuses a push if it has commits you do not. Pull first, so you never overwrite someone else's work by accident. Your labs repo works this way: Claude in the cloud and you can both change it."
+  ],
+  "equation": {
+   "code": "git clone https://github.com/bwstroup/labs\ngit commit -m \"...\"     (on your computer)\ngit push                 (send up)\ngit pull                 (bring down)",
+   "caption": "The four moves between your computer and GitHub."
+  },
+  "figure": {
+   "tool": "remote",
+   "caption": "c3 is committed on your computer but not pushed yet."
+  }
+ },
+ "try": {
+  "q": "Your public labs site is bwstroup.github.io/labs. When does a change show up there: after commit, after push, or after merge into main?",
+  "a": [
+   "After it reaches main on GitHub.",
+   "A commit on your computer is invisible to GitHub. A push to a side branch reaches GitHub but not the site. GitHub Pages publishes the main branch, so the site updates after the merge into main."
+  ]
+ },
+ "practice": {
+  "need": 3,
+  "bank": [
+   {
+    "q": "Which step copies a repository from GitHub to your computer for the first time?",
+    "opts": [
+     "push",
+     "pull",
+     "clone",
+     "commit"
+    ],
+    "a": 2,
+    "why": "Clone makes a full local copy, history and all."
+   },
+   {
+    "q": "Which sends your commits to GitHub?",
+    "opts": [
+     "push",
+     "pull",
+     "clone",
+     "merge"
+    ],
+    "a": 0,
+    "why": "Push sends up; pull brings down."
+   },
+   {
+    "q": "GitHub refuses your push. The most likely reason?",
+    "opts": [
+     "Wrong password",
+     "GitHub has commits you do not have yet: pull first",
+     "Your file is too small",
+     "You need a new branch"
+    ],
+    "a": 1,
+    "why": "Git will not let a push quietly drop someone else's commits."
+   },
+   {
+    "q": "Git and GitHub are…",
+    "opts": [
+     "The same thing",
+     "A program, and a website that hosts repositories",
+     "Two names for Python",
+     "Both websites"
+    ],
+    "a": 1,
+    "why": "Git runs on your computer. GitHub stores repos online and adds pull requests."
+   },
+   {
+    "q": "Can you commit without internet?",
+    "opts": [
+     "Yes",
+     "No"
+    ],
+    "a": 0,
+    "why": "Commits are local. Only push and pull need the network."
+   },
+   {
+    "q": "What is a repo?",
+    "opts": [
+     "A single file",
+     "A project folder plus its full commit history",
+     "A GitHub account",
+     "A backup drive"
+    ],
+    "a": 1,
+    "why": "Repository: the files and the .git history together."
+   }
+  ]
+ },
+ "mission": {
+  "heading": "Bench: on your own computer",
+  "pad": false,
+  "task": "Open github.com/bwstroup/labs and click the commits count (the clock icon with a number, near the top of the file list). Find your Sound Atlas commits from December 5 and read their messages.",
+  "solution": [
+   {
+    "t": "You will see 'Sound Atlas v2: Shorthand module v0.1 and standards pass' and 'Sound Atlas: artifact version of 2026-12-05, unchanged', plus a merge commit for pull request 6."
+   },
+   {
+    "t": "Each line is a commit: message, author and time. Click one to see exactly which lines changed."
+   }
+  ]
+ },
+ "threads": [
+  {
+   "id": "g0-pull-requests",
+   "label": "How a branch on GitHub asks to join main"
+  },
+  {
+   "id": "t1-git-at-work",
+   "label": "Git at work: clones, VPN and company GitHub"
+  }
+ ],
+ "reading": [
+  {
+   "cite": "GitHub Docs, \"About remote repositories\".",
+   "url": "https://docs.github.com/en/get-started/git-basics/about-remote-repositories"
+  },
+  {
+   "cite": "Scott Chacon and Ben Straub, Pro Git, 2nd edition, section 2.5, \"Working with Remotes\".",
+   "url": "https://git-scm.com/book/en/v2/Git-Basics-Working-with-Remotes"
+  }
+ ]
+}

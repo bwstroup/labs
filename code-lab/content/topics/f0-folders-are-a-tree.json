@@ -1,0 +1,248 @@
+{
+ "id": "f0-folders-are-a-tree",
+ "module": "F0",
+ "title": "Folders are a tree",
+ "level": "L1",
+ "prereqs": [
+  {
+   "id": "f0-what-is-a-file",
+   "label": "What a file is"
+  }
+ ],
+ "predict": {
+  "q": "You click Save in an app and do not look at the save box. Where does the file go?",
+  "opts": [
+   "Somewhere random",
+   "Wherever that app saved last time, or its default folder",
+   "Always the Desktop",
+   "Into the cloud"
+  ],
+  "a": 1,
+  "why": "Apps remember the last folder they used, or fall back to a default such as Documents or Downloads. Nothing is random: the file is in the tree, you just did not see which branch."
+ },
+ "interactive": {
+  "tool": "tree",
+  "goal": "Rescue the lost homework by climbing the tree.",
+  "caption": "Fig. 1 · A pretend Mac disk. Tap a folder to open it. Tap a file to see its full path.",
+  "fs": {
+   "Applications": {
+    "Calculator.app": "",
+    "Safari.app": ""
+   },
+   "System": {
+    "Library": {
+     "CoreServices": {}
+    }
+   },
+   "Users": {
+    "bryan": {
+     "Desktop": {
+      "screenshot.png": ""
+     },
+     "Documents": {
+      "taxes": {
+       "2025-return.pdf": ""
+      },
+      "resume.docx": "",
+      "notes.txt": "Buy milk. Call Mom. Learn git."
+     },
+     "Downloads": {
+      "homework1.cpp": "// Lost homework, 2001. int main() { return 0; }",
+      "setup.dmg": ""
+     },
+     "Music": {},
+     "Pictures": {
+      "beach.jpg": ""
+     }
+    }
+   }
+  },
+  "home": "/Users/bryan",
+  "notes": {
+   "/Users/bryan": "Your home folder. Everything that is yours lives under here.",
+   "/System": "The operating system itself. Look, do not touch.",
+   "/Applications": "Installed apps."
+  },
+  "tasks": [
+   {
+    "text": "Open Users, then open your home folder, bryan.",
+    "target": "/Users/bryan"
+   },
+   {
+    "text": "The C++ editor saved homework1.cpp where it last saved: the folder for things you downloaded. Find it.",
+    "target": "/Users/bryan/Downloads/homework1.cpp"
+   },
+   {
+    "text": "Now find your resume in Documents.",
+    "target": "/Users/bryan/Documents/resume.docx"
+   },
+   {
+    "text": "Find the 2025 tax return. It is one folder deeper.",
+    "target": "/Users/bryan/Documents/taxes/2025-return.pdf"
+   }
+  ]
+ },
+ "idea": [
+  "A disk is one big tree. There is one root at the top, folders branch out of it, and files hang at the ends.",
+  "Every file has exactly one place in the tree. Nothing is ever lost, only unvisited."
+ ],
+ "mechanism": {
+  "text": [
+   "A folder (also called a directory) is a file whose job is to list other files and folders. Folders inside folders make the branches.",
+   "The top of the tree is called the root. On a Mac it is written /. On Windows each drive has its own root, like C:\\.",
+   "Your own things live under your home folder: /Users/bryan on a Mac, C:\\Users\\bryan on Windows. The rest of the tree belongs to the system and to installed apps."
+  ],
+  "equation": {
+   "code": "/                 the root\n└─ Users\n   └─ bryan       your home folder\n      ├─ Documents\n      └─ Downloads\n         └─ homework1.cpp",
+   "caption": "Read down the branches from the root to reach any file."
+  },
+  "figure": {
+   "tool": "tree",
+   "fs": {
+    "Applications": {
+     "Calculator.app": "",
+     "Safari.app": ""
+    },
+    "System": {
+     "Library": {
+      "CoreServices": {}
+     }
+    },
+    "Users": {
+     "bryan": {
+      "Desktop": {
+       "screenshot.png": ""
+      },
+      "Documents": {
+       "taxes": {
+        "2025-return.pdf": ""
+       },
+       "resume.docx": "",
+       "notes.txt": "Buy milk. Call Mom. Learn git."
+      },
+      "Downloads": {
+       "homework1.cpp": "// Lost homework, 2001. int main() { return 0; }",
+       "setup.dmg": ""
+      },
+      "Music": {},
+      "Pictures": {
+       "beach.jpg": ""
+      }
+     }
+    }
+   },
+   "home": "/Users/bryan",
+   "highlight": [
+    "/Users/bryan/Downloads/homework1.cpp"
+   ],
+   "caption": "The lost homework was in Downloads all along."
+  }
+ },
+ "try": {
+  "q": "Your work laptop runs Windows. Where would the Downloads folder of a user called bryan be?",
+  "a": [
+   "C:\\Users\\bryan\\Downloads.",
+   "Same tree shape as the Mac: drive root, then Users, then your home folder, then Downloads. Windows uses a backslash between names instead of a slash."
+  ]
+ },
+ "practice": {
+  "need": 3,
+  "bank": [
+   {
+    "q": "What is the top of the folder tree called?",
+    "opts": [
+     "The home",
+     "The root",
+     "The desktop",
+     "The trunk"
+    ],
+    "a": 1,
+    "why": "The root is the one folder that everything else sits inside."
+   },
+   {
+    "q": "On a Mac, where does your own stuff live?",
+    "opts": [
+     "/System",
+     "/Applications",
+     "/Users/your-name",
+     "/Library"
+    ],
+    "a": 2,
+    "why": "Your home folder is /Users/your-name."
+   },
+   {
+    "q": "Another name for a folder is a…",
+    "opts": [
+     "Directory",
+     "Drive",
+     "Partition",
+     "Path"
+    ],
+    "a": 0,
+    "why": "Programmers and terminals say directory. It means the same thing."
+   },
+   {
+    "q": "Can the same file sit in two folders at once?",
+    "opts": [
+     "Yes, always",
+     "No: each file has one place (copies are separate files)",
+     "Only on Windows",
+     "Only pictures"
+    ],
+    "a": 1,
+    "why": "A copy is a second file. The original still has its one place."
+   },
+   {
+    "q": "On Windows, what separates folder names?",
+    "opts": [
+     "/",
+     "\\",
+     ":",
+     "."
+    ],
+    "a": 1,
+    "why": "Windows uses the backslash. Mac, Linux, the web and git use the forward slash."
+   },
+   {
+    "q": "An app saved a file and you did not watch where. Best first place to look?",
+    "opts": [
+     "The Trash",
+     "The app's last-used or default folder, often Documents or Downloads",
+     "System",
+     "Nowhere: it is gone"
+    ],
+    "a": 1,
+    "why": "Apps reuse the last folder. Your search tool (Spotlight or Windows search) also finds it by name."
+   }
+  ]
+ },
+ "mission": {
+  "heading": "Pencil mission",
+  "task": "Draw the tree of your own home folder from memory: the home folder at the top, then the folders inside it, and one or two files you know are there. Then open Finder or File Explorer and check.",
+  "solution": [
+   {
+    "t": "A typical Mac home folder holds Desktop, Documents, Downloads, Movies, Music and Pictures. Windows adds a few, like OneDrive if it is set up."
+   },
+   {
+    "t": "If your drawing missed a folder, that is a branch you have not visited. Now you know it is there."
+   }
+  ]
+ },
+ "threads": [
+  {
+   "id": "f0-paths",
+   "label": "Writing down the way to any file"
+  },
+  {
+   "id": "p1-files-in-python",
+   "label": "Python reading and writing files in this tree"
+  }
+ ],
+ "reading": [
+  {
+   "cite": "William Shotts, The Linux Command Line, 2nd edition (No Starch Press, 2019), chapter 2, \"Navigation\".",
+   "note": "Free online. The tree, the root and the home folder, explained gently.",
+   "url": "https://linuxcommand.org/tlcl.php"
+  }
+ ]
+}

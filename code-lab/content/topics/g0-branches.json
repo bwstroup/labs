@@ -1,0 +1,247 @@
+{
+ "id": "g0-branches",
+ "module": "G0",
+ "title": "Branches",
+ "level": "L1",
+ "prereqs": [
+  {
+   "id": "g0-commits",
+   "label": "Commits are save states"
+  }
+ ],
+ "predict": {
+  "q": "You make a branch called faster-ship, change the speed and commit. Then you switch back to main. What speed does main's file show?",
+  "opts": [
+   "The new speed",
+   "The old speed: main never saw the change",
+   "Both",
+   "The file is empty"
+  ],
+  "a": 1,
+  "why": "A branch is a separate line of commits. Its changes stay on it until you merge."
+ },
+ "interactive": {
+  "tool": "git",
+  "goal": "Grow a branch, save on it, and see that main is untouched.",
+  "caption": "Fig. 1 · main is the top line. A new branch starts a new line from where you stand.",
+  "file": "SPACE.82p",
+  "lines": [
+   ":ClrHome",
+   ":Disp \"SPACE RACE\"",
+   ":5→S",
+   ":0→P",
+   ":Disp \"GO!\""
+  ],
+  "firstMsg": "First version of the game",
+  "edits": [
+   {
+    "label": "Faster ship",
+    "line": 2,
+    "text": ":9→S",
+    "msg": "Make the ship faster"
+   },
+   {
+    "label": "Rename the game",
+    "line": 1,
+    "text": ":Disp \"STAR DASH\"",
+    "msg": "Rename the game"
+   },
+   {
+    "label": "Start with 10 points",
+    "line": 3,
+    "text": ":10→P",
+    "msg": "Start with 10 points"
+   }
+  ],
+  "allow": [
+   "edit",
+   "commit",
+   "branch",
+   "switch"
+  ],
+  "branchNames": [
+   "faster-ship",
+   "new-title"
+  ],
+  "tasks": [
+   {
+    "text": "Make a new branch: faster-ship.",
+    "check": {
+     "branched": true
+    }
+   },
+   {
+    "text": "On faster-ship, make the ship faster and commit.",
+    "check": {
+     "ahead": 1
+    }
+   },
+   {
+    "text": "Switch to main and look at line 3: still the old speed.",
+    "check": {
+     "on": "main"
+    }
+   },
+   {
+    "text": "From main, make a second branch, new-title, and commit a new name on it.",
+    "check": {
+     "ahead": 1,
+     "commits": 3,
+     "on": "new-title"
+    }
+   }
+  ]
+ },
+ "idea": [
+  "A branch is a named line of commits where you can try an idea without touching main.",
+  "main is the line everyone trusts. Side branches hold work in progress until it is ready to join."
+ ],
+ "mechanism": {
+  "text": [
+   "A branch is just a name tag pointing at a commit. When you commit on a branch, the tag moves forward to the new commit. Other branches stay where they were.",
+   "Switching branches swaps the files in your folder to match that branch's newest commit. That is why git asks you to commit or undo edits first.",
+   "In your labs repo, Claude made a branch called sound-atlas-shorthand for the Sound Atlas work, so the live site on main kept working while it was built."
+  ],
+  "equation": {
+   "code": "git switch -c faster-ship    make a branch and move onto it\ngit commit -m \"Faster ship\"\ngit switch main              back to main",
+   "caption": "Branch, work, and switch back. main is unchanged."
+  },
+  "figure": {
+   "tool": "git",
+   "file": "SPACE.82p",
+   "lines": [
+    ":ClrHome",
+    ":Disp \"SPACE RACE\"",
+    ":5→S",
+    ":0→P",
+    ":Disp \"GO!\""
+   ],
+   "edits": [
+    {
+     "label": "Faster ship",
+     "line": 2,
+     "text": ":9→S",
+     "msg": "Make the ship faster"
+    },
+    {
+     "label": "Rename the game",
+     "line": 1,
+     "text": ":Disp \"STAR DASH\"",
+     "msg": "Rename the game"
+    },
+    {
+     "label": "Start with 10 points",
+     "line": 3,
+     "text": ":10→P",
+     "msg": "Start with 10 points"
+    }
+   ],
+   "demo": [
+    "edit:2",
+    "commit:Start with 10 points",
+    "branch:faster-ship",
+    "edit:0",
+    "commit:Make the ship faster",
+    "go:main"
+   ],
+   "caption": "faster-ship branches off after c2. main still ends at c2.",
+   "alt": "A branch leaving main"
+  }
+ },
+ "try": {
+  "q": "Why not just make every change straight on main?",
+  "a": [
+   "main is what is published. In your labs repo, main is the live site your family opens.",
+   "A half-finished change on main is a broken app for everyone. On a branch, it breaks nothing until it is checked and merged."
+  ]
+ },
+ "practice": {
+  "need": 3,
+  "bank": [
+   {
+    "q": "What is a branch, underneath?",
+    "opts": [
+     "A full copy of the folder",
+     "A name tag that points at a commit",
+     "A GitHub account",
+     "A backup"
+    ],
+    "a": 1,
+    "why": "Branches are cheap: just a label that moves forward as you commit."
+   },
+   {
+    "q": "You commit on faster-ship. What happens to main?",
+    "opts": [
+     "It moves too",
+     "Nothing",
+     "It is deleted",
+     "It gets a copy"
+    ],
+    "a": 1,
+    "why": "Only the branch you are on moves."
+   },
+   {
+    "q": "Why does git ask you to commit before switching branches?",
+    "opts": [
+     "To slow you down",
+     "Switching replaces the files with the other branch's version, and unsaved edits would be in the way",
+     "It is a GitHub rule",
+     "To save space"
+    ],
+    "a": 1,
+    "why": "Your edits need a home first: commit them, or undo them."
+   },
+   {
+    "q": "Which branch is usually the published, trusted one?",
+    "opts": [
+     "main",
+     "test",
+     "draft",
+     "faster-ship"
+    ],
+    "a": 0,
+    "why": "By convention main is the line everything else joins. Older repos call it master."
+   },
+   {
+    "q": "Which branch did Sound Atlas v2 grow on before joining main?",
+    "opts": [
+     "sound-atlas-shorthand",
+     "main",
+     "code-lab",
+     "shorthand-v2"
+    ],
+    "a": 0,
+    "why": "It was merged in pull request 6."
+   }
+  ]
+ },
+ "mission": {
+  "heading": "Pencil mission",
+  "task": "Draw main as a straight line of circles. Draw two branches leaving it for two ideas you might try in the TI-82 game (for example a new enemy and a high-score table). Which would you merge first, and why?",
+  "solution": [
+   {
+    "t": "Each branch starts at the main commit it grew from. They do not touch each other."
+   },
+   {
+    "t": "Merge the one that is finished and tested first. The other can keep growing; it can pull in main's news later."
+   }
+  ]
+ },
+ "threads": [
+  {
+   "id": "g0-pull-requests",
+   "label": "Asking for a branch to join main"
+  },
+  {
+   "id": "g0-merge-and-conflicts",
+   "label": "When two branches change the same line"
+  }
+ ],
+ "reading": [
+  {
+   "cite": "Scott Chacon and Ben Straub, Pro Git, 2nd edition, section 3.1, \"Branches in a Nutshell\".",
+   "note": "Pictures of branch tags moving as you commit.",
+   "url": "https://git-scm.com/book/en/v2/Git-Branching-Branches-in-a-Nutshell"
+  }
+ ]
+}

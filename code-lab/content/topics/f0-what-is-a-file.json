@@ -1,0 +1,242 @@
+{
+ "id": "f0-what-is-a-file",
+ "module": "F0",
+ "title": "What a file is",
+ "level": "L1",
+ "prereqs": [],
+ "predict": {
+  "q": "You rename beach.jpg to beach.txt. What happens to the picture inside?",
+  "opts": [
+   "It turns into text",
+   "Nothing: the bytes are the same, but the computer now opens it with the wrong app",
+   "It is deleted",
+   "It gets smaller"
+  ],
+  "a": 1,
+  "why": "The name is a label on the outside. The bytes inside do not change. The ending (.jpg, .txt) only tells the computer which app to hand the file to, so now a text editor opens it and shows gibberish."
+ },
+ "interactive": {
+  "tool": "sorter",
+  "goal": "Sort every file to the app that opens it.",
+  "caption": "Fig. 1 · The ending after the last dot is the extension. It tells the computer which app to use.",
+  "prompt": "Which app opens this file?",
+  "bins": [
+   "Text editor",
+   "Image viewer",
+   "Python",
+   "Word",
+   "Excel",
+   "Web browser"
+  ],
+  "items": [
+   {
+    "name": "notes.txt",
+    "a": 0,
+    "why": ".txt is plain text: letters and nothing else. Any text editor opens it."
+   },
+   {
+    "name": "beach.jpg",
+    "a": 1,
+    "why": ".jpg is a compressed photo."
+   },
+   {
+    "name": "hello.py",
+    "a": 2,
+    "why": ".py is a Python program. It is also plain text, so a text editor can show it, but Python is what runs it."
+   },
+   {
+    "name": "resume.docx",
+    "a": 3,
+    "why": ".docx is a Word document: text plus layout, packed in a format Word understands."
+   },
+   {
+    "name": "budget.xlsx",
+    "a": 4,
+    "why": ".xlsx is an Excel workbook."
+   },
+   {
+    "name": "index.html",
+    "a": 5,
+    "why": ".html is a web page. Every app in your labs repository starts from a file called index.html."
+   },
+   {
+    "name": "README.md",
+    "a": 0,
+    "why": ".md is Markdown: plain text with a few marks like # for headings. GitHub shows it nicely, but it is still text."
+   },
+   {
+    "name": "screenshot.png",
+    "a": 1,
+    "why": ".png is an image that keeps sharp edges, good for screenshots."
+   },
+   {
+    "name": "data.csv",
+    "a": 4,
+    "why": ".csv means comma-separated values: a table written as plain text. Excel opens it as a sheet. A text editor shows the commas."
+   }
+  ],
+  "doneText": "Notice that three of these (txt, py, md, and even csv and html) are plain text underneath. Code is just text with an extension."
+ },
+ "idea": [
+  "A file is a named bundle of bytes kept on a disk. The name has two parts: what you call it, and an extension after the last dot.",
+  "The extension does not change what is inside. It is a label that tells the computer which app should open the bytes."
+ ],
+ "mechanism": {
+  "text": [
+   "Every file is stored as a long row of bytes: numbers from 0 to 255. A text file stores one number per letter (A is 65). A photo stores the colour of each dot.",
+   "The computer keeps a list that pairs extensions with apps. Double-click hello.py and it looks up .py, finds Python or your code editor, and hands the bytes over.",
+   "Windows and Mac often hide extensions. Turning them on is the first thing programmers do, so you always see the whole name."
+  ],
+  "equation": {
+   "code": "resume.docx\n└────┘ └──┘\n name   extension",
+   "caption": "Everything after the last dot is the extension. Here it says: open this with Word."
+  },
+  "figure": {
+   "tool": "sorter",
+   "caption": "The same idea as a table: extension on the left, app on top.",
+   "stillCount": 2,
+   "bins": [
+    "Text editor",
+    "Image viewer",
+    "Python"
+   ],
+   "items": [
+    {
+     "name": "notes.txt",
+     "a": 0
+    },
+    {
+     "name": "README.md",
+     "a": 0
+    },
+    {
+     "name": "beach.jpg",
+     "a": 1
+    },
+    {
+     "name": "screenshot.png",
+     "a": 1
+    },
+    {
+     "name": "hello.py",
+     "a": 2
+    },
+    {
+     "name": "game.py",
+     "a": 2
+    }
+   ]
+  }
+ },
+ "try": {
+  "q": "A file is called invoice.pdf.exe. Windows is set to hide extensions. What name do you see, and why is that dangerous?",
+  "a": [
+   "You see invoice.pdf. Only the last extension counts, and it is .exe, a program.",
+   "Opening it runs a program, not a PDF. This is a classic trick in scam emails, and the reason programmers turn extensions on."
+  ]
+ },
+ "practice": {
+  "need": 3,
+  "bank": [
+   {
+    "q": "Which part of photo.final.jpg is the extension?",
+    "opts": [
+     ".photo",
+     ".final",
+     ".jpg",
+     ".final.jpg"
+    ],
+    "a": 2,
+    "why": "Only the text after the last dot is the extension."
+   },
+   {
+    "q": "Which of these is plain text underneath?",
+    "opts": [
+     "beach.jpg",
+     "hello.py",
+     "budget.xlsx",
+     "song.mp3"
+    ],
+    "a": 1,
+    "why": "Python programs are plain text, so any text editor can open them."
+   },
+   {
+    "q": "You rename notes.txt to notes.py. What changed?",
+    "opts": [
+     "The letters inside",
+     "Which app opens it",
+     "Its size",
+     "Nothing at all"
+    ],
+    "a": 1,
+    "why": "The bytes stay the same; only the label telling the computer which app to use changed."
+   },
+   {
+    "q": "What does .csv hold?",
+    "opts": [
+     "A photo",
+     "A table written as plain text with commas",
+     "A program",
+     "A compressed folder"
+    ],
+    "a": 1,
+    "why": "Comma-separated values: rows on lines, columns split by commas."
+   },
+   {
+    "q": "Why do programmers turn on 'show file extensions'?",
+    "opts": [
+     "It looks nicer",
+     "So they always see the real file type",
+     "It makes files faster",
+     "Windows requires it for Python"
+    ],
+    "a": 1,
+    "why": "Hidden extensions hide what a file really is, which causes confusion and lets tricks like invoice.pdf.exe work."
+   },
+   {
+    "q": "The letter A stored in a text file is which number?",
+    "opts": [
+     "1",
+     "65",
+     "255",
+     "It is not stored as a number"
+    ],
+    "a": 1,
+    "why": "In ASCII and UTF-8, capital A is 65. Every letter is a number underneath."
+   }
+  ]
+ },
+ "mission": {
+  "heading": "Bench: on your own computer",
+  "pad": false,
+  "task": "Turn on file extensions. On a Mac: Finder, Settings, Advanced, tick 'Show all filename extensions'. On Windows 11: File Explorer, View, Show, File name extensions. Then open your Downloads folder and find three different extensions.",
+  "solution": [
+   {
+    "t": "Once extensions show, names like report become report.pdf and setup becomes setup.exe or setup.dmg."
+   },
+   {
+    "t": "Common ones in Downloads: .pdf (documents), .zip (a packed folder), .dmg or .exe (installers), .jpg or .png (pictures)."
+   },
+   {
+    "t": "Leave the setting on. Every later lesson assumes you can see the whole name."
+   }
+  ]
+ },
+ "threads": [
+  {
+   "id": "p1-hello-world",
+   "label": "A .py file you write and run yourself"
+  },
+  {
+   "id": "s1-what-is-encryption",
+   "label": "Bytes that only the right key can read"
+  }
+ ],
+ "reading": [
+  {
+   "cite": "Wikipedia, \"Filename extension\".",
+   "note": "Short history, and the list of common extensions.",
+   "url": "https://en.wikipedia.org/wiki/Filename_extension"
+  }
+ ]
+}
