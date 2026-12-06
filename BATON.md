@@ -35,6 +35,7 @@ Code copies Version and Date into each app with `python3 tools/sync_versions.py`
 | Launchers | `launcher` | free | v3 | 2026-12-02 |
 | Matter and Motion | `matter-and-motion` | free | v2 | 2026-12-05 |
 | Shared engine | `shared` | free | v1 | 2026-12-05 |
+| Sound Atlas | `sound-atlas` | free | v2 | 2026-12-05 |
 
 ## Where the starting versions came from (December 2, 2026)
 

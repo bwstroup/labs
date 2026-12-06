@@ -1,0 +1,91 @@
+{
+ "id": "sound-atlas/shorthand",
+ "version": "0.1",
+ "date": "2026-12-05",
+ "about": [
+  "A small command language for talking with Claude, co-written by Bryan and Claude. It saves tokens, not syllables: every command is plain text that Claude reads cheaply.",
+  "Borrowed ideas: a small core of words (Toki Pona), endings stacked in a fixed order (Finnish), word families built on one root (Arabic), and no exceptions (Esperanto)."
+ ],
+ "rules": [
+  "A step is a command, then its endings in this order: number, !, then . (rough draft).",
+  "@ points at a target and runs to the end of the step: fix@Sound Atlas.",
+  "/ chains steps in order: fix@SA/chk/pub.",
+  "When two readings are possible, the longer command wins: ?! means I'm confused, not urgent status."
+ ],
+ "targets": { "SA": "Sound Atlas", "CL": "Code Lab", "SH": "the shorthand" },
+ "groups": [
+  {
+   "id": "flow", "title": "Flow: what to do",
+   "entries": [
+    { "id": "sound-atlas/shorthand/go", "code": "go", "means": "Approved, start", "say": "Go ahead with {t}", "t": "it", "glyph": null },
+    { "id": "sound-atlas/shorthand/no", "code": "no", "means": "Stop, don't do that", "say": "Stop. Don't do {t}", "t": "that", "glyph": null },
+    { "id": "sound-atlas/shorthand/status", "code": "?", "means": "Status: where are we", "say": "What's the status of {t}?", "t": "the work", "glyph": null },
+    { "id": "sound-atlas/shorthand/next", "code": "next", "means": "What's the next step", "say": "What's the next step for {t}?", "t": "this", "glyph": null },
+    { "id": "sound-atlas/shorthand/plan", "code": "plan", "means": "Show the plan before acting", "say": "Show me the plan for {t} before acting", "t": "this", "glyph": null },
+    { "id": "sound-atlas/shorthand/do", "code": "do", "means": "Just do it, skip the plan", "say": "Just do {t}, no plan needed", "t": "it", "glyph": null },
+    { "id": "sound-atlas/shorthand/undo", "code": "undo", "means": "Put it back how it was", "say": "Undo {t} and put it back how it was", "t": "that", "glyph": null },
+    { "id": "sound-atlas/shorthand/fix", "code": "fix", "means": "Fix this", "say": "Fix {t}", "t": "this", "glyph": null },
+    { "id": "sound-atlas/shorthand/chk", "code": "chk", "means": "Test or double-check it", "say": "Test or double-check {t}", "t": "it", "glyph": null },
+    { "id": "sound-atlas/shorthand/pub", "code": "pub", "means": "Publish it", "say": "Publish {t}", "t": "it", "glyph": null },
+    { "id": "sound-atlas/shorthand/save", "code": "save", "means": "Remember this for later threads", "say": "Remember {t} for later threads", "t": "this", "glyph": null }
+   ]
+  },
+  {
+   "id": "explain", "title": "Explain family: one root, x",
+   "entries": [
+    { "id": "sound-atlas/shorthand/x", "code": "x", "means": "Explain", "say": "Explain {t}", "t": "this", "glyph": null },
+    { "id": "sound-atlas/shorthand/x-simpler", "code": "x-", "means": "Explain more simply", "say": "Explain {t} more simply", "t": "this", "glyph": null },
+    { "id": "sound-atlas/shorthand/x-deeper", "code": "x+", "means": "Go deeper", "say": "Go deeper on {t}", "t": "this", "glyph": null },
+    { "id": "sound-atlas/shorthand/x-why", "code": "x?", "means": "Why did you do that", "say": "Why did you do {t}?", "t": "that", "glyph": null },
+    { "id": "sound-atlas/shorthand/ex", "code": "ex", "means": "Show an example (ex3 = three)", "say": "Show me {n:an example|# examples} of {t}", "t": "this", "glyph": null },
+    { "id": "sound-atlas/shorthand/tl", "code": "tl", "means": "Shorter: the short version", "say": "Give me the short version of {t}", "t": "that", "glyph": null }
+   ]
+  },
+  {
+   "id": "choose", "title": "Choices and feedback",
+   "entries": [
+    { "id": "sound-atlas/shorthand/alt", "code": "alt", "means": "Give me options (alt3 = three)", "say": "Give me {n:some options|# options} for {t}", "t": "this", "glyph": null },
+    { "id": "sound-atlas/shorthand/rec", "code": "rec", "means": "What do you recommend", "say": "What do you recommend for {t}?", "t": "this", "glyph": null },
+    { "id": "sound-atlas/shorthand/plus", "code": "+", "means": "Yes, more like this", "say": "Yes, more like {t}", "t": "this", "glyph": null },
+    { "id": "sound-atlas/shorthand/minus", "code": "-", "means": "No, less like this", "say": "No, less like {t}", "t": "this", "glyph": null },
+    { "id": "sound-atlas/shorthand/confused", "code": "?!", "means": "I'm confused", "say": "I'm confused about {t}", "t": "this", "glyph": null }
+   ]
+  }
+ ],
+ "modifiers": [
+  { "id": "sound-atlas/shorthand/count", "code": "3", "means": "How many", "example": "alt3" },
+  { "id": "sound-atlas/shorthand/urgent", "code": "!", "means": "Urgent, now", "example": "fix!" },
+  { "id": "sound-atlas/shorthand/rough", "code": ".", "means": "A rough draft is fine", "example": "alt3." },
+  { "id": "sound-atlas/shorthand/target", "code": "@", "means": "The target", "example": "x-@cases" },
+  { "id": "sound-atlas/shorthand/chain", "code": "/", "means": "Then (next step)", "example": "fix/chk" }
+ ],
+ "examples": [
+  { "code": "fix@SA/chk/pub", "english": "Please fix Sound Atlas, test it, and then publish it." },
+  { "code": "x-@ergative", "english": "Can you explain the ergative more simply?" },
+  { "code": "alt3.@logo", "english": "Give me three rough options for the logo. Rough drafts are fine." },
+  { "code": "?", "english": "Where are we? What's the status?" },
+  { "code": "chk!/?", "english": "Please test it right now, then tell me the status." },
+  { "code": "save@keyboard swaps", "english": "Please remember the keyboard swaps we agreed on for later threads." }
+ ],
+ "setup": [
+  "Settings › General › Keyboard › Text Replacement, then + to add one.",
+  "Phrase: the full sentence you want. Shortcut: the shorthand, for example x- for \"Explain this more simply\".",
+  "You don't need this to use the shorthand: Claude reads it as typed. It only helps if you want the long form to appear."
+ ],
+ "later": "Coming later: our own alphabet and a custom keyboard. They will be a display layer: each command keeps its plain-text spelling underneath (the glyph slot in each entry), so Claude still reads it cheaply.",
+ "atlas": {
+  "card": { "name": "Shorthand", "tag": "SH", "nat": "fix@SA/chk/pub", "fam": "Constructed · ours · v0.1", "why": "Our token-saving command language. Tap to open its cheat sheet." },
+  "matrix": {
+   "Word order": "Command first, then @target",
+   "Word building": "Agglutinative: fixed-order endings",
+   "Tone": "No",
+   "Cases": "One marker: @ for the target",
+   "Gender / class": "None",
+   "Script": "Plain ASCII; own alphabet later",
+   "Signature sound": "None: typed, not spoken"
+  }
+ },
+ "credits": [
+  { "page": "shorthand", "text": "Shorthand v0.1 by Bryan and Claude, 2026-12-05. Design rules from the Language Showdown: Finnish endings, Arabic root families, Esperanto regularity and Toki Pona's small core." }
+ ]
+}

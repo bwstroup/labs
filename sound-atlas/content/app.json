@@ -1,0 +1,248 @@
+{
+ "title": "Sound Atlas",
+ "subtitle": "Seven languages, English as the control",
+ "modules": [
+  "shorthand"
+ ],
+ "languages": [
+  {
+   "id": "zh",
+   "tts": "zh",
+   "name": "Mandarin",
+   "nat": "普通话",
+   "fam": "Sino-Tibetan · Sinitic",
+   "why": "Tone, isolating grammar, a logographic script."
+  },
+  {
+   "id": "hi",
+   "tts": "hi",
+   "name": "Hindi",
+   "nat": "हिन्दी",
+   "fam": "Indo-European · Indo-Aryan",
+   "why": "English's distant cousin: verb last, retroflex and breathy sounds."
+  },
+  {
+   "id": "ar",
+   "tts": "ar",
+   "name": "Arabic",
+   "nat": "العربية",
+   "fam": "Afroasiatic · Semitic",
+   "why": "Root-and-pattern words, throat sounds, calligraphy."
+  },
+  {
+   "id": "fr",
+   "tts": "fr",
+   "name": "French",
+   "nat": "Français",
+   "fam": "Indo-European · Romance",
+   "why": "Nasal vowels, gender, spelling that keeps history."
+  },
+  {
+   "id": "zu",
+   "tts": null,
+   "name": "Zulu",
+   "nat": "isiZulu",
+   "fam": "Niger-Congo · Bantu",
+   "why": "Clicks, tone and about fifteen noun classes."
+  },
+  {
+   "id": "cs",
+   "tts": "cs",
+   "name": "Czech",
+   "nat": "Čeština",
+   "fam": "Indo-European · Slavic",
+   "why": "Seven cases, verb aspect, the ř sound."
+  },
+  {
+   "id": "fi",
+   "tts": "fi",
+   "name": "Finnish",
+   "nat": "Suomi",
+   "fam": "Uralic · Finnic",
+   "why": "A new family: vowel harmony, sound length, about fifteen cases."
+  },
+  {
+   "id": "en",
+   "tts": "en",
+   "name": "English",
+   "nat": "English",
+   "fam": "Indo-European · Germanic",
+   "why": "The control. Every comparison starts here.",
+   "ctl": true
+  }
+ ],
+ "order": [
+  "en",
+  "zh",
+  "hi",
+  "ar",
+  "fr",
+  "zu",
+  "cs",
+  "fi"
+ ],
+ "families": [
+  {
+   "name": "Niger-Congo",
+   "top6": true,
+   "examples": "Swahili, Yoruba, Igbo, Zulu",
+   "about": "More individual languages than any other family, spread across most of sub-Saharan Africa.",
+   "ours": [
+    "zu"
+   ]
+  },
+  {
+   "name": "Austronesian",
+   "top6": true,
+   "examples": "Malay, Tagalog, Malagasy, Hawaiian",
+   "about": "From Madagascar to Easter Island. The widest spread of any family before 1500.",
+   "ours": []
+  },
+  {
+   "name": "Trans-New Guinea",
+   "top6": true,
+   "examples": "Enga, Melpa",
+   "about": "Hundreds of languages on one island, many with a few thousand speakers.",
+   "ours": []
+  },
+  {
+   "name": "Sino-Tibetan",
+   "top6": true,
+   "examples": "Mandarin, Cantonese, Tibetan, Burmese",
+   "about": "Mostly tonal, mostly isolating. Second by number of speakers.",
+   "ours": [
+    "zh"
+   ]
+  },
+  {
+   "name": "Indo-European",
+   "top6": true,
+   "examples": "English, Hindi, Spanish, Russian, Persian",
+   "about": "First by number of speakers. Four of our eight languages come from here.",
+   "ours": [
+    "en",
+    "hi",
+    "fr",
+    "cs"
+   ]
+  },
+  {
+   "name": "Afroasiatic",
+   "top6": true,
+   "examples": "Arabic, Hebrew, Amharic, Hausa",
+   "about": "North Africa and the Middle East. Known for consonant roots.",
+   "ours": [
+    "ar"
+   ]
+  },
+  {
+   "name": "Uralic",
+   "top6": false,
+   "examples": "Finnish, Estonian, Hungarian, Sámi",
+   "about": "A small family inside Europe that is unrelated to its neighbors.",
+   "ours": [
+    "fi"
+   ]
+  },
+  {
+   "name": "Also worth knowing",
+   "top6": false,
+   "examples": "Dravidian (Tamil), Turkic, Japonic, Koreanic, Austroasiatic (Vietnamese), Tai-Kadai (Thai), Quechuan, Na-Dene (Navajo), isolates such as Basque",
+   "about": "Japanese is Japonic and lives in its own app.",
+   "ours": []
+  }
+ ],
+ "matrix": [
+  {
+   "feature": "Word order",
+   "values": {
+    "en": "SVO",
+    "zh": "SVO",
+    "hi": "SOV",
+    "ar": "VSO formal, SVO common",
+    "fr": "SVO",
+    "zu": "SVO",
+    "cs": "SVO, very free",
+    "fi": "SVO, flexible"
+   }
+  },
+  {
+   "feature": "Word building",
+   "values": {
+    "en": "Mostly analytic",
+    "zh": "Isolating",
+    "hi": "Fusional + postpositions",
+    "ar": "Root and pattern",
+    "fr": "Fusional",
+    "zu": "Agglutinative",
+    "cs": "Fusional",
+    "fi": "Agglutinative"
+   }
+  },
+  {
+   "feature": "Tone",
+   "values": {
+    "en": "No",
+    "zh": "Yes, 4 + neutral",
+    "hi": "No",
+    "ar": "No",
+    "fr": "No",
+    "zu": "Yes",
+    "cs": "No",
+    "fi": "No"
+   }
+  },
+  {
+   "feature": "Cases",
+   "values": {
+    "en": "Pronouns only",
+    "zh": "None",
+    "hi": "3 + postpositions",
+    "ar": "3 (formal)",
+    "fr": "Pronouns only",
+    "zu": "None (noun classes)",
+    "cs": "7",
+    "fi": "About 15"
+   }
+  },
+  {
+   "feature": "Gender / class",
+   "values": {
+    "en": "Pronouns only",
+    "zh": "None",
+    "hi": "2",
+    "ar": "2",
+    "fr": "2",
+    "zu": "About 15 classes",
+    "cs": "3 + animacy",
+    "fi": "None, even “he/she”"
+   }
+  },
+  {
+   "feature": "Script",
+   "values": {
+    "en": "Latin alphabet",
+    "zh": "Logographic",
+    "hi": "Devanagari abugida",
+    "ar": "Abjad, right to left",
+    "fr": "Latin + accents",
+    "zu": "Latin",
+    "cs": "Latin + háček",
+    "fi": "Latin + ä ö"
+   }
+  },
+  {
+   "feature": "Signature sound",
+   "values": {
+    "en": "θ ð  (think, this)",
+    "zh": "Tones, ʂ, y",
+    "hi": "ɖ ʈ, bʱ kʰ",
+    "ar": "ʕ ħ q, emphatics",
+    "fr": "ɑ̃ ɛ̃ ɔ̃, y, ʁ",
+    "zu": "ǀ ǃ ǁ clicks, ɬ",
+    "cs": "r̝ (ř), syllabic r",
+    "fi": "Length: tuli / tuuli"
+   }
+  }
+ ]
+}

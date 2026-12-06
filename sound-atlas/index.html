@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Sound Atlas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Charis+SIL:wght@400;700&display=swap">
+<style>
+/* Page frame for iPhone and iPad safe areas. The app's own look is in app.css.
+   Sound Atlas keeps its own field-notebook look until design/tokens.json arrives from the Lab Design Sheet. */
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0}
+img{max-width:100%}
+[hidden]:not([hidden=until-found i]){display:none!important}
+</style>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header>
+  <div class="bar">
+    <div class="seal" aria-hidden="true">ʘ</div>
+    <h1>Sound Atlas<small>Seven languages, English as the control</small></h1>
+    <button class="quizbtn" id="quiz" aria-pressed="false">Quiz</button>
+    <button class="quizbtn" id="about">About</button>
+  </div>
+  <nav class="chips" id="chips" aria-label="Sections"></nav>
+</header>
+
+<main>
+  <section class="page" id="p-atlas"><p class="lede">Loading…</p></section>
+  <section class="page" id="p-sounds" hidden></section>
+  <section class="page" id="p-units" hidden></section>
+  <section class="page" id="p-scripts" hidden></section>
+</main>
+
+<nav class="tabs" role="tablist" aria-label="Pages">
+  <button role="tab" data-p="atlas" aria-selected="true"><span class="t">ə</span><span class="s">Atlas</span></button>
+  <button role="tab" data-p="sounds" aria-selected="false"><span class="t">ʘ</span><span class="s">Sounds</span></button>
+  <button role="tab" data-p="units" aria-selected="false"><span class="t">§</span><span class="s">Units</span></button>
+  <button role="tab" data-p="scripts" aria-selected="false"><span class="t cjk">字</span><span class="s">Scripts</span></button>
+</nav>
+
+<div class="scrim" id="scrim" hidden></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" hidden></div>
+
+<script src="store.js"></script>
+<script src="app.js"></script>
+<!-- app-version: start -->
+<!-- Kept in step with BATON.md. To change it, change BATON.md and run tools/sync_versions.py. -->
+<script>window.APP_VERSION={"app": "Sound Atlas", "version": "v2", "date": "2026-12-05"};</script>
+<!-- app-version: end -->
+</body>
+</html>
