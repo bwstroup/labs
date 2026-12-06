@@ -33,10 +33,10 @@ Code copies Version and Date into each app with `python3 tools/sync_versions.py`
 | Vehicle Lot | `vehicle-lot` | free | v1 | 2026-11-21 |
 | Alphabet Zoo | `alphabet-zoo` | free | v1 | 2026-11-24 |
 | Launchers | `launcher` | free | v3 | 2026-12-02 |
-| Matter and Motion | `matter-and-motion` | free | v2 | 2026-12-05 |
-| Shared engine | `shared` | free | v2 | 2026-12-05 |
+| Matter and Motion | `matter-and-motion` | free | v3 | 2026-12-06 |
+| Shared engine | `shared/engine` | free | v3 | 2026-12-06 |
 | Sound Atlas | `sound-atlas` | free | v2 | 2026-12-05 |
-| Code Lab | `code-lab` | free | v3 | 2026-12-06 |
+| Code Lab | `code-lab` | free | v4 | 2026-12-06 |
 
 ## Where the starting versions came from (December 2, 2026)
 
@@ -48,6 +48,7 @@ These numbers start the stamps; they do not reset any work.
 - Launchers v2: this change added the version list to their Grown-ups sheet.
 - Word Lab v2, Launchers v3, Front page v1 (later that day): Word Lab moved from the top of the site into `word-lab/`, and a front page with Felix and Everett buttons took its place.
 
-## Waiting on Chat
+## Design sheet
 
-- `design/tokens.json`: Chat will send the Lab Design Sheet values. Until then the file does not exist; do not invent values.
+- `design/tokens.json`: Lab Design Sheet version 1, received from Chat on 2026-12-03 (with its `README.md`). Chat holds the master; replace both files when Chat sends a newer version.
+- First Lab to get the new look: **Money Lab** (Bryan's choice, 2026-12-03). Not started yet; Money Lab's baton is still free.

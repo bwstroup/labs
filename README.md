@@ -11,7 +11,7 @@ Every app below lives in this repository and is published at https://bwstroup.gi
 - **Version stamps.** Each app carries its version and date, kept in step with `BATON.md` by `python3 tools/sync_versions.py`. The launchers' Grown-ups sheet (press and hold the gear) lists every app's version. The higher number is the newer copy.
 - **Changelogs.** Each app folder has a `CHANGELOG.md`: one line per change with date, who (Code or Chat) and what changed.
 - **Who does what, change by change.** Design and quick visual changes start in chat. Multi-file work, assets, testing and publishing happen in Code. Every finished change ends up here.
-- **Design.** The Lab Design Sheet in chat is the design master. Its values will be copied to `design/tokens.json`. Until Chat sends them, that file does not exist.
+- **Design.** The Lab Design Sheet in chat is the design master. Its values are copied to `design/tokens.json` (version 1, December 3, 2026), with the sheet's text in `design/README.md`. Money Lab is the first Lab to get the new look.
 
 The full working rules for Claude Code are in `CLAUDE.md`.
 

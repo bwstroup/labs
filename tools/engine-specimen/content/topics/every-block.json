@@ -1,0 +1,169 @@
+{
+ "id": "every-block",
+ "module": "S1",
+ "title": "Every block on one card",
+ "level": "L1",
+ "prereqs": [
+  {
+   "id": "engine-specimen/S1/sparse",
+   "label": "The sparse card"
+  }
+ ],
+ "predict": {
+  "q": "A square's side doubles. What happens to its diagonal?",
+  "opts": [
+   "It doubles",
+   "It quadruples",
+   "It stays the same"
+  ],
+  "a": 0,
+  "why": "The diagonal is the side times the square root of 2, so it grows in step with the side."
+ },
+ "interactive": {
+  "tool": "graph",
+  "model": "plot",
+  "f": "a*x^2",
+  "fname": "y",
+  "params": [
+   {
+    "key": "a",
+    "label": "Steepness a",
+    "min": 0.2,
+    "max": 2,
+    "step": 0.1,
+    "value": 1,
+    "d": 1
+   }
+  ],
+  "x": [
+   -2,
+   2
+  ],
+  "y": [
+   -1,
+   8
+  ],
+  "xstep": 1,
+  "ystep": 2,
+  "at": 1,
+  "tangent": true,
+  "area": {
+   "from": 0
+  },
+  "tex": "y = {a:1}\\,x^2",
+  "goal": "Make the slope at the dot exactly 4.00.",
+  "caption": "Fig. 1 · Drag the dot along the curve, or move the slider. The green line touches the curve; the shading is the area from 0.",
+  "eqCaption": "The curve for the steepness you chose. The readout above gives the slope and the shaded area."
+ },
+ "figure": {
+  "src": "figures/square.svg",
+  "alt": "A square of side s with its diagonal d",
+  "caption": "Fig. 2 · A square and its diagonal.",
+  "credit": "Hand-built SVG for this specimen · Code"
+ },
+ "idea": [
+  "This card shows every block the engine has, one per screen.",
+  "On the iPad the model stays on the left while the other parts change on the right."
+ ],
+ "mechanism": {
+  "text": [
+   "Pythagoras on the two halves of the square gives the diagonal."
+  ],
+  "equations": [
+   {
+    "tex": "d^2 = s^2 + s^2 = 2s^2",
+    "caption": "The diagonal squared is the sum of the two sides squared."
+   },
+   {
+    "tex": "d = \\sqrt{2}\\,s",
+    "caption": "So the diagonal is the side times the square root of 2, about 1.414."
+   }
+  ]
+ },
+ "try": [
+  {
+   "q": "A square has side 3 cm. How long is its diagonal?",
+   "a": [
+    "About 4.24 cm: 3 times 1.414."
+   ]
+  },
+  {
+   "q": "A square's diagonal is 10 cm. How long is its side?",
+   "a": [
+    "About 7.07 cm: 10 divided by 1.414."
+   ]
+  }
+ ],
+ "practice": {
+  "need": 3,
+  "generator": "add-tenths"
+ },
+ "mission": {
+  "mode": "label",
+  "task": "Label the four points of the compass from memory, then check.",
+  "figure": {
+   "src": "figures/compass-blank.svg",
+   "alt": "A compass rose with four unlabelled points",
+   "aspect": 1.3333
+  },
+  "labels": [
+   {
+    "text": "North",
+    "x": 0.5,
+    "y": 0.1333
+   },
+   {
+    "text": "East",
+    "x": 0.775,
+    "y": 0.5
+   },
+   {
+    "text": "South",
+    "x": 0.5,
+    "y": 0.8667
+   },
+   {
+    "text": "West",
+    "x": 0.225,
+    "y": 0.5
+   }
+  ],
+  "answer": {
+   "src": "figures/compass-answer.svg",
+   "alt": "A compass rose with North, East, South and West labelled",
+   "caption": "The answer: North at the top, then East, South and West going clockwise.",
+   "credit": "Hand-built SVG for this specimen · Code"
+  }
+ },
+ "extend": {
+  "text": [
+   "The same rule works in three dimensions: a cube's long diagonal is the side times the square root of 3."
+  ],
+  "links": [
+   {
+    "id": "engine-specimen/S1/slider-model",
+    "label": "The picture model card"
+   }
+  ]
+ },
+ "threads": [
+  {
+   "id": "engine-specimen/S1/slider-model",
+   "label": "A card in this app"
+  },
+  {
+   "id": "matter-and-motion/M2/m2-derivative",
+   "label": "A card in another app"
+  },
+  {
+   "id": "life-lab/B3/diffusion-and-cell-size",
+   "label": "A card with no address yet"
+  }
+ ],
+ "reading": [
+  {
+   "cite": "Euclid, Elements, Book I, Proposition 47.",
+   "note": "The theorem behind the diagonal."
+  }
+ ]
+}

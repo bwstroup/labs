@@ -203,15 +203,33 @@
      "index.html": ""
     },
     "shared": {
-     "CHANGELOG.md": "",
      "README.md": "",
-     "VERSION": "",
-     "study": {
-      "engine.css": "",
-      "engine.js": "",
-      "graph.js": "",
-      "models.js": "",
-      "pad.js": ""
+     "content": {
+      "index.json": ""
+     },
+     "engine": {
+      "CHANGELOG.md": "",
+      "README.md": "",
+      "VERSION": "",
+      "v1": {
+       "engine.css": "",
+       "engine.js": "",
+       "graph.js": "",
+       "models.js": "",
+       "pad.js": "",
+       "tex.js": "",
+       "theme.css": "",
+       "tokens.css": ""
+      }
+     },
+     "vendor": {
+      "katex": {
+       "LICENSE": "",
+       "README.txt": "",
+       "fonts": {},
+       "katex.min.css": "",
+       "katex.min.js": ""
+      }
      }
     },
     "sound-atlas": {
@@ -284,8 +302,8 @@
    "/labs/CLAUDE.md": "Your rules for Claude in this repo. Claude reads it before any change.",
    "/labs/README.md": "The front page GitHub shows for the repo.",
    "/labs/index.html": "The front page of your site, with the Felix and Everett buttons.",
-   "/labs/shared": "Parts more than one app uses, kept once. Code Lab's cards are drawn by shared/study.",
-   "/labs/shared/study/engine.js": "The card engine: home, module and card screens for the study apps.",
+   "/labs/shared": "Parts more than one app uses, kept once. Code Lab's cards are drawn by shared/engine/v1.",
+   "/labs/shared/engine/v1/engine.js": "The card engine: home, module and card screens for the study apps.",
    "/labs/tools": "Small Python helpers Claude runs, such as the version stamper.",
    "/labs/code-lab": "This app.",
    "/labs/code-lab/tools.js": "The labs in this app: tree, terminal, git graph and the pull request you just took apart.",
@@ -309,7 +327,7 @@
    },
    {
     "text": "Find the shared card engine that draws this very page.",
-    "target": "/labs/shared/study/engine.js"
+    "target": "/labs/shared/engine/v1/engine.js"
    },
    {
     "text": "Find this card's own file: g0-tour.json in Code Lab's topics.",
@@ -590,10 +608,10 @@
   }
  },
  "try": {
-  "q": "Code Lab's index.html loads ../shared/study/engine.css. Starting from the code-lab folder, which file is that?",
+  "q": "Code Lab's index.html loads ../shared/engine/v1/engine.css. Starting from the code-lab folder, which file is that?",
   "a": [
    ".. climbs from code-lab to labs. Then shared, then study, then engine.css.",
-   "So it is labs/shared/study/engine.css: the same stylesheet Matter and Motion uses."
+   "So it is labs/shared/engine/v1/engine.css: the same stylesheet Matter and Motion uses."
   ]
  },
  "practice": {
@@ -605,7 +623,7 @@
      "labs/matter-and-motion/index.html",
      "labs/index.html",
      "labs/matter-and-motion/README.md",
-     "labs/shared/study/engine.js"
+     "labs/shared/engine/v1/engine.js"
     ],
     "a": 0,
     "why": "A folder address opens its index.html."

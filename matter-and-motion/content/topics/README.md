@@ -9,7 +9,7 @@ Parts, in the order they appear on screen:
 | `id`, `module`, `title` | Card id (module code, a dash, a short name), module code, title |
 | `level` | One of `L1`, `L2`, `L3`. One level per concept. |
 | `prereqs` | Soft-gate chips: `{id, label}`. They link, they never lock. |
-| `interactive` | A shared tool set up by data: `{tool: "graph", model, caption, eqCaption, ...model settings}`. Models live in `shared/study/models.js`. |
+| `interactive` | A shared tool set up by data: `{tool: "graph", model, caption, eqCaption, ...model settings}`. Models live in `shared/engine/v1/models.js`. |
 | `idea` | Exactly two lines. |
 | `mechanism` | `text` (short paragraphs), `equation` `{html, caption}`, `figure` (a still graph set up like `interactive`) shown beside the equation. |
 | `try` | `q` (question) and `a` (answer lines, behind a reveal). |
