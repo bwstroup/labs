@@ -17,7 +17,7 @@
      link-out modules, module notices, KaTeX equations, generated practice, label-the-diagram missions,
      figures with credit lines, a credits list, and progress saved under labs:<app>:engine-v1. */
 (function () {
-  const ENGINE = 'v1', RELEASE = '1.2.0';
+  const ENGINE = 'v1', RELEASE = '1.3.0';
   const APP = window.MM_APP;
   const HERE = (document.currentScript && document.currentScript.src) || location.href;
   let S = null;            // the app's settings.json (1.2.0), or null for older apps
@@ -430,6 +430,45 @@
     if (PLATE) { const pl = document.createElement('p'); pl.className = 'plate'; pl.innerHTML = `<b>${esc(PLATE[0])}</b><span>${esc(PLATE[1])}</span>`; view.appendChild(pl); }
   }
 
+  /* ---------- Back button after following a chip (1.3.0, settings "backButton": true) ----------
+     Tapping a chip to another card or module in this app remembers where you were.
+     A "Back to ..." button then sits at the top of every screen until you use it or go Home. */
+  const TRAIL_KEY = () => 'labs:' + ((S && S.app) || APP.store || 'app') + ':trail';
+  const trail = {
+    get() { try { return JSON.parse(sessionStorage.getItem(TRAIL_KEY()) || '[]'); } catch (e) { return []; } },
+    set(v) { try { sessionStorage.setItem(TRAIL_KEY(), JSON.stringify(v.slice(-10))); } catch (e) {} }
+  };
+  function hereName() {
+    const h = location.hash.replace(/^#\/?/, '').split('/');
+    if (h[0] === 'c' && CARDS[h[1]]) return CARDS[h[1]].title;
+    if (h[0] === 'm' && CFG.modules[h[1]]) return `${h[1]} · ${CFG.modules[h[1]].title}`;
+    if (h[0] === 'about') return 'About';
+    return 'Home';
+  }
+  view.addEventListener('click', e => {
+    if (!(S && S.backButton)) return;
+    const a = e.target.closest('a');
+    if (!a) return;
+    const href = a.getAttribute('href') || '';
+    if (a.classList.contains('backto')) { const tr = trail.get(); tr.pop(); trail.set(tr); return; }
+    if (a.classList.contains('chip') && href.startsWith('#/') && href !== location.hash) {
+      const tr = trail.get(); tr.push({ hash: location.hash || '#/', label: hereName() }); trail.set(tr);
+    }
+  }, true);
+  function backBar() {
+    if (!(S && S.backButton)) return;
+    const h = location.hash || '#/';
+    let tr = trail.get();
+    if (h === '#/' || h === '#') tr = [];                       // Home starts afresh
+    while (tr.length && tr[tr.length - 1].hash === h) tr.pop(); // came back another way
+    trail.set(tr);
+    if (!tr.length) return;
+    const top = tr[tr.length - 1], bar = document.createElement('nav');
+    bar.className = 'backbar';
+    bar.innerHTML = `<a class="btn backto" href="${esc(top.hash)}">Back to ${esc(top.label)}</a>`;
+    view.insertBefore(bar, view.firstChild);
+  }
+
   /* ---------- Router ---------- */
   function route() {
     const h = location.hash.replace(/^#\/?/, '').split('/');
@@ -438,6 +477,7 @@
     else if (h[0] === 'c') cardScreen(h[1], h[2]);
     else if (h[0] === 'about') about();
     else home();
+    backBar();
     frame();
     window.scrollTo(0, 0);
     const h1 = view.querySelector('h1'); if (h1) document.title = (h[0] ? h1.textContent + ' · ' : '') + CFG.title;
