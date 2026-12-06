@@ -48,6 +48,7 @@ These numbers start the stamps; they do not reset any work.
 - Launchers v2: this change added the version list to their Grown-ups sheet.
 - Word Lab v2, Launchers v3, Front page v1 (later that day): Word Lab moved from the top of the site into `word-lab/`, and a front page with Felix and Everett buttons took its place.
 
-## Waiting on Chat
+## Design sheet
 
-- `design/tokens.json`: Chat will send the Lab Design Sheet values. Until then the file does not exist; do not invent values.
+- `design/tokens.json`: Lab Design Sheet version 1, received from Chat on 2026-12-03 (with its `README.md`). Chat holds the master; replace both files when Chat sends a newer version.
+- First Lab to get the new look: **Money Lab** (Bryan's choice, 2026-12-03). Not started yet; Money Lab's baton is still free.
