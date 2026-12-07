@@ -17,6 +17,9 @@ h1,h2{line-height:1.2}
 
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border:1.5px solid var(--line);background:var(--card);text-decoration:none;font-weight:700}
 .btn.back::before{content:"\2039";font-size:1.4em;line-height:1;margin-right:6px}
+.backbar{margin:0 0 12px}
+.btn.backto{width:100%;justify-content:flex-start;border:2px solid var(--a1);color:var(--a1);background:var(--card);text-align:left}
+.btn.backto::before{content:"\2039";font-size:1.4em;line-height:1;margin-right:8px}
 .topbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 12px}
 .topbar .pos{color:var(--ink-2);font-size:16px}
 .topbar .pn{margin-left:auto;display:flex;gap:8px}

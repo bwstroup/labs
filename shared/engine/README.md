@@ -38,6 +38,7 @@ The engine behind the grown-up study apps: Matter and Motion, Code Lab, Life Lab
 | `look.ground` | Optional own ground colours: `{"mat": {"day": "#…", "dusk": "#…"}, "paper": {…}}` |
 | `scripts` | The app's own model and generator files, loaded before the cards draw |
 | `credits` | A JSON list `[{what, credit, license, url}]`, shown on the About screen |
+| `backButton` | `true`: after you tap a chip to another card or module, a "Back to …" button at the top of every screen returns you to where you were, until you use it or go Home (release 1.3.0) |
 | `config`, `topics` | Optional; default `content/app.json` and `content/topics/` |
 | `root` | Optional path from the app to the top of the site; default `../` |
 

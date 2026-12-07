@@ -31,5 +31,6 @@
  },
  "scripts": [
   "models.js"
- ]
+ ],
+ "backButton": true
 }
