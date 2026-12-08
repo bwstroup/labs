@@ -131,3 +131,9 @@ To add an app, add a row to `launcher/build_launchers.py`, run `python3 launcher
 Felix's money app, set in the town of Las Veritas with its own currency, the workle: the Mint, the Bank, the Market and Samir's Store, the Works, the Four Jars, Town Hall (Getting taxed), the Planner, the Clinic, Safe Money with Officer Marcus, a Wise or Unwise? deck in every zone, and Felix's Smoothie Stand with six plant-based recipes. No real money, no timers, no chance-based rewards. A grown-ups reset is under Grown-ups.
 
 Open it at https://bwstroup.github.io/labs/money-lab/
+
+# Relationships Lab
+
+Feelings and friendship with the Pod, five animal friends around the Lagoon: Echo the dolphin, Nana Tembo the elephant, Ollie the otter, Tuck the penguin and Moss the capybara. Station 1, Feelings (Nana), is open; the other four stations are drawn but closed. Two levels, chosen by the launcher link (`?kid=felix` or `?kid=everett`) or under Grown-ups (press and hold the gear). Everett: Find the face, How do you feel? and Breathe with Nana, with a recorded Kokoro voice (Bella). Felix: a Field Guide of 18 feelings and Feeling Detective (14 scenes). Rewards are mosaic tiles. Content is built by `make_content.py`; voice clips are made with `tools/record_voice.py` from `VOICE_LINES.txt`.
+
+Open it at https://bwstroup.github.io/labs/relationships-lab/
