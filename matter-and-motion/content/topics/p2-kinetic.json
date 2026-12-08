@@ -1,0 +1,95 @@
+{
+ "id": "p2-kinetic",
+ "module": "P2",
+ "title": "Temperature is molecular motion",
+ "level": "L3",
+ "prereqs": [
+  {
+   "id": "p1-newton",
+   "label": "Newton's laws"
+  }
+ ],
+ "interactive": {
+  "tool": "graph",
+  "model": "maxwell",
+  "gas": "N2",
+  "T": 300,
+  "caption": "Fig. 1 · How many molecules have each speed. Drag the peak to change the temperature.",
+  "eqCaption": "Typical speed from temperature and mass."
+ },
+ "idea": [
+  "The molecules of a gas move at a spread of speeds, and temperature sets the spread: hotter means faster.",
+  "Temperature measures the average motion energy per molecule. At the same temperature light molecules move fast and heavy ones slowly, so each carries the same energy on average."
+ ],
+ "mechanism": {
+  "text": [
+   "Add up the pushes of molecules bouncing off a wall and you get the pressure. Set that equal to the ideal gas law: the average motion energy per molecule is three halves of k T."
+  ],
+  "equation": {
+   "tex": "\\begin{gathered}\\tfrac12 m\\langle v^2\\rangle = \\tfrac32 k_B T\\\\ \\Rightarrow\\; v_{\\text{rms}} = \\sqrt{\\frac{3RT}{M}}\\end{gathered}",
+   "caption": "Average motion energy per molecule is set by temperature alone; dividing by the mass gives the typical speed."
+  },
+  "figure": {
+   "tool": "graph",
+   "model": "maxwell",
+   "gas": "He",
+   "T": 300,
+   "caption": "Helium at 300 K: 7 times lighter than nitrogen, about 2.6 times as fast.",
+   "alt": "A low, wide speed curve for helium beside the taller, narrower one for nitrogen"
+  }
+ },
+ "try": {
+  "q": "Nitrogen at 300 K has a root-mean-square speed of 517 m/s. What is it for helium at the same temperature, and for nitrogen at 1200 K?",
+  "a": [
+   "Speed goes as one over the square root of the molar mass. Helium (4 g/mol) is 7 times lighter than nitrogen (28 g/mol), so it is the square root of 7, about 2.65 times faster: about 1370 m/s.",
+   "Speed goes as the square root of the temperature. Four times hotter is twice as fast: about 1034 m/s."
+  ]
+ },
+ "mission": {
+  "task": "Derive the pressure of a gas from molecules bouncing off a wall: one molecule of mass m with sideways speed v in a box of length L. Then use the ideal gas law to show that the average motion energy of a molecule is three halves of k T.",
+  "solution": [
+   {
+    "eq": {
+     "tex": "\\begin{gathered}\\Delta p = 2 m v_x,\\quad \\Delta t = \\frac{2L}{v_x}\\\\ \\Rightarrow\\; F = \\frac{\\Delta p}{\\Delta t} = \\frac{m v_x^2}{L}\\end{gathered}",
+     "caption": "Each bounce reverses the sideways momentum, and the molecule comes back after one round trip."
+    }
+   },
+   {
+    "eq": {
+     "tex": "P = \\frac{N m \\langle v_x^2\\rangle}{V} = \\frac{N m \\langle v^2\\rangle}{3V}",
+     "caption": "Add up N molecules and divide by the wall's area. The three directions share the speed equally."
+    }
+   },
+   {
+    "eq": {
+     "tex": "\\begin{gathered}PV = N k_B T\\\\ \\Rightarrow\\; \\tfrac12 m \\langle v^2\\rangle = \\tfrac32 k_B T\\end{gathered}",
+     "caption": "Compare with the ideal gas law."
+    }
+   }
+  ]
+ },
+ "threads": [
+  {
+   "id": "c2-rates",
+   "label": "Collisions and reaction rates"
+  },
+  {
+   "id": "a1-atmospheres",
+   "label": "Why small planets lose their light gases"
+  }
+ ],
+ "reading": [
+  {
+   "cite": "Richard Feynman, The Feynman Lectures on Physics, Volume I, chapter 39: The Kinetic Theory of Gases.",
+   "url": "https://www.feynmanlectures.caltech.edu/I_39.html",
+   "note": "Free to read online."
+  }
+ ],
+ "extend": {
+  "text": [
+   "The curve is the Maxwell-Boltzmann distribution (Maxwell 1860, Boltzmann 1868). Its shape is a Boltzmann factor, e to the minus motion energy over k T, times the number of directions a velocity of a given speed can point, which grows as the speed squared.",
+   "Three speeds describe it. The most likely speed sits at the peak. The average is 13% higher. The root-mean-square speed, the one that sets the energy, is 22% higher.",
+   "The fast tail matters. Some helium in the high atmosphere reaches escape speed, which is why Earth keeps almost none."
+  ]
+ }
+}

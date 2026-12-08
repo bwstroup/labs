@@ -1,0 +1,101 @@
+{
+ "id": "p2-first-law",
+ "module": "P2",
+ "title": "The first law: heat, work and internal energy",
+ "level": "L3",
+ "prereqs": [
+  {
+   "id": "p2-pv-work",
+   "label": "Work and pressure"
+  },
+  {
+   "id": "p1-noether",
+   "label": "Conservation"
+  }
+ ],
+ "interactive": {
+  "tool": "graph",
+  "model": "first-law",
+  "Q": 1000,
+  "gas": "mono",
+  "way": "P",
+  "caption": "Fig. 1 · Heat one mole of gas at 300 K. The bars show where the heat goes, in joules.",
+  "eqCaption": "Energy kept: heat in minus work out."
+ },
+ "idea": [
+  "Heat and work are two ways of moving energy in or out of a gas. What the gas keeps is its internal energy.",
+  "With the piston free, part of the heat goes into lifting it, so the same heat warms the gas less."
+ ],
+ "mechanism": {
+  "text": [
+   "The first law is conservation of energy, with heat counted as energy. An ideal gas's internal energy depends on temperature alone. With the piston free, each mole also does work R per kelvin it warms."
+  ],
+  "equation": {
+   "tex": "\\begin{gathered}\\Delta U = Q - W\\\\ C_P = C_V + R\\end{gathered}",
+   "caption": "Energy kept is heat in minus work out; at constant pressure each mole needs R more heat per kelvin."
+  },
+  "figure": {
+   "tool": "graph",
+   "model": "first-law",
+   "Q": 1000,
+   "gas": "mono",
+   "way": "V",
+   "caption": "Piston locked: no work, so all 1000 J stays in and warms the gas by 80 K.",
+   "alt": "A cylinder with a locked piston; the heat bar and the kept bar are equal and the work bar is empty"
+  }
+ },
+ "try": {
+  "q": "1000 J of heat goes into one mole of argon with the piston free to rise. How much does it warm, how much work does it do, and how much energy does it keep?",
+  "a": [
+   "At constant pressure argon needs five halves R, 20.8 J per kelvin, so it warms by 1000 over 20.8, about 48 K.",
+   "The work is R times 48, about 400 J. The gas keeps three halves R times 48, about 600 J. Check: 400 plus 600 is 1000."
+  ]
+ },
+ "mission": {
+  "task": "Nitrogen molecules can spin as well as fly, so each holds five halves k T on average instead of three halves. Find nitrogen's heat capacities at constant volume and at constant pressure, and their ratio. Then draw the three bars for 1000 J with the piston free.",
+  "solution": [
+   {
+    "eq": {
+     "tex": "\\begin{gathered}C_V = \\tfrac52 R = 20.8\\ \\text{J/(mol K)}\\\\ C_P = C_V + R\\\\ = \\tfrac72 R = 29.1\\ \\text{J/(mol K)}\\end{gathered}",
+     "caption": "Each way a molecule can store energy adds one half R; constant pressure adds R for the work."
+    }
+   },
+   {
+    "eq": {
+     "tex": "\\gamma = \\frac{C_P}{C_V} = \\frac{7}{5} = 1.4",
+     "caption": "The ratio of the two heat capacities, which sets how fast the pressure falls when no heat gets in."
+    }
+   },
+   {
+    "t": "1000 J warms it by 1000 over 29.1, about 34.4 K. The work is R times 34.4, about 286 J; it keeps 20.8 times 34.4, about 714 J."
+   }
+  ]
+ },
+ "threads": [
+  {
+   "id": "p1-noether",
+   "label": "Conservation of energy"
+  },
+  {
+   "id": "c2-enthalpy",
+   "label": "Enthalpy: heat at constant pressure"
+  },
+  {
+   "id": "x3-joule",
+   "label": "Joule and the mechanical equivalent of heat"
+  }
+ ],
+ "reading": [
+  {
+   "cite": "Peter Atkins, Julio de Paula and James Keeler, Atkins' Physical Chemistry (Oxford University Press), the chapters on the first law.",
+   "note": "The chemist's version, with work counted on the system."
+  }
+ ],
+ "extend": {
+  "text": [
+   "Chemistry writes the same law as the change in U equals q plus w, with w the work done on the system. The two forms agree: work done on the gas is minus the work done by it.",
+   "Heat at constant pressure is the change in enthalpy, H = U + PV. Reactions in open vessels run at constant pressure, which is why chemists tabulate enthalpies.",
+   "The five halves for nitrogen is equipartition: each independent square term in the energy takes one half k T. Vibration would add more, but its energy steps are too large to reach at room temperature: an early sign of the quantum."
+  ]
+ }
+}
