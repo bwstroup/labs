@@ -1,0 +1,92 @@
+{
+ "id": "p2-entropy",
+ "module": "P2",
+ "title": "Entropy counts the ways",
+ "level": "L3",
+ "prereqs": [
+  {
+   "id": "p2-first-law",
+   "label": "The first law"
+  }
+ ],
+ "interactive": {
+  "tool": "graph",
+  "model": "einstein-solids",
+  "size": "M",
+  "share": 0.3,
+  "caption": "Fig. 1 · Blocks A (60% of the atoms) and B share energy in whole units. How likely is each split? Drag the dot.",
+  "eqCaption": "Entropy now, and each block's slope."
+ },
+ "idea": [
+  "Energy shared between two blocks settles into the split that can happen in the most ways, simply because there are overwhelmingly more of them.",
+  "Entropy is the log of that number of ways. Heat flows from hot to cold because that raises the total, and once the temperatures match it can rise no further."
+ ],
+ "mechanism": {
+  "text": [
+   "Handing out q units among N oscillators is like lining up q balls and N minus 1 dividers. Multiply A's count by B's for each split. The product peaks where each block holds energy in proportion to its size, and sharpens as the blocks grow."
+  ],
+  "equation": {
+   "tex": "\\begin{gathered}S = k_B \\ln \\Omega\\\\ \\frac{1}{T} = \\frac{\\partial S}{\\partial U}\\end{gathered}",
+   "caption": "Entropy is the log of the number of ways; one over temperature is how much the entropy grows per unit of energy added."
+  },
+  "figure": {
+   "tool": "graph",
+   "model": "einstein-solids",
+   "size": "L",
+   "share": 0.6,
+   "caption": "5000 oscillators: an even split is 24 million times less likely than 60 to 40.",
+   "alt": "A narrow spike at 60% beside the wide hump for 50 oscillators"
+  }
+ },
+ "try": {
+  "q": "Three oscillators share three units of energy. How many ways are there? And why do the two slopes in the equation box match only at the peak?",
+  "a": [
+   "Line up 3 balls and 2 dividers: 5 choose 3 is 10 ways.",
+   "The total peaks where moving one unit from B to A gains A as much entropy as B loses. Each slope is one over that block's temperature, so the peak is where the temperatures are equal."
+  ]
+ },
+ "mission": {
+  "task": "List the ten ways for three oscillators to share three units. Then use the definition of temperature to show that moving a little energy from B to A raises the total entropy when A is the colder block.",
+  "solution": [
+   {
+    "t": "Three units on one oscillator: 3 ways. Two on one and one on another: 6 ways. One each: 1 way. Total 10."
+   },
+   {
+    "eq": {
+     "tex": "\\begin{gathered}dS = \\frac{\\partial S_A}{\\partial U_A}\\,dU - \\frac{\\partial S_B}{\\partial U_B}\\,dU\\\\ = \\Big(\\frac{1}{T_A} - \\frac{1}{T_B}\\Big)dU\\end{gathered}",
+     "caption": "Move energy dU from B to A and add the two changes in entropy."
+    }
+   },
+   {
+    "t": "If A is colder, one over its temperature is the larger, so dS is positive and the move happens. It stops when the temperatures match."
+   }
+  ]
+ },
+ "threads": [
+  {
+   "id": "c2-equilibrium",
+   "label": "Free energy and equilibrium"
+  },
+  {
+   "id": "p4-quanta",
+   "label": "Energy in whole units: Planck and Einstein"
+  },
+  {
+   "id": "x3-boltzmann",
+   "label": "Boltzmann and the formula on his grave"
+  }
+ ],
+ "reading": [
+  {
+   "cite": "Daniel V. Schroeder, An Introduction to Thermal Physics (Addison-Wesley, 2000; reissued by Oxford University Press, 2021), chapters 2 and 3.",
+   "note": "Builds entropy and temperature from these two blocks, as here."
+  }
+ ],
+ "extend": {
+  "text": [
+   "The oscillators are Einstein's 1907 model of a solid: each atom vibrates, and its energy comes in equal steps. A real solid has around 10 to the 23 atoms, so its peak is far sharper than any on the slider.",
+   "The second law, that total entropy never falls, is not a separate force. It is counting: with numbers of ways like 10 to the 1163, the most likely split is the only one you will ever see.",
+   "This definition of temperature works where simpler ones fail. A block whose entropy barely grows when you add energy is hot: it gives energy away easily."
+  ]
+ }
+}

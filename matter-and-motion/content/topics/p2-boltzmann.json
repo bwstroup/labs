@@ -1,0 +1,97 @@
+{
+ "id": "p2-boltzmann",
+ "module": "P2",
+ "title": "The Boltzmann factor and reaction rates",
+ "level": "L3",
+ "prereqs": [
+  {
+   "id": "p2-entropy",
+   "label": "Entropy counts the ways"
+  }
+ ],
+ "interactive": {
+  "tool": "graph",
+  "model": "arrhenius",
+  "Ea": 50,
+  "T": 310,
+  "caption": "Fig. 1 · How much faster a reaction runs than at 298 K (25 degrees C). Drag the dot.",
+  "eqCaption": "Rate compared with the rate at 298 K."
+ },
+ "idea": [
+  "At temperature T, a state with extra energy E is occupied less often, by a factor of e to the minus E over k T.",
+  "A reaction needs molecules with at least the activation energy. That fraction is tiny and grows steeply with temperature, which is why rates are so sensitive to heat."
+ ],
+ "mechanism": {
+  "text": [
+   "Energy E for a small system comes from its surroundings at temperature T, whose number of ways falls by e to the minus E over k T. A rate follows the share of encounters with that much energy."
+  ],
+  "equation": {
+   "tex": "\\begin{gathered}\\frac{p_2}{p_1} = e^{-(E_2 - E_1)/k_BT}\\\\ k = A\\,e^{-E_a/RT}\\end{gathered}",
+   "caption": "Boltzmann's weighting of each state, and the Arrhenius rate law that follows from it."
+  },
+  "figure": {
+   "tool": "graph",
+   "model": "arrhenius",
+   "Ea": 100,
+   "T": 308,
+   "caption": "At 100 kJ/mol, 10 K warmer than 298 K runs 3.7 times as fast.",
+   "alt": "A steeply rising rate curve with the dot at 308 K"
+  }
+ },
+ "try": {
+  "q": "A reaction with an activation energy of 50 kJ/mol runs at 298 K. How much faster does it run at 308 K? What activation energy fits the old rule of thumb, twice as fast for every 10 K?",
+  "a": [
+   "50 000 over 8.314, times (1 over 298 minus 1 over 308), is 0.655; e to the 0.655 is 1.93 times as fast.",
+   "Set the ratio to 2: the activation energy is 8.314 times ln 2, divided by (1 over 298 minus 1 over 308), about 53 kJ/mol. The rule holds only near that value."
+  ]
+ },
+ "mission": {
+  "task": "Show that the ratio of two rates depends only on the activation energy and the two temperatures, because the factor A cancels. Then sketch ln k against 1 over T and explain how its slope gives the activation energy.",
+  "solution": [
+   {
+    "eq": {
+     "tex": "\\begin{gathered}\\frac{k_2}{k_1} = \\frac{A\\,e^{-E_a/RT_2}}{A\\,e^{-E_a/RT_1}}\\\\ = e^{-\\frac{E_a}{R}\\left(\\frac{1}{T_2} - \\frac{1}{T_1}\\right)}\\end{gathered}",
+     "caption": "The prefactor cancels; only the exponents are left."
+    }
+   },
+   {
+    "eq": {
+     "tex": "\\ln k = \\ln A - \\frac{E_a}{R}\\cdot\\frac{1}{T}",
+     "caption": "Taking logs gives a straight line in one over T, with slope minus the activation energy over R."
+    }
+   },
+   {
+    "t": "Sketch: a straight line falling to the right. A steeper line means a larger activation energy and a reaction more sensitive to temperature."
+   }
+  ]
+ },
+ "threads": [
+  {
+   "id": "c2-rates",
+   "label": "Reaction rates and catalysts"
+  },
+  {
+   "id": "e2-air-thins",
+   "label": "Air thins with height by a Boltzmann factor"
+  }
+ ],
+ "reading": [
+  {
+   "cite": "Richard Feynman, The Feynman Lectures on Physics, Volume I, chapter 40: The Principles of Statistical Mechanics.",
+   "url": "https://www.feynmanlectures.caltech.edu/I_40.html",
+   "note": "Free to read online."
+  },
+  {
+   "cite": "Richard Feynman, The Feynman Lectures on Physics, Volume I, chapter 42: Applications of Kinetic Theory.",
+   "url": "https://www.feynmanlectures.caltech.edu/I_42.html",
+   "note": "Free to read online."
+  }
+ ],
+ "extend": {
+  "text": [
+   "The factor is the entropy card's definition of temperature, applied once. Svante Arrhenius proposed the rate law in 1889 from measurements; the Boltzmann factor explains it. Transition-state theory (Eyring, and Evans and Polanyi, 1935) recasts the factor A in terms of the free energy of the activated complex.",
+   "Enzymes speed reactions by lowering the activation energy. Lowering it by 10 kJ/mol at 310 K speeds the reaction by e to the power 10 000 over (8.314 times 310), about 48 times.",
+   "The same factor thins the air with height. A molecule at height h has extra energy m g h, so near 15 degrees C the pressure falls by a factor of e for every 8.4 km of height."
+  ]
+ }
+}

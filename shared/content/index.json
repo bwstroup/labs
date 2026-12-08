@@ -298,6 +298,42 @@
    "title": "Oscillators and resonance",
    "level": "L2",
    "app": "Matter and Motion"
+  },
+  "matter-and-motion/P2/p2-boltzmann": {
+   "file": "matter-and-motion/content/topics/p2-boltzmann.json",
+   "title": "The Boltzmann factor and reaction rates",
+   "level": "L3",
+   "app": "Matter and Motion"
+  },
+  "matter-and-motion/P2/p2-engines": {
+   "file": "matter-and-motion/content/topics/p2-engines.json",
+   "title": "Heat engines and the Carnot limit",
+   "level": "L3",
+   "app": "Matter and Motion"
+  },
+  "matter-and-motion/P2/p2-entropy": {
+   "file": "matter-and-motion/content/topics/p2-entropy.json",
+   "title": "Entropy counts the ways",
+   "level": "L3",
+   "app": "Matter and Motion"
+  },
+  "matter-and-motion/P2/p2-first-law": {
+   "file": "matter-and-motion/content/topics/p2-first-law.json",
+   "title": "The first law: heat, work and internal energy",
+   "level": "L3",
+   "app": "Matter and Motion"
+  },
+  "matter-and-motion/P2/p2-kinetic": {
+   "file": "matter-and-motion/content/topics/p2-kinetic.json",
+   "title": "Temperature is molecular motion",
+   "level": "L3",
+   "app": "Matter and Motion"
+  },
+  "matter-and-motion/P2/p2-pv-work": {
+   "file": "matter-and-motion/content/topics/p2-pv-work.json",
+   "title": "Work is the area under the pressure curve",
+   "level": "L3",
+   "app": "Matter and Motion"
   }
  },
  "outside": {

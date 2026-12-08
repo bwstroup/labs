@@ -1,0 +1,89 @@
+{
+ "id": "p2-pv-work",
+ "module": "P2",
+ "title": "Work is the area under the pressure curve",
+ "level": "L3",
+ "prereqs": [
+  {
+   "id": "m2-integral",
+   "label": "Area under a curve"
+  }
+ ],
+ "interactive": {
+  "tool": "graph",
+  "model": "pv-work",
+  "way": "iso",
+  "V": 25,
+  "caption": "Fig. 1 · Pressure in kPa as one mole of gas expands from 10 L at 300 K. Drag the dot; the shaded area is the work.",
+  "eqCaption": "Work by the gas: area under the curve."
+ },
+ "idea": [
+  "A gas pushing a piston out does work: pressure times the change in volume, added up step by step as the pressure changes.",
+  "So the work is the area under the curve of pressure against volume, and the curve depends on the path. The same start and end can give very different work."
+ ],
+ "mechanism": {
+  "text": [
+   "Each small push of the piston does work P dV. As the pressure falls, add up the small steps: an integral. At one temperature the pressure falls as one over the volume; sealed from heat it falls faster, because the gas cools as it works."
+  ],
+  "equation": {
+   "tex": "W = \\int_{V_1}^{V_2} P\\,dV",
+   "caption": "Work done by the gas: the area under pressure against volume."
+  },
+  "figure": {
+   "tool": "graph",
+   "model": "pv-work",
+   "way": "bar",
+   "V": 20,
+   "caption": "Same pressure: a rectangle, 249.4 kPa times 10 L, or 2494 J.",
+   "alt": "A flat pressure line with the rectangle beneath it shaded from 10 L to 20 L"
+  }
+ },
+ "try": {
+  "q": "One mole at 300 K doubles its volume from 10 L to 20 L at the same temperature. How much work does it do? Which of the three ways gives the most work for the same expansion, and why?",
+  "a": [
+   "W = n R T ln 2 = 8.314 times 300 times 0.693, about 1729 J.",
+   "Same pressure gives the most, 2494 J: heat must flow in to hold the pressure up, and the gas ends hotter. No heat in gives the least: the gas pays for its work out of its own energy and cools."
+  ]
+ },
+ "mission": {
+  "task": "Integrate P = nRT/V from V1 to V2 to get the work at one temperature. Then sketch the three curves from the figure out to 20 L and shade the area between the same-temperature curve and the no-heat curve.",
+  "solution": [
+   {
+    "eq": {
+     "tex": "\\begin{gathered}W = \\int_{V_1}^{V_2} \\frac{nRT}{V}\\,dV\\\\ = nRT\\,\\big[\\ln V\\big]_{V_1}^{V_2}\\\\ = nRT\\ln\\frac{V_2}{V_1}\\end{gathered}",
+     "caption": "The temperature is fixed, so nRT comes outside; one over V integrates to the natural log."
+    }
+   },
+   {
+    "t": "Sketch: a flat line at 249 kPa; the same-temperature curve falling to about 125 kPa at 20 L; the no-heat curve falling faster, to about 79 kPa. The shaded strip between the two lower curves is the work the sealed gas loses by cooling."
+   }
+  ]
+ },
+ "threads": [
+  {
+   "id": "m2-integral",
+   "label": "Area under a curve"
+  },
+  {
+   "id": "c2-gibbs",
+   "label": "Free energy: the work a reaction can give"
+  },
+  {
+   "id": "e2-rising-air",
+   "label": "Why rising air cools"
+  }
+ ],
+ "reading": [
+  {
+   "cite": "Richard Feynman, The Feynman Lectures on Physics, Volume I, chapter 44: The Laws of Thermodynamics.",
+   "url": "https://www.feynmanlectures.caltech.edu/I_44.html",
+   "note": "Free to read online."
+  }
+ ],
+ "extend": {
+  "text": [
+   "Work depends on the path. That is why heat and work are not properties of a gas: there is no such thing as the work in a gas. Pressure, volume, temperature and internal energy are properties; the next card links them.",
+   "Here W is the work done by the gas. Many chemistry books count the work done on the system instead, which flips the sign. The physics is the same."
+  ]
+ }
+}

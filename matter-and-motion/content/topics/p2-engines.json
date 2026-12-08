@@ -1,0 +1,93 @@
+{
+ "id": "p2-engines",
+ "module": "P2",
+ "title": "Heat engines and the Carnot limit",
+ "level": "L3",
+ "prereqs": [
+  {
+   "id": "p2-entropy",
+   "label": "Entropy"
+  },
+  {
+   "id": "p2-first-law",
+   "label": "The first law"
+  }
+ ],
+ "interactive": {
+  "tool": "graph",
+  "model": "carnot",
+  "Th": 600,
+  "Tc": 300,
+  "caption": "Fig. 1 · The best possible engine: heat in along the top edge, heat out along the bottom. Drag either edge.",
+  "eqCaption": "Largest share of heat turned to work."
+ },
+ "idea": [
+  "An engine takes heat from something hot, turns part of it into work, and must throw the rest into something cold.",
+  "It must throw some away because heat carries entropy and work carries none: the entropy taken in has to leave as heat at the cold side."
+ ],
+ "mechanism": {
+  "text": [
+   "Heat Q taken in at temperature T brings entropy Q over T. After a cycle that entropy must leave as heat at the cold side. What is left over is the work."
+  ],
+  "equation": {
+   "tex": "\\begin{gathered}\\frac{Q_h}{T_h} = \\frac{Q_c}{T_c}\\\\ \\Rightarrow\\; \\eta_{\\max} = 1 - \\frac{T_c}{T_h}\\end{gathered}",
+   "caption": "Entropy in equals entropy out, which caps the share of the heat that becomes work."
+  },
+  "figure": {
+   "tool": "graph",
+   "model": "carnot",
+   "Th": 1200,
+   "Tc": 300,
+   "caption": "From 1200 K to 300 K, at most 75% of the heat becomes work.",
+   "alt": "A tall work rectangle above a short band of heat given to the cold side"
+  }
+ },
+ "try": {
+  "q": "A steam plant heats steam to 820 K and gives heat to a river at 300 K. What is the most it can turn into work? Real plants reach about 40%. Where does the gap come from?",
+  "a": [
+   "1 minus 300 over 820 is 0.634: at most about 63%.",
+   "Heat flowing across a temperature difference, friction and turbulence all create entropy. Every bit created must also leave as heat at the cold side, and that heat is work lost."
+  ]
+ },
+ "mission": {
+  "task": "Sketch the Carnot cycle on pressure against volume in four steps: expand at the hot temperature, expand with no heat in, compress at the cold temperature, compress with no heat in. Then show that a heat pump running the cycle backwards, from 280 K outside to 300 K inside, can deliver 15 J of heat for each joule of work.",
+  "solution": [
+   {
+    "t": "Sketch: two falling curves, one for each temperature, joined by two steeper curves with no heat in. The loop runs clockwise, and its area is the work."
+   },
+   {
+    "eq": {
+     "tex": "\\begin{gathered}\\text{COP} = \\frac{Q_h}{W} = \\frac{T_h}{T_h - T_c}\\\\ = \\frac{300}{300 - 280} = 15\\end{gathered}",
+     "caption": "Run backwards, the same entropy balance gives the heat delivered per unit of work."
+    }
+   },
+   {
+    "t": "Real heat pumps reach about 3 to 5, because of the same losses. That is still 3 to 5 joules of heat for each joule of electricity."
+   }
+  ]
+ },
+ "threads": [
+  {
+   "id": "x3-carnot",
+   "label": "Sadi Carnot and the motive power of fire"
+  },
+  {
+   "id": "c3-fuel-cells",
+   "label": "Fuel cells: work from chemistry without the Carnot limit"
+  }
+ ],
+ "reading": [
+  {
+   "cite": "Richard Feynman, The Feynman Lectures on Physics, Volume I, chapter 44: The Laws of Thermodynamics.",
+   "url": "https://www.feynmanlectures.caltech.edu/I_44.html",
+   "note": "Free to read online."
+  }
+ ],
+ "extend": {
+  "text": [
+   "Sadi Carnot found this limit in 1824, before anyone knew heat was a form of energy. His argument: if a better engine existed, run it against a reversed ideal engine and heat would flow from cold to hot by itself.",
+   "The cycle draws as a rectangle here because two of its steps hold the temperature fixed and two hold the entropy fixed. Any real cycle between the same temperatures draws as a smaller shape inside the same band.",
+   "The limit applies to engines that run on heat. A fuel cell or a muscle turns chemical energy into work directly, so its limit is set by free energy instead."
+  ]
+ }
+}
