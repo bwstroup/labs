@@ -17,7 +17,7 @@
      link-out modules, module notices, KaTeX equations, generated practice, label-the-diagram missions,
      figures with credit lines, a credits list, and progress saved under labs:<app>:engine-v1. */
 (function () {
-  const ENGINE = 'v1', RELEASE = '1.3.0';
+  const ENGINE = 'v1', RELEASE = '1.4.0';
   const APP = window.MM_APP;
   const HERE = (document.currentScript && document.currentScript.src) || location.href;
   let S = null;            // the app's settings.json (1.2.0), or null for older apps
@@ -49,6 +49,11 @@
 
   /* 1.2.0: settings, the app's own scripts, the look and the address book */
   const loadScript = src => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => no(new Error('could not load ' + src)); document.head.appendChild(s); });
+  /* 1.4.0: an app's own scripts load with its version stamp in the address (models.js?v=v6-2026-12-08), so a phone
+     never runs a script saved from an older version. The stamp comes from window.APP_VERSION, which sits below the
+     engine in index.html, so wait until the page has been read. Without a stamp the address is unchanged. */
+  const pageRead = () => document.readyState !== 'loading' ? Promise.resolve() : new Promise(ok => document.addEventListener('DOMContentLoaded', ok, { once: true }));
+  const stamped = src => { const v = window.APP_VERSION; return v && v.version ? src + (src.includes('?') ? '&' : '?') + 'v=' + encodeURIComponent(v.version + '-' + (v.date || '')) : src; };
   function applyLook() {
     const L = S.look || {}, st = document.documentElement.style;
     if (L.accent1) st.setProperty('--a1', `var(--t-${L.accent1})`);
@@ -80,7 +85,8 @@
       APP.config = S.config || 'content/app.json';
       APP.topics = S.topics || 'content/topics/';
       applyLook();
-      for (const src of S.scripts || []) await loadScript(src);
+      await pageRead();
+      for (const src of S.scripts || []) await loadScript(stamped(src));
     }
     try { INDEX = await (await fetch(new URL('../../content/index.json', HERE).href, { cache: 'no-cache' })).json(); } catch (e) { /* chips to other apps show as coming */ }
     const r = await fetch(APP.config, { cache: 'no-cache' });

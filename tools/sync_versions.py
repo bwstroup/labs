@@ -5,6 +5,8 @@ Run from anywhere: python3 tools/sync_versions.py
 Each app's index.html gets one stamp block (between the two app-version comments).
 The block sets window.APP_VERSION = {app, version, date}; an app shows it on its own Grown-ups screen once it has been wired in.
 The launchers' Grown-ups sheet lists every app's version from the same table.
+Apps on the shared engine also get ?v=... on their local scripts and style sheets (engine files: shared/engine/VERSION;
+the app's own files: its version and date), so phones fetch fresh files after every change.
 """
 import json, pathlib, re, runpy, sys
 
@@ -34,6 +36,25 @@ def stamp(path, info):
     return False
 
 
+ASSET_RE = re.compile(r'((?:src|href)=")(?!https?:|//|#|data:)([^"?]+\.(?:js|css))(?:\?v=[^"]*)?(")')
+ENGINE_RELEASE = (ROOT / "shared" / "engine" / "VERSION").read_text().strip()
+
+
+def stamp_assets(path, info):
+    """In an app on the shared engine, give every local script and style sheet a version in its address
+    (engine files: the engine release; the app's own files: the app's version and date), so a phone
+    fetches the new file after each change instead of running a saved older copy."""
+    text = path.read_text()
+    if "shared/engine/" not in text:
+        return False
+    own = f"{info['version']}-{info['date']}"
+    new = ASSET_RE.sub(lambda m: f"{m.group(1)}{m.group(2)}?v={ENGINE_RELEASE if 'shared/' in m.group(2) else own}{m.group(3)}", text)
+    if new != text:
+        path.write_text(new)
+        return True
+    return False
+
+
 rows = read_baton()
 for folder, info in rows.items():
     if folder == "launcher":
@@ -42,6 +63,8 @@ for folder, info in rows.items():
         continue  # the shared engine has no page; its release number is in shared/engine/VERSION
     page = ROOT / folder / "index.html"
     assert page.exists(), f"BATON.md lists {info['app']} but {page} is missing"
-    print(("stamped " if stamp(page, info) else "already up to date ") + f"{info['app']} {info['version']} {info['date']}")
+    changed = stamp(page, info)
+    changed = stamp_assets(page, info) or changed
+    print(("stamped " if changed else "already up to date ") + f"{info['app']} {info['version']} {info['date']}")
 
 runpy.run_path(str(ROOT / "launcher" / "build_launchers.py"), run_name="__main__")
