@@ -78,6 +78,48 @@
    "title": "Building a language",
    "about": "What words a language needs, from survival to art",
    "open": true
+  },
+  {
+   "n": 14,
+   "title": "How languages change",
+   "about": "Sound change, borrowing, where words come from",
+   "open": false
+  },
+  {
+   "n": 15,
+   "title": "Many ways to speak",
+   "about": "Dialects, registers, bilingualism, endangered languages",
+   "open": false
+  },
+  {
+   "n": 16,
+   "title": "First words",
+   "about": "How children learn language",
+   "open": false
+  },
+  {
+   "n": 17,
+   "title": "Language in the brain",
+   "about": "Processing, memory, aphasia",
+   "open": false
+  },
+  {
+   "n": 18,
+   "title": "Languages of the hands",
+   "about": "Sign languages and their grammar",
+   "open": false
+  },
+  {
+   "n": 19,
+   "title": "Between the lines",
+   "about": "Context, implication, conversation",
+   "open": false
+  },
+  {
+   "n": 20,
+   "title": "How machines read",
+   "about": "Tokens, and why our shorthand saves them",
+   "open": false
   }
  ],
  "strategies": [
