@@ -178,6 +178,14 @@
   {
    "id": "a0-why-4-is-4",
    "label": "The real audit trail"
+  },
+  {
+   "id": "engineering-lab/EE/ee1",
+   "label": "Electrons and current, in depth"
+  },
+  {
+   "id": "engineering-lab/EE/ee9",
+   "label": "The transistor switch, in depth"
   }
  ],
  "reading": [
