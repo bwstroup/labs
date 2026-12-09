@@ -16,3 +16,4 @@ Grown-up study app: seven languages compared one idea at a time, with English as
 ## Modules
 
 - `shorthand`: the token-saving command language for talking with Claude (v0.1). Its words live in `modules/shorthand/shorthand.json`; every command has an id like `sound-atlas/shorthand/fix` and an empty `glyph` slot for the later alphabet.
+- `toki-pona`: Sonja Lang's Toki Pona, all 137 essential words and the full grammar, with a reader, dictionary and quiz. Data in `modules/toki-pona/toki-pona.json`.

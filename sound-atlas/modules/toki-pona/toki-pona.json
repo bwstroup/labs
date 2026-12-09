@@ -1,0 +1,1266 @@
+{
+ "id": "sound-atlas/toki-pona",
+ "version": "1.0",
+ "about": [
+  "Toki Pona (good language) was created by the Canadian linguist Sonja Lang, first shared online in 2001. Its idea: say a lot with very little, and simplify thought along the way.",
+  "Its official book, Toki Pona: The Language of Good (2014, called pu), has 120 words plus 3 synonyms. Toki Pona Dictionary (2021, called ku) lists 137 essential words, built from how thousands of speakers actually use it. All of them are below."
+ ],
+ "sounds": {
+  "letters": "a e i o u · j k l m n p s t w",
+  "text": "14 letters. Vowels as in Spanish or Italian; j sounds like English y. Every word is lowercase, and stress falls on the first syllable.",
+  "rules": [
+   "A syllable is an optional consonant, a vowel and an optional n: a, ma, man.",
+   "Never ji, ti, wo or wu (they are hard to tell apart from other syllables).",
+   "No n before m or n, so no nm or nn inside a word.",
+   "Names get Toki Pona spellings and become capitalized modifiers: jan Pelin (Bryan the person), ma Mewika (America)."
+  ]
+ },
+ "grammar": [
+  {
+   "id": "basic",
+   "title": "1 · Subject li verb",
+   "text": "A sentence is a subject, li, then what it does or is. There is no word for is, so a description is a verb too.",
+   "examples": [
+    [
+     "soweli li moku.",
+     "The animal eats."
+    ],
+    [
+     "telo li pona.",
+     "Water is good."
+    ],
+    [
+     "mi moku.",
+     "I eat. (After mi or sina alone, li is dropped.)"
+    ],
+    [
+     "sina suli.",
+     "You are big."
+    ]
+   ]
+  },
+  {
+   "id": "object",
+   "title": "2 · e marks the object",
+   "text": "Put e before the thing the action is done to. Several objects each get their own e.",
+   "examples": [
+    [
+     "mi moku e kili.",
+     "I eat fruit."
+    ],
+    [
+     "jan li lukin e lipu e sitelen.",
+     "The person reads the book and the picture."
+    ]
+   ]
+  },
+  {
+   "id": "modifiers",
+   "title": "3 · Modifiers come after",
+   "text": "The main word comes first; each word after it narrows it down. This is how Toki Pona makes new words from old ones.",
+   "examples": [
+    [
+     "jan pona",
+     "good person: friend"
+    ],
+    [
+     "tomo tawa",
+     "moving building: car"
+    ],
+    [
+     "telo nasa",
+     "crazy water: alcohol"
+    ],
+    [
+     "jan pona mi",
+     "my friend"
+    ],
+    [
+     "toki pona",
+     "good language: Toki Pona"
+    ]
+   ]
+  },
+  {
+   "id": "pi",
+   "title": "4 · pi groups modifiers",
+   "text": "Modifiers normally each describe the main word. pi bundles the words after it into one modifier.",
+   "examples": [
+    [
+     "tomo telo nasa",
+     "a strange water building (tomo is telo and nasa)"
+    ],
+    [
+     "tomo pi telo nasa",
+     "a building of crazy water: a bar"
+    ],
+    [
+     "jan pi toki pona",
+     "a Toki Pona person: a speaker"
+    ]
+   ]
+  },
+  {
+   "id": "preverbs",
+   "title": "5 · Helper verbs",
+   "text": "A few verbs can sit before another verb, like English want to or can: wile (want to), ken (can), kama (come to, become), awen (keep on), sona (know how to), lukin (try to), open (start), pini (stop).",
+   "examples": [
+    [
+     "mi wile moku.",
+     "I want to eat."
+    ],
+    [
+     "sina ken toki pona.",
+     "You can speak Toki Pona."
+    ],
+    [
+     "mi kama sona.",
+     "I come to know: I learn."
+    ]
+   ]
+  },
+  {
+   "id": "prepositions",
+   "title": "6 · Prepositions",
+   "text": "Five words work like prepositions after the verb: lon (at, in), tawa (to, for), tan (from, because of), sama (like), kepeken (using).",
+   "examples": [
+    [
+     "mi lon tomo.",
+     "I am at home."
+    ],
+    [
+     "ona li tawa ma tomo.",
+     "She goes to the city."
+    ],
+    [
+     "mi pali kepeken ilo.",
+     "I work using a tool."
+    ]
+   ]
+  },
+  {
+   "id": "negation",
+   "title": "7 · No with ala",
+   "text": "Put ala after the word you deny.",
+   "examples": [
+    [
+     "mi moku ala.",
+     "I don't eat."
+    ],
+    [
+     "ni li pona ala.",
+     "This is not good."
+    ]
+   ]
+  },
+  {
+   "id": "questions",
+   "title": "8 · Questions",
+   "text": "Two ways. Repeat the verb with ala between (verb ala verb), and answer with the verb or with verb ala. Or put seme where the answer would go.",
+   "examples": [
+    [
+     "sina moku ala moku?",
+     "Are you eating? Answer: moku (yes) or moku ala (no)."
+    ],
+    [
+     "sina pilin seme?",
+     "How do you feel? (You feel what?)"
+    ],
+    [
+     "seme li pakala?",
+     "What broke?"
+    ],
+    [
+     "sina wile e kili anu pan?",
+     "Do you want fruit or bread?"
+    ]
+   ]
+  },
+  {
+   "id": "commands",
+   "title": "9 · Commands and calling",
+   "text": "o before a verb is a command. A name before o calls someone.",
+   "examples": [
+    [
+     "o lukin!",
+     "Look!"
+    ],
+    [
+     "jan Ana o, o kama!",
+     "Ana, come!"
+    ],
+    [
+     "o pona!",
+     "Be well! (a goodbye)"
+    ]
+   ]
+  },
+  {
+   "id": "la",
+   "title": "10 · la: context first",
+   "text": "Whatever comes before la is the setting: when, if or in what case. Toki Pona has no tenses, so la plus a time word does the job.",
+   "examples": [
+    [
+     "tenpo pini la mi lape.",
+     "In the past time, I sleep: I slept."
+    ],
+    [
+     "tenpo kama la mi tawa.",
+     "In the coming time, I go: I will go."
+    ],
+    [
+     "sina wile la mi pali.",
+     "If you want, I'll work."
+    ]
+   ]
+  },
+  {
+   "id": "numbers",
+   "title": "11 · Numbers",
+   "text": "The simple system: wan (1), tu (2), mute (many), ale (all). For bigger numbers, the long system from the book adds up word values: luka (5), mute (20), ale (100).",
+   "examples": [
+    [
+     "tu wan",
+     "2 + 1 = 3"
+    ],
+    [
+     "luka luka tu",
+     "5 + 5 + 2 = 12"
+    ],
+    [
+     "jan nanpa wan",
+     "person number one: the first person"
+    ]
+   ]
+  },
+  {
+   "id": "greetings",
+   "title": "12 · Everyday phrases",
+   "text": "A small kit for real conversations.",
+   "examples": [
+    [
+     "toki!",
+     "Hello! (literally: language!)"
+    ],
+    [
+     "mi pona.",
+     "I'm good."
+    ],
+    [
+     "pona!",
+     "Thanks! Good!"
+    ],
+    [
+     "o tawa pona.",
+     "Goodbye (to someone leaving): go well."
+    ],
+    [
+     "o awen pona.",
+     "Goodbye (to someone staying): stay well."
+    ],
+    [
+     "nimi mi li ...",
+     "My name is ..."
+    ],
+    [
+     "mi sona ala.",
+     "I don't know."
+    ],
+    [
+     "sina toki e toki pona anu seme?",
+     "Do you speak Toki Pona?"
+    ]
+   ]
+  }
+ ],
+ "writing": [
+  "Toki Pona is usually written in the Latin alphabet, but it also has its own scripts. sitelen pona, from the 2014 book, gives every word one picture: a circle for sike, a little house for tomo.",
+  "Names don't get pictures. They go inside a box called a cartouche, spelled with the pictures of words that start with each sound. That is the trick Kernel could borrow for names."
+ ],
+ "atlas": {
+  "card": {
+   "name": "Toki Pona",
+   "tag": "TP",
+   "nat": "toki pona",
+   "fam": "Constructed · Sonja Lang, 2001",
+   "why": "About 120 words for everything. The model for our shorthand's small core. Tap to learn it."
+  },
+  "matrix": {
+   "Word order": "SVO, with li and e marking roles",
+   "Word building": "Isolating: new ideas by stacking words",
+   "Tone": "No",
+   "Cases": "None (li and e mark roles)",
+   "Gender / class": "None",
+   "Script": "Latin; also sitelen pona pictures",
+   "Signature sound": "14 letters, no ji ti wo wu"
+  }
+ },
+ "credits": [
+  {
+   "page": "toki-pona",
+   "text": "Toki Pona was created by Sonja Lang. Word lists follow Toki Pona: The Language of Good (2014) and Toki Pona Dictionary (2021); glosses and lessons written for Sound Atlas.",
+   "url": "https://tokipona.org/"
+  }
+ ],
+ "words": [
+  {
+   "word": "a",
+   "group": "Grammar words",
+   "set": "pu",
+   "gloss": "ah! oh! emotion or emphasis",
+   "id": "sound-atlas/toki-pona/a"
+  },
+  {
+   "word": "akesi",
+   "group": "Animals and food",
+   "set": "pu",
+   "gloss": "reptile, amphibian",
+   "id": "sound-atlas/toki-pona/akesi"
+  },
+  {
+   "word": "ala",
+   "group": "Numbers and amounts",
+   "set": "pu",
+   "gloss": "no, not, none; zero",
+   "id": "sound-atlas/toki-pona/ala"
+  },
+  {
+   "word": "alasa",
+   "group": "Actions",
+   "set": "pu",
+   "gloss": "to hunt, gather; to search, try",
+   "id": "sound-atlas/toki-pona/alasa"
+  },
+  {
+   "word": "ale",
+   "group": "Numbers and amounts",
+   "set": "pu",
+   "gloss": "all, everything, universe; 100 in the long system (also spelled ali)",
+   "id": "sound-atlas/toki-pona/ale"
+  },
+  {
+   "word": "anpa",
+   "group": "Nature and places",
+   "set": "pu",
+   "gloss": "down, below; humble; to defeat",
+   "id": "sound-atlas/toki-pona/anpa"
+  },
+  {
+   "word": "ante",
+   "group": "Qualities",
+   "set": "pu",
+   "gloss": "different, changed; to change",
+   "id": "sound-atlas/toki-pona/ante"
+  },
+  {
+   "word": "anu",
+   "group": "Grammar words",
+   "set": "pu",
+   "gloss": "or",
+   "id": "sound-atlas/toki-pona/anu"
+  },
+  {
+   "word": "awen",
+   "group": "Actions",
+   "set": "pu",
+   "gloss": "to stay, wait, keep; to keep doing (before a verb)",
+   "id": "sound-atlas/toki-pona/awen"
+  },
+  {
+   "word": "e",
+   "group": "Grammar words",
+   "set": "pu",
+   "gloss": "marks the direct object: what the action is done to",
+   "id": "sound-atlas/toki-pona/e"
+  },
+  {
+   "word": "en",
+   "group": "Grammar words",
+   "set": "pu",
+   "gloss": "and, joining subjects only",
+   "id": "sound-atlas/toki-pona/en"
+  },
+  {
+   "word": "epiku",
+   "group": "Qualities",
+   "set": "ku",
+   "gloss": "epic, awesome (slang)",
+   "id": "sound-atlas/toki-pona/epiku"
+  },
+  {
+   "word": "esun",
+   "group": "Things and tools",
+   "set": "pu",
+   "gloss": "market, shop, trade",
+   "id": "sound-atlas/toki-pona/esun"
+  },
+  {
+   "word": "ijo",
+   "group": "Things and tools",
+   "set": "pu",
+   "gloss": "thing, something, object",
+   "id": "sound-atlas/toki-pona/ijo"
+  },
+  {
+   "word": "ike",
+   "group": "Qualities",
+   "set": "pu",
+   "gloss": "bad, complex, wrong",
+   "id": "sound-atlas/toki-pona/ike"
+  },
+  {
+   "word": "ilo",
+   "group": "Things and tools",
+   "set": "pu",
+   "gloss": "tool, machine, device",
+   "id": "sound-atlas/toki-pona/ilo"
+  },
+  {
+   "word": "insa",
+   "group": "Body",
+   "set": "pu",
+   "gloss": "inside, center, stomach",
+   "id": "sound-atlas/toki-pona/insa"
+  },
+  {
+   "word": "jaki",
+   "group": "Qualities",
+   "set": "pu",
+   "gloss": "dirty, gross, toxic",
+   "id": "sound-atlas/toki-pona/jaki"
+  },
+  {
+   "word": "jan",
+   "group": "People and pronouns",
+   "set": "pu",
+   "gloss": "person, people, someone",
+   "id": "sound-atlas/toki-pona/jan"
+  },
+  {
+   "word": "jasima",
+   "group": "Qualities",
+   "set": "ku",
+   "gloss": "mirror, reflection; opposite",
+   "id": "sound-atlas/toki-pona/jasima"
+  },
+  {
+   "word": "jelo",
+   "group": "Colors",
+   "set": "pu",
+   "gloss": "yellow",
+   "id": "sound-atlas/toki-pona/jelo"
+  },
+  {
+   "word": "jo",
+   "group": "Actions",
+   "set": "pu",
+   "gloss": "to have, hold, carry",
+   "id": "sound-atlas/toki-pona/jo"
+  },
+  {
+   "word": "kala",
+   "group": "Animals and food",
+   "set": "pu",
+   "gloss": "fish, sea creature",
+   "id": "sound-atlas/toki-pona/kala"
+  },
+  {
+   "word": "kalama",
+   "group": "Actions",
+   "set": "pu",
+   "gloss": "sound, noise; to make a sound, play music",
+   "id": "sound-atlas/toki-pona/kalama"
+  },
+  {
+   "word": "kama",
+   "group": "Actions",
+   "set": "pu",
+   "gloss": "to come, arrive; to become (before a verb)",
+   "id": "sound-atlas/toki-pona/kama"
+  },
+  {
+   "word": "kasi",
+   "group": "Nature and places",
+   "set": "pu",
+   "gloss": "plant, leaf, herb",
+   "id": "sound-atlas/toki-pona/kasi"
+  },
+  {
+   "word": "ken",
+   "group": "Actions",
+   "set": "pu",
+   "gloss": "can, may, possible; chance",
+   "id": "sound-atlas/toki-pona/ken"
+  },
+  {
+   "word": "kepeken",
+   "group": "Actions",
+   "set": "pu",
+   "gloss": "using, with (a tool)",
+   "id": "sound-atlas/toki-pona/kepeken"
+  },
+  {
+   "word": "kijetesantakalu",
+   "group": "Animals and food",
+   "set": "ku",
+   "gloss": "raccoon and its relatives (a joke word)",
+   "id": "sound-atlas/toki-pona/kijetesantakalu"
+  },
+  {
+   "word": "kili",
+   "group": "Animals and food",
+   "set": "pu",
+   "gloss": "fruit, vegetable",
+   "id": "sound-atlas/toki-pona/kili"
+  },
+  {
+   "word": "kin",
+   "group": "Grammar words",
+   "set": "syn",
+   "gloss": "too, also, indeed (later split from a)",
+   "id": "sound-atlas/toki-pona/kin"
+  },
+  {
+   "word": "kipisi",
+   "group": "Qualities",
+   "set": "ku",
+   "gloss": "to cut, split, divide",
+   "id": "sound-atlas/toki-pona/kipisi"
+  },
+  {
+   "word": "kiwen",
+   "group": "Nature and places",
+   "set": "pu",
+   "gloss": "stone, metal, hard thing",
+   "id": "sound-atlas/toki-pona/kiwen"
+  },
+  {
+   "word": "ko",
+   "group": "Nature and places",
+   "set": "pu",
+   "gloss": "clay, paste, powder, goo",
+   "id": "sound-atlas/toki-pona/ko"
+  },
+  {
+   "word": "kokosila",
+   "group": "Actions",
+   "set": "ku",
+   "gloss": "to speak another language where Toki Pona would fit (borrowed from Esperanto slang)",
+   "id": "sound-atlas/toki-pona/kokosila"
+  },
+  {
+   "word": "kon",
+   "group": "Nature and places",
+   "set": "pu",
+   "gloss": "air, breath, spirit, essence",
+   "id": "sound-atlas/toki-pona/kon"
+  },
+  {
+   "word": "ku",
+   "group": "Things and tools",
+   "set": "ku",
+   "gloss": "the Toki Pona Dictionary (2021); as in that book",
+   "id": "sound-atlas/toki-pona/ku"
+  },
+  {
+   "word": "kule",
+   "group": "Colors",
+   "set": "pu",
+   "gloss": "color; colorful",
+   "id": "sound-atlas/toki-pona/kule"
+  },
+  {
+   "word": "kulupu",
+   "group": "People and pronouns",
+   "set": "pu",
+   "gloss": "group, community, society",
+   "id": "sound-atlas/toki-pona/kulupu"
+  },
+  {
+   "word": "kute",
+   "group": "Body",
+   "set": "pu",
+   "gloss": "ear; to hear, listen, obey",
+   "id": "sound-atlas/toki-pona/kute"
+  },
+  {
+   "word": "la",
+   "group": "Grammar words",
+   "set": "pu",
+   "gloss": "sets context: the part before la is the when, if or where of the sentence",
+   "id": "sound-atlas/toki-pona/la"
+  },
+  {
+   "word": "lanpan",
+   "group": "Actions",
+   "set": "ku",
+   "gloss": "to take, grab, steal",
+   "id": "sound-atlas/toki-pona/lanpan"
+  },
+  {
+   "word": "lape",
+   "group": "Actions",
+   "set": "pu",
+   "gloss": "sleep, rest",
+   "id": "sound-atlas/toki-pona/lape"
+  },
+  {
+   "word": "laso",
+   "group": "Colors",
+   "set": "pu",
+   "gloss": "blue or green (one word covers both)",
+   "id": "sound-atlas/toki-pona/laso"
+  },
+  {
+   "word": "lawa",
+   "group": "Body",
+   "set": "pu",
+   "gloss": "head, mind; to lead or control",
+   "id": "sound-atlas/toki-pona/lawa"
+  },
+  {
+   "word": "leko",
+   "group": "Things and tools",
+   "set": "ku",
+   "gloss": "block, square, stairs",
+   "id": "sound-atlas/toki-pona/leko"
+  },
+  {
+   "word": "len",
+   "group": "Things and tools",
+   "set": "pu",
+   "gloss": "cloth, clothing; privacy",
+   "id": "sound-atlas/toki-pona/len"
+  },
+  {
+   "word": "lete",
+   "group": "Nature and places",
+   "set": "pu",
+   "gloss": "cold, raw",
+   "id": "sound-atlas/toki-pona/lete"
+  },
+  {
+   "word": "li",
+   "group": "Grammar words",
+   "set": "pu",
+   "gloss": "marks the predicate: separates who from what they do or are (dropped after mi or sina alone)",
+   "id": "sound-atlas/toki-pona/li"
+  },
+  {
+   "word": "lili",
+   "group": "Qualities",
+   "set": "pu",
+   "gloss": "small, young, a little",
+   "id": "sound-atlas/toki-pona/lili"
+  },
+  {
+   "word": "linja",
+   "group": "Things and tools",
+   "set": "pu",
+   "gloss": "long flexible thing: string, rope, hair",
+   "id": "sound-atlas/toki-pona/linja"
+  },
+  {
+   "word": "lipu",
+   "group": "Things and tools",
+   "set": "pu",
+   "gloss": "flat thing, paper, book, page, website",
+   "id": "sound-atlas/toki-pona/lipu"
+  },
+  {
+   "word": "loje",
+   "group": "Colors",
+   "set": "pu",
+   "gloss": "red",
+   "id": "sound-atlas/toki-pona/loje"
+  },
+  {
+   "word": "lon",
+   "group": "Qualities",
+   "set": "pu",
+   "gloss": "in, at, on; to exist, be real, be true",
+   "id": "sound-atlas/toki-pona/lon"
+  },
+  {
+   "word": "luka",
+   "group": "Body",
+   "set": "pu",
+   "gloss": "hand, arm; five",
+   "id": "sound-atlas/toki-pona/luka"
+  },
+  {
+   "word": "lukin",
+   "group": "Body",
+   "set": "pu",
+   "gloss": "eye; to see, look, read; to try (before a verb)",
+   "id": "sound-atlas/toki-pona/lukin"
+  },
+  {
+   "word": "lupa",
+   "group": "Nature and places",
+   "set": "pu",
+   "gloss": "hole, door, window",
+   "id": "sound-atlas/toki-pona/lupa"
+  },
+  {
+   "word": "ma",
+   "group": "Nature and places",
+   "set": "pu",
+   "gloss": "land, earth, country, outdoors",
+   "id": "sound-atlas/toki-pona/ma"
+  },
+  {
+   "word": "mama",
+   "group": "People and pronouns",
+   "set": "pu",
+   "gloss": "parent, ancestor, creator, caretaker",
+   "id": "sound-atlas/toki-pona/mama"
+  },
+  {
+   "word": "mani",
+   "group": "Things and tools",
+   "set": "pu",
+   "gloss": "money; large farm animal",
+   "id": "sound-atlas/toki-pona/mani"
+  },
+  {
+   "word": "meli",
+   "group": "People and pronouns",
+   "set": "pu",
+   "gloss": "woman, female",
+   "id": "sound-atlas/toki-pona/meli"
+  },
+  {
+   "word": "meso",
+   "group": "Qualities",
+   "set": "ku",
+   "gloss": "middle, average, so-so",
+   "id": "sound-atlas/toki-pona/meso"
+  },
+  {
+   "word": "mi",
+   "group": "People and pronouns",
+   "set": "pu",
+   "gloss": "I, me, we; my, our",
+   "id": "sound-atlas/toki-pona/mi"
+  },
+  {
+   "word": "mije",
+   "group": "People and pronouns",
+   "set": "pu",
+   "gloss": "man, male",
+   "id": "sound-atlas/toki-pona/mije"
+  },
+  {
+   "word": "misikeke",
+   "group": "Things and tools",
+   "set": "ku",
+   "gloss": "medicine; to heal",
+   "id": "sound-atlas/toki-pona/misikeke"
+  },
+  {
+   "word": "moku",
+   "group": "Animals and food",
+   "set": "pu",
+   "gloss": "food; to eat or drink",
+   "id": "sound-atlas/toki-pona/moku"
+  },
+  {
+   "word": "moli",
+   "group": "Actions",
+   "set": "pu",
+   "gloss": "death; dead; to kill",
+   "id": "sound-atlas/toki-pona/moli"
+  },
+  {
+   "word": "monsi",
+   "group": "Body",
+   "set": "pu",
+   "gloss": "back, rear, behind",
+   "id": "sound-atlas/toki-pona/monsi"
+  },
+  {
+   "word": "monsuta",
+   "group": "Qualities",
+   "set": "ku",
+   "gloss": "fear, monster; scary",
+   "id": "sound-atlas/toki-pona/monsuta"
+  },
+  {
+   "word": "mu",
+   "group": "Grammar words",
+   "set": "pu",
+   "gloss": "any animal noise",
+   "id": "sound-atlas/toki-pona/mu"
+  },
+  {
+   "word": "mun",
+   "group": "Nature and places",
+   "set": "pu",
+   "gloss": "moon, star, night-sky object",
+   "id": "sound-atlas/toki-pona/mun"
+  },
+  {
+   "word": "musi",
+   "group": "Actions",
+   "set": "pu",
+   "gloss": "fun, game, art; to play",
+   "id": "sound-atlas/toki-pona/musi"
+  },
+  {
+   "word": "mute",
+   "group": "Qualities",
+   "set": "pu",
+   "gloss": "many, very, much; three or more",
+   "id": "sound-atlas/toki-pona/mute"
+  },
+  {
+   "word": "n",
+   "group": "Grammar words",
+   "set": "ku",
+   "gloss": "um, hmm: thinking aloud",
+   "id": "sound-atlas/toki-pona/n"
+  },
+  {
+   "word": "namako",
+   "group": "Qualities",
+   "set": "syn",
+   "gloss": "extra, spice; to add flavor (later split from sin)",
+   "id": "sound-atlas/toki-pona/namako"
+  },
+  {
+   "word": "nanpa",
+   "group": "Numbers and amounts",
+   "set": "pu",
+   "gloss": "number; -th (nanpa wan, first)",
+   "id": "sound-atlas/toki-pona/nanpa"
+  },
+  {
+   "word": "nasa",
+   "group": "Qualities",
+   "set": "pu",
+   "gloss": "strange, silly, crazy, drunk",
+   "id": "sound-atlas/toki-pona/nasa"
+  },
+  {
+   "word": "nasin",
+   "group": "Nature and places",
+   "set": "pu",
+   "gloss": "road, path, way, method, custom",
+   "id": "sound-atlas/toki-pona/nasin"
+  },
+  {
+   "word": "nena",
+   "group": "Body",
+   "set": "pu",
+   "gloss": "bump, hill, nose, button",
+   "id": "sound-atlas/toki-pona/nena"
+  },
+  {
+   "word": "ni",
+   "group": "Numbers and amounts",
+   "set": "pu",
+   "gloss": "this, that",
+   "id": "sound-atlas/toki-pona/ni"
+  },
+  {
+   "word": "nimi",
+   "group": "Things and tools",
+   "set": "pu",
+   "gloss": "word, name",
+   "id": "sound-atlas/toki-pona/nimi"
+  },
+  {
+   "word": "noka",
+   "group": "Body",
+   "set": "pu",
+   "gloss": "foot, leg, bottom part",
+   "id": "sound-atlas/toki-pona/noka"
+  },
+  {
+   "word": "o",
+   "group": "Grammar words",
+   "set": "pu",
+   "gloss": "commands and calling: o moku! eat! jan Ana o, Ana!",
+   "id": "sound-atlas/toki-pona/o"
+  },
+  {
+   "word": "oko",
+   "group": "Body",
+   "set": "syn",
+   "gloss": "eye (some speakers keep it apart from lukin)",
+   "id": "sound-atlas/toki-pona/oko"
+  },
+  {
+   "word": "olin",
+   "group": "Actions",
+   "set": "pu",
+   "gloss": "love, respect; to love",
+   "id": "sound-atlas/toki-pona/olin"
+  },
+  {
+   "word": "ona",
+   "group": "People and pronouns",
+   "set": "pu",
+   "gloss": "he, she, they, it; theirs",
+   "id": "sound-atlas/toki-pona/ona"
+  },
+  {
+   "word": "open",
+   "group": "Actions",
+   "set": "pu",
+   "gloss": "to open, start, turn on",
+   "id": "sound-atlas/toki-pona/open"
+  },
+  {
+   "word": "pakala",
+   "group": "Qualities",
+   "set": "pu",
+   "gloss": "broken, damaged; to break; damn!",
+   "id": "sound-atlas/toki-pona/pakala"
+  },
+  {
+   "word": "pali",
+   "group": "Actions",
+   "set": "pu",
+   "gloss": "work, activity; to do, make",
+   "id": "sound-atlas/toki-pona/pali"
+  },
+  {
+   "word": "palisa",
+   "group": "Things and tools",
+   "set": "pu",
+   "gloss": "long hard thing: stick, rod",
+   "id": "sound-atlas/toki-pona/palisa"
+  },
+  {
+   "word": "pan",
+   "group": "Animals and food",
+   "set": "pu",
+   "gloss": "grain, bread, rice",
+   "id": "sound-atlas/toki-pona/pan"
+  },
+  {
+   "word": "pana",
+   "group": "Actions",
+   "set": "pu",
+   "gloss": "to give, send, release",
+   "id": "sound-atlas/toki-pona/pana"
+  },
+  {
+   "word": "pi",
+   "group": "Grammar words",
+   "set": "pu",
+   "gloss": "of: groups the words after it into one modifier (tomo pi telo nasa, house of crazy water: a bar)",
+   "id": "sound-atlas/toki-pona/pi"
+  },
+  {
+   "word": "pilin",
+   "group": "Actions",
+   "set": "pu",
+   "gloss": "feeling, heart, touch; to feel, think",
+   "id": "sound-atlas/toki-pona/pilin"
+  },
+  {
+   "word": "pimeja",
+   "group": "Colors",
+   "set": "pu",
+   "gloss": "black, dark; shadow",
+   "id": "sound-atlas/toki-pona/pimeja"
+  },
+  {
+   "word": "pini",
+   "group": "Actions",
+   "set": "pu",
+   "gloss": "to finish, close, end; past",
+   "id": "sound-atlas/toki-pona/pini"
+  },
+  {
+   "word": "pipi",
+   "group": "Animals and food",
+   "set": "pu",
+   "gloss": "insect, bug",
+   "id": "sound-atlas/toki-pona/pipi"
+  },
+  {
+   "word": "poka",
+   "group": "Nature and places",
+   "set": "pu",
+   "gloss": "side, nearby; next to",
+   "id": "sound-atlas/toki-pona/poka"
+  },
+  {
+   "word": "poki",
+   "group": "Things and tools",
+   "set": "pu",
+   "gloss": "container: box, cup, bowl",
+   "id": "sound-atlas/toki-pona/poki"
+  },
+  {
+   "word": "pona",
+   "group": "Qualities",
+   "set": "pu",
+   "gloss": "good, simple, fixed; to fix",
+   "id": "sound-atlas/toki-pona/pona"
+  },
+  {
+   "word": "pu",
+   "group": "Things and tools",
+   "set": "pu",
+   "gloss": "the official Toki Pona book (2014); as in that book",
+   "id": "sound-atlas/toki-pona/pu"
+  },
+  {
+   "word": "sama",
+   "group": "Qualities",
+   "set": "pu",
+   "gloss": "same, similar; like, as; sibling",
+   "id": "sound-atlas/toki-pona/sama"
+  },
+  {
+   "word": "seli",
+   "group": "Nature and places",
+   "set": "pu",
+   "gloss": "fire, heat, warmth; to cook",
+   "id": "sound-atlas/toki-pona/seli"
+  },
+  {
+   "word": "selo",
+   "group": "Body",
+   "set": "pu",
+   "gloss": "skin, shell, outer layer, boundary",
+   "id": "sound-atlas/toki-pona/selo"
+  },
+  {
+   "word": "seme",
+   "group": "Grammar words",
+   "set": "pu",
+   "gloss": "what? which? Put it where the answer goes",
+   "id": "sound-atlas/toki-pona/seme"
+  },
+  {
+   "word": "sewi",
+   "group": "Nature and places",
+   "set": "pu",
+   "gloss": "up, above, sky, divine",
+   "id": "sound-atlas/toki-pona/sewi"
+  },
+  {
+   "word": "sijelo",
+   "group": "Body",
+   "set": "pu",
+   "gloss": "body, physical state",
+   "id": "sound-atlas/toki-pona/sijelo"
+  },
+  {
+   "word": "sike",
+   "group": "Things and tools",
+   "set": "pu",
+   "gloss": "circle, ball, cycle; year (with tenpo)",
+   "id": "sound-atlas/toki-pona/sike"
+  },
+  {
+   "word": "sin",
+   "group": "Qualities",
+   "set": "pu",
+   "gloss": "new, fresh, again, extra",
+   "id": "sound-atlas/toki-pona/sin"
+  },
+  {
+   "word": "sina",
+   "group": "People and pronouns",
+   "set": "pu",
+   "gloss": "you; your",
+   "id": "sound-atlas/toki-pona/sina"
+  },
+  {
+   "word": "sinpin",
+   "group": "Body",
+   "set": "pu",
+   "gloss": "face, front, wall",
+   "id": "sound-atlas/toki-pona/sinpin"
+  },
+  {
+   "word": "sitelen",
+   "group": "Things and tools",
+   "set": "pu",
+   "gloss": "picture, symbol, writing; to draw or write",
+   "id": "sound-atlas/toki-pona/sitelen"
+  },
+  {
+   "word": "soko",
+   "group": "Animals and food",
+   "set": "ku",
+   "gloss": "mushroom, fungus",
+   "id": "sound-atlas/toki-pona/soko"
+  },
+  {
+   "word": "sona",
+   "group": "Actions",
+   "set": "pu",
+   "gloss": "knowledge; to know; to know how to (before a verb)",
+   "id": "sound-atlas/toki-pona/sona"
+  },
+  {
+   "word": "soweli",
+   "group": "Animals and food",
+   "set": "pu",
+   "gloss": "land mammal, animal",
+   "id": "sound-atlas/toki-pona/soweli"
+  },
+  {
+   "word": "suli",
+   "group": "Qualities",
+   "set": "pu",
+   "gloss": "big, important, long, adult",
+   "id": "sound-atlas/toki-pona/suli"
+  },
+  {
+   "word": "suno",
+   "group": "Nature and places",
+   "set": "pu",
+   "gloss": "sun, light; to shine",
+   "id": "sound-atlas/toki-pona/suno"
+  },
+  {
+   "word": "supa",
+   "group": "Things and tools",
+   "set": "pu",
+   "gloss": "flat surface: table, bed, floor",
+   "id": "sound-atlas/toki-pona/supa"
+  },
+  {
+   "word": "suwi",
+   "group": "Animals and food",
+   "set": "pu",
+   "gloss": "sweet, cute, fragrant",
+   "id": "sound-atlas/toki-pona/suwi"
+  },
+  {
+   "word": "tan",
+   "group": "Qualities",
+   "set": "pu",
+   "gloss": "from, because of; cause, origin",
+   "id": "sound-atlas/toki-pona/tan"
+  },
+  {
+   "word": "taso",
+   "group": "Grammar words",
+   "set": "pu",
+   "gloss": "but (at the start); only (after a word)",
+   "id": "sound-atlas/toki-pona/taso"
+  },
+  {
+   "word": "tawa",
+   "group": "Actions",
+   "set": "pu",
+   "gloss": "to move, go; to, toward, for (as a preposition)",
+   "id": "sound-atlas/toki-pona/tawa"
+  },
+  {
+   "word": "telo",
+   "group": "Nature and places",
+   "set": "pu",
+   "gloss": "water, any liquid; to wash",
+   "id": "sound-atlas/toki-pona/telo"
+  },
+  {
+   "word": "tenpo",
+   "group": "Time and feeling",
+   "set": "pu",
+   "gloss": "time, moment, occasion",
+   "id": "sound-atlas/toki-pona/tenpo"
+  },
+  {
+   "word": "toki",
+   "group": "Actions",
+   "set": "pu",
+   "gloss": "language, talk; to speak; hello!",
+   "id": "sound-atlas/toki-pona/toki"
+  },
+  {
+   "word": "tomo",
+   "group": "Nature and places",
+   "set": "pu",
+   "gloss": "house, building, room",
+   "id": "sound-atlas/toki-pona/tomo"
+  },
+  {
+   "word": "tonsi",
+   "group": "People and pronouns",
+   "set": "ku",
+   "gloss": "non-binary or trans person",
+   "id": "sound-atlas/toki-pona/tonsi"
+  },
+  {
+   "word": "tu",
+   "group": "Numbers and amounts",
+   "set": "pu",
+   "gloss": "two; to split",
+   "id": "sound-atlas/toki-pona/tu"
+  },
+  {
+   "word": "unpa",
+   "group": "Body",
+   "set": "pu",
+   "gloss": "sex; sexual",
+   "id": "sound-atlas/toki-pona/unpa"
+  },
+  {
+   "word": "uta",
+   "group": "Body",
+   "set": "pu",
+   "gloss": "mouth, lips",
+   "id": "sound-atlas/toki-pona/uta"
+  },
+  {
+   "word": "utala",
+   "group": "Actions",
+   "set": "pu",
+   "gloss": "fight, battle, challenge",
+   "id": "sound-atlas/toki-pona/utala"
+  },
+  {
+   "word": "walo",
+   "group": "Colors",
+   "set": "pu",
+   "gloss": "white, light-colored",
+   "id": "sound-atlas/toki-pona/walo"
+  },
+  {
+   "word": "wan",
+   "group": "Numbers and amounts",
+   "set": "pu",
+   "gloss": "one; part; united",
+   "id": "sound-atlas/toki-pona/wan"
+  },
+  {
+   "word": "waso",
+   "group": "Animals and food",
+   "set": "pu",
+   "gloss": "bird, flying creature",
+   "id": "sound-atlas/toki-pona/waso"
+  },
+  {
+   "word": "wawa",
+   "group": "Qualities",
+   "set": "pu",
+   "gloss": "strong, powerful, energetic",
+   "id": "sound-atlas/toki-pona/wawa"
+  },
+  {
+   "word": "weka",
+   "group": "Nature and places",
+   "set": "pu",
+   "gloss": "away, absent; to remove",
+   "id": "sound-atlas/toki-pona/weka"
+  },
+  {
+   "word": "wile",
+   "group": "Actions",
+   "set": "pu",
+   "gloss": "want, need, must; to want to (before a verb)",
+   "id": "sound-atlas/toki-pona/wile"
+  }
+ ]
+}

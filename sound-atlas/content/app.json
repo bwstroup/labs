@@ -2,7 +2,8 @@
  "title": "Sound Atlas",
  "subtitle": "Seven languages, English as the control",
  "modules": [
-  "shorthand"
+  "shorthand",
+  "toki-pona"
  ],
  "languages": [
   {
