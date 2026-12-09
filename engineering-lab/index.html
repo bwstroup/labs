@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Engineering Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+/* Paper (light) / Slate (dark) theme shared with Number Lab and Science Ladder.
+   Layout: phone-first. Home = degree map. Unit = lesson list. Lesson = one step per screen
+   (Predict, Idea, Lab, Worked, Practice, Bench) with Back/Next pinned at the bottom. */
+:root{--bg:#f7f6f2;--surface:#fff;--surface-2:#eeede8;--line:#d8d6ce;--fg:#1a2330;--fg-2:#3b4452;--muted:#6b7280;
+--accent:#0f6b6e;--accent-ink:#e6f5f5;--accent-soft:#d7ecec;--warm:#c2410c;--warm-ink:#fff1ea;--good:#1f7a43;
+--body:'Atkinson Hyperlegible',system-ui,-apple-system,sans-serif;--mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--surface:#161b22;--surface-2:#1f2630;--line:#2b3340;--fg:#f0f3f6;--fg-2:#c3cad4;--muted:#9aa4b2;
+--accent:#f2b544;--accent-ink:#2a1a00;--accent-soft:#3a2d12;--warm:#5fd3c6;--warm-ink:#06302b;--good:#4cc383;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.55 var(--body);-webkit-text-size-adjust:100%}
+.wrap{max-width:1040px;margin:0 auto;padding:8px 16px 96px}
+h1,h2,h3{font-weight:700;line-height:1.25;text-wrap:balance;margin:0}
+h1{font-size:1.5rem}h2{font-size:1.3rem}h3{font-size:1.05rem}
+p{margin:0}button,input{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+a{color:var(--accent)}
+.ey{font:600 .68rem/1.2 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:6px}
+.topbar{display:flex;align-items:center;gap:10px;padding-block:8px 12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;background:none;border:0;padding:0;text-align:left}
+.brand .mark{width:40px;height:40px;border-radius:10px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;flex:none}
+.brand b{display:block;font-size:1.1rem;line-height:1.1}
+.brand small{display:block;font:500 .62rem/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.crumbs{display:flex;gap:6px;margin-left:auto}
+.crumbs button{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:6px 12px;min-height:38px;font-size:.88rem;font-weight:700;color:var(--fg-2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font-weight:700;font-size:.95rem;color:var(--fg);text-decoration:none}
+.btn.accent{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn:disabled{opacity:.45}
+.lede{margin-bottom:16px}.lede p{color:var(--fg-2);margin-top:6px}
+.list{display:flex;flex-direction:column;gap:10px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:6px;text-align:left;width:100%;color:var(--fg)}
+button.tile:hover{border-color:var(--accent)}
+.tile .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.tile .n{font:600 .7rem/1 var(--mono);letter-spacing:.08em;color:var(--muted);white-space:nowrap}
+.tile p{color:var(--fg-2);font-size:.93rem}
+.tile.queued{background:transparent}.tile.queued h3{color:var(--fg-2)}
+.stage{margin:22px 0 10px;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;border-radius:8px;padding:4px 9px;font-size:.76rem;font-weight:700;background:var(--surface-2);color:var(--fg-2);border:0;text-decoration:none}
+.chip.on{background:var(--good);color:#fff}
+.chip.now{background:var(--accent);color:var(--accent-ink)}
+button.chip{min-height:34px}
+.bar{height:8px;border-radius:4px;background:var(--surface-2);overflow:hidden}.bar i{display:block;height:100%;background:var(--accent)}
+.steps{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:8px;-webkit-overflow-scrolling:touch}
+.steps button{flex:none;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 12px;min-height:38px;font-size:.84rem;font-weight:700;color:var(--fg-2)}
+.steps button[aria-current="true"]{background:var(--fg);border-color:var(--fg);color:var(--bg)}
+.steps button.done::after{content:" ✓";color:var(--good)}
+.steps button[aria-current="true"].done::after{color:inherit}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;min-width:0;margin-bottom:12px}
+.prose p{margin:0 0 .8em}.prose p:last-child{margin-bottom:0}.prose ul{margin:0 0 .8em;padding-left:1.2em}.prose li{margin:.3em 0}
+.eq{background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:.6em 0 .9em;overflow-x:auto}
+.eq .cap{font:600 .64rem/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+mjx-container[display="true"]{margin:4px 0!important;text-align:left!important}
+.q{font-weight:700;margin-bottom:10px}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:10px 14px;min-height:46px;font-weight:700}
+.opt.right{border-color:var(--good);background:var(--good);color:#fff}
+.opt.wrong{border-color:var(--warm);background:var(--warm-ink);color:var(--warm)}
+.why{margin-top:12px;color:var(--fg-2)}
+.fb{margin-top:12px;border-radius:10px;padding:10px 12px;background:var(--surface-2)}
+.fb b.ok{color:var(--good)}.fb b.no{color:var(--warm)}
+.ansrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ansrow input{flex:1 1 120px;min-width:0;min-height:46px;border-radius:10px;border:1px solid var(--line);background:var(--surface);padding:0 12px;font-family:var(--mono)}
+.unit{font-family:var(--mono);color:var(--fg-2)}
+.streak{display:flex;gap:6px;align-items:center;margin-top:12px;font-size:.85rem;color:var(--fg-2)}
+.streak i{width:14px;height:14px;border-radius:50%;border:2px solid var(--line)}.streak i.on{background:var(--good);border-color:var(--good)}
+.model canvas{width:100%;height:250px;display:block;border-radius:10px;background:var(--surface-2);border:1px solid var(--line);touch-action:pan-y}
+.model{display:flex;flex-direction:column;gap:10px}
+.goal{border-left:4px solid var(--warm);background:var(--surface-2);border-radius:0 10px 10px 0;padding:8px 12px;font-size:.93rem}
+.goal b{color:var(--warm);margin-right:4px}.goal.hit{border-color:var(--good)}.goal.hit b{color:var(--good)}
+.ctl label{font-size:.86rem;font-weight:700;color:var(--fg-2);display:flex;justify-content:space-between;gap:8px}
+.ctl output{font-family:var(--mono);color:var(--fg)}
+.nudge{display:flex;gap:8px;align-items:center}
+.nudge input{flex:1;min-width:0;accent-color:var(--accent);min-height:36px}
+.nudge button{flex:none;width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font-weight:700;font-size:1.1rem}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.seg button{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:6px 12px;min-height:40px;font-weight:700;font-size:.88rem}
+.seg button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.read{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.read div{background:var(--surface-2);border-radius:10px;padding:7px 9px;min-width:0}
+.read span{display:block;font:600 .6rem/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.read b{display:block;font-family:var(--mono);font-size:.88rem;overflow-wrap:anywhere}
+.mnote{font-size:.93rem;color:var(--fg-2)}
+.foot{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));z-index:5}
+.foot div{max-width:1040px;margin:0 auto;display:flex;gap:10px}.foot .btn{flex:1}
+.sortcard{background:var(--surface-2);border-radius:10px;padding:14px;font-weight:700;margin:10px 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.prose>p,.prose>ul{max-width:68ch}
+.fig{width:100%;height:200px;display:block;border-radius:10px;background:var(--surface-2);border:1px solid var(--line);margin-bottom:6px}
+.figcap{font-size:.86rem;color:var(--muted);margin-bottom:12px}
+.sk canvas{width:100%;height:300px;display:block;border-radius:10px;border:1px solid var(--line);touch-action:none;margin-top:10px;background-color:var(--surface);background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:20px 20px}
+.sw{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:6px;vertical-align:-2px}
+.labL,.labR{display:contents}
+.model>.ey{order:0}.model .intro{order:1}.model .goal{order:2}.model canvas{order:3;position:sticky;top:6px;z-index:2;height:220px}.model .read{order:4}.model .ctl{order:5}
+@media (min-width:900px){.labL,.labR{display:flex;flex-direction:column;gap:10px;min-width:0}.model canvas{position:static}.model{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;align-items:start}.model>.ey{grid-column:1/-1}.model canvas{height:380px}.fig{height:280px}.sk canvas{height:440px}.read{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:420px){.read{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style></head><body>
+<div class="wrap">
+  <div class="topbar">
+    <button class="brand" id="homeBtn" aria-label="Engineering Lab home"><span class="mark" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 20h18M6 20V10l6-6 6 6v10M10 20v-6h4v6"/></svg></span><span><b>Engineering Lab</b><small>A bachelor's degree, hands on</small></span></button>
+    <div class="crumbs" id="crumbs"></div>
+  </div>
+  <main id="view"></main>
+</div>
+<div class="foot" id="foot" hidden><div><button class="btn" id="bk">Back</button><button class="btn accent" id="nx">Next</button></div></div>
+
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'},startup:{typeset:false}};</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js"></script>
+<script>
+'use strict';
+/* ---------- helpers shared with the lesson files ---------- */
+const $=(s,r=document)=>r.querySelector(s), R=String.raw;
+const eq=(cap,tex)=>'<div class="eq"><div class="cap">'+cap+'</div>\\['+tex+'\\]</div>';
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1)), pick=a=>a[ri(0,a.length-1)];
+const sig=(x,n=3)=>String(Number(Number(x).toPrecision(n))), clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+function erf(x){const s=x<0?-1:1;x=Math.abs(x);const t=1/(1+0.3275911*x);return s*(1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-x*x))}
+const Phi=z=>0.5*(1+erf(z/Math.SQRT2));
+const Qtail=z=>z<3?1-Phi(z):Math.exp(-z*z/2)/(z*Math.sqrt(2*Math.PI))*(1-1/(z*z)+3/z**4);
+const LESSONS=[];
+const UNITS=[
+ {id:'math',stage:0,short:'Math',name:'Engineering math refresher',sum:'The ten tools every engineering course leans on, from logs and trig back up through calculus, differential equations, matrices and statistics.'},
+ {id:'survey',stage:0,short:'Survey',name:'Survey of engineering',sum:'What each discipline does, the principles they all share (measurement, balances, energy, feedback, risk), and a hands-on primer on each of the big four.'},
+ {id:'mech',stage:1,short:'Mechanical',name:'Mechanical engineering',sum:'The core of the mechanical degree in ten lessons: statics, dynamics, power transmission, materials, shafts, thermodynamics, fluids, heat transfer, vibration and fatigue.'}];
+const ROAD=[
+ {n:'Stage 1',name:'Foundations',note:'Built',queued:[
+  ['Math II','Multivariable and vector calculus, Laplace and Fourier transforms, numerical methods'],
+  ['Engineering sciences','Physics, chemistry for engineers, statics, dynamics, thermodynamics, circuits, materials, programming']]},
+ {n:'Stage 2',name:'Discipline deep dives',note:'In progress',queued:[
+  ['Chemical','Material and energy balances, thermodynamics, transport, separations, reactors, control (opens Stage 3)'],
+  ['Electrical','Circuits, signals and systems, electromagnetics, electronics, digital logic, power, communications'],
+  ['Civil','Structures, soil mechanics, hydraulics and water resources, transportation, construction'],
+  ['Computer','Digital design, computer architecture, embedded systems, data structures, operating systems, networks'],
+  ['Materials','Structure, phase diagrams, mechanical behavior, polymers, ceramics, failure'],
+  ['Industrial and systems','Operations research, quality and statistics, human factors, supply chains'],
+  ['Aerospace, biomedical, environmental','Flight and propulsion; biomechanics and devices; water, air and waste'],
+  ['Petroleum and nuclear','Reservoirs, drilling and production; reactor physics, radiation and shielding']]},
+ {n:'Stage 3',name:'Chemical engineering in full',note:'After Stage 2',queued:[
+  ['Core sequence','Material and energy balances; thermodynamics I and II (phase and reaction equilibria); fluid mechanics; heat transfer; mass transfer'],
+  ['Design sequence','Separations; reaction engineering; process dynamics and control; process safety; process design and economics; capstone plant design']]},
+ {n:'Stage 4',name:'A second discipline of your choice',note:'On hold',queued:[]}];
+const STEPS=['Predict','Idea','Lab','Worked','Practice','Bench'];
+
+/* ---------- saved progress (this browser only) ---------- */
+const KEY='englab.v1';let st={p:{},last:null};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.p)st=s}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const prog=id=>st.p[id]||(st.p[id]={});
+const isDone=id=>{const p=prog(id);return !!(p.lab&&p.prac)};
+
+/* ---------- canvas drawing kit ---------- */
+function G(cv){const dpr=window.devicePixelRatio||1,W=cv.clientWidth||340,H=cv.clientHeight||250;cv.width=W*dpr;cv.height=H*dpr;
+ const c=cv.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,W,H);
+ const cs=getComputedStyle(document.documentElement),v=n=>cs.getPropertyValue(n).trim();
+ const g={c,W,H,fg:v('--fg'),mu:v('--muted'),ac:v('--accent'),wa:v('--warm'),li:v('--line'),sf:v('--surface'),gd:v('--good'),
+  seg(x1,y1,x2,y2,col,w){c.strokeStyle=col||g.fg;c.lineWidth=w||1.5;c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke()},
+  dot(x,y,col,r){c.fillStyle=col||g.fg;c.beginPath();c.arc(x,y,r||4,0,7);c.fill()},
+  circ(x,y,r,col,w){c.strokeStyle=col||g.fg;c.lineWidth=w||1.5;c.beginPath();c.arc(x,y,r,0,7);c.stroke()},
+  rect(x,y,w,h,fill,stroke){if(fill){c.fillStyle=fill;c.fillRect(x,y,w,h)}if(stroke){c.strokeStyle=stroke;c.lineWidth=1.5;c.strokeRect(x,y,w,h)}},
+  txt(s,x,y,col,al,sz){c.fillStyle=col||g.mu;c.font='600 '+(sz||12)+'px Atkinson Hyperlegible,system-ui,sans-serif';c.textAlign=al||'left';c.fillText(s,x,y)},
+  arrow(x1,y1,x2,y2,col,w){g.seg(x1,y1,x2,y2,col,w||2.5);const a=Math.atan2(y2-y1,x2-x1),L=9;if(Math.hypot(x2-x1,y2-y1)<4)return;c.fillStyle=col||g.fg;c.beginPath();c.moveTo(x2,y2);c.lineTo(x2-L*Math.cos(a-.4),y2-L*Math.sin(a-.4));c.lineTo(x2-L*Math.cos(a+.4),y2-L*Math.sin(a+.4));c.fill()},
+  poly(pts,col,w,fill){c.beginPath();pts.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));if(fill){c.fillStyle=fill;c.fill()}if(col){c.strokeStyle=col;c.lineWidth=w||2;c.stroke()}},
+  plot(x0,x1,y0,y1,o){o=o||{};const l=o.l==null?40:o.l,r=10,t=o.t==null?12:o.t,b=28,ox=o.x||0,w=o.w||W;
+   const X=u=>ox+l+(u-x0)/(x1-x0)*(w-l-r),Y=u=>H-b-(u-y0)/(y1-y0)*(H-t-b);
+   const tick=(a,z)=>{const raw=(z-a)/4,pw=10**Math.floor(Math.log10(raw)),f=raw/pw,s=(f<1.5?1:f<3.5?2:f<7.5?5:10)*pw,out=[];for(let u=Math.ceil(a/s-1e-9)*s;u<=z+1e-9;u+=s)out.push(u);return out};
+   return {X,Y,
+    axes(xl,yl,a){a=a||{};const fx=a.fx||(u=>sig(u,3)),fy=a.fy||(u=>sig(u,3));
+     (a.yt||tick(y0,y1)).forEach(u=>{g.seg(X(x0),Y(u),X(x1),Y(u),g.li,1);g.txt(fy(u),X(x0)-5,Y(u)+4,g.mu,'right',11)});
+     (a.xt||tick(x0,x1)).forEach(u=>{g.seg(X(u),Y(y0),X(u),Y(y0)+4,g.mu,1);g.txt(fx(u),X(u),Y(y0)+16,g.mu,'center',11)});
+     g.seg(X(x0),Y(y0),X(x1),Y(y0),g.mu,1.5);g.seg(X(x0),Y(y0),X(x0),Y(y1),g.mu,1.5);
+     if(xl)g.txt(xl,X(x1),Y(y0)-6,g.mu,'right',11);if(yl)g.txt(yl,X(x0)+6,Y(y1)+10,g.mu,'left',11)},
+    fn(f,col,w,a,z){a=a==null?x0:a;z=z==null?x1:z;c.strokeStyle=col||g.ac;c.lineWidth=w||2.5;c.beginPath();let pen=false;for(let i=0;i<=160;i++){const u=a+(z-a)*i/160,y=f(u);if(!isFinite(y)){pen=false;continue}const py=clamp(Y(y),-50,H+50);pen?c.lineTo(X(u),py):c.moveTo(X(u),py);pen=true}c.stroke()}}}};
+ return g}
+
+/* ---------- views ---------- */
+const view=$('#view'),foot=$('#foot');let raf=0,onNext=null,onBack=null;
+const stop=()=>{cancelAnimationFrame(raf);raf=0};
+const typeset=()=>{if(window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise([view]).catch(()=>{})};
+const go=h=>{if(location.hash==='#'+h)route();else location.hash=h};
+function crumbs(a){$('#crumbs').innerHTML=a.map(([t,h])=>'<button data-h="'+h+'">'+t+'</button>').join('')}
+$('#crumbs').onclick=e=>{const b=e.target.closest('[data-h]');if(b)go(b.dataset.h)};
+$('#homeBtn').onclick=()=>go('home');
+$('#nx').onclick=()=>onNext&&onNext();$('#bk').onclick=()=>onBack&&onBack();
+
+function showHome(){foot.hidden=true;crumbs([]);
+ const total=LESSONS.length,done=LESSONS.filter(l=>isDone(l.id)).length,last=LESSONS.find(l=>l.id===st.last),nextL=LESSONS.find(l=>!isDone(l.id));
+ const cont=last&&!isDone(last.id)?last:nextL;
+ let h='<div class="lede"><h1>Engineering, from the ground up</h1><p>Every lesson follows the same loop: predict, learn the idea, work a hands-on lab with a challenge, watch one problem solved, then practice on fresh numbers until three in a row are right.</p></div>';
+ h+='<div class="panel"><span class="ey">Progress</span><div class="bar"><i style="width:'+(100*done/total)+'%"></i></div><p class="mnote" style="margin:8px 0 12px">'+done+' of '+total+' lessons mastered</p>'+(cont?'<button class="btn accent" data-h="'+cont.id+'">'+(done||st.last?'Continue':'Start')+': '+cont.title+'</button>':'<b>Everything built so far is mastered.</b>')+'</div>';
+ ROAD.forEach((s,i)=>{h+='<div class="stage"><h2>'+s.n+' · '+s.name+'</h2><span class="chip '+(i<2?'now':'')+'">'+s.note+'</span></div><div class="list">';
+  UNITS.filter(u=>u.stage===i).forEach(u=>{const ls=LESSONS.filter(l=>l.u===u.id),d=ls.filter(l=>isDone(l.id)).length;h+='<button class="tile" data-h="'+u.id+'"><div class="top"><h3>'+u.name+'</h3><span class="n">'+d+' / '+ls.length+'</span></div><p>'+u.sum+'</p><div class="bar"><i style="width:'+(100*d/ls.length)+'%"></i></div></button>'});
+  s.queued.forEach(q=>{h+='<div class="tile queued"><div class="top"><h3>'+q[0]+'</h3><span class="n">QUEUED</span></div><p>'+q[1]+'</p></div>'});
+  if(i===3)h+='<div class="tile queued"><p>Held open until you pick: mechanical, electrical, civil or any other branch gets the same full treatment as chemical.</p></div>';
+  h+='</div>'});
+ view.innerHTML=h}
+
+function showUnit(u){foot.hidden=true;crumbs([['Map','home']]);
+ const ls=LESSONS.filter(l=>l.u===u.id);
+ view.innerHTML='<div class="lede"><h1>'+u.name+'</h1><p>'+u.sum+'</p></div><div class="list">'+ls.map(l=>{const p=prog(l.id);
+  return '<button class="tile" data-h="'+l.id+'"><div class="top"><h3>'+l.title+'</h3><span class="n">'+l.id.toUpperCase()+'</span></div><p>'+l.sum+'</p><div class="chips"><span class="chip '+(p.lab?'on':'')+'">Lab'+(p.lab?' ✓':'')+'</span><span class="chip '+(p.prac?'on':'')+'">Practice'+(p.prac?' ✓':'')+'</span></div></button>'}).join('')+'</div>'}
+
+function showLesson(les){st.last=les.id;save();const u=UNITS.find(x=>x.id===les.u);crumbs([['Map','home'],[u.short,u.id]]);
+ let step=0;const pr=prog(les.id);foot.hidden=false;
+ view.innerHTML='<span class="ey">'+les.id.toUpperCase()+' · '+u.name+'</span><h1 style="margin-bottom:10px">'+les.title+'</h1><div class="steps" id="steps"></div><div id="body"></div>';
+ const body=$('#body');
+ const tabs=()=>{$('#steps').innerHTML=STEPS.map((s,i)=>'<button data-s="'+i+'" aria-current="'+(i===step)+'" class="'+((i===0&&pr.pred)||(i===2&&pr.lab)||(i===4&&pr.prac)?'done':'')+'">'+(i+1)+' '+s+'</button>').join('');const cur=$('#steps [aria-current="true"]');if(cur&&cur.scrollIntoView)cur.scrollIntoView({block:'nearest',inline:'center'})};
+ $('#steps').onclick=e=>{const b=e.target.closest('[data-s]');if(b){step=+b.dataset.s;render()}};
+ const idx=LESSONS.indexOf(les),nextLes=LESSONS[idx+1];
+ onBack=()=>{if(step>0){step--;render()}else go(u.id)};
+ onNext=()=>{if(step<5){step++;render()}else go(nextLes?nextLes.id:'home')};
+ function render(){stop();tabs();$('#bk').textContent=step?'Back':'Lessons';$('#nx').textContent=step<5?'Next: '+STEPS[step+1]:(nextLes?'Next lesson':'Back to map');
+  window.scrollTo(0,0);
+  if(step===0){const k=les.hook;body.innerHTML='<div class="panel"><span class="ey">Predict before you learn</span><div class="q">'+k.q+'</div><div class="opts">'+k.opts.map((o,i)=>'<button class="opt" data-i="'+i+'">'+o+'</button>').join('')+'</div><div id="why"></div></div>'+(les.gates?'<div class="panel"><span class="ey">Builds on</span><div class="chips">'+les.gates.map(id=>{const t=LESSONS.find(l=>l.id===id);return '<button class="chip" data-h="'+id+'">'+t.title+' →</button>'}).join('')+'</div></div>':'');
+   body.querySelector('.opts').onclick=e=>{const b=e.target.closest('.opt');if(!b)return;body.querySelectorAll('.opt').forEach((o,i)=>{o.disabled=true;if(i===k.a)o.classList.add('right');else if(o===b)o.classList.add('wrong')});$('#why').innerHTML='<p class="why">'+k.why+'</p>';pr.pred=1;save();tabs();typeset()}}
+  else if(step===1){body.innerHTML='<div class="panel prose">'+(les.fig?'<canvas class="fig" id="fig" role="img" aria-label="'+les.figcap+'"></canvas><div class="figcap">'+les.figcap+'</div>':'')+les.idea+'</div>';if(les.fig){const df=()=>{const f=$('#fig');if(f)les.fig(G(f))};df();window.onresize=df}}
+  else if(step===2)mountLab(body,les,tabs);
+  else if(step===3){const w=les.worked;let n=0;body.innerHTML='<div id="main"></div><div id="sk"></div>';mountSketch($('#sk'),les.id);const main=$('#main');const draw=()=>{main.innerHTML='<div class="panel"><span class="ey">Worked example</span><div class="q">'+w.q+'</div><p class="mnote">Try it on paper first, then reveal one step at a time.</p></div>'+w.steps.slice(0,n).map((s,i)=>'<div class="panel prose"><span class="ey">Step '+(i+1)+'</span>'+s+'</div>').join('')+(n<w.steps.length?'<button class="btn" id="more">Show step '+(n+1)+' of '+w.steps.length+'</button>':'');const m=$('#more');if(m)m.onclick=()=>{n++;draw()};typeset()};draw()}
+  else if(step===4){body.innerHTML='<div id="main"></div><div id="sk"></div>';mountSketch($('#sk'),les.id);mountPrac($('#main'),les,tabs)}
+  else{body.innerHTML='<div class="panel prose"><span class="ey">Keep these</span><ul>'+les.keep.map(k=>'<li>'+k+'</li>').join('')+'</ul></div><div class="panel prose"><span class="ey">Bench task · off screen</span><p>'+les.paper+'</p></div><div class="panel"><span class="ey">This lesson</span><div class="chips"><span class="chip '+(pr.lab?'on':'')+'">Lab challenge '+(pr.lab?'met':'open')+'</span><span class="chip '+(pr.prac?'on':'')+'">Practice '+(pr.prac?'mastered':'open')+'</span></div></div><div id="sk"></div>';mountSketch($('#sk'),les.id)}
+  typeset()}
+ render()}
+
+function mountLab(root,les,tabs){const lab=les.lab,pr=prog(les.id);
+ const hit=()=>{if(pr.lab)return;pr.lab=1;save();tabs();const ge=$('#goal');if(ge){ge.classList.add('hit');ge.firstChild.textContent='Done'}};
+ if(lab.custom){root.innerHTML='<div class="panel"><span class="ey">Hands-on</span><p class="mnote">'+lab.intro+'</p><div id="cust"></div></div>';lab.custom($('#cust'),hit);return}
+ const p={},S={};lab.controls.forEach(c=>p[c.k]=c.val);
+ root.innerHTML='<div class="panel model"><span class="ey" style="margin:0">Hands-on lab</span><div class="labL"><canvas id="cv"></canvas><div class="read" id="read"></div></div><div class="labR"><p class="mnote intro">'+lab.intro+'</p><div class="goal '+(pr.lab?'hit':'')+'" id="goal"><b>'+(pr.lab?'Done':'Challenge')+'</b>'+lab.goal.text+'</div>'+
+  lab.controls.map(c=>c.opts?'<div class="ctl"><label>'+c.label+'</label><div class="seg" data-k="'+c.k+'">'+c.opts.map((o,i)=>'<button data-i="'+i+'" aria-pressed="'+(i===c.val)+'">'+o+'</button>').join('')+'</div></div>':
+   '<div class="ctl"><label for="c_'+c.k+'"><span>'+c.label+'</span><output id="o_'+c.k+'"></output></label><div class="nudge"><button data-n="'+c.k+'" data-d="-1" aria-label="Decrease '+c.label+'">−</button><input type="range" id="c_'+c.k+'" min="'+c.min+'" max="'+c.max+'" step="'+c.step+'" value="'+c.val+'"><button data-n="'+c.k+'" data-d="1" aria-label="Increase '+c.label+'">+</button></div></div>').join('')+'</div></div>';
+ const cv=$('#cv');let lastRead='',T=0;
+ function draw(){const g=G(cv);lab.draw(g,p,S,T);const r=lab.read(p,S).map(a=>'<div><span>'+a[0]+'</span><b>'+a[1]+'</b></div>').join('');if(r!==lastRead){$('#read').innerHTML=r;lastRead=r}
+  lab.controls.forEach(c=>{if(!c.opts)$('#o_'+c.k).textContent=(c.fmt?c.fmt(p[c.k]):p[c.k])+(c.unit?' '+c.unit:'')});
+  if(!pr.lab&&lab.goal.ok(p,S))hit()}
+ const setv=(k,v)=>{const c=lab.controls.find(x=>x.k===k),el=$('#c_'+k);v=clamp(Math.round(v/c.step)*c.step,c.min,c.max);p[k]=+v.toFixed(6);el.value=p[k];if(!lab.anim)draw()};
+ root.oninput=e=>{if(e.target.type==='range'){p[e.target.id.slice(2)]=parseFloat(e.target.value);if(!lab.anim)draw()}};
+ root.onclick=e=>{const n=e.target.closest('[data-n]');if(n){const c=lab.controls.find(x=>x.k===n.dataset.n);setv(c.k,p[c.k]+(+n.dataset.d)*c.step);return}
+  const b=e.target.closest('.seg button');if(b){const k=b.parentNode.dataset.k;p[k]=+b.dataset.i;b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));if(!lab.anim)draw()}};
+ if(lab.drag){let down=false;const mv=e=>{if(!down)return;const r=cv.getBoundingClientRect();const o=lab.drag(p,S,e.clientX-r.left,e.clientY-r.top);if(o)Object.keys(o).forEach(k=>setv(k,o[k]));e.preventDefault()};
+  cv.style.touchAction='none';cv.onpointerdown=e=>{down=true;try{cv.setPointerCapture(e.pointerId)}catch(_){}mv(e)};cv.onpointermove=mv;cv.onpointerup=cv.onpointercancel=()=>{down=false}}
+ if(lab.anim){let last=performance.now();const loop=now=>{const dt=Math.min(.05,(now-last)/1000);last=now;T+=dt;if(lab.step)lab.step(p,S,dt);draw();raf=requestAnimationFrame(loop)};raf=requestAnimationFrame(loop)}else draw();
+ window.onresize=()=>{if($('#cv')&&!lab.anim)draw()}}
+
+/* ---------- scratch paper: Apple Pencil (pressure, palm rejection) or finger ---------- */
+const SK={};
+function mountSketch(root,id){const strokes=SK[id]||(SK[id]=[]);let tool=0,col=0,pen=false,cur=null;
+ root.innerHTML='<div class="panel sk"><span class="ey">Scratch paper · Apple Pencil or finger</span><div class="seg"><button data-t="0" aria-pressed="true">Pen</button><button data-t="1" aria-pressed="false">Eraser</button><button data-a="col"><i class="sw" id="sw"></i>Ink</button><button data-a="undo">Undo</button><button data-a="clear">Clear</button></div><canvas id="skc" aria-label="Drawing area"></canvas><p class="mnote" style="margin-top:6px">Grid squares are 20 px. Sketch the graph or free-body diagram before you calculate. Your marks stay while you move between Worked, Practice and Bench.</p></div>';
+ const cv=$('#skc',root),cols=['--fg','--accent','--warm'],cs=()=>getComputedStyle(document.documentElement);
+ const sw=()=>{$('#sw',root).style.background=cs().getPropertyValue(cols[col])};sw();
+ function redraw(){const dpr=window.devicePixelRatio||1,W=cv.clientWidth,H=cv.clientHeight;if(cv.width!==W*dpr||cv.height!==H*dpr){cv.width=W*dpr;cv.height=H*dpr}const c=cv.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,W,H);c.lineCap=c.lineJoin='round';const st=cs();
+  strokes.forEach(s=>{c.globalCompositeOperation=s.e?'destination-out':'source-over';c.strokeStyle=st.getPropertyValue(cols[s.c]);if(s.p.length===1){c.lineWidth=s.e?24:3;c.beginPath();c.moveTo(s.p[0][0],s.p[0][1]);c.lineTo(s.p[0][0]+.1,s.p[0][1]);c.stroke()}
+   for(let i=1;i<s.p.length;i++){c.lineWidth=s.e?24:1.2+3.2*s.p[i][2];c.beginPath();c.moveTo(s.p[i-1][0],s.p[i-1][1]);c.lineTo(s.p[i][0],s.p[i][1]);c.stroke()}});c.globalCompositeOperation='source-over'}
+ const pt=e=>{const r=cv.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top,e.pointerType==='pen'?(e.pressure||.5):.5]};
+ cv.onpointerdown=e=>{if(e.pointerType==='pen')pen=true;if(pen&&e.pointerType==='touch')return;cur={e:tool,c:col,p:[pt(e)]};strokes.push(cur);try{cv.setPointerCapture(e.pointerId)}catch(_){}redraw();e.preventDefault()};
+ cv.onpointermove=e=>{if(!cur||(pen&&e.pointerType==='touch'))return;(e.getCoalescedEvents?e.getCoalescedEvents():[e]).forEach(x=>cur.p.push(pt(x)));if(!cur.p.length)cur.p.push(pt(e));redraw();e.preventDefault()};
+ cv.onpointerup=cv.onpointercancel=()=>{cur=null};
+ root.querySelector('.seg').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.t){tool=+b.dataset.t;root.querySelectorAll('[data-t]').forEach(x=>x.setAttribute('aria-pressed',x===b))}else if(b.dataset.a==='col'){col=(col+1)%3;sw()}else if(b.dataset.a==='undo'){strokes.pop();redraw()}else{strokes.length=0;redraw()}};
+ redraw()}
+
+function mountPrac(root,les,tabs){const pr=prog(les.id);let streak=0,cur;
+ const dots=()=>'<div class="streak"><i class="'+(streak>0?'on':'')+'"></i><i class="'+(streak>1?'on':'')+'"></i><i class="'+(streak>2?'on':'')+'"></i>'+(pr.prac?'Mastered. Keep going for more reps.':'Three in a row masters this lesson.')+'</div>';
+ function next(){cur=les.gen();root.innerHTML='<div class="panel"><span class="ey">Practice · fresh numbers every time</span><div class="q">'+cur.q+'</div>'+(cur.opts?'<div class="opts">'+cur.opts.map((o,i)=>'<button class="opt" data-i="'+i+'">'+o+'</button>').join('')+'</div>':'<form class="ansrow" id="af"><input id="ans" inputmode="decimal" autocomplete="off" aria-label="Your answer" placeholder="Your answer"><span class="unit">'+(cur.unit||'')+'</span><button class="btn accent" type="submit">Check</button></form>')+'<div id="fb"></div><div id="dots">'+dots()+'</div></div>';
+  if(cur.opts)root.querySelector('.opts').onclick=e=>{const b=e.target.closest('.opt');if(!b)return;const i=+b.dataset.i;root.querySelectorAll('.opt').forEach((o,j)=>{o.disabled=true;if(j===cur.a)o.classList.add('right');else if(o===b)o.classList.add('wrong')});grade(i===cur.a)};
+  else $('#af').onsubmit=e=>{e.preventDefault();const v=parseFloat($('#ans').value.replace(/,/g,''));if(!isFinite(v)){$('#fb').innerHTML='<div class="fb">Enter a number.</div>';return}
+   const ok=cur.abs!=null?Math.abs(v-cur.a)<=cur.abs:Math.abs(v-cur.a)<=Math.abs(cur.a)*(cur.tol||.02)+1e-9;$('#ans').disabled=true;e.target.querySelector('button').disabled=true;grade(ok)};
+  typeset()}
+ function grade(ok){streak=ok?streak+1:0;if(streak>=3&&!pr.prac){pr.prac=1;save();tabs()}
+  $('#fb').innerHTML='<div class="fb"><b class="'+(ok?'ok':'no')+'">'+(ok?'Correct.':'Not yet.')+'</b> '+(cur.opts?'':'Answer: '+sig(cur.a,4)+' '+(cur.unit||'')+'. ')+cur.sol+'</div><button class="btn accent" id="again" style="margin-top:12px">Next problem</button>';
+  $('#dots').innerHTML=dots();$('#again').onclick=next;typeset()}
+ next()}
+
+view.addEventListener('click',e=>{const b=e.target.closest('[data-h]');if(b)go(b.dataset.h)});
+function route(){stop();const h=location.hash.slice(1)||'home',les=LESSONS.find(l=>l.id===h),u=UNITS.find(x=>x.id===h);window.scrollTo(0,0);if(les)showLesson(les);else if(u)showUnit(u);else showHome()}
+window.addEventListener('hashchange',route);
+</script>
+<script src="math.js"></script>
+<script src="survey.js"></script>
+<script src="mech.js"></script>
+<script>route();</script>
+</body></html>
