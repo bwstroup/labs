@@ -137,3 +137,9 @@ Open it at https://bwstroup.github.io/labs/money-lab/
 Feelings and friendship with the Pod, five animal friends around the Lagoon: Echo the dolphin, Nana Tembo the elephant, Ollie the otter, Tuck the penguin and Moss the capybara. Station 1, Feelings (Nana), is open; the other four stations are drawn but closed. Two levels, chosen by the launcher link (`?kid=felix` or `?kid=everett`) or under Grown-ups (press and hold the gear). Everett: Find the face, How do you feel? and Breathe with Nana, with recorded Kokoro voices (Nana is Emma, Echo is Puck). Felix: a Field Guide of 18 feelings and Feeling Detective (14 scenes). Rewards are mosaic tiles. Content is built by `make_content.py`; voice clips are made with `tools/record_voice.py` from `voice_script.json`.
 
 Open it at https://bwstroup.github.io/labs/relationships-lab/
+
+# Engineering Lab
+
+Bryan's study app for a bachelor's-level engineering curriculum, one short screen at a time: predict, idea, hands-on lab with a challenge, worked example, practice with fresh numbers (three in a row), and an off-screen bench task, with an Apple Pencil scratch pad. Built so far: Math refresher, Survey of engineering, Mechanical engineering, Electrical engineering (EE1 to EE10) and Computer engineering (CE1 to CE9, ending with a cycle-by-cycle 6502 running the Visual6502 demo program). The electrical and computer units link to and from Code Lab Unit 00. Lessons live in one file per unit (`math.js`, `survey.js`, `mech.js`, `elec.js`, `comp.js`); `index.html` holds the engine and the map. Progress is saved in the browser.
+
+Open it at https://bwstroup.github.io/labs/engineering-lab/

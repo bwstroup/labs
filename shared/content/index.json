@@ -337,6 +337,56 @@
   }
  },
  "outside": {
+  "engineering-lab/CE/ce1": {
+   "url": "https://bwstroup.github.io/labs/engineering-lab/#ce1",
+   "title": "CMOS: building gates from transistors",
+   "app": "Engineering Lab"
+  },
+  "engineering-lab/CE/ce3": {
+   "url": "https://bwstroup.github.io/labs/engineering-lab/#ce3",
+   "title": "Binary arithmetic: negative numbers and overflow",
+   "app": "Engineering Lab"
+  },
+  "engineering-lab/CE/ce5": {
+   "url": "https://bwstroup.github.io/labs/engineering-lab/#ce5",
+   "title": "Flip-flops and the clock",
+   "app": "Engineering Lab"
+  },
+  "engineering-lab/CE/ce6": {
+   "url": "https://bwstroup.github.io/labs/engineering-lab/#ce6",
+   "title": "Memory and addresses",
+   "app": "Engineering Lab"
+  },
+  "engineering-lab/CE/ce7": {
+   "url": "https://bwstroup.github.io/labs/engineering-lab/#ce7",
+   "title": "Machine code: fetch, decode, execute",
+   "app": "Engineering Lab"
+  },
+  "engineering-lab/CE/ce9": {
+   "url": "https://bwstroup.github.io/labs/engineering-lab/#ce9",
+   "title": "Capstone: watch a 6502 think, cycle by cycle",
+   "app": "Engineering Lab"
+  },
+  "engineering-lab/EE/ee1": {
+   "url": "https://bwstroup.github.io/labs/engineering-lab/#ee1",
+   "title": "Charge and current: where the electrons go",
+   "app": "Engineering Lab"
+  },
+  "engineering-lab/EE/ee10": {
+   "url": "https://bwstroup.github.io/labs/engineering-lab/#ee10",
+   "title": "Why two levels: noise and the digital idea",
+   "app": "Engineering Lab"
+  },
+  "engineering-lab/EE/ee5": {
+   "url": "https://bwstroup.github.io/labs/engineering-lab/#ee5",
+   "title": "Capacitors and time: the RC circuit",
+   "app": "Engineering Lab"
+  },
+  "engineering-lab/EE/ee9": {
+   "url": "https://bwstroup.github.io/labs/engineering-lab/#ee9",
+   "title": "The transistor: a switch with no moving parts",
+   "app": "Engineering Lab"
+  },
   "math-lab/MATH/disc": {
    "url": "https://claude.ai/artifact/VCiTsepR5vmtgXfv3aNVz8",
    "title": "Discrete math and number theory",

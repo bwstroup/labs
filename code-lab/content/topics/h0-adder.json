@@ -177,6 +177,10 @@
   {
    "id": "c0-cpu",
    "label": "The adder inside a CPU"
+  },
+  {
+   "id": "engineering-lab/CE/ce3",
+   "label": "Negative numbers and overflow"
   }
  ],
  "reading": [
