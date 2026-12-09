@@ -8,6 +8,7 @@ Grown-up study app: seven languages compared one idea at a time, with English as
 | `app.js`, `app.css` | The app code and look. They draw the content; they hold none of it |
 | `store.js` | Saves: one versioned record with a migration step (shaped for the planned `shared/core/store.js`) |
 | `content/` | Languages, families, the comparison table, sounds and drills, Unit 1, scripts |
+| `unit-13.js` | Unit 13, Building a language: the level ladder, primes, speller and Morse player. Content in `content/unit-13.json` |
 | `credits.json` | Every credit line, shown on each page and in About |
 | `modules/<id>/` | Add-ons with their own tab and data. Listed in `content/app.json` under `modules`; remove a name there to switch one off |
 | `tests/check.js` | `node sound-atlas/tests/check.js` from the repository root |

@@ -19,6 +19,23 @@ for (const h of scr.hanzi) ok(h.trace || (h.s && h.s.length), `hanzi ${h.c} has 
 for (const page of ["atlas", "sounds", "scripts"]) ok(cred.credits.some(c => c.page === page), `credit line for ${page}`);
 for (const m of app.modules) ok(fs.existsSync(path.join(ROOT, "modules", m, "module.js")), `module ${m} exists`);
 
+/* ---------- Unit 13 ---------- */
+const u13 = J("content/unit-13.json");
+const primes = u13.primes.groups.flatMap(g => g.items);
+ok(primes.length === 65, `65 semantic primes listed (found ${primes.length})`);
+ok(new Set(primes.map(p => p[0])).size === 65, "each prime listed once");
+ok(primes.every(p => p[1] && p[1].length > 5), "every prime is explained");
+ok(u13.levels.map(l => l.n).join() === "0,1,2,3,4,5,6", "levels 0 to 6, lowest first");
+ok(u13.levels.every(l => l.id.startsWith("sound-atlas/unit-13/") && l.words.length && l.facts.length && l.shorthand), "every level has id, words, facts and a shorthand note");
+const S = u13.safety;
+ok(S.spelling.length === 36 && S.spelling.slice(0, 26).map(x => x[0]).join("") === "ABCDEFGHIJKLMNOPQRSTUVWXYZ", "spelling alphabet covers A to Z and 0 to 9");
+ok(Object.keys(S.morse).length === 36 && Object.values(S.morse).every(m => /^[.-]{1,5}$/.test(m)), "Morse covers A to Z and 0 to 9");
+ok(new Set(Object.values(S.morse)).size === 36, "every Morse code is different");
+const { morseOf } = require(path.join(ROOT, "unit-13.js"));
+ok(morseOf("sos", S.morse) === "... --- ...", "SOS encodes as ... --- ...");
+ok(morseOf("hi you", S.morse) === ".... .. / -.-- --- ..-", "words are split with /");
+ok(u1.units.some(u => u.n === 13 && u.open), "Unit 13 is open on the roadmap");
+
 /* ---------- saves ---------- */
 const makeStore = require(path.join(ROOT, "store.js"));
 const mem = init => { const m = new Map(Object.entries(init)); return { getItem: k => m.has(k) ? m.get(k) : null, setItem: (k, v) => m.set(k, String(v)), removeItem: k => m.delete(k), m }; };

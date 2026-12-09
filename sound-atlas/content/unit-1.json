@@ -72,6 +72,12 @@
    "title": "Counting",
    "about": "Numbers and number",
    "open": false
+  },
+  {
+   "n": 13,
+   "title": "Building a language",
+   "about": "What words a language needs, from survival to art",
+   "open": true
   }
  ],
  "strategies": [
