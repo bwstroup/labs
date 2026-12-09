@@ -183,6 +183,10 @@
   {
    "id": "h0-adder",
    "label": "XOR adds"
+  },
+  {
+   "id": "engineering-lab/CE/ce1",
+   "label": "Gates built from transistors (CMOS)"
   }
  ],
  "reading": [

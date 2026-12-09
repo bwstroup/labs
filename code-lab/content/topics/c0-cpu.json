@@ -255,6 +255,14 @@
   {
    "id": "c0-layers",
    "label": "From Python down to this"
+  },
+  {
+   "id": "engineering-lab/CE/ce7",
+   "label": "Real 6502 machine code"
+  },
+  {
+   "id": "engineering-lab/CE/ce9",
+   "label": "Watch a real 6502 program run, cycle by cycle"
   }
  ],
  "reading": [

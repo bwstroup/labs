@@ -175,6 +175,18 @@
   {
    "id": "f0-what-is-a-file",
    "label": "Files live on a drive that remembers"
+  },
+  {
+   "id": "engineering-lab/EE/ee5",
+   "label": "Capacitors: how DRAM holds a bit"
+  },
+  {
+   "id": "engineering-lab/CE/ce5",
+   "label": "Flip-flops and the clock speed limit"
+  },
+  {
+   "id": "engineering-lab/CE/ce6",
+   "label": "Memory and addresses"
   }
  ],
  "reading": [

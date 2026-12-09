@@ -100,6 +100,21 @@ mjx-container[display="true"]{margin:4px 0!important;text-align:left!important}
 .sw{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:6px;vertical-align:-2px}
 .labL,.labR{display:contents}
 .model>.ey{order:0}.model .intro{order:1}.model .goal{order:2}.model canvas{order:3;position:sticky;top:6px;z-index:2;height:220px}.model .read{order:4}.model .ctl{order:5}
+a.chip.link{min-height:44px;padding:8px 12px;font-size:.86rem;color:var(--accent);border:1px solid var(--line);background:var(--surface)}
+.ver{margin-top:24px}
+.cpu{display:flex;flex-direction:column;gap:10px}
+.chipmap{width:100%;max-width:560px;background:var(--surface-2);border:1px solid var(--line);border-radius:10px}
+.chipmap .blk rect,.chipmap .bus rect{fill:var(--surface);stroke:var(--line);stroke-width:1.2}
+.chipmap .blk.on rect,.chipmap .bus.on rect{fill:var(--accent-soft);stroke:var(--accent);stroke-width:2}
+.chipmap .blk.on.wr rect,.chipmap .bus.on.wr rect{fill:var(--warm-ink);stroke:var(--warm)}
+.chipmap text{font:600 9px var(--mono);fill:var(--muted)}.chipmap .bv{font-size:11px;fill:var(--fg)}.chipmap .bus text{font-size:10px;fill:var(--fg-2)}
+.cpustat{font:600 .8rem/1.4 var(--mono);background:var(--surface-2);border-radius:10px;padding:8px 10px;overflow-wrap:anywhere}
+.cpulog{font:.78rem/1.45 var(--mono);color:var(--fg-2);min-height:7.5em}.cpulog .now{color:var(--fg);font-weight:600}.cpulog b{display:inline-block;min-width:3.2em;color:var(--muted)}
+.mem{font:600 .66rem/1 var(--mono)}.mrow{display:flex;gap:1px;margin-bottom:2px}.ma{width:3.1em;flex:none;color:var(--muted);padding:5px 0}
+.mb{flex:1 1 0;min-width:0;text-align:center;padding:5px 0;border-radius:3px;background:var(--surface-2)}.mb.pc{outline:2px solid var(--fg-2);outline-offset:-2px}
+.mb.rd{background:var(--accent);color:var(--accent-ink)}.mb.wr{background:var(--warm);color:var(--warm-ink)}.mgap{color:var(--muted);padding:4px 0 6px 3.3em;font-weight:500}
+@media (min-width:600px){.mem{font-size:.78rem}.mrow{gap:2px}}
+.cpubtns button{min-height:44px}.poke{margin-top:4px}.poke input{flex:0 1 120px}.poke label{flex:1 0 100%}
 @media (min-width:900px){.labL,.labR{display:flex;flex-direction:column;gap:10px;min-width:0}.model canvas{position:static}.model{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;align-items:start}.model>.ey{grid-column:1/-1}.model canvas{height:380px}.fig{height:280px}.sk canvas{height:440px}.read{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:420px){.read{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style></head><body>
@@ -128,16 +143,16 @@ const LESSONS=[];
 const UNITS=[
  {id:'math',stage:0,short:'Math',name:'Engineering math refresher',sum:'The ten tools every engineering course leans on, from logs and trig back up through calculus, differential equations, matrices and statistics.'},
  {id:'survey',stage:0,short:'Survey',name:'Survey of engineering',sum:'What each discipline does, the principles they all share (measurement, balances, energy, feedback, risk), and a hands-on primer on each of the big four.'},
- {id:'mech',stage:1,short:'Mechanical',name:'Mechanical engineering',sum:'The core of the mechanical degree in ten lessons: statics, dynamics, power transmission, materials, shafts, thermodynamics, fluids, heat transfer, vibration and fatigue.'}];
+ {id:'mech',stage:1,short:'Mechanical',name:'Mechanical engineering',sum:'The core of the mechanical degree in ten lessons: statics, dynamics, power transmission, materials, shafts, thermodynamics, fluids, heat transfer, vibration and fatigue.'},
+ {id:'elec',stage:1,short:'Electrical',name:'Electrical engineering',sum:'From the electron up: charge and current, voltage, resistance and heat, real sources, capacitors, magnetism and motors, AC and the grid, semiconductors, the transistor switch, and why computers use two levels.'},
+ {id:'comp',stage:1,short:'Computer',name:'Computer engineering',sum:'From the transistor to a real chip: CMOS gates, universal logic, binary arithmetic, the ALU, flip-flops and the clock, memory, machine code, and the 6502, ending with a cycle-by-cycle simulator of the program from Visual6502.'}];
 const ROAD=[
  {n:'Stage 1',name:'Foundations',note:'Built',queued:[
   ['Math II','Multivariable and vector calculus, Laplace and Fourier transforms, numerical methods'],
   ['Engineering sciences','Physics, chemistry for engineers, statics, dynamics, thermodynamics, circuits, materials, programming']]},
  {n:'Stage 2',name:'Discipline deep dives',note:'In progress',queued:[
   ['Chemical','Material and energy balances, thermodynamics, transport, separations, reactors, control (opens Stage 3)'],
-  ['Electrical','Circuits, signals and systems, electromagnetics, electronics, digital logic, power, communications'],
   ['Civil','Structures, soil mechanics, hydraulics and water resources, transportation, construction'],
-  ['Computer','Digital design, computer architecture, embedded systems, data structures, operating systems, networks'],
   ['Materials','Structure, phase diagrams, mechanical behavior, polymers, ceramics, failure'],
   ['Industrial and systems','Operations research, quality and statistics, human factors, supply chains'],
   ['Aerospace, biomedical, environmental','Flight and propulsion; biomechanics and devices; water, air and waste'],
@@ -199,6 +214,7 @@ function showHome(){foot.hidden=true;crumbs([]);
   s.queued.forEach(q=>{h+='<div class="tile queued"><div class="top"><h3>'+q[0]+'</h3><span class="n">QUEUED</span></div><p>'+q[1]+'</p></div>'});
   if(i===3)h+='<div class="tile queued"><p>Held open until you pick: mechanical, electrical, civil or any other branch gets the same full treatment as chemical.</p></div>';
   h+='</div>'});
+ const V=window.APP_VERSION;h+='<p class="mnote ver">Engineering Lab '+(V?V.version+' · '+V.date:'')+' · progress is saved in this browser only.</p>';
  view.innerHTML=h}
 
 function showUnit(u){foot.hidden=true;crumbs([['Map','home']]);
@@ -223,7 +239,7 @@ function showLesson(les){st.last=les.id;save();const u=UNITS.find(x=>x.id===les.
   else if(step===2)mountLab(body,les,tabs);
   else if(step===3){const w=les.worked;let n=0;body.innerHTML='<div id="main"></div><div id="sk"></div>';mountSketch($('#sk'),les.id);const main=$('#main');const draw=()=>{main.innerHTML='<div class="panel"><span class="ey">Worked example</span><div class="q">'+w.q+'</div><p class="mnote">Try it on paper first, then reveal one step at a time.</p></div>'+w.steps.slice(0,n).map((s,i)=>'<div class="panel prose"><span class="ey">Step '+(i+1)+'</span>'+s+'</div>').join('')+(n<w.steps.length?'<button class="btn" id="more">Show step '+(n+1)+' of '+w.steps.length+'</button>':'');const m=$('#more');if(m)m.onclick=()=>{n++;draw()};typeset()};draw()}
   else if(step===4){body.innerHTML='<div id="main"></div><div id="sk"></div>';mountSketch($('#sk'),les.id);mountPrac($('#main'),les,tabs)}
-  else{body.innerHTML='<div class="panel prose"><span class="ey">Keep these</span><ul>'+les.keep.map(k=>'<li>'+k+'</li>').join('')+'</ul></div><div class="panel prose"><span class="ey">Bench task · off screen</span><p>'+les.paper+'</p></div><div class="panel"><span class="ey">This lesson</span><div class="chips"><span class="chip '+(pr.lab?'on':'')+'">Lab challenge '+(pr.lab?'met':'open')+'</span><span class="chip '+(pr.prac?'on':'')+'">Practice '+(pr.prac?'mastered':'open')+'</span></div></div><div id="sk"></div>';mountSketch($('#sk'),les.id)}
+  else{body.innerHTML='<div class="panel prose"><span class="ey">Keep these</span><ul>'+les.keep.map(k=>'<li>'+k+'</li>').join('')+'</ul></div><div class="panel prose"><span class="ey">Bench task · off screen</span><p>'+les.paper+'</p></div>'+(les.links?'<div class="panel"><span class="ey">Threads to other apps</span><div class="chips">'+les.links.map(([h,t])=>'<a class="chip link" href="'+h+'"'+(/^https?:/.test(h)?' target="_blank" rel="noopener"':'')+'>'+t+' →</a>').join('')+'</div></div>':'')+'<div class="panel"><span class="ey">This lesson</span><div class="chips"><span class="chip '+(pr.lab?'on':'')+'">Lab challenge '+(pr.lab?'met':'open')+'</span><span class="chip '+(pr.prac?'on':'')+'">Practice '+(pr.prac?'mastered':'open')+'</span></div></div><div id="sk"></div>';mountSketch($('#sk'),les.id)}
   typeset()}
  render()}
 
@@ -282,5 +298,11 @@ window.addEventListener('hashchange',route);
 <script src="math.js"></script>
 <script src="survey.js"></script>
 <script src="mech.js"></script>
+<script src="elec.js"></script>
+<script src="comp.js"></script>
 <script>route();</script>
+<!-- app-version: start -->
+<!-- Kept in step with BATON.md. To change it, change BATON.md and run tools/sync_versions.py. -->
+<script>window.APP_VERSION={"app": "Engineering Lab", "version": "v2", "date": "2026-12-09"};</script>
+<!-- app-version: end -->
 </body></html>
