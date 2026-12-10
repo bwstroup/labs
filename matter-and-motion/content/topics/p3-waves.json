@@ -1,0 +1,87 @@
+{
+ "id": "p3-waves",
+ "module": "P3",
+ "title": "Waves: a shape that travels",
+ "level": "L2",
+ "prereqs": [
+  {
+   "id": "p1-oscillators",
+   "label": "Oscillators"
+  }
+ ],
+ "interactive": {
+  "tool": "graph",
+  "model": "travelling-wave",
+  "lam": 2,
+  "f": 1,
+  "t": 0.5,
+  "caption": "Fig. 1 · A wave on a rope at a moment you choose. Drag the dot to follow one crest.",
+  "eqCaption": "Speed from frequency and wavelength."
+ },
+ "idea": [
+  "A wave is a shape that travels, while the rope itself only moves up and down in place.",
+  "In one swing of the source the wave moves on by one wavelength, so its speed is the frequency times the wavelength."
+ ],
+ "mechanism": {
+  "text": [
+   "Each bit of rope is an oscillator tied to its neighbours. It swings because the bit before it pulls on it, a little later. That delay along the rope is what moves the shape."
+  ],
+  "equation": {
+   "tex": "\\begin{gathered}y = A\\sin\\Big(\\frac{2\\pi}{\\lambda}(x - vt)\\Big)\\\\ v = f\\lambda\\end{gathered}",
+   "caption": "The shape at time t is the starting shape moved v t to the right."
+  },
+  "figure": {
+   "tool": "graph",
+   "model": "travelling-wave",
+   "lam": 1,
+   "f": 2,
+   "t": 0.5,
+   "caption": "Half the wavelength at twice the frequency: the same speed, 2 m/s.",
+   "alt": "A shorter wave with the marked crest moved 1 m"
+  }
+ },
+ "try": {
+  "q": "Middle A on a piano is 440 Hz, and sound travels at 343 m/s in air. How long is the wave? What happens to it one octave up?",
+  "a": [
+   "343 divided by 440 is 0.78 m.",
+   "One octave up doubles the frequency to 880 Hz. The speed of sound stays the same, so the wavelength halves, to 0.39 m."
+  ]
+ },
+ "mission": {
+  "task": "Show that y = A sin(2 pi (x - v t) / wavelength) is the starting shape moved v t to the right. Then sketch the wave at the start and a quarter period later, and mark how far one crest has moved.",
+  "solution": [
+   {
+    "eq": {
+     "tex": "y(x, t) = y(x - vt,\\, 0)",
+     "caption": "Whatever height the start had at x minus v t, the wave has at x a time t later: the shape has moved v t."
+    }
+   },
+   {
+    "t": "A quarter period later each crest has moved a quarter wavelength to the right, while each bit of rope has only moved up or down."
+   }
+  ]
+ },
+ "threads": [
+  {
+   "id": "m2-wheel",
+   "label": "The turning-wheel sine"
+  },
+  {
+   "id": "e1-seismic-waves",
+   "label": "Earthquake waves through the Earth"
+  }
+ ],
+ "reading": [
+  {
+   "cite": "Richard Feynman, The Feynman Lectures on Physics, Volume I, chapter 47: Sound. The Wave Equation.",
+   "url": "https://www.feynmanlectures.caltech.edu/I_47.html",
+   "note": "Free to read online."
+  }
+ ],
+ "extend": {
+  "text": [
+   "The speed is set by the material, not by the source. On a rope it is the square root of the tension over the mass per metre; in air at 20 degrees C sound goes about 343 m/s. The source sets the frequency, and the wavelength follows.",
+   "Rope waves, sound and water waves all need something to travel in. Light does not, as the last card of this module shows."
+  ]
+ }
+}

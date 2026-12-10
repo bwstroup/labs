@@ -1,0 +1,96 @@
+{
+ "id": "p3-light",
+ "module": "P3",
+ "title": "Induction, and light as a wave of fields",
+ "level": "L2",
+ "prereqs": [
+  {
+   "id": "p3-fields",
+   "label": "The electric field"
+  }
+ ],
+ "interactive": {
+  "tool": "graph",
+  "model": "generator",
+  "N": 100,
+  "f": 50,
+  "caption": "Fig. 1 · Voltage from a coil turning in a 0.1 T magnet, coil area 0.01 square metres. Drag the peak to change the speed.",
+  "eqCaption": "Peak voltage from the turning coil."
+ },
+ "idea": [
+  "A changing magnetic field makes an electric field: turn a coil near a magnet and a voltage appears. Every power station runs on this.",
+  "Maxwell added that a changing electric field makes a magnetic one. Together they can keep each other going through empty space: that wave is light."
+ ],
+ "mechanism": {
+  "text": [
+   "The voltage is set by how fast the magnetic field through the coil changes. Maxwell's equations predict a wave of linked fields, its speed fixed by two constants measured on a lab bench."
+  ],
+  "equation": {
+   "tex": "\\begin{gathered}\\mathcal{E} = -N\\frac{d\\Phi}{dt}\\\\ c = \\frac{1}{\\sqrt{\\mu_0\\varepsilon_0}}\\\\ = 3.00\\times10^{8}\\ \\text{m/s}\\end{gathered}",
+   "caption": "Faraday's law, and the speed Maxwell found for waves of electric and magnetic field."
+  },
+  "figure": {
+   "tool": "graph",
+   "model": "generator",
+   "N": 200,
+   "f": 60,
+   "caption": "200 turns at 60 turns a second: a peak of 75 V.",
+   "alt": "A fast, tall sine wave of voltage"
+  }
+ },
+ "try": {
+  "q": "A coil of 100 turns and 0.01 square metres turns 50 times a second in a 0.1 T field. What is the peak voltage? What changes if it turns twice as fast?",
+  "a": [
+   "N B A times 2 pi f: 100 times 0.1 times 0.01 times 314, about 31.4 V.",
+   "Twice as fast doubles both the frequency, to 100 Hz, and the peak voltage, to 62.8 V."
+  ]
+ },
+ "mission": {
+  "task": "The magnetic flux through a coil at angle omega t is B A cos(omega t). Differentiate to find the voltage and its peak. Then check Maxwell's number: 1 over the square root of the magnetic constant times the electric constant.",
+  "solution": [
+   {
+    "eq": {
+     "tex": "\\begin{gathered}\\mathcal{E} = -N\\frac{d}{dt}\\big(BA\\cos\\omega t\\big)\\\\ = NBA\\omega\\sin\\omega t\\end{gathered}",
+     "caption": "The voltage swings as a sine wave, with peak N B A omega."
+    }
+   },
+   {
+    "eq": {
+     "tex": "\\begin{gathered}\\mu_0 = 1.2566\\times10^{-6}\\\\ \\varepsilon_0 = 8.854\\times10^{-12}\\\\ \\Rightarrow\\; c = 2.998\\times10^{8}\\ \\text{m/s}\\end{gathered}",
+     "caption": "Two constants from magnets and capacitors give the measured speed of light."
+    }
+   },
+   {
+    "t": "Maxwell saw this match in 1862 and concluded that light is an electromagnetic wave."
+   }
+  ]
+ },
+ "threads": [
+  {
+   "id": "p5-light-speed",
+   "label": "Why light's speed is the same for everyone"
+  },
+  {
+   "id": "x3-maxwell",
+   "label": "Maxwell and the unity of light"
+  }
+ ],
+ "reading": [
+  {
+   "cite": "Richard Feynman, The Feynman Lectures on Physics, Volume II, chapter 17: The Laws of Induction.",
+   "url": "https://www.feynmanlectures.caltech.edu/II_17.html",
+   "note": "Free to read online."
+  },
+  {
+   "cite": "Richard Feynman, The Feynman Lectures on Physics, Volume I, chapter 28: Electromagnetic Radiation.",
+   "url": "https://www.feynmanlectures.caltech.edu/I_28.html",
+   "note": "Free to read online."
+  }
+ ],
+ "extend": {
+  "text": [
+   "Radio, microwaves, light and X-rays are the same wave at different wavelengths, from kilometres down to less than a billionth of a metre.",
+   "Mains electricity runs at 50 or 60 Hz because the generators in power stations turn at that rate, or at a simple fraction of it with more magnet poles."
+  ]
+ }
+}

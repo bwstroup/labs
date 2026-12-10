@@ -1,0 +1,94 @@
+{
+ "id": "p3-fermat",
+ "module": "P3",
+ "title": "Fermat's least time and refraction",
+ "level": "L2",
+ "prereqs": [
+  {
+   "id": "p1-least-action",
+   "label": "Least action"
+  }
+ ],
+ "interactive": {
+  "tool": "graph",
+  "model": "refraction",
+  "m": "water",
+  "x": 240,
+  "caption": "Fig. 1 · Light goes from A in air to B under water. Drag where it crosses the surface; the small graph shows the time taken.",
+  "eqCaption": "Snell's law, tested on your path."
+ },
+ "idea": [
+  "Light is slower in water and glass, so the quickest path from A to B is not straight: it spends less of its trip in the slow part.",
+  "That bend at the surface is refraction, and the quickest path obeys Snell's law exactly."
+ ],
+ "mechanism": {
+  "text": [
+   "In a material with refractive index n, light travels at c over n: 1.33 for water, about 1.5 for glass. Near the quickest path the time hardly changes, the same flat valley floor as in least action."
+  ],
+  "equation": {
+   "tex": "\\begin{gathered}t = \\frac{L_1}{c} + \\frac{n L_2}{c}\\\\ \\frac{dt}{dx} = 0\\\\ \\Rightarrow\\; \\sin\\theta_1 = n\\sin\\theta_2\\end{gathered}",
+   "caption": "Set the slope of the travel time to zero and Snell's law comes out."
+  },
+  "figure": {
+   "tool": "graph",
+   "model": "refraction",
+   "m": "glass",
+   "x": 225,
+   "caption": "Glass is slower still, so the quickest path bends more sharply.",
+   "alt": "A light path bending at the surface of glass"
+  }
+ },
+ "try": {
+  "q": "A lifeguard runs at 7 m/s and swims at 2 m/s. Why is the best route to a swimmer not straight at them, and which way does it bend?",
+  "a": [
+   "Swimming is slow, so the best route runs further along the beach and swims less, just as light spends less of its path in water.",
+   "It obeys Snell's law with n equal to 7 over 2: the sine of the running angle is 3.5 times the sine of the swimming angle."
+  ]
+ },
+ "mission": {
+  "task": "Write the travel time from A to B through a crossing point x. Set its slope to zero to derive Snell's law. Then find the critical angle for glass, beyond which light inside cannot get out.",
+  "solution": [
+   {
+    "eq": {
+     "tex": "\\begin{gathered}c\\,t = \\sqrt{x^2 + a^2}\\\\ +\\, n\\sqrt{(w - x)^2 + b^2}\\end{gathered}",
+     "caption": "a is A's height above the surface, b is B's depth, w the distance across."
+    }
+   },
+   {
+    "eq": {
+     "tex": "\\begin{gathered}\\frac{x}{\\sqrt{x^2+a^2}}\\\\ = n\\,\\frac{w-x}{\\sqrt{(w-x)^2+b^2}}\\\\ \\Rightarrow\\; \\sin\\theta_1 = n\\sin\\theta_2\\end{gathered}",
+     "caption": "Each fraction is the sine of an angle from the upright."
+    }
+   },
+   {
+    "eq": {
+     "tex": "\\begin{gathered}\\sin\\theta_c = \\frac{1}{1.5}\\\\ \\Rightarrow\\; \\theta_c = 41.8^\\circ\\end{gathered}",
+     "caption": "At this angle the light would leave along the surface; any steeper and it reflects back in. Optical fibres trap light this way."
+    }
+   }
+  ]
+ },
+ "threads": [
+  {
+   "id": "m2-variations",
+   "label": "Calculus of variations"
+  },
+  {
+   "id": "a4-telescopes",
+   "label": "Lenses and telescopes"
+  }
+ ],
+ "reading": [
+  {
+   "cite": "Richard Feynman, The Feynman Lectures on Physics, Volume I, chapter 26: Optics: the Principle of Least Time.",
+   "url": "https://www.feynmanlectures.caltech.edu/I_26.html",
+   "note": "Free to read online."
+  }
+ ],
+ "extend": {
+  "text": [
+   "Pierre de Fermat stated the principle in 1662. It says light must be slower in water; Newton's particle picture said faster. Foucault measured it in 1850: slower.",
+   "A lens follows the same rule. Every path through it to the focus takes the same time: the thick glass in the middle slows the short central ray to match the longer outer ones."
+  ]
+ }
+}
