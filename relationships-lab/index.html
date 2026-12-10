@@ -240,16 +240,33 @@ var ac=null;
 function ctx(){if(!ac){try{ac=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}}if(ac&&ac.state==="suspended")ac.resume();return ac;}
 try{if(navigator.audioSession)navigator.audioSession.type="playback";}catch(e){}
 var current=null;
-function speak(key){
+/* Pacing. One thing at a time: buttons wait for the voice to finish, then a short beat.
+   epoch changes on every new screen, so timers from an old screen do nothing. */
+var epoch=0, speakId=0, pending=null;
+var BEAT=500, NEXT=1500;
+function after(ms,fn){var e=epoch;setTimeout(function(){if(e===epoch)fn();},ms);}
+function estMs(text){return 600+text.length*65;}
+function readMs(text){return Math.max(1500,Math.min(4500,String(text).split(/\s+/).length*240));}
+function lock(sel){paper.querySelectorAll(sel).forEach(function(x){x.disabled=true;});}
+function unlock(sel){paper.querySelectorAll(sel).forEach(function(x){if(!x.classList.contains("wrong")&&!x.classList.contains("right"))x.disabled=false;});}
+function speak(key,done){
   var text=C.lines[key]||key; var cap=document.getElementById("caption"); if(cap)cap.textContent=text;
-  if(state.sound!=="on")return;
-  var clip=VOICE[text]; var a=ctx(); if(!clip||!a)return;
+  var id=++speakId, e=epoch, fired=false;
+  if(!done&&pending)done=pending;   /* tapping the speaker again keeps the wait going */
+  pending=done||null;
+  function fire(){if(fired||id!==speakId||e!==epoch)return;fired=true;pending=null;if(done)done();}
+  var clip=VOICE[text], a=(state.sound==="on")?ctx():null;
+  if(current){try{current.stop();}catch(err){}current=null;}
+  if(!clip||!a){setTimeout(fire,estMs(text));return;}
   try{
-    if(current){try{current.stop();}catch(e){}}
     var bin=atob(clip.split(",").pop()), buf=new Uint8Array(bin.length);
     for(var i=0;i<bin.length;i++)buf[i]=bin.charCodeAt(i);
-    a.decodeAudioData(buf.buffer,function(b){var s=a.createBufferSource();s.buffer=b;s.connect(a.destination);s.start();current=s;},function(){});
-  }catch(e){}
+    a.decodeAudioData(buf.buffer,function(b){
+      if(id!==speakId)return;
+      var s=a.createBufferSource();s.buffer=b;s.connect(a.destination);s.start();current=s;
+      setTimeout(fire,b.duration*1000+150);
+    },function(){setTimeout(fire,estMs(text));});
+  }catch(err){setTimeout(fire,estMs(text));}
 }
 function tone(right){
   if(state.sound!=="on")return; var a=ctx(); if(!a)return;
@@ -287,6 +304,7 @@ function updateTiles(){
   newestTile=false;
 }
 function show(html,plateTitle,plateCap){
+  epoch++; pending=null;
   paper.innerHTML='<div class="screen">'+html+'</div>';
   setPlate(plateTitle,plateCap||"Relationships Lab · Friends of the Pod");
   updateTiles(); window.scrollTo(0,0);
@@ -338,7 +356,7 @@ function homeLittle(){
     '<div class="pics"><img src="'+img("elephant-happy")+'" alt=""></div><span class="cap">Feelings</span></button>'+
     '<button type="button" data-go="connection" aria-label="Ollie\'s games"><div class="pics"><img src="'+img("otter-happy")+'" alt=""></div><span class="cap">Ollie</span></button></div>',
     "The Lagoon","Home of the Pod · Relationships Lab");
-  wire(); speak("home_everett");
+  wire(); lock(".bigpick button"); speak("home_everett",function(){unlock(".bigpick button");});
 }
 function feelBig(){
   var done=state.scenes.length,total=C.scenes.length;
@@ -356,7 +374,7 @@ function feelLittle(){
     '<button type="button" data-go="find" aria-label="Find the face">'+ICON.look+'<div class="pics"><img src="'+img("otter-happy")+'" alt=""><img src="'+img("otter-sad")+'" alt=""></div><span class="cap">Find the face</span></button>'+
     '<button type="button" data-go="checkin" aria-label="How do you feel?">'+ICON.heart+'<div class="pics"><img src="'+img("elephant-rest")+'" alt=""></div><span class="cap">How do you feel?</span></button>'+
     '</div>',"Station 1 · Savanna Shade","Feelings, with Nana Tembo · Relationships Lab");
-  wire(); speak("feel_menu_everett");
+  wire(); lock(".bigpick button"); speak("feel_menu_everett",function(){unlock(".bigpick button");});
 }
 
 /* Everett: find the face. 5 finds earn a tile. */
@@ -374,21 +392,20 @@ function findFace(){
     '<div class="faces three">'+find.opts.map(function(o,i){return '<button class="face" type="button" data-i="'+i+'" aria-label="'+esc(C.lines["find_"+o.f].replace("Find ","").replace(".",""))+' face"><img src="'+img(o.img)+'" alt=""></button>';}).join("")+'</div>'+
     '<div class="row" style="margin-top:16px"><span class="sr">'+find.count+' of 5 found</span>'+dots+'</div><div class="caption" id="caption"></div>',
     "Station 1 · Find the face","Feelings, with Nana Tembo · Relationships Lab");
-  wire(); speak("find_"+find.target);
+  wire(); lock(".face"); speak("find_"+find.target,function(){after(BEAT,function(){unlock(".face");});});
   paper.querySelectorAll(".face").forEach(function(b){b.onclick=function(){
     var o=find.opts[+b.dataset.i];
     if(o.f===find.target){
-      b.classList.add("right"); tone(true); speak("yes_"+o.f);
-      paper.querySelectorAll(".face").forEach(function(x){x.disabled=true;});
+      b.classList.add("right"); tone(true); lock(".face");
       find.count++;
-      setTimeout(function(){
+      speak("yes_"+o.f,function(){after(NEXT,function(){
         if(find.count>=5){find.count=0;state.findTiles++;save();newestTile=true;
-          show('<div class="reward">'+mosaic(true)+'<span>You found them all! One tile for the Lagoon.</span></div><div class="caption" id="caption"></div>'+
+          show('<div class="reward">'+mosaic(true)+'<span>'+esc(C.lines.find_done)+'</span></div><div class="caption" id="caption"></div>'+
             '<div class="row" style="margin-top:24px"><button class="btn" type="button" id="again" style="min-height:72px">Play again</button></div>',"Station 1 · Find the face","Feelings, with Nana Tembo · Relationships Lab");
-          speak("find_done"); document.getElementById("again").onclick=function(){newFind();findFace();};
+          lock("#again"); speak("find_done",function(){after(BEAT,function(){unlock("#again");});}); document.getElementById("again").onclick=function(){newFind();findFace();};
         } else {newFind();findFace();}
-      },1400);
-    } else {b.classList.add("wrong");b.disabled=true;tone(false);speak("no_"+o.f);}
+      });});
+    } else {b.classList.add("wrong");b.disabled=true;tone(false);lock(".face");speak("no_"+o.f,function(){after(BEAT,function(){unlock(".face");});});}
   };});
 }
 
@@ -397,13 +414,16 @@ function checkin(){
   show('<div class="prompt"><button class="say" type="button" data-say="checkin_ask" aria-label="Hear it again">'+ICON.speaker+'</button><span>How do you feel?</span></div>'+
     '<div class="faces six">'+C.everett.map(function(f){return '<button class="face" type="button" data-f="'+f+'" aria-label="'+esc(feeling(f).word)+'"><img src="'+img(C.faces[f][f==="calm"?0:0])+'" alt=""></button>';}).join("")+'</div><div class="caption" id="caption"></div><div id="after"></div>',
     "Station 1 · How do you feel?","Feelings, with Nana Tembo · Relationships Lab");
-  wire(); speak("checkin_ask");
+  wire(); lock(".face"); speak("checkin_ask",function(){after(BEAT,function(){unlock(".face");});});
   paper.querySelectorAll(".face").forEach(function(b){b.onclick=function(){
     paper.querySelectorAll(".face").forEach(function(x){x.classList.remove("right");});
-    b.classList.add("right"); speak("checkin_"+b.dataset.f);
+    b.classList.add("right"); lock(".face"); document.getElementById("after").innerHTML="";
     var hard=["sad","angry","afraid"].indexOf(b.dataset.f)>=0;
+    speak("checkin_"+b.dataset.f,function(){after(BEAT,function(){
+    paper.querySelectorAll(".face").forEach(function(x){x.disabled=false;});
     document.getElementById("after").innerHTML=hard?'<div class="row" style="margin-top:20px"><button class="btn" type="button" data-go="breathe" style="min-height:72px;display:inline-flex;align-items:center;gap:10px">'+ICON.breath.replace('<svg','<svg style="width:32px;height:32px"')+'<span>Breathe with Nana</span></button></div>':"";
     wire();
+    });});
   };});
 }
 function breathe(){
@@ -412,13 +432,13 @@ function breathe(){
     "Station 1 · Breathe with Nana","Feelings, with Nana Tembo · Relationships Lab");
   var c=document.getElementById("circle"),w=document.getElementById("bword"),st=document.getElementById("bstart");
   st.onclick=function(){
-    st.style.display="none"; speak("breathe_start"); var n=0;
+    st.style.display="none"; var n=0;
+    speak("breathe_start",function(){after(1000,step);});
     function step(){
       if(route.screen!=="breathe")return;
-      if(n>=6){c.classList.remove("big");w.textContent="";speak("breathe_done");st.textContent="Again";st.style.display="";return;}
+      if(n>=6){c.classList.remove("big");w.textContent="";speak("breathe_done",function(){after(BEAT,function(){st.textContent="Again";st.style.display="";});});return;}
       var inn=n%2===0; c.classList.toggle("big",inn); w.textContent=inn?"In":"Out"; speak(inn?"breathe_in":"breathe_out"); n++; setTimeout(step,4000);
     }
-    setTimeout(step,1800);
   };
 }
 
@@ -462,9 +482,10 @@ function detective(){
       b.classList.add("right"); tone(true);
       paper.querySelectorAll("#opts .face").forEach(function(x){x.disabled=true;});
       n1.innerHTML='<div class="note good">'+ICON.check+'<span><b>'+esc(feeling(id).word)+'.</b> '+esc(feeling(id).means)+'</span></div>';
-      part2();
+      after(readMs(feeling(id).means),part2);
     } else {
       b.classList.add("wrong"); b.disabled=true; tone(false); det.firstTry=false;
+      lock("#opts .face"); after(readMs(feeling(id).means),function(){unlock("#opts .face");});
       n1.innerHTML='<div class="note not-yet">'+ICON.again+'<span>Not quite. '+esc(feeling(id).word)+' means: '+esc(feeling(id).means.charAt(0).toLowerCase()+feeling(id).means.slice(1))+' Read the scene again.</span></div>';
     }
   };});
@@ -481,10 +502,11 @@ function detective(){
         n2.innerHTML='<div class="note good">'+ICON.check+'<span>'+esc(r.why)+'</span></div>'+
           (fresh?'<div class="reward">'+mosaic(true)+'<span>Scene solved. '+state.scenes.length+' of '+C.scenes.length+' tiles earned.</span></div>':'')+
           '<div class="row" style="margin-top:16px"><button class="btn" type="button" id="nextScene">'+(last?'Back to scene 1':'Next scene')+'</button><button class="btn quiet" type="button" data-go="feelings">Back to Feelings</button></div>';
-        wire();
+        wire(); lock("#n2 .btn"); after(readMs(r.why),function(){unlock("#n2 .btn");});
         document.getElementById("nextScene").onclick=function(){startScene(last?0:det.i+1);detective();};
       } else {
         b.classList.add("wrong"); b.disabled=true; tone(false);
+        lock("#part2 .answer"); after(readMs(r.why),function(){unlock("#part2 .answer");});
         n2.innerHTML='<div class="note not-yet">'+ICON.again+'<span>'+esc(r.why)+' Try another.</span></div>';
       }
     };});
@@ -548,9 +570,10 @@ function spotter(){
     if(a.ok){
       b.classList.add("right"); tone(true); paper.querySelectorAll("#asks .answer").forEach(function(x){x.disabled=true;});
       n1.innerHTML='<div class="note good">'+ICON.check+'<span><b>That\'s the bid.</b> The words are small; what\'s underneath is the point.</span></div>';
-      part2();
+      after(1500,part2);
     } else {
       b.classList.add("wrong"); b.disabled=true; tone(false);
+      lock("#asks .answer"); after(1800,function(){unlock("#asks .answer");});
       n1.innerHTML='<div class="note not-yet">'+ICON.again+'<span>Not quite. Read what '+esc(who.name)+' says and does again. What would make '+esc(who.name)+' feel answered?</span></div>';
     }
   };});
@@ -567,10 +590,11 @@ function spotter(){
         n2.innerHTML='<div class="note good">'+ICON.check+'<span><b>'+KIND.toward+'.</b> '+esc(r.why)+'</span></div>'+
           (fresh?'<div class="reward">'+mosaic(true)+'<span>Scene solved. '+state.bids.length+' of '+C.bids.length+' tiles earned.</span></div>':'')+
           '<div class="row" style="margin-top:16px"><button class="btn" type="button" id="nextBid">'+(last?'Back to scene 1':'Next scene')+'</button><button class="btn quiet" type="button" data-go="connection">Back to Connection</button></div>';
-        wire();
+        wire(); lock("#n2 .btn"); after(readMs(r.why),function(){unlock("#n2 .btn");});
         document.getElementById("nextBid").onclick=function(){startBid(last?0:spot.i+1);spotter();};
       } else {
         b.classList.add("wrong"); b.disabled=true; tone(false);
+        lock("#part2 .answer"); after(readMs(r.why),function(){unlock("#part2 .answer");});
         n2.innerHTML='<div class="note not-yet">'+ICON.again+'<span><b>'+KIND[r.kind]+'.</b> '+esc(r.why)+' Try another.</span></div>';
       }
     };});
@@ -584,14 +608,14 @@ function connLittle(){
     '<button type="button" data-go="look" aria-label="Look with Ollie">'+ART.eyes+'<div class="pics"><img src="'+img("otter-happy")+'" alt=""></div><span class="cap">Look!</span></button>'+
     '<button type="button" data-go="help" aria-label="Help Ollie">'+ICON.heart+'<div class="pics"><img src="'+img("otter-sad")+'" alt=""></div><span class="cap">Help Ollie</span></button>'+
     '</div>',S2,S2C);
-  wire(); speak("conn_menu_everett");
+  wire(); lock(".bigpick button"); speak("conn_menu_everett",function(){unlock(".bigpick button");});
 }
 function dots(n){var d="";for(var i=0;i<5;i++)d+='<span aria-hidden="true" style="display:inline-block;width:14px;height:14px;border-radius:50%;border:2px solid var(--brass);background:'+(i<n?'var(--brass)':'transparent')+'"></span>';return '<span class="sr">'+n+' of 5</span>'+d;}
 function doneScreen(line,again,plateT){
   newestTile=true;
   show('<div class="reward">'+mosaic(true)+'<span>'+esc(C.lines[line])+'</span></div><div class="caption" id="caption"></div>'+
     '<div class="row" style="margin-top:24px"><button class="btn" type="button" id="again" style="min-height:72px">Play again</button></div>',plateT,S2C);
-  speak(line); document.getElementById("again").onclick=again;
+  lock("#again"); speak(line,function(){after(BEAT,function(){unlock("#again");});}); document.getElementById("again").onclick=again;
 }
 var look={count:0,item:null,last:null};
 function lookGame(){
@@ -602,16 +626,15 @@ function lookGame(){
     '<div class="choices"><button class="choice" type="button" id="lookBtn" aria-label="Look">'+ART.eyes+'<span class="cap">Look</span></button>'+
     '<button class="choice quiet" type="button" id="awayBtn" aria-label="Walk away">'+ART.away+'<span class="cap">Walk away</span></button></div>'+
     '<div class="row" style="margin-top:16px">'+dots(look.count)+'</div>',S2+": Look!",S2C);
-  speak("look_ask");
-  document.getElementById("awayBtn").onclick=function(){tone(false);speak("look_away");};
+  lock(".choice"); speak("look_ask",function(){after(BEAT,function(){unlock(".choice");});});
+  document.getElementById("awayBtn").onclick=function(){tone(false);lock(".choice");speak("look_away",function(){after(BEAT,function(){unlock(".choice");});});};
   document.getElementById("lookBtn").onclick=function(){
     document.getElementById("lookBtn").disabled=true; document.getElementById("awayBtn").disabled=true;
-    document.getElementById("found").classList.add("show"); tone(true); speak("look_"+look.item); look.count++;
-    setTimeout(function(){
-      if(route.screen!=="look")return;
+    document.getElementById("found").classList.add("show"); tone(true); look.count++;
+    speak("look_"+look.item,function(){after(NEXT,function(){
       if(look.count>=5){look.count=0;state.lookTiles++;save();doneScreen("look_done",function(){lookGame();},S2+": Look!");}
       else lookGame();
-    },2600);
+    });});
   };
 }
 var help={count:0,need:null,last:null};
@@ -622,17 +645,15 @@ function helpGame(){
     '<div class="caption" id="caption"></div>'+
     '<div class="faces four">'+C.help_items.map(function(it){return '<button class="face" type="button" data-id="'+it.id+'" aria-label="'+esc(it.name)+'">'+ART[it.id]+'<span class="w">'+esc(it.name)+'</span></button>';}).join("")+'</div>'+
     '<div class="row" style="margin-top:16px">'+dots(help.count)+'</div>',S2+": Help Ollie",S2C);
-  wire(); speak("help_"+h.feeling);
+  wire(); lock(".face"); speak("help_"+h.feeling,function(){after(BEAT,function(){unlock(".face");});});
   paper.querySelectorAll(".face").forEach(function(b){b.onclick=function(){
     if(h.ok.indexOf(b.dataset.id)>=0){
-      b.classList.add("right"); tone(true); speak("helped_"+b.dataset.id);
-      paper.querySelectorAll(".face").forEach(function(x){x.disabled=true;}); help.count++;
-      setTimeout(function(){
-        if(route.screen!=="help")return;
+      b.classList.add("right"); tone(true); lock(".face"); help.count++;
+      speak("helped_"+b.dataset.id,function(){after(NEXT,function(){
         if(help.count>=5){help.count=0;state.helpTiles++;save();doneScreen("help_done",function(){helpGame();},S2+": Help Ollie");}
         else helpGame();
-      },2200);
-    } else {b.classList.add("wrong");b.disabled=true;tone(false);speak("hint_"+h.feeling);}
+      });});
+    } else {b.classList.add("wrong");b.disabled=true;tone(false);lock(".face");speak("hint_"+h.feeling,function(){after(BEAT,function(){unlock(".face");});});}
   };});
 }
 
@@ -667,7 +688,7 @@ fetch("content.json").then(function(r){return r.json();}).then(function(c){
 </script>
 <!-- app-version: start -->
 <!-- Kept in step with BATON.md. To change it, change BATON.md and run tools/sync_versions.py. -->
-<script>window.APP_VERSION={"app": "Relationships Lab", "version": "v3", "date": "2026-12-10"};</script>
+<script>window.APP_VERSION={"app": "Relationships Lab", "version": "v4", "date": "2026-12-10"};</script>
 <!-- app-version: end -->
 </body>
 </html>
