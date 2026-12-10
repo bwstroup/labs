@@ -72,7 +72,7 @@
   "Phrase: the full sentence you want. Shortcut: the shorthand, for example x- for \"Explain this more simply\".",
   "You don't need this to use the shorthand: Claude reads it as typed. It only helps if you want the long form to appear."
  ],
- "later": "Coming later: our own alphabet and a custom keyboard. They will be a display layer: each command keeps its plain-text spelling underneath (the glyph slot in each entry), so Claude still reads it cheaply.",
+ "later": "Coming later: our own alphabet, named Kernel, and a custom keyboard. They will be a display layer: each command keeps its plain-text spelling underneath (the glyph slot in each entry), so Claude still reads it cheaply.",
  "atlas": {
   "card": { "name": "Shorthand", "tag": "SH", "nat": "fix@SA/chk/pub", "fam": "Constructed · ours · v0.1", "why": "Our token-saving command language. Tap to open its cheat sheet." },
   "matrix": {

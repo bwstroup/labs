@@ -280,3 +280,11 @@ button.rm{width:100%;border:0;border-top:1px solid var(--line);background:none;f
 .morse{font-family:ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:.1em;font-size:14px;color:var(--ink)}
 .spellout,.morseout{min-height:1.5em;font-size:16px;margin:8px 0 0;overflow-wrap:anywhere}
 .morseout{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:20px;letter-spacing:.12em}
+
+/* Toki Pona module */
+button.ex-row{display:block;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;min-height:44px}
+.tp-gloss{margin-top:10px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:60px}
+.tp-gloss .gw .w{font-size:18px}
+#tp-list .row{grid-template-columns:120px minmax(0,1fr)}
+#tp-list .lt{margin-left:4px}
+#tpq-c .choice{min-height:56px;justify-content:center}

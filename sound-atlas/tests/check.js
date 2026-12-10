@@ -79,6 +79,23 @@ T("?!", "I'm confused about this");
 T("go", "Go ahead with it");
 ok(SH.parse("good", sh)[0].entry === null, "unknown words are reported, not guessed");
 
+/* ---------- Toki Pona ---------- */
+const TPm = require(path.join(ROOT, "modules/toki-pona/module.js"));
+const tp = J("modules/toki-pona/toki-pona.json");
+const PU = "a akesi ala alasa ale anpa ante anu awen e en esun ijo ike ilo insa jaki jan jelo jo kala kalama kama kasi ken kepeken kili kiwen ko kon kule kulupu kute la lape laso lawa len lete li lili linja lipu loje lon luka lukin lupa ma mama mani meli mi mije moku moli monsi mu mun musi mute nanpa nasa nasin nena ni nimi noka o olin ona open pakala pali palisa pan pana pi pilin pimeja pini pipi poka poki pona pu sama seli selo seme sewi sijelo sike sin sina sinpin sitelen sona soweli suli suno supa suwi tan taso tawa telo tenpo toki tomo tu unpa uta utala walo wan waso wawa weka wile".split(" ");
+const KU = "kin namako oko kipisi leko monsuta tonsi jasima kijetesantakalu soko meso epiku kokosila lanpan n misikeke ku".split(" ");
+const tpw = Object.fromEntries(tp.words.map(w => [w.word, w]));
+ok(PU.length === 120 && PU.every(w => tpw[w] && tpw[w].set === "pu"), "all 120 pu words present");
+ok(KU.every(w => tpw[w] && tpw[w].set !== "pu"), "all 17 ku suli additions present");
+ok(tp.words.length === 137, `137 essential words (found ${tp.words.length})`);
+ok(tp.words.every(w => w.gloss && w.group && w.id === "sound-atlas/toki-pona/" + w.word), "every word has a meaning, group and id");
+ok(tp.words.every(w => TPm.wellFormed(w.word) || w.word === "n"), "every word follows Toki Pona spelling rules");
+ok(!TPm.wellFormed("ti") && !TPm.wellFormed("wuta") && !TPm.wellFormed("sinmo") && TPm.wellFormed("Pelin"), "spelling checker rejects ti, wu, nm");
+ok(tp.grammar.length === 12 && tp.grammar.every(g => g.examples.length), "12 grammar lessons with examples");
+for (const g of tp.grammar) for (const [s] of g.examples) { const gl = TPm.gloss(s.replace("...", ""), tp); ok(gl.every(t => !t.unknown), `lesson example "${s}" uses only dictionary words`); }
+const g1 = TPm.gloss("jan Ana o, o kama!", tp);
+ok(g1[1].name && g1[0].word.word === "jan" && g1.length === 5, "reader marks names and splits punctuation");
+
 /* Characters off the first two iPhone keyboard pages need an extra tap (#+=). Listed, not failed. */
 const EASY = /^[A-Za-z0-9\-\/:;()$&@".,?!']*$/;
 const extra = codes.filter(c => !EASY.test(c));
