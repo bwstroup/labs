@@ -1,8 +1,32 @@
 {
- "_note": "Voices: Nana Tembo is bf_emma (gentle British woman); Echo the dolphin is am_puck (playful American man). Record: python3 tools/record_voice.py relationships-lab/voice_script.json relationships-lab/voice.json",
+ "_note": "Built by make_content.py from each line's speaker. Record: python3 tools/record_voice.py relationships-lab/voice_script.json relationships-lab/voice.json",
  "voice": "bf_emma",
  "speed": 0.95,
  "lines": {
+  "A bandage! That feels better.": [
+   "A bandage! That feels better.",
+   "bm_fable"
+  ],
+  "A heart pebble! Thanks for looking.": [
+   "A heart pebble! Thanks for looking.",
+   "bm_fable"
+  ],
+  "A little fish! Thanks for looking.": [
+   "A little fish! Thanks for looking.",
+   "bm_fable"
+  ],
+  "A shell! Thanks for looking.": [
+   "A shell! Thanks for looking.",
+   "bm_fable"
+  ],
+  "A starfish! Thanks for looking.": [
+   "A starfish! Thanks for looking.",
+   "bm_fable"
+  ],
+  "A tiny crab! Thanks for looking.": [
+   "A tiny crab! Thanks for looking.",
+   "bm_fable"
+  ],
   "All done. Good breathing.": "All done. Good breathing.",
   "Breathe in.": "Breathe in.",
   "Breathe out.": "Breathe out.",
@@ -12,21 +36,85 @@
   "Find sad.": "Find sad.",
   "Find scared.": "Find scared.",
   "Find surprised.": "Find surprised.",
-  "Hi! I'm Echo. Tap Nana to play with feelings.": [
-   "Hi! I'm Echo. Tap Nana to play with feelings.",
+  "Hey, over here! Will you look?": [
+   "Hey, over here! Will you look?",
+   "bm_fable"
+  ],
+  "Hi! I'm Echo. Tap Nana or Ollie to play.": [
+   "Hi! I'm Echo. Tap Nana or Ollie to play.",
    "am_puck"
   ],
+  "High five! Yay!": [
+   "High five! Yay!",
+   "bm_fable"
+  ],
+  "Holding paws helps. Thank you.": [
+   "Holding paws helps. Thank you.",
+   "bm_fable"
+  ],
   "How do you feel? Tap a face.": "How do you feel? Tap a face.",
+  "I dropped my ice cream. I feel sad.": [
+   "I dropped my ice cream. I feel sad.",
+   "bm_fable"
+  ],
+  "I won the race! I feel happy!": [
+   "I won the race! I feel happy!",
+   "bm_fable"
+  ],
   "I'm Nana. Find the face, or tell me how you feel.": "I'm Nana. Find the face, or tell me how you feel.",
+  "I'm Ollie! Look with me, or help me.": [
+   "I'm Ollie! Look with me, or help me.",
+   "bm_fable"
+  ],
+  "I'm happy! Give me a high five!": [
+   "I'm happy! Give me a high five!",
+   "bm_fable"
+  ],
+  "I'm sad. A hug would help.": [
+   "I'm sad. A hug would help.",
+   "bm_fable"
+  ],
+  "I'm shy. Will you hold my paw?": [
+   "I'm shy. Will you hold my paw?",
+   "bm_fable"
+  ],
+  "I'm worried. Will you hold my paw?": [
+   "I'm worried. Will you hold my paw?",
+   "bm_fable"
+  ],
   "Let's breathe together. Watch the circle.": "Let's breathe together. Watch the circle.",
+  "Look! Look what I found!": [
+   "Look! Look what I found!",
+   "bm_fable"
+  ],
+  "My paw hurts. A bandage would help.": [
+   "My paw hurts. A bandage would help.",
+   "bm_fable"
+  ],
+  "Ow! I bumped my paw.": [
+   "Ow! I bumped my paw.",
+   "bm_fable"
+  ],
+  "Thanks for the hug.": [
+   "Thanks for the hug.",
+   "bm_fable"
+  ],
   "That one is angry. Try again.": "That one is angry. Try again.",
   "That one is calm. Try again.": "That one is calm. Try again.",
   "That one is happy. Try again.": "That one is happy. Try again.",
   "That one is sad. Try again.": "That one is sad. Try again.",
   "That one is scared. Try again.": "That one is scared. Try again.",
   "That one is surprised. Try again.": "That one is surprised. Try again.",
-  "Welcome to the Lagoon. Nana's Feelings station is open.": [
-   "Welcome to the Lagoon. Nana's Feelings station is open.",
+  "The storm is so loud. I feel worried.": [
+   "The storm is so loud. I feel worried.",
+   "bm_fable"
+  ],
+  "There are so many new otters here. I feel shy.": [
+   "There are so many new otters here. I feel shy.",
+   "bm_fable"
+  ],
+  "Welcome to the Lagoon. Nana's and Ollie's stations are open.": [
+   "Welcome to the Lagoon. Nana's and Ollie's stations are open.",
    "am_puck"
   ],
   "Yes! That's angry.": "Yes! That's angry.",
@@ -41,6 +129,14 @@
   "You feel sad. That's okay. Want to breathe with me?": "You feel sad. That's okay. Want to breathe with me?",
   "You feel scared. That's okay. A grown-up can give you a hug. Want to breathe with me?": "You feel scared. That's okay. A grown-up can give you a hug. Want to breathe with me?",
   "You feel surprised. Wow!": "You feel surprised. Wow!",
-  "You found them all! Here is a tile.": "You found them all! Here is a tile."
+  "You found them all! Here is a tile.": "You found them all! Here is a tile.",
+  "You helped me five times! Here is a tile.": [
+   "You helped me five times! Here is a tile.",
+   "bm_fable"
+  ],
+  "You looked every time! Here is a tile.": [
+   "You looked every time! Here is a tile.",
+   "bm_fable"
+  ]
  }
 }

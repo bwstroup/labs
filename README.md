@@ -134,7 +134,7 @@ Open it at https://bwstroup.github.io/labs/money-lab/
 
 # Relationships Lab
 
-Feelings and friendship with the Pod, five animal friends around the Lagoon: Echo the dolphin, Nana Tembo the elephant, Ollie the otter, Tuck the penguin and Moss the capybara. Station 1, Feelings (Nana), is open; the other four stations are drawn but closed. Two levels, chosen by the launcher link (`?kid=felix` or `?kid=everett`) or under Grown-ups (press and hold the gear). Everett: Find the face, How do you feel? and Breathe with Nana, with recorded Kokoro voices (Nana is Emma, Echo is Puck). Felix: a Field Guide of 18 feelings and Feeling Detective (14 scenes). Rewards are mosaic tiles. Content is built by `make_content.py`; voice clips are made with `tools/record_voice.py` from `voice_script.json`.
+Feelings and friendship with the Pod, five animal friends around the Lagoon: Echo the dolphin, Nana Tembo the elephant, Ollie the otter, Tuck the penguin and Moss the capybara. Station 1, Feelings (Nana), and Station 2, Connection (Ollie), are open; the other three stations are drawn but closed. Two levels, chosen by the launcher link (`?kid=felix` or `?kid=everett`) or under Grown-ups (press and hold the gear). Everett: Find the face, How do you feel? and Breathe with Nana, with recorded Kokoro voices (Nana is Emma, Echo is Puck, Ollie is Fable). Felix: a Field Guide of 18 feelings and Feeling Detective (14 scenes). Station 2: Felix reads What's a bid? and plays Bid Spotter (12 scenes on turning toward); Everett plays Look! and Help Ollie. Rewards are mosaic tiles. Content is built by `make_content.py`; voice clips are made with `tools/record_voice.py` from `voice_script.json`.
 
 Open it at https://bwstroup.github.io/labs/relationships-lab/
 
