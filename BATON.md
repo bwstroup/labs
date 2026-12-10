@@ -37,7 +37,7 @@ Code copies Version and Date into each app with `python3 tools/sync_versions.py`
 | Shared engine | `shared/engine` | free | v4 | 2026-12-06 |
 | Sound Atlas | `sound-atlas` | free | v5 | 2026-12-09 |
 | Code Lab | `code-lab` | free | v5 | 2026-12-09 |
-| Relationships Lab | `relationships-lab` | free | v2 | 2026-12-09 |
+| Relationships Lab | `relationships-lab` | free | v3 | 2026-12-10 |
 | Engineering Lab | `engineering-lab` | free | v2 | 2026-12-09 |
 
 ## Where the starting versions came from (December 2, 2026)

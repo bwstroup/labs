@@ -1,3 +1,9 @@
+A bandage! That feels better.
+A heart pebble! Thanks for looking.
+A little fish! Thanks for looking.
+A shell! Thanks for looking.
+A starfish! Thanks for looking.
+A tiny crab! Thanks for looking.
 All done. Good breathing.
 Breathe in.
 Breathe out.
@@ -7,17 +13,33 @@ Find happy.
 Find sad.
 Find scared.
 Find surprised.
-Hi! I'm Echo. Tap Nana to play with feelings.
+Hey, over here! Will you look?
+Hi! I'm Echo. Tap Nana or Ollie to play.
+High five! Yay!
+Holding paws helps. Thank you.
 How do you feel? Tap a face.
+I dropped my ice cream. I feel sad.
+I won the race! I feel happy!
 I'm Nana. Find the face, or tell me how you feel.
+I'm Ollie! Look with me, or help me.
+I'm happy! Give me a high five!
+I'm sad. A hug would help.
+I'm shy. Will you hold my paw?
+I'm worried. Will you hold my paw?
 Let's breathe together. Watch the circle.
+Look! Look what I found!
+My paw hurts. A bandage would help.
+Ow! I bumped my paw.
+Thanks for the hug.
 That one is angry. Try again.
 That one is calm. Try again.
 That one is happy. Try again.
 That one is sad. Try again.
 That one is scared. Try again.
 That one is surprised. Try again.
-Welcome to the Lagoon. Nana's Feelings station is open.
+The storm is so loud. I feel worried.
+There are so many new otters here. I feel shy.
+Welcome to the Lagoon. Nana's and Ollie's stations are open.
 Yes! That's angry.
 Yes! That's calm.
 Yes! That's happy.
@@ -31,3 +53,5 @@ You feel sad. That's okay. Want to breathe with me?
 You feel scared. That's okay. A grown-up can give you a hug. Want to breathe with me?
 You feel surprised. Wow!
 You found them all! Here is a tile.
+You helped me five times! Here is a tile.
+You looked every time! Here is a tile.

@@ -5,19 +5,22 @@
    "name": "Echo",
    "animal": "dolphin",
    "species": "Bottlenose dolphin",
-   "station": "The Lagoon"
+   "station": "The Lagoon",
+   "voice": "am_puck"
   },
   "nana": {
    "name": "Nana Tembo",
    "animal": "elephant",
    "species": "African elephant",
-   "station": "Feelings"
+   "station": "Feelings",
+   "voice": "bf_emma"
   },
   "ollie": {
    "name": "Ollie",
    "animal": "otter",
    "species": "Sea otter",
-   "station": "Connection"
+   "station": "Connection",
+   "voice": "bm_fable"
   },
   "tuck": {
    "name": "Tuck",
@@ -713,8 +716,8 @@
   }
  ],
  "lines": {
-  "home_everett": "Hi! I'm Echo. Tap Nana to play with feelings.",
-  "home_felix": "Welcome to the Lagoon. Nana's Feelings station is open.",
+  "home_everett": "Hi! I'm Echo. Tap Nana or Ollie to play.",
+  "home_felix": "Welcome to the Lagoon. Nana's and Ollie's stations are open.",
   "feel_menu_everett": "I'm Nana. Find the face, or tell me how you feel.",
   "find_done": "You found them all! Here is a tile.",
   "checkin_ask": "How do you feel? Tap a face.",
@@ -745,6 +748,523 @@
   "find_calm": "Find calm.",
   "yes_calm": "Yes! That's calm.",
   "no_calm": "That one is calm. Try again.",
-  "checkin_calm": "You feel calm. Nice and easy."
- }
+  "checkin_calm": "You feel calm. Nice and easy.",
+  "conn_menu_everett": "I'm Ollie! Look with me, or help me.",
+  "look_ask": "Look! Look what I found!",
+  "look_away": "Hey, over here! Will you look?",
+  "look_done": "You looked every time! Here is a tile.",
+  "help_done": "You helped me five times! Here is a tile.",
+  "look_starfish": "A starfish! Thanks for looking.",
+  "look_shell": "A shell! Thanks for looking.",
+  "look_fish": "A little fish! Thanks for looking.",
+  "look_pebble": "A heart pebble! Thanks for looking.",
+  "look_crab": "A tiny crab! Thanks for looking.",
+  "helped_hug": "Thanks for the hug.",
+  "helped_five": "High five! Yay!",
+  "helped_bandage": "A bandage! That feels better.",
+  "helped_paws": "Holding paws helps. Thank you.",
+  "help_sad": "I dropped my ice cream. I feel sad.",
+  "hint_sad": "I'm sad. A hug would help.",
+  "help_happy": "I won the race! I feel happy!",
+  "hint_happy": "I'm happy! Give me a high five!",
+  "help_pain": "Ow! I bumped my paw.",
+  "hint_pain": "My paw hurts. A bandage would help.",
+  "help_worried": "The storm is so loud. I feel worried.",
+  "hint_worried": "I'm worried. Will you hold my paw?",
+  "help_shy": "There are so many new otters here. I feel shy.",
+  "hint_shy": "I'm shy. Will you hold my paw?"
+ },
+ "speaker": {
+  "home_everett": "echo",
+  "home_felix": "echo",
+  "feel_menu_everett": "nana",
+  "find_done": "nana",
+  "checkin_ask": "nana",
+  "breathe_start": "nana",
+  "breathe_in": "nana",
+  "breathe_out": "nana",
+  "breathe_done": "nana",
+  "find_happy": "nana",
+  "yes_happy": "nana",
+  "no_happy": "nana",
+  "checkin_happy": "nana",
+  "find_sad": "nana",
+  "yes_sad": "nana",
+  "no_sad": "nana",
+  "checkin_sad": "nana",
+  "find_angry": "nana",
+  "yes_angry": "nana",
+  "no_angry": "nana",
+  "checkin_angry": "nana",
+  "find_afraid": "nana",
+  "yes_afraid": "nana",
+  "no_afraid": "nana",
+  "checkin_afraid": "nana",
+  "find_surprised": "nana",
+  "yes_surprised": "nana",
+  "no_surprised": "nana",
+  "checkin_surprised": "nana",
+  "find_calm": "nana",
+  "yes_calm": "nana",
+  "no_calm": "nana",
+  "checkin_calm": "nana",
+  "conn_menu_everett": "ollie",
+  "look_ask": "ollie",
+  "look_away": "ollie",
+  "look_done": "ollie",
+  "help_done": "ollie",
+  "look_starfish": "ollie",
+  "look_shell": "ollie",
+  "look_fish": "ollie",
+  "look_pebble": "ollie",
+  "look_crab": "ollie",
+  "helped_hug": "ollie",
+  "helped_five": "ollie",
+  "helped_bandage": "ollie",
+  "helped_paws": "ollie",
+  "help_sad": "ollie",
+  "hint_sad": "ollie",
+  "help_happy": "ollie",
+  "hint_happy": "ollie",
+  "help_pain": "ollie",
+  "hint_pain": "ollie",
+  "help_worried": "ollie",
+  "hint_worried": "ollie",
+  "help_shy": "ollie",
+  "hint_shy": "ollie"
+ },
+ "bids": [
+  {
+   "id": "sky",
+   "who": "ollie",
+   "text": "Ollie and Tuck are floating on the raft. Tuck is reading. Ollie says, \"Whoa, look at that sky!\"",
+   "asks": [
+    "To share something he likes",
+    "Help with a problem",
+    "To be left alone"
+   ],
+   "ask_right": 0,
+   "replies": [
+    {
+     "text": "Look up. \"Wow, it's pink and orange!\"",
+     "kind": "toward",
+     "why": "Ten seconds of looking says \"I like being with you.\" That's all the bid asked for."
+    },
+    {
+     "text": "Keep reading without looking up.",
+     "kind": "away",
+     "why": "Tuck didn't mean to be unkind, but Ollie's moment went by with nobody to share it."
+    },
+    {
+     "text": "\"Can't you see I'm reading?\"",
+     "kind": "against",
+     "why": "The snap is bigger than the bid. Next time Ollie may not bother to share."
+    }
+   ]
+  },
+  {
+   "id": "trick",
+   "who": "moss",
+   "text": "Moss shuffles a deck of cards. \"I learned a new card trick. Want to see?\"",
+   "asks": [
+    "Attention for something he learned",
+    "To borrow your cards",
+    "To stop playing"
+   ],
+   "ask_right": 0,
+   "replies": [
+    {
+     "text": "\"Yes! Show me.\"",
+     "kind": "toward",
+     "why": "Moss gets an audience, and you get a card trick."
+    },
+    {
+     "text": "\"Mm-hm,\" and keep playing your game.",
+     "kind": "away",
+     "why": "Half an answer. Moss can tell you weren't really there."
+    },
+    {
+     "text": "\"Card tricks are boring.\"",
+     "kind": "against",
+     "why": "It turns Moss's proud moment into a put-down."
+    }
+   ]
+  },
+  {
+   "id": "fractions",
+   "who": "nana",
+   "text": "Nana drops her pencil and sighs. \"Ugh. Fractions.\"",
+   "asks": [
+    "Help, or someone to notice she's stuck",
+    "A new pencil",
+    "To change the subject"
+   ],
+   "ask_right": 0,
+   "replies": [
+    {
+     "text": "\"Fractions are tricky. Want to do one together?\"",
+     "kind": "toward",
+     "why": "A sigh is a bid without a question. Noticing it is the whole skill."
+    },
+    {
+     "text": "Say nothing and keep watching TV.",
+     "kind": "away",
+     "why": "Sighs are easy to miss. Nana is still stuck, and now she is stuck alone."
+    },
+    {
+     "text": "\"You're so dramatic.\"",
+     "kind": "against",
+     "why": "It mocks the feeling instead of helping with the fractions."
+    }
+   ]
+  },
+  {
+   "id": "dream",
+   "who": "tuck",
+   "text": "At breakfast Tuck says, \"I had the weirdest dream last night.\"",
+   "asks": [
+    "To tell you about it",
+    "More cereal",
+    "To go back to bed"
+   ],
+   "ask_right": 0,
+   "replies": [
+    {
+     "text": "\"Ooh, what happened?\"",
+     "kind": "toward",
+     "why": "One question opens the door. Small talk like this is how friends stay close."
+    },
+    {
+     "text": "\"Pass the milk.\"",
+     "kind": "away",
+     "why": "Not mean, just missed. Tuck's story stays untold."
+    },
+    {
+     "text": "\"Nobody cares about dreams.\"",
+     "kind": "against",
+     "why": "It says \"you're boring\" when he only wanted to talk."
+    }
+   ]
+  },
+  {
+   "id": "swing",
+   "who": "echo",
+   "text": "Echo is on the swing. \"Can you push me?\" You're in the middle of building a tower.",
+   "asks": [
+    "Help and company",
+    "To knock down your tower",
+    "To be alone"
+   ],
+   "ask_right": 0,
+   "replies": [
+    {
+     "text": "\"I'm almost done with my tower. In two minutes?\"",
+     "kind": "toward",
+     "why": "Turning toward doesn't always mean yes. It means answering, and keeping your promise."
+    },
+    {
+     "text": "Keep building and pretend you didn't hear.",
+     "kind": "away",
+     "why": "Echo waits, then gives up. Pretending not to hear is still an answer."
+    },
+    {
+     "text": "\"Push yourself. You're not a baby.\"",
+     "kind": "against",
+     "why": "A put-down for asking for help teaches someone not to ask."
+    }
+   ]
+  },
+  {
+   "id": "crab",
+   "who": "ollie",
+   "text": "Ollie holds up a drawing of a crab. \"Do you like it?\"",
+   "asks": [
+    "To know you noticed his work",
+    "To trade drawings",
+    "A new crayon"
+   ],
+   "ask_right": 0,
+   "replies": [
+    {
+     "text": "\"I like the claws. How did you make the shell bumpy?\"",
+     "kind": "toward",
+     "why": "Naming one real detail shows you actually looked."
+    },
+    {
+     "text": "\"Cool,\" without looking up.",
+     "kind": "away",
+     "why": "A word without a look. Ollie can tell the difference."
+    },
+    {
+     "text": "\"Crabs don't look like that.\"",
+     "kind": "against",
+     "why": "Correcting first makes sharing feel risky."
+    }
+   ]
+  },
+  {
+   "id": "cartwheel",
+   "who": "moss",
+   "text": "Moss's little sister keeps saying, \"Watch me! Watch me!\" She's doing cartwheels.",
+   "asks": [
+    "Someone to watch her",
+    "To borrow his tablet",
+    "To be told to stop"
+   ],
+   "ask_right": 0,
+   "replies": [
+    {
+     "text": "Put the tablet down. \"I'm watching! Nice landing!\"",
+     "kind": "toward",
+     "why": "Little kids make lots of bids. Each one answered is a deposit in the friendship bank."
+    },
+    {
+     "text": "Keep playing on the tablet.",
+     "kind": "away",
+     "why": "She'll keep saying \"Watch me\" louder, or stop asking."
+    },
+    {
+     "text": "\"Stop showing off.\"",
+     "kind": "against",
+     "why": "It turns a happy bid into a reason to feel bad."
+    }
+   ]
+  },
+  {
+   "id": "quiet",
+   "who": "nana",
+   "text": "After the soccer game Nana sits by herself, much quieter than usual. Her team lost.",
+   "asks": [
+    "Comfort, without having to ask",
+    "To be told the score",
+    "A new team"
+   ],
+   "ask_right": 0,
+   "replies": [
+    {
+     "text": "Sit next to her. \"You seem quiet. Want to talk, or just sit?\"",
+     "kind": "toward",
+     "why": "Some bids have no words at all. Quiet can be a bid."
+    },
+    {
+     "text": "Go play. She'll be fine.",
+     "kind": "away",
+     "why": "She might be fine, but she's fine alone."
+    },
+    {
+     "text": "\"Ugh, you're such a sore loser.\"",
+     "kind": "against",
+     "why": "A label on a sad moment makes it sting twice."
+    }
+   ]
+  },
+  {
+   "id": "joke",
+   "who": "echo",
+   "text": "Echo grins. \"Why did the clam keep its pearls? Because it was shellfish!\"",
+   "asks": [
+    "To share a laugh",
+    "Help with homework",
+    "To be quiet"
+   ],
+   "ask_right": 0,
+   "replies": [
+    {
+     "text": "Groan and laugh. \"Okay, I have one too.\"",
+     "kind": "toward",
+     "why": "Jokes are bids. Laughing back says \"I like you\" without saying it."
+    },
+    {
+     "text": "No reaction. Keep eating.",
+     "kind": "away",
+     "why": "A joke with no answer just hangs in the air."
+    },
+    {
+     "text": "\"That's the dumbest joke ever.\"",
+     "kind": "against",
+     "why": "Teasing the joke teases the friend."
+    }
+   ]
+  },
+  {
+   "id": "day",
+   "who": "tuck",
+   "text": "Tuck's dad picks him up from school. \"How was your day?\"",
+   "asks": [
+    "To hear about your day",
+    "To check your homework",
+    "To make you hurry"
+   ],
+   "ask_right": 0,
+   "replies": [
+    {
+     "text": "\"Good! We had a fire drill, and I found my missing glove.\"",
+     "kind": "toward",
+     "why": "Grown-ups make bids too. One real detail beats \"fine.\""
+    },
+    {
+     "text": "\"Fine.\" Then stare out the window.",
+     "kind": "away",
+     "why": "\"Fine\" closes the door. Dad will try again tomorrow, but it's harder."
+    },
+    {
+     "text": "\"Why do you always ask that?\"",
+     "kind": "against",
+     "why": "It makes a kind question feel like a mistake."
+    }
+   ]
+  },
+  {
+   "id": "lunchseat",
+   "who": "ollie",
+   "text": "Ollie walks up with his lunch tray. \"Can I sit with you?\"",
+   "asks": [
+    "To belong",
+    "Your dessert",
+    "Directions to the library"
+   ],
+   "ask_right": 0,
+   "replies": [
+    {
+     "text": "\"Sure, scoot in.\"",
+     "kind": "toward",
+     "why": "Three words, and Ollie has a place."
+    },
+    {
+     "text": "Pretend not to hear and keep talking.",
+     "kind": "away",
+     "why": "Ollie stands there holding his tray. Being ignored can feel worse than being told no."
+    },
+    {
+     "text": "\"This seat's saved,\" when it isn't.",
+     "kind": "against",
+     "why": "A fib that shuts someone out. Ollie will probably figure it out."
+    }
+   ]
+  },
+  {
+   "id": "pebble",
+   "who": "moss",
+   "text": "Moss holds out a smooth, flat pebble. \"Look, it's shaped like a heart. You can have it.\"",
+   "asks": [
+    "To give you something and be thanked",
+    "To trade for something better",
+    "To skip it on the water"
+   ],
+   "ask_right": 0,
+   "replies": [
+    {
+     "text": "\"For me? Thank you. I'm keeping it.\"",
+     "kind": "toward",
+     "why": "A gift is a bid. Thanks is the answer it's hoping for."
+    },
+    {
+     "text": "\"Okay,\" and put it down somewhere.",
+     "kind": "away",
+     "why": "It wasn't about the pebble. It was about Moss."
+    },
+    {
+     "text": "\"It's just a rock.\"",
+     "kind": "against",
+     "why": "\"Just\" makes the gift, and the giver, feel small."
+    }
+   ]
+  }
+ ],
+ "bid_guide": [
+  {
+   "head": "What is a bid?",
+   "text": "A bid is any small way someone reaches out to connect: \"Look at this!\", a sigh, a joke, a question, a gift, a tap on the arm. Most bids are small, which is why they are easy to miss."
+  },
+  {
+   "head": "Turning toward",
+   "text": "You notice the bid and answer it: you look, you reply, you ask a question. \"Not now, but after dinner\" counts too, if you keep the promise."
+  },
+  {
+   "head": "Turning away",
+   "text": "You miss the bid or ignore it. Eyes stay on the screen. Nobody is being mean, but the person who reached out is left on their own."
+  },
+  {
+   "head": "Turning against",
+   "text": "You answer with a snap, an eye roll or a put-down. It hurts more than missing the bid, and it makes people stop reaching out."
+  },
+  {
+   "head": "Why it matters",
+   "text": "Dr. John Gottman, who studies relationships, watched couples talk in his lab and counted their bids. Six years later, the couples still happily together had turned toward each other about 86 times out of 100. The couples who had split up: about 33. Small moments add up, in families and friendships too."
+  }
+ ],
+ "looks": [
+  {
+   "id": "starfish"
+  },
+  {
+   "id": "shell"
+  },
+  {
+   "id": "fish"
+  },
+  {
+   "id": "pebble"
+  },
+  {
+   "id": "crab"
+  }
+ ],
+ "help_items": [
+  {
+   "id": "hug",
+   "name": "Hug"
+  },
+  {
+   "id": "five",
+   "name": "High five"
+  },
+  {
+   "id": "bandage",
+   "name": "Bandage"
+  },
+  {
+   "id": "paws",
+   "name": "Hold paws"
+  }
+ ],
+ "help": [
+  {
+   "feeling": "sad",
+   "img": "otter-sad",
+   "ok": [
+    "hug",
+    "paws"
+   ]
+  },
+  {
+   "feeling": "happy",
+   "img": "otter-happy",
+   "ok": [
+    "five"
+   ]
+  },
+  {
+   "feeling": "pain",
+   "img": "otter-pain",
+   "ok": [
+    "bandage"
+   ]
+  },
+  {
+   "feeling": "worried",
+   "img": "otter-worried",
+   "ok": [
+    "paws",
+    "hug"
+   ]
+  },
+  {
+   "feeling": "shy",
+   "img": "otter-shy",
+   "ok": [
+    "paws"
+   ]
+  }
+ ]
 }
