@@ -4,9 +4,9 @@ import json, sys, pathlib
 OUT = pathlib.Path(sys.argv[1])
 
 CAST = {
-    "echo": {"name": "Echo", "animal": "dolphin", "species": "Bottlenose dolphin", "station": "The Lagoon"},
-    "nana": {"name": "Nana Tembo", "animal": "elephant", "species": "African elephant", "station": "Feelings"},
-    "ollie": {"name": "Ollie", "animal": "otter", "species": "Sea otter", "station": "Connection"},
+    "echo": {"name": "Echo", "animal": "dolphin", "species": "Bottlenose dolphin", "station": "The Lagoon", "voice": "am_puck"},
+    "nana": {"name": "Nana Tembo", "animal": "elephant", "species": "African elephant", "station": "Feelings", "voice": "bf_emma"},
+    "ollie": {"name": "Ollie", "animal": "otter", "species": "Sea otter", "station": "Connection", "voice": "bm_fable"},
     "tuck": {"name": "Tuck", "animal": "penguin", "species": "Emperor penguin", "station": "Trouble and Repair"},
     "moss": {"name": "Moss", "animal": "capybara", "species": "Capybara", "station": "Widening the Circle"},
 }
@@ -196,8 +196,8 @@ CHECKIN = {
 }
 
 lines = {
-    "home_everett": "Hi! I'm Echo. Tap Nana to play with feelings.",
-    "home_felix": "Welcome to the Lagoon. Nana's Feelings station is open.",
+    "home_everett": "Hi! I'm Echo. Tap Nana or Ollie to play.",
+    "home_felix": "Welcome to the Lagoon. Nana's and Ollie's stations are open.",
     "feel_menu_everett": "I'm Nana. Find the face, or tell me how you feel.",
     "find_done": "You found them all! Here is a tile.",
     "checkin_ask": "How do you feel? Tap a face.",
@@ -212,6 +212,111 @@ for f in EVERETT:
     lines[f"no_{f}"] = f"That one is {SAY[f]}. Try again."
     lines[f"checkin_{f}"] = CHECKIN[f]
 
+# ---- Station 2: Connection (Ollie, Kelp Raft) ----
+# Felix: Bid Spotter. Each scene is a bid. Step 1: what is the friend asking for? Step 2: pick the reply.
+# Every reply is one of three ways to answer a bid: toward, away or against (Dr. John Gottman's terms).
+def b(text, kind, why):
+    return {"text": text, "kind": kind, "why": why}
+
+BIDS = [
+    ("sky", "ollie", "Ollie and Tuck are floating on the raft. Tuck is reading. Ollie says, \"Whoa, look at that sky!\"",
+     ["To share something he likes", "Help with a problem", "To be left alone"], 0,
+     [b("Look up. \"Wow, it's pink and orange!\"", "toward", "Ten seconds of looking says \"I like being with you.\" That's all the bid asked for."),
+      b("Keep reading without looking up.", "away", "Tuck didn't mean to be unkind, but Ollie's moment went by with nobody to share it."),
+      b("\"Can't you see I'm reading?\"", "against", "The snap is bigger than the bid. Next time Ollie may not bother to share.")]),
+    ("trick", "moss", "Moss shuffles a deck of cards. \"I learned a new card trick. Want to see?\"",
+     ["Attention for something he learned", "To borrow your cards", "To stop playing"], 0,
+     [b("\"Yes! Show me.\"", "toward", "Moss gets an audience, and you get a card trick."),
+      b("\"Mm-hm,\" and keep playing your game.", "away", "Half an answer. Moss can tell you weren't really there."),
+      b("\"Card tricks are boring.\"", "against", "It turns Moss's proud moment into a put-down.")]),
+    ("fractions", "nana", "Nana drops her pencil and sighs. \"Ugh. Fractions.\"",
+     ["Help, or someone to notice she's stuck", "A new pencil", "To change the subject"], 0,
+     [b("\"Fractions are tricky. Want to do one together?\"", "toward", "A sigh is a bid without a question. Noticing it is the whole skill."),
+      b("Say nothing and keep watching TV.", "away", "Sighs are easy to miss. Nana is still stuck, and now she is stuck alone."),
+      b("\"You're so dramatic.\"", "against", "It mocks the feeling instead of helping with the fractions.")]),
+    ("dream", "tuck", "At breakfast Tuck says, \"I had the weirdest dream last night.\"",
+     ["To tell you about it", "More cereal", "To go back to bed"], 0,
+     [b("\"Ooh, what happened?\"", "toward", "One question opens the door. Small talk like this is how friends stay close."),
+      b("\"Pass the milk.\"", "away", "Not mean, just missed. Tuck's story stays untold."),
+      b("\"Nobody cares about dreams.\"", "against", "It says \"you're boring\" when he only wanted to talk.")]),
+    ("swing", "echo", "Echo is on the swing. \"Can you push me?\" You're in the middle of building a tower.",
+     ["Help and company", "To knock down your tower", "To be alone"], 0,
+     [b("\"I'm almost done with my tower. In two minutes?\"", "toward", "Turning toward doesn't always mean yes. It means answering, and keeping your promise."),
+      b("Keep building and pretend you didn't hear.", "away", "Echo waits, then gives up. Pretending not to hear is still an answer."),
+      b("\"Push yourself. You're not a baby.\"", "against", "A put-down for asking for help teaches someone not to ask.")]),
+    ("crab", "ollie", "Ollie holds up a drawing of a crab. \"Do you like it?\"",
+     ["To know you noticed his work", "To trade drawings", "A new crayon"], 0,
+     [b("\"I like the claws. How did you make the shell bumpy?\"", "toward", "Naming one real detail shows you actually looked."),
+      b("\"Cool,\" without looking up.", "away", "A word without a look. Ollie can tell the difference."),
+      b("\"Crabs don't look like that.\"", "against", "Correcting first makes sharing feel risky.")]),
+    ("cartwheel", "moss", "Moss's little sister keeps saying, \"Watch me! Watch me!\" She's doing cartwheels.",
+     ["Someone to watch her", "To borrow his tablet", "To be told to stop"], 0,
+     [b("Put the tablet down. \"I'm watching! Nice landing!\"", "toward", "Little kids make lots of bids. Each one answered is a deposit in the friendship bank."),
+      b("Keep playing on the tablet.", "away", "She'll keep saying \"Watch me\" louder, or stop asking."),
+      b("\"Stop showing off.\"", "against", "It turns a happy bid into a reason to feel bad.")]),
+    ("quiet", "nana", "After the soccer game Nana sits by herself, much quieter than usual. Her team lost.",
+     ["Comfort, without having to ask", "To be told the score", "A new team"], 0,
+     [b("Sit next to her. \"You seem quiet. Want to talk, or just sit?\"", "toward", "Some bids have no words at all. Quiet can be a bid."),
+      b("Go play. She'll be fine.", "away", "She might be fine, but she's fine alone."),
+      b("\"Ugh, you're such a sore loser.\"", "against", "A label on a sad moment makes it sting twice.")]),
+    ("joke", "echo", "Echo grins. \"Why did the clam keep its pearls? Because it was shellfish!\"",
+     ["To share a laugh", "Help with homework", "To be quiet"], 0,
+     [b("Groan and laugh. \"Okay, I have one too.\"", "toward", "Jokes are bids. Laughing back says \"I like you\" without saying it."),
+      b("No reaction. Keep eating.", "away", "A joke with no answer just hangs in the air."),
+      b("\"That's the dumbest joke ever.\"", "against", "Teasing the joke teases the friend.")]),
+    ("day", "tuck", "Tuck's dad picks him up from school. \"How was your day?\"",
+     ["To hear about your day", "To check your homework", "To make you hurry"], 0,
+     [b("\"Good! We had a fire drill, and I found my missing glove.\"", "toward", "Grown-ups make bids too. One real detail beats \"fine.\""),
+      b("\"Fine.\" Then stare out the window.", "away", "\"Fine\" closes the door. Dad will try again tomorrow, but it's harder."),
+      b("\"Why do you always ask that?\"", "against", "It makes a kind question feel like a mistake.")]),
+    ("lunchseat", "ollie", "Ollie walks up with his lunch tray. \"Can I sit with you?\"",
+     ["To belong", "Your dessert", "Directions to the library"], 0,
+     [b("\"Sure, scoot in.\"", "toward", "Three words, and Ollie has a place."),
+      b("Pretend not to hear and keep talking.", "away", "Ollie stands there holding his tray. Being ignored can feel worse than being told no."),
+      b("\"This seat's saved,\" when it isn't.", "against", "A fib that shuts someone out. Ollie will probably figure it out.")]),
+    ("pebble", "moss", "Moss holds out a smooth, flat pebble. \"Look, it's shaped like a heart. You can have it.\"",
+     ["To give you something and be thanked", "To trade for something better", "To skip it on the water"], 0,
+     [b("\"For me? Thank you. I'm keeping it.\"", "toward", "A gift is a bid. Thanks is the answer it's hoping for."),
+      b("\"Okay,\" and put it down somewhere.", "away", "It wasn't about the pebble. It was about Moss."),
+      b("\"It's just a rock.\"", "against", "\"Just\" makes the gift, and the giver, feel small.")]),
+]
+
+BID_GUIDE = [
+    ("What is a bid?", "A bid is any small way someone reaches out to connect: \"Look at this!\", a sigh, a joke, a question, a gift, a tap on the arm. Most bids are small, which is why they are easy to miss."),
+    ("Turning toward", "You notice the bid and answer it: you look, you reply, you ask a question. \"Not now, but after dinner\" counts too, if you keep the promise."),
+    ("Turning away", "You miss the bid or ignore it. Eyes stay on the screen. Nobody is being mean, but the person who reached out is left on their own."),
+    ("Turning against", "You answer with a snap, an eye roll or a put-down. It hurts more than missing the bid, and it makes people stop reaching out."),
+    ("Why it matters", "Dr. John Gottman, who studies relationships, watched couples talk in his lab and counted their bids. Six years later, the couples still happily together had turned toward each other about 86 times out of 100. The couples who had split up: about 33. Small moments add up, in families and friendships too."),
+]
+
+# Everett: two games with Ollie.
+LOOKS = [("starfish", "A starfish! Thanks for looking."), ("shell", "A shell! Thanks for looking."),
+         ("fish", "A little fish! Thanks for looking."), ("pebble", "A heart pebble! Thanks for looking."),
+         ("crab", "A tiny crab! Thanks for looking.")]
+HELP_ITEMS = [("hug", "Hug", "Thanks for the hug."), ("five", "High five", "High five! Yay!"),
+              ("bandage", "Bandage", "A bandage! That feels better."), ("paws", "Hold paws", "Holding paws helps. Thank you.")]
+HELP = [  # feeling, face, what Ollie says, what helps, hint if you pick something else
+    ("sad", "otter-sad", "I dropped my ice cream. I feel sad.", ["hug", "paws"], "I'm sad. A hug would help."),
+    ("happy", "otter-happy", "I won the race! I feel happy!", ["five"], "I'm happy! Give me a high five!"),
+    ("pain", "otter-pain", "Ow! I bumped my paw.", ["bandage"], "My paw hurts. A bandage would help."),
+    ("worried", "otter-worried", "The storm is so loud. I feel worried.", ["paws", "hug"], "I'm worried. Will you hold my paw?"),
+    ("shy", "otter-shy", "There are so many new otters here. I feel shy.", ["paws"], "I'm shy. Will you hold my paw?"),
+]
+c_lines = {
+    "conn_menu_everett": "I'm Ollie! Look with me, or help me.",
+    "look_ask": "Look! Look what I found!",
+    "look_away": "Hey, over here! Will you look?",
+    "look_done": "You looked every time! Here is a tile.",
+    "help_done": "You helped me five times! Here is a tile.",
+}
+for i, say in LOOKS:
+    c_lines[f"look_{i}"] = say
+for i, name, say in HELP_ITEMS:
+    c_lines[f"helped_{i}"] = say
+for f, face, say, ok, hint in HELP:
+    c_lines[f"help_{f}"] = say
+    c_lines[f"hint_{f}"] = hint
+
 content = {
     "version": 1,
     "cast": CAST,
@@ -221,7 +326,13 @@ content = {
     "everett": EVERETT,
     "scenes": [dict(id=i, who=who, text=t, feeling=f, options=o, ask=a, responses=rs)
                for i, who, t, f, o, a, rs in SCENES],
-    "lines": lines,
+    "lines": {**lines, **c_lines},
+    "speaker": {**{k: "nana" for k in lines}, "home_everett": "echo", "home_felix": "echo", **{k: "ollie" for k in c_lines}},
+    "bids": [dict(id=i, who=who, text=t, asks=a, ask_right=ar, replies=rs) for i, who, t, a, ar, rs in BIDS],
+    "bid_guide": [dict(head=h, text=x) for h, x in BID_GUIDE],
+    "looks": [dict(id=i) for i, _ in LOOKS],
+    "help_items": [dict(id=i, name=n) for i, n, _ in HELP_ITEMS],
+    "help": [dict(feeling=f, img=face, ok=ok) for f, face, _, ok, _ in HELP],
 }
 
 # ---- checks ----
@@ -238,5 +349,23 @@ for s in content["scenes"]:
     assert s["who"] in CAST
 for e in EVERETT:
     assert e in ids
+for s in content["bids"]:
+    assert sorted(x["kind"] for x in s["replies"]) == ["against", "away", "toward"], s["id"]
+    assert len(s["asks"]) == 3 and 0 <= s["ask_right"] < 3, s["id"]
+    assert s["who"] in CAST, s["id"]
+for h in content["help"]:
+    assert (imgdir / f'{h["img"]}.webp').exists(), h["img"]
+    assert all(o in {i["id"] for i in content["help_items"]} for o in h["ok"])
+# one voice per spoken text
+said = {}
+for k, text in content["lines"].items():
+    who = content["speaker"][k]
+    assert said.setdefault(text, who) == who, f"two speakers say: {text}"
 json.dump(content, open(OUT / "content.json", "w"), ensure_ascii=False, indent=1)
-print("ok:", len(content["feelings"]), "feelings,", len(content["scenes"]), "scenes,", len(lines), "Everett lines")
+# voice script and plain list of lines, rebuilt from the same source
+vs = {"_note": "Built by make_content.py from each line's speaker. Record: python3 tools/record_voice.py relationships-lab/voice_script.json relationships-lab/voice.json",
+      "voice": CAST["nana"]["voice"], "speed": 0.95,
+      "lines": {t: (t if CAST[w]["voice"] == CAST["nana"]["voice"] else [t, CAST[w]["voice"]]) for t, w in sorted(said.items())}}
+json.dump(vs, open(OUT / "voice_script.json", "w"), ensure_ascii=False, indent=1)
+open(OUT / "VOICE_LINES.txt", "w").write("".join(t + "\n" for t in sorted(said)))
+print("ok:", len(content["feelings"]), "feelings,", len(content["scenes"]), "scenes,", len(content["bids"]), "bids,", len(said), "spoken lines")

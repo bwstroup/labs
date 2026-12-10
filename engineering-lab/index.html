@@ -144,6 +144,7 @@ const UNITS=[
  {id:'math',stage:0,short:'Math',name:'Engineering math refresher',sum:'The ten tools every engineering course leans on, from logs and trig back up through calculus, differential equations, matrices and statistics.'},
  {id:'survey',stage:0,short:'Survey',name:'Survey of engineering',sum:'What each discipline does, the principles they all share (measurement, balances, energy, feedback, risk), and a hands-on primer on each of the big four.'},
  {id:'mech',stage:1,short:'Mechanical',name:'Mechanical engineering',sum:'The core of the mechanical degree in ten lessons: statics, dynamics, power transmission, materials, shafts, thermodynamics, fluids, heat transfer, vibration and fatigue.'},
+ {id:'chem',stage:1,short:'Chemical',name:'Chemical engineering',sum:'One lesson per core course: material balances with recycle, energy balances and runaway, phase equilibrium, flow and heat exchange, separations, reaction engineering, process control, safety and cost, then a capstone plant you design and optimise end to end. Opens Stage 3.'},
  {id:'elec',stage:1,short:'Electrical',name:'Electrical engineering',sum:'From the electron up: charge and current, voltage, resistance and heat, real sources, capacitors, magnetism and motors, AC and the grid, semiconductors, the transistor switch, and why computers use two levels.'},
  {id:'comp',stage:1,short:'Computer',name:'Computer engineering',sum:'From the transistor to a real chip: CMOS gates, universal logic, binary arithmetic, the ALU, flip-flops and the clock, memory, machine code, and the 6502, ending with a cycle-by-cycle simulator of the program from Visual6502.'}];
 const ROAD=[
@@ -151,7 +152,6 @@ const ROAD=[
   ['Math II','Multivariable and vector calculus, Laplace and Fourier transforms, numerical methods'],
   ['Engineering sciences','Physics, chemistry for engineers, statics, dynamics, thermodynamics, circuits, materials, programming']]},
  {n:'Stage 2',name:'Discipline deep dives',note:'In progress',queued:[
-  ['Chemical','Material and energy balances, thermodynamics, transport, separations, reactors, control (opens Stage 3)'],
   ['Civil','Structures, soil mechanics, hydraulics and water resources, transportation, construction'],
   ['Materials','Structure, phase diagrams, mechanical behavior, polymers, ceramics, failure'],
   ['Industrial and systems','Operations research, quality and statistics, human factors, supply chains'],
@@ -300,9 +300,10 @@ window.addEventListener('hashchange',route);
 <script src="mech.js"></script>
 <script src="elec.js"></script>
 <script src="comp.js"></script>
+<script src="chem.js"></script>
 <script>route();</script>
 <!-- app-version: start -->
 <!-- Kept in step with BATON.md. To change it, change BATON.md and run tools/sync_versions.py. -->
-<script>window.APP_VERSION={"app": "Engineering Lab", "version": "v2", "date": "2026-12-09"};</script>
+<script>window.APP_VERSION={"app": "Engineering Lab", "version": "v3", "date": "2026-12-10"};</script>
 <!-- app-version: end -->
 </body></html>
