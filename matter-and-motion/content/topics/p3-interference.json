@@ -1,0 +1,85 @@
+{
+ "id": "p3-interference",
+ "module": "P3",
+ "title": "Interference: light through two slits",
+ "level": "L2",
+ "prereqs": [
+  {
+   "id": "p3-waves",
+   "label": "Waves"
+  }
+ ],
+ "interactive": {
+  "tool": "graph",
+  "model": "two-slit",
+  "lam": 633,
+  "d": 0.25,
+  "caption": "Fig. 1 · Brightness across a screen 1 m beyond two narrow slits. Change the colour and the spacing.",
+  "eqCaption": "Distance between bright bands."
+ },
+ "idea": [
+  "Light through two slits makes bright and dark bands: where the two waves arrive in step they add, and where they arrive half a wave apart they cancel.",
+  "Only a wave can do this. Thomas Young used it around 1801 to measure the wavelength of light."
+ ],
+ "mechanism": {
+  "text": [
+   "To reach a point on the screen, the wave from one slit travels a little further than the other. When that extra path is a whole number of wavelengths, the crests arrive together and the point is bright."
+  ],
+  "equation": {
+   "tex": "\\begin{gathered}d\\sin\\theta = m\\lambda\\\\ \\Delta y = \\frac{\\lambda D}{d}\\end{gathered}",
+   "caption": "Bright where the extra path is a whole number of wavelengths; on a far screen the bands are evenly spaced."
+  },
+  "figure": {
+   "tool": "graph",
+   "model": "two-slit",
+   "lam": 450,
+   "d": 0.25,
+   "caption": "Blue light at 450 nm: bands closer together, 1.8 mm apart.",
+   "alt": "Closely spaced bright bands under a wide hump"
+  }
+ },
+ "try": {
+  "q": "A red laser pointer at 650 nm shines through slits 0.2 mm apart onto a wall 3 m away. How far apart are the bright bands?",
+  "a": [
+   "650 nm times 3 m, divided by 0.2 mm, is 9.75 mm: nearly a centimetre.",
+   "The experiment needs a long throw and close slits because a wavelength of light is under a thousandth of a millimetre."
+  ]
+ },
+ "mission": {
+  "task": "Draw two slits a distance d apart and a far point on the screen at angle theta. Show that the extra path is d sin theta, and from it find where the bright bands fall on the screen.",
+  "solution": [
+   {
+    "t": "Seen from a far point, the two rays are nearly parallel. Drop a line from one slit across to the other ray: the piece left over is the extra path, d sin theta."
+   },
+   {
+    "eq": {
+     "tex": "\\begin{gathered}d\\sin\\theta = m\\lambda\\\\ y = D\\tan\\theta \\approx D\\theta\\\\ \\Rightarrow\\; y_m \\approx \\frac{m\\lambda D}{d}\\end{gathered}",
+     "caption": "For small angles, sine and tangent are both close to the angle itself."
+    }
+   }
+  ]
+ },
+ "threads": [
+  {
+   "id": "p4-double-slit",
+   "label": "One electron at a time through two slits"
+  },
+  {
+   "id": "a4-telescopes",
+   "label": "Why bigger telescopes see finer detail"
+  }
+ ],
+ "reading": [
+  {
+   "cite": "Richard Feynman, The Feynman Lectures on Physics, Volume I, chapter 29: Interference.",
+   "url": "https://www.feynmanlectures.caltech.edu/I_29.html",
+   "note": "Free to read online."
+  }
+ ],
+ "extend": {
+  "text": [
+   "The wide, faint hump under the bands is the spread of light through one slit alone, 0.04 mm wide here. A narrower slit spreads light wider.",
+   "Soap films, oil on a wet road and the colours on a CD all come from the same adding and cancelling of waves."
+  ]
+ }
+}

@@ -36,7 +36,7 @@ The engine behind the grown-up study apps: Matter and Motion, Code Lab, Life Lab
 | `look.accent1`, `look.accent2` | Two colour names from `design/tokens.json`, e.g. `patina` and `copper` |
 | `look.titleFont` | `{family, css}`: the app's own title face and, if it needs one, a stylesheet link |
 | `look.ground` | Optional own ground colours: `{"mat": {"day": "#…", "dusk": "#…"}, "paper": {…}}` |
-| `scripts` | The app's own model and generator files, loaded before the cards draw |
+| `scripts` | The app's own model and generator files, loaded before the cards draw. Since 1.4.0 each loads as `file.js?v=<version>-<date>` from `window.APP_VERSION`, so phones never run a saved older copy |
 | `credits` | A JSON list `[{what, credit, license, url}]`, shown on the About screen |
 | `backButton` | `true`: after you tap a chip to another card or module, a "Back to …" button at the top of every screen returns you to where you were, until you use it or go Home (release 1.3.0) |
 | `config`, `topics` | Optional; default `content/app.json` and `content/topics/` |
@@ -105,3 +105,12 @@ python3 tools/check_content.py   # content, captions, credits, chips, address bo
 node tools/check_numbers.js      # known values, models, generators, every equation through KaTeX, each app's own tests
 node tools/device_test.js        # iPhone and iPad sizes: three taps, no long scrolling, 44px targets, no page errors
 ```
+
+## Fresh files after an update
+
+Phones keep saved copies of scripts and style sheets for a while. So that an update is seen at once:
+- `python3 tools/sync_versions.py` puts `?v=` on every local script and style sheet in an engine app's `index.html`: engine files get the release in `shared/engine/VERSION`, the app's own files get its version and date from `BATON.md`.
+- The engine loads `settings.scripts` with the app's version in the address (1.4.0).
+- Content files (settings, app.json, cards, the address book) are always fetched with `no-cache`.
+
+Run `sync_versions.py` after every version bump, as the hand-back steps already say.

@@ -11,7 +11,7 @@
     "A study app for the physical sciences: mathematics, physics, chemistry, earth science, astronomy and cosmology.",
     "Each card opens on something to drag. Then comes the idea in two lines, then how it works with the equation boxed beside its graph, a question to try, a Pencil mission, threads to other modules and reading.",
     "Prerequisite chips are suggestions, never locks. Any module opens from any rung.",
-    "Stage 1 has the M2 Calculus cards, the P1 Mechanics cards and the P2 Thermodynamics cards. Modules M1 and M3 to M5 open Math Lab, the home for all mathematics. The other modules arrive in later stages."
+    "Stage 1 has the M2 Calculus cards and the P1 Mechanics, P2 Thermodynamics and P3 Waves and electromagnetism cards. Modules M1 and M3 to M5 open Math Lab, the home for all mathematics. The other modules arrive in later stages."
   ],
   "rungs": [
     {
@@ -189,7 +189,16 @@
     },
     "P3": {
       "title": "Waves, optics and electromagnetism",
-      "start": "L2"
+      "start": "L2",
+      "intro": "From a wave on a rope to harmonics, interference and refraction, then the electric field and the wave of fields that is light.",
+      "cards": [
+        "p3-waves",
+        "p3-spectra",
+        "p3-interference",
+        "p3-fermat",
+        "p3-fields",
+        "p3-light"
+      ]
     },
     "P4": {
       "title": "Quantum physics",

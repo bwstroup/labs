@@ -1,0 +1,88 @@
+{
+ "id": "p3-fields",
+ "module": "P3",
+ "title": "Electric charge and the field",
+ "level": "L2",
+ "prereqs": [
+  {
+   "id": "p1-newton",
+   "label": "Newton's laws"
+  }
+ ],
+ "interactive": {
+  "tool": "graph",
+  "model": "charges",
+  "q": -1,
+  "r": 120,
+  "caption": "Fig. 1 · A charge of +1 nC and a second charge you set. Arrows show the push on a small positive charge. Drag sideways to move them.",
+  "eqCaption": "Coulomb's law for the two charges."
+ },
+ "idea": [
+  "Like charges push apart and unlike charges pull together, with a force that falls as one over the distance squared.",
+  "Faraday's picture: each charge fills the space around it with a field, and the field at a place pushes on any charge put there."
+ ],
+ "mechanism": {
+  "text": [
+   "Coulomb's law has the shape of Newton's gravity but is vastly stronger and comes in two signs. The field is the force per unit of charge, and the fields of several charges simply add, arrow by arrow."
+  ],
+  "equation": {
+   "tex": "\\begin{gathered}F = \\frac{k q_1 q_2}{r^2}\\\\ E = \\frac{F}{q}\\\\ k = 8.99\\times10^{9}\\ \\text{N m}^2/\\text{C}^2\\end{gathered}",
+   "caption": "Coulomb's law, and the field as force per unit of charge."
+  },
+  "figure": {
+   "tool": "graph",
+   "model": "charges",
+   "q": 1,
+   "r": 120,
+   "caption": "Two equal positive charges: their fields cancel at the midpoint.",
+   "alt": "Field arrows spreading away from two positive charges"
+  }
+ },
+ "try": {
+  "q": "In a hydrogen atom the electron and proton are about 0.053 nm apart. Compare their electric pull with their gravitational pull.",
+  "a": [
+   "Electric: 8.99 times 10 to the 9, times the electron's charge squared, over the distance squared: about 8.2 times 10 to the minus 8 N.",
+   "Gravitational: about 3.6 times 10 to the minus 47 N. The electric pull is about 2 times 10 to the 39 times stronger."
+  ]
+ },
+ "mission": {
+  "task": "Find the field halfway between charges of +1 nC and -1 nC that are 120 mm apart. Then sketch the field lines for a like pair and for an unlike pair.",
+  "solution": [
+   {
+    "eq": {
+     "tex": "\\begin{gathered}E_1 = \\frac{k q}{r^2}\\\\ = \\frac{8.99\\times10^{9}\\times 10^{-9}}{0.06^2}\\\\ = 2497\\ \\text{N/C}\\end{gathered}",
+     "caption": "The field of each charge at the midpoint, 60 mm from each."
+    }
+   },
+   {
+    "t": "Both fields point from the plus charge towards the minus charge, so they add: about 4990 N/C, pointing at the negative charge."
+   },
+   {
+    "t": "Sketch: for an unlike pair, lines leave the plus and curve round into the minus. For a like pair they bend away from each other, leaving an empty point in the middle."
+   }
+  ]
+ },
+ "threads": [
+  {
+   "id": "c1-bonds",
+   "label": "Chemical bonds are electric"
+  },
+  {
+   "id": "x3-faraday",
+   "label": "Faraday's lines of force"
+  }
+ ],
+ "reading": [
+  {
+   "cite": "Richard Feynman, The Feynman Lectures on Physics, Volume II, chapter 4: Electrostatics.",
+   "url": "https://www.feynmanlectures.caltech.edu/II_04.html",
+   "note": "Free to read online."
+  }
+ ],
+ "extend": {
+  "text": [
+   "Chemistry, friction and the push of a table on a cup are all electric forces. Gravity wins only at the scale of planets, because ordinary matter is almost perfectly neutral.",
+   "The field is more than bookkeeping. In the next card a changing magnetic field makes an electric field, and the two together travel on their own as light."
+  ]
+ }
+}

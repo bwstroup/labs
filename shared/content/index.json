@@ -334,6 +334,42 @@
    "title": "Work is the area under the pressure curve",
    "level": "L3",
    "app": "Matter and Motion"
+  },
+  "matter-and-motion/P3/p3-fermat": {
+   "file": "matter-and-motion/content/topics/p3-fermat.json",
+   "title": "Fermat's least time and refraction",
+   "level": "L2",
+   "app": "Matter and Motion"
+  },
+  "matter-and-motion/P3/p3-fields": {
+   "file": "matter-and-motion/content/topics/p3-fields.json",
+   "title": "Electric charge and the field",
+   "level": "L2",
+   "app": "Matter and Motion"
+  },
+  "matter-and-motion/P3/p3-interference": {
+   "file": "matter-and-motion/content/topics/p3-interference.json",
+   "title": "Interference: light through two slits",
+   "level": "L2",
+   "app": "Matter and Motion"
+  },
+  "matter-and-motion/P3/p3-light": {
+   "file": "matter-and-motion/content/topics/p3-light.json",
+   "title": "Induction, and light as a wave of fields",
+   "level": "L2",
+   "app": "Matter and Motion"
+  },
+  "matter-and-motion/P3/p3-spectra": {
+   "file": "matter-and-motion/content/topics/p3-spectra.json",
+   "title": "Standing waves, harmonics and spectra",
+   "level": "L2",
+   "app": "Matter and Motion"
+  },
+  "matter-and-motion/P3/p3-waves": {
+   "file": "matter-and-motion/content/topics/p3-waves.json",
+   "title": "Waves: a shape that travels",
+   "level": "L2",
+   "app": "Matter and Motion"
   }
  },
  "outside": {

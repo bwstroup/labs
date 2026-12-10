@@ -1,4 +1,4 @@
-/* Matter and Motion's own models (P1 Mechanics, P2 Thermodynamics). Loaded through settings.json "scripts".
+/* Matter and Motion's own models (P1 Mechanics, P2 Thermodynamics, P3 Waves and electromagnetism). Loaded through settings.json "scripts".
    Each model: init, controls, scene, drag (optional) and checks [what, got, want, tolerance],
    which node tools/check_numbers.js runs before publishing. */
 (function (root) {
@@ -438,6 +438,198 @@
       ['the rule "twice as fast for 10 K" fits an activation energy near 53 kJ/mol', (Math.LN2 * R) / (1 / 298 - 1 / 308) / 1000, 52.9, 0.05],
       ['at 50 kJ/mol and 298 K, about 1.7 collisions in a billion have enough energy', arr.frac(50, 298) * 1e9, 1.73, 0.01],
       ['the rate at 298 K compared with itself is 1', arr.ratio(77, 298), 1, 1e-12]
+    ]
+  };
+
+  /* ======================= P3 Waves, optics and electromagnetism ======================= */
+
+  /* ---------- Waves: a sine wave travelling to the right, v = f lambda. ---------- */
+  const tw = { y: (x, t, lam, f) => Math.sin((2 * PI * (x - f * lam * t)) / lam) };
+  MODELS['travelling-wave'] = {
+    init: cfg => ({ lam: cfg.lam ?? 2, f: cfg.f ?? 1, t: cfg.t ?? 0.5 }),
+    controls: () => [
+      { key: 'lam', label: 'Wavelength', min: 0.5, max: 4, step: 0.1, d: 1, unit: 'm' },
+      { key: 'f', label: 'Frequency', min: 0.5, max: 3, step: 0.1, d: 1, unit: 'Hz' },
+      { key: 't', label: 'Time since the start', min: 0, max: 2, step: 0.01, d: 2, unit: 's' }],
+    scene(cfg, s) {
+      const v = s.f * s.lam, xc = s.lam / 4 + v * s.t, crest = xc <= 10 ? xc : s.lam / 4 + ((v * s.t) % s.lam);
+      return {
+        x: [-0.3, 10.2], y: [0.05, 2.75], xticks: [[2, '2'], [4, '4'], [6, '6'], [8, '8'], [10, '10 m']], yticks: [],
+        curves: [{ f: x => 1.35 + tw.y(x, 0, s.lam, s.f), cls: 'ghost', from: 0, to: 10 }, { f: x => 1.35 + tw.y(x, s.t, s.lam, s.f), cls: 'main', from: 0, to: 10 }],
+        lines: [{ x1: 0, y1: 1.35, x2: 10, y2: 1.35, cls: 'ghost' }, { x1: s.lam / 4, y1: 2.35, x2: Math.min(crest, 10), y2: 2.35, cls: xc <= 10 ? 'tool' : 'ghost' }],
+        dots: [{ x: s.lam / 4, y: 2.35, cls: 'fixed' }, { x: crest, y: 2.35, cls: 'handle' }],
+        legend: [['ghost', 'the wave at the start']],
+        readout: `<b>Speed ${fmt(v, 2)} m/s</b> · the marked crest has moved ${fmt(v * s.t, 2)} m in ${fmt(s.t, 2)} s`,
+        tex: `v = f\\lambda = ${fmt(s.f, 1)} \\times ${fmt(s.lam, 1)} = ${fmt(v, 2)}\\ \\text{m/s}`
+      };
+    },
+    drag: (cfg, s, x) => ({ ...s, t: clamp(Math.round(((x - s.lam / 4) / (s.f * s.lam)) * 100) / 100, 0, 2) }),
+    checks: [
+      ['sound at 343 m/s and 440 Hz has a wavelength of 0.78 m', 343 / 440, 0.7795, 1e-4],
+      ['one wavelength along, the wave repeats', tw.y(1.3 + 2, 0.4, 2, 1.5) - tw.y(1.3, 0.4, 2, 1.5), 0, 1e-12],
+      ['after time t the whole shape has moved v t to the right', tw.y(0.7 + 1.5 * 2 * 0.4, 0.4, 2, 1.5) - tw.y(0.7, 0, 2, 1.5), 0, 1e-12],
+      ['one period later, the wave is back where it was', tw.y(3.1, 1 / 1.5, 2, 1.5) - tw.y(3.1, 0, 2, 1.5), 0, 1e-12]
+    ]
+  };
+
+  /* ---------- Standing waves on a guitar string, 0.65 m long, tuned to A at 110 Hz. ---------- */
+  const gs = { L: 0.65, f1: 110, v: () => 2 * 0.65 * 110, f: n => n * 110, lam: n => (2 * 0.65) / n };
+  MODELS['string-modes'] = {
+    init: cfg => ({ n: String(cfg.n ?? 2), p: cfg.p ?? 0.1 }),
+    controls: () => [
+      { key: 'n', label: 'Harmonic', choices: [['1', '1'], ['2', '2'], ['3', '3'], ['4', '4'], ['5', '5'], ['6', '6']] },
+      { key: 'p', label: 'Moment in one swing', min: 0, max: 1, step: 0.01, d: 2 }],
+    scene(cfg, s) {
+      const n = +s.n, k = (n * PI) / gs.L, a = Math.cos(2 * PI * s.p), nodes = [];
+      for (let i = 0; i <= n; i++) nodes.push({ x: (i * gs.L) / n, y: 1.35, cls: 'fixed' });
+      return {
+        x: [-0.02, 0.67], y: [0.05, 2.7], xticks: [[0.2, '20'], [0.4, '40'], [0.6, '60 cm']], yticks: [],
+        curves: [{ f: x => 1.35 + Math.sin(k * x), cls: 'ghost', from: 0, to: gs.L }, { f: x => 1.35 - Math.sin(k * x), cls: 'ghost', from: 0, to: gs.L }, { f: x => 1.35 + a * Math.sin(k * x), cls: 'main', from: 0, to: gs.L }],
+        dots: nodes,
+        legend: [['ghost', 'the farthest it swings']],
+        readout: `Harmonic ${n}: <b>${fmt(gs.f(n), 0)} Hz</b> · wavelength ${fmt(gs.lam(n) * 100, 1)} cm · ${n - 1} still point${n === 2 ? '' : 's'} between the ends`,
+        tex: `f_n = \\frac{n v}{2L} = ${n} \\times 110 = ${fmt(gs.f(n), 0)}\\ \\text{Hz}`
+      };
+    },
+    drag: (cfg, s, x, y) => ({ ...s, p: clamp(Math.round((Math.acos(clamp(y - 1.35, -1, 1)) / (2 * PI)) * 100) / 100, 0, 1) }),
+    checks: [
+      ['the 0.65 m string tuned to 110 Hz carries waves at 143 m/s', gs.v(), 143, 1e-9],
+      ['the third harmonic is 330 Hz', gs.f(3), 330, 0],
+      ['the third harmonic fits one and a half wavelengths: 43.3 cm each', gs.lam(3), 0.4333, 1e-4],
+      ['frequency times wavelength is the wave speed for every harmonic', gs.f(5) * gs.lam(5), gs.v(), 1e-9]
+    ]
+  };
+
+  /* ---------- Two slits: bright and dark bands on a screen 1 m away; slits 0.04 mm wide. ---------- */
+  const ds = {
+    D: 1, a: 0.04,
+    I: (y, lam, d) => { const u = (PI * ds.a * 1e-3 * y * 1e-3) / (lam * 1e-9 * ds.D), env = u === 0 ? 1 : (Math.sin(u) / u) ** 2; return Math.cos((PI * d * 1e-3 * y * 1e-3) / (lam * 1e-9 * ds.D)) ** 2 * env; },
+    env: (y, lam) => { const u = (PI * ds.a * 1e-3 * y * 1e-3) / (lam * 1e-9 * ds.D); return u === 0 ? 1 : (Math.sin(u) / u) ** 2; },
+    gap: (lam, d) => (lam * 1e-9 * ds.D) / (d * 1e-3) * 1e3 // mm
+  };
+  MODELS['two-slit'] = {
+    init: cfg => ({ lam: cfg.lam ?? 633, d: cfg.d ?? 0.25 }),
+    controls: () => [
+      { key: 'lam', label: 'Wavelength (colour)', min: 400, max: 700, step: 5, d: 0, unit: 'nm' },
+      { key: 'd', label: 'Distance between the slits', min: 0.1, max: 1, step: 0.01, d: 2, unit: 'mm' }],
+    scene(cfg, s) {
+      const g = ds.gap(s.lam, s.d);
+      return {
+        x: [-15.5, 15.5], y: [-0.06, 1.12], xticks: [[-10, '−10'], [-5, '−5'], [5, '5'], [10, '10 mm']], yticks: [],
+        curves: [{ f: y => ds.env(y, s.lam), cls: 'ghost', from: -15.5, to: 15.5 }, { f: y => ds.I(y, s.lam, s.d), cls: 'main', from: -15.5, to: 15.5, n: 1600 }],
+        dots: [{ x: 0, y: 1, cls: 'fixed' }, ...(g < 15 ? [{ x: g, y: ds.I(g, s.lam, s.d), cls: 'handle' }] : [])],
+        legend: [['ghost', 'one slit alone']],
+        readout: `<b>Bright bands ${fmt(g, 2)} mm apart</b> · ${s.lam < 450 ? 'violet' : s.lam < 495 ? 'blue' : s.lam < 570 ? 'green' : s.lam < 590 ? 'yellow' : s.lam < 620 ? 'orange' : 'red'} light`,
+        tex: `\\begin{gathered}\\Delta y = \\frac{\\lambda D}{d}\\\\ = \\frac{${fmt(s.lam, 0)}\\ \\text{nm} \\times 1\\ \\text{m}}{${fmt(s.d, 2)}\\ \\text{mm}} = ${fmt(g, 2)}\\ \\text{mm}\\end{gathered}`
+      };
+    },
+    drag: (cfg, s, x) => ({ ...s, d: clamp(Math.round(((s.lam * 1e-6) / Math.max(Math.abs(x), 0.3)) * 100) / 100, 0.1, 1) }),
+    checks: [
+      ['red laser (633 nm), slits 0.25 mm apart, screen 1 m: bands 2.53 mm apart', ds.gap(633, 0.25), 2.532, 1e-3],
+      ['the middle of the screen is brightest', ds.I(0, 633, 0.25), 1, 1e-12],
+      ['halfway between bright bands it is dark', ds.I(ds.gap(633, 0.25) / 2, 633, 0.25), 0, 1e-12],
+      ['one slit 0.04 mm wide spreads red light to its first dark band at 15.8 mm', (633e-9 / 0.04e-3) * 1e3, 15.825, 1e-3]
+    ]
+  };
+
+  /* ---------- Fermat: light from A in air to B under water or glass takes the quickest path. ---------- */
+  const fe = {
+    A: [60, 20], B: [300, 200], Y: 100, px: 0.01, // 1 px = 1 cm
+    n: m => (m === 'glass' ? 1.5 : 1.333),
+    time: (x, n) => (Math.hypot(x - 60, 80) + n * Math.hypot(300 - x, 100)) * 0.01 / 299792458, // seconds
+    best(n) { let a = 60, b = 300; for (let i = 0; i < 200; i++) { const m1 = a + (b - a) / 3, m2 = b - (b - a) / 3; if (fe.time(m1, n) < fe.time(m2, n)) b = m2; else a = m1; } return (a + b) / 2; },
+    angles: x => [Math.atan2(x - 60, 80), Math.atan2(300 - x, 100)]
+  };
+  MODELS['refraction'] = {
+    init: cfg => ({ m: cfg.m ?? 'water', x: cfg.x ?? 240 }),
+    controls: () => [
+      { key: 'm', label: 'Lower layer', choices: [['water', 'water'], ['glass', 'glass']] },
+      { key: 'x', label: 'Where the path crosses the surface', min: 70, max: 290, step: 1, d: 0, unit: 'cm' }],
+    scene(cfg, s) {
+      const n = fe.n(s.m), xb = fe.best(n), t = fe.time(s.x, n), t0 = fe.time(xb, n), [a1, a2] = fe.angles(s.x);
+      let d = ''; for (let i = 0; i <= 60; i++) { const x = 60 + (240 * i) / 60, tt = fe.time(x, n); d += (i ? 'L' : 'M') + (250 + (x - 60) * 0.42).toFixed(1) + ',' + (66 - ((tt - t0) / t0) * 220).toFixed(1); }
+      return {
+        viewBox: '0 0 360 220',
+        svg: `<rect x="0" y="${fe.Y}" width="360" height="120" style="fill:var(--a1);fill-opacity:.14"/><line x1="0" y1="${fe.Y}" x2="360" y2="${fe.Y}" ${st('--ink-2', 1.5)}/>` +
+          `<line x1="${s.x}" y1="${fe.Y - 40}" x2="${s.x}" y2="${fe.Y + 40}" ${st('--rule', 1.5)}/>` +
+          `<path d="M60,20L${xb},${fe.Y}L300,200" ${st('--rule', 2)}/><path d="M60,20L${s.x},${fe.Y}L300,200" ${st('--ink', 2.5)}/>` +
+          `<circle cx="60" cy="20" r="6" ${fill('--a2')}/><circle cx="300" cy="200" r="6" ${fill('--a2')}/>` + txt(70, 24, 'A') + txt(284, 204, 'B') +
+          `<circle cx="${s.x}" cy="${fe.Y}" r="9" style="fill:var(--a1);stroke:var(--card);stroke-width:2.5"/>` + txt(6, 94, 'air') + txt(6, 118, s.m) +
+          `<rect x="244" y="6" width="110" height="66" style="fill:var(--card);stroke:var(--rule)"/><path d="${d}" ${st('--ink-2', 1.5)}/>` +
+          `<circle cx="${250 + (s.x - 60) * 0.42}" cy="${clamp(66 - ((t - t0) / t0) * 220, 8, 70)}" r="4" ${fill('--a1')}/>` + `<text x="250" y="20" style="fill:var(--ink-2);font-size:11px">time taken</text>`,
+        readout: `Angles from upright: ${fmt(a1 / DEG, 0)}° in air, ${fmt(a2 / DEG, 0)}° in ${s.m} · <b>${t - t0 < t0 * 1e-4 ? 'the quickest path' : fmt(((t - t0) / t0) * 100, 1) + '% slower than the quickest'}</b>`,
+        tex: `\\begin{gathered}\\frac{\\sin\\theta_1}{\\sin\\theta_2} = \\frac{${fmt(Math.sin(a1), 3)}}{${fmt(Math.sin(a2), 3)}} = ${fmt(Math.sin(a1) / Math.sin(a2), 3)}\\\\ \\text{(${s.m}: } n = ${fmt(n, 2)}\\text{)}\\end{gathered}`
+      };
+    },
+    drag: (cfg, s, x) => ({ ...s, x: clamp(Math.round(x), 70, 290) }),
+    checks: [
+      ['the quickest path through water obeys Snell: sin ratio 1.333', (([a, b]) => Math.sin(a) / Math.sin(b))(fe.angles(fe.best(1.333))), 1.333, 1e-4],
+      ['the quickest path through glass obeys Snell: sin ratio 1.5', (([a, b]) => Math.sin(a) / Math.sin(b))(fe.angles(fe.best(1.5))), 1.5, 1e-4],
+      ['the straight line from A to B is slower than the bent path', fe.time(60 + 240 * 80 / 180, 1.5) > fe.time(fe.best(1.5), 1.5) ? 1 : 0, 1, 0],
+      ['light leaving glass is trapped beyond 41.8 degrees', Math.asin(1 / 1.5) / DEG, 41.81, 0.01]
+    ]
+  };
+
+  /* ---------- Electric fields: two point charges; arrows show the field. 1 px = 1 mm. ---------- */
+  const KC = 8.9875517923e9;
+  const ef = {
+    field(x, y, cs) { let ex = 0, ey = 0; for (const [q, cx, cy] of cs) { if (!q) continue; const dx = (x - cx) / 1000, dy = (y - cy) / 1000, r2 = dx * dx + dy * dy, r = Math.sqrt(r2), e = (KC * q * 1e-9) / r2; ex += (e * dx) / r; ey += (e * dy) / r; } return [ex, ey]; },
+    force: (q1, q2, rmm) => (KC * q1 * 1e-9 * q2 * 1e-9) / (rmm / 1000) ** 2
+  };
+  MODELS['charges'] = {
+    init: cfg => ({ q: cfg.q ?? -1, r: cfg.r ?? 120 }),
+    controls: () => [
+      { key: 'q', label: 'Right-hand charge', min: -2, max: 2, step: 0.5, d: 1, unit: 'nC' },
+      { key: 'r', label: 'Distance apart', min: 40, max: 240, step: 5, d: 0, unit: 'mm' }],
+    scene(cfg, s) {
+      const x1 = 180 - s.r / 2, x2 = 180 + s.r / 2, cs = [[1, x1, 110], [s.q, x2, 110]];
+      let svg = '';
+      for (let gy = 14; gy < 220; gy += 24) for (let gx = 12; gx < 360; gx += 24) {
+        if (Math.hypot(gx - x1, gy - 110) < 16 || (s.q && Math.hypot(gx - x2, gy - 110) < 16)) continue;
+        const [ex, ey] = ef.field(gx, gy, cs), E = Math.hypot(ex, ey); if (E < 1) continue;
+        const L = clamp(4 + 4 * Math.log10(E / 50), 3, 11), ux = ex / E, uy = ey / E;
+        svg += arrow(gx - ux * L, gy - uy * L, gx + ux * L, gy + uy * L, '--ink-2').replace(/stroke-width:2.5/g, 'stroke-width:1.5');
+      }
+      const ch = (x, q) => `<circle cx="${x}" cy="110" r="12" style="fill:var(${q > 0 ? '--a2' : q < 0 ? '--a1' : '--rule'});stroke:var(--card);stroke-width:2.5"/><text x="${x}" y="115" text-anchor="middle" style="fill:var(--card);font-size:16px;font-weight:700">${q > 0 ? '+' : q < 0 ? '−' : '0'}</text>`;
+      const F = ef.force(1, s.q, s.r);
+      return {
+        viewBox: '0 0 360 220', svg: svg + ch(x1, 1) + ch(x2, s.q),
+        readout: `Left charge +1 nC · <b>${s.q === 0 ? 'no force' : `they ${F > 0 ? 'push apart' : 'pull together'} with ${fmt(Math.abs(F) * 1e6, 2)} µN`}</b>`,
+        tex: `\\begin{gathered}F = \\frac{k q_1 q_2}{r^2}\\\\ = \\frac{(8.99\\times10^{9})(${fmt(s.q, 1)}\\times10^{-18})}{${fmt(s.r / 1000, 3)}^2}\\\\ = ${fmt(F * 1e6, 2)}\\ \\mu\\text{N}\\end{gathered}`
+      };
+    },
+    drag(cfg, s, x) { return { ...s, r: clamp(Math.round((2 * (x - 180)) / 5) * 5, 40, 240) }; },
+    checks: [
+      ['two 1 microcoulomb charges 1 m apart push with 8.99 mN', KC * 1e-6 * 1e-6, 8.988e-3, 1e-6],
+      ['1 nC makes a field of 8.99 N/C at 1 m', ef.field(1000, 0, [[1, 0, 0]])[0], 8.988, 1e-3],
+      ['halfway between two equal charges the field is zero', Math.hypot(...ef.field(180, 110, [[1, 120, 110], [1, 240, 110]])), 0, 1e-9],
+      ['twice the distance, a quarter of the force', ef.force(1, 1, 200) / ef.force(1, 1, 100), 0.25, 1e-12]
+    ]
+  };
+
+  /* ---------- Induction: a coil turning in a magnetic field of 0.1 T, area 0.01 m^2. ---------- */
+  const gen = { B: 0.1, A: 0.01, peak: (N, f) => N * 0.1 * 0.01 * 2 * PI * f, emf: (t, N, f) => N * 0.1 * 0.01 * 2 * PI * f * Math.sin(2 * PI * f * t) };
+  MODELS['generator'] = {
+    init: cfg => ({ N: cfg.N ?? 100, f: cfg.f ?? 50 }),
+    controls: () => [
+      { key: 'N', label: 'Turns of wire', min: 10, max: 200, step: 10, d: 0 },
+      { key: 'f', label: 'Turns per second', min: 10, max: 60, step: 1, d: 0, unit: 'Hz' }],
+    scene(cfg, s) {
+      const P = gen.peak(s.N, s.f);
+      return {
+        x: [0, 0.105], y: [1, 166], xticks: [[0.025, '25'], [0.05, '50'], [0.075, '75'], [0.1, '100 ms']], yticks: [[32, '−50'], [83, '0'], [133, '50 V']],
+        curves: [{ f: t => 83 + gen.emf(t, s.N, s.f), cls: 'main', from: 0, to: 0.105, n: 700 }],
+        lines: [{ x1: 0, y1: 83, x2: 0.105, y2: 83, cls: 'ghost' }],
+        dots: [{ x: 1 / (4 * s.f), y: 83 + P, cls: 'handle' }],
+        readout: `<b>Peak voltage ${fmt(P, 1)} V</b> · ${fmt(s.f * 0.1, 1)} turns in 0.1 s`,
+        tex: `\\begin{gathered}\\mathcal{E}_{\\max} = N B A \\omega\\\\ = ${fmt(s.N, 0)} \\times 0.1 \\times 0.01 \\times 2\\pi \\times ${fmt(s.f, 0)}\\\\ = ${fmt(P, 1)}\\ \\text{V}\\end{gathered}`
+      };
+    },
+    drag: (cfg, s, x) => ({ ...s, f: clamp(Math.round(1 / (4 * Math.max(x, 1 / 240))), 10, 60) }),
+    checks: [
+      ['100 turns at 50 Hz in 0.1 T, 0.01 m²: peak 31.4 V', gen.peak(100, 50), 31.416, 1e-3],
+      ['the voltage is greatest a quarter turn in', gen.emf(1 / 200, 100, 50), gen.peak(100, 50), 1e-9],
+      ['light speed from the electric and magnetic constants: 299 792 km/s', 1 / Math.sqrt(1.25663706212e-6 * 8.8541878128e-12) / 1000, 299792.458, 0.01]
     ]
   };
 })(typeof window !== 'undefined' ? window : globalThis);
