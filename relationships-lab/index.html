@@ -9,7 +9,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="apple-touch-icon.png">
 <title>Relationships Lab</title>
-<meta name="claude:search" content="A kids' learning app about feelings and friendship, set in a lagoon with five cartoon animal friends. Children find faces that match a feeling, check in with how they feel, breathe along with a circle, read a field guide of 18 feelings, and solve short scenes by naming the feeling and choosing a kind reply. Museum-frame look with sticker-style animal art.">
+<meta name="claude:search" content="A kids' learning app about feelings and friendship, set in a lagoon with five cartoon animal friends. Children find faces that match a feeling, check in with how they feel, breathe along with a circle, read a field guide of 18 feelings, solve short scenes by naming the feeling and choosing a kind reply, and learn to spot and answer a friend's small bids for connection with Ollie the otter. Museum-frame look with sticker-style animal art.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Baloo+2:wght@700;800&family=Zilla+Slab:wght@700&display=swap" rel="stylesheet">
 <style>
@@ -151,6 +151,23 @@ body.little .faces.three .face img{max-height:300px}
 /* caption for spoken lines */
 .caption{min-height:27px;color:var(--ink-muted);font-size:16px;margin-top:8px}
 
+
+/* station 2: look and help games */
+.lookwrap{display:flex;align-items:center;justify-content:center;gap:24px;min-height:260px}
+.lookwrap .ollie{width:min(260px,40vw)}
+.found{width:min(200px,30vw);opacity:0;transform:scale(.9);transition:opacity var(--t) ease-out,transform var(--t) ease-out}
+.found.show{opacity:1;transform:none}
+.found svg,.face svg{width:100%;height:auto;display:block}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:20px}
+.choice{min-height:160px;background:#fff;border:2px solid var(--ink);border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;cursor:pointer;color:var(--lagoon)}
+.choice.quiet{border-color:var(--line);color:var(--ink-muted)}
+.choice svg{width:72px;height:72px}
+.choice:disabled{cursor:default;opacity:.6}
+.ollie-face{width:min(220px,36vw)}
+.faces.four{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (min-width:760px){.faces.four{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.faces.four .face svg{max-height:150px}
+
 /* grown-ups */
 dialog{border:1px solid var(--ink);border-radius:0;padding:24px;max-width:520px;width:calc(100% - 32px);background:var(--paper);color:var(--ink)}
 dialog::backdrop{background:rgba(29,41,36,.45)}
@@ -190,7 +207,7 @@ dialog h2{font-size:28px;line-height:32px}
     <button type="button" data-sound="off">Sound off</button>
   </div>
   <p class="small" id="voiceState"></p>
-  <p class="small">Character art: images made with Apple Image Playground for this Lab, cleaned up and outlined. Feeling ideas from Dr. John Gottman's emotion coaching and Yale's RULER approach.</p>
+  <p class="small">Character art: images made with Apple Image Playground for this Lab, cleaned up and outlined. Feeling ideas from Dr. John Gottman's emotion coaching and Yale's RULER approach. Bids and turning toward: Dr. John Gottman's research. Sea objects and help pictures in Station 2 drawn in code for this Lab.</p>
   <p class="small muted" id="ver"></p>
   <div class="row">
     <button class="btn quiet" type="button" id="resetBtn">Reset tiles (press and hold)</button>
@@ -202,7 +219,7 @@ dialog h2{font-size:28px;line-height:32px}
 (function(){
 "use strict";
 var KEY="relationshipsLab.v1";
-var state={level:"big",sound:"on",findTiles:0,scenes:[]};
+var state={level:"big",sound:"on",findTiles:0,scenes:[],bids:[],lookTiles:0,helpTiles:0};
 try{var saved=JSON.parse(localStorage.getItem(KEY)||"null");if(saved)for(var k in saved)state[k]=saved[k];}catch(e){}
 var q=new URLSearchParams(location.search).get("kid");
 if(q==="everett")state.level="little"; else if(q==="felix")state.level="big";
@@ -257,13 +274,13 @@ function mosaic(isNew){return '<span class="mosaic'+(isNew?' new':'')+'" aria-hi
 var STATIONS=[
   {id:"lagoon",n:"",name:"The Lagoon",host:"echo"},
   {id:"feelings",n:"1",name:"Savanna Shade",topic:"Feelings",host:"nana",img:"elephant-rest",open:true,blurb:"Name it to tame it."},
-  {id:"connection",n:"2",name:"Kelp Raft",topic:"Connection",host:"ollie",img:"otter-rest",blurb:"Noticing and turning toward."},
+  {id:"connection",n:"2",name:"Kelp Raft",topic:"Connection",host:"ollie",img:"otter-rest",open:true,blurb:"Noticing and turning toward."},
   {id:"saying",n:"3",name:"Echo's Cove",topic:"Saying and Hearing",host:"echo",img:"dolphin-rest",blurb:"Say it so it can be heard."},
   {id:"repair",n:"4",name:"The Huddle",topic:"Trouble and Repair",host:"tuck",img:"penguin-rest",blurb:"Cooling down and making it right."},
   {id:"circle",n:"5",name:"Riverbank",topic:"Widening the Circle",host:"moss",img:"capybara-rest",blurb:"Kindness beyond your friends."}
 ];
 function setPlate(title,caption){plate.querySelector("b").textContent=title;plate.querySelector("span").textContent=caption;}
-function totalTiles(){return state.findTiles+state.scenes.length;}
+function totalTiles(){return state.findTiles+state.scenes.length+state.bids.length+state.lookTiles+state.helpTiles;}
 function updateTiles(){
   var n=totalTiles(),el=document.getElementById("tilecount");
   el.innerHTML=n?mosaic(newestTile)+'<span>'+n+(n===1?' tile':' tiles')+'</span>':"";
@@ -293,19 +310,24 @@ function render(){
   if(s==="guide")return guide();
   if(s==="detail")return detail();
   if(s==="detective")return detective();
+  if(s==="connection")return little()?connLittle():connBig();
+  if(s==="bidguide")return bidGuide();
+  if(s==="spotter")return spotter();
+  if(s==="look")return lookGame();
+  if(s==="help")return helpGame();
 }
 document.getElementById("homeBtn").onclick=function(){go({screen:"home"});};
 
 function homeBig(){
   var cards=STATIONS.slice(1).map(function(st){
     var who=C.cast[st.host].name;
-    return '<button class="card'+(st.open?' open':'')+'" type="button" '+(st.open?'data-go="feelings"':'disabled')+'>'+
+    return '<button class="card'+(st.open?' open':'')+'" type="button" '+(st.open?'data-go="'+st.id+'"':'disabled')+'>'+
       '<img src="'+img(st.img)+'" alt="">'+
       '<span class="name">'+esc(st.topic)+'</span><span class="muted small">'+esc(st.name)+' · with '+esc(who)+'</span>'+
       '<span class="state">'+(st.open?'Open':'Opening soon')+'</span></button>';
   }).join("");
   show('<div class="hero"><img src="'+img("dolphin-happy")+'" alt="Echo the dolphin, smiling">'+
-    '<div><h2>The Lagoon</h2><p class="lede">Five friends, five stations, one big question: how do you treat the people you care about? Echo runs the Lagoon. Nana Tembo\'s Feelings station is open first.</p></div></div>'+
+    '<div><h2>The Lagoon</h2><p class="lede">Five friends, five stations, one big question: how do you treat the people you care about? Echo runs the Lagoon. Nana Tembo\'s Feelings station and Ollie\'s Connection station are open.</p></div></div>'+
     '<div class="grid stations">'+cards+'</div>',"The Lagoon","Home of the Pod · Relationships Lab");
   wire();
 }
@@ -313,7 +335,8 @@ function homeLittle(){
   show('<div class="hero"><img src="'+img("dolphin-happy")+'" alt="Echo the dolphin, smiling">'+
     '<div><button class="say" type="button" data-say="home_everett" aria-label="Hear Echo">'+ICON.speaker+'</button><div class="caption" id="caption"></div></div></div>'+
     '<div class="bigpick"><button type="button" data-go="feelings" aria-label="Feelings with Nana">'+
-    '<div class="pics"><img src="'+img("elephant-happy")+'" alt=""></div><span class="cap">Feelings</span></button></div>',
+    '<div class="pics"><img src="'+img("elephant-happy")+'" alt=""></div><span class="cap">Feelings</span></button>'+
+    '<button type="button" data-go="connection" aria-label="Ollie\'s games"><div class="pics"><img src="'+img("otter-happy")+'" alt=""></div><span class="cap">Ollie</span></button></div>',
     "The Lagoon","Home of the Pod · Relationships Lab");
   wire(); speak("home_everett");
 }
@@ -474,6 +497,145 @@ function wire(){
   paper.querySelectorAll("[data-say]").forEach(function(b){b.onclick=function(){speak(b.dataset.say);};});
 }
 
+/* ---------- Station 2: Connection (Ollie) ---------- */
+var ART={
+  starfish:'<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 8l11 27 29 2-22 19 7 28-25-15-25 15 7-28-22-19 29-2z" fill="#E08A4F" stroke="#1D2924" stroke-width="3" stroke-linejoin="round"/><g fill="#F6C9A5"><circle cx="50" cy="30" r="3"/><circle cx="68" cy="45" r="3"/><circle cx="32" cy="45" r="3"/><circle cx="40" cy="66" r="3"/><circle cx="60" cy="66" r="3"/><circle cx="50" cy="50" r="4"/></g></svg>',
+  shell:'<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 86L14 40a38 38 0 0172 0z" fill="#F2D7C2" stroke="#1D2924" stroke-width="3" stroke-linejoin="round"/><path d="M50 86L28 22M50 86L40 15M50 86V13M50 86L60 15M50 86l22-64" stroke="#C99A7A" stroke-width="3" fill="none"/><path d="M38 86h24l-4 8H42z" fill="#E7B896" stroke="#1D2924" stroke-width="3" stroke-linejoin="round"/></svg>',
+  fish:'<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M14 50c12-20 42-24 60 0-18 24-48 20-60 0z" fill="#F4A259" stroke="#1D2924" stroke-width="3" stroke-linejoin="round"/><path d="M72 50l18-14v28z" fill="#F4A259" stroke="#1D2924" stroke-width="3" stroke-linejoin="round"/><path d="M40 36c6 9 6 19 0 28" stroke="#fff" stroke-width="5" fill="none"/><circle cx="28" cy="46" r="4" fill="#1D2924"/></svg>',
+  pebble:'<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 84C20 64 12 46 16 34c4-14 24-18 34-4 10-14 30-10 34 4 4 12-4 30-34 50z" fill="#9AA7A0" stroke="#1D2924" stroke-width="3" stroke-linejoin="round"/><path d="M28 38c4-6 10-7 14-4" stroke="#DCE3DE" stroke-width="5" stroke-linecap="round" fill="none"/></svg>',
+  crab:'<svg viewBox="0 0 100 100" aria-hidden="true"><g stroke="#1D2924" stroke-width="3" stroke-linecap="round" fill="none"><path d="M30 66l-12 12M38 70l-6 14M70 66l12 12M62 70l6 14M34 48L20 34M66 48l14-14"/></g><path d="M12 22a9 9 0 1114 10l-6 4z" fill="#D9643A" stroke="#1D2924" stroke-width="3" stroke-linejoin="round"/><path d="M88 22a9 9 0 10-14 10l6 4z" fill="#D9643A" stroke="#1D2924" stroke-width="3" stroke-linejoin="round"/><ellipse cx="50" cy="58" rx="26" ry="18" fill="#D9643A" stroke="#1D2924" stroke-width="3"/><circle cx="42" cy="54" r="3.5" fill="#1D2924"/><circle cx="58" cy="54" r="3.5" fill="#1D2924"/><path d="M44 64q6 4 12 0" stroke="#1D2924" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>',
+  hug:'<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 82S18 62 18 40a16 16 0 0132-6 16 16 0 0132 6c0 22-32 42-32 42z" fill="#E7A3A3" stroke="#1D2924" stroke-width="3" stroke-linejoin="round"/><path d="M10 52c8 14 22 22 40 22s32-8 40-22" stroke="#26679E" stroke-width="7" stroke-linecap="round" fill="none"/></svg>',
+  five:'<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M30 88V54l-10-14a6 6 0 0110-7l8 10V18a6 6 0 0112 0v22-28a6 6 0 0112 0v28-24a6 6 0 0112 0v26-18a6 6 0 0112 0v38c0 14-8 26-22 26z" fill="#F2D7C2" stroke="#1D2924" stroke-width="3" stroke-linejoin="round"/><path d="M14 18l6 6M10 34h8M26 8l2 8" stroke="#C98A1E" stroke-width="4" stroke-linecap="round"/></svg>',
+  bandage:'<svg viewBox="0 0 100 100" aria-hidden="true"><g transform="rotate(-35 50 50)"><rect x="8" y="34" width="84" height="32" rx="16" fill="#E9C9A3" stroke="#1D2924" stroke-width="3"/><rect x="36" y="34" width="28" height="32" fill="#F7E7D2" stroke="#1D2924" stroke-width="3"/><g fill="#C9A57E"><circle cx="20" cy="45" r="2.5"/><circle cx="20" cy="55" r="2.5"/><circle cx="80" cy="45" r="2.5"/><circle cx="80" cy="55" r="2.5"/></g></g></svg>',
+  paws:'<svg viewBox="0 0 100 100" aria-hidden="true"><g fill="#8A6A52" stroke="#1D2924" stroke-width="3"><ellipse cx="34" cy="60" rx="15" ry="13"/><circle cx="20" cy="40" r="6"/><circle cx="32" cy="33" r="6"/><circle cx="45" cy="38" r="6"/><ellipse cx="66" cy="60" rx="15" ry="13"/><circle cx="55" cy="38" r="6"/><circle cx="68" cy="33" r="6"/><circle cx="80" cy="40" r="6"/></g><path d="M44 74q6 8 12 0" stroke="#26679E" stroke-width="5" fill="none" stroke-linecap="round"/></svg>',
+  away:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h12M13 6l6 6-6 6"/></svg>',
+  eyes:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>'
+};
+var KIND={toward:"Turning toward",away:"Turning away",against:"Turning against"};
+var S2="Station 2 · Kelp Raft", S2C="Connection, with Ollie · Relationships Lab";
+
+function connBig(){
+  var done=state.bids.length,total=C.bids.length;
+  show('<div class="hero"><img src="'+img("otter-rest")+'" alt="Ollie the sea otter">'+
+    '<div><h2>Connection</h2><p class="lede">Sea otters sleep holding paws so they don\'t drift apart. A group of resting otters is called a raft. People stay close in a smaller way: by noticing the little moments when someone reaches out, and turning toward them.</p></div></div>'+
+    '<div class="grid stations">'+
+    '<button class="card open" type="button" data-go="bidguide"><span class="name">What\'s a bid?</span><span class="muted small">The small ways people reach out, and the three ways to answer.</span><span class="state">Open</span></button>'+
+    '<button class="card open" type="button" data-go="spotter"><span class="name">Bid Spotter</span><span class="muted small">Spot what your friend is asking for, then choose how to answer.</span><span class="state">'+done+' of '+total+' scenes solved</span></button>'+
+    '</div>',S2,S2C);
+  wire();
+}
+function bidGuide(){
+  show('<div class="detail"><img src="'+img("otter-happy")+'" alt="Ollie the sea otter, smiling">'+
+    '<div><h3>Bids</h3><div class="who">Explained by Ollie</div>'+
+    C.bid_guide.map(function(g){return '<div class="fact"><b>'+esc(g.head)+'</b>'+esc(g.text)+'</div>';}).join("")+
+    '<div class="row" style="margin-top:12px"><button class="btn" type="button" data-go="spotter">Try Bid Spotter</button><button class="btn quiet" type="button" data-go="connection">Back to Connection</button></div>'+
+    '</div></div>',S2+": What's a bid?",S2C);
+  wire();
+}
+var spot={i:null};
+function startBid(i){var s=C.bids[i];spot={i:i,asks:shuffle(s.asks.map(function(t,k){return {t:t,ok:k===s.ask_right};})),rep:shuffle(s.replies)};}
+function spotter(){
+  if(spot.i===null){var first=0;for(var k=0;k<C.bids.length;k++){if(state.bids.indexOf(C.bids[k].id)<0){first=k;break;}}startBid(first);}
+  var s=C.bids[spot.i], who=C.cast[s.who], solved=state.bids.indexOf(s.id)>=0;
+  show('<div class="row" style="justify-content:space-between"><h2>Bid Spotter</h2><span class="progress">Scene '+(spot.i+1)+' of '+C.bids.length+(solved?' · solved':'')+'</span></div>'+
+    '<div class="scene"><img src="'+img(who.animal+"-rest")+'" alt="'+esc(who.name)+'"><p>'+esc(s.text)+'</p></div>'+
+    '<div class="q">1. What is '+esc(who.name)+' really asking for?</div>'+
+    '<div class="answers" id="asks">'+spot.asks.map(function(a,i){return '<button class="answer" type="button" data-i="'+i+'"><span>'+esc(a.t)+'</span></button>';}).join("")+'</div><div id="n1"></div><div id="part2"></div>',
+    S2+": Bid Spotter",S2C);
+  var n1=document.getElementById("n1");
+  paper.querySelectorAll("#asks .answer").forEach(function(b){b.onclick=function(){
+    var a=spot.asks[+b.dataset.i];
+    if(a.ok){
+      b.classList.add("right"); tone(true); paper.querySelectorAll("#asks .answer").forEach(function(x){x.disabled=true;});
+      n1.innerHTML='<div class="note good">'+ICON.check+'<span><b>That\'s the bid.</b> The words are small; what\'s underneath is the point.</span></div>';
+      part2();
+    } else {
+      b.classList.add("wrong"); b.disabled=true; tone(false);
+      n1.innerHTML='<div class="note not-yet">'+ICON.again+'<span>Not quite. Read what '+esc(who.name)+' says and does again. What would make '+esc(who.name)+' feel answered?</span></div>';
+    }
+  };});
+  function part2(){
+    var p=document.getElementById("part2");
+    p.innerHTML='<div class="q">2. Which answer turns toward '+esc(who.name)+'?</div><div class="answers">'+spot.rep.map(function(r,i){return '<button class="answer" type="button" data-i="'+i+'"><span>'+esc(r.text)+'</span></button>';}).join("")+'</div><div id="n2"></div>';
+    var n2=document.getElementById("n2");
+    p.querySelectorAll(".answer").forEach(function(b){b.onclick=function(){
+      var r=spot.rep[+b.dataset.i];
+      if(r.kind==="toward"){
+        b.classList.add("right"); tone(true); p.querySelectorAll(".answer").forEach(function(x){x.disabled=true;});
+        var fresh=state.bids.indexOf(s.id)<0; if(fresh){state.bids.push(s.id);save();newestTile=true;updateTiles();}
+        var last=spot.i>=C.bids.length-1;
+        n2.innerHTML='<div class="note good">'+ICON.check+'<span><b>'+KIND.toward+'.</b> '+esc(r.why)+'</span></div>'+
+          (fresh?'<div class="reward">'+mosaic(true)+'<span>Scene solved. '+state.bids.length+' of '+C.bids.length+' tiles earned.</span></div>':'')+
+          '<div class="row" style="margin-top:16px"><button class="btn" type="button" id="nextBid">'+(last?'Back to scene 1':'Next scene')+'</button><button class="btn quiet" type="button" data-go="connection">Back to Connection</button></div>';
+        wire();
+        document.getElementById("nextBid").onclick=function(){startBid(last?0:spot.i+1);spotter();};
+      } else {
+        b.classList.add("wrong"); b.disabled=true; tone(false);
+        n2.innerHTML='<div class="note not-yet">'+ICON.again+'<span><b>'+KIND[r.kind]+'.</b> '+esc(r.why)+' Try another.</span></div>';
+      }
+    };});
+  }
+}
+
+/* Everett: Ollie's games */
+function connLittle(){
+  show('<div class="row" style="margin-bottom:20px"><button class="say" type="button" data-say="conn_menu_everett" aria-label="Hear Ollie">'+ICON.speaker+'</button><div class="caption" id="caption"></div></div>'+
+    '<div class="bigpick">'+
+    '<button type="button" data-go="look" aria-label="Look with Ollie">'+ART.eyes+'<div class="pics"><img src="'+img("otter-happy")+'" alt=""></div><span class="cap">Look!</span></button>'+
+    '<button type="button" data-go="help" aria-label="Help Ollie">'+ICON.heart+'<div class="pics"><img src="'+img("otter-sad")+'" alt=""></div><span class="cap">Help Ollie</span></button>'+
+    '</div>',S2,S2C);
+  wire(); speak("conn_menu_everett");
+}
+function dots(n){var d="";for(var i=0;i<5;i++)d+='<span aria-hidden="true" style="display:inline-block;width:14px;height:14px;border-radius:50%;border:2px solid var(--brass);background:'+(i<n?'var(--brass)':'transparent')+'"></span>';return '<span class="sr">'+n+' of 5</span>'+d;}
+function doneScreen(line,again,plateT){
+  newestTile=true;
+  show('<div class="reward">'+mosaic(true)+'<span>'+esc(C.lines[line])+'</span></div><div class="caption" id="caption"></div>'+
+    '<div class="row" style="margin-top:24px"><button class="btn" type="button" id="again" style="min-height:72px">Play again</button></div>',plateT,S2C);
+  speak(line); document.getElementById("again").onclick=again;
+}
+var look={count:0,item:null,last:null};
+function lookGame(){
+  var pool=C.looks.filter(function(l){return l.id!==look.last;}); look.item=pick(pool).id; look.last=look.item;
+  show('<div class="lookwrap"><img class="ollie" src="'+img("otter-happy")+'" alt="Ollie the otter, holding something behind his back">'+
+    '<div class="found" id="found" aria-hidden="true">'+ART[look.item]+'</div></div>'+
+    '<div class="caption" id="caption"></div>'+
+    '<div class="choices"><button class="choice" type="button" id="lookBtn" aria-label="Look">'+ART.eyes+'<span class="cap">Look</span></button>'+
+    '<button class="choice quiet" type="button" id="awayBtn" aria-label="Walk away">'+ART.away+'<span class="cap">Walk away</span></button></div>'+
+    '<div class="row" style="margin-top:16px">'+dots(look.count)+'</div>',S2+": Look!",S2C);
+  speak("look_ask");
+  document.getElementById("awayBtn").onclick=function(){tone(false);speak("look_away");};
+  document.getElementById("lookBtn").onclick=function(){
+    document.getElementById("lookBtn").disabled=true; document.getElementById("awayBtn").disabled=true;
+    document.getElementById("found").classList.add("show"); tone(true); speak("look_"+look.item); look.count++;
+    setTimeout(function(){
+      if(route.screen!=="look")return;
+      if(look.count>=5){look.count=0;state.lookTiles++;save();doneScreen("look_done",function(){lookGame();},S2+": Look!");}
+      else lookGame();
+    },2600);
+  };
+}
+var help={count:0,need:null,last:null};
+function helpGame(){
+  var pool=C.help.filter(function(h){return h.feeling!==help.last;}); help.need=pick(pool); help.last=help.need.feeling;
+  var h=help.need;
+  show('<div class="prompt"><button class="say" type="button" data-say="help_'+h.feeling+'" aria-label="Hear Ollie again">'+ICON.speaker+'</button><img class="ollie-face" src="'+img(h.img)+'" alt="Ollie, feeling '+esc(h.feeling)+'"></div>'+
+    '<div class="caption" id="caption"></div>'+
+    '<div class="faces four">'+C.help_items.map(function(it){return '<button class="face" type="button" data-id="'+it.id+'" aria-label="'+esc(it.name)+'">'+ART[it.id]+'<span class="w">'+esc(it.name)+'</span></button>';}).join("")+'</div>'+
+    '<div class="row" style="margin-top:16px">'+dots(help.count)+'</div>',S2+": Help Ollie",S2C);
+  wire(); speak("help_"+h.feeling);
+  paper.querySelectorAll(".face").forEach(function(b){b.onclick=function(){
+    if(h.ok.indexOf(b.dataset.id)>=0){
+      b.classList.add("right"); tone(true); speak("helped_"+b.dataset.id);
+      paper.querySelectorAll(".face").forEach(function(x){x.disabled=true;}); help.count++;
+      setTimeout(function(){
+        if(route.screen!=="help")return;
+        if(help.count>=5){help.count=0;state.helpTiles++;save();doneScreen("help_done",function(){helpGame();},S2+": Help Ollie");}
+        else helpGame();
+      },2200);
+    } else {b.classList.add("wrong");b.disabled=true;tone(false);speak("hint_"+h.feeling);}
+  };});
+}
+
 /* grown-ups: press and hold the gear */
 var dlg=document.getElementById("grown"), holdT=null;
 function hold(el,ms,fn){
@@ -492,7 +654,7 @@ hold(document.getElementById("gear"),900,function(){syncGrown();dlg.showModal();
 document.getElementById("gear").onclick=function(){};
 document.querySelectorAll("#levelSeg button").forEach(function(b){b.onclick=function(){state.level=b.dataset.level;save();syncGrown();go({screen:"home"});};});
 document.querySelectorAll("#soundSeg button").forEach(function(b){b.onclick=function(){state.sound=b.dataset.sound;save();syncGrown();};});
-hold(document.getElementById("resetBtn"),1200,function(){state.findTiles=0;state.scenes=[];save();updateTiles();document.getElementById("resetBtn").textContent="Tiles reset";});
+hold(document.getElementById("resetBtn"),1200,function(){state.findTiles=0;state.scenes=[];state.bids=[];state.lookTiles=0;state.helpTiles=0;save();updateTiles();document.getElementById("resetBtn").textContent="Tiles reset";});
 document.getElementById("closeGrown").onclick=function(){dlg.close();render();};
 
 /* ---------- start ---------- */
@@ -505,7 +667,7 @@ fetch("content.json").then(function(r){return r.json();}).then(function(c){
 </script>
 <!-- app-version: start -->
 <!-- Kept in step with BATON.md. To change it, change BATON.md and run tools/sync_versions.py. -->
-<script>window.APP_VERSION={"app": "Relationships Lab", "version": "v2", "date": "2026-12-09"};</script>
+<script>window.APP_VERSION={"app": "Relationships Lab", "version": "v3", "date": "2026-12-10"};</script>
 <!-- app-version: end -->
 </body>
 </html>
