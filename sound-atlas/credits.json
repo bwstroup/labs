@@ -1,8 +1,27 @@
 {
  "credits": [
-  {"page": "atlas", "text": "Family counts: Ethnologue. Typology: World Atlas of Language Structures (wals.info), simplified for comparison.", "url": "https://wals.info/"},
-  {"page": "sounds", "text": "Audio in this page uses your device's voices, which read real words. Zulu and isolated sounds link to Wikipedia's recordings. IPA follows the International Phonetic Association chart.", "url": "https://www.internationalphoneticassociation.org/content/ipa-chart"},
-  {"page": "scripts", "text": "Hanzi stroke paths are simplified centerlines drawn for this page in standard stroke order."},
-  {"page": "about", "text": "Fonts: Newsreader (Production Type) and Charis SIL (SIL International), both under the SIL Open Font License, served by Google Fonts.", "url": "https://fonts.google.com/"}
+  {
+   "page": "atlas",
+   "text": "Family counts: Ethnologue. Typology: World Atlas of Language Structures (wals.info), simplified for comparison.",
+   "url": "https://wals.info/"
+  },
+  {
+   "page": "sounds",
+   "text": "Audio in this page uses your device's voices, which read real words. Zulu and isolated sounds link to Wikipedia's recordings. IPA follows the International Phonetic Association chart.",
+   "url": "https://www.internationalphoneticassociation.org/content/ipa-chart"
+  },
+  {
+   "page": "scripts",
+   "text": "Hanzi stroke paths are simplified centerlines drawn for this page in standard stroke order."
+  },
+  {
+   "page": "about",
+   "text": "Fonts: Newsreader (Production Type) and Charis SIL (SIL International), both under the SIL Open Font License, served by Google Fonts.",
+   "url": "https://fonts.google.com/"
+  },
+  {
+   "page": "units",
+   "text": "Unit 13: semantic primes from Cliff Goddard and Anna Wierzbicka, Words and Meanings (Oxford, 2014). Spelling alphabet: ICAO. Distress and radio words: international aviation and maritime practice. Levels after Maslow's hierarchy of needs, as later expanded."
+  }
  ]
 }

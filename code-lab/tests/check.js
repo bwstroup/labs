@@ -107,7 +107,9 @@ for (const id of ids) {
 const files = fs.readdirSync(path.join(ROOT, 'content/topics')).filter(f => f.endsWith('.json'));
 eq('no stray card files', files.length, ids.length);
 const TOOLS = ['sorter', 'tree', 'terminal', 'git', 'remote', 'pr', 'python', 'gates', 'binary', 'adder', 'latch', 'calc', 'cpu', 'chase', 'ttt', 'noise'];
-const linkOk = r => cards[r.id] || app.modules[r.id.split('-')[0].toUpperCase()];
+const INDEX = JSON.parse(require('fs').readFileSync(require('path').join(__dirname, '..', '..', 'shared', 'content', 'index.json'), 'utf8'));
+// An id with slashes is an address in another app: it must be in the shared address book (a card, or an outside link).
+const linkOk = r => r.id.includes('/') ? (INDEX.cards[r.id] || INDEX.outside[r.id]) : (cards[r.id] || app.modules[r.id.split('-')[0].toUpperCase()]);
 const choice = (name, q) => { ok(name + ' has options', Array.isArray(q.opts) && q.opts.length >= 2); ok(name + ' answer in range', Number.isInteger(q.a) && q.a >= 0 && q.a < q.opts.length); ok(name + ' has a reason', !!q.why); };
 for (const [id, t] of Object.entries(cards)) {
   ok(`${id}: id matches`, t.id === id);

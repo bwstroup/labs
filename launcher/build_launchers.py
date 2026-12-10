@@ -1,6 +1,7 @@
 """Builds felix/index.html and everett/index.html from APPS below.
 To add an app to a launcher: add a row here and a row in BATON.md, run `python3 tools/sync_versions.py`, commit.
-Each row: (folder, name, one-line blurb for Felix's page, who: 'felix'|'everett', icon file in that folder)."""
+Each row: (folder, name, one-line blurb for Felix's page, who: 'felix'|'everett', icon file in that folder[, query]).
+An app on both launchers gets one row per kid; the optional query (e.g. "?kid=felix") picks its level."""
 import json, html, pathlib, sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
@@ -23,17 +24,20 @@ APPS = [
  ("energy-lab",          "Energy Lab",   "Power the town: sun, wind, water, atoms and more",   "felix", "apple-touch-icon.png"),
  ("behavior-lab",        "Behavior Lab", "Alien scientists study the strangest creatures: humans", "felix", "apple-touch-icon.png"),
  ("money-lab",           "Money Lab",    "Earn, save, give and run a smoothie stand in Las Veritas", "felix", "apple-touch-icon.png"),
+ ("relationships-lab",   "Relationships Lab", "Feelings and friendship with the Pod", "felix", "apple-touch-icon.png", "?kid=felix"),
  ("vroom-garage",        "Vroom Garage", "", "everett", "apple-touch-icon.png"),
  ("dino-world",          "Dino World",   "", "everett", "apple-touch-icon.png"),
  ("everetts-observatory","Observatory",  "", "everett", "apple-touch-icon.png"),
  ("vehicle-lot",         "Vehicle Lot",  "", "everett", "apple-touch-icon.png"),
  ("alphabet-zoo",        "Alphabet Zoo", "", "everett", "apple-touch-icon.png"),
+ ("relationships-lab",   "Relationships Lab", "", "everett", "apple-touch-icon.png", "?kid=everett"),
 ]
-for f, n, b, w, i in APPS:
+APPS = [r if len(r) == 6 else r + ("",) for r in APPS]
+for f, n, b, w, i, q in APPS:
     assert (ROOT / f / i).exists(), f"missing icon {f}/{i}"
     assert (ROOT / f / "index.html").exists(), f"missing app {f}"
     assert f in BATON, f"{n} ({f or 'top level'}) has no row in BATON.md"
-apps = [dict(id=f or "word-lab", href=f"../{f}/" if f else "../", icon=f"../{f}/{i}" if f else f"../{i}", name=n, blurb=b, who=w, version=BATON[f]["version"], date=BATON[f]["date"]) for f, n, b, w, i in APPS]
+apps = [dict(id=f or "word-lab", href=f"../{f}/{q}" if f else "../", icon=f"../{f}/{i}" if f else f"../{i}", name=n, blurb=b, who=w, version=BATON[f]["version"], date=BATON[f]["date"]) for f, n, b, w, i, q in APPS]
 TPL = (ROOT / "launcher" / "template.html").read_text()
 for who, title, short in [("felix", "Felix's Apps", "Felix"), ("everett", "Everett's Apps", "Everett")]:
     out = TPL.replace("__WHO__", who).replace("__TITLE__", html.escape(title)).replace("__SHORT__", short)

@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Relationships Lab">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="apple-touch-icon.png">
+<title>Relationships Lab</title>
+<meta name="claude:search" content="A kids' learning app about feelings and friendship, set in a lagoon with five cartoon animal friends. Children find faces that match a feeling, check in with how they feel, breathe along with a circle, read a field guide of 18 feelings, and solve short scenes by naming the feeling and choosing a kind reply. Museum-frame look with sticker-style animal art.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Baloo+2:wght@700;800&family=Zilla+Slab:wght@700&display=swap" rel="stylesheet">
+<style>
+/* Lab Design Sheet v1 tokens (design/tokens.json), plus this Lab's own ground and two accents. */
+:root{
+  --paper:#F6F7F3; --mat:#DCE8ED; --ink:#1D2924; --ink-muted:#55645D; --line:#CBD3CC;
+  --brass:#B39A5A; --brass-light:#D2BE86; --copper:#A8704F; --patina:#2F5D4B; --glow:#F4A259;
+  --good:#2F7A4A; --not-yet:#8A4B2E;
+  /* Relationships Lab accents: Lagoon blue (deepened for white text) and Savanna gold (marks only). */
+  --lagoon:#26679E; --lagoon-soft:#E3EEF6; --gold:#C98A1E; --gold-soft:#F7EEDB;
+  --body:"Atkinson Hyperlegible",system-ui,sans-serif; --plate:"Zilla Slab",Georgia,serif; --title:"Baloo 2","Atkinson Hyperlegible",system-ui,sans-serif;
+  --t:280ms;
+}
+body.little{--t:400ms}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--mat);color:var(--ink);font:400 18px/27px var(--body);-webkit-text-size-adjust:100%}
+body{min-height:100vh;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+button{font:inherit;color:inherit}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+img{display:block;max-width:100%}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* top bar */
+.top{display:flex;align-items:center;gap:12px;padding:12px 36px 0;min-height:64px}
+.icon-btn{min-width:48px;min-height:48px;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 14px;border:1px solid var(--ink);border-radius:8px;background:var(--paper);cursor:pointer;font-weight:700}
+.icon-btn svg{width:24px;height:24px}
+body.little .icon-btn{min-width:72px;min-height:72px}
+body.little .icon-btn svg{width:34px;height:34px}
+.top h1{flex:1;margin:0;font:800 28px/1.1 var(--title);color:var(--lagoon)}
+.tilecount{font-size:16px;color:var(--ink-muted);display:flex;align-items:center;gap:8px}
+.gear{border-color:transparent;background:transparent;opacity:.55}
+
+/* frame */
+main{padding:12px 36px 36px}
+.paper{background:var(--paper);border:1px solid var(--ink);box-shadow:inset 0 0 0 6px var(--paper),inset 0 0 0 7px var(--line);padding:30px;min-height:calc(100vh - 190px)}
+.plate{display:inline-block;margin-top:12px;background:var(--paper);border:1px solid var(--brass);padding:6px 12px}
+.plate b{display:block;font:700 14px/18px var(--plate)}
+.plate span{display:block;font-size:13px;line-height:18px;color:var(--ink-muted)}
+@media (max-width:700px){.top{padding:10px 16px 0}main{padding:10px 16px 24px}.paper{padding:18px}}
+
+.screen{animation:in var(--t) ease-out}
+@keyframes in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.screen{animation:none}*{transition:none!important}}
+
+h2{margin:0 0 6px;font:800 34px/38px var(--title)}
+.lede{margin:0 0 20px;max-width:62ch}
+.muted{color:var(--ink-muted)}
+.row{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+
+/* buttons */
+.btn{min-height:48px;padding:10px 20px;border-radius:8px;border:1px solid var(--lagoon);background:var(--lagoon);color:#fff;font-weight:700;cursor:pointer}
+.btn.quiet{background:var(--paper);color:var(--lagoon)}
+
+/* cards */
+.grid{display:grid;gap:16px}
+.stations{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.card{display:flex;flex-direction:column;gap:8px;text-align:left;background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px;cursor:pointer;min-height:44px}
+.card.open{border-color:var(--ink)}
+.card:disabled{cursor:default;background:transparent}
+.card img{width:100%;aspect-ratio:1;object-fit:contain}
+.card .name{font:800 22px/1.1 var(--title)}
+.card .state{font-size:16px;color:var(--ink-muted)}
+.card.open .state{color:var(--lagoon);font-weight:700}
+.card:disabled img{opacity:.55;filter:saturate(.4)}
+.hero{display:grid;grid-template-columns:minmax(160px,260px) 1fr;gap:24px;align-items:center;margin-bottom:24px}
+@media (max-width:700px){.hero{grid-template-columns:1fr}.hero img{max-width:200px}}
+
+/* big picture buttons for the little one */
+.bigpick{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+.bigpick button{background:#fff;border:2px solid var(--ink);border-radius:22px;padding:18px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:10px;min-height:260px}
+.bigpick .pics{display:flex;justify-content:center;align-items:flex-end}
+.bigpick .pics img{width:120px}
+body.little .bigpick .pics img{width:200px}
+body.little .bigpick button{min-height:340px}
+.bigpick svg{width:72px;height:72px;color:var(--lagoon)}
+.cap{font-size:16px;color:var(--ink-muted);font-weight:700}
+
+/* faces */
+.faces{display:grid;gap:16px}
+.faces.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.faces.six{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (min-width:900px){.faces.six{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.face{background:#fff;border:2px solid var(--line);border-radius:22px;padding:10px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;transition:border-color var(--t) ease-out}
+.face img{width:100%;aspect-ratio:1;object-fit:contain}
+.face .w{font-weight:700}
+body:not(.little) #opts .face img{max-height:150px}
+body.little .faces.three .face img{max-height:300px}
+.face.right{border-color:var(--good)}
+.face.wrong{border-color:var(--not-yet);border-style:dashed}
+.face:disabled{cursor:default}
+.prompt{display:flex;align-items:center;gap:16px;margin:0 0 20px;font:800 40px/1.1 var(--title)}
+.say{min-width:72px;min-height:72px;border-radius:50%;border:2px solid var(--lagoon);background:var(--lagoon-soft);color:var(--lagoon);cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.say svg{width:36px;height:36px}
+
+/* field guide */
+.guide{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
+.guide .face .w{font-size:16px}
+.detail{display:grid;grid-template-columns:minmax(200px,320px) 1fr;gap:28px;align-items:start}
+@media (max-width:700px){.detail{grid-template-columns:1fr}.detail img{max-width:220px}}
+.detail h3{margin:0 0 4px;font:800 40px/1.1 var(--title)}
+.fact{border-top:1px solid var(--line);padding:12px 0}
+.fact b{display:block;font:700 14px/18px var(--plate);color:var(--ink-muted);margin-bottom:2px}
+.who{font-size:16px;color:var(--ink-muted);margin-bottom:8px}
+
+/* detective */
+.scene{display:grid;grid-template-columns:150px 1fr;gap:20px;align-items:center;background:var(--gold-soft);border-left:0;padding:16px;margin-bottom:20px}
+@media (max-width:700px){.scene{grid-template-columns:90px 1fr}}
+.scene p{margin:0;font-size:20px;line-height:30px}
+.q{font:700 20px/1.3 var(--body);margin:16px 0 12px}
+.answers{display:flex;flex-direction:column;gap:12px}
+.answer{text-align:left;background:#fff;border:2px solid var(--line);border-radius:8px;padding:14px 16px;cursor:pointer;min-height:56px;display:flex;gap:12px;align-items:flex-start}
+.answer.right{border-color:var(--good)}
+.answer.wrong{border-color:var(--not-yet);border-style:dashed}
+.answer:disabled{cursor:default}
+.note{display:flex;gap:10px;align-items:flex-start;margin-top:12px;padding:12px 14px;background:#fff;border:1px solid var(--line)}
+.note svg{flex:none;width:24px;height:24px;margin-top:2px}
+.note.good{color:var(--good)} .note.not-yet{color:var(--not-yet)}
+.note span{color:var(--ink)}
+.progress{font-size:16px;color:var(--ink-muted)}
+
+/* mosaic */
+.mosaic{display:inline-grid;grid-template-columns:repeat(3,7px);gap:1px;vertical-align:middle}
+.mosaic i{width:7px;height:7px;display:block;background:var(--brass)}
+.mosaic i:nth-child(2n){background:var(--copper)}
+.mosaic i:nth-child(3n){background:var(--brass-light)}
+.mosaic i:nth-child(5){background:var(--patina)}
+.mosaic.new i:nth-child(1){background:var(--glow)}
+.tiles{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.reward{display:flex;align-items:center;gap:12px;margin-top:20px;font-weight:700}
+.reward .mosaic{grid-template-columns:repeat(3,14px);gap:2px}
+.reward .mosaic i{width:14px;height:14px}
+
+/* breathe */
+.breathe{display:flex;flex-direction:column;align-items:center;gap:20px;padding:20px 0}
+.circle{width:140px;height:140px;border-radius:50%;background:var(--lagoon-soft);border:3px solid var(--lagoon);transition:transform 4s ease-in-out}
+.circle.big{transform:scale(1.8)}
+.breathe .word{font:800 36px/1.1 var(--title);min-height:40px}
+
+/* caption for spoken lines */
+.caption{min-height:27px;color:var(--ink-muted);font-size:16px;margin-top:8px}
+
+/* grown-ups */
+dialog{border:1px solid var(--ink);border-radius:0;padding:24px;max-width:520px;width:calc(100% - 32px);background:var(--paper);color:var(--ink)}
+dialog::backdrop{background:rgba(29,41,36,.45)}
+dialog h2{font-size:28px;line-height:32px}
+.seg{display:flex;gap:8px;margin:6px 0 16px;flex-wrap:wrap}
+.seg button{min-height:48px;padding:0 16px;border:1px solid var(--ink);border-radius:8px;background:#fff;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--lagoon);color:#fff;border-color:var(--lagoon)}
+.small{font-size:16px;line-height:24px}
+</style>
+</head>
+<body>
+<header class="top">
+  <button class="icon-btn" id="homeBtn" type="button" aria-label="Home">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg><span class="hl">Home</span>
+  </button>
+  <h1 id="title">Relationships Lab</h1>
+  <div class="tilecount" id="tilecount"></div>
+  <button class="icon-btn gear" id="gear" type="button" aria-label="Grown-ups: press and hold">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>
+  </button>
+</header>
+<main>
+  <section class="paper" id="paper" aria-live="polite"></section>
+  <div class="plate" id="plate"><b></b><span></span></div>
+</main>
+
+<dialog id="grown">
+  <h2>Grown-ups</h2>
+  <p class="small muted">Who is playing? This sets the level.</p>
+  <div class="seg" id="levelSeg">
+    <button type="button" data-level="little">Everett: pictures and voice</button>
+    <button type="button" data-level="big">Felix: reading and choices</button>
+  </div>
+  <p class="small muted">Sound</p>
+  <div class="seg" id="soundSeg">
+    <button type="button" data-sound="on">Sound on</button>
+    <button type="button" data-sound="off">Sound off</button>
+  </div>
+  <p class="small" id="voiceState"></p>
+  <p class="small">Character art: images made with Apple Image Playground for this Lab, cleaned up and outlined. Feeling ideas from Dr. John Gottman's emotion coaching and Yale's RULER approach.</p>
+  <p class="small muted" id="ver"></p>
+  <div class="row">
+    <button class="btn quiet" type="button" id="resetBtn">Reset tiles (press and hold)</button>
+    <button class="btn" type="button" id="closeGrown">Done</button>
+  </div>
+</dialog>
+
+<script>
+(function(){
+"use strict";
+var KEY="relationshipsLab.v1";
+var state={level:"big",sound:"on",findTiles:0,scenes:[]};
+try{var saved=JSON.parse(localStorage.getItem(KEY)||"null");if(saved)for(var k in saved)state[k]=saved[k];}catch(e){}
+var q=new URLSearchParams(location.search).get("kid");
+if(q==="everett")state.level="little"; else if(q==="felix")state.level="big";
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+save();
+
+var C=null, VOICE={}, newestTile=false;
+var paper=document.getElementById("paper"), plate=document.getElementById("plate");
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function img(name){return "img/"+name+".webp";}
+function little(){return state.level==="little";}
+function feeling(id){for(var i=0;i<C.feelings.length;i++)if(C.feelings[i].id===id)return C.feelings[i];}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function pick(a){return a[Math.floor(Math.random()*a.length)];}
+
+/* ---------- sound: recorded voice clips + synthesized clicks ---------- */
+var ac=null;
+function ctx(){if(!ac){try{ac=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}}if(ac&&ac.state==="suspended")ac.resume();return ac;}
+try{if(navigator.audioSession)navigator.audioSession.type="playback";}catch(e){}
+var current=null;
+function speak(key){
+  var text=C.lines[key]||key; var cap=document.getElementById("caption"); if(cap)cap.textContent=text;
+  if(state.sound!=="on")return;
+  var clip=VOICE[text]; var a=ctx(); if(!clip||!a)return;
+  try{
+    if(current){try{current.stop();}catch(e){}}
+    var bin=atob(clip.split(",").pop()), buf=new Uint8Array(bin.length);
+    for(var i=0;i<bin.length;i++)buf[i]=bin.charCodeAt(i);
+    a.decodeAudioData(buf.buffer,function(b){var s=a.createBufferSource();s.buffer=b;s.connect(a.destination);s.start();current=s;},function(){});
+  }catch(e){}
+}
+function tone(right){
+  if(state.sound!=="on")return; var a=ctx(); if(!a)return;
+  try{var o=a.createOscillator(),g=a.createGain(),t=a.currentTime;
+    o.type="sine";o.frequency.setValueAtTime(right?880:262,t);if(right)o.frequency.exponentialRampToValueAtTime(1320,t+.08);
+    g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(right?.18:.12,t+.015);g.gain.exponentialRampToValueAtTime(0.0001,t+(right?.22:.3));
+    o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+.35);}catch(e){}
+}
+
+/* ---------- icons ---------- */
+var ICON={
+  speaker:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 010 6M18.5 6.5a8 8 0 010 11"/></svg>',
+  check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7 12.5l3.2 3.2L17 9"/></svg>',
+  again:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v6h6"/><path d="M5.5 15a7 7 0 101.6-7.3L4 10"/></svg>',
+  look:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>',
+  heart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/></svg>',
+  breath:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="9" stroke-dasharray="3 3"/></svg>'
+};
+function mosaic(isNew){return '<span class="mosaic'+(isNew?' new':'')+'" aria-hidden="true">'+'<i></i>'.repeat(9)+'</span>';}
+
+/* ---------- frame ---------- */
+var STATIONS=[
+  {id:"lagoon",n:"",name:"The Lagoon",host:"echo"},
+  {id:"feelings",n:"1",name:"Savanna Shade",topic:"Feelings",host:"nana",img:"elephant-rest",open:true,blurb:"Name it to tame it."},
+  {id:"connection",n:"2",name:"Kelp Raft",topic:"Connection",host:"ollie",img:"otter-rest",blurb:"Noticing and turning toward."},
+  {id:"saying",n:"3",name:"Echo's Cove",topic:"Saying and Hearing",host:"echo",img:"dolphin-rest",blurb:"Say it so it can be heard."},
+  {id:"repair",n:"4",name:"The Huddle",topic:"Trouble and Repair",host:"tuck",img:"penguin-rest",blurb:"Cooling down and making it right."},
+  {id:"circle",n:"5",name:"Riverbank",topic:"Widening the Circle",host:"moss",img:"capybara-rest",blurb:"Kindness beyond your friends."}
+];
+function setPlate(title,caption){plate.querySelector("b").textContent=title;plate.querySelector("span").textContent=caption;}
+function totalTiles(){return state.findTiles+state.scenes.length;}
+function updateTiles(){
+  var n=totalTiles(),el=document.getElementById("tilecount");
+  el.innerHTML=n?mosaic(newestTile)+'<span>'+n+(n===1?' tile':' tiles')+'</span>':"";
+  newestTile=false;
+}
+function show(html,plateTitle,plateCap){
+  paper.innerHTML='<div class="screen">'+html+'</div>';
+  setPlate(plateTitle,plateCap||"Relationships Lab · Friends of the Pod");
+  updateTiles(); window.scrollTo(0,0);
+}
+function applyLevel(){
+  document.body.classList.toggle("little",little());
+  document.querySelector("#homeBtn .hl").style.display=little()?"none":"";
+}
+
+/* ---------- screens ---------- */
+var route={screen:"home"};
+function go(r){route=r;render();}
+function render(){
+  applyLevel();
+  var s=route.screen;
+  if(s==="home")return little()?homeLittle():homeBig();
+  if(s==="feelings")return little()?feelLittle():feelBig();
+  if(s==="find")return findFace();
+  if(s==="checkin")return checkin();
+  if(s==="breathe")return breathe();
+  if(s==="guide")return guide();
+  if(s==="detail")return detail();
+  if(s==="detective")return detective();
+}
+document.getElementById("homeBtn").onclick=function(){go({screen:"home"});};
+
+function homeBig(){
+  var cards=STATIONS.slice(1).map(function(st){
+    var who=C.cast[st.host].name;
+    return '<button class="card'+(st.open?' open':'')+'" type="button" '+(st.open?'data-go="feelings"':'disabled')+'>'+
+      '<img src="'+img(st.img)+'" alt="">'+
+      '<span class="name">'+esc(st.topic)+'</span><span class="muted small">'+esc(st.name)+' · with '+esc(who)+'</span>'+
+      '<span class="state">'+(st.open?'Open':'Opening soon')+'</span></button>';
+  }).join("");
+  show('<div class="hero"><img src="'+img("dolphin-happy")+'" alt="Echo the dolphin, smiling">'+
+    '<div><h2>The Lagoon</h2><p class="lede">Five friends, five stations, one big question: how do you treat the people you care about? Echo runs the Lagoon. Nana Tembo\'s Feelings station is open first.</p></div></div>'+
+    '<div class="grid stations">'+cards+'</div>',"The Lagoon","Home of the Pod · Relationships Lab");
+  wire();
+}
+function homeLittle(){
+  show('<div class="hero"><img src="'+img("dolphin-happy")+'" alt="Echo the dolphin, smiling">'+
+    '<div><button class="say" type="button" data-say="home_everett" aria-label="Hear Echo">'+ICON.speaker+'</button><div class="caption" id="caption"></div></div></div>'+
+    '<div class="bigpick"><button type="button" data-go="feelings" aria-label="Feelings with Nana">'+
+    '<div class="pics"><img src="'+img("elephant-happy")+'" alt=""></div><span class="cap">Feelings</span></button></div>',
+    "The Lagoon","Home of the Pod · Relationships Lab");
+  wire(); speak("home_everett");
+}
+function feelBig(){
+  var done=state.scenes.length,total=C.scenes.length;
+  show('<div class="hero"><img src="'+img("elephant-rest")+'" alt="Nana Tembo the elephant">'+
+    '<div><h2>Feelings</h2><p class="lede">Elephants comfort an upset friend with a touch of the trunk and soft rumbles. Nana does it with words. The first step is the name: when you can name a feeling, it gets smaller and easier to handle.</p></div></div>'+
+    '<div class="grid stations">'+
+    '<button class="card open" type="button" data-go="guide"><span class="name">Field Guide</span><span class="muted small">18 feelings: what each one means, how it shows in your body, and what helps.</span><span class="state">Open</span></button>'+
+    '<button class="card open" type="button" data-go="detective"><span class="name">Feeling Detective</span><span class="muted small">Read the scene, spot the feeling, choose what to say.</span><span class="state">'+done+' of '+total+' scenes solved</span></button>'+
+    '</div>',"Station 1 · Savanna Shade","Feelings, with Nana Tembo · Relationships Lab");
+  wire();
+}
+function feelLittle(){
+  show('<div class="row" style="margin-bottom:20px"><button class="say" type="button" data-say="feel_menu_everett" aria-label="Hear Nana">'+ICON.speaker+'</button><div class="caption" id="caption"></div></div>'+
+    '<div class="bigpick">'+
+    '<button type="button" data-go="find" aria-label="Find the face">'+ICON.look+'<div class="pics"><img src="'+img("otter-happy")+'" alt=""><img src="'+img("otter-sad")+'" alt=""></div><span class="cap">Find the face</span></button>'+
+    '<button type="button" data-go="checkin" aria-label="How do you feel?">'+ICON.heart+'<div class="pics"><img src="'+img("elephant-rest")+'" alt=""></div><span class="cap">How do you feel?</span></button>'+
+    '</div>',"Station 1 · Savanna Shade","Feelings, with Nana Tembo · Relationships Lab");
+  wire(); speak("feel_menu_everett");
+}
+
+/* Everett: find the face. 5 finds earn a tile. */
+var find={count:0,target:null,opts:[],last:null};
+function newFind(){
+  var pool=C.everett.filter(function(f){return f!==find.last;});
+  find.target=pick(pool); find.last=find.target;
+  var others=shuffle(C.everett.filter(function(f){return f!==find.target;})).slice(0,2);
+  find.opts=shuffle([find.target].concat(others)).map(function(f){return {f:f,img:pick(C.faces[f])};});
+}
+function findFace(){
+  if(!find.target)newFind();
+  var dots=""; for(var i=0;i<5;i++)dots+='<span aria-hidden="true" style="display:inline-block;width:14px;height:14px;border-radius:50%;border:2px solid var(--brass);background:'+(i<find.count?'var(--brass)':'transparent')+'"></span>';
+  show('<div class="prompt"><button class="say" type="button" data-say="find_'+find.target+'" aria-label="Hear it again">'+ICON.speaker+'</button><span>'+esc(C.lines["find_"+find.target])+'</span></div>'+
+    '<div class="faces three">'+find.opts.map(function(o,i){return '<button class="face" type="button" data-i="'+i+'" aria-label="'+esc(C.lines["find_"+o.f].replace("Find ","").replace(".",""))+' face"><img src="'+img(o.img)+'" alt=""></button>';}).join("")+'</div>'+
+    '<div class="row" style="margin-top:16px"><span class="sr">'+find.count+' of 5 found</span>'+dots+'</div><div class="caption" id="caption"></div>',
+    "Station 1 · Find the face","Feelings, with Nana Tembo · Relationships Lab");
+  wire(); speak("find_"+find.target);
+  paper.querySelectorAll(".face").forEach(function(b){b.onclick=function(){
+    var o=find.opts[+b.dataset.i];
+    if(o.f===find.target){
+      b.classList.add("right"); tone(true); speak("yes_"+o.f);
+      paper.querySelectorAll(".face").forEach(function(x){x.disabled=true;});
+      find.count++;
+      setTimeout(function(){
+        if(find.count>=5){find.count=0;state.findTiles++;save();newestTile=true;
+          show('<div class="reward">'+mosaic(true)+'<span>You found them all! One tile for the Lagoon.</span></div><div class="caption" id="caption"></div>'+
+            '<div class="row" style="margin-top:24px"><button class="btn" type="button" id="again" style="min-height:72px">Play again</button></div>',"Station 1 · Find the face","Feelings, with Nana Tembo · Relationships Lab");
+          speak("find_done"); document.getElementById("again").onclick=function(){newFind();findFace();};
+        } else {newFind();findFace();}
+      },1400);
+    } else {b.classList.add("wrong");b.disabled=true;tone(false);speak("no_"+o.f);}
+  };});
+}
+
+/* Everett: check-in */
+function checkin(){
+  show('<div class="prompt"><button class="say" type="button" data-say="checkin_ask" aria-label="Hear it again">'+ICON.speaker+'</button><span>How do you feel?</span></div>'+
+    '<div class="faces six">'+C.everett.map(function(f){return '<button class="face" type="button" data-f="'+f+'" aria-label="'+esc(feeling(f).word)+'"><img src="'+img(C.faces[f][f==="calm"?0:0])+'" alt=""></button>';}).join("")+'</div><div class="caption" id="caption"></div><div id="after"></div>',
+    "Station 1 · How do you feel?","Feelings, with Nana Tembo · Relationships Lab");
+  wire(); speak("checkin_ask");
+  paper.querySelectorAll(".face").forEach(function(b){b.onclick=function(){
+    paper.querySelectorAll(".face").forEach(function(x){x.classList.remove("right");});
+    b.classList.add("right"); speak("checkin_"+b.dataset.f);
+    var hard=["sad","angry","afraid"].indexOf(b.dataset.f)>=0;
+    document.getElementById("after").innerHTML=hard?'<div class="row" style="margin-top:20px"><button class="btn" type="button" data-go="breathe" style="min-height:72px;display:inline-flex;align-items:center;gap:10px">'+ICON.breath.replace('<svg','<svg style="width:32px;height:32px"')+'<span>Breathe with Nana</span></button></div>':"";
+    wire();
+  };});
+}
+function breathe(){
+  show('<div class="breathe"><div class="circle" id="circle"></div><div class="word" id="bword"></div>'+
+    '<button class="btn" type="button" id="bstart" style="min-height:72px">Start</button><div class="caption" id="caption"></div></div>',
+    "Station 1 · Breathe with Nana","Feelings, with Nana Tembo · Relationships Lab");
+  var c=document.getElementById("circle"),w=document.getElementById("bword"),st=document.getElementById("bstart");
+  st.onclick=function(){
+    st.style.display="none"; speak("breathe_start"); var n=0;
+    function step(){
+      if(route.screen!=="breathe")return;
+      if(n>=6){c.classList.remove("big");w.textContent="";speak("breathe_done");st.textContent="Again";st.style.display="";return;}
+      var inn=n%2===0; c.classList.toggle("big",inn); w.textContent=inn?"In":"Out"; speak(inn?"breathe_in":"breathe_out"); n++; setTimeout(step,4000);
+    }
+    setTimeout(step,1800);
+  };
+}
+
+/* Felix: field guide */
+function guide(){
+  show('<h2>Field Guide</h2><p class="lede">Eighteen feelings. Tap one to see what it means, how it shows up in your body, and what helps.</p>'+
+    '<div class="faces guide">'+C.feelings.map(function(f){return '<button class="face" type="button" data-id="'+f.id+'"><img src="'+img(f.img)+'" alt=""><span class="w">'+esc(f.word)+'</span></button>';}).join("")+'</div>',
+    "Station 1 · Field Guide","Feelings, with Nana Tembo · Relationships Lab");
+  paper.querySelectorAll(".face").forEach(function(b){b.onclick=function(){go({screen:"detail",id:b.dataset.id});};});
+}
+function detail(){
+  var i=0; for(;i<C.feelings.length;i++)if(C.feelings[i].id===route.id)break;
+  var f=C.feelings[i], who=C.cast[f.who], prev=C.feelings[(i+C.feelings.length-1)%C.feelings.length], next=C.feelings[(i+1)%C.feelings.length];
+  show('<div class="detail"><img src="'+img(f.img)+'" alt="'+esc(who.name)+' looking '+esc(f.word.toLowerCase())+'">'+
+    '<div><h3>'+esc(f.word)+'</h3><div class="who">Shown by '+esc(who.name)+'</div>'+
+    '<div class="fact"><b>What it means</b>'+esc(f.means)+'</div>'+
+    '<div class="fact"><b>How it shows</b>'+esc(f.body)+'</div>'+
+    '<div class="fact"><b>What helps</b>'+esc(f.helps)+'</div>'+
+    '<div class="row" style="margin-top:12px"><button class="btn quiet" type="button" data-id="'+prev.id+'">Previous: '+esc(prev.word)+'</button><button class="btn quiet" type="button" data-id="'+next.id+'">Next: '+esc(next.word)+'</button><button class="btn" type="button" data-go="guide">All feelings</button></div>'+
+    '</div></div>',"Station 1 · Field Guide: "+f.word,"Feelings, with Nana Tembo · Relationships Lab");
+  wire();
+  paper.querySelectorAll("[data-id]").forEach(function(b){b.onclick=function(){go({screen:"detail",id:b.dataset.id});};});
+}
+
+/* Felix: feeling detective */
+var det={i:null,step:1,opts:null,resp:null,firstTry:true};
+function startScene(i){det={i:i,step:1,opts:shuffle(C.scenes[i].options),resp:shuffle(C.scenes[i].responses),firstTry:true};}
+function detective(){
+  if(det.i===null){var first=0;for(var k=0;k<C.scenes.length;k++){if(state.scenes.indexOf(C.scenes[k].id)<0){first=k;break;}}startScene(first);}
+  var s=C.scenes[det.i], who=C.cast[s.who], solved=state.scenes.indexOf(s.id)>=0;
+  var html='<div class="row" style="justify-content:space-between"><h2>Feeling Detective</h2><span class="progress">Scene '+(det.i+1)+' of '+C.scenes.length+(solved?' · solved':'')+'</span></div>'+
+    '<div class="scene"><img src="'+img(who.animal+"-rest")+'" alt="'+esc(who.name)+'"><p>'+esc(s.text)+'</p></div>'+
+    '<div class="q">1. What might '+esc(who.name)+' be feeling?</div>'+
+    '<div class="faces three" id="opts">'+det.opts.map(function(id){var f=feeling(id);return '<button class="face" type="button" data-id="'+id+'"><img src="'+img(f.img)+'" alt=""><span class="w">'+esc(f.word)+'</span></button>';}).join("")+'</div><div id="n1"></div>'+
+    '<div id="part2"></div>';
+  show(html,"Station 1 · Feeling Detective","Feelings, with Nana Tembo · Relationships Lab");
+  var n1=document.getElementById("n1");
+  paper.querySelectorAll("#opts .face").forEach(function(b){b.onclick=function(){
+    var id=b.dataset.id;
+    if(id===s.feeling){
+      b.classList.add("right"); tone(true);
+      paper.querySelectorAll("#opts .face").forEach(function(x){x.disabled=true;});
+      n1.innerHTML='<div class="note good">'+ICON.check+'<span><b>'+esc(feeling(id).word)+'.</b> '+esc(feeling(id).means)+'</span></div>';
+      part2();
+    } else {
+      b.classList.add("wrong"); b.disabled=true; tone(false); det.firstTry=false;
+      n1.innerHTML='<div class="note not-yet">'+ICON.again+'<span>Not quite. '+esc(feeling(id).word)+' means: '+esc(feeling(id).means.charAt(0).toLowerCase()+feeling(id).means.slice(1))+' Read the scene again.</span></div>';
+    }
+  };});
+  function part2(){
+    var p=document.getElementById("part2");
+    p.innerHTML='<div class="q">2. '+esc(s.ask)+'</div><div class="answers">'+det.resp.map(function(r,i){return '<button class="answer" type="button" data-i="'+i+'"><span>'+esc(r.text)+'</span></button>';}).join("")+'</div><div id="n2"></div>';
+    var n2=document.getElementById("n2");
+    p.querySelectorAll(".answer").forEach(function(b){b.onclick=function(){
+      var r=det.resp[+b.dataset.i];
+      if(r.best){
+        b.classList.add("right"); tone(true); p.querySelectorAll(".answer").forEach(function(x){x.disabled=true;});
+        var fresh=state.scenes.indexOf(s.id)<0; if(fresh){state.scenes.push(s.id);save();newestTile=true;updateTiles();}
+        var last=det.i>=C.scenes.length-1;
+        n2.innerHTML='<div class="note good">'+ICON.check+'<span>'+esc(r.why)+'</span></div>'+
+          (fresh?'<div class="reward">'+mosaic(true)+'<span>Scene solved. '+state.scenes.length+' of '+C.scenes.length+' tiles earned.</span></div>':'')+
+          '<div class="row" style="margin-top:16px"><button class="btn" type="button" id="nextScene">'+(last?'Back to scene 1':'Next scene')+'</button><button class="btn quiet" type="button" data-go="feelings">Back to Feelings</button></div>';
+        wire();
+        document.getElementById("nextScene").onclick=function(){startScene(last?0:det.i+1);detective();};
+      } else {
+        b.classList.add("wrong"); b.disabled=true; tone(false);
+        n2.innerHTML='<div class="note not-yet">'+ICON.again+'<span>'+esc(r.why)+' Try another.</span></div>';
+      }
+    };});
+  }
+}
+
+/* ---------- wiring ---------- */
+function wire(){
+  paper.querySelectorAll("[data-go]").forEach(function(b){b.onclick=function(){if(b.dataset.go==="find")find.target=null;go({screen:b.dataset.go});};});
+  paper.querySelectorAll("[data-say]").forEach(function(b){b.onclick=function(){speak(b.dataset.say);};});
+}
+
+/* grown-ups: press and hold the gear */
+var dlg=document.getElementById("grown"), holdT=null;
+function hold(el,ms,fn){
+  el.addEventListener("pointerdown",function(){holdT=setTimeout(fn,ms);});
+  ["pointerup","pointerleave","pointercancel"].forEach(function(ev){el.addEventListener(ev,function(){clearTimeout(holdT);});});
+  el.addEventListener("contextmenu",function(e){e.preventDefault();});
+}
+function syncGrown(){
+  document.querySelectorAll("#levelSeg button").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.level===state.level));});
+  document.querySelectorAll("#soundSeg button").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.sound===state.sound));});
+  var n=Object.keys(VOICE).length;
+  document.getElementById("voiceState").textContent=n?("Recorded voice: "+n+" clips loaded."):"Recorded voice: not added yet. Everett's lines show as captions until the clips arrive.";
+  var v=window.APP_VERSION; document.getElementById("ver").textContent=v?("Relationships Lab "+v.version+" · "+v.date):"Relationships Lab draft";
+}
+hold(document.getElementById("gear"),900,function(){syncGrown();dlg.showModal();});
+document.getElementById("gear").onclick=function(){};
+document.querySelectorAll("#levelSeg button").forEach(function(b){b.onclick=function(){state.level=b.dataset.level;save();syncGrown();go({screen:"home"});};});
+document.querySelectorAll("#soundSeg button").forEach(function(b){b.onclick=function(){state.sound=b.dataset.sound;save();syncGrown();};});
+hold(document.getElementById("resetBtn"),1200,function(){state.findTiles=0;state.scenes=[];save();updateTiles();document.getElementById("resetBtn").textContent="Tiles reset";});
+document.getElementById("closeGrown").onclick=function(){dlg.close();render();};
+
+/* ---------- start ---------- */
+fetch("content.json").then(function(r){return r.json();}).then(function(c){
+  C=c;
+  fetch("voice.json").then(function(r){return r.ok?r.json():{};}).then(function(v){VOICE=v||{};}).catch(function(){});
+  render();
+}).catch(function(){paper.innerHTML='<p>The Lab could not load its content. Check the connection and reload.</p>';});
+})();
+</script>
+<!-- app-version: start -->
+<!-- Kept in step with BATON.md. To change it, change BATON.md and run tools/sync_versions.py. -->
+<script>window.APP_VERSION={"app": "Relationships Lab", "version": "v2", "date": "2026-12-09"};</script>
+<!-- app-version: end -->
+</body>
+</html>

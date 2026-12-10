@@ -1,0 +1,190 @@
+{
+ "id": "sound-atlas/unit-13",
+ "title": "Building a language",
+ "about": "What words a language needs, from staying alive to philosophy and art",
+ "lede": "Every language needs words at seven levels, each resting on the ones below. The ladder follows Maslow's hierarchy of needs as he later expanded it, with one extra level underneath: the atoms every language shares. We climb from the bottom.",
+ "levels": [
+  {
+   "n": 0, "id": "sound-atlas/unit-13/atoms", "name": "Atoms", "maslow": "Below Maslow: the building blocks",
+   "does": "Name the ideas every other word can be built from.",
+   "words": ["I", "you", "want", "know", "good", "bad", "not", "because"],
+   "facts": [
+    "The linguists Anna Wierzbicka and Cliff Goddard spent about 40 years testing which meanings every language has its own word for. They found 65, the semantic primes, listed below.",
+    "Everything else can be explained using only these 65. A word like \"angry\" becomes: someone feels something bad because they think someone did something bad, and they want to do something because of it."
+   ],
+   "shorthand": "Our atoms are the three base shapes: stem (do), ring (understand) and fork (choose)."
+  },
+  {
+   "n": 1, "id": "sound-atlas/unit-13/stay-alive", "name": "Stay alive", "maslow": "Maslow: body",
+   "does": "Call for help, warn of danger, stop someone.",
+   "words": ["help", "danger", "stop", "fire", "water", "hurt", "yes", "no"],
+   "facts": [
+    "Not every language has a single word for yes. Finnish and Mandarin often answer by repeating the verb: Tuletko? Tulen. (Are you coming? I come.)",
+    "When lives depend on being understood over noise, people invent short, fixed codes. That is the safety kit below."
+   ],
+   "shorthand": "Proposed family: alarm. Stop everything, something is broken, I need you now."
+  },
+  {
+   "n": 2, "id": "sound-atlas/unit-13/stay-safe", "name": "Stay safe and cared for", "maslow": "Maslow: safety",
+   "does": "Talk about the body, places, numbers and time.",
+   "words": ["pain", "where", "doctor", "wait", "careful", "numbers", "time", "money"],
+   "facts": [
+    "In the 1950s Morris Swadesh made a list of about 100 basic meanings (body parts, numbers, sun, water) that linguists still use to compare languages.",
+    "Guugu Yimithirr, an Aboriginal language of Australia, has no words for left and right. Speakers say north, south, east and west, even for a cup on a table."
+   ],
+   "shorthand": "Proposed family: how I am. Tired, stuck, frustrated, short on time."
+  },
+  {
+   "n": 3, "id": "sound-atlas/unit-13/belong", "name": "Belong", "maslow": "Maslow: love and belonging",
+   "does": "Name people, greet, thank and apologize.",
+   "words": ["names", "family", "friend", "thanks", "sorry", "please", "love"],
+   "facts": [
+    "Hindi names relatives more exactly than English: māmā is your mother's brother, chāchā your father's younger brother. English calls both uncle.",
+    "Unit 9 (Who is speaking to whom) covers politeness and honorifics."
+   ],
+   "shorthand": "Proposed family: courtesy. Thanks, sorry, please, well done."
+  },
+  {
+   "n": 4, "id": "sound-atlas/unit-13/do", "name": "Do and be valued", "maslow": "Maslow: esteem",
+   "does": "Make, plan, try, finish and praise.",
+   "words": ["make", "learn", "try", "finish", "plan", "well done"],
+   "facts": [
+    "Czech makes you choose a view of time for every action: snědl (ate it up) or jedl (was eating). Unit 4 (Time) covers this.",
+    "C. K. Ogden's Basic English (1930) covered everyday life and work with 850 words."
+   ],
+   "shorthand": "Our 22 commands live here today. Proposed families: time (now, later, by a date) and size of change (small tweak, big change)."
+  },
+  {
+   "n": 5, "id": "sound-atlas/unit-13/know", "name": "Know and reason", "maslow": "Maslow: cognitive needs",
+   "does": "Ask why, weigh evidence, measure and name new things.",
+   "words": ["why", "if", "maybe", "true", "evidence", "measure"],
+   "facts": [
+    "Turkish marks how you know something: geldi means he came (I saw it), gelmiş means he came (I heard so). Unit 10 (How do you know?) covers this.",
+    "Technical words are built by compounding. Mandarin 电脑 diànnǎo, computer, is literally electric brain."
+   ],
+   "shorthand": "Proposed family: certainty. Sure, guess, verify it, show the source, I don't know."
+  },
+  {
+   "n": 6, "id": "sound-atlas/unit-13/meaning", "name": "Meaning and art", "maslow": "Maslow: self-actualization and self-transcendence",
+   "does": "Say what is beautiful, true, sacred or lost.",
+   "words": ["beauty", "metaphor", "self", "death", "the sacred", "rhythm"],
+   "facts": [
+    "Here languages coin words others lack. The Czech writer Milan Kundera said lítost, a torment at seeing your own misery, has no translation. Finnish sisu is grit that keeps going past reason.",
+    "Technical words want one exact meaning each. Art wants one word to carry many, which is why poetry is the hardest thing to translate."
+   ],
+   "shorthand": "Proposed family: big questions. Why does it matter, what is it for, what is true."
+  }
+ ],
+ "primes": {
+  "source": "Goddard and Wierzbicka, Words and Meanings (2014): 65 semantic primes, English spellings.",
+  "groups": [
+   {"group": "Substantives: who and what", "items": [
+    ["I", "The speaker. Every language has a word for it, though many leave it out of sentences."],
+    ["you", "The one spoken to. Many languages have several, by politeness (French tu and vous)."],
+    ["someone", "A person, not named. The base of who, everybody and nobody."],
+    ["something / thing", "A thing, not named. The base of what and everything."],
+    ["people", "Persons in general: what people say, what people do."],
+    ["body", "A person's body. The only body word every language shares."]]},
+   {"group": "Relational: kinds and parts", "items": [
+    ["kind", "A sort of thing: a kind of bird. Lets a language build categories."],
+    ["part", "A piece of something: the hand is part of the body."]]},
+   {"group": "Determiners: which one", "items": [
+    ["this", "Pointing at something here, in speech or with a gesture."],
+    ["the same", "Not different: the same person, the same thing."],
+    ["other / else", "Not this one: someone else, the other side."]]},
+   {"group": "Quantifiers: how many", "items": [
+    ["one", "A single thing."],
+    ["two", "A pair. Some languages have few or no number words beyond this."],
+    ["some", "Not all, not none."],
+    ["all", "Every one, with none left out."],
+    ["much / many", "A large amount or number."],
+    ["little / few", "A small amount or number."]]},
+   {"group": "Evaluators", "items": [
+    ["good", "Every language can say something is good."],
+    ["bad", "And bad. Not every language has a separate word for \"evil\"; all have bad."]]},
+   {"group": "Descriptors", "items": [
+    ["big", "Large in size."],
+    ["small", "Small in size. Colours are not primes: some languages have only two or three colour words."]]},
+   {"group": "Mental predicates: the mind", "items": [
+    ["think", "Have something in your mind: I think this is true."],
+    ["know", "Be sure that something is so."],
+    ["want", "Wish for something to happen."],
+    ["don't want", "Not wanting turned out to be its own prime: many languages have a word for it that is not want plus not."],
+    ["feel", "Have a feeling, in the body or the mind."],
+    ["see", "Take in with the eyes."],
+    ["hear", "Take in with the ears."]]},
+   {"group": "Speech", "items": [
+    ["say", "Put something into words: someone said something."],
+    ["words", "What is said is made of words. Every language has a word for word."],
+    ["true", "What is said matches what is so."]]},
+   {"group": "Actions and events", "items": [
+    ["do", "Someone does something."],
+    ["happen", "Something happens, with no one doing it on purpose."],
+    ["move", "Change place: the leaves moved."]]},
+   {"group": "Being and having", "items": [
+    ["be (somewhere)", "Be in a place: it is here."],
+    ["there is", "Exist: there is a river near here."],
+    ["be (someone or something)", "Be what something is: this is a bird."],
+    ["mine", "Belonging to me: this is mine."]]},
+   {"group": "Life and death", "items": [
+    ["live", "Be alive."],
+    ["die", "Stop living. Every language studied has its own word for it."]]},
+   {"group": "Time", "items": [
+    ["when / time", "A point in time: when it happened."],
+    ["now", "At this time."],
+    ["before", "Earlier than something else."],
+    ["after", "Later than something else."],
+    ["a long time", "For a long time."],
+    ["a short time", "For a short time."],
+    ["for some time", "For a stretch of time, not saying how long."],
+    ["moment", "In one moment: it happened in a moment."]]},
+   {"group": "Space", "items": [
+    ["where / place", "A point in space."],
+    ["here", "In this place."],
+    ["above", "Higher than something."],
+    ["below", "Lower than something."],
+    ["far", "At a great distance."],
+    ["near", "At a small distance."],
+    ["side", "One side of something: on this side."],
+    ["inside", "Within something."],
+    ["touch", "Be in contact: the hand touched the wall."]]},
+   {"group": "Logic", "items": [
+    ["not", "Every language can deny. Unit 7 (Questions and no) covers how."],
+    ["maybe", "It could be so, or not."],
+    ["can", "It is possible: I can do this."],
+    ["because", "One thing makes another happen."],
+    ["if", "In case something is so: if you do this, then..."]]},
+   {"group": "Strength", "items": [
+    ["very", "More strongly: very big."],
+    ["more", "A greater amount: more people."]]},
+   {"group": "Likeness", "items": [
+    ["like / as / way", "Similar to something: do it like this."]]}
+  ]
+ },
+ "safety": {
+  "lede": "When noise, distance or panic make speech unreliable, people agree on short fixed codes. They are shorthands too, built for the bottom two levels.",
+  "distress": [
+   ["SOS", "··· ––– ··· in Morse. Chosen because it is easy to send and hard to mistake, not because it stands for words."],
+   ["Mayday, Mayday, Mayday", "Radio call for a life in danger. From French m'aider, help me. Said three times."],
+   ["Pan-pan", "Radio call for an urgent problem that is not yet life-threatening. From French panne, breakdown."],
+   ["Sécurité", "Radio call for a safety warning, such as weather or a hazard."],
+   ["Three of anything", "Three whistle blasts, three fires or three flashes is a call for help on land."],
+   ["V and X on the ground", "Ground-to-air signals for aircraft: V means we need help, X means we need medical help."],
+   ["Signal for Help", "A hand sign made silently on a video call: palm out, thumb tucked in, then fingers folded over the thumb."]
+  ],
+  "prowords": [
+   ["Roger", "I received your message."],
+   ["Wilco", "Will comply: I received it and will do it."],
+   ["Say again", "Repeat your last message."],
+   ["Affirmative / Negative", "Yes / no. Longer words, harder to mishear."],
+   ["Standby", "Wait, I'll come back to you."],
+   ["Over", "My turn is done; your turn."],
+   ["Out", "This conversation is finished. \"Over and out\" contradicts itself."]
+  ],
+  "prowordsNote": "Radio procedure words work like our shorthand: Roger is close to +, Wilco to go, Say again to x?.",
+  "spelling": [["A","Alfa"],["B","Bravo"],["C","Charlie"],["D","Delta"],["E","Echo"],["F","Foxtrot"],["G","Golf"],["H","Hotel"],["I","India"],["J","Juliett"],["K","Kilo"],["L","Lima"],["M","Mike"],["N","November"],["O","Oscar"],["P","Papa"],["Q","Quebec"],["R","Romeo"],["S","Sierra"],["T","Tango"],["U","Uniform"],["V","Victor"],["W","Whiskey"],["X","X-ray"],["Y","Yankee"],["Z","Zulu"],["0","Zero"],["1","One"],["2","Two"],["3","Tree"],["4","Four"],["5","Fife"],["6","Six"],["7","Seven"],["8","Eight"],["9","Niner"]],
+  "spellingNote": "The ICAO and NATO spelling alphabet, used by pilots, ships and armies. Each word was tested so it can't be mistaken for another over a bad line, by speakers of English, French and Spanish. Alfa and Juliett are spelled that way on purpose, so every language says them right. Tree, Fife and Niner are how the numbers are said on air.",
+  "morse": {"A":".-","B":"-...","C":"-.-.","D":"-..","E":".","F":"..-.","G":"--.","H":"....","I":"..","J":".---","K":"-.-","L":".-..","M":"--","N":"-.","O":"---","P":".--.","Q":"--.-","R":".-.","S":"...","T":"-","U":"..-","V":"...-","W":".--","X":"-..-","Y":"-.--","Z":"--..","0":"-----","1":".----","2":"..---","3":"...--","4":"....-","5":".....","6":"-....","7":"--...","8":"---..","9":"----."},
+  "morseNote": "Samuel Morse and Alfred Vail's telegraph code (1830s and 1840s), shown here in its later international form. Common letters got short codes: E is one dot, T one dash. The story goes that Vail counted the letters in a printer's type tray to find which were common. That is the same idea as our shorthand: the things said most get the shortest form."
+ }
+}

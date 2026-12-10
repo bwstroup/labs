@@ -1,0 +1,750 @@
+{
+ "version": 1,
+ "cast": {
+  "echo": {
+   "name": "Echo",
+   "animal": "dolphin",
+   "species": "Bottlenose dolphin",
+   "station": "The Lagoon"
+  },
+  "nana": {
+   "name": "Nana Tembo",
+   "animal": "elephant",
+   "species": "African elephant",
+   "station": "Feelings"
+  },
+  "ollie": {
+   "name": "Ollie",
+   "animal": "otter",
+   "species": "Sea otter",
+   "station": "Connection"
+  },
+  "tuck": {
+   "name": "Tuck",
+   "animal": "penguin",
+   "species": "Emperor penguin",
+   "station": "Trouble and Repair"
+  },
+  "moss": {
+   "name": "Moss",
+   "animal": "capybara",
+   "species": "Capybara",
+   "station": "Widening the Circle"
+  }
+ },
+ "faces": {
+  "calm": [
+   "capybara-rest",
+   "dolphin-rest",
+   "elephant-rest",
+   "otter-rest",
+   "penguin-rest"
+  ],
+  "happy": [
+   "dolphin-happy",
+   "elephant-happy",
+   "otter-happy"
+  ],
+  "sad": [
+   "otter-sad",
+   "elephant-sad",
+   "capybara-sad"
+  ],
+  "surprised": [
+   "dolphin-surprised"
+  ],
+  "worried": [
+   "otter-worried"
+  ],
+  "confused": [
+   "capybara-confused"
+  ],
+  "overwhelmed": [
+   "elephant-overwhelmed"
+  ],
+  "afraid": [
+   "elephant-afraid"
+  ],
+  "embarrassed": [
+   "elephant-embarrassed"
+  ],
+  "shy": [
+   "otter-shy"
+  ],
+  "enamored": [
+   "otter-inlove"
+  ],
+  "contempt": [
+   "otter-contempt"
+  ],
+  "pain": [
+   "otter-pain"
+  ],
+  "angry": [
+   "penguin-angry"
+  ],
+  "jealous": [
+   "penguin-jealous"
+  ],
+  "proud": [
+   "penguin-proud"
+  ],
+  "disgusted": [
+   "capybara-disgusted"
+  ],
+  "lonely": [
+   "capybara-lonely"
+  ]
+ },
+ "feelings": [
+  {
+   "id": "calm",
+   "word": "Calm",
+   "who": "moss",
+   "energy": "low",
+   "pleasant": true,
+   "img": "capybara-rest",
+   "means": "Settled inside. Nothing is pulling at you, and you can think clearly.",
+   "body": "Slow breathing, loose shoulders, a quiet tummy.",
+   "helps": "Notice it. Calm is the best time to talk about something hard or try something new."
+  },
+  {
+   "id": "happy",
+   "word": "Happy",
+   "who": "echo",
+   "energy": "high",
+   "pleasant": true,
+   "img": "dolphin-happy",
+   "means": "Something good happened, or you are with people you like.",
+   "body": "A smile you didn't plan, light feet, energy to share.",
+   "helps": "Share it. Telling someone good news makes it last longer."
+  },
+  {
+   "id": "sad",
+   "word": "Sad",
+   "who": "ollie",
+   "energy": "low",
+   "pleasant": false,
+   "img": "otter-sad",
+   "means": "You lost something, or something didn't go the way you hoped.",
+   "body": "A heavy body, a tight throat, maybe tears.",
+   "helps": "Tears are allowed. A hug, a quiet spot, or someone who listens."
+  },
+  {
+   "id": "surprised",
+   "word": "Surprised",
+   "who": "echo",
+   "energy": "high",
+   "pleasant": true,
+   "img": "dolphin-surprised",
+   "means": "Something happened that you didn't expect. A second later it can turn into a good feeling or a bad one.",
+   "body": "Eyebrows up, mouth open, a quick breath in.",
+   "helps": "Take a moment to find out what happened before you decide how you feel."
+  },
+  {
+   "id": "worried",
+   "word": "Worried",
+   "who": "ollie",
+   "energy": "high",
+   "pleasant": false,
+   "img": "otter-worried",
+   "means": "Thinking a bad thing might happen later.",
+   "body": "Busy thoughts, a tight tummy, trouble falling asleep.",
+   "helps": "Say the worry out loud to someone. Make a plan for the part you can control."
+  },
+  {
+   "id": "confused",
+   "word": "Confused",
+   "who": "moss",
+   "energy": "low",
+   "pleasant": false,
+   "img": "capybara-confused",
+   "means": "Your brain has pieces that don't fit together yet.",
+   "body": "A tilted head, a scrunched forehead, a 'wait, what?'",
+   "helps": "Ask a question. Confused is the first step to understanding."
+  },
+  {
+   "id": "overwhelmed",
+   "word": "Overwhelmed",
+   "who": "nana",
+   "energy": "high",
+   "pleasant": false,
+   "img": "elephant-overwhelmed",
+   "means": "Too much at once: too many jobs, too much noise, or too many feelings.",
+   "body": "Hard to think, wanting to hide or cry, everything feels loud.",
+   "helps": "Stop and breathe. Then pick one small thing to do first."
+  },
+  {
+   "id": "afraid",
+   "word": "Afraid",
+   "who": "nana",
+   "energy": "high",
+   "pleasant": false,
+   "img": "elephant-afraid",
+   "means": "You think you might get hurt, or something scary feels close.",
+   "body": "A fast heartbeat, wide eyes, wanting to run or freeze.",
+   "helps": "Find a grown-up you trust. Saying 'I'm scared' is brave."
+  },
+  {
+   "id": "embarrassed",
+   "word": "Embarrassed",
+   "who": "nana",
+   "energy": "high",
+   "pleasant": false,
+   "img": "elephant-embarrassed",
+   "means": "You feel like everyone is looking at a mistake you made.",
+   "body": "A hot face and wanting to disappear.",
+   "helps": "Everyone has these moments. Be the friend who doesn't laugh."
+  },
+  {
+   "id": "shy",
+   "word": "Shy",
+   "who": "ollie",
+   "energy": "low",
+   "pleasant": false,
+   "img": "otter-shy",
+   "means": "Unsure around new people or in a new place, even when part of you wants to join in.",
+   "body": "A quiet voice, looking down, staying close to someone you know.",
+   "helps": "Start small: a wave or a smile. Shy shrinks as you get to know people."
+  },
+  {
+   "id": "enamored",
+   "word": "Enamored",
+   "who": "ollie",
+   "energy": "high",
+   "pleasant": true,
+   "img": "otter-inlove",
+   "means": "Loving something so much you can't stop thinking about it: a perfect shell, a new puppy, a favorite song.",
+   "body": "Dreamy eyes, a big warm feeling, wanting to look again and again.",
+   "helps": "Enjoy it, and share it with someone who will get it."
+  },
+  {
+   "id": "contempt",
+   "word": "Contempt",
+   "who": "ollie",
+   "energy": "high",
+   "pleasant": false,
+   "img": "otter-contempt",
+   "means": "Acting as if you are better than someone, and letting it show with an eye roll, a smirk or a mean joke.",
+   "body": "Chin up, eyes rolling, a one-sided smile.",
+   "helps": "Everyone feels it sometimes; showing it is what hurts. Dr. John Gottman, who studies relationships, found contempt is one of the most harmful ways people treat each other. Say what is bothering you, with respect."
+  },
+  {
+   "id": "pain",
+   "word": "In pain",
+   "who": "ollie",
+   "energy": "high",
+   "pleasant": false,
+   "img": "otter-pain",
+   "means": "Your body is hurt: a scrape, a bump or a tummy ache.",
+   "body": "Wincing, holding the sore spot, maybe tears.",
+   "helps": "Tell a grown-up where it hurts. Ice, a bandage or rest."
+  },
+  {
+   "id": "angry",
+   "word": "Angry",
+   "who": "tuck",
+   "energy": "high",
+   "pleasant": false,
+   "img": "penguin-angry",
+   "means": "Something feels unfair, or someone got in your way.",
+   "body": "A hot face, tight fists, a loud voice.",
+   "helps": "Angry is okay; hurting is not. Breathe, step away, then say what feels unfair."
+  },
+  {
+   "id": "jealous",
+   "word": "Jealous",
+   "who": "tuck",
+   "energy": "high",
+   "pleasant": false,
+   "img": "penguin-jealous",
+   "means": "Wanting what someone else has: a toy, a turn, or a friend's attention.",
+   "body": "Side-eye, a sinking feeling, wanting to grab or say something mean.",
+   "helps": "Name it: 'I feel jealous.' Then ask for a turn or ask to join in."
+  },
+  {
+   "id": "proud",
+   "word": "Proud",
+   "who": "tuck",
+   "energy": "high",
+   "pleasant": true,
+   "img": "penguin-proud",
+   "means": "Feeling good about something you did, especially something that was hard.",
+   "body": "Standing tall, chest out, wanting to show someone.",
+   "helps": "Enjoy it. 'I worked hard' says it better than 'I'm the best.'"
+  },
+  {
+   "id": "disgusted",
+   "word": "Disgusted",
+   "who": "moss",
+   "energy": "high",
+   "pleasant": false,
+   "img": "capybara-disgusted",
+   "means": "Something seems gross, or something seems wrong.",
+   "body": "A wrinkled nose, pulling away, 'yuck.'",
+   "helps": "Step back from it. If someone made you the food, 'no, thank you' is kind."
+  },
+  {
+   "id": "lonely",
+   "word": "Lonely",
+   "who": "moss",
+   "energy": "low",
+   "pleasant": false,
+   "img": "capybara-lonely",
+   "means": "Wishing you had someone to be with, even when people are nearby.",
+   "body": "Quiet and heavy, watching others play.",
+   "helps": "Ask to join, or look for someone else who is alone. Lots of people hide lonely."
+  }
+ ],
+ "everett": [
+  "happy",
+  "sad",
+  "angry",
+  "afraid",
+  "surprised",
+  "calm"
+ ],
+ "scenes": [
+  {
+   "id": "sandcastle",
+   "who": "ollie",
+   "text": "Ollie spent all afternoon on a sandcastle with four towers. One wave flattened it just before he finished.",
+   "feeling": "sad",
+   "options": [
+    "sad",
+    "proud",
+    "disgusted"
+   ],
+   "ask": "What could you say to Ollie?",
+   "responses": [
+    {
+     "text": "That's so disappointing. You worked on it all afternoon.",
+     "best": true,
+     "why": "It names the feeling and shows Ollie you get it. Fixing can come after."
+    },
+    {
+     "text": "It's just sand. Build another one.",
+     "best": false,
+     "why": "True, but it skips Ollie's feeling. 'Just' makes a feeling sound small."
+    },
+    {
+     "text": "You should have built it farther from the water.",
+     "best": false,
+     "why": "Advice right now sounds like blame. Save tips for later, if he asks."
+    }
+   ]
+  },
+  {
+   "id": "recess",
+   "who": "tuck",
+   "text": "Tuck's best friend spent the whole recess playing with a new kid. Tuck watched from the swings.",
+   "feeling": "jealous",
+   "options": [
+    "jealous",
+    "proud",
+    "calm"
+   ],
+   "ask": "What could you say to Tuck?",
+   "responses": [
+    {
+     "text": "It's hard when your friend plays with someone new. Want to ask if you can join them?",
+     "best": true,
+     "why": "It names the feeling and gives Tuck a way back into the game."
+    },
+    {
+     "text": "Stop being jealous.",
+     "best": false,
+     "why": "Telling someone to stop a feeling doesn't make it stop. It just teaches them to hide it."
+    },
+    {
+     "text": "Then find a new best friend.",
+     "best": false,
+     "why": "One recess doesn't end a friendship. This turns a small hurt into a big one."
+    }
+   ]
+  },
+  {
+   "id": "lunch",
+   "who": "moss",
+   "text": "It's Moss's first day at a new school. He is eating lunch at the end of a long table, by himself.",
+   "feeling": "lonely",
+   "options": [
+    "lonely",
+    "angry",
+    "surprised"
+   ],
+   "ask": "What could you do?",
+   "responses": [
+    {
+     "text": "Sit down next to Moss and say hi.",
+     "best": true,
+     "why": "Company fixes lonely better than advice. Sitting down says 'you belong here' without a speech."
+    },
+    {
+     "text": "Wait and see if someone else talks to him.",
+     "best": false,
+     "why": "If everyone waits, nobody goes. Somebody has to go first."
+    },
+    {
+     "text": "Point him out to your friends.",
+     "best": false,
+     "why": "Being pointed at makes lonely worse and adds embarrassed on top."
+    }
+   ]
+  },
+  {
+   "id": "tray",
+   "who": "nana",
+   "text": "Nana tripped while carrying her lunch tray. Peas everywhere. The whole table laughed.",
+   "feeling": "embarrassed",
+   "options": [
+    "embarrassed",
+    "happy",
+    "jealous"
+   ],
+   "ask": "What could you say to Nana?",
+   "responses": [
+    {
+     "text": "Are you okay? That happens to everyone. Want help picking it up?",
+     "best": true,
+     "why": "It checks on her, makes the mistake ordinary, and offers help."
+    },
+    {
+     "text": "Ha! That was hilarious.",
+     "best": false,
+     "why": "Laughing with the crowd tells Nana she is on her own."
+    },
+    {
+     "text": "Why weren't you watching where you were going?",
+     "best": false,
+     "why": "There is no good answer to that question. It adds blame to embarrassed."
+    }
+   ]
+  },
+  {
+   "id": "pool",
+   "who": "tuck",
+   "text": "Tuck practiced all summer. Today he swam the whole length of the pool for the first time.",
+   "feeling": "proud",
+   "options": [
+    "proud",
+    "worried",
+    "disgusted"
+   ],
+   "ask": "What could you say to Tuck?",
+   "responses": [
+    {
+     "text": "You did it! All that practice paid off.",
+     "best": true,
+     "why": "It celebrates the work, not just the result."
+    },
+    {
+     "text": "Lots of kids can swim that far.",
+     "best": false,
+     "why": "Comparing shrinks someone's win. His goal was his own."
+    },
+    {
+     "text": "Okay. Can we go now?",
+     "best": false,
+     "why": "Brushing past a big moment tells him it didn't matter to you. Turning toward it takes ten seconds."
+    }
+   ]
+  },
+  {
+   "id": "test",
+   "who": "ollie",
+   "text": "Ollie has a spelling test tomorrow. He has asked three times tonight if he studied enough.",
+   "feeling": "worried",
+   "options": [
+    "worried",
+    "happy",
+    "contempt"
+   ],
+   "ask": "What could you say to Ollie?",
+   "responses": [
+    {
+     "text": "Test nerves are normal. Want me to quiz you on five words?",
+     "best": true,
+     "why": "It names the feeling and turns the worry into a small plan."
+    },
+    {
+     "text": "Just stop thinking about it.",
+     "best": false,
+     "why": "Worries don't switch off on command. A small plan helps more."
+    },
+    {
+     "text": "You'll be fine. Anyway, want to play?",
+     "best": false,
+     "why": "Kind, but it skips the worry, so he is still stuck with it."
+    }
+   ]
+  },
+  {
+   "id": "too-much",
+   "who": "nana",
+   "text": "Nana has three homework pages, a messy room, and a friend coming over in ten minutes.",
+   "feeling": "overwhelmed",
+   "options": [
+    "overwhelmed",
+    "calm",
+    "proud"
+   ],
+   "ask": "What could you say to Nana?",
+   "responses": [
+    {
+     "text": "That's a lot at once. Pick one thing to do first, and I'll help.",
+     "best": true,
+     "why": "It names the feeling and shrinks the pile to one step."
+    },
+    {
+     "text": "Hurry up! You're going to be late.",
+     "best": false,
+     "why": "Rushing adds pressure to someone who already has too much."
+    },
+    {
+     "text": "You always leave everything for the last minute.",
+     "best": false,
+     "why": "'Always' turns one bad afternoon into a label. It hurts and doesn't help."
+    }
+   ]
+  },
+  {
+   "id": "lego",
+   "who": "tuck",
+   "text": "Tuck's little brother knocked over his Lego ship. On purpose.",
+   "feeling": "angry",
+   "options": [
+    "angry",
+    "shy",
+    "calm"
+   ],
+   "ask": "What could you say to Tuck?",
+   "responses": [
+    {
+     "text": "No wonder you're mad. You built that. Take a breath, then tell him how you feel.",
+     "best": true,
+     "why": "It says the anger makes sense, then points it somewhere useful."
+    },
+    {
+     "text": "Go break his stuff, too.",
+     "best": false,
+     "why": "Getting even feels fair for a second. Then there are two broken things and two angry people."
+    },
+    {
+     "text": "Calm down, it's just Lego.",
+     "best": false,
+     "why": "'Just' again. And 'calm down' rarely calms anyone down."
+    }
+   ]
+  },
+  {
+   "id": "drawing",
+   "who": "ollie",
+   "text": "Moss shows Ollie a drawing. Ollie rolls his eyes and says, \"That's so babyish.\"",
+   "feeling": "contempt",
+   "options": [
+    "contempt",
+    "shy",
+    "worried"
+   ],
+   "ask": "What could Ollie say instead?",
+   "responses": [
+    {
+     "text": "I like your waves. Want to see how I draw eyes?",
+     "best": true,
+     "why": "It starts with something true and kind, then offers help. Respect is the antidote to contempt."
+    },
+    {
+     "text": "It's babyish, but whatever.",
+     "best": false,
+     "why": "Still contempt, just quieter."
+    },
+    {
+     "text": "Say nothing, and roll his eyes again.",
+     "best": false,
+     "why": "An eye roll says it without words, and the other person hears it."
+    }
+   ]
+  },
+  {
+   "id": "rules",
+   "who": "moss",
+   "text": "Moss reads the rules of a new card game: \"Draw two, unless the last card was a skip, then draw none, unless...\"",
+   "feeling": "confused",
+   "options": [
+    "confused",
+    "lonely",
+    "angry"
+   ],
+   "ask": "What could you say to Moss?",
+   "responses": [
+    {
+     "text": "Want to read it together and try one turn slowly?",
+     "best": true,
+     "why": "It treats confused as normal and works it out side by side."
+    },
+    {
+     "text": "It's easy. Just play.",
+     "best": false,
+     "why": "If it were easy for him, he wouldn't be confused. 'It's easy' makes people feel slow."
+    },
+    {
+     "text": "Never mind. You won't get it.",
+     "best": false,
+     "why": "Giving up on someone out loud hurts more than any rule book."
+    }
+   ]
+  },
+  {
+   "id": "thunder",
+   "who": "nana",
+   "text": "A thunderstorm wakes Nana up. The thunder is so loud the window shakes.",
+   "feeling": "afraid",
+   "options": [
+    "afraid",
+    "proud",
+    "happy"
+   ],
+   "ask": "What could you say to Nana?",
+   "responses": [
+    {
+     "text": "That was loud! We're safe inside, and I'll stay with you.",
+     "best": true,
+     "why": "It names the fear, gives a true fact that helps, and adds company."
+    },
+    {
+     "text": "Don't be a baby.",
+     "best": false,
+     "why": "Name-calling makes scared feel shameful. Fear is your body's alarm, not a weakness."
+    },
+    {
+     "text": "Thunder is the sound of air heated by lightning, expanding very fast.",
+     "best": false,
+     "why": "True, and interesting. Save the science for after the hug."
+    }
+   ]
+  },
+  {
+   "id": "park",
+   "who": "ollie",
+   "text": "A new kid at the park asks to join the game. Ollie hides behind his dad.",
+   "feeling": "shy",
+   "options": [
+    "shy",
+    "contempt",
+    "disgusted"
+   ],
+   "ask": "What could you say to Ollie?",
+   "responses": [
+    {
+     "text": "Want to pass him the ball first? You don't have to talk yet.",
+     "best": true,
+     "why": "It gives Ollie a small, easy way in."
+    },
+    {
+     "text": "Why are you being so weird? Just talk to him.",
+     "best": false,
+     "why": "Calling it weird adds embarrassed on top of shy."
+    },
+    {
+     "text": "Fine, I'll play with him instead.",
+     "best": false,
+     "why": "Leaving Ollie out makes joining harder next time."
+    }
+   ]
+  },
+  {
+   "id": "pickles",
+   "who": "moss",
+   "text": "Moss bites into his sandwich. It is full of soggy pickles, and Moss can't stand pickles.",
+   "feeling": "disgusted",
+   "options": [
+    "disgusted",
+    "proud",
+    "jealous"
+   ],
+   "ask": "What could you say to Moss?",
+   "responses": [
+    {
+     "text": "Not a pickle fan? Want to trade half of mine?",
+     "best": true,
+     "why": "It takes his taste seriously and solves the problem."
+    },
+    {
+     "text": "Eww, you're so picky.",
+     "best": false,
+     "why": "A label sticks longer than a pickle."
+    },
+    {
+     "text": "Just eat it. Some kids would love that sandwich.",
+     "best": false,
+     "why": "Maybe so, but it doesn't change how pickles taste to Moss."
+    }
+   ]
+  },
+  {
+   "id": "scooter",
+   "who": "ollie",
+   "text": "Ollie fell off his scooter. His knee is scraped and bleeding a little.",
+   "feeling": "pain",
+   "options": [
+    "pain",
+    "happy",
+    "jealous"
+   ],
+   "ask": "What could you say to Ollie?",
+   "responses": [
+    {
+     "text": "Ouch, that looks sore. Let's get a grown-up and a bandage.",
+     "best": true,
+     "why": "It believes him and gets the right help."
+    },
+    {
+     "text": "Get up, you're fine.",
+     "best": false,
+     "why": "You can't feel how much it hurts. He can."
+    },
+    {
+     "text": "That's what you get for going so fast.",
+     "best": false,
+     "why": "Blame can wait. Right now his knee needs a bandage."
+    }
+   ]
+  }
+ ],
+ "lines": {
+  "home_everett": "Hi! I'm Echo. Tap Nana to play with feelings.",
+  "home_felix": "Welcome to the Lagoon. Nana's Feelings station is open.",
+  "feel_menu_everett": "I'm Nana. Find the face, or tell me how you feel.",
+  "find_done": "You found them all! Here is a tile.",
+  "checkin_ask": "How do you feel? Tap a face.",
+  "breathe_start": "Let's breathe together. Watch the circle.",
+  "breathe_in": "Breathe in.",
+  "breathe_out": "Breathe out.",
+  "breathe_done": "All done. Good breathing.",
+  "find_happy": "Find happy.",
+  "yes_happy": "Yes! That's happy.",
+  "no_happy": "That one is happy. Try again.",
+  "checkin_happy": "You feel happy. Yay!",
+  "find_sad": "Find sad.",
+  "yes_sad": "Yes! That's sad.",
+  "no_sad": "That one is sad. Try again.",
+  "checkin_sad": "You feel sad. That's okay. Want to breathe with me?",
+  "find_angry": "Find angry.",
+  "yes_angry": "Yes! That's angry.",
+  "no_angry": "That one is angry. Try again.",
+  "checkin_angry": "You feel angry. That's okay. Want to breathe with me?",
+  "find_afraid": "Find scared.",
+  "yes_afraid": "Yes! That's scared.",
+  "no_afraid": "That one is scared. Try again.",
+  "checkin_afraid": "You feel scared. That's okay. A grown-up can give you a hug. Want to breathe with me?",
+  "find_surprised": "Find surprised.",
+  "yes_surprised": "Yes! That's surprised.",
+  "no_surprised": "That one is surprised. Try again.",
+  "checkin_surprised": "You feel surprised. Wow!",
+  "find_calm": "Find calm.",
+  "yes_calm": "Yes! That's calm.",
+  "no_calm": "That one is calm. Try again.",
+  "checkin_calm": "You feel calm. Nice and easy."
+ }
+}

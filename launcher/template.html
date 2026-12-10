@@ -107,8 +107,8 @@ const grown=document.getElementById('grown'),gear=document.getElementById('gear'
 function openGrown(){
   document.getElementById('rows').innerHTML=APPS.filter(a=>a.who===WHO).map(a=>`<label class="row"><img src="${esc(a.icon)}" alt=""><span class="n">${esc(a.name)}</span><input type="checkbox" class="sw" data-id="${esc(a.id)}" ${st.hidden.includes(a.id)?'':'checked'} aria-label="Show ${esc(a.name)}"></label>`).join('');
   const other=WHO==='felix'?'everett':'felix';
-  document.getElementById('links').innerHTML=`<p><a href="../${other}/">${other==='felix'?"Felix's":"Everett's"} launcher</a></p>`+APPS.map(a=>`<a href="${esc(a.href)}" target="_blank" rel="noopener">${esc(a.name)}</a>`).join(' · ');
-  document.getElementById('vers').innerHTML=APPS.map(a=>`<tr><td>${esc(a.name)}</td><td>${esc(a.version)}</td><td>${esc(a.date)}</td></tr>`).join('');
+  document.getElementById('links').innerHTML=`<p><a href="../${other}/">${other==='felix'?"Felix's":"Everett's"} launcher</a></p>`+APPS.filter((a,i)=>APPS.findIndex(b=>b.id===a.id)===i).map(a=>`<a href="${esc(a.href)}" target="_blank" rel="noopener">${esc(a.name)}</a>`).join(' · ');
+  document.getElementById('vers').innerHTML=APPS.filter((a,i)=>APPS.findIndex(b=>b.id===a.id)===i).map(a=>`<tr><td>${esc(a.name)}</td><td>${esc(a.version)}</td><td>${esc(a.date)}</td></tr>`).join('');
   grown.classList.add('open');
 }
 document.getElementById('rows').addEventListener('change',e=>{const id=e.target.dataset.id;if(!id)return;st.hidden=st.hidden.filter(x=>x!==id);if(!e.target.checked)st.hidden.push(id);save();render()});

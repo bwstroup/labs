@@ -1,0 +1,46 @@
+{
+ "_note": "Voices: Nana Tembo is bf_emma (gentle British woman); Echo the dolphin is am_puck (playful American man). Record: python3 tools/record_voice.py relationships-lab/voice_script.json relationships-lab/voice.json",
+ "voice": "bf_emma",
+ "speed": 0.95,
+ "lines": {
+  "All done. Good breathing.": "All done. Good breathing.",
+  "Breathe in.": "Breathe in.",
+  "Breathe out.": "Breathe out.",
+  "Find angry.": "Find angry.",
+  "Find calm.": "Find calm.",
+  "Find happy.": "Find happy.",
+  "Find sad.": "Find sad.",
+  "Find scared.": "Find scared.",
+  "Find surprised.": "Find surprised.",
+  "Hi! I'm Echo. Tap Nana to play with feelings.": [
+   "Hi! I'm Echo. Tap Nana to play with feelings.",
+   "am_puck"
+  ],
+  "How do you feel? Tap a face.": "How do you feel? Tap a face.",
+  "I'm Nana. Find the face, or tell me how you feel.": "I'm Nana. Find the face, or tell me how you feel.",
+  "Let's breathe together. Watch the circle.": "Let's breathe together. Watch the circle.",
+  "That one is angry. Try again.": "That one is angry. Try again.",
+  "That one is calm. Try again.": "That one is calm. Try again.",
+  "That one is happy. Try again.": "That one is happy. Try again.",
+  "That one is sad. Try again.": "That one is sad. Try again.",
+  "That one is scared. Try again.": "That one is scared. Try again.",
+  "That one is surprised. Try again.": "That one is surprised. Try again.",
+  "Welcome to the Lagoon. Nana's Feelings station is open.": [
+   "Welcome to the Lagoon. Nana's Feelings station is open.",
+   "am_puck"
+  ],
+  "Yes! That's angry.": "Yes! That's angry.",
+  "Yes! That's calm.": "Yes! That's calm.",
+  "Yes! That's happy.": "Yes! That's happy.",
+  "Yes! That's sad.": "Yes! That's sad.",
+  "Yes! That's scared.": "Yes! That's scared.",
+  "Yes! That's surprised.": "Yes! That's surprised.",
+  "You feel angry. That's okay. Want to breathe with me?": "You feel angry. That's okay. Want to breathe with me?",
+  "You feel calm. Nice and easy.": "You feel calm. Nice and easy.",
+  "You feel happy. Yay!": "You feel happy. Yay!",
+  "You feel sad. That's okay. Want to breathe with me?": "You feel sad. That's okay. Want to breathe with me?",
+  "You feel scared. That's okay. A grown-up can give you a hug. Want to breathe with me?": "You feel scared. That's okay. A grown-up can give you a hug. Want to breathe with me?",
+  "You feel surprised. Wow!": "You feel surprised. Wow!",
+  "You found them all! Here is a tile.": "You found them all! Here is a tile."
+ }
+}

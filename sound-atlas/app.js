@@ -2,7 +2,7 @@
    Saves: store.js. Version stamp: window.APP_VERSION, set in index.html by tools/sync_versions.py. */
 
 /* ================= content (filled from content/*.json at start) ================= */
-let LANGS,L,ORDER,FAMILIES,MATRIX,SOUNDS,DRILLS,UNITS,STRATS,SENTS,THINK,HANZI,TRACE,SECTIONS,CREDITS;
+let U13,LANGS,L,ORDER,FAMILIES,MATRIX,SOUNDS,DRILLS,UNITS,STRATS,SENTS,THINK,HANZI,TRACE,SECTIONS,CREDITS;
 const CORE_PAGES=["atlas","sounds","units","scripts"];
 
 /* ================= modules =================
@@ -64,7 +64,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-say]");if(
 /* ================= pages ================= */
 function buildSections(){SECTIONS={atlas:[["a-langs","Your eight"],["a-fams","Families"],["a-matrix","Side by side"],["a-spectrum","Word building"]],
  sounds:[["s-train","Ear trainer"],...ORDER.map(id=>["s-"+id,L[id].name])],
- units:[["u-1","Unit 1"],["u-strat","Four strategies"],["u-sents","The sentence"],["u-think","Language and thought"],["u-plan","All units"]],
+ units:unitSections(),
  scripts:[["c-hanzi","Hanzi"],["c-deva","Devanagari"],["c-arabic","Arabic"],["c-latin","Latin accents"]]};
  MODULES.forEach(m=>SECTIONS[m.id]=m.sections);}
 
@@ -166,7 +166,19 @@ function openSound(id,k){
 }
 
 /* ---------- units ---------- */
+const UNIT1_SECTIONS=[["u-1","Unit 1"],["u-strat","Four strategies"],["u-sents","The sentence"],["u-think","Language and thought"],["u-plan","All units"]];
+const curUnit=()=>store.get("unit",1)===13&&U13?13:1;
+function unitSections(){return curUnit()===13?U13_SECTIONS.concat([["u-plan","All units"]]):UNIT1_SECTIONS}
+function unitPicker(){return `<div class="seg" id="u-pick" style="margin-top:14px">${[[1,"Unit 1 · Who did what to whom"],[13,"Unit 13 · Building a language"]].map(([n,t])=>`<button data-unit="${n}" aria-pressed="${curUnit()===n}">${esc(t)}</button>`).join("")}</div>`}
 function unitsPage(){
+  return unitPicker()+(curUnit()===13?u13Page(U13)+roadmap():unit1Page());
+}
+function roadmap(){
+  return `<h2 id="u-plan">All units</h2>
+  <p class="lede">One concept at a time, always across all eight. Later units open as we build them.</p>
+  <div class="roadmap">${UNITS.map(([t,s],k)=>{const n=k+1,open=n===1||(n===13&&U13);return `<${open?'button':'div'} class="rm${open?" open":""}"${open?` data-unit="${n}"`:""}><span class="no">${n}</span><span><b>${esc(t)}</b><span>${esc(s)}</span></span><span class="st">${open?"Open":"Soon"}</span></${open?'button':'div'}>`}).join("")}</div>`;
+}
+function unit1Page(){
   return `<h2 id="u-1">Unit 1 · Who did what to whom</h2>
   <p class="lede">Every language needs a way to say who acted and who was acted on. One sentence, eight answers.</p>
   <h3 id="u-strat">Four strategies</h3>
@@ -186,9 +198,7 @@ function unitsPage(){
   <p class="lede">The old claim that language decides what you can think has been rejected. What holds up is subtler: grammar decides what you must keep track of.</p>
   <div class="think">${THINK.map(t=>`<div class="tcard"><b>${esc(t.t)}</b><p>${t.h}</p></div>`).join("")}</div>
 
-  <h2 id="u-plan">All units</h2>
-  <p class="lede">One concept at a time, always across all eight. Later units open as we build them.</p>
-  <div class="roadmap">${UNITS.map(([t,s],k)=>`<div class="rm${k===0?" open":""}"><span class="no">${k+1}</span><span><b>${esc(t)}</b><span>${esc(s)}</span></span><span class="st">${k===0?"Open":"Soon"}</span></div>`).join("")}</div>`;
+  ${roadmap()}`;
 }
 const KB={zh:"Chinese, Simplified › Pinyin",hi:"Hindi › Devanagari",ar:"Arabic",fr:"French (France)",cs:"Czech",fi:"Finnish"};
 function norm(s){return (s||"").normalize("NFC").toLowerCase().replace(/[ً-ْـ]/g,"").replace(/[أإآ]/g,"ا").replace(/[\s.,!?;:。，！？،؟।"'«»“”‘’\-]/g,"")}
@@ -217,7 +227,11 @@ function openSpeak(k){
     if(final&&tried){const log=store.get("speak",{});log[s.l]=log[s.l]||[0,0];log[s.l][0]+=hit?1:0;log[s.l][1]++;store.set("speak",log)}};
   inp.addEventListener("input",()=>check(false));inp.addEventListener("change",()=>check(true));
 }
-function wireUnits(){document.querySelectorAll("[data-speak]").forEach(b=>b.onclick=()=>openSpeak(+b.dataset.speak))}
+function wireUnits(){
+  document.querySelectorAll("[data-speak]").forEach(b=>b.onclick=()=>openSpeak(+b.dataset.speak));
+  document.querySelectorAll("#p-units [data-unit]").forEach(b=>b.onclick=()=>{store.set("unit",+b.dataset.unit);built.units=0;SECTIONS.units=unitSections();show("units")});
+  if(curUnit()===13)u13Wire(U13);
+}
 
 /* ---------- scripts ---------- */
 function scriptsPage(){
@@ -369,13 +383,13 @@ document.addEventListener("click",e=>{if(!document.body.classList.contains("quiz
 const getJSON=u=>fetch(u,{cache:"no-cache"}).then(r=>{if(!r.ok)throw new Error(u+" "+r.status);return r.json()});
 const loadScript=src=>new Promise((ok,bad)=>{const s=document.createElement("script");s.src=src;s.onload=ok;s.onerror=()=>bad(new Error(src));document.head.appendChild(s)});
 async function boot(){
-  const [app,snd,u1,scr,cred]=await Promise.all(["content/app.json","content/sounds.json","content/unit-1.json","content/scripts.json","credits.json"].map(getJSON));
+  const [app,snd,u1,scr,cred,u13]=await Promise.all(["content/app.json","content/sounds.json","content/unit-1.json","content/scripts.json","credits.json","content/unit-13.json"].map(getJSON));
   LANGS=app.languages;L=Object.fromEntries(LANGS.map(l=>[l.id,l]));ORDER=app.order;
   FAMILIES=app.families.map(f=>({n:f.name,big:f.top6,ex:f.examples,p:f.about,ours:f.ours}));
   MATRIX=app.matrix.map(r=>[r.feature,r.values]);
   SOUNDS=snd.sounds;DRILLS=snd.drills;
   UNITS=u1.units.map(u=>[u.title,u.about]);STRATS=u1.strategies;SENTS=u1.sentences;THINK=u1.think;
-  HANZI=scr.hanzi;TRACE=scr.trace;CREDITS=cred.credits;
+  HANZI=scr.hanzi;TRACE=scr.trace;CREDITS=cred.credits;U13=u13;
   for(const id of app.modules||[]){
     try{await loadScript(`modules/${id}/module.js`);const m=MODULES.find(x=>x.id===id);if(m&&m.content)m.data=await getJSON(`modules/${id}/${m.content}`)}
     catch(e){console.warn("Module not loaded:",id,e);const k=MODULES.findIndex(x=>x.id===id);if(k>=0)MODULES.splice(k,1)}
