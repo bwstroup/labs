@@ -2,6 +2,7 @@
 
 Newest first. One line per change: date, who (Code or Chat), what changed.
 
+- 2026-12-12 · Code · Launchers: the Grown-ups sheet shows each app's permanent code (WGT series) beside its version.
 - 2026-12-08 · Code · v4: Relationships Lab on both launchers (Felix opens the older-kid level, Everett the pictures-and-voice level); the version list shows an app on both launchers once.
 - 2026-12-02 · Code · v3: Word Lab card now opens its new folder, word-lab/.
 - 2026-12-02 · Code · v2: the Grown-ups sheet now lists every app's version and date.

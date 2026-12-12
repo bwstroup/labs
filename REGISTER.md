@@ -9,11 +9,11 @@ The Systems Binder (SOP-012) holds the full register, including apps that are no
 |---|---|---|---|---|---|---|
 | WGT-101 | Alphabet Zoo | `alphabet-zoo` | Everett | LA | v2 · 2026-12-09 | Active |
 | WGT-102 | Everett's Observatory | `everetts-observatory` | Everett | ES, LA | v1 · 2026-11-01 | Active |
-| WGT-103 | Vroom Garage | `vroom-garage` | Everett | MA, LA, EN | v1 · 2026-11-04 | Active |
+| WGT-103 | Vroom Garage | `vroom-garage` | Everett | MA, LA, EN | v2 · 2026-12-12 | Active |
 | WGT-104 | Dino World | `dino-world` | Everett | LS, MA | v5 · 2026-11-07 | Active |
 | WGT-105 | Vehicle Lot | `vehicle-lot` | Everett | MA, LK | v1 · 2026-11-21 | Active |
 | WGT-108 | Relationships Lab | `relationships-lab` | Everett, Felix | PE | v3 · 2026-12-10 | Active |
-| WGT-109 | Orbit Lab | `orbit-lab` | Felix | MA, ES | v12 · 2026-11-20 | Active |
+| WGT-109 | Orbit Lab | `orbit-lab` | Felix | MA, ES | v13 · 2026-12-12 | Active |
 | WGT-110 | Data Lab | `data-lab` | Felix | MA | v1 · 2026-11-04 | Active |
 | WGT-111 | Time Lab | `time-lab` | Felix | MA, LK, ES | v1 · 2026-11-24 | Active |
 | WGT-112 | Money Lab | `money-lab` | Felix | LK, MA | v1 · 2026-11-26 | Active |
@@ -30,7 +30,7 @@ The Systems Binder (SOP-012) holds the full register, including apps that are no
 | WGT-125 | Logic Lab | `logic-lab` | Felix | LG | v1 · 2026-10-31 | Active |
 | WGT-126 | Chess Lab | `chess-lab` | Felix, Bryan | LG | v1 · 2026-11-04 | Active |
 | WGT-127 | Engineering Lab | `engineering-lab` | Bryan | EN, PS, MA | v3 · 2026-12-10 | Active |
-| WGT-128 | Matter and Motion | `matter-and-motion` | Bryan | PS, MA | v8 · 2026-12-10 | Active |
+| WGT-128 | Matter and Motion | `matter-and-motion` | Bryan | PS, MA | v9 · 2026-12-12 | Active |
 | WGT-129 | Code Lab | `code-lab` | Bryan | CS | v6 · 2026-12-10 | Active |
 | WGT-135 | Sound Atlas | `sound-atlas` | Bryan | WL | v5 · 2026-12-09 | Active |
 

@@ -187,6 +187,8 @@ h1,h2,h3{font-family:var(--display);font-weight:400;letter-spacing:1.5px;margin:
 .fuel-wrap{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:20px;align-items:start}
 @media (max-width:600px){.fuel-wrap{grid-template-columns:minmax(0,1fr)}.rocket{display:none}}
 .story{font-size:18px}
+.gauge-graph svg{width:100%;height:auto;max-width:640px;display:block;margin:0 auto}
+.gauge-entry{font-size:22px;display:flex;align-items:center;gap:10px}.gauge-box{display:inline-block;min-width:110px;padding:6px 12px;border:3px solid var(--ink);border-radius:8px;background:var(--panel-2);font-weight:800;text-align:right}
 .story b{color:var(--yellow)}
 .sum-scroll{overflow-x:auto;padding:6px 6px 12px}
 .sum{display:grid;gap:6px;justify-content:start;font-variant-numeric:tabular-nums}
@@ -501,6 +503,7 @@ h1,h2,h3{font-family:var(--display);font-weight:400;letter-spacing:1.5px;margin:
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 
+<script src="../shared/concepts/concepts.js"></script>
 </head>
 <body>
 <div class="wrap" id="app">
@@ -914,6 +917,8 @@ const ZONES={
     peek:['Add, subtract and doubling patterns','Times patterns, growing jumps, and two-step patterns','Squares, halving, and ×3, ×4, ×5, ×10','Add the two before, cubes, and ×2 then +1','Challenge: decimals, going below zero, and prime numbers']},
   fuel:{name:'Fuel Depot',host:'kofi',orb:'bands',color:'#F26B1D',ring:'#FFD23F',blurb:'Add up the fuel tankers column by column, carrying as you go.',start:startFuel,
     peek:['Two tankers with 3-digit loads','Three tankers with 2- and 3-digit loads','Two tankers with 4-digit loads','Three tankers with 3- and 4-digit loads','Challenge: four tankers, up to 5-digit loads']},
+  gauge:{name:'Fuel Gauge',host:'kofi',orb:'bands',color:'#3FA7F5',ring:'#FFD23F',blurb:'Read the fuel gauge graph: how fast does the rocket burn fuel, and how much will it burn on the trip?',start:startGauge,
+    peek:['Loading…','Loading…','Loading…','Loading…','Loading…']},
   ops:{name:'Number Ops',host:'nova',orb:'tip',color:'#D6336C',ring:'#FFD23F',blurb:'See multiplication as crates and area pieces. Share supplies among pods to divide.',start:startOps,
     peek:['× crate arrays · ÷ 2-digit numbers by 2 to 5','× 2-digit by 1-digit · ÷ 2-digit numbers by 3 to 9','× 2-digit by 2-digit · ÷ 3-digit numbers by 2 to 6','× 3-digit by 1-digit · ÷ 3-digit numbers by 4 to 9','Challenge: × big 2-digit pairs · ÷ 4-digit numbers']},
   shapes:{name:'Shape Forge',host:'kofi',orb:'craters',color:'#7FE9FF',ring:'#F26B1D',blurb:'Name 2-D and 3-D shapes, then measure area and volume.',start:startShapes,
@@ -1261,6 +1266,78 @@ function startPattern(){
 }
 
 /* =================== FUEL DEPOT =================== */
+/* ---------- Fuel Gauge: a view of the concept library (MA.CHG.01 rate of change, MA.CHG.02 accumulation) ----------
+   What is taught, the practice numbers and the mix-up hints all come from shared/concepts/ma/. Felix's level comes from
+   shared/learners/felix.json: dial levels 4 to 5 use his level, 5+ and 6★ the next level up. Change the concept file and this zone follows. */
+let GAUGE=null;
+function gaugeLoad(){return GAUGE?Promise.resolve(GAUGE):Concepts.view('felix',['MA.CHG.01','MA.CHG.02']).then(V=>{GAUGE=V;
+  const base=V.level('MA.CHG.01');ZONES.gauge.peek=LEVEL_LABELS.map((_,i)=>{const lv=gaugeLevel(i);return V.concepts['MA.CHG.01'].levels[lv].ican+' '+V.concepts['MA.CHG.02'].levels[lv].ican;});return V;});}
+function gaugeLevel(i){const V=GAUGE,base=V.level('MA.CHG.01'),up=i>=3?1:0;let lv=Math.min(5,base+up);
+  while(lv>0&&!(V.concepts['MA.CHG.01'].levels[lv]&&V.concepts['MA.CHG.01'].levels[lv].practice))lv--;return String(lv);}
+function gaugeBand(code,i){const V=GAUGE,lv=gaugeLevel(i),bands=V.concepts[code].levels[lv].practice.bands,k=i>=3?i-3:i;return bands[Math.min(k,bands.length-1)];}
+function gaugeMix(code,id){const m=GAUGE.concepts[code].mixups.find(x=>x.id===id);return m?m.hint:'';}
+function startGauge(){
+  const st=$('#stage');st.textContent='';
+  if(!window.Concepts){st.append(el('div',{class:'panel',style:'padding:20px'},'The Fuel Gauge needs the lesson library, which did not load. Check the connection and open the zone again.'));return;}
+  if(!GAUGE){st.append(el('div',{class:'panel',style:'padding:20px'},'Loading the fuel gauge…'));
+    gaugeLoad().then(()=>{if(Z==='gauge'){buildDial();startGauge();}}).catch(()=>{if(Z==='gauge'){st.textContent='';st.append(el('div',{class:'panel',style:'padding:20px'},'The Fuel Gauge could not load its lessons. Check the connection and open the zone again.'));}});return;}
+  const L=level(),RB=gaugeBand('MA.CHG.01',L),AB=gaugeBand('MA.CHG.02',L);
+  const ROUND=6;let n=0,clean=0,Q=null,typed='',tries=0;
+  const prog=el('div',{class:'progress','aria-hidden':'true'});
+  const story=el('div',{class:'story'}),graph=el('div',{class:'gauge-graph'}),entry=el('div',{class:'gauge-entry','aria-live':'polite'});
+  st.append(prog,el('div',{class:'panel',style:'padding:20px;display:flex;flex-direction:column;gap:14px'},story,graph,entry),
+    keypad({onKey:k=>{if(k==='go')return check();typed=editStr(typed,k,5);paint();}}));
+  function svg(q,full){
+    const W=600,H=300,x0=64,y0=40,x1=W-60,y1=H-48,M=q.minutes,top=q.start;
+    const X=m=>x0+(x1-x0)*m/M,Y=v=>y1-(y1-y0)*v/top,f=v=>v.toFixed(1);
+    let g=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Fuel left against minutes. It starts at ${top} liters.">`;
+    for(let m=0;m<=M;m++)g+=`<line x1="${f(X(m))}" y1="${y0}" x2="${f(X(m))}" y2="${y1}" stroke="#24357A" stroke-width="1"/>`;
+    g+=`<line x1="${x0}" y1="${y1}" x2="${x1}" y2="${y1}" stroke="#C3CBEE" stroke-width="2"/><line x1="${x0}" y1="${y0}" x2="${x0}" y2="${y1}" stroke="#C3CBEE" stroke-width="2"/>`;
+    for(let m=0;m<=M;m+=q.tick)g+=`<text x="${f(X(m))}" y="${y1+22}" fill="#C3CBEE" font-size="15" text-anchor="middle">${m}</text>`;
+    g+=`<text x="${(x0+x1)/2}" y="${H-6}" fill="#C3CBEE" font-size="14" text-anchor="middle">minutes of flight</text>`;
+    g+=`<text x="16" y="${(y0+y1)/2}" fill="#C3CBEE" font-size="14" text-anchor="middle" transform="rotate(-90 16 ${(y0+y1)/2})">liters of fuel left</text>`;
+    const shown=full?M:q.showTo,end=q.start-q.rate*M;
+    g+=`<line x1="${f(X(0))}" y1="${f(Y(q.start))}" x2="${f(X(shown))}" y2="${f(Y(q.start-q.rate*shown))}" stroke="#7FE9FF" stroke-width="5" stroke-linecap="round"/>`;
+    if(shown<M)g+=`<line x1="${f(X(shown))}" y1="${f(Y(q.start-q.rate*shown))}" x2="${f(X(M))}" y2="${f(Y(end))}" stroke="#7FE9FF" stroke-width="3" stroke-dasharray="6 8" opacity=".55"/>`;
+    for(let m=0;m<=shown;m+=q.tick){const v=q.start-q.rate*m;g+=`<circle cx="${f(X(m))}" cy="${f(Y(v))}" r="7" fill="#FFD23F" stroke="#05060F" stroke-width="2"/><text x="${f(X(m)+10)}" y="${f(Y(v)-12)}" fill="#FFF6D8" font-size="16" font-weight="700">${withCommas(v)}</text>`;}
+    if(full&&q.kind==='total'){const a=q.start,b=q.start-q.rate*q.after,xx=X(q.after);
+      g+=`<line x1="${f(xx)}" y1="${f(Y(a))}" x2="${f(xx)}" y2="${f(Y(b))}" stroke="#FFD23F" stroke-width="3"/><line x1="${f(X(0))}" y1="${f(Y(a))}" x2="${f(xx)}" y2="${f(Y(a))}" stroke="#FFD23F" stroke-width="2" stroke-dasharray="4 5"/><text x="${f(xx+8)}" y="${f((Y(a)+Y(b))/2)}" fill="#FFD23F" font-size="16" font-weight="700">${withCommas(q.rate*q.after)} burned</text>`;}
+    return g+'</svg>';}
+  let lastRate=0;
+  function makeQ(){const kind=n%2===0?'rate':'total',M=RB.minutes,tick=RB.tick;let rate;do{rate=pick(RB.rates)}while(rate===lastRate&&RB.rates.length>1);lastRate=rate;
+    const need=rate*(M+2),step=need<=100?10:need<=500?50:100,start=Math.ceil(need/step)*step;
+    if(kind==='rate')return {kind,rate,minutes:M,tick,start,showTo:M,ans:rate};
+    const after=pick(AB.after.filter(a=>a<=M&&a>tick))||M;return {kind,rate,minutes:M,tick,start,showTo:tick,after,ans:rate*after};}
+  function paint(){entry.textContent='';entry.append(el('span',{class:'gauge-box'},typed||' '),' liters');}
+  function next(){Q=makeQ();typed='';tries=0;
+    prog.textContent='';for(let i=0;i<ROUND;i++)prog.append(el('i',{class:i<n?'done':i===n?'now':''}));
+    story.textContent='';
+    if(Q.kind==='rate')story.append(`Gauge ${n+1}: the rocket burns fuel at a steady rate. `,el('b',{},'How many liters does it burn each minute?'));
+    else story.append(`Gauge ${n+1}: the gauge shows the first ${Q.tick===1?'minute':Q.tick+' minutes'}, and the rate stays the same. `,el('b',{},`How much fuel will it burn in the first ${Q.after} minutes?`));
+    graph.innerHTML=svg(Q,false);paint();
+    say('hero',n===0?'Each dot shows the fuel left at that minute. Watch how much it drops.':pick(['Next gauge coming up.','New rocket on the pad.','Read the drop, Commander.']));}
+  function check(){if(!Q||!typed)return;const v=Number(typed.replace('−','-'));
+    if(v===Q.ans){SFX.ok();graph.innerHTML=svg(Q,true);
+      say('cheer',Q.kind==='rate'?`Yes: ${withCommas(Q.rate)} liters every minute.`:`Yes: ${withCommas(Q.rate)} liters a minute for ${Q.after} minutes is ${withCommas(Q.ans)} liters.`);
+      if(tries===0)clean++;n++;Q=null;later(()=>{if(n>=ROUND)finish();else{next();}},1900);return;}
+    tries++;SFX.no();anim(entry,'wiggle');typed='';paint();
+    const drop=Q.rate*Q.tick,vals=Array.from({length:Q.minutes+1},(_,m)=>Q.start-Q.rate*m);
+    if(Q.kind==='rate'){
+      if(tries===1){const h=vals.includes(v)?gaugeMix('MA.CHG.01','height-not-steepness'):(Q.tick>1&&v===drop)?gaugeMix('MA.CHG.01','wrong-step'):'';
+        say('enc',h||`From minute 0 to minute ${Q.tick}, the fuel goes from ${withCommas(Q.start)} to ${withCommas(Q.start-drop)}.`);}
+      else if(tries===2)say('hint',`It drops ${withCommas(drop)} liters in ${Q.tick===1?'1 minute':Q.tick+' minutes'}${Q.tick>1?`, so each minute is ${withCommas(drop)} ÷ ${Q.tick}`:''}.`);
+      else{say('hint',`It's ${withCommas(Q.rate)} liters each minute.`);typed=String(Q.ans);paint();later(check,900);}
+    }else{
+      if(tries===1){const h=v===Q.rate||v===drop?gaugeMix('MA.CHG.02','rate-for-total'):(v===Q.rate*(Q.after-1)||v===Q.rate*(Q.after+1))?gaugeMix('MA.CHG.02','off-by-one'):'';
+        say('enc',h||`First find how much it burns in one minute.`);}
+      else if(tries===2)say('hint',`It burns ${withCommas(Q.rate)} liters each minute. That is ${Q.after} lots of ${withCommas(Q.rate)}.`);
+      else{say('hint',`${withCommas(Q.rate)} × ${Q.after} = ${withCommas(Q.ans)}.`);typed=String(Q.ans);paint();later(check,900);}
+    }}
+  function finish(){keyHandler=null;let stars=1;const lines=[`${ROUND} gauges read.`,`${clean} of ${ROUND} right the first time.`];
+    if(clean===ROUND){stars++;lines.push('Sharp eyes: bonus star!');}
+    showWin({title:'Gauges read!',lines,stars,again:startGauge,up:clean===ROUND});}
+  next();
+}
 function startFuel(){
   const L=level();const st=$('#stage');st.textContent='';
   const ROUND=5;let n=0,clean=0;
@@ -3483,7 +3560,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#overlay').hidd
 
 <!-- app-version: start -->
 <!-- Kept in step with BATON.md. To change it, change BATON.md and run tools/sync_versions.py. -->
-<script>window.APP_VERSION={"app": "Orbit Lab", "code": "WGT-109", "version": "v12", "date": "2026-11-20"};</script>
+<script>window.APP_VERSION={"app": "Orbit Lab", "code": "WGT-109", "version": "v13", "date": "2026-12-12"};</script>
 <!-- app-version: end -->
 </body>
 </html>
