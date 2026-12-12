@@ -29,9 +29,9 @@ Code copies Version and Date into each app with `python3 tools/sync_versions.py`
 | Money Lab | `money-lab` | free | v1 | 2026-11-26 |
 | Vroom Garage | `vroom-garage` | free | v2 | 2026-12-12 |
 | Dino World | `dino-world` | free | v5 | 2026-11-07 |
-| Observatory | `everetts-observatory` | Code | v1 | 2026-12-12 |
+| Observatory forward page | `everetts-observatory` | free | v2 | 2026-12-12 |
 | Vehicle Lot | `vehicle-lot` | free | v1 | 2026-11-21 |
-| Letter Lookout | `alphabet-zoo` | Code | v3 | 2026-12-12 |
+| Letter Lookout | `alphabet-zoo` | free | v4 | 2026-12-12 |
 | Launchers | `launcher` | free | v4 | 2026-12-08 |
 | Matter and Motion | `matter-and-motion` | free | v8 | 2026-12-10 |
 | Shared engine | `shared/engine` | free | v5 | 2026-12-08 |

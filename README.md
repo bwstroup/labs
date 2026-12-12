@@ -47,15 +47,13 @@ Open it at https://bwstroup.github.io/labs/vroom-garage/
 
 # Everett's Letter Lookout
 
-Everett's letters app (called Alphabet Zoo until December 12, 2026; the folder keeps that name so home-screen icons still work), with Keeper Lucy, a human zookeeper. Real animal photos for every letter A to Z (Alligator to Zebra) and a recorded Kokoro voice (Heart) that says each letter's name and sound: "B. B says buh. B is for bear!" Six games: Letter Book (26 stickers), First Letter, Find It, Trace It, Name Builder and Count, each with three levels. Photo credits and a press-and-hold reset are under Grown-ups.
+Everett's letters app (called Alphabet Zoo until December 12, 2026; the folder keeps that name so home-screen icons still work), with Keeper Lucy, a human zookeeper, and a recorded Kokoro voice (Heart) that says each letter's name and sound: "B. B says buh. B is for bear!" Two wings, switched on the home screen. Animals: real animal photos for every letter A to Z and five games (Letter Book with 26 stickers, First Letter, Find It, Trace It, Name Builder). Sky (from Everett's Observatory, December 2026): Sky Spotter, The Sun's Family (with a guided trip from the Sun outward), Star Pictures (14 constellations, Match the Stars, Connect the Stars), First Letter, Spell It and a sky Letter Book. Letters Everett misses come back first on later days, and the Grown-ups screen lists them. Photo credits and a press-and-hold reset are under Grown-ups.
 
 Open it at https://bwstroup.github.io/labs/alphabet-zoo/
 
-# Everett's Observatory
+# Everett's Observatory (archived)
 
-Everett's space app on Moonberry Hill with Juniper Bear, Pip the Field Mouse and Mo the Moth: 31 realistic space pictures (the Sun's family plus stars, comets, nebulae, galaxies, eclipses and more), with Spot It, First Letter, Spell It, Line Them Up, Count, Draw It and a Letter Book.
-
-Open it at https://bwstroup.github.io/labs/everetts-observatory/
+Folded into Letter Lookout's Sky wing on December 12, 2026. Its old address forwards there. The original app is kept at https://bwstroup.github.io/labs/archive/everetts-observatory/
 
 # Gizmo Lab
 
