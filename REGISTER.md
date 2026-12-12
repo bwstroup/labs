@@ -38,9 +38,9 @@ The Systems Binder (SOP-012) holds the full register, including apps that are no
 
 | Concept | Title | Levels written | Shown in |
 |---|---|---|---|
-| MA.CHG.01 | Rate of change | 0, 1, 2, 3, 4, 5 | WGT-109 Orbit Lab · Fuel Gauge (level 2, 3)<br>WGT-128 Matter and Motion · M2 · The derivative as slope (m2-derivative) (level 5) |
-| MA.CHG.02 | Accumulation | 0, 1, 2, 3, 4, 5 | WGT-103 Vroom Garage · How Many? · One More (level 0)<br>WGT-109 Orbit Lab · Fuel Gauge (level 2, 3)<br>WGT-128 Matter and Motion · M2 · The integral (m2-integral) (level 5) |
-| MA.NUM.01 | Counting | 0, 1, 2, 3, 4, 5 | WGT-103 Vroom Garage · How Many? (level 0) |
+| MA.CHG.01 | Rate of change | 0, 1, 2, 3, 4, 5 | WGT-109 Orbit Lab · Fuel Gauge (level 2, 3, featured)<br>WGT-128 Matter and Motion · M2 · The derivative as slope (m2-derivative) (level 5, featured) |
+| MA.CHG.02 | Accumulation | 0, 1, 2, 3, 4, 5 | WGT-103 Vroom Garage · How Many? · One More (level 0, featured)<br>WGT-109 Orbit Lab · Fuel Gauge (level 2, 3, featured)<br>WGT-128 Matter and Motion · M2 · The integral (m2-integral) (level 5, featured) |
+| MA.NUM.01 | Counting | 0, 1, 2, 3, 4, 5 | WGT-103 Vroom Garage · How Many? (level 0, featured) |
 
 ## Learners
 

@@ -4,7 +4,9 @@ Run: python3 tools/build_register.py   (tools/sync_versions.py runs it too)
 Sources: BATON.md (code, version, date), each app's view.json (learners, domains, concepts),
 shared/concepts/<domain>/<code>.json (the concept library) and shared/learners/<id>.json.
 Fails (exit 1) if a code is malformed, reused, or differs between BATON.md and view.json,
-or if a view names a concept, level or learner that does not exist."""
+or if a view names a concept, level or learner that does not exist,
+or if a concept is featured in more than one app at the same level (SOP-012: a skill may appear in many apps,
+but each concept is the featured concept of one app per level; elsewhere its role is "uses")."""
 import json, pathlib, re, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from baton import read_baton  # noqa: E402
@@ -35,7 +37,7 @@ for lid, l in learners.items():
     for d, v in l.get("levels", {}).items():
         if d not in DOMAINS or v not in range(6): fails.append(f"learners/{lid}.json: bad level {d}={v}")
 
-rows, used = [], {}
+rows, used, featured = [], {}, {}
 for folder, b in baton.items():
     vp = ROOT / folder / "view.json"
     if not b["code"].startswith("WGT-"):
@@ -54,8 +56,14 @@ for folder, b in baton.items():
     for u in v.get("concepts", []):
         c = concepts.get(u["code"])
         if not c: fails.append(f"{folder}: concept {u['code']} is not in the library"); continue
+        if u.get("role") not in ("featured", "uses"): fails.append(f"{folder}: {u['code']} needs role featured or uses")
         for lv in u["levels"]:
             if str(lv) not in c["levels"]: fails.append(f"{folder}: {u['code']} has no level {lv}")
+            if u.get("role") == "featured":
+                k = (u["code"], lv)
+                if k in featured and featured[k] != v["code"]:
+                    fails.append(f"{u['code']} level {lv} is featured in both {featured[k]} and {v['code']}; feature it in one, use it in the other")
+                featured[k] = v["code"]
     rows.append((v, folder, b))
 
 if fails:
@@ -71,7 +79,7 @@ for v, folder, b in rows:
     out.append(f"| {v['code']} | {v['name']} | `{folder}` | {', '.join(x.title() for x in v['learners'])} | {', '.join(v['domains'])} | {b['version']} · {b['date']} | {st} |")
 out += ["", "## Concept library", "", "| Concept | Title | Levels written | Shown in |", "|---|---|---|---|"]
 for code, c in sorted(concepts.items()):
-    shown = [f"{v['code']} {v['name']} · {u['where']} (level {', '.join(map(str, u['levels']))})"
+    shown = [f"{v['code']} {v['name']} · {u['where']} (level {', '.join(map(str, u['levels']))}, {u['role']})"
              for v, _, _ in rows for u in v.get("concepts", []) if u["code"] == code]
     out.append(f"| {code} | {c['title']} | {', '.join(sorted(c['levels']))} | {'<br>'.join(shown) or '—'} |")
 out += ["", "## Learners", "", "| Learner | Levels set |", "|---|---|"]

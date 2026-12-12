@@ -18,14 +18,16 @@
       "where": "M2 · The derivative as slope (m2-derivative)",
       "levels": [
         5
-      ]
+      ],
+      "role": "featured"
     },
     {
       "code": "MA.CHG.02",
       "where": "M2 · The integral (m2-integral)",
       "levels": [
         5
-      ]
+      ],
+      "role": "featured"
     }
   ]
 }

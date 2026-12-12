@@ -19,7 +19,8 @@
       "levels": [
         2,
         3
-      ]
+      ],
+      "role": "featured"
     },
     {
       "code": "MA.CHG.02",
@@ -27,7 +28,8 @@
       "levels": [
         2,
         3
-      ]
+      ],
+      "role": "featured"
     }
   ]
 }

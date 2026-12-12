@@ -19,14 +19,16 @@
       "where": "How Many?",
       "levels": [
         0
-      ]
+      ],
+      "role": "featured"
     },
     {
       "code": "MA.CHG.02",
       "where": "How Many? · One More",
       "levels": [
         0
-      ]
+      ],
+      "role": "featured"
     }
   ]
 }
