@@ -1,6 +1,6 @@
 {
   "code": "WGT-105",
-  "name": "Vehicle Lot",
+  "name": "Vehicle Lot forward page",
   "world": "Vehicle Lot",
   "learners": [
     "everett"
@@ -10,7 +10,7 @@
     "LK"
   ],
   "engine": null,
-  "status": "Active",
-  "mergedInto": null,
+  "status": "Merged",
+  "mergedInto": "WGT-103",
   "concepts": []
 }

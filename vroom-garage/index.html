@@ -382,6 +382,75 @@ body.gentle .screen,body.gentle .screen.on{transition-duration:.5s}
 .switch::after{content:"";position:absolute;top:4px;left:4px;width:32px;height:32px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:left .15s}
 .switch[aria-checked="true"]{background:var(--green)}.switch[aria-checked="true"]::after{left:34px}
 .gnote{margin:0;color:var(--muted);font-size:14px;line-height:1.45}
+
+/* ===== Phase 3 (Dec 2026): The Lot (from Vehicle Lot) and Where Is It? ===== */
+.tiles{grid-template-columns:repeat(4,minmax(0,1fr))} /* 9 tiles: Rescue, The Lot and Where Is It? span two, no holes */
+@media (max-aspect-ratio:1/1){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.coinchip svg{width:30px;height:30px}
+.coin{display:inline-block;width:1em;height:1em;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe58a,#ffc21a 55%,#d99a00);box-shadow:inset 0 0 0 .08em #c98a00}
+.lotbody{flex:1;min-height:0;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:14px}
+.mylot{position:relative;border-radius:24px;box-shadow:var(--shadow);display:flex;align-items:flex-end;gap:0;padding:12px 14px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.mylot .stall{flex:0 0 clamp(170px,24vw,260px);height:100%;min-height:120px;position:relative;border-left:4px solid rgba(243,241,233,.8);display:grid;place-items:end center}
+.mylot .stall:last-child{border-right:4px solid rgba(243,241,233,.8)}
+.mylot .stall img{width:94%;height:60%;margin-bottom:14%;object-fit:contain;filter:drop-shadow(0 8px 8px rgba(0,0,0,.35))}
+.mylot .stall .paint{position:absolute;bottom:4px;left:10px;font-size:30px}
+.mylot .empty{color:var(--paint);font-size:20px;font-weight:600;opacity:.8;margin:auto;text-align:center;padding:20px}
+.jobs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vmin,20px);height:clamp(150px,26vh,230px)}
+.job{border-radius:24px;background:var(--panel);box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-weight:700;font-size:20px;color:var(--muted);overflow:hidden;position:relative}
+.job .jart{flex:1;width:100%;min-height:0;display:grid;place-items:center;position:relative}
+.job .jart img{position:absolute;left:6%;top:6%;width:88%;height:90%;object-fit:contain}
+.job .jbadge{position:absolute;right:8px;top:8px;width:58px;height:58px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;box-shadow:var(--shadow)}
+.job .jbadge svg{width:34px;height:34px}
+.job .lab2{padding:4px 0 10px;display:flex;gap:8px;align-items:center}
+.job .lab2 svg{width:24px;height:24px;color:var(--ink)}
+.wscene2{flex:1;min-height:0;border-radius:24px;box-shadow:var(--shadow);position:relative;overflow:hidden;display:grid;place-items:center;background:linear-gradient(#cdeaf0 0 55%,#9aa6ae 55%)}
+.wveh{position:relative;width:min(78%,720px);aspect-ratio:4/3;touch-action:none}
+.wveh>img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 14px 12px rgba(0,0,0,.25));pointer-events:none}
+.mud{position:absolute;width:15%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:46% 54% 50% 50%;background:radial-gradient(circle at 40% 35%,#9a6d3e,#7a5129 70%);box-shadow:18px -10px 0 -6px #7a5129,-16px 12px 0 -8px #86592e;transition:opacity .2s;pointer-events:none}
+.bub{position:absolute;width:26px;height:26px;border-radius:50%;border:3px solid #8fd3ff;background:rgba(255,255,255,.7);pointer-events:none;animation:bubup .7s ease-out forwards}
+@keyframes bubup{to{transform:translateY(-60px);opacity:0}}
+.tray{display:flex;justify-content:center;gap:12px;min-height:76px;align-items:center}
+.tray i{width:64px;height:64px;border-radius:50%;border:4px dashed rgba(21,32,42,.25);display:block}
+.tray i.on{border:0;background:radial-gradient(circle at 35% 30%,#ffe58a,#ffc21a 55%,#d99a00);box-shadow:inset 0 0 0 5px #c98a00,0 4px 8px rgba(0,0,0,.2)}
+.fuelrow{display:flex;align-items:center;justify-content:center;gap:clamp(14px,4vw,50px);width:100%;padding:0 20px}
+.fuelrow .fv{width:min(46%,460px);aspect-ratio:4/3;object-fit:contain;filter:drop-shadow(0 12px 10px rgba(0,0,0,.25))}
+.gauge{display:flex;flex-direction:column-reverse;gap:8px;padding:12px;border-radius:20px;background:#15202a}
+.gauge i{width:84px;height:34px;border-radius:8px;background:#38434e;display:block;transition:background .3s}
+.gauge i.on{background:var(--green)}
+.pump{width:clamp(130px,18vw,190px);aspect-ratio:3/4;border-radius:26px 26px 14px 14px;background:linear-gradient(#ff7a3d,#ff5a1f);box-shadow:0 8px 0 #c43f0e,var(--shadow);color:#fff;display:grid;place-items:center;font-weight:800;font-size:22px}
+.pump svg{width:70%;height:auto}
+.pump:active{transform:translateY(5px);box-shadow:0 3px 0 #c43f0e,var(--shadow)}
+.shopgrid{flex:1;min-height:0;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px;padding:4px;align-content:start}
+.scard{position:relative;border-radius:20px;background:var(--panel);box-shadow:var(--shadow);padding:8px 8px 12px;display:grid;justify-items:center;gap:4px}
+.scard img{width:100%;aspect-ratio:4/3;object-fit:contain}
+.scard .price{display:flex;align-items:center;gap:6px;font-family:var(--num);font-weight:800;font-size:30px}
+.scard.own{opacity:.45}
+.buyov .wcard{padding:18px;gap:12px}
+.buyov .wimg{height:clamp(140px,24vmin,220px)}
+.pile{width:110px;height:110px;border-radius:50%;background:var(--panel);box-shadow:var(--shadow);display:grid;place-items:center;font-family:var(--num);font-weight:800;font-size:40px;gap:0}
+.pile .coin{font-size:54px}
+.pile.empty{opacity:.4}
+.wherescene{flex:1;min-height:0;border-radius:24px;box-shadow:var(--shadow);position:relative;overflow:hidden;background:linear-gradient(#cfe9fb 0 62%,#3a4047 62%)}
+.wsign{position:absolute;left:50%;top:12px;transform:translateX(-50%);background:var(--panel);border-radius:18px;box-shadow:var(--shadow);padding:8px 18px;display:flex;align-items:center;gap:10px;font-weight:800;font-size:26px;z-index:3;white-space:nowrap}
+.wsign svg{width:40px;height:40px}
+.wv{position:absolute;padding:0;display:grid;place-items:end center;border-radius:18px;transition:box-shadow .3s}
+.wv img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 10px 8px rgba(0,0,0,.3));pointer-events:none}
+.wv.right{box-shadow:0 0 0 6px var(--green)}
+.wv.dim{opacity:.35;transition:opacity .3s}
+.deck{position:absolute;left:8%;right:8%;top:44%;height:16px;border-radius:6px;background:#6b7680;box-shadow:0 6px 0 #4b545c}
+.deck::before,.deck::after{content:"";position:absolute;top:16px;width:22px;height:calc(18vh + 20px);background:#7b8690}
+.deck::before{left:6%}.deck::after{right:6%}
+/* Rescue polish: a ground shadow under each vehicle, a softer water stream and a quiet fade between scenes */
+.fveh{filter:drop-shadow(0 14px 10px rgba(0,0,0,.28))}
+.stream{animation-duration:.55s}
+body.gentle .stream{animation-duration:.9s}
+.fscene>svg{animation:fsin .32s ease-out}
+@keyframes fsin{from{opacity:0}to{opacity:1}}
+.fscene::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,0) 38%),radial-gradient(130% 95% at 50% 42%,transparent 62%,rgba(21,32,42,.14))}
+.ping{stroke-width:7;stroke-opacity:.8;animation:ping 2.2s ease-out 4}  /* the help ring pulses four times, then rests */
+.dbtn.sel{transform:translateY(-4px)}
+@media (max-aspect-ratio:1/1){.jobs{height:clamp(150px,20vh,220px)}.wsign{font-size:22px}}
+@media (prefers-reduced-motion:reduce){.bub{display:none}.fscene>svg{animation:none}}
 </style>
 <div id="app">
 <section id="loading" class="screen on">
@@ -477,6 +546,34 @@ body.gentle .screen,body.gentle .screen.on{transition-duration:.5s}
   </div>
 </section>
 
+<section id="lot" class="screen">
+  <div class="bar"><button class="icon-btn press" data-go="home" data-ic="home" aria-label="Home"></button><div class="title"><span data-ic="lot"></span>The Lot</div><div class="grow"></div><div class="chip coinchip" aria-label="Coins"><span data-ic="coin"></span><span class="coinN">0</span></div></div>
+  <div class="lotbody"><div class="mylot asph" id="myLot"></div><div class="jobs" id="jobs"></div></div>
+</section>
+
+<section id="wash" class="screen">
+  <div class="bar"><button class="icon-btn press" data-go="lot" data-ic="back" aria-label="Back to the Lot"></button><div class="title"><span data-ic="wash"></span>Wash</div><div class="grow"></div><div class="chip coinchip" aria-label="Coins"><span data-ic="coin"></span><span class="coinN">0</span></div></div>
+  <div class="wscene2"><div class="wveh" id="waVeh"></div></div>
+  <div class="tray" id="waTray"></div>
+</section>
+
+<section id="fuel" class="screen">
+  <div class="bar"><button class="icon-btn press" data-go="lot" data-ic="back" aria-label="Back to the Lot"></button><div class="title"><span data-ic="fuel"></span>Fill Up</div><div class="grow"></div><div class="chip coinchip" aria-label="Coins"><span data-ic="coin"></span><span class="coinN">0</span></div></div>
+  <div class="wscene2"><div class="fuelrow"><img class="fv" id="fuVeh" alt="" draggable="false"><div class="gauge" id="fuGauge" aria-label="Fuel gauge"></div><button class="pump" id="fuPump" aria-label="Pump fuel"><span data-ic="fuel"></span></button></div></div>
+  <div class="tray" id="fuTray"></div>
+</section>
+
+<section id="shop" class="screen">
+  <div class="bar"><button class="icon-btn press" data-go="lot" data-ic="back" aria-label="Back to the Lot"></button><div class="title"><span data-ic="shop"></span>Shop</div><div class="grow"></div><div class="chip coinchip" aria-label="Coins"><span data-ic="coin"></span><span class="coinN">0</span></div></div>
+  <div class="shopgrid" id="shopGrid"></div>
+</section>
+
+<section id="where" class="screen">
+  <div class="bar"><button class="icon-btn press" data-go="home" data-ic="home" aria-label="Home"></button><div class="title"><span data-ic="where"></span>Where Is It?</div><div class="grow"></div>
+    <div class="seg" id="whLevels"><button data-l="0" aria-label="Bigger and smaller"><span data-ic="big"></span></button><button data-l="1" aria-label="Above and below"><span data-ic="up"></span></button><button data-l="2" aria-label="Left and right"><span data-ic="right"></span></button><button data-l="3" aria-label="All of them">All</button></div><div class="starrow" id="whStars"></div></div>
+  <div class="wherescene" id="whScene"></div>
+</section>
+
 <section id="puzzle" class="screen">
   <div class="bar"><button class="icon-btn press" id="pzHome" data-ic="home" aria-label="Home"></button><div class="title"><span data-ic="puzzle"></span>Puzzle</div><div class="grow"></div>
     <div class="seg" id="pzSizes"><button data-s="9">9</button><button data-s="16">16</button><button data-s="25">25</button></div></div>
@@ -490,6 +587,9 @@ body.gentle .screen,body.gentle .screen.on{transition-duration:.5s}
   <button class="go-btn press" id="wGo" data-ic="next" aria-label="Keep going"></button></div></div>
 
 <div class="overlay" id="book"><div class="panel2"><div class="p2head"><span data-ic="book"></span><b>Letter Book</b><span class="grow"></span><button class="icon-btn press" id="bookClose" data-ic="check" aria-label="Close"></button></div><div class="bkgrid" id="bookGrid"></div></div></div>
+<div class="overlay buyov" id="buy"><div class="wcard"><img class="wimg" id="byImg" alt=""><div class="tray" id="byTray"></div>
+  <div style="display:flex;gap:18px;align-items:center"><button class="pile press" id="byPile" aria-label="Your coins: tap to pay one"></button><button class="icon-btn press" id="byClose" data-ic="back" aria-label="Not now"></button></div>
+  <div id="byEarn" style="display:flex;gap:14px" hidden><button class="chip press" data-job="wash" aria-label="Wash to earn coins"><span data-ic="wash"></span>Wash</button><button class="chip press" data-job="fuel" aria-label="Fill up to earn coins"><span data-ic="fuel"></span>Fill Up</button></div></div></div>
 <div class="overlay" id="grown"><div class="panel2 gpanel"><div class="p2head"><span data-ic="gear"></span><b>Grown-ups</b><span class="grow"></span><button class="icon-btn press" id="gClose" data-ic="check" aria-label="Done"></button></div>
   <div class="grow-row"><div><b>Sound</b><small>Vehicle sounds and chimes</small></div><button class="switch" role="switch" id="gSound" aria-label="Sound"></button></div>
   <div class="grow-row"><div><b>Spoken instructions</b><small>A voice says what to do when each game starts. The speech button repeats it.</small></div><button class="switch" role="switch" id="gVoice" aria-label="Spoken instructions"></button></div>
@@ -1767,12 +1867,12 @@ async function say(k,force){if(!k||(!VOX.on&&!force))return;hush();const my=VOX.
   const s=AU.c.createBufferSource(),g=AU.c.createGain();g.gain.value=1.6;s.buffer=b;s.connect(g);g.connect(AU.c.destination);s.start();VOX.src=s;s.onended=()=>{if(VOX.src===s)VOX.src=null}}
 /* which line fits the screen right now */
 function sayKey(id){return ({garage:'garage',show:'show',match:'match_'+MA.mode,park:'park',count:'count',order:'order',rescue:'rescue',
-  call:K.phase==='dispatch'?'call_pick':'call_work',fire:FR.phase==='dispatch'?'fire_pick':'fire_work',puzzle:PZ.on?'puzzle':'puzzle_pick'})[id]}
+  call:K.phase==='dispatch'?'call_pick':'call_work',fire:FR.phase==='dispatch'?'fire_pick':'fire_work',puzzle:PZ.on?'puzzle':'puzzle_pick',lot:'lot',wash:'wash',fuel:'fuel',shop:'shop',where:'w_'+WH.word})[id]}
 
 /* ---------- navigation ---------- */
 let cur='loading';
 const starters={home:startHome,rescue:startRescue,call:startCall,garage:startGarage,match:startMatch,park:startPark,count:startCount,order:startOrder,puzzle:startPuzzle,fire:()=>startFire(),letters:()=>startLetters()};
-const SAYS_ITSELF=['call','fire']; // these say their line each round, from kRound and fireRound
+const SAYS_ITSELF=['call','fire','where']; // these say their line each round, from kRound and fireRound
 function nextArrow(next){const b=document.getElementById('nextBtn');b.hidden=false;b.onclick=()=>{sfx('tap');b.hidden=true;b.onclick=null;next()}}
 function go(id,arg){{const nb=document.getElementById('nextBtn');if(nb){nb.hidden=true;nb.onclick=null}}if(cur==='show'&&id!=='show')stopShow();$$('.screen').forEach(s=>s.classList.toggle('on',s.id===id));cur=id;hush();if(starters[id])starters[id](arg);if(!SAYS_ITSELF.includes(id))say(sayKey(id))}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){sfx('tap');go(b.dataset.go)}});
@@ -1804,11 +1904,11 @@ async function boot(){
     THUMB[v.n]=u||'';if(u)$('#ldImg').src=u;$('#ldN').textContent=i+1;roads[i].classList.add('on');if(!c)await wait(10)}
   if(dirty&&fontOK)IDB.put(CACHE,out).catch(()=>{});
   setTimeout(()=>{VEH.forEach(v=>{if(!THUMB[v.n])repair(v.n)})},800);
-  await wait(350);go('home')}
+  await wait(350);go(new URLSearchParams(location.search).get('go')==='lot'?'lot':'home')} // the old Vehicle Lot address forwards here with ?go=lot
 
 /* ---------- say-it-again button on each game screen ---------- */
 IC.say=sv('<path d="M4 5h16v11H9l-4 4v-4H4z"/><path d="M8.5 9.5h7M8.5 12.5h4.5"/>');
-['garage','match','park','count','order','rescue','call','fire','puzzle'].forEach(id=>{const t=document.querySelector('#'+id+' .bar .title');if(t)t.insertAdjacentHTML('afterend','<button class="icon-btn press sayb" data-ic="say" aria-label="Say it again"></button>')});
+['garage','match','park','count','order','rescue','call','fire','puzzle','lot','wash','fuel','shop','where'].forEach(id=>{const t=document.querySelector('#'+id+' .bar .title');if(t)t.insertAdjacentHTML('afterend','<button class="icon-btn press sayb" data-ic="say" aria-label="Say it again"></button>')});
 document.querySelector('#show .plate').insertAdjacentHTML('afterend','<button class="icon-btn press sayb" data-ic="say" aria-label="Say it again" style="pointer-events:auto"></button>');
 document.addEventListener('click',e=>{if(e.target.closest('.sayb'))say(sayKey(cur),true)});
 
@@ -1820,7 +1920,11 @@ const TILES=[
  {id:'count',ic:'count',lab:'How Many?',art:()=>`<div class="art" style="background:linear-gradient(160deg,#ff7a3d,#ff5a1f)">${[0,1,2].map(i=>img(16,'t-img')).join('')}<span style="position:absolute;right:7%;bottom:9%;width:min(13vmin,96px);height:min(13vmin,96px);border-radius:22px;background:#fff;display:grid;place-items:center;font-family:var(--num);font-weight:800;font-size:min(10vmin,76px);box-shadow:0 6px 14px rgba(0,0,0,.2)">3</span></div>`,fix:a=>{a.querySelectorAll('img').forEach((i,k)=>Object.assign(i.style,{left:(4+k*20)+'%',top:(8+k*18)+'%',width:'44%',height:'46%'}))}},
  {id:'order',ic:'order',lab:'In Order',art:()=>`<div class="art asph"><div style="position:absolute;left:0;top:0;bottom:0;width:7%;background:repeating-conic-gradient(#fff 0 25%,#111 0 50%) 0 0/16px 16px"></div>${[[17,'1'],[18,'2'],[16,'3']].map(([n,t],k)=>`<div style="position:absolute;left:${11+k*30}%;top:14%;width:28%;display:flex;flex-direction:column;align-items:center;gap:4px"><span class="tag" style="font-size:min(6vmin,44px);padding:1px 10px 0">${t}</span>${img(n,'')}</div>`).join('')}</div>`},
  {id:'rescue',ic:'siren',lab:'Rescue',wide:1,art:()=>`<div class="art" style="background:linear-gradient(120deg,#d7261e 0 50%,#2f6fe4 50%)">${img(3,'t-img')}${img(1,'t-img')}${img(4,'t-img')}</div>`,fix:a=>{const [f,p,m]=a.querySelectorAll('img');Object.assign(f.style,{left:'0%',top:'4%',width:'58%',height:'60%'});Object.assign(p.style,{left:'44%',top:'8%',width:'54%',height:'54%'});Object.assign(m.style,{left:'20%',top:'40%',width:'60%',height:'60%'})}},
- {id:'puzzle',ic:'puzzle',lab:'Puzzle',art:()=>`<div class="art" style="background:linear-gradient(160deg,#25b06d,#168a52)"><div class="pzt" style="position:absolute;left:10%;top:10%;width:80%;height:80%;border-radius:12px;background:linear-gradient(#fff,#e3e7ea);box-shadow:0 8px 18px rgba(0,0,0,.2);overflow:hidden">${img(10,'')}<div style="position:absolute;inset:0;background:linear-gradient(90deg,transparent 32.8%,rgba(21,32,42,.25) 33%,transparent 33.4%,transparent 66.4%,rgba(21,32,42,.25) 66.6%,transparent 67%),linear-gradient(transparent 49.6%,rgba(21,32,42,.25) 50%,transparent 50.4%)"></div></div></div>`}
+ {id:'puzzle',ic:'puzzle',lab:'Puzzle',art:()=>`<div class="art" style="background:linear-gradient(160deg,#25b06d,#168a52)"><div class="pzt" style="position:absolute;left:10%;top:10%;width:80%;height:80%;border-radius:12px;background:linear-gradient(#fff,#e3e7ea);box-shadow:0 8px 18px rgba(0,0,0,.2);overflow:hidden">${img(10,'')}<div style="position:absolute;inset:0;background:linear-gradient(90deg,transparent 32.8%,rgba(21,32,42,.25) 33%,transparent 33.4%,transparent 66.4%,rgba(21,32,42,.25) 66.6%,transparent 67%),linear-gradient(transparent 49.6%,rgba(21,32,42,.25) 50%,transparent 50.4%)"></div></div></div>`},
+ {id:'lot',ic:'lot',lab:'The Lot',wide:1,art:()=>`<div class="art asph">${[12,24,9].map(n=>img(n,'t-img')).join('')}<span class="coin" style="position:absolute;right:5%;top:8%;font-size:min(11vmin,84px)"></span></div>`,
+  fix:a=>{a.querySelectorAll('img').forEach((im,k)=>Object.assign(im.style,{left:(2+k*31)+'%',top:'22%',width:'36%',height:'62%'}))}},
+ {id:'where',ic:'where',lab:'Where Is It?',wide:1,art:()=>`<div class="art" style="background:linear-gradient(#bfe3f7 0 62%,#3a4047 62%)">${img(17,'t-img')}${img(17,'t-img')}</div>`,
+  fix:a=>{const [b,s]=a.querySelectorAll('img');Object.assign(b.style,{left:'6%',top:'10%',width:'52%',height:'78%'});Object.assign(s.style,{left:'64%',top:'44%',width:'28%',height:'42%'})}}
 ];
 function buildHome(){$('#tiles').innerHTML=TILES.map(t=>`<button class="tile press${t.wide?' wide':''}" data-go="${t.id}" aria-label="${t.lab}">${t.art()}<span class="lab"><span data-ic="${t.ic}"></span>${t.lab}</span></button>`).join('');
   TILES.forEach((t,i)=>{const a=$('#tiles').children[i].querySelector('.art');if(t.fix)t.fix(a);a.querySelectorAll('img:not(.t-img)').forEach(im=>Object.assign(im.style,{width:'100%',height:'auto',objectFit:'contain'}))});
@@ -2479,9 +2583,11 @@ $('#bookBtn').addEventListener('click',()=>{sfx('tap');openBook()});$('#bookClos
 /* ---------- grown-ups ---------- */
 const LVKEYS=['vg.mmode','vg.msize','vg.prange','vg.clevel','vg.orange4','vg.flames','vg.fmis','vg.lmode','vg.lsp','vg.lab','vg.lfl','vg.pzsize'];
 function grownRows(){const st=S.stars,bk=Object.keys(BOOK).length;
-  $('#gRows').innerHTML=[['stars','Stars',`${st} earned`],['levels','Game levels','Levels and modes chosen in each game'],['pics','Vehicle pictures','Rebuilt the next time the app opens'],['all','Everything above','Start fresh on this iPad']]
+  $('#gRows').innerHTML=[['stars','Stars',`${st} earned`],['levels','Game levels','Levels and modes chosen in each game'],['lot','The Lot',`${LOT.coins} coins, ${LOT.owned.length} vehicles bought`],['wmiss','Where Is It? words to practise',Object.keys(WH.miss).length?Object.keys(WH.miss).map(w=>WLAB[w][0].toLowerCase()).join(', ')+' (they come back first on later days)':'None waiting'],['pics','Vehicle pictures','Rebuilt the next time the app opens'],['all','Everything above','Start fresh on this iPad']]
    .map(([k,t,d])=>`<div class="grow-row"><div><b>${t}</b><small>${d}</small></div><button class="hold" data-k="${k}"><i></i><span>Hold to reset</span></button></div>`).join('')}
 function resetArea(k){const all=k==='all';
+  if(all||k==='lot'){LOT.coins=0;LOT.owned=[];saveLot()}
+  if(all||k==='wmiss'){WH.miss={};store.set('vg.wmiss',{})}
   if(all||k==='stars'){S.stars=0;store.set('vg.stars',0);$('#starN').textContent=0}
   if(all||k==='book'){BOOK={};store.set('vg.lbook',BOOK)}
   if(all||k==='levels'){LVKEYS.forEach(x=>{try{localStorage.removeItem(x)}catch(e){}})}
@@ -2499,7 +2605,109 @@ $('#gSound').addEventListener('click',()=>{S.sound=!S.sound;store.set('vg.sound'
 
 /* ---------- go ---------- */
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stopShow();else if(cur==='show'&&!SH.raf){SH.last=performance.now();SH.raf=requestAnimationFrame(frame)}});
-window.__vg={go,THUMB,S,VOX,K,FR,sayKey,cur:()=>cur,fireNext:()=>{FR.m++;fireRound()}};
+
+/* ===== Phase 3 (Dec 2026): The Lot (washing and fuel jobs earn coins, the shop spends them) and Where Is It? (size and position words) ===== */
+IC.coin='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#ffc21a" stroke="#c98a00" stroke-width="2"/><circle cx="12" cy="12" r="5.5" fill="none" stroke="#c98a00" stroke-width="1.6"/></svg>';
+IC.lot=sv('<path d="M3 19V9l9-5 9 5v10"/><path d="M7 19v-5h10v5"/><circle cx="9" cy="17" r=".6"/><circle cx="15" cy="17" r=".6"/>');
+IC.wash=sv('<path d="M7 12h10a3 3 0 0 1 0 6H7a3 3 0 0 1 0-6z"/><circle cx="8" cy="6" r="2"/><circle cx="14" cy="4.5" r="1.5"/><circle cx="17.5" cy="8" r="1.2"/>');
+IC.fuel=sv('<path d="M5 20V5a1 1 0 0 1 1-1h7a1 1 0 0 1 1 1v15"/><path d="M4 20h11"/><path d="M7 8h5"/><path d="M14 9h2a2 2 0 0 1 2 2v5a1.5 1.5 0 0 0 3 0V8l-3-3"/>');
+IC.shop=sv('<path d="M4 9h16l-1.5 10h-13z"/><path d="M8 9V7a4 4 0 0 1 8 0v2"/>');
+IC.where=sv('<path d="M12 3v18M3 12h18"/><path d="M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3"/>');
+IC.big=sv('<rect x="2" y="7" width="12" height="12" rx="2"/><rect x="16" y="13" width="6" height="6" rx="1"/>');
+IC.up=sv('<path d="M12 20V5M6 11l6-6 6 6"/>');IC.down=sv('<path d="M12 4v15M6 13l6 6 6-6"/>');
+IC.left=sv('<path d="M20 12H5M11 6l-6 6 6 6"/>');IC.right=sv('<path d="M4 12h15M13 6l6 6-6 6"/>');
+SFX.coin=t=>{osc('triangle',1568,t,.002,.04,.18,.12);osc('triangle',2093,t+.07,.002,.05,.25,.1)};
+
+/* coins and the vehicles bought; coins carry over once from the old Vehicle Lot on this iPad */
+const LOT={coins:store.get('vg.coins',null),owned:store.get('vg.owned',[]),busy:false};
+if(LOT.coins==null){let c=0;try{const o=JSON.parse(localStorage.getItem('lot.v1')||'{}');c=Math.max(0,Math.min(40,o.coins|0))}catch(e){}LOT.coins=c;store.set('vg.coins',c)}
+const price=n=>2+((n*7)%5);
+const JOBV=()=>VEH.filter(v=>v.n<=24||(v.n>=41&&v.n<=48)||(v.n>=70&&v.n<=79));                       // 2 to 6 coins
+const saveLot=()=>{store.set('vg.coins',LOT.coins);store.set('vg.owned',LOT.owned)};
+function coinChip(){$$('.coinN').forEach(e=>e.textContent=LOT.coins)}
+const sayN=k=>say('n'+Math.min(10,k),true);
+const rect=el=>el.getBoundingClientRect();
+function coinTo(fromEl,toEl,dur=520){const f=rect(fromEl),t=rect(toEl),d=document.createElement('i');d.className='coin';
+  Object.assign(d.style,{position:'fixed',zIndex:45,left:f.left+f.width/2-24+'px',top:f.top+f.height/2-24+'px',fontSize:'48px',pointerEvents:'none',transition:`transform ${reduce?60:dur}ms cubic-bezier(.2,.8,.2,1)`});
+  document.body.appendChild(d);requestAnimationFrame(()=>requestAnimationFrame(()=>{d.style.transform=`translate(${t.left+t.width/2-f.left-f.width/2}px,${t.top+t.height/2-f.top-f.height/2}px)`}));
+  return new Promise(r=>setTimeout(()=>{d.remove();r()},(reduce?60:dur)+30))}
+
+function startLot(){coinChip();const ml=$('#myLot');
+  ml.innerHTML=LOT.owned.length?LOT.owned.map((n,i)=>`<button class="stall" data-n="${n}" aria-label="${byN(n).name}">${img(n)}<span class="paint">${i+1}</span></button>`).join(''):'<div class="empty">Your lot is empty. Earn coins, then buy a vehicle in the shop.</div>';
+  $('#jobs').innerHTML=[['wash','wash','Wash',pick(JOBV()).n],['fuel','fuel','Fill Up',pick(JOBV()).n],['shop','shop','Shop',null]].map(([id,ic,lab,n])=>
+    `<button class="job press" data-go="${id}" aria-label="${lab}"><div class="jart">${n?img(n)+`<span class="jbadge" data-ic="${ic}"></span>`:`<span class="coin" style="font-size:72px"></span>`}</div><div class="lab2"><span data-ic="${ic}"></span>${lab}</div></button>`).join('');
+  icons($('#jobs'))}
+$('#myLot').addEventListener('click',e=>{const b=e.target.closest('.stall');if(!b)return;popEl(b);sfx(KSND[+b.dataset.n]||'engine')});
+
+/* ---- Wash: rub the mud off; each spot cleaned is a coin ---- */
+const WA={n:0,v:0,left:0,spots:[],done:false};
+function startWash(){WA.done=false;const v=WA.v=pick(JOBV()).n,n=WA.n=rnd(2,5);WA.left=n;coinChip();
+  $('#waTray').innerHTML='<i></i>'.repeat(n);const box=$('#waVeh');box.innerHTML=img(v);
+  const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),W=c.width=112,H=c.height=84,x=c.getContext('2d');x.drawImage(im,0,0,W,H);const d=x.getImageData(0,0,W,H).data;
+    const pts=[];for(let t=0;t<4000&&pts.length<n;t++){const px=rnd(10,W-10),py=rnd(8,H-12);if(d[(py*W+px)*4+3]<230)continue;if(pts.some(p=>Math.hypot(p[0]-px,p[1]-py)<20))continue;pts.push([px,py])}
+    while(pts.length<n)pts.push([30+pts.length*16,46]);
+    WA.spots=pts.map(([px,py])=>{const m=document.createElement('div');m.className='mud';m.style.left=(px/W*100)+'%';m.style.top=(py/H*100)+'%';box.appendChild(m);return {el:m,x:px/W,y:py/H,dirt:1}})};
+  im.src=THUMB[v]}
+(function(){const box=$('#waVeh');let down=false;
+  const at=e=>{const r=box.getBoundingClientRect();return [(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height]};
+  function rub(e,amt){if(WA.done)return;const [x,y]=at(e);
+    if(Math.random()<.35){const b=document.createElement('i');b.className='bub';b.style.left=`calc(${x*100}% - 13px)`;b.style.top=`calc(${y*100}% - 13px)`;box.appendChild(b);setTimeout(()=>b.remove(),750)}
+    for(const s of WA.spots){if(s.dirt<=0)continue;if(Math.hypot((s.x-x)*1.33,s.y-y)<.11){s.dirt-=amt;s.el.style.opacity=Math.max(0,.2+s.dirt*.8);if(s.dirt<=0)cleaned(s)}}}
+  async function cleaned(s){s.el.remove();const k=WA.n-(--WA.left),slot=$('#waTray').children[k-1];sfx('coin');sayN(k);await coinTo(box,slot,420);slot.classList.add('on');popEl(slot);
+    if(WA.left===0&&!WA.done){WA.done=true;await wait(700);await payOut($('#waTray'),WA.n);nextArrow(()=>startWash())}}
+  box.addEventListener('pointerdown',e=>{down=true;try{box.setPointerCapture(e.pointerId)}catch(_){}rub(e,.34)});
+  box.addEventListener('pointermove',e=>{if(down)rub(e,.06)});
+  ['pointerup','pointercancel'].forEach(ev=>box.addEventListener(ev,()=>{down=false}))})();
+async function payOut(tray,n){sfx('good');say('earned');for(const slot of tray.children){await coinTo(slot,$(`#${cur} .coinchip`),380);slot.classList.remove('on');LOT.coins++;saveLot();coinChip();sfx('coin')}}
+
+/* ---- Fill Up: tap the pump, one tap fills one bar, each bar is a coin ---- */
+const FU={n:0,k:0,busy:false};
+function startFuel(){const v=pick(JOBV()).n,n=FU.n=rnd(2,6);FU.k=0;FU.busy=false;coinChip();
+  $('#fuVeh').src=THUMB[v];$('#fuVeh').alt=byN(v).name;$('#fuGauge').innerHTML='<i></i>'.repeat(n);$('#fuTray').innerHTML='<i></i>'.repeat(n)}
+$('#fuPump').addEventListener('click',async()=>{if(FU.busy||FU.k>=FU.n)return;FU.busy=true;const k=++FU.k,bar=$('#fuGauge').children[k-1],slot=$('#fuTray').children[k-1];
+  bar.classList.add('on');sfx('tick',k);sayN(k);await coinTo(bar,slot,420);slot.classList.add('on');popEl(slot);FU.busy=false;
+  if(k===FU.n){FU.busy=true;await wait(800);say('full');await wait(1600);await payOut($('#fuTray'),FU.n);nextArrow(()=>startFuel())}});
+
+/* ---- Shop: every vehicle has a price; tap your coins to pay one at a time ---- */
+function startShop(){coinChip();$('#shopGrid').innerHTML=VEH.slice().sort((a,b)=>price(a.n)-price(b.n)||a.n-b.n).map(v=>{const own=LOT.owned.includes(v.n);
+  return `<button class="scard press${own?' own':''}" data-n="${v.n}" aria-label="${v.name}, ${own?'yours':price(v.n)+' coins'}">${img(v.n)}<span class="price">${own?'<span data-ic="check"></span>':`${price(v.n)}<span class="coin"></span>`}</span></button>`}).join('');icons($('#shopGrid'))}
+const BUY={n:0,paid:0,busy:false};
+$('#shopGrid').addEventListener('click',e=>{const b=e.target.closest('.scard');if(!b)return;const n=+b.dataset.n;if(LOT.owned.includes(n)){wiggle(b);return}openBuy(n)});
+function openBuy(n){BUY.n=n;BUY.paid=0;BUY.busy=false;const p=price(n);$('#byImg').src=THUMB[n];$('#byTray').innerHTML='<i></i>'.repeat(p);$('#byPile').innerHTML=`<span class="coin"></span><span id="byLeft">${LOT.coins}</span>`;
+  $('#byPile').classList.toggle('empty',LOT.coins<=0);$('#byEarn').hidden=LOT.coins>0;$('#buy').classList.add('on');sfx('tap');say(LOT.coins>0?'buy':'need')}
+$('#byPile').addEventListener('click',async()=>{const p=price(BUY.n);if(BUY.busy||BUY.paid>=p)return;if(LOT.coins<=0){wiggle($('#byPile'));say('need');$('#byEarn').hidden=false;return}
+  BUY.busy=true;LOT.coins--;const k=++BUY.paid,slot=$('#byTray').children[k-1];$('#byLeft').textContent=LOT.coins;sayN(k);await coinTo($('#byPile'),slot,380);slot.classList.add('on');sfx('coin');BUY.busy=false;
+  if(k===p){LOT.owned.push(BUY.n);saveLot();coinChip();BUY.busy=true;sfx('win');say('yours');await wait(2600);$('#buy').classList.remove('on');go('lot')}
+  else if(LOT.coins<=0){$('#byPile').classList.add('empty');$('#byEarn').hidden=false;say('need')}});
+$('#byClose').addEventListener('click',()=>{sfx('tap');// coins already put down go back to the pile
+  if(BUY.paid&&!LOT.owned.includes(BUY.n)){LOT.coins+=BUY.paid}saveLot();coinChip();$('#buy').classList.remove('on');hush()});
+$('#byEarn').addEventListener('click',e=>{const b=e.target.closest('[data-job]');if(!b)return;if(BUY.paid&&!LOT.owned.includes(BUY.n))LOT.coins+=BUY.paid;saveLot();$('#buy').classList.remove('on');go(b.dataset.job)});
+
+/* ---- Where Is It? bigger, smaller, above, below, left, right ---- */
+const WH={lv:store.get('vg.wlevel',0),r:0,word:'',busy:false,miss:store.get('vg.wmiss',{}),asked:new Set()};
+const WSETS=[['big','small'],['above','below'],['left','right'],['big','small','above','below','left','right']];
+const WLAB={big:['Bigger','big'],small:['Smaller','big'],above:['Above','up'],below:['Below','down'],left:['Left','left'],right:['Right','right']};
+const vgToday=()=>new Date().toLocaleDateString('en-CA');
+function startWhere(){seg('#whLevels','l',WH.lv);WH.r=0;WH.asked=new Set();stars('#whStars',0);whereRound()}
+$('#whLevels').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;WH.lv=+b.dataset.l;store.set('vg.wlevel',WH.lv);sfx('tap');startWhere()});
+function whereRound(){WH.busy=false;const set=WSETS[WH.lv],due=set.filter(w=>WH.miss[w]&&WH.miss[w]<vgToday()&&!WH.asked.has(w));
+  let w;if(due.length)w=pick(due);else{do{w=pick(set)}while(w===WH.word&&set.length>2)}WH.word=w;WH.asked.add(w);WH.missed=false;
+  const sc=$('#whScene'),[a,b]=shuffle(VEH).slice(0,2).map(v=>v.n),L=WLAB[w];let html='',good;
+  if(w==='big'||w==='small'){const bigLeft=Math.random()<.5;good=(w==='big')===bigLeft?0:1;
+    html=`<button class="wv" data-k="0" style="left:6%;bottom:12%;width:${bigLeft?50:26}%;height:${bigLeft?60:30}%">${img(a)}</button><button class="wv" data-k="1" style="right:6%;bottom:12%;width:${bigLeft?26:50}%;height:${bigLeft?30:60}%">${img(a)}</button>`}
+  else if(w==='above'||w==='below'){const topFirst=Math.random()<.5;good=(w==='above')===topFirst?0:1;const x1=rnd(14,52),x2=rnd(14,52);
+    html=`<div class="deck"></div><button class="wv" data-k="0" style="left:${topFirst?x1:x2}%;${topFirst?'top:12%':'bottom:6%'};width:34%;height:32%">${img(a)}</button><button class="wv" data-k="1" style="left:${topFirst?x2:x1}%;${topFirst?'bottom:6%':'top:12%'};width:34%;height:32%">${img(b)}</button>`}
+  else{good=w==='left'?0:1;html=`<button class="wv" data-k="0" style="left:5%;bottom:10%;width:40%;height:46%">${img(a)}</button><button class="wv" data-k="1" style="right:5%;bottom:10%;width:40%;height:46%">${img(b)}</button>`}
+  WH.good=good;sc.innerHTML=`<div class="wsign"><span data-ic="${L[1]}"></span>${L[0]}</div>`+html;icons(sc);setTimeout(()=>{if(cur==='where')say('w_'+w)},500)}
+$('#whScene').addEventListener('click',async e=>{const b=e.target.closest('.wv');if(!b||WH.busy)return;const k=+b.dataset.k,w=WH.word;
+  if(k!==WH.good){wiggle(b);sfx('soft');if(!WH.missed){WH.missed=true;WH.miss[w]=WH.miss[w]||vgToday();store.set('vg.wmiss',WH.miss)}say('w_try_'+w);return}
+  WH.busy=true;b.classList.add('right');$$('#whScene .wv').forEach(x=>{if(x!==b)x.classList.add('dim')});sfx('good');
+  if(!WH.missed&&WH.miss[w]&&WH.miss[w]<vgToday()){delete WH.miss[w];store.set('vg.wmiss',WH.miss)}
+  say('y_'+w);WH.r++;stars('#whStars',WH.r);popEl($('#whStars'));await wait(2200);if(cur!=='where')return;
+  if(WH.r>=5){const n=+b.querySelector('img').dataset.n;win(n,()=>startWhere())}else whereRound()});
+
+Object.assign(starters,{lot:startLot,wash:startWash,fuel:startFuel,shop:startShop,where:startWhere});
+window.__vg={go,THUMB,S,VOX,K,FR,LOT,WH,sayKey,cur:()=>cur,fireNext:()=>{FR.m++;fireRound()}};
 boot();
 })();
 
@@ -2507,6 +2715,6 @@ boot();
 
 <!-- app-version: start -->
 <!-- Kept in step with BATON.md. To change it, change BATON.md and run tools/sync_versions.py. -->
-<script>window.APP_VERSION={"app": "Vroom Garage", "code": "WGT-103", "version": "v3", "date": "2026-12-12"};</script>
+<script>window.APP_VERSION={"app": "Vroom Garage", "code": "WGT-103", "version": "v4", "date": "2026-12-12"};</script>
 <!-- app-version: end -->
 </body></html>

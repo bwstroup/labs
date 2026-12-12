@@ -41,7 +41,7 @@ Open it at https://bwstroup.github.io/labs/logic-lab/
 
 # Vroom Garage
 
-57 realistic 3D vehicles, each with its own number, plus number games, Fire Rescue missions and a Letters worksite with a Letter Book.
+Realistic 3D vehicles, each with its own number, with spoken instructions on every game: Garage, Match, Park It, How Many?, In Order, Rescue (Who Do We Call? and Fire Rescue) and Puzzle. The Lot (from Vehicle Lot, December 2026): wash or fill up vehicles to earn coins, then buy vehicles for his own lot. Where Is It?: bigger, smaller, above, below, left and right, said aloud; missed words come back on later days. Vehicle Lot's old address forwards to The Lot; the original is in archive/vehicle-lot/.
 
 Open it at https://bwstroup.github.io/labs/vroom-garage/
 
