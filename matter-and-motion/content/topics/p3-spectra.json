@@ -1,0 +1,100 @@
+{
+ "id": "p3-spectra",
+ "module": "P3",
+ "title": "Standing waves, harmonics and spectra",
+ "level": "L2",
+ "prereqs": [
+  {
+   "id": "p3-waves",
+   "label": "Waves"
+  }
+ ],
+ "interactive": {
+  "tool": "graph",
+  "model": "string-modes",
+  "n": 2,
+  "p": 0.1,
+  "caption": "Fig. 1 · A guitar string 65 cm long, tuned to A at 110 Hz. Choose a harmonic; drag up or down to swing it.",
+  "eqCaption": "Frequency of each harmonic."
+ },
+ "idea": [
+  "A string held at both ends can only swing in patterns that fit a whole number of half waves between the ends.",
+  "So it sounds at 1, 2, 3 and more times its lowest frequency. The mix of these harmonics is why a guitar and a flute sound different on the same note."
+ ],
+ "mechanism": {
+  "text": [
+   "Waves run along the string, bounce off the ends and run back. Where the two meet in step they add; where they meet out of step they cancel. Only patterns with still points at both ends survive."
+  ],
+  "equation": {
+   "tex": "\\begin{gathered}L = n\\,\\frac{\\lambda_n}{2}\\\\ f_n = \\frac{n v}{2L}\\end{gathered}",
+   "caption": "A whole number of half waves fits the string, which fixes the allowed frequencies."
+  },
+  "figure": {
+   "tool": "graph",
+   "model": "string-modes",
+   "n": 5,
+   "p": 0,
+   "caption": "Fifth harmonic: 550 Hz, with four still points between the ends.",
+   "alt": "A string swinging in five humps"
+  }
+ },
+ "try": {
+  "q": "Touch the string lightly at its middle and pluck it. Which harmonics survive, and what note do you hear?",
+  "a": [
+   "Only patterns with a still point at the middle: harmonics 2, 4, 6 and so on.",
+   "The lowest of these is 220 Hz, an octave above the open string. Guitarists call this a harmonic."
+  ]
+ },
+ "mission": {
+  "task": "Draw the first three patterns on the string and mark the still points. Then find the wave speed on this string, and the frequency and wavelength of its third harmonic.",
+  "solution": [
+   {
+    "t": "First: one hump, no still points inside. Second: two humps, a still point at the middle. Third: three humps, still points at one third and two thirds of the way."
+   },
+   {
+    "eq": {
+     "tex": "\\begin{gathered}v = 2 L f_1\\\\ = 2 \\times 0.65 \\times 110 = 143\\ \\text{m/s}\\end{gathered}",
+     "caption": "From the lowest note, where half a wave fills the string."
+    }
+   },
+   {
+    "eq": {
+     "tex": "\\begin{gathered}f_3 = 330\\ \\text{Hz}\\\\ \\lambda_3 = \\frac{2L}{3} = 0.433\\ \\text{m}\\end{gathered}",
+     "caption": "Three half waves fit. Check: 330 times 0.433 is 143."
+    }
+   }
+  ]
+ },
+ "threads": [
+  {
+   "id": "m2-fourier",
+   "label": "Sums of sine waves"
+  },
+  {
+   "id": "p4-atoms",
+   "label": "Standing waves in the atom"
+  },
+  {
+   "id": "c3-ir-spectroscopy",
+   "label": "Spectra of molecules"
+  }
+ ],
+ "reading": [
+  {
+   "cite": "Richard Feynman, The Feynman Lectures on Physics, Volume I, chapter 49: Modes.",
+   "url": "https://www.feynmanlectures.caltech.edu/I_49.html",
+   "note": "Free to read online."
+  },
+  {
+   "cite": "Richard Feynman, The Feynman Lectures on Physics, Volume I, chapter 50: Harmonics.",
+   "url": "https://www.feynmanlectures.caltech.edu/I_50.html",
+   "note": "Free to read online."
+  }
+ ],
+ "extend": {
+  "text": [
+   "Any shape the string starts in is a sum of these harmonics: the Fourier series from M2. A spectrum is the list of how much of each harmonic is present.",
+   "The same rule, a whole number of half waves, gives organ pipes their notes and, in quantum physics, gives electrons in atoms their energy levels."
+  ]
+ }
+}

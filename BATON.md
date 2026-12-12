@@ -33,10 +33,10 @@ Code copies Version and Date into each app with `python3 tools/sync_versions.py`
 | Vehicle Lot | `vehicle-lot` | free | v1 | 2026-11-21 |
 | Alphabet Zoo | `alphabet-zoo` | free | v2 | 2026-12-09 |
 | Launchers | `launcher` | free | v4 | 2026-12-08 |
-| Matter and Motion | `matter-and-motion` | free | v6 | 2026-12-08 |
-| Shared engine | `shared/engine` | free | v4 | 2026-12-06 |
+| Matter and Motion | `matter-and-motion` | free | v8 | 2026-12-10 |
+| Shared engine | `shared/engine` | free | v5 | 2026-12-08 |
 | Sound Atlas | `sound-atlas` | free | v5 | 2026-12-09 |
-| Code Lab | `code-lab` | free | v5 | 2026-12-09 |
+| Code Lab | `code-lab` | free | v6 | 2026-12-10 |
 | Relationships Lab | `relationships-lab` | free | v4 | 2026-12-10 |
 | Engineering Lab | `engineering-lab` | free | v3 | 2026-12-10 |
 
