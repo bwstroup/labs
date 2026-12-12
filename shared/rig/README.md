@@ -15,12 +15,18 @@ Own baton row in `BATON.md`: "Parts rig (animator)", folder `shared/rig`.
 | `kits/bike-rider/playground/` | Those pictures cut out as transparent WebP, and `measured.json` (where each picture's joints are). |
 | `kits/bike-rider/preview.html` | The preview: pace buttons, Playground or drawn parts, joint dots, the checks. |
 | `kits/bike-rider/review/` | The latest still pictures and GIF for review. |
+| `kits/bike-rider-flat/` | The rider taken apart from one whole picture: `markers.json` (joints placed by eye), `parts/` (made by the disassembler), `kit.json`, variant kits `kit-frame-*.json` that swap in a Playground frame, and `review/`. |
+| `v1/stage.html` | Shows any kit: `stage.html?kit=../kits/bike-rider-flat/kit.json&pace=1`. |
+| `DESIGN.md` | Design notes: what is parameterized, the film comparison, public engines, lessons, open questions. |
 
 Tools, in `tools/rig/`:
 
 - `parts_kit.py` draws the parts and writes the joint map into `kit.json` (keeps the other sections).
 - `cutout.py` turns the Playground pictures into WebP parts and measures their joints. Needs numpy and Pillow only.
 - `preview_test.js` opens the preview at iPad size, prints the checks, times the drawing, and saves stills and GIF frames.
+- `disassemble.py` takes a whole picture apart into parts from a marker file: claim, drop, fill in, round joints, save.
+- `render.js` renders any kit at its source size: the source pose (for the round trip) and one turn of frames.
+- `roundtrip.py` compares the reassembled source pose with the source picture, part by part.
 
 ## How a part is chosen
 

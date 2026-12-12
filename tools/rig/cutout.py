@@ -225,7 +225,15 @@ def recolor_silver(im, a):
     return out
 
 
-KINDS = {"round": do_round, "frame": do_frame, "limb": do_limb}
+def do_points(im, r, report):
+    """Any part whose joints were placed by eye (the recipe's "points", in picture pixels)."""
+    bg = row_background(im)
+    a = keep_big(soft_alpha(im, bg, r.get("lo", 16), r.get("hi", 40)), 2000)
+    report.append("joints placed by eye: " + ", ".join(r["points"]))
+    return a, {"points": r["points"]}
+
+
+KINDS = {"round": do_round, "frame": do_frame, "limb": do_limb, "points": do_points}
 
 
 def crop_and_save(im, a, meas, path):
@@ -258,7 +266,7 @@ def main():
     if args and (ROOT / args[0]).is_dir():
         kit_dir = ROOT / args.pop(0)
     kit = json.loads((kit_dir / "kit.json").read_text())
-    recipes = kit["cutout"]
+    recipes = kit.get("cutout") or json.loads((kit_dir / "cutout.json").read_text())
     names = args or list(recipes)
     mpath = kit_dir / "playground" / "measured.json"
     measured = json.loads(mpath.read_text()) if mpath.exists() else {}

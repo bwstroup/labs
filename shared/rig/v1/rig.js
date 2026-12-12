@@ -14,7 +14,7 @@
    Units: kit units, y down. The bike's rear axle is at (0, 0). Angles in degrees unless named *Rad. */
 (function (root) {
   'use strict';
-  var Rig = { VERSION: '1.0.0' };
+  var Rig = { VERSION: '1.1.0' };
   var D2R = Math.PI / 180;
 
   /* ---------- geometry ---------- */
@@ -81,6 +81,12 @@
 
   // Map a part's picture into its local units. Returns the ctx.transform matrix, or throws with a reason.
   function placeArt(part, art, meas) {
+    if (art === 'cut') {
+      // Cut from a whole picture: the part's origin sits at cut.origin (pixels of the cut file)
+      // and its +x axis points along cut.angle (degrees, in the picture).
+      var a = -part.cut.angle * D2R, ca = Math.cos(a), sa = Math.sin(a), o = part.cut.origin;
+      return [ca, sa, -sa, ca, -(ca * o[0] - sa * o[1]), -(sa * o[0] + ca * o[1])];
+    }
     if (art === 'drawn') {
       var bx = part.box, s = bx[2] / part.drawnImg.naturalWidth;
       return [s, 0, 0, s, bx[0], bx[1]];
@@ -126,7 +132,24 @@
     opts = opts || {};
     var base = url.replace(/[^\/]*$/, '');
     var want = opts.art || 'best';
-    return Promise.all([getJSON(url), getJSON(base + 'playground/measured.json', true)]).then(function (res) {
+    return getJSON(url).then(function (k) {
+      // A variant kit ("extends": "kit.json") takes everything from its base and replaces what it names.
+      if (!k.extends) return k;
+      return getJSON(base + k.extends).then(function (b) {
+        Object.keys(k).forEach(function (key) {
+          if (key === 'parts') Object.keys(k.parts).forEach(function (n) {
+            b.parts[n] = b.parts[n] || {};
+            Object.keys(k.parts[n]).forEach(function (f) { b.parts[n][f] = k.parts[n][f]; });
+          });
+          else if (key === 'rig' || key === 'checks') Object.keys(k[key]).forEach(function (r) { b[key][r] = k[key][r]; });
+          else if (key !== 'extends') b[key] = k[key];
+        });
+        return b;
+      });
+    }).then(function (kit) {
+      var anyPg = Object.keys(kit.parts).some(function (n) { return kit.parts[n].playground; });
+      return Promise.all([kit, anyPg ? getJSON(base + (kit.measured || 'playground/measured.json'), true) : null]);
+    }).then(function (res) {
       var kit = res[0], measured = res[1] || {};
       kit.base = base;
       kit.report = [];
@@ -136,8 +159,12 @@
       return Promise.all(names.map(function (name) {
         var part = kit.parts[name];
         part.name = name;
-        var jobs = [loadImage(base + part.drawn).then(function (im) { part.drawnImg = im; })];
-        if (want !== 'drawn' && part.playground && measured[name]) {
+        var jobs = [];
+        if (part.drawn) jobs.push(loadImage(base + part.drawn).then(function (im) { part.drawnImg = im; }));
+        if (part.cut) jobs.push(loadImage(base + part.cut.file).then(function (im) { part.cutImg = im; }));
+        var mname = part.playground && part.playground.measured || name;
+        if (want !== 'drawn' && part.playground && measured[mname]) {
+          measured[name] = measured[mname];
           jobs.push(loadImage(base + measured[name].file).then(function (im) { part.pgImg = im; }, function () { part.pgImg = null; }));
         }
         return Promise.all(jobs);
@@ -154,9 +181,11 @@
               kit.report.push({ ok: false, part: name, text: name + ': ' + e.message + ', using the drawn part' });
             }
           }
+          if (use === 'drawn' && part.cutImg) use = 'cut';
           if (use === 'drawn') m = placeArt(part, 'drawn');
+          if (use === 'cut') m = placeArt(part, 'cut');
           Object.keys(part.joints).forEach(function (j) { if (!part.at[j]) part.at[j] = part.joints[j]; });
-          var img = use === 'drawn' ? part.drawnImg : part.pgImg;
+          var img = use === 'drawn' ? part.drawnImg : use === 'cut' ? part.cutImg : part.pgImg;
           var w = img.naturalWidth, h = img.naturalHeight;
           part.use = use;
           part.img = img;
@@ -201,12 +230,17 @@
     var R = kit.rig, P = kit.parts, L = kit.lengths;
     var F = P['02-frame'].at || P['02-frame'].joints;   // joints where the art in use has them
     var bb = F.bb, crank = P['04-crank-arm'].joints.pedal[0];
-    var bob = (R.bob || 0) * Math.sin(2 * theta);
+    var th0 = R.theta0 || 0;                      // crank angle of the source picture: the pose it shows
+    var bob = (R.bob || 0) * (Math.sin(2 * theta) - Math.sin(2 * th0));
     var hip = [F.saddle[0] + R.hip_from_saddle[0], F.saddle[1] + R.hip_from_saddle[1] + bob];
     var tj = P['07-torso'].joints;
-    var shoulder = polar(hip, tj.shoulder[0], R.torso_lean), neck = polar(hip, tj.neck[0], R.torso_lean);
+    function onTorso(v) {                         // a torso joint, turned with the torso
+      var a = R.torso_lean * D2R, c = Math.cos(a), s = Math.sin(a);
+      return [hip[0] + c * v[0] - s * v[1], hip[1] + s * v[0] + c * v[1]];
+    }
+    var shoulder = onTorso(tj.shoulder), neck = onTorso(tj.neck);
     var hand = add(F.bar, R.hand_from_bar);
-    var thetaDeg = theta / D2R;
+    var thetaDeg = theta / D2R, turnDeg = (theta - th0) / D2R;
     var items = [], checks = [];
 
     function leg(t, far) {
@@ -214,12 +248,13 @@
       var ankle = add(pd, R.ankle_from_pedal);
       var k = ik2(hip, ankle, L.thigh, L.shin);
       checks.push({ limb: far ? 'far leg' : 'near leg', ik: k });
+      var f = far ? 'far-' : '';
       return [
-        { part: '04-crank-arm', x: bb[0], y: bb[1], deg: t / D2R, far: far },
-        { part: '05-pedal', x: pd[0], y: pd[1], deg: 0, far: far },
-        { part: '10-thigh', x: hip[0], y: hip[1], deg: k.a1, far: far },
-        { part: '11-shin', x: k.mid[0], y: k.mid[1], deg: k.a2, far: far },
-        { part: '12-shoe', x: ankle[0], y: ankle[1], deg: 0, far: far }
+        { key: f + 'crank', part: '04-crank-arm', x: bb[0], y: bb[1], deg: t / D2R, far: far },
+        { key: f + 'pedal', part: '05-pedal', x: pd[0], y: pd[1], deg: 0, far: far },
+        { key: f + 'thigh', part: '10-thigh', x: hip[0], y: hip[1], deg: k.a1, far: far },
+        { key: f + 'shin', part: '11-shin', x: k.mid[0], y: k.mid[1], deg: k.a2, far: far },
+        { key: f + 'shoe', part: '12-shoe', x: ankle[0], y: ankle[1], deg: 0, far: far }
       ];
     }
     function arm(far) {
@@ -228,12 +263,14 @@
                                     : function (c1, c2) { return Math.sin(c1) < Math.sin(c2) ? c1 : c2; };
       var k = ik2(sh, hd, L.upper_arm, L.forearm, pick);
       checks.push({ limb: far ? 'far arm' : 'near arm', ik: k });
+      var f = far ? 'far-' : '';
       return [
-        { part: '08-upper-arm', x: sh[0], y: sh[1], deg: k.a1, far: far },
-        { part: '09-forearm-hand', x: k.mid[0], y: k.mid[1], deg: k.a2, far: far }
+        { key: f + 'upper', part: '08-upper-arm', x: sh[0], y: sh[1], deg: k.a1, far: far },
+        { key: f + 'fore', part: '09-forearm-hand', x: k.mid[0], y: k.mid[1], deg: k.a2, far: far }
       ];
     }
     var chain = {
+      key: 'chain',
       draw: function (ctx) {
         var rr = R.rear_cog, cr = R.chain_ring;
         ctx.save();
@@ -247,21 +284,26 @@
         ctx.restore();
       }
     };
-    var wheelDeg = thetaDeg * R.gear;
-    // Back to front.
+    var wheelDeg = turnDeg * R.gear;
+    // Back to front (kit.rig.order can change this).
     items = items.concat(leg(theta + Math.PI, true), arm(true));
-    items.push({ part: '01-wheel', x: 0, y: 0, deg: wheelDeg });
-    items.push({ part: '01-wheel', x: F.front_axle[0], y: F.front_axle[1], deg: wheelDeg });
-    items.push(chain);
-    items.push({ part: '03-chainring', x: bb[0], y: bb[1], deg: thetaDeg });
-    items.push({ part: '02-frame', x: 0, y: 0, deg: 0 });
-    items.push({ part: '07-torso', x: hip[0], y: hip[1], deg: R.torso_lean });
+    items.push({ key: 'wheel-r', part: '01-wheel', x: 0, y: 0, deg: wheelDeg });
+    items.push({ key: 'wheel-f', part: '01-wheel', x: F.front_axle[0], y: F.front_axle[1], deg: wheelDeg });
+    if (R.chain !== false) items.push(chain);
+    items.push({ key: 'ring', part: '03-chainring', x: bb[0], y: bb[1], deg: turnDeg });
+    items.push({ key: 'frame', part: '02-frame', x: 0, y: 0, deg: 0 });
+    items.push({ key: 'torso', part: '07-torso', x: hip[0], y: hip[1], deg: R.torso_lean });
     var head = add(neck, R.head_from_neck);
-    items.push({ part: '06-head', x: head[0], y: head[1], deg: R.head_tilt || 0 });
+    items.push({ key: 'head', part: '06-head', x: head[0], y: head[1], deg: R.head_tilt || 0 });
     items = items.concat(arm(false), leg(theta, false));
+    if (R.order) {
+      var rank = {};
+      R.order.forEach(function (k, i) { rank[k] = i; });
+      items.sort(function (a, b) { return (rank[a.key] === undefined ? 99 : rank[a.key]) - (rank[b.key] === undefined ? 99 : rank[b.key]); });
+    }
     return {
       items: items, checks: checks,
-      anchors: { hip: hip, shoulder: shoulder, neck: neck, head: head, hand: hand, bb: bb },
+      anchors: { hip: hip, shoulder: shoulder, neck: neck, head: head, hand: hand, bb: bb, saddle: F.saddle, bar: F.bar, front_axle: F.front_axle },
       joints: { torso_neck: neck, head_neck: head }
     };
   };

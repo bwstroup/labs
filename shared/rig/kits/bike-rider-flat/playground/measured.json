@@ -1,0 +1,92 @@
+{
+ "frame-clay": {
+  "size": [
+   640,
+   372
+  ],
+  "points": {
+   "rear_axle": [
+    24.3,
+    339.4
+   ],
+   "bb": [
+    309.6,
+    336.7
+   ],
+   "front_axle": [
+    617.5,
+    334.0
+   ],
+   "saddle": [
+    219.6,
+    90.9
+   ],
+   "bar": [
+    584.2,
+    24.3
+   ]
+  },
+  "file": "playground/frame-clay.webp",
+  "src": "source/frame-clay.png"
+ },
+ "frame-race": {
+  "size": [
+   628,
+   640
+  ],
+  "points": {
+   "rear_axle": [
+    16.0,
+    607.2
+   ],
+   "bb": [
+    264.2,
+    617.8
+   ],
+   "front_axle": [
+    591.2,
+    611.6
+   ],
+   "saddle": [
+    172.9,
+    257.1
+   ],
+   "bar": [
+    596.6,
+    338.6
+   ]
+  },
+  "file": "playground/frame-race.webp",
+  "src": "source/frame-race.png"
+ },
+ "frame-orange": {
+  "size": [
+   640,
+   356
+  ],
+  "points": {
+   "rear_axle": [
+    13.2,
+    323.3
+   ],
+   "bb": [
+    303.1,
+    317.7
+   ],
+   "front_axle": [
+    629.7,
+    326.2
+   ],
+   "saddle": [
+    188.7,
+    34.0
+   ],
+   "bar": [
+    574.1,
+    20.9
+   ]
+  },
+  "file": "playground/frame-orange.webp",
+  "src": "source/frame-orange.png"
+ }
+}

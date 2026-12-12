@@ -1,0 +1,58 @@
+{
+ "frame-clay": {
+  "src": "source/frame-clay.png",
+  "kind": "points",
+  "points": {
+   "rear_axle": [
+    183,
+    688
+   ],
+   "bb": [
+    500,
+    685
+   ],
+   "front_axle": [
+    842,
+    682
+   ],
+   "saddle": [
+    400,
+    412
+   ],
+   "bar": [
+    805,
+    338
+   ]
+  }
+ },
+ "frame-race": {
+  "src": "source/frame-race.png",
+  "kind": "points",
+  "points": {
+   "rear_axle": [
+    185,
+    685
+   ],
+   "bb": [
+    465,
+    697
+   ],
+   "front_axle": [
+    834,
+    690
+   ],
+   "saddle": [
+    362,
+    290
+   ],
+   "bar": [
+    840,
+    382
+   ]
+  }
+ },
+ "frame-orange": {
+  "src": "source/frame-orange.png",
+  "kind": "frame"
+ }
+}
