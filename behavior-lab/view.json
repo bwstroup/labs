@@ -1,0 +1,15 @@
+{
+  "code": "WGT-123",
+  "name": "Behavior Lab",
+  "world": "Behavior Lab",
+  "learners": [
+    "felix"
+  ],
+  "domains": [
+    "PE"
+  ],
+  "engine": null,
+  "status": "Active",
+  "mergedInto": null,
+  "concepts": []
+}

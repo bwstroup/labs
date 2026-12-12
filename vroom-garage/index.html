@@ -14,6 +14,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700;800&family=Saira:wght@500;600;700&display=swap">
+<script src="../shared/concepts/concepts.js"></script>
 </head><body>
 <style>
 /* Layout: one-screen app on a polished-concrete studio floor; vehicles live on asphalt parking tiles with painted numbers. Single committed light look. */
@@ -109,6 +110,7 @@ img{max-width:100%;-webkit-user-drag:none}
 .bubbles{position:absolute;inset:0;pointer-events:none}
 .bub{position:absolute;width:62px;height:62px;margin:-31px 0 0 -31px;border-radius:50%;background:var(--yellow);color:var(--ink);display:grid;place-items:center;font-family:var(--num);font-weight:800;font-size:38px;box-shadow:0 4px 0 rgba(0,0,0,.18),0 0 0 4px #fff;animation:bub .4s var(--ease)}
 .bub.far{opacity:.6;transform:scale(.85)}
+.cv.land{animation:land .4s ease-out}@keyframes land{from{transform:translateY(-70vh)}to{transform:none}}
 @keyframes bub{from{transform:scale(.2);opacity:0}to{transform:scale(1);opacity:1}}
 .show-top{position:absolute;left:0;right:0;top:0;display:flex;align-items:flex-start;gap:14px;padding:calc(14px + env(safe-area-inset-top,0px)) max(18px,env(safe-area-inset-right,0px)) 0 max(18px,env(safe-area-inset-left,0px));pointer-events:none}
 .show-top>*{pointer-events:auto}
@@ -430,7 +432,7 @@ body.gentle .screen,body.gentle .screen.on{transition-duration:.5s}
 
 <section id="count" class="screen">
   <div class="bar"><button class="icon-btn press" data-go="home" data-ic="home" aria-label="Home"></button><div class="title"><span data-ic="count"></span>How Many?</div><div class="grow"></div>
-    <div class="seg" id="cLevels"><button data-l="0">1–5</button><button data-l="1">1–10</button><button data-l="2">1–12+</button></div><div class="starrow" id="cStars"></div></div>
+    <div class="seg" id="cLevels"><button data-l="0">1–5</button><button data-l="1">1–10</button><button data-l="2">1–12+</button><button data-l="3" aria-label="One more">+1</button></div><div class="starrow" id="cStars"></div></div>
   <div class="cnt-top"><div class="target" id="cTarget"></div></div>
   <div class="field" id="cField"></div>
   <div class="answers" id="cAns"></div>
@@ -1920,10 +1922,29 @@ function dragCar(el){let id=null,x0=0,y0=0;
 
 /* ---------- how many ---------- */
 const CO={l:store.get('vg.clevel',0),n:0,t:null,count:0,want:0,items:[],lock:false};
-const CL=[{min:1,max:5,mix:0},{min:3,max:10,mix:0},{min:3,max:12,mix:6}];
+/* Counting ranges and the One More round come from the concept library (MA.NUM.01, MA.CHG.02) at Everett's level.
+   The values below are only used if the library cannot be reached (offline), and match it. */
+let CL=[{min:1,max:5,mix:0},{min:3,max:10,mix:0},{min:3,max:12,mix:6}],ONE={start:[1,4],add:1};
+const HELIS=[19,20,21];
+if(window.Concepts)Concepts.view('everett',['MA.NUM.01','MA.CHG.02']).then(V=>{
+  const b=V.concepts['MA.NUM.01'].levels[V.level('MA.NUM.01')]?.practice?.bands;if(b&&b.length)CL=b.map(x=>({min:x.min,max:x.max,mix:x.distractors||0}));
+  const o=V.concepts['MA.CHG.02'].levels[V.level('MA.CHG.02')]?.practice?.bands?.[0];if(o)ONE={start:o.start,add:o.add||1};
+}).catch(()=>{});
 function startCount(){seg('#cLevels','l',CO.l);CO.n=0;stars('#cStars',0);countRound()}
 $('#cLevels').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;CO.l=+b.dataset.l;store.set('vg.clevel',CO.l);sfx('tap');startCount()});
-function countRound(){const L=CL[CO.l];let t;do{t=pick(VEH)}while(CO.t&&t.n===CO.t.n);CO.t=t;CO.want=rnd(L.min,L.max);CO.count=0;CO.lock=false;
+function oneMoreRound(){let t;do{t=byN(pick(HELIS))}while(CO.t&&t.n===CO.t.n&&HELIS.length>1);CO.t=t;CO.stage=1;CO.lock=false;CO.count=0;
+  const k=rnd(ONE.start[0],ONE.start[1]);CO.want=k;CO.items=Array.from({length:k},()=>({n:t.n,c:0,jx:Math.random(),jy:Math.random()}));
+  $('#cTarget').innerHTML=img(t.n)+'<b>?</b>';
+  $('#cField').innerHTML=CO.items.map((it,i)=>`<button class="cv" data-i="${i}" aria-label="${t.name}">${img(it.n)}</button>`).join('');placeField();countAnswers(k,ONE.start[1]+2)}
+function oneMoreLands(){const t=CO.t,i=CO.items.length;
+  /* count on: the ones already there keep their numbers 1..k, so the new one is k+1 */
+  const els=$$('#cField .cv');let c=0;CO.items.forEach((it,j)=>{c++;if(it.c!==c){it.c=c;const el=els[j];el.querySelector('.cb')?.remove();el.insertAdjacentHTML('beforeend',`<span class="cb">${c}</span>`)}});CO.count=i;CO.items.push({n:t.n,c:0,jx:Math.random(),jy:Math.random()});
+  $('#cTarget').innerHTML=img(t.n)+'<b>+'+ONE.add+'</b>';$$('#cAns .ans').forEach(b=>b.classList.remove('right'));$('#cAns').style.visibility='hidden';
+  $('#cField').insertAdjacentHTML('beforeend',`<button class="cv land" data-i="${i}" aria-label="${t.name}">${img(t.n)}</button>`);placeField();sfx('tap');
+  setTimeout(()=>{CO.stage=2;CO.want=CO.items.length;CO.lock=false;$('#cTarget').innerHTML=img(t.n)+'<b>?</b>';countAnswers(CO.want,ONE.start[1]+3);$('#cAns').style.visibility=''},GENTLE?700:500)}
+function countAnswers(want,top){const opts=new Set([want]);while(opts.size<3){const o=want+rnd(-2,2);if(o>=1&&o<=Math.max(top,5))opts.add(o)}
+  $('#cAns').innerHTML=[...opts].sort((a,b)=>a-b).map(o=>`<button class="ans press" data-v="${o}">${o}</button>`).join('')}
+function countRound(){if(CO.l===3)return oneMoreRound();CO.stage=0;const L=CL[CO.l]||CL[0];let t;do{t=pick(VEH)}while(CO.t&&t.n===CO.t.n);CO.t=t;CO.want=rnd(L.min,L.max);CO.count=0;CO.lock=false;
   const others=shuffle(VEH.filter(v=>v.n!==t.n)).slice(0,3),mix=L.mix?rnd(3,L.mix):0;
   CO.items=shuffle([...Array(CO.want).fill(t.n),...Array.from({length:mix},()=>pick(others).n)]).map(n=>({n,c:0,jx:Math.random(),jy:Math.random()}));
   $('#cTarget').innerHTML=img(t.n)+'<b>?</b>';
@@ -1938,6 +1959,7 @@ function placeField(){const f=$('#cField'),W=f.clientWidth,H=f.clientHeight,N=CO
 $('#cField').addEventListener('click',e=>{const b=e.target.closest('.cv');if(!b||CO.lock)return;const it=CO.items[+b.dataset.i];
   if(it.n!==CO.t.n){wiggle(b);sfx('soft');return}if(it.c)return;it.c=++CO.count;b.insertAdjacentHTML('beforeend',`<span class="cb">${it.c}</span>`);sfx('tick',CO.count)});
 $('#cAns').addEventListener('click',e=>{const b=e.target.closest('.ans');if(!b||CO.lock)return;
+  if(+b.dataset.v===CO.want&&CO.stage===1){CO.lock=true;b.classList.add('right');sfx('good');setTimeout(oneMoreLands,GENTLE?900:700);return}
   if(+b.dataset.v===CO.want){CO.lock=true;b.classList.add('right');sfx('good');CO.n++;stars('#cStars',CO.n);$$('#cField .cv').forEach(el=>{if(CO.items[+el.dataset.i].n===CO.t.n)popEl(el)});
     if(CO.n>=5)setTimeout(()=>win(CO.t.n,()=>{CO.n=0;stars('#cStars',0);countRound()}),1400);else if(GENTLE)setTimeout(()=>nextArrow(countRound),900);else setTimeout(countRound,1600)}
   else{wiggle(b);sfx('soft')}});
@@ -2485,6 +2507,6 @@ boot();
 
 <!-- app-version: start -->
 <!-- Kept in step with BATON.md. To change it, change BATON.md and run tools/sync_versions.py. -->
-<script>window.APP_VERSION={"app": "Vroom Garage", "version": "v2", "date": "2026-12-12"};</script>
+<script>window.APP_VERSION={"app": "Vroom Garage", "code": "WGT-103", "version": "v3", "date": "2026-12-12"};</script>
 <!-- app-version: end -->
 </body></html>

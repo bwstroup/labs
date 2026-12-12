@@ -1,0 +1,80 @@
+{
+  "code": "MA.NUM.01",
+  "title": "Counting",
+  "domain": "MA",
+  "strand": "NUM",
+  "status": "pilot",
+  "updated": "2026-12-12",
+  "idea": "Each thing gets exactly one number word, in order, and the last number said tells how many there are.",
+  "prereqs": [],
+  "leadsTo": [
+    "MA.CHG.02"
+  ],
+  "modes": [
+    "real objects to touch",
+    "pictures",
+    "number words said aloud",
+    "fingers",
+    "written numerals"
+  ],
+  "mixups": [
+    {
+      "id": "double-count",
+      "text": "Counts one thing twice or skips one.",
+      "hint": "Touch each one once. A counted one gets its number."
+    },
+    {
+      "id": "last-word",
+      "text": "Counts correctly but does not know the last number is the answer.",
+      "hint": "The last number you said is how many."
+    },
+    {
+      "id": "count-everything",
+      "text": "Counts things that are not part of the question.",
+      "hint": "Count only the ones that match."
+    }
+  ],
+  "levels": {
+    "0": {
+      "ican": "I can count up to 5 things, touching each one once, and say how many.",
+      "practice": {
+        "bands": [
+          {
+            "label": "1–5",
+            "min": 1,
+            "max": 5,
+            "distractors": 0
+          },
+          {
+            "label": "1–10",
+            "min": 3,
+            "max": 10,
+            "distractors": 0
+          },
+          {
+            "label": "1–12+",
+            "min": 3,
+            "max": 12,
+            "distractors": 6
+          }
+        ]
+      }
+    },
+    "1": {
+      "ican": "I can count to 100 and count on from any number."
+    },
+    "2": {
+      "ican": "I can skip count by 2s, 5s and 10s to count a big group quickly."
+    },
+    "3": {
+      "ican": "I can count arrangements: how many ways, using multiplication."
+    },
+    "4": {
+      "ican": "I can count systematically with lists, trees and the multiplication principle."
+    },
+    "5": {
+      "ican": "Combinatorics: permutations, combinations and counting arguments."
+    }
+  },
+  "credits": []
+}

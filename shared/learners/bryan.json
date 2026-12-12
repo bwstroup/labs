@@ -1,0 +1,9 @@
+{
+  "id": "bryan",
+  "name": "Bryan",
+  "updated": "2026-12-12",
+  "levels": {"MA": 5},
+  "interests": ["engineering", "music", "languages", "science"],
+  "access": {"touchOnly": false, "reads": true},
+  "notes": "Levels not listed are not set yet. Nothing private goes in this file: the repository is public."
+}

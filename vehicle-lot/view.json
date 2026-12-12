@@ -1,0 +1,16 @@
+{
+  "code": "WGT-105",
+  "name": "Vehicle Lot",
+  "world": "Vehicle Lot",
+  "learners": [
+    "everett"
+  ],
+  "domains": [
+    "MA",
+    "LK"
+  ],
+  "engine": null,
+  "status": "Active",
+  "mergedInto": null,
+  "concepts": []
+}

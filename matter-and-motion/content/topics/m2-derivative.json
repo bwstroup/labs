@@ -3,6 +3,7 @@
  "module": "M2",
  "title": "The derivative as slope",
  "level": "L1",
+ "concepts": ["MA.CHG.01"],
  "prereqs": [
   {
    "id": "m2-limits",

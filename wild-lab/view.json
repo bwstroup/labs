@@ -1,0 +1,15 @@
+{
+  "code": "WGT-119",
+  "name": "Wild Lab",
+  "world": "Wild Lab",
+  "learners": [
+    "felix"
+  ],
+  "domains": [
+    "LS"
+  ],
+  "engine": null,
+  "status": "Active",
+  "mergedInto": null,
+  "concepts": []
+}

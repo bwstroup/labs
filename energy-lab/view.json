@@ -1,0 +1,15 @@
+{
+  "code": "WGT-115",
+  "name": "Energy Lab",
+  "world": "Energy Lab",
+  "learners": [
+    "felix"
+  ],
+  "domains": [
+    "PS"
+  ],
+  "engine": null,
+  "status": "Active",
+  "mergedInto": null,
+  "concepts": []
+}

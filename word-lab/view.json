@@ -1,0 +1,16 @@
+{
+  "code": "WGT-124",
+  "name": "Word Lab",
+  "world": "Word Lab",
+  "learners": [
+    "felix"
+  ],
+  "domains": [
+    "LA",
+    "WL"
+  ],
+  "engine": null,
+  "status": "Active",
+  "mergedInto": null,
+  "concepts": []
+}

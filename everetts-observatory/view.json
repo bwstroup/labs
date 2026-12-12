@@ -1,0 +1,16 @@
+{
+  "code": "WGT-102",
+  "name": "Observatory forward page",
+  "world": "Everett's Observatory",
+  "learners": [
+    "everett"
+  ],
+  "domains": [
+    "ES",
+    "LA"
+  ],
+  "engine": null,
+  "status": "Merged",
+  "mergedInto": "WGT-101",
+  "concepts": []
+}

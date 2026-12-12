@@ -1,0 +1,33 @@
+{
+  "code": "WGT-128",
+  "name": "Matter and Motion",
+  "world": "Matter and Motion",
+  "learners": [
+    "bryan"
+  ],
+  "domains": [
+    "PS",
+    "MA"
+  ],
+  "engine": "ENG-01",
+  "status": "Active",
+  "mergedInto": null,
+  "concepts": [
+    {
+      "code": "MA.CHG.01",
+      "where": "M2 · The derivative as slope (m2-derivative)",
+      "levels": [
+        5
+      ],
+      "role": "featured"
+    },
+    {
+      "code": "MA.CHG.02",
+      "where": "M2 · The integral (m2-integral)",
+      "levels": [
+        5
+      ],
+      "role": "featured"
+    }
+  ]
+}
