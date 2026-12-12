@@ -45,9 +45,9 @@ Open it at https://bwstroup.github.io/labs/logic-lab/
 
 Open it at https://bwstroup.github.io/labs/vroom-garage/
 
-# Everett's Alphabet Zoo
+# Everett's Letter Lookout
 
-Everett's letters app with Keeper Lucy, a human zookeeper. Real animal photos for every letter A to Z (Alligator to Zebra) and a recorded Kokoro voice (Heart) that says each letter's name and sound: "B. B says buh. B is for bear!" Six games: Letter Book (26 stickers), First Letter, Find It, Trace It, Name Builder and Count, each with three levels. Photo credits and a press-and-hold reset are under Grown-ups.
+Everett's letters app (called Alphabet Zoo until December 12, 2026; the folder keeps that name so home-screen icons still work), with Keeper Lucy, a human zookeeper. Real animal photos for every letter A to Z (Alligator to Zebra) and a recorded Kokoro voice (Heart) that says each letter's name and sound: "B. B says buh. B is for bear!" Six games: Letter Book (26 stickers), First Letter, Find It, Trace It, Name Builder and Count, each with three levels. Photo credits and a press-and-hold reset are under Grown-ups.
 
 Open it at https://bwstroup.github.io/labs/alphabet-zoo/
 
