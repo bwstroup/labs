@@ -7,8 +7,8 @@ The Systems Binder (SOP-012) holds the full register, including apps that are no
 
 | Code | App | Folder | Learners | Domains | Version | Status |
 |---|---|---|---|---|---|---|
-| WGT-101 | Letter Lookout | `alphabet-zoo` | Everett | LA | v3 · 2026-12-12 | Active |
-| WGT-102 | Everett's Observatory | `everetts-observatory` | Everett | ES, LA | v1 · 2026-11-01 | Active |
+| WGT-101 | Letter Lookout | `alphabet-zoo` | Everett | LA, ES | v4 · 2026-12-12 | Active |
+| WGT-102 | Observatory forward page | `everetts-observatory` | Everett | ES, LA | v2 · 2026-12-12 | Merged into WGT-101 |
 | WGT-103 | Vroom Garage | `vroom-garage` | Everett | MA, LA, EN | v3 · 2026-12-12 | Active |
 | WGT-104 | Dino World | `dino-world` | Everett | LS, MA | v5 · 2026-11-07 | Active |
 | WGT-105 | Vehicle Lot | `vehicle-lot` | Everett | MA, LK | v1 · 2026-11-21 | Active |
