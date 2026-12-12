@@ -1,0 +1,22 @@
+{
+ "_note": "Vroom Garage spoken instructions, one per game step. Voice af_heart, the same voice as Alphabet Zoo. Record: KOKORO_DIR=<model folder> python3 tools/record_voice.py vroom-garage/voice_script.json vroom-garage/voice.json",
+ "voice": "af_heart",
+ "speed": 0.95,
+ "raw": true,
+ "lines": {
+  "garage": "Pick a vehicle to see it up close.",
+  "show": "Press the big orange button to make it go. Press the other button to count.",
+  "match_pic": "Find two cards that match. Tap a card to turn it over.",
+  "match_num": "Find each vehicle and its number. Tap a card to turn it over.",
+  "park": "Drive the vehicle to the parking spot with its number.",
+  "count": "How many look like this one? Tap each one to count it. Then tap the number.",
+  "order": "Line them up. Tap the smallest number first.",
+  "rescue": "Someone needs help! Pick a rescue.",
+  "call_pick": "Someone needs help! Who do we call? Tap a vehicle.",
+  "call_work": "Now help them in order. Tap number one first.",
+  "fire_pick": "Fire! Which vehicle can put it out? Tap one.",
+  "fire_work": "Spray the fires in order. Tap number one first.",
+  "puzzle_pick": "Pick a vehicle for your puzzle.",
+  "puzzle": "Drag each piece to its place in the picture."
+ }
+}
