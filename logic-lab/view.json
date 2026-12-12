@@ -1,0 +1,15 @@
+{
+  "code": "WGT-125",
+  "name": "Logic Lab",
+  "world": "Logic Lab",
+  "learners": [
+    "felix"
+  ],
+  "domains": [
+    "LG"
+  ],
+  "engine": null,
+  "status": "Active",
+  "mergedInto": null,
+  "concepts": []
+}

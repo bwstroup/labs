@@ -37,7 +37,7 @@ for f, n, b, w, i, q in APPS:
     assert (ROOT / f / i).exists(), f"missing icon {f}/{i}"
     assert (ROOT / f / "index.html").exists(), f"missing app {f}"
     assert f in BATON, f"{n} ({f or 'top level'}) has no row in BATON.md"
-apps = [dict(id=f or "word-lab", href=f"../{f}/{q}" if f else "../", icon=f"../{f}/{i}" if f else f"../{i}", name=n, blurb=b, who=w, version=BATON[f]["version"], date=BATON[f]["date"]) for f, n, b, w, i, q in APPS]
+apps = [dict(id=f or "word-lab", href=f"../{f}/{q}" if f else "../", icon=f"../{f}/{i}" if f else f"../{i}", name=n, blurb=b, who=w, code=BATON[f]["code"], version=BATON[f]["version"], date=BATON[f]["date"]) for f, n, b, w, i, q in APPS]
 TPL = (ROOT / "launcher" / "template.html").read_text()
 for who, title, short in [("felix", "Felix's Apps", "Felix"), ("everett", "Everett's Apps", "Everett")]:
     out = TPL.replace("__WHO__", who).replace("__TITLE__", html.escape(title)).replace("__SHORT__", short)

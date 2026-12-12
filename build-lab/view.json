@@ -1,0 +1,16 @@
+{
+  "code": "WGT-118",
+  "name": "Build Lab",
+  "world": "Build Lab",
+  "learners": [
+    "felix"
+  ],
+  "domains": [
+    "EN",
+    "MA"
+  ],
+  "engine": null,
+  "status": "Active",
+  "mergedInto": null,
+  "concepts": []
+}

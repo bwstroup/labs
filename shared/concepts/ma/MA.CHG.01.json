@@ -1,0 +1,119 @@
+{
+  "code": "MA.CHG.01",
+  "title": "Rate of change",
+  "domain": "MA",
+  "strand": "CHG",
+  "status": "pilot",
+  "updated": "2026-12-12",
+  "idea": "A rate says how fast one amount changes as another changes: the change in the first for each one step of the second.",
+  "prereqs": [
+    "MA.NUM.01"
+  ],
+  "leadsTo": [
+    "MA.CHG.02"
+  ],
+  "modes": [
+    "things moving at different speeds",
+    "a table of before and after",
+    "a line graph",
+    "a slope drawn as rise over run",
+    "an equation"
+  ],
+  "mixups": [
+    {
+      "id": "height-not-steepness",
+      "text": "Reads how high the line is instead of how steep it is.",
+      "hint": "Look at how much the line drops in one step, not how high it is."
+    },
+    {
+      "id": "wrong-step",
+      "text": "Divides the change by the wrong number of steps, or forgets to divide.",
+      "hint": "Count how many minutes passed, then share the change equally among them."
+    },
+    {
+      "id": "sign",
+      "text": "Loses track of whether the amount went up or down.",
+      "hint": "Going down means the amount is being used up."
+    }
+  ],
+  "levels": {
+    "0": {
+      "ican": "I can tell which one is faster and which one is slower."
+    },
+    "1": {
+      "ican": "I can say how much more there is each time in a growing pattern."
+    },
+    "2": {
+      "ican": "I can read from a line graph how much something changes each minute.",
+      "practice": {
+        "bands": [
+          {
+            "rates": [
+              5,
+              10,
+              20
+            ],
+            "minutes": 5,
+            "tick": 1
+          },
+          {
+            "rates": [
+              10,
+              15,
+              20,
+              25
+            ],
+            "minutes": 6,
+            "tick": 1
+          },
+          {
+            "rates": [
+              20,
+              25,
+              30,
+              40,
+              50
+            ],
+            "minutes": 6,
+            "tick": 1
+          }
+        ]
+      }
+    },
+    "3": {
+      "ican": "I can find the steepness of a straight line as a rate: change in one amount for each step of the other.",
+      "practice": {
+        "bands": [
+          {
+            "rates": [
+              15,
+              25,
+              35,
+              45
+            ],
+            "minutes": 8,
+            "tick": 2
+          },
+          {
+            "rates": [
+              12,
+              18,
+              24,
+              36,
+              45
+            ],
+            "minutes": 9,
+            "tick": 3
+          }
+        ]
+      }
+    },
+    "4": {
+      "ican": "I can find the average rate of change of a curve between two points."
+    },
+    "5": {
+      "ican": "I can find the derivative: the rate of change at a single point, as the slope of the touching line."
+    }
+  },
+  "credits": []
+}
