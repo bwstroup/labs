@@ -31,7 +31,7 @@ Code copies Version and Date into each app with `python3 tools/sync_versions.py`
 | Dino World | `dino-world` | free | v5 | 2026-11-07 |
 | Observatory | `everetts-observatory` | free | v1 | 2026-11-01 |
 | Vehicle Lot | `vehicle-lot` | free | v1 | 2026-11-21 |
-| Alphabet Zoo | `alphabet-zoo` | Code | v2 | 2026-12-12 |
+| Letter Lookout | `alphabet-zoo` | free | v3 | 2026-12-12 |
 | Launchers | `launcher` | free | v4 | 2026-12-08 |
 | Matter and Motion | `matter-and-motion` | free | v8 | 2026-12-10 |
 | Shared engine | `shared/engine` | free | v5 | 2026-12-08 |

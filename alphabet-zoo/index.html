@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Alphabet Zoo">
+<meta name="apple-mobile-web-app-title" content="Letter Lookout">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#2F7D4A">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="apple-touch-icon.png">
-<title>Everett's Alphabet Zoo</title>
+<title>Everett's Letter Lookout</title>
 <style>
 :root{
   --leaf:#2F7D4A; --leaf2:#4FA36A; --leafSoft:#DDF0D9; --sun:#FFC83D; --sunSoft:#FFF2C6;
@@ -238,7 +238,7 @@ function win(again){ ST.stars++; save(); sFan(); setTimeout(()=>say('win'),500);
 
 function home(){
   const T=[['book','Letter Book','#2F7D4A'],['first','First Letter','#A8693A'],['find','Find It','#D9485F'],['trace','Trace It','#3A7BB8'],['spell','Name Builder','#8A5BB0'],['count','Count','#C9921A']];
-  APP.innerHTML=`<div class="top"><div class="keeper">${keeper('happy')}<div class="bubble">Welcome to the Alphabet Zoo! <button class="speak" id="hi" aria-label="Hear it">${IC.speak}</button></div></div><div class="spacer"></div><div class="stars">${IC.star}<span>${ST.stars}</span></div></div>
+  APP.innerHTML=`<div class="top"><div class="keeper">${keeper('happy')}<div class="bubble">Welcome to Letter Lookout! <button class="speak" id="hi" aria-label="Hear it">${IC.speak}</button></div></div><div class="spacer"></div><div class="stars">${IC.star}<span>${ST.stars}</span></div></div>
    <div class="home">${T.map(([k,n,c])=>`<button class="tile" data-g="${k}" style="--c:${c}"><div class="ic">${TILEART[k]}</div><span>${n}</span></button>`).join('')}</div>
    <div class="grown"><button id="gu">Grown-ups</button></div>`;
   $('#hi').onclick=()=>say('hello');
@@ -423,7 +423,7 @@ home();
 </script>
 <!-- app-version: start -->
 <!-- Kept in step with BATON.md. To change it, change BATON.md and run tools/sync_versions.py. -->
-<script>window.APP_VERSION={"app": "Alphabet Zoo", "version": "v2", "date": "2026-12-09"};</script>
+<script>window.APP_VERSION={"app": "Letter Lookout", "version": "v3", "date": "2026-12-12"};</script>
 <!-- app-version: end -->
 </body>
 </html>
