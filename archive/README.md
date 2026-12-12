@@ -6,3 +6,4 @@ Its old address forwards to the app that replaced it, so home-screen icons keep 
 | App | Moved here | Now part of |
 |---|---|---|
 | Everett's Observatory (`everetts-observatory`) | 2026-12-12 | Letter Lookout's Sky wing (`alphabet-zoo`) |
+| Vehicle Lot (`vehicle-lot`) | 2026-12-12 | Vroom Garage's The Lot (`vroom-garage`) |
