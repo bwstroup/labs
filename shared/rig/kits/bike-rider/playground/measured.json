@@ -1,0 +1,76 @@
+{
+ "01-wheel": {
+  "size": [
+   640,
+   640
+  ],
+  "center": [
+   319.6,
+   319.6
+  ],
+  "radius": 313.8,
+  "file": "playground/01-wheel.webp",
+  "src": "playground-src/01-wheel.png"
+ },
+ "02-frame": {
+  "size": [
+   640,
+   356
+  ],
+  "points": {
+   "rear_axle": [
+    13.2,
+    323.3
+   ],
+   "bb": [
+    303.1,
+    317.7
+   ],
+   "front_axle": [
+    629.7,
+    326.2
+   ],
+   "saddle": [
+    188.7,
+    34.0
+   ],
+   "bar": [
+    574.1,
+    20.9
+   ]
+  },
+  "file": "playground/02-frame.webp",
+  "src": "playground-src/02-frame.png"
+ },
+ "03-chainring": {
+  "size": [
+   640,
+   640
+  ],
+  "center": [
+   319.6,
+   319.6
+  ],
+  "radius": 313.4,
+  "file": "playground/03-chainring.webp",
+  "src": "playground-src/03-chainring.png"
+ },
+ "09-forearm-hand": {
+  "size": [
+   640,
+   164
+  ],
+  "points": {
+   "elbow": [
+    68.1,
+    65.4
+   ],
+   "hand": [
+    546.6,
+    67.0
+   ]
+  },
+  "file": "playground/09-forearm-hand.webp",
+  "src": "playground-src/09-forearm-hand.png"
+ }
+}

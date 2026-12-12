@@ -6,6 +6,7 @@ Parts that more than one app uses, kept once. Apps link to them with `../shared/
 |---|---|---|
 | `engine/` | The study-app engine, by version (`engine/v1/`): shell, card blocks, graph playground and slider models, Pencil pad with label-the-diagram, KaTeX equations, the Lab Design Sheet look. Its own `README.md`, `CHANGELOG.md` and `VERSION`. | Matter and Motion, Code Lab; Life Lab next |
 | `content/index.json` | The address book: every study card's address (`app/module/card`) mapped to its file or an outside link. Built by `tools/build_index.py`. | The engine, for chips between apps |
+| `rig/` | The parts rig: rigid parts and a joint map, assembled and animated on a canvas (`rig/v1/rig.js`), with kits of parts (`rig/kits/bike-rider/`). Its own `README.md`, `CHANGELOG.md`, `VERSION` and baton row. | Energy Lab next (Pedal Power rider) |
 | `vendor/` | Third-party code, copied in with its licence, never loaded from a CDN. `vendor/katex/` (MIT). | The engine |
 
 More folders (core, kids, art) come later, one step at a time, following the shared architecture plan.

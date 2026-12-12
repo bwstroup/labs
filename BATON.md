@@ -39,7 +39,7 @@ Code copies Version and Date into each app with `python3 tools/sync_versions.py`
 | Code Lab | `code-lab` | free | v6 | 2026-12-10 |
 | Relationships Lab | `relationships-lab` | free | v3 | 2026-12-10 |
 | Engineering Lab | `engineering-lab` | free | v3 | 2026-12-10 |
-| Parts rig (animator) | `shared/rig` | Code | v0 | 2026-12-12 |
+| Parts rig (animator) | `shared/rig` | free | v1 | 2026-12-12 |
 
 ## Where the starting versions came from (December 2, 2026)
 

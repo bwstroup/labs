@@ -1,0 +1,370 @@
+/* Parts rig v1: rigid parts joined at pivots, assembled and animated on a canvas.
+   Load with <script src="../shared/rig/v1/rig.js"></script>; it defines window.Rig.
+
+   A kit (shared/rig/kits/<name>/) holds:
+     kit.json      parts (box, joints, drawn art, optional Playground art), rig settings, layers, credits
+     drawn/*.svg   Claude's drawn parts: the geometry source and the fallback
+     playground/   Playground parts as transparent WebP, plus measured.json from tools/rig/cutout.py
+
+   Rig.loadKit(url, {art}) loads a kit and runs the proportion checker. A Playground part that fails
+   the checker is replaced by its drawn part, and kit.report says which and why.
+   Rig.motions.pedal(kit, theta) poses the bike and rider for crank angle theta.
+   Rig.player(canvas, kit, opts) draws and animates it; it pauses when hidden or off screen.
+
+   Units: kit units, y down. The bike's rear axle is at (0, 0). Angles in degrees unless named *Rad. */
+(function (root) {
+  'use strict';
+  var Rig = { VERSION: '1.0.0' };
+  var D2R = Math.PI / 180;
+
+  /* ---------- geometry ---------- */
+
+  // 2-bone IK. From joint `from`, bones of length a then b, reach `to`.
+  // `pick(c1, c2)` chooses between the two bend directions; default: the first bone points most forward (+x).
+  // Returns {mid, a1, a2, inner, reach, straight}: mid joint, bone angles (deg), inner angle at the mid joint (deg),
+  // reach as a fraction of a+b, and whether the target was out of reach (the limb then locks straight).
+  function ik2(from, to, a, b, pick) {
+    var dx = to[0] - from[0], dy = to[1] - from[1], d0 = Math.hypot(dx, dy);
+    var d = Math.max(Math.abs(a - b) + 1e-6, Math.min(d0, a + b - 1e-6));
+    var base = Math.atan2(dy, dx);
+    var t = Math.acos(Math.max(-1, Math.min(1, (a * a + d * d - b * b) / (2 * a * d))));
+    var c1 = base - t, c2 = base + t;
+    var a1 = pick ? pick(c1, c2) : (Math.cos(c1) >= Math.cos(c2) ? c1 : c2);
+    var mid = [from[0] + a * Math.cos(a1), from[1] + a * Math.sin(a1)];
+    var a2 = Math.atan2(to[1] - mid[1], to[0] - mid[0]);
+    var inner = Math.acos(Math.max(-1, Math.min(1, (a * a + b * b - d * d) / (2 * a * b)))) / D2R;
+    return { mid: mid, a1: a1 / D2R, a2: a2 / D2R, inner: inner, reach: d0 / (a + b), straight: d0 >= a + b };
+  }
+  Rig.ik2 = ik2;
+
+  function polar(p, len, deg) { return [p[0] + len * Math.cos(deg * D2R), p[1] + len * Math.sin(deg * D2R)]; }
+  function add(p, q) { return [p[0] + q[0], p[1] + q[1]]; }
+  Rig.polar = polar;
+
+  // Similarity transform that sends picture pixels P1, P2 to local points p1, p2: [a, b, c, d, e, f] for ctx.transform.
+  function fit2(P1, P2, p1, p2) {
+    var s = Math.hypot(p2[0] - p1[0], p2[1] - p1[1]) / Math.hypot(P2[0] - P1[0], P2[1] - P1[1]);
+    var r = Math.atan2(p2[1] - p1[1], p2[0] - p1[0]) - Math.atan2(P2[1] - P1[1], P2[0] - P1[0]);
+    var a = s * Math.cos(r), b = s * Math.sin(r);
+    return [a, b, -b, a, p1[0] - (a * P1[0] - b * P1[1]), p1[1] - (b * P1[0] + a * P1[1])];
+  }
+  function apply(m, P) { return [m[0] * P[0] + m[2] * P[1] + m[4], m[1] * P[0] + m[3] * P[1] + m[5]]; }
+
+  /* ---------- loading ---------- */
+
+  function loadImage(url) {
+    return new Promise(function (ok, fail) {
+      var im = new Image();
+      im.onload = function () { ok(im); };
+      im.onerror = function () { fail(new Error('could not load ' + url)); };
+      im.src = url;
+    });
+  }
+  function getJSON(url, optional) {
+    return fetch(url).then(function (r) {
+      if (!r.ok) { if (optional) return null; throw new Error('could not load ' + url); }
+      return r.json();
+    }).catch(function (e) { if (optional) return null; throw e; });
+  }
+
+  // A darker copy for far-side limbs. Done once at load: canvas filters are not on every iPad.
+  function shaded(img, w, h, amount) {
+    var c = document.createElement('canvas');
+    c.width = w; c.height = h;
+    var g = c.getContext('2d');
+    g.drawImage(img, 0, 0, w, h);
+    g.globalCompositeOperation = 'source-atop';
+    g.fillStyle = 'rgba(20,16,12,' + amount + ')';
+    g.fillRect(0, 0, w, h);
+    return c;
+  }
+
+  // Map a part's picture into its local units. Returns the ctx.transform matrix, or throws with a reason.
+  function placeArt(part, art, meas) {
+    if (art === 'drawn') {
+      var bx = part.box, s = bx[2] / part.drawnImg.naturalWidth;
+      return [s, 0, 0, s, bx[0], bx[1]];
+    }
+    var fit = part.playground.fit;
+    if (fit === 'circle') {
+      if (!meas.center || !meas.radius) throw new Error('no measured circle');
+      var k = part.radius / meas.radius;
+      return [k, 0, 0, k, -meas.center[0] * k, -meas.center[1] * k];
+    }
+    var names = Object.keys(fit);
+    if (names.length < 2) throw new Error('fit needs two joints');
+    var P1 = meas.points && meas.points[names[0]], P2 = meas.points && meas.points[names[1]];
+    if (!P1 || !P2) throw new Error('joint ' + (!P1 ? names[0] : names[1]) + ' was not measured');
+    return fit2(P1, P2, fit[names[0]], fit[names[1]]);
+  }
+
+  // Check a Playground part's other measured joints against the joint map: each within tol of the fit span.
+  // Joints named in playground.follow (attachment points such as a saddle) may sit up to followTol away;
+  // they then move to where the art has them, in part.at. Every other joint must be within tol.
+  function checkJoints(name, part, m, meas, tol, followTol, lines) {
+    var fit = part.playground.fit, ok = true, follow = part.playground.follow || [];
+    if (fit === 'circle') {
+      lines.push({ ok: true, part: name, text: name + ': circle fitted, radius ' + meas.radius.toFixed(0) + ' px → ' + part.radius + ' units' });
+      return true;
+    }
+    var names = Object.keys(fit), span = Math.hypot(fit[names[1]][0] - fit[names[0]][0], fit[names[1]][1] - fit[names[0]][1]);
+    Object.keys(meas.points || {}).forEach(function (j) {
+      if (fit[j] || !part.joints[j]) return;
+      var got = apply(m, meas.points[j]), want = part.joints[j];
+      var err = Math.hypot(got[0] - want[0], got[1] - want[1]) / span;
+      var follows = follow.indexOf(j) >= 0, lim = follows ? followTol : tol, pass = err <= lim;
+      ok = ok && pass;
+      if (pass && follows) part.at[j] = [got[0], got[1]];
+      lines.push({ ok: pass, part: name, text: name + ': ' + j + ' off by ' + (err * 100).toFixed(1) + '% of ' + names[0] + '–' + names[1] +
+        (follows ? (pass ? ', within ' + (lim * 100) + '%, so the rig uses the art\'s ' + j : ' (limit ' + (lim * 100) + '%)') : (pass ? '' : ' (limit ' + (lim * 100) + '%)')) });
+    });
+    return ok;
+  }
+
+  // opts.art: 'best' (Playground where it passes, drawn otherwise) or 'drawn' (drawn parts only).
+  Rig.loadKit = function (url, opts) {
+    opts = opts || {};
+    var base = url.replace(/[^\/]*$/, '');
+    var want = opts.art || 'best';
+    return Promise.all([getJSON(url), getJSON(base + 'playground/measured.json', true)]).then(function (res) {
+      var kit = res[0], measured = res[1] || {};
+      kit.base = base;
+      kit.report = [];
+      var tol = (kit.checks && kit.checks.joint_tolerance) || 0.03;
+      var followTol = (kit.checks && kit.checks.follow_tolerance) || tol;
+      var names = Object.keys(kit.parts);
+      return Promise.all(names.map(function (name) {
+        var part = kit.parts[name];
+        part.name = name;
+        var jobs = [loadImage(base + part.drawn).then(function (im) { part.drawnImg = im; })];
+        if (want !== 'drawn' && part.playground && measured[name]) {
+          jobs.push(loadImage(base + measured[name].file).then(function (im) { part.pgImg = im; }, function () { part.pgImg = null; }));
+        }
+        return Promise.all(jobs);
+      })).then(function () {
+        names.forEach(function (name) {
+          var part = kit.parts[name], use = 'drawn', m;
+          part.at = {};
+          if (part.pgImg) {
+            try {
+              m = placeArt(part, 'playground', measured[name]);
+              if (checkJoints(name, part, m, measured[name], tol, followTol, kit.report)) use = 'playground';
+              else { part.at = {}; kit.report.push({ ok: false, part: name, text: name + ': Playground part failed the check, using the drawn part' }); }
+            } catch (e) {
+              kit.report.push({ ok: false, part: name, text: name + ': ' + e.message + ', using the drawn part' });
+            }
+          }
+          if (use === 'drawn') m = placeArt(part, 'drawn');
+          Object.keys(part.joints).forEach(function (j) { if (!part.at[j]) part.at[j] = part.joints[j]; });
+          var img = use === 'drawn' ? part.drawnImg : part.pgImg;
+          var w = img.naturalWidth, h = img.naturalHeight;
+          part.use = use;
+          part.img = img;
+          part.m = m;
+          part.dark = shaded(img, w, h, (kit.rig && kit.rig.far_shade) || 0.32);
+        });
+        return kit;
+      });
+    });
+  };
+
+  /* ---------- drawing ---------- */
+
+  // Draw one part with its parent joint at (x, y), turned by deg. item: {part, x, y, deg, far}
+  function drawPart(ctx, kit, it) {
+    var p = kit.parts[it.part];
+    ctx.save();
+    ctx.translate(it.x, it.y);
+    if (it.deg) ctx.rotate(it.deg * D2R);
+    if (it.scale) ctx.scale(it.scale, it.scale);
+    ctx.transform(p.m[0], p.m[1], p.m[2], p.m[3], p.m[4], p.m[5]);
+    ctx.drawImage(it.far ? p.dark : p.img, 0, 0);
+    ctx.restore();
+  }
+  Rig.drawPart = drawPart;
+
+  function drawItems(ctx, kit, pose) {
+    for (var i = 0; i < pose.items.length; i++) {
+      var it = pose.items[i];
+      if (it.draw) it.draw(ctx); else drawPart(ctx, kit, it);
+    }
+  }
+  Rig.drawPose = drawItems;
+
+  /* ---------- motions ---------- */
+
+  Rig.motions = {};
+
+  // Bike and rider. theta: crank angle in radians. Everything follows it:
+  // chainring turns with theta, wheels with theta x gear, pedals stay level, legs by IK, a small bob of sin(2 theta).
+  Rig.motions.pedal = function (kit, theta) {
+    var R = kit.rig, P = kit.parts, L = kit.lengths;
+    var F = P['02-frame'].at || P['02-frame'].joints;   // joints where the art in use has them
+    var bb = F.bb, crank = P['04-crank-arm'].joints.pedal[0];
+    var bob = (R.bob || 0) * Math.sin(2 * theta);
+    var hip = [F.saddle[0] + R.hip_from_saddle[0], F.saddle[1] + R.hip_from_saddle[1] + bob];
+    var tj = P['07-torso'].joints;
+    var shoulder = polar(hip, tj.shoulder[0], R.torso_lean), neck = polar(hip, tj.neck[0], R.torso_lean);
+    var hand = add(F.bar, R.hand_from_bar);
+    var thetaDeg = theta / D2R;
+    var items = [], checks = [];
+
+    function leg(t, far) {
+      var pd = polar(bb, crank, t / D2R);
+      var ankle = add(pd, R.ankle_from_pedal);
+      var k = ik2(hip, ankle, L.thigh, L.shin);
+      checks.push({ limb: far ? 'far leg' : 'near leg', ik: k });
+      return [
+        { part: '04-crank-arm', x: bb[0], y: bb[1], deg: t / D2R, far: far },
+        { part: '05-pedal', x: pd[0], y: pd[1], deg: 0, far: far },
+        { part: '10-thigh', x: hip[0], y: hip[1], deg: k.a1, far: far },
+        { part: '11-shin', x: k.mid[0], y: k.mid[1], deg: k.a2, far: far },
+        { part: '12-shoe', x: ankle[0], y: ankle[1], deg: 0, far: far }
+      ];
+    }
+    function arm(far) {
+      var sh = far ? add(shoulder, R.far_offset) : shoulder, hd = far ? add(hand, R.far_offset) : hand;
+      var pick = R.elbow === 'down' ? function (c1, c2) { return Math.sin(c1) > Math.sin(c2) ? c1 : c2; }
+                                    : function (c1, c2) { return Math.sin(c1) < Math.sin(c2) ? c1 : c2; };
+      var k = ik2(sh, hd, L.upper_arm, L.forearm, pick);
+      checks.push({ limb: far ? 'far arm' : 'near arm', ik: k });
+      return [
+        { part: '08-upper-arm', x: sh[0], y: sh[1], deg: k.a1, far: far },
+        { part: '09-forearm-hand', x: k.mid[0], y: k.mid[1], deg: k.a2, far: far }
+      ];
+    }
+    var chain = {
+      draw: function (ctx) {
+        var rr = R.rear_cog, cr = R.chain_ring;
+        ctx.save();
+        ctx.strokeStyle = R.chain_color; ctx.lineWidth = 7; ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(0, -rr); ctx.lineTo(bb[0], bb[1] - cr);
+        ctx.moveTo(0, rr); ctx.lineTo(bb[0], bb[1] + cr);
+        ctx.stroke();
+        ctx.fillStyle = R.cog_color;
+        ctx.beginPath(); ctx.arc(0, 0, rr, 0, 2 * Math.PI); ctx.fill();
+        ctx.restore();
+      }
+    };
+    var wheelDeg = thetaDeg * R.gear;
+    // Back to front.
+    items = items.concat(leg(theta + Math.PI, true), arm(true));
+    items.push({ part: '01-wheel', x: 0, y: 0, deg: wheelDeg });
+    items.push({ part: '01-wheel', x: F.front_axle[0], y: F.front_axle[1], deg: wheelDeg });
+    items.push(chain);
+    items.push({ part: '03-chainring', x: bb[0], y: bb[1], deg: thetaDeg });
+    items.push({ part: '02-frame', x: 0, y: 0, deg: 0 });
+    items.push({ part: '07-torso', x: hip[0], y: hip[1], deg: R.torso_lean });
+    var head = add(neck, R.head_from_neck);
+    items.push({ part: '06-head', x: head[0], y: head[1], deg: R.head_tilt || 0 });
+    items = items.concat(arm(false), leg(theta, false));
+    return {
+      items: items, checks: checks,
+      anchors: { hip: hip, shoulder: shoulder, neck: neck, head: head, hand: hand, bb: bb },
+      joints: { torso_neck: neck, head_neck: head }
+    };
+  };
+
+  /* ---------- proportion checker ---------- */
+
+  // Runs the motion over a full cycle and checks limbs and joins. Returns [{ok, text}].
+  Rig.checkMotion = function (kit, motion, steps) {
+    var C = kit.checks || {}, out = [], n = steps || 72, worst = {};
+    var maxInner = C.max_inner_angle || {}, minInner = C.min_inner_angle || 25;
+    for (var i = 0; i < n; i++) {
+      var pose = motion(kit, i / n * 2 * Math.PI);
+      pose.checks.forEach(function (c) {
+        var w = worst[c.limb] || (worst[c.limb] = { maxInner: 0, minInner: 180, straight: false, maxReach: 0 });
+        w.maxInner = Math.max(w.maxInner, c.ik.inner);
+        w.minInner = Math.min(w.minInner, c.ik.inner);
+        w.maxReach = Math.max(w.maxReach, c.ik.reach);
+        w.straight = w.straight || c.ik.straight;
+      });
+    }
+    Object.keys(worst).forEach(function (limb) {
+      var w = worst[limb], kind = /leg/.test(limb) ? 'knee' : 'elbow', lim = maxInner[kind] || 170;
+      var ok = !w.straight && w.maxInner <= lim && w.minInner >= minInner;
+      out.push({ ok: ok, text: limb + ': ' + kind + ' opens to ' + w.maxInner.toFixed(0) + '° at most (limit ' + lim + '°)' +
+        ', closes to ' + w.minInner.toFixed(0) + '°' + (w.straight ? ', and cannot reach its target' : '') });
+    });
+    var parts = kit.parts;
+    (C.pairs || []).forEach(function (pair) {
+      var r1 = parts[pair[0]].radius, r2 = parts[pair[1]].radius, e = Math.abs(r1 - r2) / Math.max(r1, r2);
+      out.push({ ok: e <= (C.pair_tolerance || 0.02), text: pair.join(' and ') + ' differ by ' + (e * 100).toFixed(1) + '%' });
+    });
+    return out;
+  };
+
+  /* ---------- player ---------- */
+
+  // opts: motion (function), view [x, y, w, h] in kit units, background (CSS colour or null),
+  //       rate (crank turns per second), after(ctx, pose) for effects drawn on top, ground (y of the road or null).
+  Rig.player = function (canvas, kit, opts) {
+    var ctx = canvas.getContext('2d');
+    var theta = opts.theta || 0, rate = opts.rate || 0, running = false, raf = 0, last = 0;
+    var visible = true, onScreen = true, wanted = false;
+    var reduce = root.matchMedia && root.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function size() {
+      var dpr = Math.min(root.devicePixelRatio || 1, 2);
+      var r = canvas.getBoundingClientRect();
+      var w = Math.max(1, Math.round(r.width * dpr)), h = Math.max(1, Math.round(r.height * dpr));
+      if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+    }
+    function draw() {
+      size();
+      var v = opts.view, s = Math.min(canvas.width / v[2], canvas.height / v[3]);
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      if (opts.background) { ctx.fillStyle = opts.background; ctx.fillRect(0, 0, canvas.width, canvas.height); }
+      else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.setTransform(s, 0, 0, s, (canvas.width - v[2] * s) / 2 - v[0] * s, (canvas.height - v[3] * s) / 2 - v[1] * s);
+      if (opts.before) opts.before(ctx);
+      var pose = opts.motion(kit, theta);
+      drawItems(ctx, kit, pose);
+      if (opts.after) opts.after(ctx, pose);
+      return pose;
+    }
+    function frame(t) {
+      raf = 0;
+      if (!running) return;
+      var dt = last ? Math.min(0.1, (t - last) / 1000) : 0;
+      last = t;
+      theta = (theta + 2 * Math.PI * rate * dt) % (2 * Math.PI);
+      draw();
+      raf = root.requestAnimationFrame(frame);
+    }
+    function update() {
+      var go = wanted && visible && onScreen && rate > 0 && !reduce;
+      if (go && !running) { running = true; last = 0; raf = root.requestAnimationFrame(frame); }
+      if (!go && running) { running = false; if (raf) root.cancelAnimationFrame(raf); raf = 0; }
+    }
+    function onVis() { visible = !document.hidden; update(); }
+    document.addEventListener('visibilitychange', onVis);
+    var io = null;
+    if (root.IntersectionObserver) {
+      io = new IntersectionObserver(function (es) { onScreen = es[0].isIntersecting; update(); });
+      io.observe(canvas);
+    }
+    var ro = null;
+    if (root.ResizeObserver) { ro = new ResizeObserver(function () { if (!running) draw(); }); ro.observe(canvas); }
+    draw();
+    return {
+      start: function () { wanted = true; update(); },
+      stop: function () { wanted = false; update(); },
+      setRate: function (r) { rate = r; if (!running) draw(); update(); },
+      setTheta: function (t) { theta = t; draw(); },
+      get theta() { return theta; },
+      get running() { return running; },
+      draw: draw,
+      destroy: function () {
+        wanted = false; update();
+        document.removeEventListener('visibilitychange', onVis);
+        if (io) io.disconnect();
+        if (ro) ro.disconnect();
+      }
+    };
+  };
+
+  root.Rig = Rig;
+})(typeof window !== 'undefined' ? window : globalThis);

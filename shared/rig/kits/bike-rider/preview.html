@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parts rig preview: bike and rider</title>
+<style>
+  :root { --paper:#F6F7F3; --mat:#DFE7E1; --ink:#1D2924; --muted:#55645D; --line:#CBD3CC; --patina:#2F5D4B; --copper-deep:#8A4B2E; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--mat); color: var(--ink); font: 18px/1.45 "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 980px; margin: 0 auto; padding: 24px 20px 48px; }
+  h1 { font-size: 26px; margin: 0 0 4px; }
+  .sub { color: var(--muted); margin: 0 0 18px; }
+  .frame { background: var(--paper); border: 1px solid var(--ink); padding: 0; }
+  canvas { display: block; width: 100%; aspect-ratio: 16 / 9; }
+  .plate { display: inline-block; margin: 10px 0 0; padding: 6px 12px; background: var(--paper); border: 1px solid var(--line); font-size: 16px; color: var(--muted); }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 16px 0 0; }
+  .row > span { min-width: 64px; font-weight: 700; }
+  button { min-height: 44px; min-width: 44px; padding: 8px 14px; font: inherit; font-size: 17px; color: var(--ink); background: var(--paper); border: 1px solid var(--ink); border-radius: 0; cursor: pointer; }
+  button[aria-pressed="true"] { background: var(--patina); color: var(--paper); border-color: var(--patina); }
+  h2 { font-size: 20px; margin: 28px 0 8px; }
+  ul.checks { list-style: none; padding: 0; margin: 0; }
+  ul.checks li { padding: 6px 0; border-bottom: 1px solid var(--line); }
+  ul.checks li b { display: inline-block; width: 72px; }
+  .warn b { color: var(--copper-deep); }
+  table { border-collapse: collapse; width: 100%; font-size: 17px; }
+  td, th { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+  .credit { color: var(--muted); font-size: 16px; margin-top: 24px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Parts rig preview: bike and rider</h1>
+  <p class="sub">One crank angle moves everything: chainring, wheels, pedals, legs and a small body bob.</p>
+  <div class="frame"><canvas id="stage" aria-label="A child pedaling a bike, side view"></canvas></div>
+  <div class="plate" id="plate">Loading the parts…</div>
+
+  <div class="row" role="group" aria-label="Pace">
+    <span>Pace</span>
+    <button data-pace="0">Resting</button><button data-pace="0.5">Easy</button><button data-pace="1" aria-pressed="true">Steady</button><button data-pace="1.5">Hard</button><button data-pace="2">Flat out</button>
+  </div>
+  <div class="row" role="group" aria-label="Art">
+    <span>Art</span>
+    <button data-art="best" aria-pressed="true">Playground parts where ready</button><button data-art="drawn">Drawn parts only</button>
+  </div>
+  <div class="row">
+    <span>Joints</span>
+    <button id="joints" aria-pressed="false">Show joint dots</button>
+  </div>
+
+  <h2>Checks</h2>
+  <ul class="checks" id="checks"></ul>
+  <h2>Parts</h2>
+  <table><thead><tr><th>Part</th><th>Art used</th></tr></thead><tbody id="parts"></tbody></table>
+  <p class="credit" id="credit"></p>
+</main>
+<script src="../../v1/rig.js"></script>
+<script>
+(function () {
+  var canvas = document.getElementById('stage'), player = null, kit = null, joints = false;
+  var pace = 1, art = 'best';
+  // Pedal Power's cadence: none at rest, then 0.3 + 0.45 x pace turns a second.
+  function rate(p) { return p > 0 ? 0.3 + 0.45 * p : 0; }
+  function dots(ctx, pose) {
+    if (!joints) return;
+    var a = pose.anchors;
+    ctx.fillStyle = '#6B3FA0';
+    [a.hip, a.shoulder, a.neck, a.hand, a.bb].concat(pose.checks.map(function (c) { return c.ik.mid; })).forEach(function (p) {
+      ctx.beginPath(); ctx.arc(p[0], p[1], 9, 0, 2 * Math.PI); ctx.fill();
+    });
+  }
+  function ground(ctx) {
+    ctx.fillStyle = 'rgba(29,41,36,0.10)';
+    ctx.beginPath(); ctx.ellipse(340, kit.rig.ground + 6, 560, 16, 0, 0, 2 * Math.PI); ctx.fill();
+    ctx.strokeStyle = '#CBD3CC'; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.moveTo(-400, kit.rig.ground); ctx.lineTo(1100, kit.rig.ground); ctx.stroke();
+  }
+  function line(ok, text) {
+    var li = document.createElement('li');
+    if (!ok) li.className = 'warn';
+    li.innerHTML = '<b>' + (ok ? 'Pass' : 'Check') + '</b>';
+    li.appendChild(document.createTextNode(text));
+    return li;
+  }
+  function load() {
+    if (player) player.destroy();
+    document.getElementById('plate').textContent = 'Loading the parts…';
+    Rig.loadKit('kit.json', { art: art }).then(function (k) {
+      kit = k;
+      player = Rig.player(canvas, kit, { motion: Rig.motions.pedal, view: [-260, -640, 1200, 840], rate: rate(pace), before: ground, after: dots, theta: 0.6 });
+      player.start();
+      window.__player = player;
+      var pg = Object.keys(kit.parts).filter(function (n) { return kit.parts[n].use === 'playground'; }).length;
+      document.getElementById('plate').textContent = 'Pedal Power rider · Parts rig v' + Rig.VERSION + ' · ' + pg + ' of 12 parts from Playground';
+      var ul = document.getElementById('checks'); ul.textContent = '';
+      kit.report.concat(Rig.checkMotion(kit, Rig.motions.pedal)).forEach(function (r) { ul.appendChild(line(r.ok, r.text)); });
+      ul.appendChild(line(true, kit.checks.note));
+      var tb = document.getElementById('parts'); tb.textContent = '';
+      Object.keys(kit.parts).forEach(function (n) {
+        var tr = document.createElement('tr');
+        tr.innerHTML = '<td></td><td></td>';
+        tr.children[0].textContent = n;
+        tr.children[1].textContent = kit.parts[n].use === 'playground' ? 'Playground' : 'Drawn';
+        tb.appendChild(tr);
+      });
+      document.getElementById('credit').textContent = kit.credits.drawn + '. ' + (pg ? kit.credits.playground + '.' : '');
+      window.__rigReady = true;
+    }).catch(function (e) {
+      document.getElementById('plate').textContent = 'The parts did not load: ' + e.message;
+    });
+  }
+  function press(sel, btn) { document.querySelectorAll(sel).forEach(function (b) { b.setAttribute('aria-pressed', String(b === btn)); }); }
+  document.querySelectorAll('[data-pace]').forEach(function (b) {
+    b.addEventListener('click', function () { pace = +b.dataset.pace; press('[data-pace]', b); if (player) player.setRate(rate(pace)); });
+  });
+  document.querySelectorAll('[data-art]').forEach(function (b) {
+    b.addEventListener('click', function () { if (art === b.dataset.art) return; art = b.dataset.art; press('[data-art]', b); window.__rigReady = false; load(); });
+  });
+  document.getElementById('joints').addEventListener('click', function () {
+    joints = !joints; this.setAttribute('aria-pressed', String(joints)); this.textContent = joints ? 'Hide joint dots' : 'Show joint dots'; if (player) player.draw();
+  });
+  load();
+})();
+</script>
+</body>
+</html>
