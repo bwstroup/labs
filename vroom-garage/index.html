@@ -48,6 +48,7 @@ img{max-width:100%;-webkit-user-drag:none}
 .bar .grow{flex:1;min-width:0}
 .title{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;color:var(--muted);letter-spacing:.02em;min-width:0}
 .title svg{width:30px;height:30px;color:var(--ink);flex:none}
+@media (max-aspect-ratio:1/1){#call .title,#fire .title,#park .title{font-size:0;gap:0}} /* portrait: crowded bars keep the icon, drop the words, to make room for the speech button */
 .seg{display:flex;gap:6px;background:rgba(255,255,255,.55);padding:5px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--hair)}
 .seg button{min-width:58px;height:50px;padding:0 14px;border-radius:999px;font-family:var(--num);font-weight:700;font-size:24px;font-variant-numeric:tabular-nums;color:var(--muted);display:grid;place-items:center;transition:background .2s,color .2s}
 .seg button.on{background:var(--ink);color:#fff}
@@ -233,7 +234,8 @@ body.gentle .screen,body.gentle .screen.on{transition-duration:.5s}
 /* ===== expansion: 48 vehicles, Fire Rescue, Letters ===== */
 .ld-road{grid-template-columns:repeat(48,1fr);gap:3px}
 .ld-road i{height:10px}
-.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}
+.tiles{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-flow:dense}
+.tiles .tile.wide{grid-column:span 2} /* 7 tiles: Rescue spans two so no hole is left */
 @media (max-aspect-ratio:1/1){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .tile .lab{padding:8px 14px;font-size:16px}
 .gsec{grid-column:1/-1;display:flex;align-items:center;gap:10px;padding:10px 4px 0;color:var(--muted);font-weight:600;font-size:16px}
@@ -488,7 +490,8 @@ body.gentle .screen,body.gentle .screen.on{transition-duration:.5s}
 <div class="overlay" id="book"><div class="panel2"><div class="p2head"><span data-ic="book"></span><b>Letter Book</b><span class="grow"></span><button class="icon-btn press" id="bookClose" data-ic="check" aria-label="Close"></button></div><div class="bkgrid" id="bookGrid"></div></div></div>
 <div class="overlay" id="grown"><div class="panel2 gpanel"><div class="p2head"><span data-ic="gear"></span><b>Grown-ups</b><span class="grow"></span><button class="icon-btn press" id="gClose" data-ic="check" aria-label="Done"></button></div>
   <div class="grow-row"><div><b>Sound</b><small>Vehicle sounds and chimes</small></div><button class="switch" role="switch" id="gSound" aria-label="Sound"></button></div>
-  <div class="grow-row"><div><b>Gentle pace</b><small>Slower motion, calmer loops, and Count and Letters wait for a tap on the arrow. Turn off for the original pace.</small></div><button class="switch" role="switch" id="gGentle" aria-label="Gentle pace"></button></div>
+  <div class="grow-row"><div><b>Spoken instructions</b><small>A voice says what to do when each game starts. The speech button repeats it.</small></div><button class="switch" role="switch" id="gVoice" aria-label="Spoken instructions"></button></div>
+  <div class="grow-row"><div><b>Gentle pace</b><small>Slower motion, calmer loops, and How Many? waits for a tap on the arrow. Turn off for the original pace.</small></div><button class="switch" role="switch" id="gGentle" aria-label="Gentle pace"></button></div>
   <div id="gRows"></div>
   <p class="gnote">Progress is saved on this iPad only. Safari and the Home Screen icon keep separate progress. Hold a button for about 2 seconds to reset that part.</p></div></div>
 
@@ -1684,7 +1687,7 @@ const IC={
 };
 function icons(root=document){root.querySelectorAll('[data-ic]').forEach(e=>{if(!e.dataset.icd){e.insertAdjacentHTML('afterbegin',IC[e.dataset.ic]||'');e.dataset.icd=1}})}
 
-/* ---------- sound (all made right here, no voice) ---------- */
+/* ---------- sound: effects made right here; spoken instructions are recorded Kokoro clips in voice.json ---------- */
 const AU={c:null,m:null,on(){if(!this.c){try{this.c=new (window.AudioContext||window.webkitAudioContext)();this.m=this.c.createGain();this.m.gain.value=.55;this.m.connect(this.c.destination)}catch(e){return null}}if(this.c.state==='suspended')this.c.resume();return this.c}};
 let NB=null;
 function env(g,t,a,h,r,p){g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(p,t+a);g.gain.setValueAtTime(p,t+a+h);g.gain.exponentialRampToValueAtTime(.0001,t+a+h+r)}
@@ -1751,11 +1754,25 @@ const IDB={db:null,open(){return this.db||(this.db=new Promise((res,rej)=>{const
 async function fontsReady(){try{await Promise.race([Promise.all(['800 100px "Saira Condensed"','700 100px "Saira Condensed"'].map(f=>document.fonts.load(f))),wait(2500)]);return document.fonts.check('800 100px "Saira Condensed"')}catch(e){return false}}
 const img=(n,cls='')=>`<img class="${cls}" data-n="${n}" src="${THUMB[n]}" alt="${byN(n).name} ${n}" draggable="false">`;
 
+/* ---------- spoken instructions (voice.json, voice af_heart, same as Alphabet Zoo) ---------- */
+const VOX={on:true,clips:{},buf:{},src:null,seq:0};
+try{const v=localStorage.getItem('vg.voice');if(v!=null)VOX.on=JSON.parse(v)}catch(e){}
+fetch('voice.json').then(r=>r.json()).then(j=>{VOX.clips=j}).catch(()=>{});
+function hush(){VOX.seq++;if(VOX.src){try{VOX.src.stop()}catch(e){}VOX.src=null}}
+async function vbuf(k){if(VOX.buf[k])return VOX.buf[k];const b=VOX.clips[k];if(!b||!AU.on())return null;
+  const u=Uint8Array.from(atob(b),c=>c.charCodeAt(0));try{VOX.buf[k]=await new Promise((ok,no)=>AU.c.decodeAudioData(u.buffer,ok,no))}catch(e){return null}return VOX.buf[k]}
+async function say(k,force){if(!k||(!VOX.on&&!force))return;hush();const my=VOX.seq,b=await vbuf(k);if(!b||my!==VOX.seq)return;
+  const s=AU.c.createBufferSource(),g=AU.c.createGain();g.gain.value=1.6;s.buffer=b;s.connect(g);g.connect(AU.c.destination);s.start();VOX.src=s;s.onended=()=>{if(VOX.src===s)VOX.src=null}}
+/* which line fits the screen right now */
+function sayKey(id){return ({garage:'garage',show:'show',match:'match_'+MA.mode,park:'park',count:'count',order:'order',rescue:'rescue',
+  call:K.phase==='dispatch'?'call_pick':'call_work',fire:FR.phase==='dispatch'?'fire_pick':'fire_work',puzzle:PZ.on?'puzzle':'puzzle_pick'})[id]}
+
 /* ---------- navigation ---------- */
 let cur='loading';
 const starters={home:startHome,rescue:startRescue,call:startCall,garage:startGarage,match:startMatch,park:startPark,count:startCount,order:startOrder,puzzle:startPuzzle,fire:()=>startFire(),letters:()=>startLetters()};
+const SAYS_ITSELF=['call','fire']; // these say their line each round, from kRound and fireRound
 function nextArrow(next){const b=document.getElementById('nextBtn');b.hidden=false;b.onclick=()=>{sfx('tap');b.hidden=true;b.onclick=null;next()}}
-function go(id,arg){{const nb=document.getElementById('nextBtn');if(nb){nb.hidden=true;nb.onclick=null}}if(cur==='show'&&id!=='show')stopShow();$$('.screen').forEach(s=>s.classList.toggle('on',s.id===id));cur=id;if(starters[id])starters[id](arg)}
+function go(id,arg){{const nb=document.getElementById('nextBtn');if(nb){nb.hidden=true;nb.onclick=null}}if(cur==='show'&&id!=='show')stopShow();$$('.screen').forEach(s=>s.classList.toggle('on',s.id===id));cur=id;hush();if(starters[id])starters[id](arg);if(!SAYS_ITSELF.includes(id))say(sayKey(id))}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){sfx('tap');go(b.dataset.go)}});
 function seg(sel,key,val){$$(sel+' button').forEach(b=>b.classList.toggle('on',b.dataset[key]==String(val)))}
 function stars(sel,n){$(sel).innerHTML=Array.from({length:5},(_,i)=>`<i class="${i<n?'on':''}"></i>`).join('')}
@@ -1787,6 +1804,12 @@ async function boot(){
   setTimeout(()=>{VEH.forEach(v=>{if(!THUMB[v.n])repair(v.n)})},800);
   await wait(350);go('home')}
 
+/* ---------- say-it-again button on each game screen ---------- */
+IC.say=sv('<path d="M4 5h16v11H9l-4 4v-4H4z"/><path d="M8.5 9.5h7M8.5 12.5h4.5"/>');
+['garage','match','park','count','order','rescue','call','fire','puzzle'].forEach(id=>{const t=document.querySelector('#'+id+' .bar .title');if(t)t.insertAdjacentHTML('afterend','<button class="icon-btn press sayb" data-ic="say" aria-label="Say it again"></button>')});
+document.querySelector('#show .plate').insertAdjacentHTML('afterend','<button class="icon-btn press sayb" data-ic="say" aria-label="Say it again" style="pointer-events:auto"></button>');
+document.addEventListener('click',e=>{if(e.target.closest('.sayb'))say(sayKey(cur),true)});
+
 /* ---------- home ---------- */
 const TILES=[
  {id:'garage',ic:'garage',lab:'Garage',art:()=>`<div class="art asph"><span class="pl" style="left:16%"></span><span class="pl" style="left:50%"></span><span class="pl" style="left:84%"></span>${img(3,'t-img')}<span class="paint" style="left:24%;bottom:6%;font-size:min(9vmin,70px)">3</span><span class="paint" style="left:62%;bottom:6%;font-size:min(9vmin,70px)">4</span></div>`,fix:a=>{const i=a.querySelector('img');Object.assign(i.style,{left:'4%',top:'6%',width:'60%',height:'72%'})}},
@@ -1794,11 +1817,10 @@ const TILES=[
  {id:'park',ic:'park',lab:'Park It',art:()=>`<div class="art asph"><span class="pl" style="left:30%"></span><span class="pl" style="left:72%"></span><span class="paint" style="left:30%;right:28%;text-align:center;bottom:5%;font-size:min(12vmin,96px)">11</span>${img(11,'t-img')}</div>`,fix:a=>{const i=a.querySelector('img');Object.assign(i.style,{left:'30%',top:'4%',width:'42%',height:'62%'})}},
  {id:'count',ic:'count',lab:'How Many?',art:()=>`<div class="art" style="background:linear-gradient(160deg,#ff7a3d,#ff5a1f)">${[0,1,2].map(i=>img(16,'t-img')).join('')}<span style="position:absolute;right:7%;bottom:9%;width:min(13vmin,96px);height:min(13vmin,96px);border-radius:22px;background:#fff;display:grid;place-items:center;font-family:var(--num);font-weight:800;font-size:min(10vmin,76px);box-shadow:0 6px 14px rgba(0,0,0,.2)">3</span></div>`,fix:a=>{a.querySelectorAll('img').forEach((i,k)=>Object.assign(i.style,{left:(4+k*20)+'%',top:(8+k*18)+'%',width:'44%',height:'46%'}))}},
  {id:'order',ic:'order',lab:'In Order',art:()=>`<div class="art asph"><div style="position:absolute;left:0;top:0;bottom:0;width:7%;background:repeating-conic-gradient(#fff 0 25%,#111 0 50%) 0 0/16px 16px"></div>${[[17,'1'],[18,'2'],[16,'3']].map(([n,t],k)=>`<div style="position:absolute;left:${11+k*30}%;top:14%;width:28%;display:flex;flex-direction:column;align-items:center;gap:4px"><span class="tag" style="font-size:min(6vmin,44px);padding:1px 10px 0">${t}</span>${img(n,'')}</div>`).join('')}</div>`},
- {id:'rescue',ic:'siren',lab:'Rescue',art:()=>`<div class="art" style="background:linear-gradient(120deg,#d7261e 0 50%,#2f6fe4 50%)">${img(3,'t-img')}${img(1,'t-img')}${img(4,'t-img')}</div>`,fix:a=>{const [f,p,m]=a.querySelectorAll('img');Object.assign(f.style,{left:'0%',top:'4%',width:'58%',height:'60%'});Object.assign(p.style,{left:'44%',top:'8%',width:'54%',height:'54%'});Object.assign(m.style,{left:'20%',top:'40%',width:'60%',height:'60%'})}},
- {id:'letters',ic:'blocks',lab:'Letters',art:()=>`<div class="art site-art">${img(42,'t-img')}<div style="position:absolute;right:6%;top:12%;display:flex;gap:6px">${['D','I','G'].map((c,i)=>`<span class="blk c${[0,1,2][i]}" style="position:static;--bs:min(8vmin,62px)">${c}</span>`).join('')}</div></div>`,fix:a=>{const i=a.querySelector('img');Object.assign(i.style,{left:'2%',top:'30%',width:'62%',height:'66%'})}},
+ {id:'rescue',ic:'siren',lab:'Rescue',wide:1,art:()=>`<div class="art" style="background:linear-gradient(120deg,#d7261e 0 50%,#2f6fe4 50%)">${img(3,'t-img')}${img(1,'t-img')}${img(4,'t-img')}</div>`,fix:a=>{const [f,p,m]=a.querySelectorAll('img');Object.assign(f.style,{left:'0%',top:'4%',width:'58%',height:'60%'});Object.assign(p.style,{left:'44%',top:'8%',width:'54%',height:'54%'});Object.assign(m.style,{left:'20%',top:'40%',width:'60%',height:'60%'})}},
  {id:'puzzle',ic:'puzzle',lab:'Puzzle',art:()=>`<div class="art" style="background:linear-gradient(160deg,#25b06d,#168a52)"><div class="pzt" style="position:absolute;left:10%;top:10%;width:80%;height:80%;border-radius:12px;background:linear-gradient(#fff,#e3e7ea);box-shadow:0 8px 18px rgba(0,0,0,.2);overflow:hidden">${img(10,'')}<div style="position:absolute;inset:0;background:linear-gradient(90deg,transparent 32.8%,rgba(21,32,42,.25) 33%,transparent 33.4%,transparent 66.4%,rgba(21,32,42,.25) 66.6%,transparent 67%),linear-gradient(transparent 49.6%,rgba(21,32,42,.25) 50%,transparent 50.4%)"></div></div></div>`}
 ];
-function buildHome(){$('#tiles').innerHTML=TILES.map(t=>`<button class="tile press" data-go="${t.id}" aria-label="${t.lab}">${t.art()}<span class="lab"><span data-ic="${t.ic}"></span>${t.lab}</span></button>`).join('');
+function buildHome(){$('#tiles').innerHTML=TILES.map(t=>`<button class="tile press${t.wide?' wide':''}" data-go="${t.id}" aria-label="${t.lab}">${t.art()}<span class="lab"><span data-ic="${t.ic}"></span>${t.lab}</span></button>`).join('');
   TILES.forEach((t,i)=>{const a=$('#tiles').children[i].querySelector('.art');if(t.fix)t.fix(a);a.querySelectorAll('img:not(.t-img)').forEach(im=>Object.assign(im.style,{width:'100%',height:'auto',objectFit:'contain'}))});
   $('#tiles').querySelectorAll('.pzt img').forEach(im=>Object.assign(im.style,{width:'100%',height:'100%'}));icons($('#tiles'))}
 function startHome(){if(!$('#tiles').children.length)buildHome();$$('#tiles .site-art').forEach(a=>a.style.background='linear-gradient(180deg,#bfe3f7 0 30%,#c99b6c 30%,#a77a4f)');$('#starN').textContent=S.stars;sndIcon()}
@@ -1951,7 +1973,7 @@ function buildPuzzle(){PZ.on=true;$('#pzPick').hidden=true;const A=$('#pzArea');
   const grid=document.createElement('div');grid.className='pzgrid';grid.style.gridTemplateColumns=`repeat(${k},1fr)`;grid.innerHTML='<i></i>'.repeat(k*k);board.append(ghost,grid);A.appendChild(board);PZ.pieces=[];
   for(let r=0;r<k;r++)for(let c=0;c<k;c++){const p=document.createElement('canvas');p.className='piece';p.width=p.height=Math.round(S2/k);p.getContext('2d').drawImage(src,c*S2/k,r*S2/k,S2/k,S2/k,0,0,p.width,p.height);
     const o={el:p,r,c,placed:false};PZ.pieces.push(o);A.appendChild(p);dragPiece(o)}
-  PZ.k=k;layoutPuzzle(true)}
+  PZ.k=k;layoutPuzzle(true);say('puzzle')}
 function layoutPuzzle(){const A=$('#pzArea'),board=A.querySelector('.pzboard');if(!board)return;const W=A.clientWidth,H=A.clientHeight,k=PZ.k;let S2,bx,by,tray;
   if(W>H*1.1){S2=Math.min(H-24,W*.55);bx=Math.max(8,(W*.56-S2)/2);by=(H-S2)/2;tray={x:bx+S2+28,y:8,w:W-(bx+S2+28)-8,h:H-16}}else{S2=Math.min(W-16,H*.56);bx=(W-S2)/2;by=8;tray={x:8,y:by+S2+24,w:W-16,h:H-(by+S2+24)-8}}
   Object.assign(board.style,{left:bx+'px',top:by+'px',width:S2+'px',height:S2+'px'});PZ.B={x:bx,y:by,S:S2};const pw=S2/k;
@@ -2258,13 +2280,13 @@ function kRound(){const q=K.q=KS[K.list[K.i]],T=K.T=kPick(q,KL.lvl),P=q.park||KP
   sc.innerHTML=`<svg class="fsvg" id="kSvg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet">${FDEFS}${kWide(q.scene())}<g id="kT">${tg}</g>${mov}<circle class="ping" cx="${px}" cy="${py}" r="${pr}"/><g id="kFx"></g><image class="fveh" id="kVeh" x="${P.x}" y="${P.y}" width="${P.w}" height="${P.h}" href="" style="transform:translate(1100px,0px)"/><g id="kB"></g></svg>`;
   kAspect();kBadges(T,D);$('#kCount').textContent='0 / '+T.length;
   $('#kDispatch').innerHTML=shuffle(q.pick.slice()).map(n=>`<button class="dbtn press" data-n="${n}" aria-label="${byN(n).name}"><span class="tag">${n}</span>${img(n)}</button>`).join('');
-  setTimeout(()=>{if(cur==='call'&&K.phase==='dispatch')sfx('alarm')},350)}
+  setTimeout(()=>{if(cur==='call'&&K.phase==='dispatch')sfx('alarm')},350);setTimeout(()=>{if(cur==='call'&&K.phase==='dispatch')say('call_pick')},1100)}
 $('#kDispatch').addEventListener('click',async e=>{const b=e.target.closest('.dbtn');if(!b||K.phase!=='dispatch')return;const n=+b.dataset.n;
   if(n!==K.q.need){wiggle(b);sfx('soft');return}
   K.phase='go';const q=K.q;$$('#kDispatch .dbtn').forEach(x=>x.classList.toggle('dim',x!==b));b.classList.add('sel');
   const im=$('#kVeh');im.setAttribute('href',THUMB[n]);void im.getBoundingClientRect();requestAnimationFrame(()=>requestAnimationFrame(()=>{im.style.transform='translate(0px,0px)'}));
   sfx(KSND[n]||'siren');await wait(reduce?100:1400);if(cur!=='call'||K.q!==q||K.phase!=='go')return;
-  $('#kScene').classList.add('work');K.phase='work'});
+  $('#kScene').classList.add('work');K.phase='work';say('call_work')});
 $('#kScene').addEventListener('click',async e=>{const w=e.target.closest('#kB .kbw'),g=w?$(`#kT .kt[data-n="${w.dataset.n}"]`):e.target.closest('.kt');if(!g||K.phase!=='work'||K.busy)return;const n=+g.dataset.n,bw=$(`#kB .kbw[data-n="${n}"]`);
   if(n!==K.next){const b=bw&&bw.querySelector('.kb');if(b){b.classList.remove('wiggle');void b.getBoundingClientRect();b.classList.add('wiggle')}sfx('soft');return}
   if(bw){bw.classList.add('ok');bw.querySelector('.kb').classList.add('ok')}
@@ -2327,12 +2349,12 @@ function fireRound(){const M=FR.M=MIS[FR.m%MIS.length];FR.next=1;FR.busy=false;F
   $('#fScene').innerHTML=`<svg class="fsvg nob" id="fSvg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet">${FDEFS}${M.scene()}<g id="fLad"></g><g id="fFlames">${FR.fl.map(flameSVG).join('')}</g><g id="fFx"></g><image class="fveh" id="fVeh" x="${M.park.x}" y="${M.park.y}" width="${M.park.w}" height="${M.park.h}" href="" style="transform:translate(1100px,0px)"/></svg>`;
   fireAspect();const ch=shuffle([FR.need,...shuffle(M.others).slice(0,3)]);
   $('#fDispatch').innerHTML=ch.map(n=>`<button class="dbtn press" data-n="${n}" aria-label="${byN(n).name}"><span class="tag">${n}</span>${img(n)}</button>`).join('');
-  $('#fCount').textContent='0 / '+N;setTimeout(()=>{if(cur==='fire'&&FR.phase==='dispatch')sfx('alarm')},350)}
+  $('#fCount').textContent='0 / '+N;setTimeout(()=>{if(cur==='fire'&&FR.phase==='dispatch')sfx('alarm')},350);setTimeout(()=>{if(cur==='fire'&&FR.phase==='dispatch')say('fire_pick')},1100)}
 $('#fDispatch').addEventListener('click',async e=>{const b=e.target.closest('.dbtn');if(!b||FR.phase!=='dispatch')return;const n=+b.dataset.n;
   if(n!==FR.need){wiggle(b);sfx('soft');return}
   FR.phase='go';$$('#fDispatch .dbtn').forEach(x=>x.classList.toggle('dim',x!==b));b.classList.add('sel');
   const im=$('#fVeh');im.setAttribute('href',THUMB[n]);im.setAttribute('data-n',n);void im.getBoundingClientRect();requestAnimationFrame(()=>requestAnimationFrame(()=>{im.style.transform='translate(0px,0px)'}));
-  sfx(n===28?'horn2':n===36?'prop':n===37?'heli':'siren');await wait(reduce?100:1400);$('#fSvg').classList.remove('nob');FR.phase='spray'});
+  sfx(n===28?'horn2':n===36?'prop':n===37?'heli':'siren');await wait(reduce?100:1400);$('#fSvg').classList.remove('nob');FR.phase='spray';say('fire_work')});
 $('#fScene').addEventListener('click',e=>{const g=e.target.closest('.flame');if(g)sprayAt(+g.dataset.n,g)});
 async function sprayAt(n,g){if(FR.phase!=='spray'||FR.busy)return;const f=FR.fl.find(q=>q.n===n);if(!f||f.out)return;
   if(n!==FR.next){const b=g.querySelector('.badge');b.classList.remove('wiggle');void b.getBoundingClientRect();b.classList.add('wiggle');sfx('soft');return}
@@ -2435,14 +2457,15 @@ $('#bookBtn').addEventListener('click',()=>{sfx('tap');openBook()});$('#bookClos
 /* ---------- grown-ups ---------- */
 const LVKEYS=['vg.mmode','vg.msize','vg.prange','vg.clevel','vg.orange4','vg.flames','vg.fmis','vg.lmode','vg.lsp','vg.lab','vg.lfl','vg.pzsize'];
 function grownRows(){const st=S.stars,bk=Object.keys(BOOK).length;
-  $('#gRows').innerHTML=[['stars','Stars',`${st} earned`],['book','Letter Book',`${bk} of ${BOOKL.length} letters found`],['levels','Game levels','Levels and modes chosen in each game'],['pics','Vehicle pictures','Rebuilt the next time the app opens'],['all','Everything above','Start fresh on this iPad']]
+  $('#gRows').innerHTML=[['stars','Stars',`${st} earned`],['levels','Game levels','Levels and modes chosen in each game'],['pics','Vehicle pictures','Rebuilt the next time the app opens'],['all','Everything above','Start fresh on this iPad']]
    .map(([k,t,d])=>`<div class="grow-row"><div><b>${t}</b><small>${d}</small></div><button class="hold" data-k="${k}"><i></i><span>Hold to reset</span></button></div>`).join('')}
 function resetArea(k){const all=k==='all';
   if(all||k==='stars'){S.stars=0;store.set('vg.stars',0);$('#starN').textContent=0}
   if(all||k==='book'){BOOK={};store.set('vg.lbook',BOOK)}
   if(all||k==='levels'){LVKEYS.forEach(x=>{try{localStorage.removeItem(x)}catch(e){}})}
   if(all||k==='pics'){IDB.open().then(db=>{const tx=db.transaction('t','readwrite');tx.objectStore('t').delete(CACHE)}).catch(()=>{})}}
-$('#gearBtn').addEventListener('click',()=>{sfx('tap');grownRows();$('#gSound').setAttribute('aria-checked',String(S.sound));$('#gGentle').setAttribute('aria-checked',String(GENTLE));$('#grown').classList.add('on')});
+$('#gearBtn').addEventListener('click',()=>{sfx('tap');grownRows();$('#gSound').setAttribute('aria-checked',String(S.sound));$('#gGentle').setAttribute('aria-checked',String(GENTLE));$('#gVoice').setAttribute('aria-checked',String(VOX.on));$('#grown').classList.add('on')});
+$('#gVoice').addEventListener('click',()=>{VOX.on=!VOX.on;store.set('vg.voice',VOX.on);$('#gVoice').setAttribute('aria-checked',String(VOX.on));if(!VOX.on)hush()});
 $('#gClose').addEventListener('click',()=>{sfx('tap');$('#grown').classList.remove('on')});
 document.body.classList.toggle('gentle',GENTLE);
 $('#gGentle').addEventListener('click',()=>{GENTLE=!GENTLE;try{localStorage.setItem('vg.gentle',JSON.stringify(GENTLE))}catch(e){}document.body.classList.toggle('gentle',GENTLE);$('#gGentle').setAttribute('aria-checked',String(GENTLE))});
@@ -2454,7 +2477,7 @@ $('#gSound').addEventListener('click',()=>{S.sound=!S.sound;store.set('vg.sound'
 
 /* ---------- go ---------- */
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stopShow();else if(cur==='show'&&!SH.raf){SH.last=performance.now();SH.raf=requestAnimationFrame(frame)}});
-window.__vg={go,THUMB,S,fireNext:()=>{FR.m++;fireRound()}};
+window.__vg={go,THUMB,S,VOX,K,FR,sayKey,cur:()=>cur,fireNext:()=>{FR.m++;fireRound()}};
 boot();
 })();
 
@@ -2462,6 +2485,6 @@ boot();
 
 <!-- app-version: start -->
 <!-- Kept in step with BATON.md. To change it, change BATON.md and run tools/sync_versions.py. -->
-<script>window.APP_VERSION={"app": "Vroom Garage", "version": "v1", "date": "2026-11-04"};</script>
+<script>window.APP_VERSION={"app": "Vroom Garage", "version": "v2", "date": "2026-12-12"};</script>
 <!-- app-version: end -->
 </body></html>
