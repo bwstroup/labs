@@ -94,14 +94,6 @@ button{font-family:inherit;color:inherit;border:0;cursor:pointer}
 .tile2.drag{z-index:10;transform:scale(1.1);box-shadow:0 14px 18px #0003}
 .tile2.used{visibility:hidden}
 @media (max-width:640px){.slot,.tile2{width:64px;height:74px;font-size:46px}}
-/* count */
-.field{position:relative;background:linear-gradient(#DDF0D9,#C9E7C3);border-radius:30px;min-height:min(58vh,520px);box-shadow:inset 0 -10px 0 #0001;margin-bottom:16px}
-.critter{position:absolute;width:var(--s);height:var(--s);border-radius:50%;padding:0;background:#fff;box-shadow:0 5px 0 #0002;transform:translate(-50%,-50%)}
-.critter img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:4px solid #fff}
-.critter b{position:absolute;right:-8px;top:-8px;width:calc(var(--s)*.46);height:calc(var(--s)*.46);display:grid;place-items:center;font-size:calc(var(--s)*.3);font-weight:900;color:#fff;background:var(--ok);border:4px solid #fff;border-radius:50%;box-shadow:0 3px 0 #0002}
-.critter.counted img{opacity:.75}
-.nums{display:flex;gap:16px;justify-content:center}
-.nums button{width:110px;height:110px;border-radius:28px;font-size:64px;font-weight:900;background:var(--sun);box-shadow:0 6px 0 #B88A10}
 /* feedback */
 .wiggle{animation:wig .45s}
 @keyframes wig{20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(4px)}}
@@ -123,14 +115,74 @@ button{font-family:inherit;color:inherit;border:0;cursor:pointer}
 .hold i{position:absolute;left:0;top:0;bottom:0;width:0;background:#D9485F33}
 @media (max-width:520px){.round{width:56px;height:56px;border-radius:18px}.round svg{width:30px;height:30px}.levels{gap:4px;padding:4px}.levels button{width:46px;height:46px}.stars{font-size:20px;padding:6px 10px}.stars svg{width:22px;height:22px}.top{gap:8px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* wings: Animals and Sky */
+body.sky{background:linear-gradient(180deg,#2A2B5C 0,#4A4486 260px,#EFEAF6 560px)}
+.wings{display:flex;gap:14px;justify-content:center;margin:6px 0 4px}
+.wings button{min-width:180px;height:72px;border-radius:22px;background:#fff;font-size:26px;font-weight:900;display:flex;align-items:center;justify-content:center;gap:10px;padding:0 20px;box-shadow:0 5px 0 #0002;color:var(--ink)}
+.wings button img{width:48px;height:48px;border-radius:50%;object-fit:cover}
+.wings button.on{background:var(--sun);box-shadow:0 5px 0 #B88A10}
+.tile.wide{grid-column:span 2}
+.tile .ic img{width:100%;height:100%;object-fit:cover}
+body.sky .tile span{color:#3B3570}
+.say2{width:72px;height:72px;border-radius:22px;background:var(--leaf);color:#fff;display:grid;place-items:center;box-shadow:0 5px 0 #1D5A33;flex:none}
+.say2 svg{width:38px;height:38px}
+/* sky spotter and star pictures galleries */
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}
+.gal button{background:#fff;border-radius:22px;padding:7px 7px 8px;box-shadow:0 5px 0 #0002;display:grid;gap:6px}
+.gal img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px;display:block}
+.gal.sq img{aspect-ratio:1}
+.gal span{font-size:19px;font-weight:900;letter-spacing:.5px;overflow-wrap:anywhere;line-height:1.15}
+.gal span.long{font-size:15px;letter-spacing:0}
+.gal span b,.capt b{color:#6A4FB0}
+.subgames{display:flex;gap:14px;justify-content:center;margin:0 0 16px}
+.subgames button{background:#fff;border-radius:22px;padding:10px 18px;min-height:80px;font-size:22px;font-weight:900;display:flex;align-items:center;gap:12px;box-shadow:0 5px 0 #0002}
+.subgames img{width:76px;height:58px;border-radius:12px;object-fit:cover}
+.show{background:var(--cream);border-radius:34px;padding:20px;display:grid;justify-items:center;gap:10px;max-width:620px;width:100%;position:relative}
+.show img.big{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:24px;border:6px solid #fff}
+.show.sq img.big{aspect-ratio:1;max-width:440px}
+.capt{font-size:40px;font-weight:900;letter-spacing:2px;margin:0;text-align:center}
+.fact{font-size:18px;margin:0;text-align:center;max-width:520px;color:#4A4636}
+.shownav{display:flex;gap:14px}
+.shownav button{width:96px;height:76px;border-radius:22px;background:#5B4A9E;color:#fff;display:grid;place-items:center;box-shadow:0 5px 0 #3B3570}
+.shownav button svg{width:44px;height:44px}
+.shownav button.x{background:var(--wood);box-shadow:0 5px 0 var(--woodDark)}
+/* the Sun's family */
+.fam{background:#14163A;border-radius:30px;padding:26px 18px 18px;overflow-x:auto;-webkit-overflow-scrolling:touch;box-shadow:inset 0 -8px 0 #0003}
+.fam-row{display:flex;align-items:center;gap:20px;min-width:max-content;padding:0 10px}
+.fam-col{display:grid;justify-items:center;gap:8px}
+.orb{width:var(--s);height:var(--s);border-radius:50%;padding:0;background:none;display:grid;place-items:center;transition:transform .4s ease-out;overflow:visible;min-width:44px;min-height:44px}
+.orb img{width:100%;height:100%;object-fit:contain;pointer-events:none}
+.orb.on{transform:scale(1.18)}
+.orb.belt img{border-radius:50%;object-fit:cover}
+.fam-n{width:36px;height:36px;border-radius:50%;background:#F6EBD0;color:#14163A;font-weight:900;font-size:20px;display:grid;place-items:center}
+.fam-n.off{visibility:hidden}
+.moons{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;max-width:120px}
+.moons .orb{--s:48px}
+.fam-capt{display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;background:#fff;border-radius:24px;padding:12px 18px;margin-top:16px;min-height:110px;box-shadow:0 5px 0 #0001}
+.fam-capt img{width:120px;height:90px;border-radius:14px;object-fit:cover}
+.fam-capt .capt{font-size:34px;text-align:left}
+.fam-capt .fact{text-align:left}
+.go.trip{background:#5B4A9E;box-shadow:0 6px 0 #3B3570;font-size:24px;padding:0 20px;min-width:0;height:76px;display:flex;gap:10px}
+.go.trip svg{width:40px;height:40px}
+/* star pictures: match and connect */
+.ctarget{width:min(360px,70vw);aspect-ratio:1;object-fit:cover;border-radius:24px;border:6px solid #fff;display:block;margin:0 auto 14px}
+.choices.sq img{aspect-ratio:1}
+.cwrap{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:16px;align-items:start}
+.cpad{position:relative;border-radius:24px;overflow:hidden;border:6px solid #fff;touch-action:none;margin:0 auto}
+.cpad img,.cpad canvas{position:absolute;inset:0;width:100%;height:100%}
+.cside{display:grid;gap:12px;justify-items:center}
+.cside img{width:100%;border-radius:18px;border:5px solid #fff;transition:opacity .6s}
+@media (orientation:portrait){.cwrap{grid-template-columns:1fr}.cside{grid-template-columns:140px auto;align-items:center}}
+@media (max-width:640px){.wings button{min-width:0;flex:1;font-size:20px}.tile.wide{grid-column:auto}.gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
 <div id="app"></div>
+<script src="sky-data.js"></script>
 <script>
 'use strict';
 const ITEMS=[{"id":"alligator","word":"alligator","L":"A","star":true},{"id":"bear","word":"bear","L":"B","star":true},{"id":"cat","word":"cat","L":"C","star":true},{"id":"dog","word":"dog","L":"D","star":true},{"id":"elephant","word":"elephant","L":"E","star":true},{"id":"fox","word":"fox","L":"F","star":true},{"id":"giraffe","word":"giraffe","L":"G","star":true},{"id":"hippo","word":"hippo","L":"H","star":true},{"id":"iguana","word":"iguana","L":"I","star":true},{"id":"jellyfish","word":"jellyfish","L":"J","star":true},{"id":"koala","word":"koala","L":"K","star":true},{"id":"lion","word":"lion","L":"L","star":true},{"id":"mouse","word":"mouse","L":"M","star":true},{"id":"newt","word":"newt","L":"N","star":true},{"id":"owl","word":"owl","L":"O","star":true},{"id":"penguin","word":"penguin","L":"P","star":true},{"id":"quail","word":"quail","L":"Q","star":true},{"id":"rabbit","word":"rabbit","L":"R","star":true},{"id":"snail","word":"snail","L":"S","star":true},{"id":"tiger","word":"tiger","L":"T","star":true},{"id":"umbrellabird","word":"umbrellabird","L":"U","star":true},{"id":"vulture","word":"vulture","L":"V","star":true},{"id":"whale","word":"whale","L":"W","star":true},{"id":"xrayfish","word":"x-ray fish","L":"X","star":true},{"id":"yak","word":"yak","L":"Y","star":true},{"id":"zebra","word":"zebra","L":"Z","star":true},{"id":"bee","word":"bee","L":"B","star":false},{"id":"camel","word":"camel","L":"C","star":false},{"id":"chicken","word":"chicken","L":"C","star":false},{"id":"cow","word":"cow","L":"C","star":false},{"id":"crab","word":"crab","L":"C","star":false},{"id":"dolphin","word":"dolphin","L":"D","star":false},{"id":"duck","word":"duck","L":"D","star":false},{"id":"fish","word":"fish","L":"F","star":false},{"id":"frog","word":"frog","L":"F","star":false},{"id":"horse","word":"horse","L":"H","star":false},{"id":"ladybug","word":"ladybug","L":"L","star":false},{"id":"octopus","word":"octopus","L":"O","star":false},{"id":"pig","word":"pig","L":"P","star":false},{"id":"raccoon","word":"raccoon","L":"R","star":false},{"id":"sloth","word":"sloth","L":"S","star":false},{"id":"turtle","word":"turtle","L":"T","star":false},{"id":"gorilla","word":"gorilla","L":"G","star":false}];           // {id, word, L, star}
-const SPELL=[["cat","dog","pig","fox","yak","cow","owl"],["lion","bear","frog","duck","crab","newt","fish"],["tiger","zebra","snail","horse","koala","camel"]], COUNT={"duck":"ducks","frog":"frogs","fish":"fish","ladybug":"ladybugs","cat":"cats","turtle":"turtles","owl":"owls","pig":"pigs"}, CREDITS=[["alligator","Alligator mississippiensis 113744549.jpg","Zygy","CC0 (public domain)"],["bear","American black bear (Ursus americanus) - Jasper National Park 04.jpg","Thomas Fuhrmann","CC BY-SA 4.0"],["cat","Cat November 2010-1a.jpg","Alvesgaspar","CC BY-SA 3.0"],["dog","Golden Retriever 2020 2.jpg","Johannnes89","CC BY-SA 4.0"],["elephant","African bush elephants (Loxodonta africana) female with six-week-old baby.jpg","Charles J Sharp","CC BY-SA 4.0"],["fox","Alaska Red Fox (Vulpes vulpes).jpg","Gregory “Slobirdr” Smith","CC BY-SA 2.0"],["giraffe","South African giraffe (Giraffa camelopardalis giraffa) head with oxpecker Kruger.jpg","Charles J Sharp","CC BY-SA 4.0"],["hippo","Portrait Hippopotamus in the water.jpg","Muhammad Mahdi Karim","CC BY-SA 4.0"],["iguana","Green Iguana Portrait (120776875).jpeg","Matthias (500px)","CC BY 3.0"],["jellyfish","Aurelia aurita (Cnidaria) Luc Viatour.jpg","Luc Viatour","CC BY-SA 3.0"],["koala","Koala climbing tree.jpg","Diliff","CC BY-SA 3.0"],["lion","Lion (Panthera leo) male 6y.jpg","Charles J Sharp","CC BY-SA 4.0"],["mouse","Mouse white background.jpg","US National Institutes of Health, retouched by Ilmari Karonen","Public domain"],["newt","Redspotted newt.jpg","Brian Gratwicke","CC BY 2.0"],["owl","Snowy owl at Jones Beach (04863).jpg","Rhododendrites","CC BY-SA 4.0"],["penguin","Aptenodytes forsteri -Snow Hill Island, Antarctica -adults and juvenile-8.jpg","Ian Duffy","CC BY 2.0"],["quail","California quail (Callipepla californica) male Tricao.jpg","Charles J. Sharp","CC BY-SA 4.0"],["rabbit","Heimtier 004 2023 08 26.jpg","F. Riedelio","CC BY-SA 4.0"],["snail","Common snail.jpg","macrophile (Flickr)","CC BY 2.0"],["tiger","Bengal tiger (Panthera tigris tigris) female 3 crop.jpg","Charles J. Sharp","CC BY-SA 4.0"],["umbrellabird","Cephalopterus ornatus - Amazonian umbrellabird; Alta Floresta, Mato Grosso, Brazil.jpg","Hector Bottai","CC BY-SA 4.0"],["vulture","Turkey vulture (Cathartes aura) Orange Walk.jpg","Charles J. Sharp","CC BY-SA 4.0"],["whale","Humpback whale (Megaptera novaeangliae) calf Moorea 2.jpg","Charles J Sharp","CC BY-SA 4.0"],["x-ray fish","Pristella maxillaris.jpg","Richard Bartz","CC BY-SA 2.5"],["yak","Bos grunniens at Letdar on Annapurna Circuit.jpg","travelwayoflife","CC BY-SA 2.0"],["zebra","Equus quagga (Namutoni, 2012).jpg","Yathin S Krishnappa","CC BY-SA 3.0"],["bee","Honey bee on apple blossom, Sandy, Bedfordshire (6957165968).jpg","Orangeaurochs","CC BY 2.0"],["camel","Dromedary in Thar desert.jpg","Clément Bardot","CC BY-SA 4.0"],["chicken","Male and female chicken sitting together.jpg","Andrei Niemimäki","CC BY-SA 2.0"],["cow","Cow (Fleckvieh breed) Oeschinensee Slaunger 2009-07-07.jpg","Kim Hansen","CC BY-SA 3.0"],["crab","Blaukrabbe Callinectes sapidus 2.jpg","Holger Krisp","CC BY 3.0"],["dolphin","010 Atlantic bottlenose dolphin jumping at Pelican point Photo by Giles Laurent.jpg","Giles Laurent","CC BY-SA 4.0"],["duck","Wood duck drake vocalizing in Central Park (86815).jpg","Rhododendrites","CC BY-SA 4.0"],["fish","Gold fish1.jpg","Lina Abugosh (לינה אבוגוש)","CC BY-SA 3.0"],["frog","Lithobates catesbeianus PP.jpg","Cephas","CC BY-SA 3.0"],["horse","Nokota Horses cropped.jpg","François Marchal; crop by Dana boomer","CC BY-SA 3.0"],["ladybug","Ladybird.jpg","Jon Sullivan (PDphoto.org)","Public domain"],["octopus","Pulpo común (Octopus vulgaris), Parque natural de la Arrábida, Portugal, 2020-07-21, DD 33.jpg","Diego Delso","CC BY-SA 4.0"],["pig","Cochon domestique (Sus scrofa domesticus) (2).jpg","Gzen92","CC BY-SA 4.0"],["raccoon","Raccoon (Procyon lotor) 2.jpg","Darkone","CC BY-SA 2.5"],["sloth","Bradypus.jpg","Stefan Laube (Tauchgurke)","Public domain"],["turtle","Total internal reflection of Chelonia mydas.jpg","Brocken Inaglory","CC BY-SA 3.0"],["gorilla","Male gorilla in SF zoo.jpg","Brocken Inaglory","CC BY-SA 3.0"]];
+const SPELL=[["cat","dog","pig","fox","yak","cow","owl"],["lion","bear","frog","duck","crab","newt","fish"],["tiger","zebra","snail","horse","koala","camel"]], CREDITS=[["alligator","Alligator mississippiensis 113744549.jpg","Zygy","CC0 (public domain)"],["bear","American black bear (Ursus americanus) - Jasper National Park 04.jpg","Thomas Fuhrmann","CC BY-SA 4.0"],["cat","Cat November 2010-1a.jpg","Alvesgaspar","CC BY-SA 3.0"],["dog","Golden Retriever 2020 2.jpg","Johannnes89","CC BY-SA 4.0"],["elephant","African bush elephants (Loxodonta africana) female with six-week-old baby.jpg","Charles J Sharp","CC BY-SA 4.0"],["fox","Alaska Red Fox (Vulpes vulpes).jpg","Gregory “Slobirdr” Smith","CC BY-SA 2.0"],["giraffe","South African giraffe (Giraffa camelopardalis giraffa) head with oxpecker Kruger.jpg","Charles J Sharp","CC BY-SA 4.0"],["hippo","Portrait Hippopotamus in the water.jpg","Muhammad Mahdi Karim","CC BY-SA 4.0"],["iguana","Green Iguana Portrait (120776875).jpeg","Matthias (500px)","CC BY 3.0"],["jellyfish","Aurelia aurita (Cnidaria) Luc Viatour.jpg","Luc Viatour","CC BY-SA 3.0"],["koala","Koala climbing tree.jpg","Diliff","CC BY-SA 3.0"],["lion","Lion (Panthera leo) male 6y.jpg","Charles J Sharp","CC BY-SA 4.0"],["mouse","Mouse white background.jpg","US National Institutes of Health, retouched by Ilmari Karonen","Public domain"],["newt","Redspotted newt.jpg","Brian Gratwicke","CC BY 2.0"],["owl","Snowy owl at Jones Beach (04863).jpg","Rhododendrites","CC BY-SA 4.0"],["penguin","Aptenodytes forsteri -Snow Hill Island, Antarctica -adults and juvenile-8.jpg","Ian Duffy","CC BY 2.0"],["quail","California quail (Callipepla californica) male Tricao.jpg","Charles J. Sharp","CC BY-SA 4.0"],["rabbit","Heimtier 004 2023 08 26.jpg","F. Riedelio","CC BY-SA 4.0"],["snail","Common snail.jpg","macrophile (Flickr)","CC BY 2.0"],["tiger","Bengal tiger (Panthera tigris tigris) female 3 crop.jpg","Charles J. Sharp","CC BY-SA 4.0"],["umbrellabird","Cephalopterus ornatus - Amazonian umbrellabird; Alta Floresta, Mato Grosso, Brazil.jpg","Hector Bottai","CC BY-SA 4.0"],["vulture","Turkey vulture (Cathartes aura) Orange Walk.jpg","Charles J. Sharp","CC BY-SA 4.0"],["whale","Humpback whale (Megaptera novaeangliae) calf Moorea 2.jpg","Charles J Sharp","CC BY-SA 4.0"],["x-ray fish","Pristella maxillaris.jpg","Richard Bartz","CC BY-SA 2.5"],["yak","Bos grunniens at Letdar on Annapurna Circuit.jpg","travelwayoflife","CC BY-SA 2.0"],["zebra","Equus quagga (Namutoni, 2012).jpg","Yathin S Krishnappa","CC BY-SA 3.0"],["bee","Honey bee on apple blossom, Sandy, Bedfordshire (6957165968).jpg","Orangeaurochs","CC BY 2.0"],["camel","Dromedary in Thar desert.jpg","Clément Bardot","CC BY-SA 4.0"],["chicken","Male and female chicken sitting together.jpg","Andrei Niemimäki","CC BY-SA 2.0"],["cow","Cow (Fleckvieh breed) Oeschinensee Slaunger 2009-07-07.jpg","Kim Hansen","CC BY-SA 3.0"],["crab","Blaukrabbe Callinectes sapidus 2.jpg","Holger Krisp","CC BY 3.0"],["dolphin","010 Atlantic bottlenose dolphin jumping at Pelican point Photo by Giles Laurent.jpg","Giles Laurent","CC BY-SA 4.0"],["duck","Wood duck drake vocalizing in Central Park (86815).jpg","Rhododendrites","CC BY-SA 4.0"],["fish","Gold fish1.jpg","Lina Abugosh (לינה אבוגוש)","CC BY-SA 3.0"],["frog","Lithobates catesbeianus PP.jpg","Cephas","CC BY-SA 3.0"],["horse","Nokota Horses cropped.jpg","François Marchal; crop by Dana boomer","CC BY-SA 3.0"],["ladybug","Ladybird.jpg","Jon Sullivan (PDphoto.org)","Public domain"],["octopus","Pulpo común (Octopus vulgaris), Parque natural de la Arrábida, Portugal, 2020-07-21, DD 33.jpg","Diego Delso","CC BY-SA 4.0"],["pig","Cochon domestique (Sus scrofa domesticus) (2).jpg","Gzen92","CC BY-SA 4.0"],["raccoon","Raccoon (Procyon lotor) 2.jpg","Darkone","CC BY-SA 2.5"],["sloth","Bradypus.jpg","Stefan Laube (Tauchgurke)","Public domain"],["turtle","Total internal reflection of Chelonia mydas.jpg","Brocken Inaglory","CC BY-SA 3.0"],["gorilla","Male gorilla in SF zoo.jpg","Brocken Inaglory","CC BY-SA 3.0"]];
 const LETTERS='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
 const STAR=Object.fromEntries(ITEMS.filter(i=>i.star).map(i=>[i.L,i]));
 const BY=Object.fromEntries(ITEMS.map(i=>[i.id,i]));
@@ -138,13 +190,27 @@ const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelect
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
 const pick=a=>a[Math.floor(Math.random()*a.length)];
-const img=(id,cls='photo')=>`<img class="${cls}" src="img/${id}.jpg" alt="${esc(BY[id].word)}" draggable="false">`;
+const SKY=window.SKY||[], SKYBY=Object.fromEntries(SKY.map(i=>[i.id,i]));
+SKY.forEach(i=>{ BY[i.id]=i; });
+const SKYSTAR=Object.fromEntries(SKY.filter(i=>i.star).map(i=>[i.L,i]));
+const SKYLET=LETTERS.filter(L=>SKYSTAR[L]);
+const src=id=>SKYBY[id]?`img/sky/${id}.jpg`:`img/${id}.jpg`;
+const img=(id,cls='photo')=>`<img class="${cls}" src="${src(id)}" alt="${esc(BY[id].word)}" draggable="false">`;
+const sky=()=>ST.wing==='sky';
 
 // ---------- saved state ----------
 const KEY='alphabetzoo.v1';
-let ST={stars:0,stickers:{},lv:{}};
+let ST={stars:0,stickers:{},lv:{},wing:'zoo',skyStk:{},miss:{}};
 try{ ST=Object.assign(ST,JSON.parse(localStorage.getItem(KEY)||'{}')); }catch(e){}
+// the old Observatory address forwards here with ?wing=sky
+try{ const w=new URLSearchParams(location.search).get('wing'); if(w==='sky'||w==='zoo') ST.wing=w; }catch(e){}
 const save=()=>{ try{ localStorage.setItem(KEY,JSON.stringify(ST)); }catch(e){} };
+// Missed letters come back on later days: a letter missed today is asked first on the next days until it is answered right.
+const today=()=>new Date().toLocaleDateString('en-CA');
+function missed(L){ if(!ST.miss[L]){ ST.miss[L]=today(); save(); } }
+function gotIt(L){ if(ST.miss[L]&&ST.miss[L]<today()){ delete ST.miss[L]; save(); } }
+function nextLetter(pool,last,asked){ const due=pool.filter(L=>ST.miss[L]&&ST.miss[L]<today()&&L!==last&&!asked.has(L));
+  let L; if(due.length) L=pick(due); else { do{ L=pick(pool); }while(L===last&&pool.length>1); } asked.add(L); return L; }
 
 // ---------- voice (recorded Kokoro clips) and sound effects ----------
 let AC=null, VOICE={}, BUF={}, playing=null, seq=0;
@@ -176,6 +242,7 @@ const IC={
   back:SV('<path d="M15 4l-8 8 8 8"/>',3), next:SV('<path d="M9 4l8 8-8 8"/>',3),
   speak:SV('<path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 8c2 2 2 6 0 8"/>'),
   star:'<svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7.1L12 17.3 5.8 21l1.6-7.1L2 9.2l7.1-.6z" fill="#FFC83D" stroke="#C9921A" stroke-width="1"/></svg>',
+  close:SV('<path d="M6 6l12 12M18 6L6 18"/>',3),
   again:SV('<path d="M4 12a8 8 0 1 0 3-6.2"/><path d="M4 4v5h5"/>'),
 };
 const TILEART={
@@ -184,7 +251,6 @@ const TILEART={
   find:'<svg viewBox="0 0 100 75"><g font-size="20" font-weight="900" font-family="ui-rounded,system-ui" text-anchor="middle"><text x="20" y="26" fill="#fff">M</text><text x="50" y="26" fill="#FFC83D">S</text><text x="80" y="26" fill="#fff">T</text><text x="20" y="62" fill="#FFC83D">S</text><text x="50" y="62" fill="#fff">E</text><text x="80" y="62" fill="#fff">O</text></g><circle cx="50" cy="19" r="15" fill="none" stroke="#FFC83D" stroke-width="4"/><circle cx="20" cy="55" r="15" fill="none" stroke="#FFC83D" stroke-width="4"/></svg>',
   trace:'<svg viewBox="0 0 100 75"><path d="M30 64 L50 10 L70 64 M38 44 H62" stroke="#fff8" stroke-width="12" stroke-linecap="round" fill="none"/><path d="M30 64 L50 10 L62 42" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none"/><circle cx="30" cy="64" r="6" fill="#4FA36A" stroke="#fff" stroke-width="2"/></svg>',
   spell:'<svg viewBox="0 0 100 75"><g font-size="26" font-weight="900" font-family="ui-rounded,system-ui" text-anchor="middle" fill="#fff"><rect x="8" y="22" width="26" height="32" rx="6" fill="#C98B55"/><text x="21" y="47">C</text><rect x="37" y="22" width="26" height="32" rx="6" fill="#C98B55"/><text x="50" y="47">A</text><rect x="66" y="22" width="26" height="32" rx="6" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="4 3"/><text x="79" y="47" fill="#fff6">T</text></g></svg>',
-  count:'<svg viewBox="0 0 100 75"><g fill="#fff"><circle cx="24" cy="24" r="12"/><circle cx="56" cy="20" r="12"/><circle cx="40" cy="52" r="12"/><circle cx="76" cy="48" r="12"/></g><g font-size="15" font-weight="900" font-family="ui-rounded,system-ui" text-anchor="middle" fill="#2E9B5A"><text x="24" y="29">1</text><text x="56" y="25">2</text><text x="40" y="57">3</text></g></svg>',
 };
 
 // ---------- Keeper Lucy (hand-drawn SVG) ----------
@@ -237,62 +303,70 @@ function win(again){ ST.stars++; save(); sFan(); setTimeout(()=>say('win'),500);
   document.body.append(o); $('#w1',o).onclick=()=>{o.remove();again();}; $('#w2',o).onclick=()=>{o.remove();go('home');}; }
 
 function home(){
-  const T=[['book','Letter Book','#2F7D4A'],['first','First Letter','#A8693A'],['find','Find It','#D9485F'],['trace','Trace It','#3A7BB8'],['spell','Name Builder','#8A5BB0'],['count','Count','#C9921A']];
+  const S=sky();
+  const T=S?[['spot','Sky Spotter','#2F3C7A','<img src="img/sky/galaxy.jpg" alt="">'],['family','The Sun’s Family','#1F2150','<img src="img/sky/saturn.jpg" alt="">'],['stars','Star Pictures','#3B3570','<img src="img/sky/con/orion.jpg" alt="">'],
+      ['first','First Letter','#5B4A9E'],['spell','Spell It','#7A4A8A'],['book','Letter Book','#2F5D7A']]
+    :[['book','Letter Book','#2F7D4A'],['first','First Letter','#A8693A'],['find','Find It','#D9485F'],['trace','Trace It','#3A7BB8'],['spell','Name Builder','#8A5BB0',0,1]];
+  document.body.classList.toggle('sky',S);
   APP.innerHTML=`<div class="top"><div class="keeper">${keeper('happy')}<div class="bubble">Welcome to Letter Lookout! <button class="speak" id="hi" aria-label="Hear it">${IC.speak}</button></div></div><div class="spacer"></div><div class="stars">${IC.star}<span>${ST.stars}</span></div></div>
-   <div class="home">${T.map(([k,n,c])=>`<button class="tile" data-g="${k}" style="--c:${c}"><div class="ic">${TILEART[k]}</div><span>${n}</span></button>`).join('')}</div>
+   <div class="wings"><button id="wz" class="${S?'':'on'}" aria-pressed="${!S}"><img src="img/lion.jpg" alt="">Animals</button><button id="ws" class="${S?'on':''}" aria-pressed="${S}"><img src="img/sky/bare/saturn.png" alt="" style="object-fit:contain;background:#14163A">Sky</button></div>
+   <div class="home">${T.map(([k,n,c,art,wide])=>`<button class="tile${wide?' wide':''}" data-g="${k}" style="--c:${c}"><div class="ic">${art||TILEART[k]}</div><span>${n}</span></button>`).join('')}</div>
    <div class="grown"><button id="gu">Grown-ups</button></div>`;
-  $('#hi').onclick=()=>say('hello');
+  $('#hi').onclick=()=>say(S?'skyhi':'hello');
+  const wing=w=>{ if(ST.wing===w) return; ST.wing=w; save(); sTap(); home(); say(w==='sky'?'skyhi':'zoohi'); };
+  $('#wz').onclick=()=>wing('zoo'); $('#ws').onclick=()=>wing('sky');
   $$('.tile').forEach(b=>b.onclick=()=>{ sTap(); go(b.dataset.g); });
   $('#gu').onclick=grownups;
 }
 function grownups(){ const o=document.createElement('div'); o.className='overlay';
   o.innerHTML=`<div class="win" style="max-width:640px;justify-items:stretch"><h2 style="margin:0">For grown-ups</h2>
-   <p style="margin:0">Everett has ${ST.stars} stars and ${Object.keys(ST.stickers).length} of 26 stickers. The voice is Kokoro (Bella), recorded ahead of time.</p>
-   <div class="credits"><b>Photo credits (all via Wikimedia Commons, cropped and resized)</b>${CREDITS.map(c=>`<p><b>${esc(c[0])}</b>: “${esc(c[1])}” by ${esc(c[2])}, ${esc(c[3])}.</p>`).join('')}<p>Our changed versions of the CC BY-SA pictures are shared under the same license.</p></div>
+   <p style="margin:0">Everett has ${ST.stars} stars, ${Object.keys(ST.stickers).length} of 26 animal stickers and ${Object.keys(ST.skyStk).length} of ${SKYLET.length} sky stickers. ${Object.keys(ST.miss).length?`Letters to practise (they come back first on later days): <b>${Object.keys(ST.miss).sort().join(', ')}</b>.`:'No missed letters waiting.'} The voice is Kokoro (Heart), recorded ahead of time.</p>
+   <div class="credits"><p><b>Sky and star pictures</b>: drawn in code for Everett’s Observatory (Claude, 2026), saved as pictures. Star positions are real (J2000), simplified.</p><b>Photo credits (all via Wikimedia Commons, cropped and resized)</b>${CREDITS.map(c=>`<p><b>${esc(c[0])}</b>: “${esc(c[1])}” by ${esc(c[2])}, ${esc(c[3])}.</p>`).join('')}<p>Our changed versions of the CC BY-SA pictures are shared under the same license.</p></div>
    <button class="hold" id="rs"><i></i>Press and hold to erase stars and stickers</button><button class="go" id="cl" style="justify-self:center">${IC.back}</button></div>`;
   document.body.append(o); $('#cl',o).onclick=()=>o.remove();
   const h=$('#rs',o), bar=$('i',h); let t=null,s=0;
   const stop=()=>{ cancelAnimationFrame(t); bar.style.width='0'; };
   h.onpointerdown=e=>{ s=performance.now(); const step=()=>{ const p=(performance.now()-s)/2000; bar.style.width=Math.min(100,p*100)+'%';
-    if(p>=1){ ST={stars:0,stickers:{},lv:{}}; save(); o.remove(); home(); } else t=requestAnimationFrame(step); }; step(); };
+    if(p>=1){ ST={stars:0,stickers:{},lv:{},wing:ST.wing,skyStk:{},miss:{}}; save(); o.remove(); home(); } else t=requestAnimationFrame(step); }; step(); };
   h.onpointerup=h.onpointerleave=h.onpointercancel=stop; }
 
 const GAMES={};
 
 // ---------- 1. Letter Book ----------
-GAMES.book=()=>{
-  APP.innerHTML=topbar(false)+`<div class="abc">${LETTERS.map(L=>`<button class="sign" data-letter="${L}">${L}${ST.stickers[L]?`<img class="stk" src="img/${STAR[L].id}.jpg" alt="">`:''}</button>`).join('')}</div>`;
-  wireTop(GAMES.book); say('book');
+GAMES.book=()=>{ const S=sky(), LS=S?SKYLET:LETTERS, SS=S?SKYSTAR:STAR, STK=S?ST.skyStk:ST.stickers;
+  APP.innerHTML=topbar(false)+`<div class="abc">${LS.map(L=>`<button class="sign" data-letter="${L}">${L}${STK[L]?`<img class="stk" src="${src(SS[L].id)}" alt="">`:''}</button>`).join('')}</div>`;
+  wireTop(GAMES.book); say(S?'skybook':'book');
   $$('.abc button').forEach(b=>b.onclick=()=>{ sTap(); page(b.dataset.letter); });
-  function page(L){ const it=STAR[L], i=LETTERS.indexOf(L), fresh=!ST.stickers[L];
+  function page(L){ const it=SS[L], i=LS.indexOf(L), fresh=!STK[L], more=S?SKY.filter(x=>x.L===L&&x.id!==it.id):[];
     APP.innerHTML=topbar(false)+`<div class="page"><button class="sign big" id="lt" style="display:flex;align-items:baseline;justify-content:center;gap:.12em">${L}<span style="font-size:.62em;opacity:.9">${L.toLowerCase()}</span></button>
-      <div><button id="ph" style="background:none;padding:0;width:100%">${img(it.id)}</button><p class="word">${wordHTML(it.word,L)}</p></div></div>
+      <div><button id="ph" style="background:none;padding:0;width:100%">${img(it.id)}</button><p class="word">${wordHTML(it.word,L)}</p>${more.length?`<div class="gal" style="grid-template-columns:repeat(auto-fill,minmax(110px,1fr));margin-top:10px">${more.map(x=>`<button data-m="${x.id}"><img src="${src(x.id)}" alt="" draggable="false"><span style="font-size:15px">${skyWord(x.word)}</span></button>`).join('')}</div>`:''}</div></div>
       <div class="arrows"><button id="pv" aria-label="Back">${IC.back}</button><button id="al" style="background:var(--wood);box-shadow:0 5px 0 var(--woodDark);font-size:34px;font-weight:900">ABC</button><button id="nx" aria-label="Next">${IC.next}</button></div>`;
     wireTop(GAMES.book);
-    if(fresh){ ST.stickers[L]=1; save(); }
-    say('l:'+L, fresh?['sticker']:[]);
+    if(fresh){ STK[L]=1; save(); }
+    say(S?'ls:'+L:'l:'+L, fresh?['sticker']:[]);
     $('#lt').onclick=()=>{ flash($('#lt'),'pop'); say('ns:'+L); };
-    $('#ph').onclick=()=>{ flash($('#ph'),'pop'); say('a:'+it.id); };
-    $('#pv').onclick=()=>page(LETTERS[(i+25)%26]); $('#nx').onclick=()=>page(LETTERS[(i+1)%26]); $('#al').onclick=GAMES.book; }
+    $('#ph').onclick=()=>{ flash($('#ph'),'pop'); say('a:'+it.id, S?['fx:'+it.id]:[]); };
+    $$('[data-m]').forEach(b=>b.onclick=()=>{ sTap(); flash(b,'pop'); say('a:'+b.dataset.m,'fx:'+b.dataset.m); });
+    $('#pv').onclick=()=>page(LS[(i+LS.length-1)%LS.length]); $('#nx').onclick=()=>page(LS[(i+1)%LS.length]); $('#al').onclick=GAMES.book; }
 };
 function wordHTML(w,L){ const up=w.toUpperCase(); return up[0]===L?`<b>${esc(up[0])}</b>${esc(up.slice(1))}`:esc(up); }
 
 // ---------- 2. First Letter ----------
 GAMES.first=()=>{
-  const lv=ST.lv.first||0, n=[2,3,4][lv], ROUNDS=6; let r=0, last='';
-  const pool=lv===0?'ABCDEFGHKLMOPRSTWZ'.split(''):LETTERS;
+  const lv=ST.lv.first||0, n=[2,3,4][lv], ROUNDS=6, IT=sky()?SKY:ITEMS, asked=new Set(); let r=0, last='';
+  const pool=sky()?(lv===0?'BCEGJMNPSV'.split(''):SKYLET):lv===0?'ABCDEFGHKLMOPRSTWZ'.split(''):LETTERS;
   function round(){
-    let L; do{ L=pick(pool); }while(L===last); last=L;
-    const right=pick(ITEMS.filter(i=>i.L===L)), wrong=shuffle(ITEMS.filter(i=>i.L!==L)).filter((x,k,a)=>a.findIndex(y=>y.L===x.L)===k).slice(0,n-1);
+    const L=nextLetter(pool,last,asked); last=L; let miss=false;
+    const right=pick(IT.filter(i=>i.L===L)), wrong=shuffle(IT.filter(i=>i.L!==L)).filter((x,k,a)=>a.findIndex(y=>y.L===x.L)===k).slice(0,n-1);
     const opts=shuffle([right,...wrong]);
     APP.innerHTML=topbar(true)+`<div class="prompt"><button class="sign" id="lt">${L}</button></div>
       <div class="choices" style="--n:${n}">${opts.map(o=>`<button data-id="${o.id}">${img(o.id,'')}</button>`).join('')}</div>`;
     wireTop(GAMES.first); say('q1:'+L,'ns:'+L);
     $('#lt').onclick=()=>say('q1:'+L,'ns:'+L);
     $$('.choices button').forEach(b=>b.onclick=()=>{ const o=BY[b.dataset.id];
-      if(o.L===L){ b.classList.add('right'); flash(b,'pop'); sRight(); $$('.choices button').forEach(x=>{ if(x!==b) x.classList.add('dim'); });
+      if(o.L===L){ if(!miss) gotIt(L); b.classList.add('right'); flash(b,'pop'); sRight(); $$('.choices button').forEach(x=>{ if(x!==b) x.classList.add('dim'); });
         after(say(yes(),'a:'+o.id,'starts','n:'+L)).then(()=>{ if(VIEW!=='first') return; r++; r<ROUNDS?round():win(GAMES.first); }); }
-      else { flash(b,'wiggle'); sWrong(); b.classList.add('dim'); say('thatis','a:'+o.id,'try'); } });
+      else { miss=true; missed(L); flash(b,'wiggle'); sWrong(); b.classList.add('dim'); say('thatis','a:'+o.id,'try'); } });
   }
   round();
 };
@@ -300,9 +374,9 @@ GAMES.first=()=>{
 // ---------- 3. Find It ----------
 const LOOKALIKE={B:'DPR',D:'BOP',P:'BRF',R:'PBK',E:'FB',F:'EP',M:'NW',N:'MH',W:'MV',V:'WY',O:'QCD',Q:'OG',C:'GO',G:'CO',I:'LTJ',L:'IT',T:'IL',U:'VJ',K:'RX',X:'KY',Y:'VX',S:'Z',Z:'SN',H:'NA',A:'H',J:'UI'};
 GAMES.find=()=>{
-  const lv=ST.lv.find||0, cols=[4,4,5][lv], cells=[12,16,20][lv], targets=[3,4,5][lv]; let r=0, last='';
+  const lv=ST.lv.find||0, cols=[4,4,5][lv], cells=[12,16,20][lv], targets=[3,4,5][lv], asked=new Set(); let r=0, last='';
   function round(){
-    let L; do{ L=pick(LETTERS); }while(L===last); last=L;
+    const L=nextLetter(LETTERS,last,asked); last=L; let miss=false;
     const others=lv===2?(LOOKALIKE[L]+LETTERS.filter(x=>x!==L).join('')).split(''):LETTERS.filter(x=>x!==L);
     const cand=lv===2?[...LOOKALIKE[L].split(''),...LOOKALIKE[L].split(''),...shuffle(others)]:shuffle(others);
     const fill=cand.filter(x=>x!==L).slice(0,cells-targets);
@@ -316,8 +390,8 @@ GAMES.find=()=>{
     $('#lt').onclick=()=>say('q2:'+L,'ns:'+L);
     $$('.grid button').forEach(b=>b.onclick=()=>{ if(b.classList.contains('got')) return;
       if(b.dataset.c.toUpperCase()===L){ found++; b.classList.add('got'); b.insertAdjacentHTML('beforeend',`<em>${found}</em>`); flash(b,'pop'); sRight();
-        if(found===targets){ after(say('#'+found,'alldone')).then(()=>{ if(VIEW!=='find') return; r++; r<3?round():win(GAMES.find); }); } else say('#'+found); }
-      else { flash(b,'wiggle'); sWrong(); say('nope'); } });
+        if(found===targets){ if(!miss) gotIt(L); after(say('#'+found,'alldone')).then(()=>{ if(VIEW!=='find') return; r++; r<3?round():win(GAMES.find); }); } else say('#'+found); }
+      else { miss=true; missed(L); flash(b,'wiggle'); sWrong(); say('nope'); } });
   }
   round();
 };
@@ -368,7 +442,7 @@ GAMES.trace=()=>{
 
 // ---------- 5. Name Builder ----------
 GAMES.spell=()=>{
-  const lv=ST.lv.spell||0, words=shuffle(SPELL[lv]).slice(0,4); let w=0;
+  const lv=ST.lv.spell||0, words=shuffle((sky()?window.SKY_SPELL:SPELL)[lv]).slice(0,4); let w=0;
   function show(){ const id=words[w], word=BY[id].word.toUpperCase(), letters=word.split('');
     const extra=lv===2?[pick(LETTERS.filter(x=>!word.includes(x)))]:[];
     const tiles=shuffle([...letters,...extra]); let next=0;
@@ -396,34 +470,127 @@ GAMES.spell=()=>{
   show();
 };
 
-// ---------- 6. Count ----------
-GAMES.count=()=>{
-  const lv=ST.lv.count||0, range=[[1,5],[3,8],[6,10]][lv], ROUNDS=5; let r=0, lastN=0;
-  function round(){ const id=pick(Object.keys(COUNT)); let n; do{ n=range[0]+Math.floor(Math.random()*(range[1]-range[0]+1)); }while(n===lastN); lastN=n;
-    // place critters on a loose grid with a little jitter, never overlapping
-    const cols=n<=4?n:Math.ceil(n/2), rows=Math.ceil(n/cols), slots=shuffle(Array.from({length:cols*rows},(_,k)=>k)).slice(0,n);
-    const size=n<=5?'min(19vw,150px)':'min(14vw,118px)';
-    APP.innerHTML=topbar(true)+`<div class="field" id="fd">${slots.map((s,k)=>{ const cx=(s%cols+.5)/cols*100+(Math.random()-.5)*6, cy=(Math.floor(s/cols)+.5)/rows*100+(Math.random()-.5)*8;
-        return `<button class="critter" style="--s:${size};left:${Math.max(10,Math.min(90,cx))}%;top:${Math.max(14,Math.min(86,cy))}%" data-k="${k}">${img(id,'')}</button>`; }).join('')}</div>
-      <div class="nums" id="ns"></div>`;
-    wireTop(GAMES.count); say('q4:'+id);
-    let counted=0;
-    const choices=shuffle([n,...shuffle([n-1,n+1,n+2,n-2].filter(x=>x>=1&&x<=12)).slice(0,2)]);
-    const showNums=()=>{ $('#ns').innerHTML=choices.map(c=>`<button data-n="${c}">${c}</button>`).join('');
-      $$('#ns button').forEach(b=>b.onclick=()=>{ const c=+b.dataset.n;
-        if(c===n){ flash(b,'pop'); sRight(); b.style.background='var(--ok)'; b.style.color='#fff'; after(say(yes(),'#'+n)).then(()=>{ if(VIEW!=='count') return; r++; r<ROUNDS?round():win(GAMES.count); }); }
-        else { flash(b,'wiggle'); sWrong(); say('#'+c,'try'); } }); };
-    $$('.critter').forEach(b=>b.onclick=()=>{ if(b.querySelector('b')) return; counted++; b.insertAdjacentHTML('beforeend',`<b>${counted}</b>`); b.classList.add('counted'); flash(b,'pop'); sTap();
-      if(counted===n){ say('#'+n,'howmany'); showNums(); } else say('#'+counted); });
-  }
-  round();
+
+// ---------- Sky wing (from Everett's Observatory) ----------
+const FILL={sun:.6,mercury:.6,venus:.68,earth:.68,moon:.64,mars:.6,jupiter:.76,saturn:.95,uranus:.6,neptune:.6,pluto:.56,io:.58,europa:.58,titan:.6,phobos:.68,ganymede:.66,callisto:.62,enceladus:.56,triton:.58,charon:.56};
+const sayBtn=keys=>{ const b=document.createElement('button'); b.className='say2'; b.setAttribute('aria-label','Say it again'); b.innerHTML=IC.speak; b.onclick=()=>say(...keys()); return b; };
+function addSay(keys){ const t=$('.top'); if(t) t.insertBefore(sayBtn(keys),t.children[1]); }
+const skyWord=w=>{ const up=w.toUpperCase(); return `<b>${esc(up[0])}</b>${esc(up.slice(1))}`; };
+
+// one picture page with arrows; list = ids, k = index
+function showPage(list,k,opts={}){ hush(); $$('.overlay').forEach(o=>o.remove());
+  const o=document.createElement('div'); o.className='overlay';
+  const draw=()=>{ const id=list[k], c=opts.cons?CONBY[id]:BY[id];
+    o.innerHTML=`<div class="show${opts.cons?' sq':''}"><button id="sp" style="background:none;padding:0;width:100%;display:grid;justify-items:center">
+      <img class="big" src="${opts.cons?`img/sky/con/${id}.jpg`:src(id)}" alt="${esc(c.word)}" draggable="false"></button>
+      <p class="capt">${skyWord(c.word)}</p>${c.name&&c.name!==c.word?`<p class="fact" style="font-weight:800">${esc(c.name)}</p>`:''}<p class="fact">${esc(c.fact)}</p>
+      <div class="shownav"><button id="sv" aria-label="Back">${IC.back}</button><button class="x" id="sx" aria-label="Close">${IC.close}</button><button id="sn" aria-label="Next">${IC.next}</button></div></div>`;
+    const keys=opts.cons?['c:'+id,'cx:'+id]:['a:'+id,'fx:'+id];
+    say(...keys);
+    $('#sp',o).onclick=()=>say(...keys);
+    $('#sv',o).onclick=()=>{ k=(k+list.length-1)%list.length; draw(); };
+    $('#sn',o).onclick=()=>{ k=(k+1)%list.length; draw(); };
+    $('#sx',o).onclick=()=>{ hush(); o.remove(); }; };
+  document.body.append(o); draw(); }
+
+// Sky Spotter: everything out in space beyond the Sun's family
+GAMES.spot=()=>{ const list=SKY.filter(i=>i.group==='sky').map(i=>i.id);
+  APP.innerHTML=topbar(false)+`<div class="gal">${list.map((id,k)=>`<button data-k="${k}"><img src="${src(id)}" alt="" draggable="false"><span${BY[id].word.length>11?' class="long"':''}>${skyWord(BY[id].word)}</span></button>`).join('')}</div>`;
+  wireTop(GAMES.spot); addSay(()=>['spot']); say('spot');
+  $$('.gal button').forEach(b=>b.onclick=()=>{ sTap(); showPage(list,+b.dataset.k); }); };
+
+// The Sun's Family: the Sun, the planets in order and their moons
+GAMES.family=()=>{
+  const order=['sun','mercury','venus','earth','mars','asteroidbelt','jupiter','saturn','uranus','neptune','pluto'];
+  const size={sun:170,mercury:52,venus:72,earth:76,mars:60,asteroidbelt:76,jupiter:136,saturn:170,uranus:94,neptune:90,pluto:48};
+  const pic=id=>FILL[id]?`<img src="img/sky/bare/${id}.png" alt="" style="transform:scale(${(.94/FILL[id]).toFixed(3)})">`:`<img src="${src(id)}" alt="">`;
+  const orb=(id,s)=>`<button class="orb${FILL[id]?'':' belt'}" data-id="${id}" style="--s:${s}px" aria-label="${esc(BY[id].word)}">${pic(id)}</button>`;
+  APP.innerHTML=topbar(false)+`<div class="fam" id="fam"><div class="fam-row">${order.map(id=>{ const it=BY[id];
+      const moons=SKY.filter(m=>m.moonOf===id||(id==='sun'&&m.id==='solarflare'));
+      return `<div class="fam-col">${orb(id,size[id])}<div class="fam-n${it.planet?'':' off'}">${it.planet||''}</div>${moons.length?`<div class="moons">${moons.map(m=>orb(m.id,48)).join('')}</div>`:''}</div>`; }).join('')}</div></div>
+    <div class="fam-capt" id="cap"><img src="img/sky/sun.jpg" alt=""><div><p class="fact" style="font-size:22px;font-weight:800">Tap the Sun or a planet.</p></div><button class="go trip" id="trip">${IC.next}<span>Take the trip</span></button></div>`;
+  wireTop(GAMES.family); addSay(()=>['family']); say('family');
+  let tripOn=false;
+  const parentOf=id=>BY[id].moonOf;
+  function pickBody(id,speak=true){ $$('.orb.on').forEach(x=>x.classList.remove('on')); const b=$(`.orb[data-id="${id}"]`); if(b){ b.classList.add('on'); b.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'}); }
+    const it=BY[id];
+    $('#cap').innerHTML=`<img src="${src(id)}" alt=""><div><p class="capt">${skyWord(it.word)}</p><p class="fact">${esc(it.fact)}</p></div><button class="go trip" id="trip">${IC.next}<span>Take the trip</span></button>`;
+    $('#trip').onclick=trip;
+    if(!speak) return null;
+    const keys=['a:'+id]; if(it.planet) keys.push('planet','#'+it.planet); else if(parentOf(id)) keys.push('moonof','a:'+parentOf(id)); keys.push('fx:'+id);
+    return say(...keys); }
+  $$('.orb').forEach(b=>b.onclick=()=>{ tripOn=false; sTap(); pickBody(b.dataset.id); });
+  async function trip(){ if(tripOn) return; tripOn=true; await say('trip');
+    for(const id of order){ if(!tripOn||VIEW!=='family') return; const it=BY[id];
+      pickBody(id,false); await after(say('a:'+id,...(it.planet?['planet','#'+it.planet]:[])),1400); }
+    if(tripOn&&VIEW==='family'){ tripOn=false; sFan(); say('tripend'); } }
+  $('#trip').onclick=trip;
+  cleanup=()=>{ tripOn=false; };
 };
+
+// Star Pictures: constellations
+let CONLAY=null; addEventListener('resize',()=>{ if(CONLAY) CONLAY(); });
+const CONS=window.SKY_CONS||[], CONBY=Object.fromEntries(CONS.map(c=>[c.id,c]));
+GAMES.stars=()=>{
+  APP.innerHTML=topbar(false)+`<div class="subgames"><button id="g1"><img src="img/sky/con/bigdipper_bare.jpg" alt="">Match the Stars</button><button id="g2"><img src="img/sky/con/cassiopeia.jpg" alt="">Connect the Stars</button></div>
+    <div class="gal sq">${CONS.map((c,k)=>`<button data-k="${k}"><img src="img/sky/con/${c.id}.jpg" alt="" draggable="false"><span${c.word.length>11?' class="long"':''}>${skyWord(c.word)}</span></button>`).join('')}</div>`;
+  wireTop(GAMES.stars); addSay(()=>['starpics']); say('starpics');
+  $('#g1').onclick=()=>{ sTap(); go('cmatch'); }; $('#g2').onclick=()=>{ sTap(); go('connect'); };
+  $$('.gal button').forEach(b=>b.onclick=()=>{ sTap(); showPage(CONS.map(c=>c.id),+b.dataset.k,{cons:true}); }); };
+
+GAMES.cmatch=()=>{ const lv=ST.lv.cmatch||0, n=[3,4,6][lv], ROUNDS=5; let r=0; const used=[];
+  function round(){ const t=pick(CONS.filter(c=>!used.includes(c.id))); used.push(t.id);
+    const opts=shuffle([t,...shuffle(CONS.filter(c=>c.id!==t.id)).slice(0,n-1)]);
+    APP.innerHTML=topbar(true)+`<img class="ctarget" id="tg" src="img/sky/con/${t.id}${lv===0?'':'_bare'}.jpg" alt="Star picture">
+      <div class="choices sq" style="--n:${Math.min(n,4)}">${opts.map(o=>`<button data-id="${o.id}"><img src="img/sky/con/${o.id}.jpg" alt="${esc(o.word)}" draggable="false"></button>`).join('')}</div>`;
+    wireTop(GAMES.cmatch); addSay(()=>['match']); say('match'); let done=false;
+    $$('.choices button').forEach(b=>b.onclick=()=>{ if(done) return;
+      if(b.dataset.id===t.id){ done=true; b.classList.add('right'); flash(b,'pop'); sRight(); $('#tg').src=`img/sky/con/${t.id}.jpg`;
+        $$('.choices button').forEach(x=>{ if(x!==b) x.classList.add('dim'); });
+        after(say(yes(),'c:'+t.id)).then(()=>{ if(VIEW!=='cmatch') return; r++; r<ROUNDS?round():win(GAMES.cmatch); }); }
+      else { flash(b,'wiggle'); sWrong(); b.classList.add('dim'); say('try'); } }); }
+  round(); };
+
+GAMES.connect=()=>{ const lv=ST.lv.connect||0, ROUNDS=3;
+  const pools=[['crux','triangulum','cassiopeia','pegasus','cygnus','bigdipper'],['bigdipper','littledipper','orion','gemini','canismajor','lyra','cygnus','taurus'],['orion','leo','scorpius','taurus','gemini','littledipper','lyra']];
+  const pool=shuffle(pools[lv]); let r=0;
+  function round(){ const c=CONBY[pool[r%pool.length]];
+    APP.innerHTML=topbar(true)+`<div class="cwrap"><div class="cpad" id="pad"><img src="img/sky/con/${c.id}_bare.jpg" alt="" draggable="false"><canvas id="gc"></canvas><canvas id="ic"></canvas></div>
+      <div class="cside"><img id="model" src="img/sky/con/${c.id}.jpg" alt="${esc(c.word)}"><button class="go" id="er" aria-label="Start over">${IC.again}</button></div></div>`;
+    wireTop(GAMES.connect); addSay(()=>['connect']); say('connect');
+    const pad=$('#pad'), gC=$('#gc'), iC=$('#ic'), model=$('#model');
+    if(lv===2) setTimeout(()=>{ if(model.isConnected) model.style.opacity='0'; },4000);
+    const keys=Object.keys(c.xy), done=new Set(), sk=(a,b)=>[a,b].sort().join('|'), segs=new Set(c.lines.map(([a,b])=>sk(a,b)));
+    let size=0, dpr=Math.min(2,devicePixelRatio||1), gx, ix, prev=null, finished=false, down=false;
+    const P=k=>[c.xy[k][0]*size,c.xy[k][1]*size];
+    function layout(){ const wide=innerWidth>innerHeight; size=Math.max(260,Math.floor(Math.min(wide?innerWidth-320:innerWidth-60,wide?innerHeight-150:innerHeight*.55,620)));
+      pad.style.width=pad.style.height=size+'px'; for(const cv of [gC,iC]) cv.width=cv.height=size*dpr;
+      gx=gC.getContext('2d'); ix=iC.getContext('2d'); gx.setTransform(dpr,0,0,dpr,0,0); ix.setTransform(dpr,0,0,dpr,0,0); paint(); }
+    function paint(){ gx.clearRect(0,0,size,size); ix.clearRect(0,0,size,size);
+      if(lv===0){ gx.setLineDash([3,10]); gx.strokeStyle='rgba(246,235,208,.4)'; gx.lineWidth=4; gx.lineCap='round';
+        for(const [a,b] of c.lines){ if(done.has(sk(a,b))) continue; gx.beginPath(); gx.moveTo(...P(a)); gx.lineTo(...P(b)); gx.stroke(); } }
+      ix.strokeStyle=finished?'#FFC83D':'#F6EBD0'; ix.lineWidth=Math.max(5,size*.014); ix.lineCap='round';
+      for(const [a,b] of c.lines) if(done.has(sk(a,b))){ ix.beginPath(); ix.moveTo(...P(a)); ix.lineTo(...P(b)); ix.stroke(); }
+      for(const k of keys){ const [x,y]=P(k); ix.strokeStyle=k===prev?'#7fd6a4':'rgba(246,235,208,.45)'; ix.lineWidth=k===prev?4:2; ix.beginPath(); ix.arc(x,y,size*.035,0,7); ix.stroke(); } }
+    function near(p){ let best=null,bd=.065; for(const k of keys){ const d=Math.hypot(p[0]-c.xy[k][0],p[1]-c.xy[k][1]); if(d<bd){bd=d;best=k;} } return best; }
+    const local=e=>{ const q=iC.getBoundingClientRect(); return [(e.clientX-q.left)/q.width,(e.clientY-q.top)/q.height]; };
+    function visit(k){ if(!k||k===prev) return;
+      if(prev&&segs.has(sk(prev,k))&&!done.has(sk(prev,k))){ done.add(sk(prev,k)); tone(520+done.size*40,.12,'triangle',.1); if(done.size===segs.size) return success(); }
+      prev=k; paint(); }
+    iC.onpointerdown=e=>{ if(finished) return; e.preventDefault(); iC.setPointerCapture(e.pointerId); down=true; const k=near(local(e)); if(k){ prev=k; paint(); } };
+    iC.onpointermove=e=>{ if(!down||finished) return; for(const ev of (e.getCoalescedEvents?e.getCoalescedEvents():[e])) visit(near(local(ev))); };
+    iC.onpointerup=iC.onpointercancel=()=>{ down=false; };
+    $('#er').onclick=()=>{ if(finished) return; done.clear(); prev=null; paint(); };
+    function success(){ finished=true; prev=null; paint(); sRight(); model.style.opacity='1';
+      after(say(yes(),'c:'+c.id),2000).then(()=>{ if(VIEW!=='connect') return; r++; r<ROUNDS?round():win(GAMES.connect); }); }
+    requestAnimationFrame(layout); CONLAY=()=>{ if(pad.isConnected) layout(); }; }
+  round(); };
 
 home();
 </script>
 <!-- app-version: start -->
 <!-- Kept in step with BATON.md. To change it, change BATON.md and run tools/sync_versions.py. -->
-<script>window.APP_VERSION={"app": "Letter Lookout", "version": "v3", "date": "2026-12-12"};</script>
+<script>window.APP_VERSION={"app": "Letter Lookout", "version": "v4", "date": "2026-12-12"};</script>
 <!-- app-version: end -->
 </body>
 </html>

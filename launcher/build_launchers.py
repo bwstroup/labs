@@ -27,7 +27,6 @@ APPS = [
  ("relationships-lab",   "Relationships Lab", "Feelings and friendship with the Pod", "felix", "apple-touch-icon.png", "?kid=felix"),
  ("vroom-garage",        "Vroom Garage", "", "everett", "apple-touch-icon.png"),
  ("dino-world",          "Dino World",   "", "everett", "apple-touch-icon.png"),
- ("everetts-observatory","Observatory",  "", "everett", "apple-touch-icon.png"),
  ("vehicle-lot",         "Vehicle Lot",  "", "everett", "apple-touch-icon.png"),
  ("alphabet-zoo",        "Letter Lookout", "", "everett", "apple-touch-icon.png"),
  ("relationships-lab",   "Relationships Lab", "", "everett", "apple-touch-icon.png", "?kid=everett"),
