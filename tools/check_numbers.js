@@ -5,6 +5,7 @@
      3. every practice generator gives 200 well-formed questions
      4. every equation (TeX) in the cards and in the live equation boxes is drawn by KaTeX without an error
      5. the app's own tests/check.js, if it has one
+   Then runs tests/check.js for any other app that has one (apps not on the engine, such as Money Lab).
    Exit code 1 if anything fails. */
 const fs = require('fs'), path = require('path'), vm = require('vm'), { execFileSync } = require('child_process');
 const ROOT = path.join(__dirname, '..');
@@ -87,6 +88,15 @@ for (const dir of apps) {
     catch (e) { own = (e.stdout || '').trim().split('\n').filter(l => /FAIL/.test(l)).slice(0, 5).join(' | ') || e.message; ok(`${name}: tests/check.js`, false, own); }
   }
   console.log(`${name}: ${nchecks} known-value checks, ${nmodels} card models, ${ngen} generators, ${ntex} equations through KaTeX; own tests: ${own}${fails > before ? '  <-- problems above' : ''}`);
+}
+// apps not on the engine that bring their own number checks (for example Money Lab)
+for (const d of fs.readdirSync(ROOT)) {
+  const dir = path.join(ROOT, d), appCheck = path.join(dir, 'tests/check.js');
+  if (apps.includes(dir) || !fs.existsSync(appCheck)) continue;
+  let own;
+  try { own = execFileSync('node', [appCheck], { encoding: 'utf8' }).trim().split('\n').pop(); ok(`${d}: tests/check.js`, true); }
+  catch (e) { own = (e.stdout || '').trim().split('\n').filter(l => /FAIL/.test(l)).slice(0, 5).join(' | ') || e.message; ok(`${d}: tests/check.js`, false, own); }
+  console.log(`${d}: own tests: ${own}`);
 }
 console.log(`\n${passes} passed, ${fails} failed`);
 process.exit(fails ? 1 : 0);
