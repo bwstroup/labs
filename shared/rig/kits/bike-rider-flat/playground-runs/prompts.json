@@ -1,0 +1,80 @@
+{
+ "about": "Image Playground runs for the flat bike-and-rider kit. One part per run. Style: Illustration. Attach references/<file>.png. Two runs each; keep the better one, named <file>-1.png or <file>-2.png. Prompt = part words + the style tail, identical in every prompt.",
+ "style": "Illustration",
+ "runs_each": 2,
+ "style_tail": "flat cartoon, thick dark outline, flat colors, plain cream background, nothing else, no shadow, no text.",
+ "parts": [
+  {
+   "file": "01-wheel",
+   "prompt": "bicycle wheel seen straight from the side, black tyre, thin grey rim, many thin grey spokes, small grey hub, perfect circle, flat cartoon, thick dark outline, flat colors, plain cream background, nothing else, no shadow, no text.",
+   "reference": "references/01-wheel.png",
+   "words": 37
+  },
+  {
+   "file": "02-frame",
+   "prompt": "brown child's bicycle frame only, no wheels, brown saddle, black handlebar grip, fork, small grey dot at each axle, side view facing right, flat cartoon, thick dark outline, flat colors, plain cream background, nothing else, no shadow, no text.",
+   "reference": "references/02-frame.png",
+   "words": 39
+  },
+  {
+   "file": "03-chainring",
+   "prompt": "dark grey bicycle chainring seen flat from the side, toothed edge, five spokes, round centre, perfect circle, no crank, flat cartoon, thick dark outline, flat colors, plain cream background, nothing else, no shadow, no text.",
+   "reference": "references/03-chainring.png",
+   "words": 35
+  },
+  {
+   "file": "04-crank-arm",
+   "prompt": "one dark grey bicycle crank arm, straight bar lying flat, round end at each side, flat cartoon, thick dark outline, flat colors, plain cream background, nothing else, no shadow, no text.",
+   "reference": "references/04-crank-arm.png",
+   "words": 31
+  },
+  {
+   "file": "05-pedal",
+   "prompt": "one dark grey bicycle pedal seen from the side, small flat rounded rectangle, flat cartoon, thick dark outline, flat colors, plain cream background, nothing else, no shadow, no text.",
+   "reference": "references/05-pedal.png",
+   "words": 29
+  },
+  {
+   "file": "06-head",
+   "prompt": "boy's head in profile facing right, navy baseball cap, short brown hair, small ear, calm face, short neck, no body, flat cartoon, thick dark outline, flat colors, plain cream background, nothing else, no shadow, no text.",
+   "reference": "references/06-head.png",
+   "words": 36
+  },
+  {
+   "file": "07-torso",
+   "prompt": "boy's torso in green long-sleeve shirt, no head, no arms, no legs, leaning forward, side view facing right, flat cartoon, thick dark outline, flat colors, plain cream background, nothing else, no shadow, no text.",
+   "reference": "references/07-torso.png",
+   "words": 34
+  },
+  {
+   "file": "08-upper-arm",
+   "prompt": "boy's upper arm in green sleeve, lying straight and flat, rounded ends, no hand, flat cartoon, thick dark outline, flat colors, plain cream background, nothing else, no shadow, no text.",
+   "reference": "references/08-upper-arm.png",
+   "words": 30
+  },
+  {
+   "file": "09-forearm-hand",
+   "prompt": "boy's forearm in green sleeve, closed fist at the right end, lying straight and flat, no handlebar, flat cartoon, thick dark outline, flat colors, plain cream background, nothing else, no shadow, no text.",
+   "reference": "references/09-forearm-hand.png",
+   "words": 33
+  },
+  {
+   "file": "10-thigh",
+   "prompt": "boy's thigh in navy trousers, lying straight and flat, rounded ends, flat cartoon, thick dark outline, flat colors, plain cream background, nothing else, no shadow, no text.",
+   "reference": "references/10-thigh.png",
+   "words": 27
+  },
+  {
+   "file": "11-shin",
+   "prompt": "boy's lower leg in navy trousers, lying straight and flat, rounded ends, no shoe, flat cartoon, thick dark outline, flat colors, plain cream background, nothing else, no shadow, no text.",
+   "reference": "references/11-shin.png",
+   "words": 30
+  },
+  {
+   "file": "12-shoe",
+   "prompt": "boy's navy sneaker, side view facing right, flat sole, no leg, flat cartoon, thick dark outline, flat colors, plain cream background, nothing else, no shadow, no text.",
+   "reference": "references/12-shoe.png",
+   "words": 27
+  }
+ ]
+}

@@ -78,9 +78,44 @@ Why keep our own small engine anyway: no libraries to load on an iPad, it fits t
 - **A checker pass isn't the same as looking right.** The clay frame passes, but its low saddle closes the knee to 47°. Next rule to add: a comfort range, not just a possible range.
 - **Strict joints and loose joints.** Joints other parts hang on (axles, bottom bracket) must match within 3%. Joints the rider is posed onto (saddle, bar) may move further.
 
-## 7. Open design questions
+## 7. Decisions (Bryan, 2026-12-13)
 
-1. Which art style to aim for: flat with outlines (easy to take apart) or clay 3D (needs separate light layers)?
-2. Where markers come from: placed by Claude by eye, tapped by Bryan on the iPad, or found automatically (pose detection)?
-3. What drives the motion: a crank or walk cycle, hand-set key poses, or recorded movement from a video?
-4. How far to go on hidden parts: redraw from the visible side, or ask Playground for each part separately?
+| Question | Decision |
+|---|---|
+| 1. Art style | Flat with outlines first. Clay and shading come later, with light kept on its own layer. |
+| 2. Where markers come from | Found automatically; Claude reviews and fixes them. Once the detector is reliable, it runs on its own. |
+| 3. What drives the motion | Claude's recommendation, below. |
+| 4. Hidden parts | Ask Playground for each part separately first. Redrawing from the visible side is the last resort. |
+
+**Recommendation for question 3 (smooth flow).** Keep one driver number per motion: crank angle for pedalling, step phase for walking. A driver can't jitter or drift, and it loops perfectly. Smoothness comes from what is layered on top, in this order:
+
+1. **Easing on the pace** (done in 1.2.0). Speed changes over about 0.3 s and the bike coasts to a stop instead of halting.
+2. **Secondary motion.** Small follow-through driven by the same number, such as a head nod and shoulder sway at twice the pedal rate.
+3. **Blended key poses** for moments that aren't cycles (getting on, waving): two or three hand-set poses, blended with ease-out.
+4. **Recorded video as a study, not a driver.** Measure a real rider once (knee range, how much the body bobs) and copy those numbers into the kit. Never stream video into the app.
+
+## 8. Marker detector (`tools/rig/detect.py`, started 2026-12-13)
+
+**Pose detection does not work on cartoons.** MediaPipe Pose (Google's free body tracker) found no person in the flat rider, and when forced it put the nose by the pedals. So the detector uses what a bike picture always has instead of a learned body model:
+
+| Joint | How it is found |
+|---|---|
+| Wheels (axles) | Circle search on dark outline pixels, then refined on the tyre |
+| Bottom bracket | The small dark ring between the wheels near axle height. It is scored against the lighter pixels just inside and outside it, because dense outlines fool a plain circle vote. |
+| Pedal | Grey metal outside the chainring, pointing up and forward. In this picture the crank is grey, not black, and the dark trouser leg above it fooled the first try. |
+| Saddle | The highest brown patch above and behind the bottom bracket |
+| Hand and bar | The skin patch at the front of the picture |
+| Neck | Skin touching shirt colour |
+
+Score on the flat rider, as distance from Claude's hand-placed markers (picture 1024 px wide, wheel radius 152 px):
+
+| Joint | rear axle | front axle | bottom bracket | pedal | saddle | hand and bar | neck |
+|---|---|---|---|---|---|---|---|
+| Distance (px) | 5.1 | 4.9 | 6.3 | 0.8 | 6.1 | 3.3 | 20.2 |
+
+The neck counts as a judgement call, not a miss: the shirt hides the real pivot. Claude marked the chin crease and the detector marks the back of the neck. Both work for splitting head from body.
+
+Limits, stated plainly:
+
+- The detector has been tuned on **one picture**; the pedal rule in particular was fitted to it. It needs three or four more flat riders before it can run unattended.
+- It does not yet find hip, knee, ankle, shoulder or elbow. Next idea: hip from the saddle, ankle from the pedal, then knee and elbow from the shoe and limb outlines, checked by the same proportion checker.

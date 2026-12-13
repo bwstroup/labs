@@ -14,7 +14,7 @@
    Units: kit units, y down. The bike's rear axle is at (0, 0). Angles in degrees unless named *Rad. */
 (function (root) {
   'use strict';
-  var Rig = { VERSION: '1.1.0' };
+  var Rig = { VERSION: '1.2.0' };
   var D2R = Math.PI / 180;
 
   /* ---------- geometry ---------- */
@@ -341,10 +341,12 @@
   /* ---------- player ---------- */
 
   // opts: motion (function), view [x, y, w, h] in kit units, background (CSS colour or null),
-  //       rate (crank turns per second), after(ctx, pose) for effects drawn on top, ground (y of the road or null).
+  //       rate (crank turns per second), after(ctx, pose) for effects drawn on top, ground (y of the road or null),
+  //       ease (seconds; default 0.3): a new pace is reached smoothly, about 95% of the way in 3 x ease.
   Rig.player = function (canvas, kit, opts) {
     var ctx = canvas.getContext('2d');
-    var theta = opts.theta || 0, rate = opts.rate || 0, running = false, raf = 0, last = 0;
+    var theta = opts.theta || 0, target = opts.rate || 0, rate = target, running = false, raf = 0, last = 0;
+    var ease = opts.ease === undefined ? 0.3 : opts.ease;
     var visible = true, onScreen = true, wanted = false;
     var reduce = root.matchMedia && root.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -372,14 +374,19 @@
       if (!running) return;
       var dt = last ? Math.min(0.1, (t - last) / 1000) : 0;
       last = t;
+      // Ease toward the target pace: an exponential approach, so speed never jumps (ease-out, no bounce).
+      rate += (target - rate) * (ease > 0 ? 1 - Math.exp(-dt / ease) : 1);
+      if (Math.abs(target - rate) < 1e-4) rate = target;
       theta = (theta + 2 * Math.PI * rate * dt) % (2 * Math.PI);
       draw();
+      if (rate === 0 && target === 0) { running = false; return; }   // coasted to a stop
       raf = root.requestAnimationFrame(frame);
     }
     function update() {
-      var go = wanted && visible && onScreen && rate > 0 && !reduce;
+      var go = wanted && visible && onScreen && (rate > 0 || target > 0) && !reduce;
       if (go && !running) { running = true; last = 0; raf = root.requestAnimationFrame(frame); }
       if (!go && running) { running = false; if (raf) root.cancelAnimationFrame(raf); raf = 0; }
+      if (reduce) rate = target;
     }
     function onVis() { visible = !document.hidden; update(); }
     document.addEventListener('visibilitychange', onVis);
@@ -394,7 +401,8 @@
     return {
       start: function () { wanted = true; update(); },
       stop: function () { wanted = false; update(); },
-      setRate: function (r) { rate = r; if (!running) draw(); update(); },
+      setRate: function (r) { target = r; if (!running) draw(); update(); },
+      get rate() { return rate; },
       setTheta: function (t) { theta = t; draw(); },
       get theta() { return theta; },
       get running() { return running; },
