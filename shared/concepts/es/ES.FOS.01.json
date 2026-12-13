@@ -1,0 +1,50 @@
+{
+  "code": "ES.FOS.01",
+  "title": "Fossils",
+  "domain": "ES",
+  "strand": "FOS",
+  "status": "pilot",
+  "updated": "2026-12-12",
+  "idea": "Fossils are what is left of plants and animals from long ago, turned to stone: bones, teeth, shells, eggs and footprints. Digging them up tells us about animals nobody has seen alive.",
+  "prereqs": [],
+  "leadsTo": [],
+  "modes": [
+    "digging with a brush",
+    "pictures of fossils next to the animal",
+    "a museum visit",
+    "making a play-dough fossil"
+  ],
+  "mixups": [
+    {
+      "id": "rock-only",
+      "text": "Thinks a fossil is just an interesting rock.",
+      "hint": "A fossil was once part of a living thing, or a mark it left."
+    },
+    {
+      "id": "dino-only",
+      "text": "Thinks every fossil is a dinosaur.",
+      "hint": "This shell came from a sea animal, not a dinosaur."
+    }
+  ],
+  "levels": {
+    "0": {
+      "ican": "I can dig up a fossil and say what animal it came from."
+    },
+    "1": {
+      "ican": "I can name kinds of fossils: bone, tooth, shell, footprint, egg."
+    },
+    "2": {
+      "ican": "I can explain how a fossil forms."
+    },
+    "3": {
+      "ican": "I can use fossils to tell which layer of rock is older."
+    },
+    "4": {
+      "ican": "I can reason about what fossils show about evolution and past environments."
+    },
+    "5": {
+      "ican": "Paleontology: taphonomy, dating and the fossil record."
+    }
+  },
+  "credits": []
+}
