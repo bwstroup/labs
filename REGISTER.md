@@ -10,7 +10,7 @@ The Systems Binder (SOP-012) holds the full register, including apps that are no
 | WGT-101 | Letter Lookout | `alphabet-zoo` | Everett | LA, ES | v4 · 2026-12-12 | Active |
 | WGT-102 | Observatory forward page | `everetts-observatory` | Everett | ES, LA | v2 · 2026-12-12 | Merged into WGT-101 |
 | WGT-103 | Vroom Garage | `vroom-garage` | Everett | MA, LA, EN, LK | v4 · 2026-12-12 | Active |
-| WGT-104 | Dino World | `dino-world` | Everett | LS, MA | v5 · 2026-11-07 | Active |
+| WGT-104 | Dino World | `dino-world` | Everett | HC, MA, LS, ES | v6 · 2026-12-12 | Active |
 | WGT-105 | Vehicle Lot forward page | `vehicle-lot` | Everett | MA, LK | v2 · 2026-12-12 | Merged into WGT-103 |
 | WGT-108 | Relationships Lab | `relationships-lab` | Everett, Felix | PE | v3 · 2026-12-10 | Active |
 | WGT-109 | Orbit Lab | `orbit-lab` | Felix | MA, ES | v13 · 2026-12-12 | Active |
@@ -38,9 +38,14 @@ The Systems Binder (SOP-012) holds the full register, including apps that are no
 
 | Concept | Title | Levels written | Shown in |
 |---|---|---|---|
+| ES.FOS.01 | Fossils | 0, 1, 2, 3, 4, 5 | WGT-104 Dino World · Today: dig and museum (level 0, featured) |
+| HC.TIM.01 | Long ago and now | 0, 1, 2, 3, 4, 5 | WGT-104 Dino World · Time Trail (the Time Jeep) (level 0, featured) |
+| LS.ANM.01 | Animal tracks | 0, 1, 2, 3, 4, 5 | WGT-104 Dino World · Triassic: footprints (level 0, featured) |
+| LS.LIF.01 | Babies come from eggs | 0, 1, 2, 3, 4, 5 | WGT-104 Dino World · Cretaceous: the nest (level 0, featured) |
 | MA.CHG.01 | Rate of change | 0, 1, 2, 3, 4, 5 | WGT-109 Orbit Lab · Fuel Gauge (level 2, 3, featured)<br>WGT-128 Matter and Motion · M2 · The derivative as slope (m2-derivative) (level 5, featured) |
 | MA.CHG.02 | Accumulation | 0, 1, 2, 3, 4, 5 | WGT-103 Vroom Garage · How Many? · One More (level 0, featured)<br>WGT-109 Orbit Lab · Fuel Gauge (level 2, 3, featured)<br>WGT-128 Matter and Motion · M2 · The integral (m2-integral) (level 5, featured) |
-| MA.NUM.01 | Counting | 0, 1, 2, 3, 4, 5 | WGT-103 Vroom Garage · How Many? (level 0, featured) |
+| MA.MEA.01 | Compare and order sizes | 0, 1, 2, 3, 4, 5 | WGT-104 Dino World · Jurassic: small to big (level 0, featured) |
+| MA.NUM.01 | Counting | 0, 1, 2, 3, 4, 5 | WGT-103 Vroom Garage · How Many? (level 0, featured)<br>WGT-104 Dino World · Cretaceous: count the eggs (level 0, uses) |
 
 ## Learners
 
