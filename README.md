@@ -51,6 +51,12 @@ Everett's letters app (called Alphabet Zoo until December 12, 2026; the folder k
 
 Open it at https://bwstroup.github.io/labs/alphabet-zoo/
 
+# Everett's Wellness Lab
+
+Everett's health center (formerly Move Lab, with Check-Up Clinic folded in). A hallway with six rooms: the gym (his two prescribed PT moves with a daily log and family move night), the doctor (a picture-by-picture visit, Find it body words, and Heartbeat counting with a stethoscope), the dentist (a picture visit and Brush with me, four sides on a timer), How I feel (a check-in with 13 feeling faces, Find the face, Belly breath), the kitchen (Rainbow plate and a Food shelf where he marks foods he tried) and bedtime (a picture routine). Every line is spoken (Kokoro, af_heart). Pictures are Bryan's Image Playground art; striped "Picture coming" boxes mark art still on the way. Content lives in `content.js`; the grown-ups back office (press and hold the gear) has the weekly move log, therapist notes, feelings, brushing and foods tried.
+
+Open it at https://bwstroup.github.io/labs/wellness-lab/
+
 # Everett's Observatory (archived)
 
 Folded into Letter Lookout's Sky wing on December 12, 2026. Its old address forwards there. The original app is kept at https://bwstroup.github.io/labs/archive/everetts-observatory/

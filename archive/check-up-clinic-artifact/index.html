@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Check-Up">
+<title>Everett's Check-Up Clinic</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;900&display=swap" rel="stylesheet">
+<style>
+/* Everett's Check-Up Clinic. For Everett, almost 4: reads numbers, learning letters, no words.
+   Look: a bright, friendly clinic. Mint walls, sunshine yellow, coral, deep teal ink. One font (Nunito). */
+:root{--wall:#dff5ee;--wall2:#c6ecdf;--floor:#f6e3c4;--ink:#12403f;--teal:#1f9d94;--sun:#ffc533;--coral:#ff6b5a;--white:#fff;--soft:#7fb7ae;--shadow:0 6px 0 rgba(18,64,63,.14);
+  --ease:cubic-bezier(.2,.8,.2,1);--ui:'Nunito',ui-rounded,'Arial Rounded MT Bold','Helvetica Neue',Arial,sans-serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overflow:hidden;background:var(--wall);color:var(--ink);font-family:var(--ui);font-weight:900;
+  -webkit-user-select:none;user-select:none;touch-action:none;overscroll-behavior:none}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}
+.screen{position:fixed;inset:0;display:none;flex-direction:column;padding:max(12px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));gap:10px}
+.screen.on{display:flex}
+.bar{display:flex;align-items:center;gap:12px;min-height:64px}
+.grow{flex:1}
+.ib{width:64px;height:64px;border-radius:20px;background:var(--white);box-shadow:var(--shadow);display:grid;place-items:center;color:var(--ink)}
+.ib svg{width:34px;height:34px}
+.press{transition:transform .12s}.press:active{transform:scale(.94)}
+.seg{display:flex;background:var(--white);border-radius:20px;box-shadow:var(--shadow);padding:6px;gap:4px}
+.seg button{min-width:60px;height:52px;border-radius:14px;font-size:28px;display:grid;place-items:center;color:var(--soft)}
+.seg button.on{background:var(--teal);color:#fff}
+.seg button svg{width:30px;height:30px}
+.dots{display:flex;gap:8px;background:var(--white);border-radius:999px;box-shadow:var(--shadow);padding:12px 16px}
+.dots i{width:18px;height:18px;border-radius:50%;background:var(--wall2);transition:background .3s,transform .3s}
+.dots i.on{background:var(--sun);transform:scale(1.15)}
+.chip{display:flex;align-items:center;gap:8px;background:var(--white);border-radius:999px;box-shadow:var(--shadow);padding:8px 18px 8px 12px;font-size:32px}
+.chip svg{width:36px;height:36px}
+.main{flex:1;min-height:0;display:flex;gap:14px}
+.stage{flex:1;min-width:0;min-height:0;position:relative;border-radius:28px;overflow:hidden;background:linear-gradient(var(--wall) 0 78%,var(--floor) 78%);box-shadow:inset 0 0 0 4px #fff}
+.stage>svg{position:absolute;inset:0;width:100%;height:100%}
+.side{width:min(34vw,330px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:var(--white);border-radius:28px;box-shadow:var(--shadow);padding:16px}
+@media (orientation:portrait){.main{flex-direction:column}.side{width:auto;flex-direction:row;min-height:180px}}
+.lens{width:min(100%,230px);aspect-ratio:1;border-radius:50%;background:var(--wall);box-shadow:inset 0 0 0 10px var(--sun);overflow:hidden;flex-shrink:0}
+@media (orientation:portrait){.lens{width:150px}}
+.lens svg{width:100%;height:100%;display:block}
+.tiles{display:flex;gap:5px;flex-wrap:wrap;justify-content:center}
+.tiles b{width:44px;height:52px;border-radius:12px;background:var(--wall);display:grid;place-items:center;font-size:30px}
+.tiles b.first{background:var(--coral);color:#fff}
+.kid .m-happy{display:none}.kid.happy .m-happy{display:inline}.kid.happy .m-rest{display:none}
+.kidg{transform-box:fill-box;transform-origin:50% 100%}
+.wiggle{animation:wig .45s}
+@keyframes wig{20%{transform:translateX(-9px) rotate(-2deg)}50%{transform:translateX(9px) rotate(2deg)}80%{transform:translateX(-5px)}}
+.pop{animation:pop .5s var(--ease)}
+@keyframes pop{40%{transform:scale(1.18)}}
+.hop{animation:hop .7s var(--ease)}
+@keyframes hop{35%{transform:translateY(-26px)}}
+.ring{fill:none;stroke:var(--sun);stroke-width:8;transform-box:fill-box;transform-origin:center;animation:ringIn .7s var(--ease) forwards}
+@keyframes ringIn{from{transform:scale(.3);opacity:0}60%{opacity:1}to{transform:scale(1.25);opacity:0}}
+.hint{fill:none;stroke:var(--coral);stroke-width:7;stroke-dasharray:10 9;transform-box:fill-box;transform-origin:center;animation:hint 1.3s ease-in-out infinite}
+@keyframes hint{50%{transform:scale(1.15)}}
+/* home */
+.hm{flex:1;min-height:0;display:flex;gap:16px}
+#home .tilesrow{display:flex;flex-direction:column;gap:16px;justify-content:center}
+@media (orientation:portrait){.hm{flex-direction:column}#home .tilesrow{flex-direction:row}}
+.gt{width:min(26vw,27vh,230px);aspect-ratio:1/.92;border-radius:30px;background:var(--white);box-shadow:var(--shadow);display:grid;place-items:center;position:relative}
+@media (orientation:portrait){.gt{width:min(27vw,220px)}}
+.gt svg{width:74%;height:74%}
+/* heartbeat */
+.answers{display:flex;gap:18px;justify-content:center;min-height:104px;align-items:center}
+.ans{width:104px;height:104px;border-radius:28px;background:var(--white);box-shadow:var(--shadow);font-size:60px;display:grid;place-items:center}
+.ans.right{background:var(--sun)}
+.beats{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;max-width:250px}
+.beats i{width:30px;height:30px;border-radius:50%;background:var(--wall2);transition:background .2s,transform .2s}
+.beats i.on{background:var(--coral);transform:scale(1.15)}
+#hHeart{transform-box:fill-box;transform-origin:center;transition:transform .16s ease-out,opacity .3s;opacity:0}
+#hHeart.on{opacity:1}#hHeart.beat{transform:scale(1.35)}
+#hTarget{transition:opacity .3s}
+#steth{cursor:grab}
+/* look inside */
+.tray{display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;width:min(30vw,260px);background:var(--white);border-radius:28px;box-shadow:var(--shadow);padding:12px}
+@media (orientation:portrait){.tray{width:auto;flex-direction:row;min-height:150px}}
+.piece{width:112px;height:112px;border-radius:24px;background:var(--wall);position:relative;display:grid;place-items:center;touch-action:none}
+.piece svg{width:78%;height:78%;pointer-events:none}
+.piece.gone{visibility:hidden}
+.tag{position:absolute;left:-6px;top:-6px;min-width:40px;height:40px;border-radius:50%;background:var(--sun);display:grid;place-items:center;font-size:26px;box-shadow:0 3px 0 rgba(18,64,63,.18)}
+.float{position:fixed;z-index:50;pointer-events:none;width:130px;height:130px;margin:-65px 0 0 -65px;filter:drop-shadow(0 12px 10px rgba(18,64,63,.3));transform:scale(1.1)}
+.float svg{width:100%;height:100%}
+.ghost{fill:rgba(255,255,255,.8);stroke:var(--ink);stroke-width:3.5;stroke-dasharray:9 8;transition:opacity .3s}
+.org{transform-box:fill-box;transform-origin:center}
+.org.live.heart{animation:beat 1s ease-in-out infinite}
+.org.live.lungs{animation:breathe 2.6s ease-in-out infinite}
+.org.live.brain{animation:beat 2.2s ease-in-out infinite}
+.org.live.stomach{animation:wob 2s ease-in-out infinite}
+@keyframes beat{12%{transform:scale(1.14)}24%{transform:scale(1)}36%{transform:scale(1.1)}48%{transform:scale(1)}}
+@keyframes breathe{50%{transform:scale(1.08)}}
+@keyframes wob{50%{transform:rotate(5deg)}}
+/* win */
+#win{position:fixed;inset:0;z-index:80;display:none;place-items:center;background:rgba(223,245,238,.94)}
+#win.on{display:grid}
+.wbox{display:flex;flex-direction:column;align-items:center;gap:14px}
+.wbox svg.kid{height:min(48vh,380px)}
+.wstar{display:flex;align-items:center;gap:12px;font-size:64px}
+.wstar svg{width:72px;height:72px}
+.go{width:132px;height:96px;border-radius:30px;background:var(--teal);color:#fff;display:grid;place-items:center;box-shadow:var(--shadow)}
+.go svg{width:56px;height:56px}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+<section id="home" class="screen on">
+  <div class="bar"><div class="chip"><span data-ic="star"></span><span id="starN">0</span></div><div class="grow"></div>
+    <button class="ib press" id="sndBtn" aria-label="Sound"></button></div>
+  <div class="hm"><div class="stage" id="homeStage"></div>
+  <div class="tilesrow">
+    <button class="gt press" data-go="find" aria-label="Find it"></button>
+    <button class="gt press" data-go="heart" aria-label="Listen to the heart"></button>
+    <button class="gt press" data-go="inside" aria-label="Look inside"></button>
+  </div></div>
+</section>
+
+<section id="find" class="screen">
+  <div class="bar"><button class="ib press" data-go="home" data-ic="home" aria-label="Home"></button><div class="grow"></div>
+    <div class="seg" id="fLv"><button data-l="1" aria-label="Big parts">6</button><button data-l="2" aria-label="All parts">10</button></div>
+    <div class="dots" id="fDots"></div></div>
+  <div class="main"><div class="side"><div class="lens" id="fLens"></div><div class="tiles" id="fWord"></div></div>
+    <div class="stage" id="fStage"></div></div>
+</section>
+
+<section id="heart" class="screen">
+  <div class="bar"><button class="ib press" data-go="home" data-ic="home" aria-label="Home"></button><div class="grow"></div>
+    <div class="seg" id="hLv"><button data-l="3">3</button><button data-l="5">5</button><button data-l="10">10</button></div>
+    <div class="dots" id="hDots"></div></div>
+  <div class="main"><div class="stage" id="hStage"></div>
+    <div class="side"><div class="beats" id="hBeats"></div><button class="ib press" id="hAgain" aria-label="Listen again" data-ic="ear"></button></div></div>
+  <div class="answers" id="hAns"></div>
+</section>
+
+<section id="inside" class="screen">
+  <div class="bar"><button class="ib press" data-go="home" data-ic="home" aria-label="Home"></button><div class="grow"></div>
+    <div class="seg" id="iLv"><button data-l="3">3</button><button data-l="5">5</button></div>
+    <div class="dots" id="iDots"></div></div>
+  <div class="main"><div class="tray" id="iTray"></div><div class="stage" id="iStage" style="background:#e6f1fa"></div></div>
+</section>
+
+<div id="win"><div class="wbox"><div id="wKid"></div><div class="wstar"><span data-ic="star"></span><span id="wN">1</span></div>
+  <button class="go press" id="wGo" aria-label="Next" data-ic="next"></button></div></div>
+
+<script>
+(function(){
+'use strict';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const KEY='checkup.v1';
+const store={get(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return {}}},set(o){try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}};
+const S=Object.assign({stars:0,sound:true,fl:1,hl:3,il:3},store.get());const save=()=>store.set(S);
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- icons ---------- */
+const sv=b=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${b}</svg>`;
+const IC={home:sv('<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/>'),next:sv('<path d="M5 12h14"/><path d="m13 5 7 7-7 7"/>'),
+ star:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.6 2.8 6 6.5.7-4.9 4.4 1.4 6.4L12 16.8 6.2 20.1l1.4-6.4L2.7 9.3l6.5-.7z" fill="#ffc533" stroke="#d99a00" stroke-width="1"/></svg>',
+ son:sv('<path d="M4 9.5v5h4l5 4v-13l-5 4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>'),
+ soff:sv('<path d="M4 9.5v5h4l5 4v-13l-5 4z" fill="currentColor"/><path d="m17 9.5 5 5m0-5-5 5"/>'),
+ ear:sv('<path d="M7 9a5 5 0 0 1 10 0c0 3-3 4-3 7a3 3 0 0 1-6 0"/><path d="M10 9.5a2 2 0 0 1 4 0c0 1.2-1.5 1.6-1.5 3"/>')};
+function icons(root=document){root.querySelectorAll('[data-ic]').forEach(e=>{if(!e.dataset.icd){e.insertAdjacentHTML('afterbegin',IC[e.dataset.ic]||'');e.dataset.icd=1}})}
+
+/* ---------- sound: all synthesized, no voice ---------- */
+const AU={c:null,m:null,on(){if(!this.c){try{this.c=new (window.AudioContext||window.webkitAudioContext)();this.m=this.c.createGain();this.m.gain.value=.6;this.m.connect(this.c.destination)}catch(e){return null}}if(this.c.state==='suspended')this.c.resume();return this.c}};
+try{navigator.audioSession.type='playback'}catch(e){}
+function osc(type,f,t,a,h,r,p,f2){const o=AU.c.createOscillator(),g=AU.c.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+a+h+r);
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(p,t+a);g.gain.setValueAtTime(p,t+a+h);g.gain.exponentialRampToValueAtTime(.0001,t+a+h+r);o.connect(g);g.connect(AU.m);o.start(t);o.stop(t+a+h+r+.05)}
+const SFX={tap(t){osc('sine',1300,t,.002,.01,.06,.06)},good(t){osc('sine',784,t,.005,.06,.25,.16);osc('sine',1175,t+.1,.005,.08,.35,.14)},
+ soft(t){osc('sine',330,t,.01,.06,.2,.09,230)},tick(t,i){osc('triangle',523*Math.pow(2,(i||0)/12),t,.003,.03,.14,.16)},
+ win(t){[523,659,784,1047,1319].forEach((f,i)=>osc('triangle',f,t+i*.11,.01,.06,.4,.15))},
+ thump(t){osc('sine',95,t,.008,.03,.14,.75,55);osc('sine',120,t+.2,.008,.02,.1,.5,70)}};
+function sfx(n,a){if(!S.sound)return;const c=AU.on();if(!c)return;try{SFX[n](c.currentTime+.02,a)}catch(e){}}
+document.addEventListener('pointerdown',()=>AU.on(),{capture:true,once:true});
+
+/* ---------- the kid ----------
+   Skeleton, viewBox 0 0 400 620. Head unit H=120 (crown y40, chin y160), face width W=124 (a preschooler's big head).
+   Neck base (200,172). Shoulders (136,198) (264,198), on the shirt edge. Elbows (110,264) (290,264). Wrists (100,326) (300,326). Hands r17 at (98,344) (302,344).
+   Hips (178,350) (222,350). Knees (176,440) (224,440). Ankles (176,528) (224,528). Shoes centred (168,548) (232,548). About 4.3 heads tall. */
+const SK='#eebd95',SK2='#d99f76',HR='#b9824a',HR2='#8f5f30',SH='#ffc533',SH2='#f2a900',PT='#2a8fd0',SO='#ff6b5a',INK='#12403f';
+function kidBody(){return `
+ <g stroke="${SK}" stroke-width="38" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M178 350 176 440 176 524"/><path d="M222 350 224 440 224 524"/></g>
+ <ellipse cx="166" cy="548" rx="31" ry="17" fill="${SO}"/><ellipse cx="234" cy="548" rx="31" ry="17" fill="${SO}"/><path d="M150 541h22M228 541h22" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+ <path d="M146 318H254L264 404Q234 414 205 404L200 372 195 404Q166 414 136 404Z" fill="${PT}" stroke="${PT}" stroke-width="1.6"/>
+ <g stroke="${SK}" stroke-width="28" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M136 200 110 264 100 326"/><path d="M264 200 290 264 300 326"/></g>
+ <circle cx="98" cy="344" r="17" fill="${SK}"/><circle cx="302" cy="344" r="17" fill="${SK}"/>
+ <path d="M142 184Q200 170 258 184L256 328Q200 338 144 328Z" fill="${SH}" stroke="${SH}" stroke-width="1.6" stroke-linejoin="round"/>
+ <g stroke="${SH}" stroke-width="40" stroke-linecap="round"><path d="M140 198 124 238"/><path d="M260 198 276 238"/></g>
+ <path d="M146 262h108" stroke="${SH2}" stroke-width="14"/><path d="M144 290h112" stroke="#fff" stroke-width="10"/>
+ <rect x="184" y="150" width="32" height="34" rx="10" fill="${SK2}"/>
+ <ellipse cx="143" cy="110" rx="11" ry="15" fill="${SK}"/><ellipse cx="257" cy="110" rx="11" ry="15" fill="${SK}"/><path d="M141 104q-5 6 0 13M259 104q5 6 0 13" stroke="${SK2}" stroke-width="3" fill="none" stroke-linecap="round"/>
+ <path d="M200 44C236 44 256 70 256 102C256 136 232 162 200 162C168 162 144 136 144 102C144 70 164 44 200 44Z" fill="${SK}"/>
+ <g fill="${HR}"><circle cx="150" cy="86" r="17"/><circle cx="157" cy="63" r="19"/><circle cx="176" cy="46" r="20"/><circle cx="200" cy="40" r="21"/><circle cx="224" cy="46" r="20"/><circle cx="243" cy="63" r="19"/><circle cx="250" cy="86" r="17"/><circle cx="178" cy="61" r="17"/><circle cx="200" cy="57" r="18"/><circle cx="222" cy="61" r="17"/><circle cx="145" cy="101" r="11"/><circle cx="255" cy="101" r="11"/></g><g fill="none" stroke="${HR2}" stroke-width="3" stroke-linecap="round"><path d="M154 66a6.5 6.5 0 1 1 8 5"/><path d="M172 48a6.5 6.5 0 1 1 8 5"/><path d="M195 40a6.5 6.5 0 1 1 8 5"/><path d="M218 49a6.5 6.5 0 1 1 8 5"/><path d="M236 68a6.5 6.5 0 1 1 8 5"/><path d="M144 90a6.5 6.5 0 1 1 8 5"/><path d="M244 90a6.5 6.5 0 1 1 8 5"/><path d="M182 64a6.5 6.5 0 1 1 8 5"/><path d="M207 63a6.5 6.5 0 1 1 8 5"/></g>
+ <circle cx="162" cy="126" r="11" fill="#ff9e8a" opacity=".5"/><circle cx="238" cy="126" r="11" fill="#ff9e8a" opacity=".5"/>
+ <circle cx="178" cy="104" r="6.5" fill="${INK}"/><circle cx="222" cy="104" r="6.5" fill="${INK}"/><circle cx="180" cy="102" r="2" fill="#fff"/><circle cx="224" cy="102" r="2" fill="#fff"/>
+ <path d="M170 90q8-5 16 0M214 90q8-5 16 0" stroke="${HR2}" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+ <path d="M195 117q5 6 10 0" stroke="${SK2}" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+ <path class="m-rest" d="M186 133q14 11 28 0" stroke="${INK}" stroke-width="4" fill="none" stroke-linecap="round"/>
+ <g class="m-happy"><path d="M181 129Q200 137 219 129Q214 150 200 150Q186 150 181 129Z" fill="#8a2f35" stroke="#8a2f35" stroke-width="2" stroke-linejoin="round"/><path d="M185 131Q200 137 215 131L214 135Q200 141 186 135Z" fill="#fff"/><path d="M191 146q9-6 18 0-9 5-18 0z" fill="#ff8f8f"/></g>`}
+const kidSVG=(vb='0 0 400 620',cls='',extra='')=>`<svg class="kid ${cls}" viewBox="${vb}" preserveAspectRatio="xMidYMid meet"><g class="kidg">${kidBody()}</g>${extra}</svg>`;
+
+/* ---------- navigation and win ---------- */
+let cur='home';
+const starters={home:startHome,find:startFind,heart:startHeart,inside:startInside};
+function go(id){cur=id;$$('.screen').forEach(s=>s.classList.toggle('on',s.id===id));starters[id]()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){sfx('tap');go(b.dataset.go)}});
+function seg(sel,v){$$(sel+' button').forEach(b=>b.classList.toggle('on',b.dataset.l==String(v)))}
+function dots(sel,n,done){$(sel).innerHTML=Array.from({length:n},(_,i)=>`<i class="${i<done?'on':''}"></i>`).join('')}
+function again(el,c){el.classList.remove(c);void el.getBoundingClientRect();el.classList.add(c)}
+let winNext=null;
+function win(next){S.stars++;save();$('#wN').textContent=S.stars;$('#wKid').innerHTML=kidSVG('40 20 320 560','happy');again($('#wKid .kidg'),'hop');winNext=next;$('#win').classList.add('on');sfx('win')}
+$('#wGo').addEventListener('click',()=>{sfx('tap');$('#win').classList.remove('on');const f=winNext;winNext=null;if(f)f()});
+const svgPt=(svg,e)=>{const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse())};
+
+/* ---------- home ---------- */
+const room=`<svg viewBox="0 0 1000 620" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+ <rect x="70" y="70" width="210" height="190" rx="18" fill="#bfe6fa" stroke="#fff" stroke-width="14"/><path d="M175 70v190M70 165h210" stroke="#fff" stroke-width="10"/><circle cx="228" cy="118" r="26" fill="#ffc533"/>
+ <rect x="760" y="60" width="150" height="190" rx="16" fill="#fff"/><rect x="760" y="60" width="150" height="190" rx="16" fill="none" stroke="#c6ecdf" stroke-width="8"/><path d="M835 110v60M805 140h60" stroke="#ff6b5a" stroke-width="20" stroke-linecap="round"/><circle cx="822" cy="212" r="7" fill="#7fb7ae"/><circle cx="848" cy="212" r="7" fill="#7fb7ae"/>
+ <rect x="640" y="150" width="46" height="334" rx="8" fill="#fff"/>${[...Array(8)].map((_,i)=>`<rect x="640" y="${440-i*40}" width="${i%2?20:30}" height="6" fill="#1f9d94"/>`).join('')}
+ <rect x="110" y="400" width="250" height="34" rx="14" fill="#1f9d94"/><rect x="130" y="434" width="16" height="70" fill="#7fb7ae"/><rect x="324" y="434" width="16" height="70" fill="#7fb7ae"/><rect x="110" y="380" width="80" height="30" rx="12" fill="#fff"/></svg>`;
+const tileArt={
+ find:`<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="42" cy="42" r="30" fill="#dff5ee" stroke="#ffc533" stroke-width="9"/><path d="M64 64 88 88" stroke="#12403f" stroke-width="11" stroke-linecap="round"/><circle cx="33" cy="38" r="4.5" fill="#12403f"/><circle cx="51" cy="38" r="4.5" fill="#12403f"/><path d="M33 50q9 8 18 0" stroke="#12403f" stroke-width="4" fill="none" stroke-linecap="round"/></svg>`,
+ heart:`<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 84C18 62 10 44 20 30c9-12 24-9 30 4 6-13 21-16 30-4 10 14 2 32-30 54z" fill="#ff6b5a"/><path d="M18 54h16l7-14 10 28 8-20 5 6h18" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+ inside:`<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="14" y="8" width="72" height="84" rx="12" fill="#24506b"/><g stroke="#e8f6ff" stroke-width="5" stroke-linecap="round" fill="none"><path d="M50 22v50M34 34q16-8 32 0M32 46q18-8 36 0M34 58q16-8 32 0"/><path d="M38 72q12 10 24 0"/></g></svg>`};
+function startHome(){$('#starN').textContent=S.stars;$('#sndBtn').innerHTML=S.sound?IC.son:IC.soff;
+  if(!$('#homeStage').children.length){$('#homeStage').innerHTML=room+kidSVG('0 -30 400 660','happy');$$('.gt').forEach(b=>b.innerHTML=tileArt[b.dataset.go])}}
+$('#sndBtn').addEventListener('click',()=>{S.sound=!S.sound;save();startHome();sfx('tap')});
+$('#homeStage').addEventListener('click',()=>{const g=$('#homeStage .kidg');if(g){again(g,'hop');sfx('good')}});
+
+/* ---------- 1. Find it: tap the body part shown in the lens ---------- */
+const PARTS=[
+ {id:'hair',w:'HAIR',big:1,z:[[200,50,40]],lens:[200,56,58]},{id:'hand',w:'HAND',big:1,z:[[98,344,30],[302,344,30]],lens:[98,340,40]},
+ {id:'tummy',w:'TUMMY',big:1,z:[[200,292,42]],lens:[200,286,62]},{id:'knee',w:'KNEE',big:1,z:[[176,440,27],[224,440,27]],lens:[176,440,44]},
+ {id:'foot',w:'FOOT',big:1,z:[[166,548,34],[234,548,34]],lens:[166,544,44]},{id:'ear',w:'EAR',big:1,z:[[143,110,20],[257,110,20]],lens:[152,110,40]},
+ {id:'eye',w:'EYE',z:[[178,104,15],[222,104,15]],lens:[178,104,38]},{id:'nose',w:'NOSE',z:[[200,118,12]],lens:[200,118,36]},
+ {id:'mouth',w:'MOUTH',z:[[200,136,15]],lens:[200,132,38]},{id:'elbow',w:'ELBOW',z:[[110,264,25],[290,264,25]],lens:[110,264,44]}];
+const F={list:[],i:0,miss:0,busy:false};
+function startFind(){seg('#fLv',S.fl);const pool=PARTS.filter(p=>S.fl==2||p.big);F.list=shuffle(pool).slice(0,5);F.i=0;
+  $('#fStage').innerHTML=kidSVG('0 0 400 620','',`<g id="fFx"></g>`);findRound()}
+function findRound(){const p=F.list[F.i];F.miss=0;F.busy=false;dots('#fDots',5,F.i);$('#fFx').innerHTML='';$('#fStage .kid').classList.remove('happy');
+  const [x,y,r]=p.lens;const [zx,zy,zr]=p.z[0];$('#fLens').innerHTML=kidSVG(`${x-r} ${y-r} ${r*2} ${r*2}`,'',`<circle cx="${zx}" cy="${zy}" r="${zr+3}" fill="none" stroke="#ff6b5a" stroke-width="${Math.max(2.5,r/14)}" stroke-dasharray="${r/6} ${r/8}"/>`);again($('#fLens'),'pop');
+  $('#fWord').innerHTML=[...p.w].map((c,i)=>`<b class="${i?'':'first'}">${esc(c)}</b>`).join('')}
+$('#fLv').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.fl=+b.dataset.l;save();sfx('tap');startFind()});
+$('#fStage').addEventListener('pointerdown',async e=>{if(F.busy||cur!=='find')return;const svg=$('#fStage .kid'),q=svgPt(svg,e);let best=null,bd=1e9;
+  for(const p of PARTS)for(const [x,y,r] of p.z){const d=Math.hypot(q.x-x,q.y-y)/(r+10);if(d<1&&d<bd){bd=d;best=p}}
+  const want=F.list[F.i];
+  if(best!==want){F.miss++;sfx('soft');again($('#fStage .kidg'),'wiggle');
+    if(F.miss>=2)$('#fFx').innerHTML=want.z.map(([x,y,r])=>`<circle class="hint" cx="${x}" cy="${y}" r="${r+8}"/>`).join('');return}
+  F.busy=true;sfx('good');$('#fStage .kid').classList.add('happy');$('#fFx').innerHTML=want.z.map(([x,y,r])=>`<circle class="ring" cx="${x}" cy="${y}" r="${r+12}"/>`).join('');
+  F.i++;dots('#fDots',5,F.i);await wait(reduce?400:1100);if(cur!=='find')return;if(F.i>=5)win(startFind);else findRound()});
+
+/* ---------- 2. Heartbeat: put the stethoscope on the chest, count the beats ---------- */
+const HT=[214,246];   // the heart sits in the middle of the chest, a little to the kid's left (our right)
+const H={n:0,round:0,on:false,playing:false,token:0};
+const heartPath=s=>`<path transform="scale(${s})" d="M0 26C-30 6-38-12-28-25c9-11 23-8 28 4 5-12 19-15 28-4 10 13 2 31-28 51z" fill="#ff6b5a"/>`;
+function startHeart(){seg('#hLv',S.hl);H.round=0;heartRound()}
+function heartRound(){H.token++;H.on=false;H.playing=false;const lo=S.hl==3?1:S.hl==5?2:4;let n;do{n=lo+Math.floor(Math.random()*(S.hl-lo+1))}while(n===H.n&&S.hl>1);H.n=n;
+  dots('#hDots',3,H.round);$('#hAns').innerHTML='';$('#hBeats').innerHTML='';
+  $('#hStage').innerHTML=kidSVG('40 10 320 380','',`<circle id="hTarget" class="hint" cx="${HT[0]}" cy="${HT[1]}" r="30"/><g id="hHeart" transform="translate(${HT[0]},${HT[1]-4})"><g>${heartPath(.8)}</g></g>
+   <g id="steth" transform="translate(300,340)"><path id="hTube" d="M0 0Q30 30 60 60" stroke="#12403f" stroke-width="9" fill="none" stroke-linecap="round"/><circle r="46" fill="#fff" opacity="0"/><circle r="30" fill="#7fb7ae"/><circle r="21" fill="#e9f7f4"/><circle r="8" fill="#1f9d94"/></g>`);
+  H.pos=[300,340];setSteth(300,340)}
+function setSteth(x,y){H.pos=[x,y];$('#steth').setAttribute('transform',`translate(${x},${y})`);$('#hTube').setAttribute('d',`M0 0Q${(380-x)*.2} ${(420-y)*.9} ${380-x} ${420-y}`)}
+let hDrag=false;
+$('#hStage').addEventListener('pointerdown',e=>{if(cur!=='heart'||H.on||!e.target.closest('#steth'))return;hDrag=true;try{$('#hStage').setPointerCapture(e.pointerId)}catch(_){}sfx('tap')});
+$('#hStage').addEventListener('pointermove',e=>{if(!hDrag)return;const q=svgPt($('#hStage .kid'),e);setSteth(Math.max(50,Math.min(350,q.x)),Math.max(20,Math.min(380,q.y)))});
+const hUp=()=>{if(!hDrag)return;hDrag=false;const [x,y]=H.pos;if(Math.hypot(x-HT[0],y-HT[1])<42){setSteth(HT[0]+34,HT[1]+34);H.on=true;$('#hTarget').style.opacity=0;$('#hHeart').classList.add('on');playBeats(true)}else{sfx('soft')}};
+$('#hStage').addEventListener('pointerup',hUp);$('#hStage').addEventListener('pointercancel',hUp);
+async function playBeats(first){if(H.playing||!H.on)return;H.playing=true;const tk=H.token,hb=$('#hBeats');hb.innerHTML='<i></i>'.repeat(H.n);const ds=[...hb.children];await wait(500);
+  for(let k=0;k<H.n;k++){if(tk!==H.token||cur!=='heart')return;const h=$('#hHeart');h.classList.add('beat');sfx('thump');ds[k].classList.add('on');await wait(220);h.classList.remove('beat');await wait(reduce?500:880)}
+  H.playing=false;if(first&&tk===H.token){const lo=Math.max(1,H.n-2),set=new Set([H.n]);while(set.size<3){const c=lo+Math.floor(Math.random()*5);if(c>=1&&c<=10)set.add(c)}
+    $('#hAns').innerHTML=[...set].sort((a,b)=>a-b).map(v=>`<button class="ans press" data-v="${v}">${v}</button>`).join('')}}
+$('#hAgain').addEventListener('click',()=>{sfx('tap');playBeats(false)});
+$('#hAns').addEventListener('click',async e=>{const b=e.target.closest('.ans');if(!b||H.done)return;if(+b.dataset.v!==H.n){sfx('soft');again(b,'wiggle');return}
+  H.done=true;b.classList.add('right');again(b,'pop');sfx('good');$('#hStage .kid').classList.add('happy');H.round++;dots('#hDots',3,H.round);await wait(reduce?400:1200);H.done=false;if(cur!=='heart')return;
+  if(H.round>=3)win(startHeart);else heartRound()});
+$('#hLv').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.hl=+b.dataset.l;save();sfx('tap');startHeart()});
+
+/* ---------- 3. Look inside: drag each part to its numbered place ---------- */
+const ORG={
+ brain:{at:[200,82],w:96,art:`<path d="M50 14c14-8 34 0 36 16 10 6 10 24-2 30-2 14-20 20-34 12-14 8-32 2-34-12C4 54 4 36 14 30 16 14 36 6 50 14z" fill="#f7a8b8" stroke="#d9778c" stroke-width="3"/><path d="M50 16v54M30 30q10 6 4 16M70 30q-10 6-4 16M26 54q10-4 16 4M74 54q-10-4-16 4" stroke="#d9778c" stroke-width="3" fill="none" stroke-linecap="round"/>`},
+ lungs:{at:[200,238],w:108,art:`<path d="M50 6v30M50 36 36 46M50 36l14 10" stroke="#e58fa0" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M40 36C22 38 8 58 8 78c0 14 22 14 34 6 4-3 4-10 4-18V44c0-5-2-8-6-8z" fill="#f7a8b8" stroke="#d9778c" stroke-width="3"/><path d="M60 36c18 2 32 22 32 42 0 14-22 14-34 6-4-3-4-10-4-18V44c0-5 2-8 6-8z" fill="#f7a8b8" stroke="#d9778c" stroke-width="3"/>`},
+ heart:{at:[212,248],w:46,art:`<path d="M40 22V8M58 22V6" stroke="#c9423a" stroke-width="10" stroke-linecap="round"/><path d="M50 92C16 68 6 46 18 30c10-13 26-10 32 4 6-14 22-17 32-4 12 16 2 38-32 62z" fill="#ff6b5a" stroke="#c9423a" stroke-width="3"/>`},
+ stomach:{at:[216,298],w:56,art:`<path d="M34 6v20c0 8-16 14-16 34 0 22 20 32 38 28 14-3 22-12 26-22l10 2V54l-12-2c-2-16-14-22-28-22V6z" fill="#ffb37a" stroke="#e08a4c" stroke-width="3" stroke-linejoin="round"/>`},
+ bone:{at:[176,396],w:84,rot:90,art:`<path d="M22 42a10 10 0 1 1-8-16 10 10 0 1 1 14-8l44 0a10 10 0 1 1 14 8 10 10 0 1 1-8 16 10 10 0 1 1-14 8H36a10 10 0 1 1-14-8z" transform="translate(0,16)" fill="#fffaf0" stroke="#cfc4ad" stroke-width="3"/>`}};
+const orgSVG=id=>`<svg viewBox="0 0 100 100" aria-hidden="true">${ORG[id].art}</svg>`;
+const orgAt=(id,cls)=>{const o=ORG[id],k=o.w/100;return `<g class="${cls}" transform="translate(${o.at[0]},${o.at[1]}) rotate(${o.rot||0}) scale(${k}) translate(-50,-50)">${cls==='ghostg'?`<rect class="ghost" x="4" y="4" width="92" height="92" rx="${id==='bone'?20:46}"/>`:`<g class="org ${id} live">${o.art}</g>`}</g>`};
+const I={ids:[],num:{},left:0,drag:null};
+function startInside(){seg('#iLv',S.il);I.ids=S.il==3?shuffle(['brain','heart','stomach','bone','lungs']).slice(0,3):Object.keys(ORG);if(I.ids.includes('heart')&&I.ids.includes('lungs'))I.ids=['lungs',...I.ids.filter(x=>x!=='lungs')];
+  const nums=shuffle(I.ids.map((_,i)=>i+1));I.num={};I.ids.forEach((id,i)=>I.num[id]=nums[i]);I.left=I.ids.length;dots('#iDots',I.ids.length,0);
+  $('#iStage').innerHTML=`<svg class="kid" viewBox="0 0 400 620" preserveAspectRatio="xMidYMid meet"><g class="kidg" id="iKid" opacity=".3">${kidBody()}</g><g id="iGhosts">${I.ids.map(id=>`<g data-g="${id}">${orgAt(id,'ghostg')}${badge(id)}</g>`).join('')}</g><g id="iPlaced"></g></svg>`;
+  $('#iTray').innerHTML=shuffle(I.ids).map(id=>`<button class="piece" data-id="${id}" aria-label="${id}"><span class="tag">${I.num[id]}</span>${orgSVG(id)}</button>`).join('')}
+function badge(id){const o=ORG[id],dx=id==='heart'?44:id==='stomach'?48:-o.w/2-18,dy=id==='brain'?-30:0;return `<g transform="translate(${o.at[0]+dx},${o.at[1]+dy})"><circle r="19" fill="#ffc533"/><text y="9" text-anchor="middle" font-family="Nunito,Arial,sans-serif" font-weight="900" font-size="26" fill="#12403f">${I.num[id]}</text></g>`}
+$('#iLv').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.il=+b.dataset.l;save();sfx('tap');startInside()});
+$('#iTray').addEventListener('pointerdown',e=>{const b=e.target.closest('.piece');if(!b||I.drag)return;e.preventDefault();const f=document.createElement('div');f.className='float';f.innerHTML=orgSVG(b.dataset.id);document.body.appendChild(f);
+  I.drag={b,f,id:b.dataset.id};b.classList.add('gone');moveF(e);sfx('tap')});
+const moveF=e=>{if(I.drag){I.drag.f.style.left=e.clientX+'px';I.drag.f.style.top=e.clientY+'px'}};
+window.addEventListener('pointermove',moveF);
+const dropF=e=>{const d=I.drag;if(!d)return;I.drag=null;d.f.remove();const svg=$('#iStage .kid');let ok=false;
+  if(svg&&cur==='inside'){const q=svgPt(svg,e),o=ORG[d.id];ok=Math.hypot(q.x-o.at[0],q.y-o.at[1])<Math.max(44,o.w*.62)}
+  if(!ok){d.b.classList.remove('gone');again(d.b,'wiggle');sfx('soft');return}
+  const g=$(`#iGhosts [data-g="${d.id}"]`);if(g)g.remove();$('#iPlaced').insertAdjacentHTML(d.id==='heart'?'beforeend':'afterbegin',orgAt(d.id,'placed'));
+  I.left--;sfx('tick',(I.ids.length-I.left)*2);dots('#iDots',I.ids.length,I.ids.length-I.left);
+  if(!I.left){$('#iKid').setAttribute('opacity','.45');sfx('good');setTimeout(()=>{if(cur==='inside')win(startInside)},reduce?500:2200)}};
+window.addEventListener('pointerup',dropF);window.addEventListener('pointercancel',dropF);
+
+icons();startHome();
+})();
+</script>
+</body>
+</html>

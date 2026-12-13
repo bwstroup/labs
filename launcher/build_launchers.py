@@ -28,7 +28,7 @@ APPS = [
  ("vroom-garage",        "Vroom Garage", "", "everett", "apple-touch-icon.png"),
  ("dino-world",          "Dino World",   "", "everett", "apple-touch-icon.png"),
  ("alphabet-zoo",        "Letter Lookout", "", "everett", "apple-touch-icon.png"),
- ("relationships-lab",   "Relationships Lab", "", "everett", "apple-touch-icon.png", "?kid=everett"),
+ ("wellness-lab",        "Wellness Lab", "", "everett", "apple-touch-icon.png"),
 ]
 APPS = [r if len(r) == 6 else r + ("",) for r in APPS]
 for f, n, b, w, i, q in APPS:
