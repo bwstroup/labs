@@ -1,0 +1,50 @@
+{
+  "code": "HC.TIM.01",
+  "title": "Long ago and now",
+  "domain": "HC",
+  "strand": "TIM",
+  "status": "pilot",
+  "updated": "2026-12-12",
+  "idea": "Some things happened long before today. Events have an order: long, long ago, then later, then now.",
+  "prereqs": [],
+  "leadsTo": [],
+  "modes": [
+    "a timeline to move along",
+    "pictures of then and now",
+    "spoken words: long ago, before, after, now",
+    "family photos from before he was born"
+  ],
+  "mixups": [
+    {
+      "id": "all-recent",
+      "text": "Thinks 'long ago' means last week or when Mom was little.",
+      "hint": "Dinosaurs lived long before any people, even before Grandma."
+    },
+    {
+      "id": "order-mix",
+      "text": "Puts later things before earlier ones.",
+      "hint": "Go one stop at a time. Which comes first?"
+    }
+  ],
+  "levels": {
+    "0": {
+      "ican": "I can tell you dinosaurs lived long, long ago, before people."
+    },
+    "1": {
+      "ican": "I can put pictures of then and now in order on a timeline."
+    },
+    "2": {
+      "ican": "I can read a timeline with years and say what came first."
+    },
+    "3": {
+      "ican": "I can place eras and events on a scaled timeline (thousands, millions of years)."
+    },
+    "4": {
+      "ican": "I can explain how scientists date the past (layers, fossils, radiometric dating)."
+    },
+    "5": {
+      "ican": "Deep time and its evidence: stratigraphy, radiometric dating and uncertainty."
+    }
+  },
+  "credits": []
+}

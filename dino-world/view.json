@@ -6,11 +6,62 @@
     "everett"
   ],
   "domains": [
+    "HC",
+    "MA",
     "LS",
-    "MA"
+    "ES"
   ],
   "engine": null,
   "status": "Active",
   "mergedInto": null,
-  "concepts": []
+  "concepts": [
+    {
+      "code": "HC.TIM.01",
+      "where": "Time Trail (the Time Jeep)",
+      "levels": [
+        0
+      ],
+      "role": "featured"
+    },
+    {
+      "code": "MA.MEA.01",
+      "where": "Jurassic: small to big",
+      "levels": [
+        0
+      ],
+      "role": "featured"
+    },
+    {
+      "code": "LS.ANM.01",
+      "where": "Triassic: footprints",
+      "levels": [
+        0
+      ],
+      "role": "featured"
+    },
+    {
+      "code": "LS.LIF.01",
+      "where": "Cretaceous: the nest",
+      "levels": [
+        0
+      ],
+      "role": "featured"
+    },
+    {
+      "code": "ES.FOS.01",
+      "where": "Today: dig and museum",
+      "levels": [
+        0
+      ],
+      "role": "featured"
+    },
+    {
+      "code": "MA.NUM.01",
+      "where": "Cretaceous: count the eggs",
+      "levels": [
+        0
+      ],
+      "role": "uses"
+    }
+  ]
 }
