@@ -88,5 +88,189 @@
   },
   "file": "playground/frame-orange.webp",
   "src": "source/frame-orange.png"
+ },
+ "pg-wheel-a": {
+  "size": [
+   640,
+   640
+  ],
+  "center": [
+   319.6,
+   319.6
+  ],
+  "radius": 314.0,
+  "file": "playground/pg-wheel-a.webp",
+  "src": "source/pg-wheel-a.png"
+ },
+ "pg-wheel-b": {
+  "size": [
+   640,
+   640
+  ],
+  "center": [
+   319.6,
+   319.6
+  ],
+  "radius": 313.8,
+  "file": "playground/pg-wheel-b.webp",
+  "src": "source/pg-wheel-b.png"
+ },
+ "pg-frame-a": {
+  "size": [
+   640,
+   389
+  ],
+  "points": {
+   "rear_axle": [
+    21.4,
+    356.8
+   ],
+   "bb": [
+    294.8,
+    366.8
+   ],
+   "front_axle": [
+    615.2,
+    357.9
+   ],
+   "saddle": [
+    175.0,
+    65.8
+   ],
+   "bar": [
+    568.3,
+    22.5
+   ]
+  },
+  "file": "playground/pg-frame-a.webp",
+  "src": "source/pg-frame-a.png"
+ },
+ "pg-frame-b": {
+  "size": [
+   640,
+   391
+  ],
+  "points": {
+   "rear_axle": [
+    19.9,
+    359.1
+   ],
+   "bb": [
+    295.0,
+    370.4
+   ],
+   "front_axle": [
+    616.7,
+    361.6
+   ],
+   "saddle": [
+    172.6,
+    69.5
+   ],
+   "bar": [
+    568.0,
+    25.1
+   ]
+  },
+  "file": "playground/pg-frame-b.webp",
+  "src": "source/pg-frame-b.png"
+ },
+ "pg-chainring-a": {
+  "size": [
+   639,
+   640
+  ],
+  "center": [
+   319.1,
+   319.1
+  ],
+  "radius": 313.6,
+  "file": "playground/pg-chainring-a.webp",
+  "src": "source/pg-chainring-a.png"
+ },
+ "pg-chainring-b": {
+  "size": [
+   638,
+   640
+  ],
+  "center": [
+   318.6,
+   319.5
+  ],
+  "radius": 313.1,
+  "file": "playground/pg-chainring-b.webp",
+  "src": "source/pg-chainring-b.png"
+ },
+ "pg-crank-a": {
+  "size": [
+   640,
+   159
+  ],
+  "points": {
+   "bb": [
+    77.2,
+    79.2
+   ],
+   "pedal": [
+    583.0,
+    79.2
+   ]
+  },
+  "file": "playground/pg-crank-a.webp",
+  "src": "source/pg-crank-a.png"
+ },
+ "pg-crank-b": {
+  "size": [
+   640,
+   159
+  ],
+  "points": {
+   "bb": [
+    80.7,
+    77.8
+   ],
+   "pedal": [
+    582.3,
+    78.8
+   ]
+  },
+  "file": "playground/pg-crank-b.webp",
+  "src": "source/pg-crank-b.png"
+ },
+ "pg-pedal-a": {
+  "size": [
+   599,
+   197
+  ],
+  "points": {
+   "pedal_l": [
+    6.0,
+    97.0
+   ],
+   "pedal_r": [
+    591.0,
+    97.0
+   ]
+  },
+  "file": "playground/pg-pedal-a.webp",
+  "src": "source/pg-pedal-a.png"
+ },
+ "pg-pedal-b": {
+  "size": [
+   594,
+   194
+  ],
+  "points": {
+   "pedal_l": [
+    5.0,
+    97.0
+   ],
+   "pedal_r": [
+    588.0,
+    97.0
+   ]
+  },
+  "file": "playground/pg-pedal-b.webp",
+  "src": "source/pg-pedal-b.png"
  }
 }

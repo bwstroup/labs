@@ -27,6 +27,8 @@ The method and the numbers live in `shared/rig/DESIGN.md` (read sections 2, 7 an
 | Leg locks straight or arms can't reach | Change limb lengths or lean; never switch off the check |
 | Knee closes under about 50° at the top of the stroke | Counts as a failure (looks cramped), even when the checker's 25° limit passes. Say so to Bryan. |
 | A circle search picks a tiny ring | Dense outlines; score the ring against lighter pixels just inside and outside it |
+| `cutout.py` frame kind puts an axle in the wrong place | Measure the centres of the grey axle dots, then use the `points` kind (see `pg-frame-b` in `cutout.json`). Always look at the numbers: `bb` off by more than 1% usually means a bad axle |
+| Rider sits on the saddle nose | Mark the saddle where the source rider sits (about a quarter of the way from the back), not above the post |
 
 ## Motion (decision 3)
 

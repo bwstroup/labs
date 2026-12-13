@@ -54,5 +54,141 @@
  "frame-orange": {
   "src": "source/frame-orange.png",
   "kind": "frame"
+ },
+ "pg-wheel-a": {
+  "src": "source/pg-wheel-a.png",
+  "kind": "round",
+  "open_inside": true,
+  "edge": "dark",
+  "solid_inside": 0.82,
+  "lo_in": 6,
+  "hi_in": 20
+ },
+ "pg-frame-a": {
+  "src": "source/pg-frame-a.png",
+  "kind": "points",
+  "points": {
+   "rear_axle": [
+    155.7,
+    679.1
+   ],
+   "bb": [
+    483.8,
+    691.1
+   ],
+   "front_axle": [
+    868.2,
+    680.5
+   ],
+   "saddle": [
+    340,
+    330
+   ],
+   "bar": [
+    812,
+    278
+   ]
+  },
+  "note": "Axles: centres of the grey axle dots (measured). Saddle: top of the seat a quarter of the way from its back, as in the source picture; bar: centre of the grip."
+ },
+ "pg-chainring-a": {
+  "src": "source/pg-chainring-a.png",
+  "kind": "round",
+  "solid_inside": 1.0
+ },
+ "pg-wheel-b": {
+  "src": "source/pg-wheel-b.png",
+  "kind": "round",
+  "open_inside": true,
+  "edge": "dark",
+  "solid_inside": 0.8
+ },
+ "pg-frame-b": {
+  "src": "source/pg-frame-b.png",
+  "kind": "points",
+  "points": {
+   "rear_axle": [
+    157.7,
+    678.7
+   ],
+   "bb": [
+    486.2,
+    692.2
+   ],
+   "front_axle": [
+    870.2,
+    681.7
+   ],
+   "saddle": [
+    340,
+    333
+   ],
+   "bar": [
+    812,
+    280
+   ]
+  },
+  "note": "Axles: centres of the grey axle dots (measured). Saddle: top of the seat a quarter of the way from its back, as in the source picture; bar: centre of the grip."
+ },
+ "pg-chainring-b": {
+  "src": "source/pg-chainring-b.png",
+  "kind": "round",
+  "solid_inside": 1.0
+ },
+ "pg-crank-a": {
+  "src": "source/pg-crank-a.png",
+  "kind": "points",
+  "points": {
+   "bb": [
+    249,
+    512
+   ],
+   "pedal": [
+    773,
+    512
+   ]
+  }
+ },
+ "pg-crank-b": {
+  "src": "source/pg-crank-b.png",
+  "kind": "points",
+  "points": {
+   "bb": [
+    252,
+    511
+   ],
+   "pedal": [
+    774,
+    512
+   ]
+  }
+ },
+ "pg-pedal-a": {
+  "src": "source/pg-pedal-a.png",
+  "kind": "points",
+  "points": {
+   "pedal_l": [
+    219,
+    511
+   ],
+   "pedal_r": [
+    804,
+    511
+   ]
+  }
+ },
+ "pg-pedal-b": {
+  "src": "source/pg-pedal-b.png",
+  "kind": "points",
+  "points": {
+   "pedal_l": [
+    220,
+    511
+   ],
+   "pedal_r": [
+    803,
+    511
+   ]
+  }
  }
 }
