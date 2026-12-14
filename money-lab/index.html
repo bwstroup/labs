@@ -238,6 +238,25 @@ input[type=text]{min-height:48px;border-radius:10px;border:1.5px solid var(--lin
 .over .card{max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow-y:auto;-webkit-overflow-scrolling:touch}
 .over .face{transform:scale(.8);margin:-8px auto}
 
+/* help wanted (v2) */
+.tile:disabled{opacity:.6}
+.stars{color:var(--copper);letter-spacing:2px;font-size:1rem}
+.starsbig{font-size:1.4rem}
+.feature.vol{border-color:var(--copper)}
+.steps{display:flex;gap:6px;flex-wrap:wrap}
+.steps span{flex:1;min-width:84px;text-align:center;padding:6px 8px;border-radius:8px;font-weight:700;font-size:.9rem;color:var(--muted);box-shadow:inset 0 0 0 1px var(--line)}
+.steps span.now{background:var(--lit);color:var(--lit-ink);box-shadow:inset 0 0 0 1.5px var(--accent)}
+.steps span.done{color:var(--accent)}
+.ansrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}
+.ansrow input{min-height:56px;width:150px;border-radius:10px;border:1.5px solid var(--line);font:inherit;font-size:1.4rem;padding:4px 12px;background:#fff;color:var(--ink);text-align:right;font-variant-numeric:tabular-nums}
+.ansrow .unit{font-family:var(--display);font-weight:700;font-size:1.3rem}
+.ansrow .big{min-width:120px}
+.vitem{border-top:1px dashed var(--line);padding-top:10px;display:flex;flex-direction:column;gap:6px}
+.story{background:#fbf8f0;font-size:1.25rem;line-height:1.6}
+.stamp.hand{transform:rotate(-2deg);margin:4px;text-align:center}
+.stamp.hand small{font-family:var(--body);font-weight:400;font-size:.8rem}
+textarea{width:100%;min-height:96px;border-radius:10px;border:1.5px solid var(--line);padding:8px 12px;font:inherit;background:#fff;color:var(--ink)}
+.lvschart{display:block;width:100%;height:auto;touch-action:manipulation}
 </style>
 </head>
 <body>
@@ -247,6 +266,458 @@ input[type=text]{min-height:48px;border-radius:10px;border:1.5px solid var(--lin
 <linearGradient id="gau" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cdb87c"/><stop offset=".55" stop-color="#b39a5a"/><stop offset="1" stop-color="#8f7a42"/></linearGradient>
 </defs></svg>
 <main id="app"></main>
+<script type="application/json" id="hw-data">
+{
+ "_about": "Help Wanted content (v2). Amounts are in centiworkles (cw). Edit words and numbers here; the code reads this block.",
+ "neighbors": [
+  "Mrs. Ortiz",
+  "Mr. Okafor",
+  "the Lee family",
+  "Grandpa Walt",
+  "Ms. Haddad",
+  "Mr. Nguyen",
+  "Samir",
+  "Mr. Bao",
+  "Dr. Naomi",
+  "Tavita",
+  "Officer Marcus",
+  "Hattie"
+ ],
+ "pets": [
+  "Biscuit",
+  "Pepper",
+  "Moose",
+  "Clover",
+  "Tank",
+  "Noodle"
+ ],
+ "gigs": [
+  {
+   "id": "dog",
+   "t": "Dog walking",
+   "stars": 1,
+   "shape": "count",
+   "count": "add",
+   "say": "{who} needs {pet} walked: {a} times on school days and {b} times on the weekend.",
+   "est": "How many walks is that in all?",
+   "unit": "walk",
+   "units": "walks",
+   "rate": [
+    15,
+    20,
+    25
+   ],
+   "sup": {
+    "n": "dog bags",
+    "c": [
+     10,
+     15
+    ]
+   }
+  },
+  {
+   "id": "leaves",
+   "t": "Raking leaves",
+   "stars": 1,
+   "shape": "time",
+   "months": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "say": "{who} has {k} patches of lawn under the maples. Each patch takes about {m} minutes to rake.",
+   "rate": [
+    30,
+    40,
+    50
+   ],
+   "sup": {
+    "n": "leaf bags",
+    "c": [
+     10,
+     15,
+     20
+    ]
+   }
+  },
+  {
+   "id": "snow",
+   "t": "Shoveling snow",
+   "stars": 1,
+   "shape": "time",
+   "months": [
+    12,
+    1,
+    2
+   ],
+   "say": "Snow fell overnight. {who}'s driveway and walk make {k} stretches, and each takes about {m} minutes to shovel.",
+   "rate": [
+    40,
+    50,
+    60
+   ],
+   "sup": {
+    "n": "a bag of salt",
+    "c": [
+     15,
+     20
+    ]
+   }
+  },
+  {
+   "id": "car",
+   "t": "Car wash",
+   "stars": 2,
+   "shape": "count",
+   "count": "add",
+   "say": "{who} wants {a} cars washed this Saturday, and the house next door wants {b}.",
+   "est": "How many cars is that in all?",
+   "unit": "car",
+   "units": "cars",
+   "rate": [
+    40,
+    50,
+    60
+   ],
+   "sup": {
+    "n": "soap and sponges",
+    "c": [
+     15,
+     20
+    ]
+   }
+  },
+  {
+   "id": "sit",
+   "t": "Plant and pet sitting",
+   "stars": 1,
+   "shape": "count",
+   "count": "mul",
+   "say": "{who} will be away for {a} days. The cat and the plants need a visit {b} times a day.",
+   "est": "How many visits is that in all?",
+   "unit": "visit",
+   "units": "visits",
+   "rate": [
+    10,
+    15,
+    20
+   ]
+  },
+  {
+   "id": "bike",
+   "t": "Bike repair",
+   "stars": 3,
+   "shape": "count",
+   "count": "add",
+   "say": "{who} has {a} bikes with flat tires and {b} with squeaky chains. Each bike is one fix.",
+   "est": "How many bikes is that in all?",
+   "unit": "bike",
+   "units": "bikes",
+   "rate": [
+    40,
+    50,
+    60
+   ],
+   "sup": {
+    "n": "tire patches and oil",
+    "c": [
+     20,
+     25,
+     30
+    ]
+   }
+  },
+  {
+   "id": "pack",
+   "t": "Delivering packages",
+   "stars": 1,
+   "shape": "count",
+   "count": "mul",
+   "say": "{who} has {a} bags of packages for the neighbors, with {b} packages in each bag.",
+   "est": "How many packages is that in all?",
+   "unit": "package",
+   "units": "packages",
+   "rate": [
+    5,
+    10
+   ]
+  },
+  {
+   "id": "garage",
+   "t": "Cleaning out a garage",
+   "stars": 3,
+   "shape": "flat",
+   "say": "{who}'s garage has {k} shelves to empty, sort and sweep. Each shelf takes about {m} minutes."
+  },
+  {
+   "id": "windows",
+   "t": "Washing windows",
+   "stars": 2,
+   "shape": "count",
+   "count": "add",
+   "say": "{who} has {a} windows downstairs and {b} upstairs (a grown-up does the ladder).",
+   "est": "How many windows is that in all?",
+   "unit": "window",
+   "units": "windows",
+   "rate": [
+    10,
+    15
+   ],
+   "sup": {
+    "n": "window cleaner",
+    "c": [
+     10,
+     15
+    ]
+   }
+  },
+  {
+   "id": "yard",
+   "t": "Setting up a yard sale",
+   "stars": 2,
+   "shape": "flat",
+   "say": "{who} is having a yard sale. There are {k} tables to set up and price, and each takes about {m} minutes."
+  },
+  {
+   "id": "read",
+   "t": "Reading buddy",
+   "stars": 2,
+   "shape": "time",
+   "fixedM": 30,
+   "say": "{who} wants a reading buddy for a younger kid: {m} minutes a day for {k} days.",
+   "rate": [
+    30,
+    40
+   ]
+  }
+ ],
+ "vol": [
+  {
+   "id": "park",
+   "t": "Park cleanup",
+   "d": "Pick up litter in the town park and sort it.",
+   "screen": "sort",
+   "items": [
+    [
+     "A plastic bottle",
+     1,
+     "Clean plastic bottles can be made into new things."
+    ],
+    [
+     "A candy wrapper",
+     0,
+     "Wrappers are thin mixed plastic. Most recycling plants can't use them."
+    ],
+    [
+     "A soda can",
+     1,
+     "Cans are aluminum, one of the easiest things to recycle."
+    ],
+    [
+     "A muddy paper cup with a plastic lid",
+     0,
+     "Food, mud and the plastic lining spoil a batch of paper recycling."
+    ],
+    [
+     "A newspaper",
+     1,
+     "Clean, dry paper is recycled into new paper."
+    ],
+    [
+     "A chip bag",
+     0,
+     "Chip bags are foil and plastic stuck together, so they can't be separated."
+    ]
+   ],
+   "who": "samir",
+   "thanks": "Samir: The little ones from my street play in that park every afternoon. This morning there was nothing sharp and nothing sticky in the sandbox. That was you.",
+   "mission": [
+    "Ask a grown-up to come with you to a park, a school yard or your own street.",
+    "Wear gloves. Use a grabber or a bag over your hand.",
+    "Never pick up glass, needles or anything sharp. Point to it and tell your grown-up.",
+    "Sort what you find into recycling and trash.",
+    "Wash your hands when you are done."
+   ]
+  },
+  {
+   "id": "pantry",
+   "t": "Food pantry sorting",
+   "d": "Pack donated cans into boxes for families.",
+   "screen": "pack",
+   "who": "tavita",
+   "thanks": "Tavita: Forty families came to the pantry on Saturday. The boxes were ready and counted, so nobody waited in the cold.",
+   "mission": [
+    "With a grown-up, find one can or box of food at home that your family can give.",
+    "Check the date on it. Pantries need food that has not expired.",
+    "Find out where your town's food pantry or donation bin is.",
+    "Drop it off together."
+   ]
+  },
+  {
+   "id": "everett",
+   "t": "Reading to Everett",
+   "d": "Pick a book and read it to your little brother.",
+   "screen": "read",
+   "who": "hattie",
+   "thanks": "Hattie: A little brother who is read to learns that books are fun. He will remember who read to him.",
+   "books": [
+    [
+     "The Smoothie Stand",
+     "Felix has a stand. He makes a pink smoothie. Then a green one. Who wants a cup? Everett does! Slurp."
+    ],
+    [
+     "Snow Day",
+     "Snow on the roof. Snow on the car. Snow on Everett's nose! Shovel, shovel, shovel. Time for cocoa."
+    ],
+    [
+     "The Bus",
+     "Here comes the bus. Beep beep! It stops for Grandpa. It stops for a dog. Does the dog get on? No! Bye, dog."
+    ]
+   ],
+   "mission": [
+    "Pick a real book from your shelf that Everett likes.",
+    "Sit together where he can see the pictures.",
+    "Point to things and let him point too.",
+    "Read it twice if he asks. Little kids love the same book again."
+   ]
+  },
+  {
+   "id": "card",
+   "t": "A card for a neighbor",
+   "d": "Write a few kind words to someone on your street.",
+   "screen": "card",
+   "who": "naomi",
+   "to": [
+    "Grandpa Walt, who lives on his own",
+    "Mrs. Ortiz, who is getting over a cold",
+    "Mr. Okafor, who just moved in",
+    "Officer Marcus, who works on the holidays"
+   ],
+   "thanks": "Dr. Naomi: People keep cards like that on the fridge for months. A few kind words can lift someone for a long time.",
+   "mission": [
+    "Fold a piece of paper in half to make a card.",
+    "Draw a picture on the front.",
+    "Write your message inside and sign your name.",
+    "With a grown-up, deliver it or mail it."
+   ]
+  },
+  {
+   "id": "toys",
+   "t": "Toy donation",
+   "d": "Choose toys to give to kids who need them.",
+   "screen": "toys",
+   "items": [
+    [
+     "A puzzle with every piece",
+     1,
+     "Whole and ready to play."
+    ],
+    [
+     "A car with three wheels",
+     0,
+     "A broken toy would disappoint the kid who opens it."
+    ],
+    [
+     "A clean stuffed bear",
+     1,
+     "Clean and soft. Someone will hug it tonight."
+    ],
+    [
+     "A board game missing its dice",
+     0,
+     "Without its dice, nobody can play it."
+    ],
+    [
+     "A ball that still bounces",
+     1,
+     "Works like new."
+    ],
+    [
+     "Crayons that are all broken bits",
+     0,
+     "Broken bits feel like trash, not a present."
+    ]
+   ],
+   "who": "billie",
+   "thanks": "Mayor Billie: Every toy in the box at the community center went home with a kid this week. Each one was whole and clean, so each one felt like a real present.",
+   "mission": [
+    "With a grown-up, look through your toys.",
+    "Pick one or two that work, are clean and have all their pieces.",
+    "Find a place that takes toy donations near you.",
+    "Give them together."
+   ]
+  }
+ ],
+ "heads": [
+  [
+   "Sunny week in the plaza. Smoothie sales are up.",
+   1
+  ],
+  [
+   "A new park opens across the street. More customers walk by.",
+   1
+  ],
+  [
+   "Las Veritas Smoothie Co. adds a mango-lime smoothie. People like it.",
+   1
+  ],
+  [
+   "The school orders smoothies for field day.",
+   1
+  ],
+  [
+   "A food writer calls Las Veritas Smoothie Co. the best in town.",
+   1
+  ],
+  [
+   "The company buys a faster blender and serves more people each hour.",
+   1
+  ],
+  [
+   "A rainy month. Fewer smoothies sold.",
+   -1
+  ],
+  [
+   "Mangoes cost more this week, so each cup earns less.",
+   -1
+  ],
+  [
+   "A big blender breaks and is out for repairs.",
+   -1
+  ],
+  [
+   "A new juice shop opens down the street. Some customers try it.",
+   -1
+  ],
+  [
+   "A cold snap. Hot cocoa sells better than smoothies.",
+   -1
+  ],
+  [
+   "The plaza is closed for road work. Fewer people walk by.",
+   -1
+  ],
+  [
+   "A quiet week. Sales are about the same as last week.",
+   0
+  ],
+  [
+   "Nothing much changes at Las Veritas Smoothie Co. this week.",
+   0
+  ]
+ ],
+ "later": [
+  "Real chores: log a chore you really did, and a grown-up approves it for pay.",
+  "A bank loan to upgrade your stand, paid back with interest.",
+  "A yard sale for your old things.",
+  "Renting your bike or tools to neighbors.",
+  "Hiring a helper for gigs, and paying their wage.",
+  "A savings lock box that pays more if you leave the money for 4 weeks.",
+  "Seasonal events: a holiday market stall and a summer smoothie fair."
+ ]
+}
+</script>
 <script>
 /* Shopkeepers of Las Veritas: half-figure portraits, viewBox 0 0 200 230.
    SKELETON (shared by all six):
@@ -457,8 +928,8 @@ var SCENE=(function(){
 (function(){
 'use strict';
 var KEY='moneylab.v1';
-var DEF={v:1,cash:0,bank:0,lastInt:0,log:[],fund:0,rungs:{},mission:{},m2:{},means:{},town:{},plans:{},stand:{},wise:{},owned:{},sound:true,era:400,seen:{},
-  params:{wage:100,bonus:500,mission:2000,rate:5,days:7,tax:5}};
+var DEF={v:1,cash:0,bank:0,lastInt:0,log:[],fund:0,hw:{},inc:{},rungs:{},mission:{},m2:{},means:{},town:{},plans:{},stand:{},wise:{},owned:{},sound:true,era:400,seen:{},
+  params:{wage:100,bonus:500,mission:2000,rate:5,days:7,tax:5,gigs:3,probCap:10,probPay:100,drift:0.3,swing:6,div:50,divEvery:13,volRep:1}};
 var S=load();
 function load(){try{var o=JSON.parse(localStorage.getItem(KEY)||'null');if(o&&o.v===1){for(var k in DEF)if(!(k in o))o[k]=JSON.parse(JSON.stringify(DEF[k]));for(var p in DEF.params)if(!(p in o.params))o.params[p]=DEF.params[p];return o;}}catch(e){}return JSON.parse(JSON.stringify(DEF));}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
@@ -523,7 +994,7 @@ function accrue(now){ // weekly compound interest on real time
   now=now||Date.now();var per=S.params.days*864e5;if(!S.lastInt){S.lastInt=now;save();return 0;}
   var n=Math.floor((now-S.lastInt)/per),added=0;if(n<=0)return 0;n=Math.min(n,520);
   for(var i=0;i<n;i++){var it=Math.floor(S.bank*S.params.rate/100);S.bank+=it;added+=it;if(it>0){S.log.unshift({t:S.lastInt+(i+1)*per,i:it,b:S.bank});}}
-  S.log=S.log.slice(0,8);S.lastInt+=n*per;save();return added;}
+  S.log=S.log.slice(0,8);S.lastInt+=n*per;if(added)inc('interest',added);save();return added;}
 
 /* ---------- people ---------- */
 function person(id){var a=CAST.people.concat(CAST.more||[],CAST.kids||[]);for(var i=0;i<a.length;i++)if(a[i].id===id)return a[i];}
@@ -1459,7 +1930,7 @@ function standValid(s){var seen={},ok=s.menu.length>=1&&s.menu.length<=standSlot
 function standOpen(practice){var s=standState(),wi=standWx(s.day);if(!standValid(s))return null;
   var r=standDay(wi,s.menu,s.up,s.helper,S.params.tax,s.custom);if(practice)return r;
   if(s.pend||s.last===standToday()||S.cash<r.cost+r.wage)return null;
-  S.fund+=r.tax;if(r.profit>0)s.pend={profit:r.profit,save:0,give:0,grow:0};else S.cash+=r.profit;
+  S.fund+=r.tax;inc('stand',r.profit);if(r.profit>0)s.pend={profit:r.profit,save:0,give:0,grow:0};else S.cash+=r.profit;
   s.book.unshift({d:s.day+1,w:wi,h:s.helper?1:0,it:r.items.map(function(x,i){return [x.n,s.menu[i].pi,x.cups,x.sold];}),pr:r.profit});if(s.book.length>14)s.book.length=14;
   s.day++;s.last=standToday();save();return r;}
 function standSplit(){var s=standState(),p=s.pend;if(!p)return;var sp=p.profit-p.save-p.give-p.grow;if(sp<0)return;
@@ -1794,6 +2265,328 @@ var QN=5;
 function rungsOf(id){return S.rungs[id]||(S.rungs[id]=[0,0,0]);}
 function stars(){var n=0;STATIONS.forEach(function(s){var r=rungsOf(s.id);if(r[0]&&r[1]&&r[2])n++;});if(S.mission.done)n++;Object.keys(M2).forEach(function(k){if((S.m2[k]||{}).done)n++;});if(S.means.done)n++;if(S.town.done)n++;Object.keys(PLANS).forEach(function(k){if((S.plans[k]||{}).done)n++;});if(S.stand.day>0)n++;Object.keys(WISE).forEach(function(k){if(S.wise[k])n++;});return n;}
 
+
+/* ---------- Help Wanted (v2), with Jo: gigs, Volunteer Day, one stock (LVS) and Business Problems.
+   Content (gigs, volunteer jobs, headlines) is in the hw-data block above. Gig math is in cw; pay goes to the wallet in mw.
+   Rates live in S.params so Grown-ups can tune them. Room is left in S.hw.later for the future upgrades listed in HW.later. ---------- */
+var HW=(function(){try{return JSON.parse(document.getElementById('hw-data').textContent);}catch(e){return {neighbors:['Mrs. Ortiz'],pets:['Biscuit'],gigs:[],vol:[],heads:[['A quiet week.',0]],later:[]};}})();
+function hwToday(){return new Date().toDateString();}
+function weekKey(t){var d=new Date(t||Date.now());d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return d.toDateString();}
+function hwState(){var h=S.hw;if(!S.inc.since)S.inc.since=Date.now();if(h.v!==1){h.v=1;h.rep=h.rep||0;h.day='';h.gp=0;h.pp=0;h.board=[];h.gl=[];h.vol={wk:'',cnt:{},stamps:[],ph:{}};h.st=null;h.pf={};h.pq=[];h.pn=0;h.later={};}
+  if(!h.st)h.st={p:5000,t:0,n:0,hist:[],sh:0,cost:0,divs:0,gain:0};return h;}
+function repStars(){return Math.min(5,1+Math.floor(hwState().rep/5));}
+function starRow(n){var s='';for(var i=1;i<=5;i++)s+=i<=n?'★':'☆';return '<span aria-label="'+n+' of 5 stars">'+s+'</span>';}
+function cwf(n){return commas(n)+' cw';}
+function fill(t,o){return String(t).replace(/\{(\w+)\}/g,function(m,k){return o[k]!=null?o[k]:m;});}
+function r5(n){return Math.max(5,Math.round(n/5)*5);}
+function hwDay(){var h=hwState(),t=hwToday();if(h.day!==t){h.day=t;h.gp=0;h.pp=0;h.board=gigBoard();save();}return h;}
+function gigCap(){return Math.max(1,Math.min(6,Math.round(S.params.gigs)||3));}
+function inc(src,mw){S.inc[src]=(S.inc[src]||0)+mw;if(!S.inc.since)S.inc.since=Date.now();}
+
+/* gigs */
+function repRaise(R,stars){return R>=15?(stars>=3?5:0)+(stars>=5?5:0):(stars>=5?5:0);} // a better name earns a little more
+function gigOk(g,stars,m){return g.stars<=stars&&(!g.months||g.months.indexOf(m)>=0);}
+function gigBoard(){var stars=repStars(),m=new Date().getMonth()+1,ok=HW.gigs.filter(function(g){return gigOk(g,stars,m);});
+  var top=ok.filter(function(g){return g.stars>1;}),pickd=shuffle(ok).slice(0,gigCap());
+  if(top.length&&!pickd.some(function(g){return g.stars>1;}))pickd[pickd.length-1]=pick(top); // once he has earned better gigs, show at least one
+  var who=shuffle(HW.neighbors);return pickd.map(function(g,i){return gigMake(g,stars,who[i%who.length]);});}
+function gigMake(g,stars,who){var o={id:g.id,t:g.t,who:who,shape:g.shape,done:0,st:stars,pet:pick(HW.pets)},R,H,N,K,M;
+  if(g.shape==='count'){var a,b;if(g.count==='mul'){a=rnd(2,4);b=rnd(2,g.id==='pack'?5:3);N=a*b;o.est={q:g.est,a:N,u:'n',hint:'Multiply: '+a+' × '+b+'.',why:a+' × '+b+' = '+N+'. '+cap(g.units)+' in all: '+N+'.'};}
+    else{var big=Math.max.apply(null,g.rate)>=40;a=rnd(big?1:2,big?3:5);b=rnd(1,big?3:4);N=a+b;o.est={q:g.est,a:N,u:'n',hint:'Add the two numbers.',why:a+' + '+b+' = '+N+'.'};}
+    o.say=fill(g.say,{who:cap(who),pet:o.pet,a:a,b:b});R=pick(g.rate);R+=repRaise(R,stars);o.R=R;o.N=N;o.per=g.unit;o.pers=g.units;}
+  else{M=g.fixedM||pick([15,20,30]);H=rnd(1,g.shape==='flat'?4:3);K=H*60/M;
+    o.say=fill(g.say,{who:cap(who),k:K,m:M});o.H=H;
+    o.est={q:'How many hours will the job take?',a:H,u:'h',hint:'Find the minutes first ('+K+' × '+M+'), then 60 minutes make 1 hour.',why:K+' × '+M+' minutes = '+(K*M)+' minutes. 60 minutes = 1 hour, so '+(K*M)+' minutes = '+H+(H===1?' hour.':' hours.')};
+    R=g.shape==='flat'?pick([30,40,50]):pick(g.rate);R+=repRaise(R,stars);o.R=R;}
+  if(g.sup){o.S=pick(g.sup.c);o.sn=g.sup.n;}else o.S=0;
+  if(g.shape==='flat'){var hr=R*H,d=10*rnd(1,3),fl=Math.random()<.5?hr+d:Math.max(10,hr-d);if(fl===hr)fl+=10;o.hr=hr;o.fl=fl;o.F=hr;}
+  else o.F=(g.shape==='count'?R*N:R*H)+o.S;
+  o.tip=Math.random()<.15*stars?5*rnd(1,1+stars):0;
+  return o;}
+function gigFairQ(o){if(o.shape==='flat')return {q:cap(o.who)+' offers you a choice: '+cwf(o.R)+' for every hour, or a flat '+cwf(o.fl)+' for the whole job. At '+cwf(o.R)+' an hour, how much would the whole job pay?',a:o.hr,u:'cw',hint:'Multiply the hours by the pay for one hour.',why:o.H+(o.H===1?' hour':' hours')+' × '+cwf(o.R)+' = '+cwf(o.hr)+'.'};
+  var base=o.shape==='count'?o.N*o.R:o.H*o.R,lab=o.shape==='count'?o.N+' '+(o.N===1?o.per:o.pers)+' × '+cwf(o.R):o.H+(o.H===1?' hour':' hours')+' × '+cwf(o.R);
+  return {q:'The going rate in town is '+cwf(o.R)+' '+(o.shape==='count'?'a '+o.per:'an hour')+(o.S?', and you need '+o.sn+' for '+cwf(o.S):'')+'. At the going rate'+(o.S?', with the supplies paid back':'')+', what should the whole job cost?',a:o.F,u:'cw',
+    hint:o.S?'Multiply first, then add the supplies.':'Multiply.',why:lab+' = '+cwf(base)+(o.S?'. Add the '+o.sn+': '+cwf(base)+' + '+cwf(o.S)+' = '+cwf(o.F):'')+'.'};}
+function gigQuoteOpts(o){if(o.shape==='flat')return [['By the hour: '+cwf(o.hr),o.hr],['The flat price: '+cwf(o.fl),o.fl]];
+  var F=o.F,lo=o.S>5?o.S-5:r5(F/2),up=r5(Math.max(10,F*0.15)),hi=F+r5(Math.max(F*0.6,30));if(lo>=F)lo=r5(F/2);
+  return [[cwf(lo),lo],[cwf(F)+', the going rate',F],[cwf(F+up)+', a little more',F+up],[cwf(hi),hi]];}
+function gigQuoteSay(o,q){var F=o.F,stars=o.st||repStars();
+  if(o.shape==='flat'){var best=Math.max(o.hr,o.fl);return q===best?{ok:1,t:'Good choice. '+cwf(best)+' is more than '+cwf(Math.min(o.hr,o.fl))+'.'}:{ok:0,t:'Check again: '+cwf(o.hr)+' by the hour, or '+cwf(o.fl)+' flat. Which number is bigger?'};}
+  if(q<F){if(o.S&&q<o.S)return {ok:0,t:'Before you shake on it: the '+o.sn+' cost '+cwf(o.S)+'. At '+cwf(q)+' you would end the job '+cwf(o.S-q)+' poorer than you started. A price has to cover your costs first.'};
+    return {ok:0,t:'That is less than half the going rate. You would do the whole job and get much less than it is worth. Pick again.'};}
+  if(q===F)return {ok:1,t:cap(o.who)+' says: That sounds fair. Deal!'};
+  if(q>F+r5(Math.max(10,F*0.15)))return {ok:0,t:cap(o.who)+' says: That is more than I can pay, so I’ll have to say no. Nobody is upset; it is just too much for this job. Pick again.'};
+  if(stars>=3)return {ok:1,t:cap(o.who)+' says: Your work has a good name around here. Deal!'};
+  return {ok:0,t:cap(o.who)+' says: Hmm. I’d rather pay the going rate to someone I know. (People pay a little more once your reputation reaches 3 stars.) Pick again.'};}
+function gigSettleQ(o){var q=o.q,T=o.tip;
+  if(o.S)return {q:cap(o.who)+' pays you '+cwf(q)+(T?' and adds a tip of '+cwf(T):'')+'. You spent '+cwf(o.S)+' on '+o.sn+'. How much did you make?',a:q+T-o.S,u:'cw',hint:T?'Add the tip to the pay, then take away what the supplies cost.':'Take away what the supplies cost.',why:(T?cwf(q)+' + '+cwf(T)+' = '+cwf(q+T)+'. ':'')+cwf(q+T)+' − '+cwf(o.S)+' = '+cwf(q+T-o.S)+'.'};
+  if(T)return {q:cap(o.who)+' pays you '+cwf(q)+' and adds a tip of '+cwf(T)+' for good work. How much did you get in all?',a:q+T,u:'cw',hint:'Add the tip to the pay.',why:cwf(q)+' + '+cwf(T)+' = '+cwf(q+T)+'.'};
+  var P=[100,200,500,1000].filter(function(v){return v>q;})[0]||(Math.ceil((q+1)/500)*500),nm={100:'a 1 w coin',200:'two 1 w coins',500:'a 5 w note',1000:'a 10 w note'}[P]||cwf(P);
+  return {q:cap(o.who)+' pays with '+nm+' ('+cwf(P)+'). The price is '+cwf(q)+'. How much change do you give back?',a:P-q,u:'cw',hint:'Count up from '+cwf(q)+' to '+cwf(P)+'.',why:'From '+cwf(q)+' up to '+cwf(P)+' is '+cwf(P-q)+'.'};}
+function gigNet(o){return o.q+o.tip-o.S;}
+
+var grun=null;
+function hwhub(){var h=hwDay(),st=h.st,vk=h.vol.wk===weekKey(),left=Math.max(0,gigCap()-h.gp),stars=repStars();
+  var x=bar('Help Wanted','Earn three ways, and help for free','home')+guide('jo','<p>Welcome to the Help Wanted board. There are three ways to earn here: <b>work for someone</b> (gigs), <b>run a business</b> (your stand in the plaza), and <b>invest</b> (own a piece of a company). And once a week, we help for free.</p>');
+  x+='<div class="card town">'+hwTown(h)+'<p class="small muted" style="padding:8px 14px 12px">Main Street. '+(h.vol.stamps.length?'Every change you see here came from a Volunteer Day.':'Volunteer Days change this street. Watch it.')+'</p></div>';
+  x+=vk?'<div class="card"><p><span class="stamp">Helped this week</span> <span class="small muted">The next Volunteer Day opens on Monday.</span></p></div>':'<button class="feature vol" data-go="vol"><span class="cap"><b>Volunteer Day is open</b><span>One way to help this week, for no pay. Pick park cleanup, the food pantry, reading to Everett, a card for a neighbor or a toy donation.</span></span></button>';
+  x+='<div class="tiles"><button class="tile open z-cu" data-go="gigs"><b>Gigs</b><span>Jobs for neighbors. '+left+' of '+gigCap()+' left today.</span><span class="stars">'+starRow(stars)+'</span></button>'+
+    '<button class="tile open z-ag" data-go="lvs"><b>LVS Stock</b><span>Las Veritas Smoothie Co. '+fmtW(st.p)+' a share. You own '+st.sh+'.</span></button>'+
+    '<button class="tile open z-au" data-go="probs"><b>Business Problems</b><span>Endless money puzzles. '+Math.min(h.pp,probCap())+' of '+probCap()+' paid today.</span></button>'+
+    '<button class="tile open z-vg" data-go="stand"><b>Your stand</b><span>Your business in the plaza. Open once a day.</span></button></div>';
+  x+='<div class="card"><h3>My income</h3>'+incTable()+'<p class="small muted">Counted since '+new Date(S.inc.since||Date.now()).toLocaleDateString()+'. Pay for stations and missions is not counted here: each pays only once.</p></div>';
+  x+='<div class="card"><h3>Coming later to this board</h3><ul class="plain muted">'+HW.later.map(function(l){return '<li>'+esc(l)+'</li>';}).join('')+'</ul></div>';
+  app.innerHTML=x;}
+function incTable(){var I=S.inc,rows=[['My stand',I.stand],['Gigs',I.gigs],['LVS stock',I.stock],['Bank interest',I.interest],['Business Problems',I.problems]],t=0;
+  rows.forEach(function(r){t+=r[1]||0;});return rcpt(rows.map(function(r){var v=r[1]||0;return [r[0],(v<0?'− ':'')+fmtW(Math.abs(v))];}).concat([['All five',(t<0?'− ':'')+fmtW(Math.abs(t))]]));}
+
+/* the street: each kind of Volunteer Day leaves something you can see */
+function hwTown(h){var c=h.vol.cnt,n=function(k){return Math.min(3,c[k]||0);},s='<svg viewBox="0 0 320 120" role="img" aria-label="Main Street with the park, the food pantry, the library, a neighbor’s house and the community center">';
+  s+='<rect width="320" height="120" fill="#e3ebe6"/><rect y="92" width="320" height="28" fill="#c9cfc2"/><path d="M0 100 H320" stroke="#e3e5e0" stroke-dasharray="8 6"/>';
+  // park
+  s+='<rect x="4" y="70" width="64" height="22" fill="#9fc0a8"/><rect x="14" y="50" width="4" height="22" fill="#6b4f3a"/><circle cx="16" cy="46" r="12" fill="#5f8a6c"/><rect x="48" y="56" width="4" height="16" fill="#6b4f3a"/><circle cx="50" cy="52" r="9" fill="#5f8a6c"/>';
+  s+='<rect x="26" y="78" width="18" height="3" fill="#8d5b3e"/><rect x="27" y="81" width="2" height="5" fill="#8d5b3e"/><rect x="41" y="81" width="2" height="5" fill="#8d5b3e"/>';
+  if(!n('park'))s+='<rect x="9" y="84" width="4" height="3" fill="#b3b9b9"/><rect x="55" y="86" width="5" height="2" fill="#c08a68"/><circle cx="36" cy="89" r="1.8" fill="#8f9797"/>';
+  for(var i=0;i<n('park')*4;i++)s+='<circle cx="'+(8+i*5)+'" cy="'+(88-(i%2)*2)+'" r="1.8" fill="'+['#c9a05a','#a8704f','#e8748a'][i%3]+'"/>';
+  // food pantry
+  s+='<rect x="74" y="50" width="50" height="42" fill="#c9b58a"/><rect x="74" y="46" width="50" height="6" fill="#2f5d4b"/><text x="99" y="50.5" text-anchor="middle" font-size="4.6" font-family="Atkinson Hyperlegible,sans-serif" fill="#f6f7f3">FOOD PANTRY</text><rect x="80" y="58" width="24" height="20" fill="#eef1ea" stroke="#8d5b3e"/><rect x="108" y="70" width="10" height="22" fill="#34413b"/>';
+  for(var j=0;j<n('pantry')*3;j++)s+='<rect x="'+(82+(j%3)*7)+'" y="'+(72-Math.floor(j/3)*6)+'" width="5" height="5" fill="#a8704f"/>';
+  // library
+  s+='<rect x="130" y="44" width="54" height="48" fill="#e0e3d8"/><path d="M126 44 L157 30 L188 44Z" fill="#7fa595"/><text x="157" y="42" text-anchor="middle" font-size="4.6" font-family="Atkinson Hyperlegible,sans-serif" fill="#1d2924">LIBRARY</text><rect x="152" y="72" width="10" height="20" fill="#34413b"/>';
+  for(var k=0;k<3;k++)s+='<rect x="'+(136+k*16)+'" y="52" width="6" height="12" fill="'+(k<n('everett')?'#f4a259':'#b9c6c6')+'"/>';
+  // neighbor's house
+  s+='<rect x="192" y="58" width="40" height="34" fill="#dfe8e1"/><path d="M188 58 L212 42 L236 58Z" fill="#a8704f"/><rect x="198" y="66" width="12" height="10" fill="#eef1ea" stroke="#55645d" stroke-width=".6"/><rect x="216" y="74" width="9" height="18" fill="#55627a"/>';
+  for(var q=0;q<n('card');q++)s+='<rect x="'+(199+q*3.5)+'" y="'+(68+q)+'" width="4" height="5" fill="#f6f7f3" stroke="#6b3fa0" stroke-width=".5"/>';
+  // community center
+  s+='<rect x="238" y="48" width="78" height="44" fill="#b3c7bd"/><rect x="238" y="44" width="78" height="6" fill="#34413b"/><text x="277" y="48.5" text-anchor="middle" font-size="4.6" font-family="Atkinson Hyperlegible,sans-serif" fill="#f6f7f3">COMMUNITY CENTER</text><rect x="246" y="56" width="16" height="12" fill="#eef1ea"/><rect x="292" y="56" width="16" height="12" fill="#eef1ea"/><rect x="270" y="72" width="14" height="20" fill="#34413b"/>';
+  if(n('toys')){s+='<rect x="288" y="80" width="18" height="12" fill="#8d5b3e"/>';for(var t=0;t<n('toys')*2;t++)s+='<circle cx="'+(291+t*2.4)+'" cy="'+(79-(t%2)*1.5)+'" r="1.8" fill="'+['#c9a05a','#7b69b3','#5f8a6c'][t%3]+'"/>';}
+  // the Help Wanted board
+  s+='<rect x="66" y="96" width="3" height="16" fill="#6b4f3a"/><rect x="58" y="88" width="20" height="10" fill="#f3efe4" stroke="#a8704f"/><text x="68" y="94.5" text-anchor="middle" font-size="3.6" font-family="Atkinson Hyperlegible,sans-serif" fill="#1d2924">HELP WANTED</text>';
+  return s+'</svg>';}
+
+function gigs(){var h=hwDay(),stars=repStars(),left=Math.max(0,gigCap()-h.gp);
+  var x=bar('Gigs','Jobs for neighbors','hw')+guide('jo','<p>Each gig is a real job: work out how long it takes, set a fair price, then get paid and check the money. Careful work builds your <b>reputation</b>. Better reputation brings better gigs and bigger tips. '+(left?'You can do '+left+' more paid '+(left===1?'gig':'gigs')+' today.':'That is all the paid gigs for today. A job, not a grind. New gigs go up tomorrow.')+'</p>');
+  x+='<div class="card"><p><b>Your reputation:</b> <span class="stars starsbig">'+starRow(stars)+'</span></p><div class="meterbar" aria-hidden="true"><i style="width:'+(stars>=5?100:(h.rep%5)*20)+'%"></i></div><p class="small muted">'+(stars>=5?'Five stars. People all over town ask for you.':(5-h.rep%5)+' more careful '+((5-h.rep%5)===1?'job':'jobs')+' to the next star. A careful job: right price first time, and the math done without the worked answer. Volunteer Days count too.')+'</p></div>';
+  x+='<div class="tiles">'+h.board.map(function(o,i){return '<button class="tile open'+(o.done?'':' z-cu')+'" data-gig="'+i+'"'+(o.done||!left?' disabled':'')+'><b>'+esc(o.t)+'</b><span>For '+esc(o.who)+'.</span><span>'+(o.done?'Done. You made '+cwf(gigNet(o))+'.':left?'Tap to take this job.':'Come back tomorrow.')+'</span></button>';}).join('')+'</div>';
+  if(h.gl.length)x+='<div class="card"><h3>My job log</h3><table class="rcpt" style="max-width:none">'+h.gl.slice(0,6).map(function(l){return '<tr><td>'+esc(l.d)+' · '+esc(l.t)+'<br><span class="small muted">Price '+cwf(l.q)+(l.tip?', tip '+cwf(l.tip):'')+(l.s?', supplies '+cwf(l.s):'')+'</span></td><td>+ '+cwf(l.net)+'</td></tr>';}).join('')+'</table></div>';
+  app.innerHTML=x;}
+function gigStart(i){var h=hwDay(),o=h.board[i];if(!o||o.done||h.gp>=gigCap())return;grun={i:i,step:0,tries:0,helped:0,bad:0,fb:'',qbad:{}};go('gig');}
+var GSTEP=['Estimate','Quote','Get paid'];
+function gigQ(o,step){return step===0?o.est:step===1?gigFairQ(o):step===3?gigSettleQ(o):null;}
+function gig(){var h=hwDay();if(!grun||!h.board[grun.i]){go('gigs');return;}var o=h.board[grun.i],st=grun.step,stage=st<1?0:st<3?1:2,q=gigQ(o,st);
+  var x=bar(o.t,'For '+o.who,'gigs')+'<div class="card play" id="play"><div class="steps">'+GSTEP.map(function(s,k){return '<span class="'+(k<stage?'done':k===stage?'now':'')+'">'+(k<stage?'✓ ':'')+s+'</span>';}).join('')+'</div>';
+  x+='<p>'+esc(o.say)+'</p>';
+  if(q){x+=numQ(q);}
+  else{var opts=gigQuoteOpts(o);x+='<p class="q">'+(o.shape==='flat'?'Which do you take?':'The job is worth '+cwf(o.F)+' at the going rate. What price do you ask?')+'</p><div class="choices one">'+opts.map(function(p,k){return '<button data-gq="'+k+'"'+(grun.qbad[k]?' disabled class="wrong"':'')+'>'+esc(p[0])+'</button>';}).join('')+'</div>';}
+  x+='<div id="fb">'+grun.fb+'</div><div class="row" style="justify-content:center"><button class="chip btn" data-act="say" data-say="'+esc(o.say+' '+(q?q.q:''))+'">Read it to me</button></div></div>';
+  app.innerHTML=x;var inp=$('#ans');if(inp&&!grun.fb)try{inp.focus({preventScroll:true});}catch(e){}}
+function numQ(q){var pre=q.u==='usd'?'$':'',suf={cw:'cw',w:'w',c:'¢',h:'hours',n:''}[q.u]||'';
+  return '<p class="q">'+esc(q.q)+'</p><form class="ansrow" data-form="ans" autocomplete="off">'+(pre?'<span class="unit">'+pre+'</span>':'')+'<input id="ans" type="text" inputmode="decimal" aria-label="Your answer" enterkeyhint="done">'+(suf?'<span class="unit">'+suf+'</span>':'')+'<button class="big" type="submit">Check</button></form>';}
+function readNum(){var v=(($('#ans')||{}).value||'').replace(/[$¢,\s]|cw|w|hours?|h/gi,'');if(!/^\d*\.?\d+$/.test(v))return null;return parseFloat(v);}
+function same(a,b){return Math.abs(a-b)<0.005;}
+function gigCheck(){var h=hwDay(),o=h.board[grun.i],q=gigQ(o,grun.step),v=readNum();if(!q)return;
+  if(v==null){grun.fb='<div class="why try">Type a number, then tap Check.</div>';gig();return;}
+  if(same(v,q.a)){snd.ok();grun.tries=0;if(grun.step===3){gigFinish();return;}grun.step++;grun.fb='<div class="why"><b>Yes.</b> '+esc(q.why)+'</div>';gig();return;}
+  grun.tries++;snd.no();
+  if(grun.tries===1)grun.fb='<div class="why try">Not quite. '+esc(q.hint)+'</div>';
+  else{grun.helped=1;grun.fb='<div class="why try">Here is how: '+esc(q.why)+' Type the answer to go on.</div>';}
+  gig();}
+function gigPick(k){var h=hwDay(),o=h.board[grun.i],opts=gigQuoteOpts(o),p=opts[k];if(!p||grun.step!==2)return;var r=gigQuoteSay(o,p[1]);
+  if(r.ok){snd.ok();o.q=p[1];grun.step=3;grun.tries=0;grun.fb='<div class="why">'+esc(r.t)+'</div>';save();}
+  else{snd.no();grun.bad=1;grun.qbad[k]=1;grun.fb='<div class="why try">'+esc(r.t)+'</div>';}
+  gig();}
+function gigFinish(){var h=hwDay(),o=h.board[grun.i];if(o.done||h.gp>=gigCap()){go('gigs');return;}
+  var net=gigNet(o),careful=!grun.helped&&!grun.bad,before=repStars();o.done=1;h.gp++;S.cash+=net*10;inc('gigs',net*10);if(careful)h.rep++;
+  h.gl.unshift({d:new Date().toLocaleDateString(),t:o.t,q:o.q,tip:o.tip,s:o.S,net:net});h.gl.length=Math.min(h.gl.length,20);save();snd.pay();
+  var rows=[['Price agreed',cwf(o.q)]];if(o.tip)rows.push(['Tip',cwf(o.tip)]);if(o.S)rows.push([cap(o.sn),'− '+cwf(o.S)]);rows.push(['You made',cwf(net)]);
+  grun=null;overlay('jo','happy','<h2>Job done</h2>'+rcpt(rows)+'<p>'+fmtW(net*10)+' went into your wallet.</p>'+(careful?'<p class="small">Careful work: your reputation went up.'+(repStars()>before?' <b>That is a new star.</b>':'')+'</p>':'<p class="small muted">Paid in full. Reputation grows on jobs where the price is right first time and the math is done without the worked answer.</p>'),[['Back to the gigs',function(){go('gigs');}]]);}
+
+/* Volunteer Day */
+var vrun=null;
+function vol(){var h=hwDay(),done=h.vol.wk===weekKey();
+  var x=bar('Volunteer Day','Helping, for no pay','hw')+guide('jo','<p>'+(done?'You helped this week. Thank you. The next Volunteer Day opens on Monday.':'Once a week we help for free. Pick one way to help. Nobody pays you, and that is the point: some things are worth doing because they help someone.')+'</p>');
+  x+='<div class="tiles">'+HW.vol.map(function(v){var n=h.vol.cnt[v.id]||0;return '<button class="tile open z-vg" data-vol="'+v.id+'"'+(done?' disabled':'')+'><b>'+esc(v.t)+'</b><span>'+esc(v.d)+'</span>'+(n?'<span>Done '+n+(n===1?' time':' times')+'.</span>':'')+'</button>';}).join('')+'</div>';
+  x+='<div class="card"><h3>My helping-hand stamps</h3>'+(h.vol.stamps.length?'<div class="row">'+h.vol.stamps.slice(0,12).map(function(s){var v=HW.vol.filter(function(z){return z.id===s.id;})[0];return '<span class="stamp hand">✋ '+esc(v?v.t:s.id)+'<br><small>'+esc(s.d)+'</small></span>';}).join('')+'</div>':'<p class="small muted">None yet. Your first one is a Volunteer Day away.</p>')+'</div>';
+  app.innerHTML=x;}
+function volStart(id){var v=HW.vol.filter(function(z){return z.id===id;})[0];if(!v)return;vrun={id:id,pick:{},n:6*rnd(4,8),book:-1,to:-1,read:0,fb:''};go('volx');}
+function volx(){if(!vrun){go('vol');return;}var v=HW.vol.filter(function(z){return z.id===vrun.id;})[0],h=hwState(),done=h.vol.wk===weekKey(),x=bar(v.t,'Volunteer Day','vol');
+  x+='<div class="card play" id="play">';
+  if(v.screen==='sort'||v.screen==='toys'){var sort=v.screen==='sort';
+    x+='<p class="q">'+(sort?'Sort what you found. Tap where each one goes.':'Which toys are good to give? Tap each one to choose Give or Keep out.')+'</p>';
+    v.items.forEach(function(it,i){var p=vrun.pick[i],shown=p!=null;x+='<div class="vitem"><b>'+esc(it[0])+'</b><div class="row">'+(sort?[['Recycling',1],['Trash',0]]:[['Give',1],['Keep out',0]]).map(function(o){return '<button class="chip btn'+(p===o[1]?' on':'')+'" data-vp="'+i+':'+o[1]+'" aria-pressed="'+(p===o[1])+'">'+o[0]+'</button>';}).join('')+'</div>'+(shown?'<p class="small '+(p===it[1]?'':'muted')+'">'+(p===it[1]?'✓ ':'Look again: ')+esc(it[2])+'</p>':'')+'</div>';});
+    var all=v.items.every(function(it,i){return vrun.pick[i]===it[1];});x+='<button class="big" data-act="voldone"'+(all?'':' disabled')+'>'+(sort?'All sorted':'Pack the box')+'</button>';}
+  if(v.screen==='pack'){x+='<p>'+vrun.n+' cans came in this week. Each family’s box holds 6 cans.</p>'+(vrun.read?'<p class="why">'+vrun.n+' ÷ 6 = '+(vrun.n/6)+' boxes. '+(vrun.n/6)+' families get a box.</p><button class="big" data-act="voldone">Boxes packed</button>':numQ({q:'How many boxes can you fill?',u:'n'}));}
+  if(v.screen==='read'){x+='<p class="q">Pick a book for Everett. He is three.</p><div class="row">'+v.books.map(function(b,i){return '<button class="chip btn'+(vrun.book===i?' on':'')+'" data-vb="'+i+'">'+esc(b[0])+'</button>';}).join('')+'</div>';
+    if(vrun.book>=0){var bk=v.books[vrun.book];x+='<div class="card story"><h3>'+esc(bk[0])+'</h3><p>'+esc(bk[1])+'</p></div><p class="small muted">Read it to Everett in your best voice. If he isn’t nearby, read it out loud anyway, then read it to him later.</p><button class="big" data-act="voldone">I read it</button>';}}
+  if(v.screen==='card'){x+='<p class="q">Who is your card for?</p><div class="choices one">'+v.to.map(function(t,i){return '<button class="'+(vrun.to===i?'right':'')+'" data-vt="'+i+'">'+esc(t)+'</button>';}).join('')+'</div>';
+    if(vrun.to>=0)x+='<label for="vmsg" class="small">Your message</label><textarea id="vmsg" rows="3" maxlength="200" placeholder="Write a few kind words.">'+esc(vrun.msg||'')+'</textarea><button class="big" data-act="voldone">Send my card</button>';}
+  x+='<div id="fb">'+vrun.fb+'</div></div>';
+  x+='<div class="card mission"><h3>Do it for real (if you like)</h3><p class="small muted">Off the screen, with a grown-up. No pay here either.</p><ol>'+v.mission.map(function(m){return '<li>'+esc(m)+'</li>';}).join('')+'</ol></div>';
+  x+='<div class="card play photo"><h3>Photo stamp</h3><p class="small muted">Add a photo of your real helping. It stays on this iPad.</p>'+(h.vol.ph[v.id]?'<img alt="Your photo of '+esc(v.t)+'" src="'+h.vol.ph[v.id]+'">':'')+'<input type="file" accept="image/*" id="vphoto" data-v="'+v.id+'" aria-label="Choose a photo"></div>';
+  if(done)x='<p class="small muted" style="text-align:center">You have already helped this week, so this is practice. The street changes on your next Volunteer Day.</p>'+x;
+  app.innerHTML=x;}
+function volDone(){var v=HW.vol.filter(function(z){return z.id===vrun.id;})[0],h=hwState();
+  if(v.screen==='card'){var m=(($('#vmsg')||{}).value||'').trim();if(m.split(/\s+/).filter(Boolean).length<3){vrun.fb='<div class="why try">Write at least a few words. Something true and kind is plenty.</div>';volx();return;}vrun.msg=m;}
+  if(h.vol.wk===weekKey()){vrun=null;overlay(v.who,'happy','<h2>Thank you</h2><p>'+esc(v.thanks)+'</p><p class="small muted">You already have this week’s stamp.</p>',[['Back to Help Wanted',function(){go('hw');}]]);return;}
+  var before=repStars();h.vol.wk=weekKey();h.vol.cnt[v.id]=(h.vol.cnt[v.id]||0)+1;h.vol.stamps.unshift({id:v.id,d:new Date().toLocaleDateString(),m:vrun.msg||''});h.vol.stamps.length=Math.min(h.vol.stamps.length,60);
+  h.rep+=Math.max(0,Math.round(S.params.volRep));save();snd.ok();vrun=null;
+  overlay(v.who,'happy','<h2>A helping hand</h2><p><span class="stamp hand">✋ '+esc(v.t)+'</span></p><p>'+esc(v.thanks)+'</p><p class="small">Look at Main Street: something there has changed.</p><p class="small muted">No workles for this one. People notice who helps, so your reputation went up a little'+(repStars()>before?' (a new star)':'')+'. That is true in real life too. It is not why we help.</p>',[['See Main Street',function(){go('hw');}]]);}
+
+/* LVS: one simple stock. The price moves once per interest period (Grown-ups: Interest period), with a headline. */
+function probCap(){return Math.max(0,Math.round(S.params.probCap));}
+function lvsTick(now){var st=hwState().st,per=S.params.days*864e5,k;now=now||Date.now();if(!st.t){st.t=now;st.hist=[{p:st.p,h:-1,t:now}];save();return 0;}
+  k=Math.min(520,Math.floor((now-st.t)/per)-st.n);if(k<=0)return 0;
+  for(var i=0;i<k;i++){var r=Math.random(),sign=r<.45?1:r<.9?-1:0,list=HW.heads.map(function(x,j){return j;}).filter(function(j){return HW.heads[j][1]===sign;}),hi=pick(list),sw=Math.max(1,Math.round(S.params.swing)),pct=S.params.drift+(sign?sign*rnd(1,sw):rnd(-1,1)*0.5);
+    st.p=Math.max(1000,Math.min(50000,Math.round(st.p*(1+pct/100)/10)*10));st.n++;st.hist.push({p:st.p,h:hi,t:st.t+st.n*per});
+    var every=Math.max(1,Math.round(S.params.divEvery));if(st.n%every===0&&st.sh>0){var dv=st.sh*S.params.div;S.cash+=dv;st.divs+=dv;inc('stock',dv);st.hist[st.hist.length-1].dv=dv;}}
+  if(st.hist.length>52)st.hist=st.hist.slice(-52);save();return k;}
+function lvsChart(st){var H=st.hist.slice(-26),W=600,Ht=230,L=58,R=16,T=16,B=34,avg=st.sh?st.cost/st.sh:0,ps=H.map(function(x){return x.p;}).concat(avg?[avg]:[]),lo=Math.min.apply(null,ps),hi=Math.max.apply(null,ps);
+  var pad=Math.max(200,(hi-lo)*.15);lo=Math.max(0,lo-pad);hi=hi+pad;var X=function(i){return L+(H.length<2?(W-L-R)/2:i*(W-L-R)/(H.length-1));},Y=function(p){return T+(hi-p)*(Ht-T-B)/(hi-lo);};
+  var s='<svg class="lvschart" viewBox="0 0 '+W+' '+Ht+'" role="img" aria-label="LVS share price, last '+H.length+(H.length===1?' week':' weeks')+'. Now '+fmtW(st.p)+'.">';
+  [lo,(lo+hi)/2,hi].forEach(function(v){var y=Y(v).toFixed(1);s+='<path d="M'+L+' '+y+'H'+(W-R)+'" stroke="#cbd3cc" stroke-width="1"/><text x="'+(L-6)+'" y="'+(+y+4)+'" text-anchor="end" font-size="13" fill="#55645d" font-family="Atkinson Hyperlegible,sans-serif">'+fmtW(Math.round(v/10)*10)+'</text>';});
+  if(avg){var ya=Y(avg).toFixed(1);s+='<path d="M'+L+' '+ya+'H'+(W-R)+'" stroke="#a8704f" stroke-width="2" stroke-dasharray="6 5"/><text x="'+(W-R)+'" y="'+(ya-6)+'" text-anchor="end" font-size="13" fill="#8a4b2e" font-family="Atkinson Hyperlegible,sans-serif">What I paid, each: '+fmtW(Math.round(avg))+'</text>';}
+  s+='<path d="'+H.map(function(x,i){return (i?'L':'M')+X(i).toFixed(1)+' '+Y(x.p).toFixed(1);}).join('')+'" fill="none" stroke="#2f5d4b" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>';
+  var li=H.length-1;s+='<circle cx="'+X(li).toFixed(1)+'" cy="'+Y(H[li].p).toFixed(1)+'" r="5" fill="#2f5d4b" stroke="#f6f7f3" stroke-width="2"/>';
+  s+='<text x="'+L+'" y="'+(Ht-10)+'" font-size="13" fill="#55645d" font-family="Atkinson Hyperlegible,sans-serif">'+(H.length>1?(H.length-1)+(H.length===2?' week ago':' weeks ago'):'The line grows by one point each week.')+'</text><text x="'+(W-R)+'" y="'+(Ht-10)+'" text-anchor="end" font-size="13" fill="#55645d" font-family="Atkinson Hyperlegible,sans-serif">Now</text>';
+  var cw=(W-L-R)/Math.max(1,H.length-1);H.forEach(function(x,i){s+='<rect data-lw="'+(st.hist.length-H.length+i)+'" x="'+(X(i)-cw/2).toFixed(1)+'" y="0" width="'+Math.max(14,cw).toFixed(1)+'" height="'+Ht+'" fill="transparent"/>';});
+  return s+'</svg>';}
+function lvsNote(st,i){var e=st.hist[i];if(!e)return '';var ago=st.hist.length-1-i;return '<b>'+(ago?ago+(ago===1?' week ago':' weeks ago'):'This week')+': '+fmtW(e.p)+'.</b> '+(e.h>=0?esc(HW.heads[e.h][0]):'The first day you looked.')+(e.dv?' Dividend paid: '+fmtW(e.dv)+'.':'');}
+function lvs(){var h=hwDay(),st=h.st;lvsTick();var per=S.params.days*864e5,nextIn=Math.max(1,Math.ceil((st.t+(st.n+1)*per-Date.now())/864e5)),worth=st.sh*st.p,every=Math.max(1,Math.round(S.params.divEvery)),divIn=every-st.n%every,up=worth-st.cost;
+  var x=bar('LVS Stock','Las Veritas Smoothie Co.','hw')+guide('bao','<p>Las Veritas Smoothie Co. is the big smoothie maker by the river. It is split into shares, and anyone can buy one. Own a share and you own a small slice of the company. The price changes once a week, and a headline tells you why. It can go up, and it can go down.</p>');
+  x+='<div class="card play"><div class="row" style="justify-content:space-between"><h3>One share now: '+fmtW(st.p)+'</h3><span class="small muted">Next price in '+nextIn+(nextIn===1?' day':' days')+'</span></div>'+lvsChart(st)+'<p class="small" id="lvstip" aria-live="polite">'+lvsNote(st,st.hist.length-1)+'</p><p class="small muted">Tap the chart to see any week.</p></div>';
+  x+='<div class="two"><div class="card"><p class="muted small">Shares I own</p><p class="amt">'+st.sh+'</p></div><div class="card"><p class="muted small">Wallet</p><p class="amt">'+fmtW(S.cash)+'</p></div></div>';
+  x+='<div class="card play">'+(st.sh?rcpt([['What I paid',fmtW(st.cost)],['What they are worth now',fmtW(worth)],[up>=0?'Up':'Down',fmtW(Math.abs(up))]])+'<p class="small muted">'+(up>=0?'Worth more than you paid.':'Worth less than you paid.')+' A gain or loss is only real when you sell. Selling ends your share of future dividends.</p>':'<p class="small muted">You don’t own any shares yet.</p>')+
+    '<div class="row" style="justify-content:center"><button class="big" data-act="lvsbuy"'+(S.cash<st.p?' disabled':'')+'>Buy 1 share for '+fmtW(st.p)+'</button><button class="big ghost" data-act="lvssell"'+(st.sh?'':' disabled')+'>Sell 1 share for '+fmtW(st.p)+'</button></div>'+(S.cash<st.p?'<p class="small muted" style="text-align:center">You need '+fmtW(st.p-S.cash)+' more in your wallet for one share.</p>':'')+
+    '<p class="small">Every '+every+' weeks the company shares some profit with its owners: a <b>dividend</b> of '+fmtW(S.params.div)+' for each share. Next one in '+divIn+(divIn===1?' week':' weeks')+'.'+(st.divs?' Dividends so far: '+fmtW(st.divs)+'.':'')+'</p></div>';
+  x+='<div class="card"><h3>The last few weeks</h3><ul class="log">'+st.hist.slice(-6).reverse().map(function(e,i){return '<li>'+lvsNote(st,st.hist.length-1-i)+'</li>';}).join('')+'</ul></div>';
+  x+='<div class="tiles"><button class="tile open" data-station="slice"><b>Own a Slice</b><span>Shares, owners and dividends, at the Four Jars.</span></button><button class="tile open" data-station="race"><b>Saver and Investor</b><span>A ten-year race: one smooth road, one bumpy.</span></button></div>';
+  x+='<p class="small muted">Practice money in a made-up town. Real shares can lose value and are not insured. Nothing here is investment advice.</p>';
+  app.innerHTML=x;}
+function lvsTrade(buy){var st=hwState().st;lvsTick();
+  if(buy){if(S.cash<st.p)return;S.cash-=st.p;st.sh++;st.cost+=st.p;}
+  else{if(!st.sh)return;var basis=Math.round(st.cost/st.sh);st.sh--;st.cost-=basis;if(!st.sh)st.cost=0;S.cash+=st.p;st.gain+=st.p-basis;inc('stock',st.p-basis);}
+  save();snd.pay();lvs();}
+
+/* Business Problems: generator families in three levels. Each returns {q, a, u, why, hint} (typed) or {q, opts, a, why, hint} (choice). */
+var NAMES=['Sina','Noor','Mateo','Zadie','Wen','Lin','Ines','Samir','Jo','Hattie'];
+function usd(c){return c<100?c+'¢':'$'+(c%100?(c/100).toFixed(2):commas(c/100));}
+function P(q,a,u,hint,why){return {q:q,a:a,u:u,hint:hint,why:why};}
+function C(q,right,wrongs,hint,why){var o=shuffle([right].concat(wrongs));return {q:q,opts:o,a:o.indexOf(right),hint:hint,why:why};}
+function qc(){return pick([0,25,50,75]);}
+function standLast(){var b=(S.stand&&S.stand.book)||[];for(var i=0;i<b.length;i++)if(b[i].it&&b[i].it.length)return b[i];return null;}
+function gigLast(){var g=(S.hw&&S.hw.gl)||[];return g[0]||null;}
+var PROBS={starter:[
+ ['add','Adding two sales',function(){var n=pick(NAMES),a=rnd(2,9)*100+qc(),b=rnd(2,9)*100+qc();return P(n+' sold muffins for '+usd(a)+' and cookies for '+usd(b)+' at the bake sale. How much money came in?',(a+b)/100,'usd','Add the two amounts. Add the dollars, then the cents.',usd(a)+' + '+usd(b)+' = '+usd(a+b)+'.');}],
+ ['sub','What is left after buying supplies',function(){var n=pick(NAMES),H=rnd(10,20)*100,s=rnd(2,8)*100+qc();return P(n+' had '+usd(H)+' and spent '+usd(s)+' on cups and napkins. How much is left?',(H-s)/100,'usd','Take the supplies away from what '+n+' had.',usd(H)+' − '+usd(s)+' = '+usd(H-s)+'.');}],
+ ['change','Making change',function(){var p=rnd(1,4)*100+pick([15,25,35,50,60,75,85,95]),g=p>450?1000:500;return P('A smoothie costs '+usd(p)+'. The customer pays with a '+usd(g)+' bill. How much change?',(g-p)/100,'usd','Count up from '+usd(p)+' to '+usd(g)+'.','From '+usd(p)+' up to '+usd(g)+' is '+usd(g-p)+'.');}],
+ ['cheaper','Which store is cheaper',function(){var a=rnd(3,12)*100+qc(),b=a+pick([-1,1])*rnd(1,6)*25,it=pick(['a jug of juice','a bag of cups','a box of straws','a bunch of bananas']);return C(it+' costs '+usd(a)+' at Samir’s and '+usd(b)+' at the corner shop. Where is it cheaper?',a<b?'Samir’s':'The corner shop',[a<b?'The corner shop':'Samir’s'],'Compare the dollars first. If they match, compare the cents.',usd(Math.min(a,b))+' is less than '+usd(Math.max(a,b))+', by '+usd(Math.abs(a-b))+'.');}],
+ ['diff','How much more one pays',function(){var a=rnd(4,15),b=a+rnd(1,9);return P('Mowing a lawn pays $'+a+'. Washing a car pays $'+b+'. How much more does washing the car pay?',b-a,'usd','Take the smaller pay away from the bigger one.','$'+b+' − $'+a+' = $'+(b-a)+'.');}],
+ ['coins','Counting a tip jar',function(){var q=rnd(1,3),d=rnd(1,4),k=rnd(0,3),t=25*q+10*d+5*k;return P('The tip jar has '+q+(q===1?' quarter, ':' quarters, ')+d+(d===1?' dime':' dimes')+' and '+k+(k===1?' nickel':' nickels')+'. How many cents is that?',t,'c','Quarters are 25¢, dimes 10¢, nickels 5¢. Start with the quarters.',(25*q)+'¢ + '+(10*d)+'¢ + '+(5*k)+'¢ = '+t+'¢.');}],
+ ['more','How much more you need',function(){var n=pick(NAMES),G=rnd(12,40),H=rnd(3,G-2),it=pick(['a kite','a skateboard helmet','a paint set','a soccer ball']);return P(n+' wants '+it+' for $'+G+' and has $'+H+'. How much more does '+n+' need?',G-H,'usd','Count up from $'+H+' to $'+G+', or take $'+H+' away from $'+G+'.','$'+G+' − $'+H+' = $'+(G-H)+'.');}],
+ ['left','Cups left over',function(){var m=rnd(15,40),s=rnd(5,m-1);return P('The stand made '+m+' smoothies and sold '+s+'. How many were left over?',m-s,'n','Take the cups sold away from the cups made.',m+' − '+s+' = '+(m-s)+' left over.');}],
+ ['cents1','Change from a dollar',function(){var p=5*rnd(5,19);return P('A pack of stickers costs '+p+'¢. You pay with $1. How much change?',100-p,'c','$1 is 100¢. Count up from '+p+'¢ to 100¢.','100¢ − '+p+'¢ = '+(100-p)+'¢.');}],
+ ['double','Two of the same',function(){var a=rnd(3,9)*100+pick([0,50,25]);return P('One car wash costs '+usd(a)+'. How much do two car washes cost?',2*a/100,'usd','Add it twice, or double it.',usd(a)+' + '+usd(a)+' = '+usd(2*a)+'.');}],
+ ['hours','How long a job took',function(){var s=rnd(1,5),d=rnd(1,4);return P(pick(NAMES)+' started raking at '+s+':00 and finished at '+(s+d)+':00. How many hours was that?',d,'h','Count the hours from '+s+':00 to '+(s+d)+':00.','From '+s+':00 to '+(s+d)+':00 is '+d+(d===1?' hour.':' hours.'));}],
+ ['wconv','Workles and centiworkles',function(){var n=rnd(2,9);return Math.random()<.5?P('How many centiworkles (cw) make '+n+' w?',n*100,'cw','1 w = 100 cw.',n+' × 100 cw = '+(n*100)+' cw.'):P(n*100+' cw is how many workles?',n,'w','100 cw make 1 w.',(n*100)+' cw ÷ 100 = '+n+' w.');}],
+ ['cups','Cups sold in a day',function(){var a=rnd(6,20),b=rnd(6,20);return P('The stand sold '+a+' cups in the morning and '+b+' in the afternoon. How many cups in all?',a+b,'n','Add the morning and the afternoon.',a+' + '+b+' = '+(a+b)+' cups.');}],
+ ['round','About how much',function(){var d=rnd(2,15),c=pick([2,4,6,94,95,96,98,99,49,51]),t=d*100+c,r=Math.round(t/100);return P('The bill is '+usd(t)+'. To the nearest dollar, about how many dollars is that?',r,'usd',c<50?'Less than 50¢ rounds down.':'50¢ or more rounds up.',usd(t)+' is closest to $'+r+'.');}],
+ ['most','Which amount is most',function(){var a=rnd(2,6)*100+pick([5,50]),b=a-pick([5,45]),c=a-pick([20,40]);return C('Which is the most money?',usd(a),[usd(b),usd(c)],'Line up the dollars, then compare the cents.',usd(a)+' is the most.');}],
+ ['half','Sharing equally',function(){var a=2*rnd(4,25),n=pick(NAMES),m=pick(NAMES.filter(function(x){return x!==n;}));return P(n+' and '+m+' earned $'+a+' together and share it equally. How much does each one get?',a/2,'usd','Split it into two equal parts.','$'+a+' ÷ 2 = $'+(a/2)+' each.');}],
+ ['own','Your own stand',function(){var e=standLast();if(!e||e.it.length<2){var a=rnd(4,15),b=rnd(4,15);return P('A stand sold '+a+' cups of mango and '+b+' cups of kiwi. How many cups in all?',a+b,'n','Add the two kinds.',a+' + '+b+' = '+(a+b)+' cups.');}
+   var x=e.it[0],y=e.it[1];return P('On day '+e.d+', your stand sold '+x[3]+' cups of '+x[0]+' and '+y[3]+' cups of '+y[0]+'. How many cups in all?',x[3]+y[3],'n','Add the two kinds.',x[3]+' + '+y[3]+' = '+(x[3]+y[3])+' cups. That is from your own Money Book.');}]
+],pro:[
+ ['hourly','Pay by the hour',function(){var r=rnd(5,12),h=rnd(2,5);return P(pick(NAMES)+' babysits for '+h+' hours at $'+r+' an hour. How much is that?',r*h,'usd','Multiply the hours by the pay for one hour.',h+' × $'+r+' = $'+(r*h)+'.');}],
+ ['revenue','Money in from cups sold',function(){var n=rnd(8,20),p=pick([50,75,100,125,150]);return P('The stand sold '+n+' cups at '+usd(p)+' each. How much money came in?',n*p/100,'usd','Multiply cups by the price of one cup.',n+' × '+usd(p)+' = '+usd(n*p)+'.');}],
+ ['profit','Profit',function(){var n=rnd(10,24),p=pick([100,150,200]),R=n*p,Cc=100*rnd(3,Math.floor(R/100)-2);return P('A stand sold '+n+' cups at '+usd(p)+'. Fruit and cups cost '+usd(Cc)+'. What was the profit?',(R-Cc)/100,'usd','First find the sales: cups × price. Then take away the costs.',n+' × '+usd(p)+' = '+usd(R)+'. '+usd(R)+' − '+usd(Cc)+' = '+usd(R-Cc)+' profit.');}],
+ ['jars','Filling the jars',function(){var Pp=rnd(12,30),s=rnd(3,6),g=rnd(1,3);return P(pick(NAMES)+' made $'+Pp+' profit, put $'+s+' in Save and $'+g+' in Give, and the rest in Spend. How much went to Spend?',Pp-s-g,'usd','Add Save and Give, then take that away from the profit.','$'+s+' + $'+g+' = $'+(s+g)+'. $'+Pp+' − $'+(s+g)+' = $'+(Pp-s-g)+'.');}],
+ ['tip','Pay plus a tip',function(){var r=rnd(4,8),h=rnd(2,4),t=rnd(1,5);return P(pick(NAMES)+' walked dogs for '+h+' hours at $'+r+' an hour, and got a $'+t+' tip. How much in all?',r*h+t,'usd','Multiply first, then add the tip.',h+' × $'+r+' = $'+(r*h)+'. $'+(r*h)+' + $'+t+' = $'+(r*h+t)+'.');}],
+ ['supplies','Buying supplies',function(){var p=rnd(2,5),n=rnd(2,Math.floor(19/p));return P('Sponges cost $'+p+' each. You buy '+n+' and pay with a $20 bill. How much change?',20-n*p,'usd','Find the cost first, then count up to $20.',n+' × $'+p+' = $'+(n*p)+'. $20 − $'+(n*p)+' = $'+(20-n*p)+'.');}],
+ ['week','A week of work',function(){var a=rnd(3,8),d=rnd(3,5),s=rnd(2,a*d-2);return P(pick(NAMES)+' earned $'+a+' a day for '+d+' days, then spent $'+s+'. How much is left?',a*d-s,'usd','Multiply to find the earnings, then subtract what was spent.',d+' × $'+a+' = $'+(a*d)+'. $'+(a*d)+' − $'+s+' = $'+(a*d-s)+'.');}],
+ ['weeks','Weeks to a goal',function(){var w=rnd(2,6),k=rnd(3,9),it=pick(['a bike lock','a telescope','a skateboard','a guitar']);return P(it.charAt(0).toUpperCase()+it.slice(1)+' costs $'+(w*k)+'. You save $'+w+' each week. How many weeks until you can buy it?',k,'n','Divide the price by the savings each week.','$'+(w*k)+' ÷ $'+w+' = '+k+' weeks.');}],
+ ['split','Splitting a team’s pay',function(){var a=rnd(5,20),b=rnd(5,20);if((a+b)%2)b++;return P('Wen earned $'+a+' and Zadie earned $'+b+' at the car wash. They put it together and split it equally. How much does each get?',(a+b)/2,'usd','Add it up, then split it in two.','$'+a+' + $'+b+' = $'+(a+b)+'. $'+(a+b)+' ÷ 2 = $'+((a+b)/2)+'.');}],
+ ['unit','Pricing by the piece',function(){var n=rnd(4,12),r=rnd(1,3),s=rnd(2,5);return P('You charge $'+r+' a window. A house has '+n+' windows, and the window cleaner cost $'+s+'. If your price also pays back the cleaner, what do you charge?',n*r+s,'usd','Windows × price, then add the cleaner.',n+' × $'+r+' = $'+(n*r)+'. $'+(n*r)+' + $'+s+' = $'+(n*r+s)+'.');}],
+ ['compare','Which job pays more',function(){var r=rnd(4,9),h=rnd(2,4),F=r*h+pick([-1,1])*rnd(1,5);var A=r*h;return P('Job A pays $'+r+' an hour for '+h+' hours. Job B pays $'+F+' for the same work. How much more does the better job pay?',Math.abs(A-F),'usd','Find Job A’s total first, then compare.','Job A: '+h+' × $'+r+' = $'+A+'. Job B: $'+F+'. The difference is $'+Math.abs(A-F)+', so Job '+(A>F?'A':'B')+' pays more.');}],
+ ['shares','What shares are worth',function(){var n=rnd(2,9),p=rnd(3,12);return P('You own '+n+' shares. Each share is worth $'+p+'. What are they worth together?',n*p,'usd','Multiply shares by the price of one.',n+' × $'+p+' = $'+(n*p)+'.');}],
+ ['dividend','A dividend',function(){var n=rnd(2,9),d=pick([25,50,75]);return P('A company pays a dividend of '+d+'¢ for each share. You own '+n+' shares. How much do you get?',n*d/100,'usd','Multiply the shares by the dividend for one share.',n+' × '+d+'¢ = '+usd(n*d)+'.');}],
+ ['waste','The cost of leftovers',function(){var m=rnd(12,24),s=rnd(6,m-2),c=pick([20,25,30,50]);return P('A stand made '+m+' cups and sold '+s+'. Each cup cost '+c+'¢ to make. How much did the leftovers cost?',(m-s)*c/100,'usd','Find how many were left, then multiply by the cost of one.',m+' − '+s+' = '+(m-s)+' left. '+(m-s)+' × '+c+'¢ = '+usd((m-s)*c)+'.');}],
+ ['change2','Three things and change',function(){var p=pick([50,75,125,150]),n=3,t=n*p;return P('You buy 3 juice boxes at '+usd(p)+' each and pay with a $5 bill. How much change?',(500-t)/100,'usd','Find the cost of 3, then count up to $5.','3 × '+usd(p)+' = '+usd(t)+'. $5 − '+usd(t)+' = '+usd(500-t)+'.');}],
+ ['ownstand','Your stand’s sales',function(){var e=standLast();if(!e){var n=rnd(6,15),p=pick([30,35,40]);return P('A stand sold '+n+' cups at '+p+' cw each. How much came in?',n*p,'cw','Multiply cups by the price of one cup.',n+' × '+p+' cw = '+(n*p)+' cw.');}
+   var x=e.it[0],p=STAND.prices[x[1]]/10;return P('On day '+e.d+', you sold '+x[3]+' cups of '+x[0]+' at '+p+' cw a cup. How much money came in from it?',x[3]*p,'cw','Multiply cups by the price of one cup.',x[3]+' × '+p+' cw = '+(x[3]*p)+' cw. Straight from your Money Book.');}],
+ ['owngig','Your last gig',function(){var g=gigLast();if(!g||!g.s){var q=5*rnd(16,30),s=5*rnd(2,5),t=5*rnd(0,3);return P('A gig paid '+q+' cw'+(t?' plus a '+t+' cw tip':'')+'. Supplies cost '+s+' cw. How much did the worker make?',q+t-s,'cw',t?'Add the tip, then take away the supplies.':'Take away the supplies.',(t?q+' + '+t+' = '+(q+t)+'. ':'')+(q+t)+' − '+s+' = '+(q+t-s)+' cw.');}
+   return P('Your '+g.t.toLowerCase()+' job paid '+g.q+' cw'+(g.tip?' plus a '+g.tip+' cw tip':'')+'. The supplies cost '+g.s+' cw. How much did you make?',g.q+g.tip-g.s,'cw',g.tip?'Add the tip, then take away the supplies.':'Take away the supplies.',(g.tip?g.q+' + '+g.tip+' = '+(g.q+g.tip)+'. ':'')+(g.q+g.tip)+' − '+g.s+' = '+(g.q+g.tip-g.s)+' cw. That was your own job.');}]
+],boss:[
+ ['unitprice','Price for one',function(){var a=pick([4,5,6,8]),pa=pick([20,25,30,40,50])*a,b=pick([10,12,20]),pb=(pa/a+pick([-5,5,10,-10]))*b;if(pb<=0)pb=b*15;var ua=pa/a,ub=pb/b;if(ua===ub){pb+=b*5;ub+=5;}return C('Straws come in a pack of '+a+' for '+usd(pa)+' or a pack of '+b+' for '+usd(pb)+'. Which costs less for each straw?',ua<ub?'The pack of '+a:'The pack of '+b,[ua<ub?'The pack of '+b:'The pack of '+a,'They cost the same'],'Divide each price by the number in the pack.',usd(pa)+' ÷ '+a+' = '+ua+'¢ each. '+usd(pb)+' ÷ '+b+' = '+ub+'¢ each.');}],
+ ['pctoff','Percent off',function(){var p=pick([10,20,25,50]),Pr=pick([20,40,60,80,12,16,24,36]);var off=Pr*p;return P('A blender is $'+Pr+'. It is '+p+'% off today. What is the sale price?',(Pr*100-off)/100,'usd',p+'% off means take away '+p+' out of every 100. Find the discount first.',p+'% of $'+Pr+' is '+usd(off)+'. $'+Pr+' − '+usd(off)+' = '+usd(Pr*100-off)+'.');}],
+ ['tax','Adding sales tax',function(){var Pr=20*rnd(1,6);return P('A wagon costs $'+Pr+'. Sales tax is 5%. What is the total?',Pr+Pr/20,'usd','5% is 5¢ for every dollar, or $1 for every $20.','5% of $'+Pr+' is $'+(Pr/20)+'. $'+Pr+' + $'+(Pr/20)+' = $'+(Pr+Pr/20)+'.');}],
+ ['breakeven','Break-even',function(){var p=pick([50,75,100]),k=p===50?2*rnd(10,30):p===75?4*rnd(5,15):rnd(20,60),B=k*p/100;return P('A new blender costs $'+B+'. Each smoothie brings '+usd(p)+' of profit. How many smoothies to pay for the blender?',k,'n','Divide the blender’s price by the profit on one cup.','$'+B+' ÷ '+usd(p)+' = '+k+' smoothies. After that, the blender has paid for itself.');}],
+ ['hourflat','Hourly or flat',function(){var r=rnd(5,10),h=rnd(2,5),A=r*h,F=A+pick([-1,1])*rnd(2,6),d=Math.abs(A-F);var right=(A>F?'Hourly, by $':'Flat, by $')+d;return C('Cleaning a garage: $'+r+' an hour for about '+h+' hours, or $'+F+' flat. Which pays more, and by how much?',right,[(A>F?'Flat, by $':'Hourly, by $')+d,(A>F?'Hourly, by $':'Flat, by $')+(d+r),'They pay the same'],'Work out the hourly total first.',h+' × $'+r+' = $'+A+' hourly, against $'+F+' flat. The difference is $'+d+'.');}],
+ ['stock','Stock gain or loss',function(){var n=rnd(2,8),a=rnd(5,15),b=a+pick([-1,1])*rnd(1,4),d=Math.abs(b-a)*n,g=b>a;return C('You bought '+n+' shares at $'+a+' each and sold them all at $'+b+' each. What happened?',(g?'A gain of $':'A loss of $')+d,[(g?'A loss of $':'A gain of $')+d,(g?'A gain of $':'A loss of $')+Math.abs(b-a),(g?'A gain of $':'A loss of $')+(d+n)],'Find the change for one share, then multiply by the shares.','Each share went '+(g?'up':'down')+' $'+Math.abs(b-a)+'. '+n+' × $'+Math.abs(b-a)+' = $'+d+' '+(g?'gained':'lost')+'.');}],
+ ['cupprofit','Profit on every cup',function(){var p=pick([150,200,250]),c=pick([50,75,100]),n=rnd(8,20);return P('Each cup sells for '+usd(p)+' and costs '+usd(c)+' to make. You sell '+n+' cups. What is the profit?',(p-c)*n/100,'usd','Find the profit on one cup, then multiply.',usd(p)+' − '+usd(c)+' = '+usd(p-c)+' a cup. '+n+' × '+usd(p-c)+' = '+usd((p-c)*n)+'.');}],
+ ['coupon','Which coupon saves more',function(){var Pr=pick([20,30,40,60]),p=pick([10,20,25]),y=pick([3,5,8,10]);if(Pr*p/100===y)y+=2;var a=Pr*p/100;return C('A $'+Pr+' scooter helmet. One coupon takes '+p+'% off. Another takes $'+y+' off. Which saves more?',a>y?'The '+p+'% coupon':'The $'+y+' coupon',[a>y?'The $'+y+' coupon':'The '+p+'% coupon','They save the same'],'Work out '+p+'% of $'+Pr+' first.',p+'% of $'+Pr+' = '+usd(a*100)+'. Compare that with $'+y+'.');}],
+ ['rent','Covering the rent',function(){var p=pick([150,200,250]),c=pick([50,100]),m=p-c,k=rnd(4,20),R=m*k/100;if(R%1){k++;R=m*k/100;}return P('A stand in the plaza costs $'+R+' a day to rent. Each cup sells for '+usd(p)+' and costs '+usd(c)+' to make. How many cups pay the rent?',k,'n','Find the profit on one cup, then divide the rent by it.',usd(p)+' − '+usd(c)+' = '+usd(m)+' a cup. $'+R+' ÷ '+usd(m)+' = '+k+' cups.');}],
+ ['wage','Paying a helper',function(){var Cc=rnd(8,15),w=rnd(5,8),h=rnd(2,4),R=Cc+w*h+rnd(5,30);return P('Your car wash took in $'+R+'. Soap and sponges cost $'+Cc+'. A helper worked '+h+' hours at $'+w+' an hour. What is your profit?',R-Cc-w*h,'usd','Find the helper’s pay, then take away both costs.','Helper: '+h+' × $'+w+' = $'+(w*h)+'. $'+R+' − $'+Cc+' − $'+(w*h)+' = $'+(R-Cc-w*h)+'.');}],
+ ['average','Average day',function(){var a=rnd(5,20),b=rnd(5,20),c=rnd(5,20);while((a+b+c)%3)c++;return P('A stand made $'+a+' on Friday, $'+b+' on Saturday and $'+c+' on Sunday. On average, how much a day?',(a+b+c)/3,'usd','Add the three days, then divide by 3.','$'+a+' + $'+b+' + $'+c+' = $'+(a+b+c)+'. $'+(a+b+c)+' ÷ 3 = $'+((a+b+c)/3)+'.');}],
+ ['interest','Interest',function(){if(Math.random()<.5){var D=100*rnd(1,5),r=pick([5,10]);return P('You save $'+D+' at '+r+'% a year and leave the interest in. How much is there after 1 year?',D*(100+r)/100,'usd',r+'% is $'+r+' for every $100.',r+'% of $'+D+' is $'+(D*r/100)+'. $'+D+' + $'+(D*r/100)+' = $'+(D*(100+r)/100)+'.');}
+   return P('You save $100 at 10% a year and leave the interest in. How much is there after 2 years?',121,'usd','Year 1 adds 10% of $100. Year 2 adds 10% of the new amount.','Year 1: $100 + $10 = $110. Year 2: $110 + $11 = $121. The interest earned interest.');}],
+ ['divgoal','Dividends to reach a goal',function(){var d=pick([1,2,3]),k=rnd(3,10);return P('Each share pays a $'+d+' dividend a year. You want $'+(d*k)+' of dividends a year. How many shares do you need?',k,'n','Divide what you want by what one share pays.','$'+(d*k)+' ÷ $'+d+' = '+k+' shares.');}],
+ ['markup','Setting a price',function(){var c=2*rnd(1,6);return P('Noor makes bracelets for $'+c+' each and sells them for 50% more than they cost. What is the price?',c*1.5,'usd','50% is half. Add half of the cost.','Half of $'+c+' is $'+(c/2)+'. $'+c+' + $'+(c/2)+' = $'+(c*1.5)+'.');}],
+ ['taxchange','Tax, then change',function(){var Pr=20*rnd(1,2);var t=Pr+Pr/20;return P('A board game is $'+Pr+' plus 5% sales tax. You pay with a $50 bill. How much change?',50-t,'usd','Find the total with tax, then count up to $50.','5% of $'+Pr+' is $'+(Pr/20)+'. Total $'+t+'. $50 − $'+t+' = $'+(50-t)+'.');}],
+ ['ownlvs','Your LVS shares',function(){var st=hwState().st,p=st.p/1000;if(st.sh&&st.sh*st.p!==st.cost){var w=st.sh*st.p,up=w-st.cost;return C('You own '+st.sh+' LVS '+(st.sh===1?'share':'shares')+'. You paid '+fmtW(st.cost)+' in all. Each one is worth '+fmtW(st.p)+' today. If you sold them all now, what would happen?',(up>=0?'A gain of ':'A loss of ')+fmtW(Math.abs(up)),[(up>=0?'A loss of ':'A gain of ')+fmtW(Math.abs(up)),'A gain of '+fmtW(w),'Nothing changes'],'Find what they are worth now ('+st.sh+' × '+fmtW(st.p)+'), then compare with what you paid.',st.sh+' × '+fmtW(st.p)+' = '+fmtW(w)+'. '+fmtW(w)+' against '+fmtW(st.cost)+' paid.');}
+   var n=rnd(2,5),u=5*rnd(1,8);return P('One LVS share costs '+fmtW(st.p)+' today. You buy '+n+'. Next week the price goes up '+u+' cw. How much would you gain if you sold them then?',n*u,'cw','Each share gains '+u+' cw. Multiply by the shares.',n+' × '+u+' cw = '+(n*u)+' cw. Remember: it could go down instead.');}],
+ ['ownblender','Paying off an upgrade',function(){var s=S.stand||{},up=(STAND.ups||[]).filter(function(u){return !(s.up||{})[u.id];})[0],e=standLast();if(!up||!e||e.pr<=0){var B=pick([45,55,65]),pr=10;return P('A blender costs $'+B+'. The stand makes $'+pr+' profit a day. How many days to pay for it?',Math.ceil(B/pr),'n','Divide, and if there is a remainder, you need one more day.','$'+B+' ÷ $'+pr+' = '+Math.floor(B/pr)+' remainder $'+(B%pr)+'. The leftover needs one more day, so '+Math.ceil(B/pr)+' days.');}
+   var W=up.p/1000,pw=e.pr/1000,d=Math.ceil(up.p/e.pr);return P(up.n+' costs '+fmtW(up.p)+'. On day '+e.d+' your stand made '+fmtW(e.pr)+' profit. At that rate, how many business days to pay for it?',d,'n','Divide, and round up: a part day still needs a whole day.',fmtW(up.p)+' ÷ '+fmtW(e.pr)+' is about '+(up.p/e.pr).toFixed(1)+'. Round up: '+d+' days. Your own numbers.');}]
+]};
+var PLV=[['starter','Starter','One step'],['pro','Pro','Two steps'],['boss','Boss','Many steps']];
+function famName(f){for(var lv in PROBS)for(var i=0;i<PROBS[lv].length;i++)if(PROBS[lv][i][0]===f)return PLV.filter(function(x){return x[0]===lv;})[0][1]+': '+PROBS[lv][i][1];return f;}
+var prun=null;
+function probNext(lv){var h=hwState(),now=Date.now(),fams=PROBS[lv],qi=-1;h.pn++;
+  for(var i=0;i<h.pq.length;i++)if(h.pq[i].lv===lv&&h.pq[i].due<=h.pn){qi=i;break;}
+  if(qi>=0&&Math.random()<.6){var it=h.pq.splice(qi,1)[0];prun={lv:lv,f:it.f,p:it.p,tries:0,solved:0,back:1,fb:''};save();return;}
+  var recent=(h.recent||[]).slice(-4),w=fams.map(function(F){var s=h.pf[F[0]]||{};if(recent.indexOf(F[0])>=0)return 0;return (s.miss>(s.ok||0)?3:1)*(s.n?1:2)*(s.last&&now-s.last<6e5?.5:1);}),tot=w.reduce(function(a,b){return a+b;},0),r=Math.random()*tot,k=0;
+  for(;k<w.length-1;k++){r-=w[k];if(r<0)break;}
+  var F=fams[k];h.recent=recent.concat([F[0]]);prun={lv:lv,f:F[0],p:F[2](),tries:0,solved:0,back:0,fb:''};save();}
+function probStat(f,ok){var s=hwState().pf[f]||(hwState().pf[f]={n:0,ok:0,miss:0,last:0});s.n++;s.last=Date.now();if(ok)s.ok++;else s.miss++;}
+function probs(){var h=hwDay(),lv=(prun&&prun.lv)||h.plv||'starter';if(!prun||prun.lv!==lv)probNext(lv);var p=prun.p,paid=Math.min(h.pp,probCap());
+  var x=bar('Business Problems','Endless money puzzles','hw')+guide('hattie','<p>Every business runs on these. Pick a level. Each right answer pays '+fmtW(S.params.probPay)+', for the first '+probCap()+' today. After that they are still worth doing: they just don’t pay.</p>');
+  x+='<div class="rungs" role="group" aria-label="Level">'+PLV.map(function(l){return '<button class="'+(l[0]===lv?'on':'')+'" data-plv="'+l[0]+'" aria-pressed="'+(l[0]===lv)+'">'+l[1]+'<br><span class="small">'+l[2]+'</span></button>';}).join('')+'</div>';
+  x+='<div class="card play" id="play">'+(prun.back?'<p><span class="chip">Back again</span> <span class="small muted">You missed this one before. Second look.</span></p>':'')+'<p class="small muted">'+esc(famName(prun.f))+'</p>';
+  if(p.opts)x+='<p class="q">'+esc(p.q)+'</p><div class="choices one">'+p.opts.map(function(o,k){return '<button data-pa="'+k+'"'+(prun.solved||prun.wrong&&prun.wrong[k]?' disabled':'')+' class="'+(prun.solved&&k===p.a?'right':prun.wrong&&prun.wrong[k]?'wrong':'')+'">'+esc(o)+'</button>';}).join('')+'</div>';
+  else if(!prun.solved)x+=numQ(p);else x+='<p class="q">'+esc(p.q)+'</p>';
+  x+='<div id="fb">'+prun.fb+'</div>'+(prun.solved?'<button class="big" data-act="pnext">Next problem</button>':'')+'<div class="row" style="justify-content:center"><button class="chip btn" data-act="say" data-say="'+esc(p.q)+'">Read it to me</button></div></div>';
+  x+='<p class="small muted" style="text-align:center">Paid today: '+paid+' of '+probCap()+'.</p>';
+  app.innerHTML=x;var inp=$('#ans');if(inp)try{inp.focus({preventScroll:true});}catch(e){}}
+function probAnswer(v){var h=hwDay(),p=prun.p;if(prun.solved)return;var ok=p.opts?v===p.a:same(v,p.a);
+  if(ok){prun.solved=1;var paid=0;if(prun.tries<2&&h.pp<probCap()){paid=S.params.probPay;S.cash+=paid;inc('problems',paid);}h.pp++;probStat(prun.f,prun.tries===0);
+    prun.fb='<div class="why"><b>Yes.</b> '+esc(p.why)+(paid?' <b>+'+fmtW(paid)+'</b>':'')+'</div>';save();paid?snd.pay():snd.ok();probs();return;}
+  prun.tries++;snd.no();if(p.opts){prun.wrong=prun.wrong||{};prun.wrong[v]=1;}
+  if(prun.tries===1){prun.fb='<div class="why try">Not quite. '+esc(p.hint)+'</div>';}
+  else{prun.solved=1;probStat(prun.f,0);if(!prun.back)h.pq.push({lv:prun.lv,f:prun.f,p:p,due:h.pn+3});if(h.pq.length>12)h.pq.shift();save();
+    prun.fb='<div class="why try">Here is how: '+esc(p.why)+' The answer is <b>'+esc(p.opts?p.opts[p.a]:ansText(p))+'</b>. This one will come back later.</div>';}
+  probs();}
+function ansText(p){var a=+p.a.toFixed(2);return p.u==='usd'?usd(Math.round(a*100)):p.u==='c'?a+'¢':p.u==='cw'?a+' cw':p.u==='w'?a+' w':p.u==='h'?a+(a===1?' hour':' hours'):String(a);}
+
+/* read aloud: device voice for generated text (gigs and problems change every time, so they can't be pre-recorded) */
+var VOICE=null;
+function bestVoice(){try{var vs=speechSynthesis.getVoices()||[],bad=/(Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Deranged|Good News|Hysterical|Jester|Organ|Superstar|Trinoids|Whisper|Wobble|Zarvox|Fred|Junior|Ralph|Kathy|Eddy|Flo|Grandma|Grandpa|Reed|Rocko|Sandy|Shelley|Princess|Bruce|Agnes|Vicki|Victoria)/i,
+  sc=function(v){var id=v.name+' '+v.voiceURI;return (/premium/i.test(id)?100:/enhanced/i.test(id)?60:0)+(/(Ava|Zoe|Samantha|Allison|Evan|Nathan|Tom|Susan|Joelle|Nicky|Noelle|Serena|Karen|Daniel|Moira|Tessa|Fiona|Aaron)/.test(v.name)?40:0)+(/^en[-_]US/i.test(v.lang)?20:0);};
+  return vs.filter(function(v){return /^en/i.test(v.lang)&&!bad.test(v.name);}).sort(function(a,b){return sc(b)-sc(a);})[0]||null;}catch(e){return null;}}
+function say(t){try{if(!('speechSynthesis' in window))return;speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(String(t).replace(/(\d)\s?cw\b/g,'$1 centiworkles').replace(/(\d)\s?w\b/g,'$1 workles').replace(/(\d)\s?mw\b/g,'$1 milliworkles').replace(/ × /g,' times ').replace(/ − /g,' minus ').replace(/ ÷ /g,' divided by '));VOICE=VOICE||bestVoice();if(VOICE)u.voice=VOICE;u.lang='en-US';u.rate=.92;speechSynthesis.speak(u);}catch(e){}}
+
+function volPack(){var v=readNum(),n=vrun.n;if(v!=null&&same(v,n/6)){vrun.read=1;vrun.fb='';snd.ok();}else{vrun.tries=(vrun.tries||0)+1;snd.no();vrun.fb='<div class="why try">'+(vrun.tries<2?'Not quite. How many 6s make '+n+'? Try 6 × '+(n/6-1)+' and 6 × '+(n/6+1)+' first.':'Here is how: '+n+' ÷ 6 = '+(n/6)+', because 6 × '+(n/6)+' = '+n+'. Type '+(n/6)+' to go on.')+'</div>';}volx();}
+function hwGrown(){var h=hwState(),p=S.params,I=S.inc,miss=Object.keys(h.pf).map(function(f){var s=h.pf[f];return [f,s.miss||0,s.n||0];}).filter(function(r){return r[1]>0;}).sort(function(a,b){return b[1]-a[1]||a[2]-b[2];}).slice(0,6);
+  var x='<div class="card play"><h3>Help Wanted</h3><p class="small"><b>Income by source</b> (since '+new Date(I.since||Date.now()).toLocaleDateString()+')</p>'+incTable()+
+    '<p class="small"><b>Reputation:</b> '+starRow(repStars())+' ('+h.rep+(h.rep===1?' point':' points')+'; a star for every 5. +1 for a careful gig, +'+p.volRep+' for a Volunteer Day.)</p>'+
+    '<p class="small"><b>Volunteer stamps:</b> '+(h.vol.stamps.length?h.vol.stamps.length+'. '+HW.vol.filter(function(v){return h.vol.cnt[v.id];}).map(function(v){return esc(v.t)+' × '+h.vol.cnt[v.id];}).join(', ')+'. Last: '+esc(h.vol.stamps[0].d)+'.':'none yet.')+'</p>'+
+    (h.vol.stamps.some(function(s){return s.m;})?'<p class="small"><b>His last card:</b> “'+esc(h.vol.stamps.filter(function(s){return s.m;})[0].m)+'”</p>':'')+
+    '<p class="small"><b>Word problems he misses most</b></p>'+(miss.length?rcpt(miss.map(function(r){return [famName(r[0]),r[1]+' missed of '+r[2]];})):'<p class="small muted">No misses yet.</p>')+
+    '<p class="small"><b>LVS:</b> '+h.st.sh+' shares, price '+fmtW(h.st.p)+', '+h.st.n+' weekly moves so far, dividends '+fmtW(h.st.divs)+', gains or losses from selling '+(h.st.gain<0?'− ':'')+fmtW(Math.abs(h.st.gain))+'.</p></div>';
+  x+='<div class="card play"><h3>Help Wanted settings</h3><p class="small muted">Amounts in centiworkles (100 cw = 1 w).</p><div class="params">'+
+    [['gigs','Paid gigs a day (1 to 6)',p.gigs],['probCap','Paid word problems a day',p.probCap],['probPay','Pay per word problem (cw)',p.probPay/10],['drift','LVS drift (% a week, can be 0)',p.drift],['swing','LVS biggest weekly move (%)',p.swing],['div','LVS dividend per share (cw)',p.div/10],['divEvery','Weeks between dividends',p.divEvery],['volRep','Reputation points for a Volunteer Day',p.volRep]].map(function(r){return '<label for="h-'+r[0]+'">'+r[1]+'</label><input id="h-'+r[0]+'" type="number" step="any" min="0" value="'+r[2]+'">';}).join('')+
+    '</div><button class="big" data-act="savehw">Save Help Wanted settings</button><button class="big ghost" data-act="hwfresh">Start today’s gigs and problems fresh</button><p class="small muted">Start fresh deals a new gig board and resets today’s paid counts, for a demonstration or a second try. “Skip ahead one period” above also moves the LVS price one week. Gigs are capped per day so they stay a job, not a grind. Stock prices stay between 1 w and 50 w.</p></div>';
+  return x;}
+function hwSaveParams(){var p=S.params,g=function(k,lo,hi,mul){var v=parseFloat(($('#h-'+k)||{}).value);if(!isFinite(v))return;v=Math.max(lo,Math.min(hi,v));p[k]=mul?Math.round(v*mul):v;};
+  g('gigs',1,6,1);g('probCap',0,100,1);g('probPay',0,100,10);g('drift',-5,5);g('swing',1,30,1);g('div',0,100,10);g('divEvery',1,52,1);g('volRep',0,10,1);save();}
+
 /* ---------- views ---------- */
 var app=$('#app'),view={name:'home'};
 function go(name,arg){view={name:name,arg:arg};render();window.scrollTo(0,0);}
@@ -1802,14 +2595,14 @@ var CREED=['Money is a tool. It isn’t good or bad. What matters is how you use
 var ERAS=[['Trade','Long before coins','Things for things, and favors remembered.'],['Coins','About 2,600 years ago','Stamped metal that strangers could trust.'],['Paper','About 1,000 years ago','Light notes that stand for value kept safe.'],['Cards','From the 1950s','No money changes hands. Banks move the numbers.'],['Connected','Today and next','Money is mostly a record in a computer.']];
 
 function render(){
-  var v=view.name; accrue();
-  if(v==='home') home(); else if(v==='mint') mint(); else if(v==='station') station(view.arg); else if(v==='bank') bank(); else if(v==='mission') mission(); else if(v==='grown') grown(); else if(v==='market') market(); else if(v==='works') works(); else if(v==='jars') fourjars(); else if(v==='means') means(); else if(v==='hall') townhall(); else if(v==='budget') budget(); else if(v==='plan') planner(); else if(v==='pp') pickplan(view.arg); else if(v==='stand') stand(); else if(v==='clinic') clinic(); else if(v==='safe') safemoney(); else if(v==='wise') wise(view.arg); else if(v==='store') store(); else if(v==='m2') m2(view.arg); else home();
+  var v=view.name; accrue(); lvsTick();
+  if(v==='home') home(); else if(v==='mint') mint(); else if(v==='station') station(view.arg); else if(v==='bank') bank(); else if(v==='mission') mission(); else if(v==='grown') grown(); else if(v==='market') market(); else if(v==='works') works(); else if(v==='jars') fourjars(); else if(v==='means') means(); else if(v==='hall') townhall(); else if(v==='budget') budget(); else if(v==='plan') planner(); else if(v==='pp') pickplan(view.arg); else if(v==='stand') stand(); else if(v==='clinic') clinic(); else if(v==='safe') safemoney(); else if(v==='wise') wise(view.arg); else if(v==='store') store(); else if(v==='m2') m2(view.arg); else if(v==='hw') hwhub(); else if(v==='gigs') gigs(); else if(v==='gig') gig(); else if(v==='vol') vol(); else if(v==='volx') volx(); else if(v==='lvs') lvs(); else if(v==='probs') probs(); else home();
 }
 function home(){
   var h=bar('Money Lab','Las Veritas')+guide('hattie','<p>'+esc(CREED[(S.seen.creed=(S.seen.creed||0)+1)%CREED.length])+'</p>');
   h+='<div class="card town"><div id="scene">'+SCENE.svg+'</div><div class="ctl"><input type="range" id="dial" min="0" max="400" value="'+S.era+'" aria-label="Turn the time dial"><div class="eras">'+ERAS.map(function(e,i){return '<button data-era="'+i+'">'+e[0]+'</button>';}).join('')+'</div><p class="small"><b id="ewhen"></b> <span id="eline" class="muted"></span></p></div></div>';
     var hs=standState();h+='<button class="feature" data-go="stand">'+standArt(hs,standWx(hs.day))+'<span class="cap"><b>Felix’s Smoothie Stand</b><span>Your own business in the plaza. Pick the menu, set the prices, grow it. '+(hs.last===standToday()?'Closed until tomorrow. Plan and practice any time.':'Open for business today.')+(hs.day?' '+hs.day+(hs.day===1?' day':' days')+' so far.':'')+'</span></span></button>';
-    h+='<div class="tiles"><button class="tile open z-cu" data-go="mint"><b>The Mint</b><span>The money we have. '+zoneDone('mint')+' of '+MINT.length*3+' rungs done.</span></button>'+
+    var hh=hwDay();h+='<div class="tiles"><button class="tile open z-cu" data-go="hw"><b>Help Wanted</b><span>Gigs for neighbors, Volunteer Day, a stock and business problems. '+Math.max(0,gigCap()-hh.gp)+' of '+gigCap()+' gigs left today.'+(hh.vol.wk===weekKey()?'':' Volunteer Day is open.')+'</span></button><button class="tile open z-cu" data-go="mint"><b>The Mint</b><span>The money we have. '+zoneDone('mint')+' of '+MINT.length*3+' rungs done.</span></button>'+
      '<button class="tile open z-au" data-go="market"><b>The Market</b><span>What we buy. '+zoneDone('market')+' of '+MSTATIONS.length*3+' rungs done.</span></button>'+
      '<button class="tile open z-vg" data-go="works"><b>The Works</b><span>Getting paid. '+zoneDone('works')+' of '+WSTATIONS.length*3+' rungs done.</span></button>'+
      '<button class="tile open" data-go="jars"><b>The Four Jars</b><span>Spend, save, give, grow. '+zoneDone('jars')+' of '+JSTATIONS.length*3+' rungs done.</span></button>'+
@@ -1931,7 +2724,8 @@ function missionTotal(){var t=0,parts=[],c={};COINS4.forEach(function(k){var e=$
 function grown(){var p=S.params;
   var h=bar('Grown-ups','Settings and notes','home');
   h+='<div class="card play"><h3>Parameters</h3><p class="small muted">Amounts are in centiworkles (100 cw = 1 w).</p><div class="params"><label for="p-wage">Pay per rung (cw)</label><input id="p-wage" type="number" min="0" max="1000" value="'+p.wage/10+'"><label for="p-bonus">Bonus for a finished station (cw)</label><input id="p-bonus" type="number" min="0" max="5000" value="'+p.bonus/10+'"><label for="p-mission">Pay for a paper mission (cw)</label><input id="p-mission" type="number" min="0" max="20000" value="'+p.mission/10+'"><label for="p-rate">Interest rate (% per period)</label><input id="p-rate" type="number" min="0" max="50" value="'+p.rate+'"><label for="p-days">Interest period (days)</label><input id="p-days" type="number" min="1" max="365" value="'+p.days+'"><label for="p-tax">Sales tax at Samir’s store (%)</label><input id="p-tax" type="number" min="0" max="25" value="'+p.tax+'"></div><button class="big" data-act="saveparams">Save parameters</button><button class="big ghost" data-act="skipweek">Skip ahead one period</button><p class="small muted">Skip ahead pays one period of interest now, for showing how it works.</p></div>';
-  h+='<div class="card play"><h3>About this app</h3><ul class="plain"><li>Batch 1: The Mint (8 stations, 3 rungs each, and a paper mission), the wallet and the bank.</li><li>Batch 2: The Market (8 stations, 3 rungs each, and two paper missions) and Samir’s Store, where workles can be spent. Store sales tax goes to the Town Fund.</li><li>Tax practice uses 7¢ on the dollar because it is easy to work with. Ohio’s state rate is 5.75%, and each county adds its own, so the rate on your receipt will differ.</li><li>Prices and candy-bar shares in the Market are made up for practice.</li><li>Batch 3: The Works (8 stations, 3 rungs each, and two paper missions). Wages, salaries and pay stubs are made up for practice. The pay stub shows one “taxes taken out” line. Real stubs list several.</li><li>Batch 4: The Four Jars (7 stations, 3 rungs each, two paper missions) and What Money Means. Interest rates, share prices and the saver-and-investor race are made up for practice. Nothing here is investment advice.</li><li>Batch 5: Town Hall (5 stations, 3 rungs each, two paper missions) and Budget the Town. Taxes are described by what they pay for and what they cost. The app takes no side on how high taxes should be, and Budget the Town has no right answer. Pay stubs and tax amounts are made up for practice, except the Social Security and Medicare rates.</li><li>Town Hall also teaches that taxes are required by law, so the people who spend them owe an open account: public records, audits, open meetings and elections (Watch the Money).</li><li>Batch 6: The Planner (3 stations, Party Planner, Grocery Trip, a paper mission) and Felix’s Stand. Nothing at the stand is random: the weather and the customer chart are posted and always right, so every result comes from his own choices. Stand profit is real workles. He splits it across Spend (wallet), Save (the Bank), Give (the Town Fund) and Grow (stand upgrades).</li><li>Batch 8: Safe Money with Officer Marcus (4 stations, two paper missions), a Wise or Unwise deck in every zone (36 cards: each names a choice, what it costs or gains, and a way back), and Felix’s Smoothie Stand, which replaces the lemonade stand. The stand has six plant-based recipes, a menu he chooses, a price and a batch size for each smoothie, a helper he can hire for a wage, six upgrades and a recipe book for inventing his own. Nothing at the stand is random. Recipe costs and customer numbers are made up. Peanut butter is in one recipe, and its name says so.</li><li>Batch 7: The Clinic (5 stations, 3 rungs each, two paper missions). Clinic prices, bills and insurance amounts are made up for practice. The app describes how care is paid for and takes no side on how a country should pay for it. It gives no medical advice, and it leaves all medicines to grown-ups.</li><li>What Money Means has no right answers and nothing is scored. Your child’s picks are saved on this device only.</li><li>Progress and workles are saved on this device only.</li><li>The savings rate is deliberately far higher than a real bank’s so a child can see compounding within weeks.</li><li>No real money is ever involved. Nothing is sold and no reward depends on chance.</li><li>Many stores round cash totals to the nearest nickel now that pennies are not made. It is a common practice, not a single national rule, so your store may differ.</li></ul></div>';
+  h+=hwGrown();
+  h+='<div class="card play"><h3>About this app</h3><p class="small muted">'+esc((window.APP_VERSION||{}).version||'')+' · '+esc((window.APP_VERSION||{}).date||'')+'</p><ul class="plain"><li>Batch 1: The Mint (8 stations, 3 rungs each, and a paper mission), the wallet and the bank.</li><li>Batch 2: The Market (8 stations, 3 rungs each, and two paper missions) and Samir’s Store, where workles can be spent. Store sales tax goes to the Town Fund.</li><li>Tax practice uses 7¢ on the dollar because it is easy to work with. Ohio’s state rate is 5.75%, and each county adds its own, so the rate on your receipt will differ.</li><li>Prices and candy-bar shares in the Market are made up for practice.</li><li>Batch 3: The Works (8 stations, 3 rungs each, and two paper missions). Wages, salaries and pay stubs are made up for practice. The pay stub shows one “taxes taken out” line. Real stubs list several.</li><li>Batch 4: The Four Jars (7 stations, 3 rungs each, two paper missions) and What Money Means. Interest rates, share prices and the saver-and-investor race are made up for practice. Nothing here is investment advice.</li><li>Batch 5: Town Hall (5 stations, 3 rungs each, two paper missions) and Budget the Town. Taxes are described by what they pay for and what they cost. The app takes no side on how high taxes should be, and Budget the Town has no right answer. Pay stubs and tax amounts are made up for practice, except the Social Security and Medicare rates.</li><li>Town Hall also teaches that taxes are required by law, so the people who spend them owe an open account: public records, audits, open meetings and elections (Watch the Money).</li><li>Batch 6: The Planner (3 stations, Party Planner, Grocery Trip, a paper mission) and Felix’s Stand. Nothing at the stand is random: the weather and the customer chart are posted and always right, so every result comes from his own choices. Stand profit is real workles. He splits it across Spend (wallet), Save (the Bank), Give (the Town Fund) and Grow (stand upgrades).</li><li>Batch 8: Safe Money with Officer Marcus (4 stations, two paper missions), a Wise or Unwise deck in every zone (36 cards: each names a choice, what it costs or gains, and a way back), and Felix’s Smoothie Stand, which replaces the lemonade stand. The stand has six plant-based recipes, a menu he chooses, a price and a batch size for each smoothie, a helper he can hire for a wage, six upgrades and a recipe book for inventing his own. Nothing at the stand is random. Recipe costs and customer numbers are made up. Peanut butter is in one recipe, and its name says so.</li><li>Batch 7: The Clinic (5 stations, 3 rungs each, two paper missions). Clinic prices, bills and insurance amounts are made up for practice. The app describes how care is paid for and takes no side on how a country should pay for it. It gives no medical advice, and it leaves all medicines to grown-ups.</li><li>What Money Means has no right answers and nothing is scored. Your child’s picks are saved on this device only.</li><li>Progress and workles are saved on this device only.</li><li>The savings rate is deliberately far higher than a real bank’s so a child can see compounding within weeks.</li><li>No real money is ever involved. Nothing is sold and no reward depends on chance.</li><li>Many stores round cash totals to the nearest nickel now that pennies are not made. It is a common practice, not a single national rule, so your store may differ.</li><li>Version 2: Help Wanted, with Jo. Gigs for neighbors (three paid a day, each one a 2 to 3 step math job: estimate, quote, get paid), a reputation of 1 to 5 stars, a weekly Volunteer Day with no pay (a stamp, a change on Main Street and a thank-you), one practice stock (Las Veritas Smoothie Co., LVS) whose price moves once per interest period with a headline and pays a small dividend, and Business Problems at three levels (17 kinds at each level, missed ones come back later). Gig rates, the stock and the headlines are made up. Income by source is counted from the day version 2 first opened.</li></ul></div>';
   h+='<div class="card play"><h3>Sources</h3><ul class="plain"><li>Coin sizes, weights, edges and metals: United States Mint, Coin Specifications.</li><li>Bill security features and paper: U.S. Currency Education Program (uscurrency.gov).</li><li>Cash rounding guidance: U.S. Treasury, penny production FAQs.</li><li>Last circulating penny (November 12, 2025) and rounding: Federal Reserve Bank of St. Louis, Page One Economics, May 2026.</li><li>2026 coin designs: United States Mint, Semiquincentennial Circulating Coin Program.</li><li>What Ohio taxes (food to take home, soft drinks, eating in): Ohio Department of Taxation, Information Release ST 2004-01.</li><li>Ohio sales tax rate: Ohio Department of Taxation.</li><li>What Money Means uses the five headings from the exercise “What Does Money Mean to You?” in The Gottman Institute’s “The Meaning of Money in Marriage” (Love, Security, Significance, Personal Development, Contribution). The card wording is our own, and their graphic is not used.</li><li>Ohio public records and open meetings: Ohio Revised Code 149.43 and 121.22 (Ohio Sunshine Laws). Audits of local governments: Ohio Auditor of State.</li><li>Scams, gift cards and phishing: Federal Trade Commission consumer advice. Family code words: FBI. Suspected counterfeit notes: Federal Reserve and U.S. Currency Education Program.</li><li>Doctor and nurse training: U.S. Bureau of Labor Statistics, Occupational Outlook Handbook. Emergency care regardless of ability to pay: the federal Emergency Medical Treatment and Labor Act. Medicare and Medicaid: Medicare.gov and Medicaid.gov. Generic medicines: U.S. Food and Drug Administration.</li><li>Social Security (6.2%) and Medicare (1.45%) payroll tax rates: Social Security Administration and IRS.</li><li>Ohio fuel tax, school funding and levies: Ohio Department of Transportation, Ohio Department of Education and Workforce, Ohio Department of Taxation.</li><li>Deposit insurance ($250,000 per depositor, per insured bank): Federal Deposit Insurance Corporation.</li><li>First UPC scan (Troy, Ohio, June 26, 1974): Smithsonian National Museum of American History.</li><li>Cocoa growing countries: International Cocoa Organization.</li></ul><p class="small muted">Facts checked November 2026. Tax rules and rates change, so recheck them each year.</p></div>';
   h+='<div class="card play"><h3>Felix’s Smoothie Stand</h3><p class="small muted">The stand opens for one real business day each real day, so workles can’t be farmed. Practice days are unlimited and move no money. Every recipe is plant based. Use this to let it open again today, for a demonstration or a second try.</p><p class="small muted">If the app inspires a real stand: in Ohio, a stand run by children under 12 at their own home needs no food licence (ORC 3717.42). Away from home, city or township rules may apply, and sweetened drinks are technically taxable. Check locally, and stay with your child.</p><button class="big" data-act="standagain">Let the stand open again today</button></div>';
   h+='<div class="card play"><h3>Start over</h3><p class="small muted">Erases all progress, workles and the mission photo on this device.</p><button class="big hold" id="reset" style="background:var(--warn)"><i></i><span>Hold for 3 seconds to reset</span></button></div>';
@@ -1942,7 +2736,10 @@ function grown(){var p=S.params;
 }
 
 /* ---------- events ---------- */
-document.addEventListener('click',function(e){var b=e.target.closest('button,[data-go]');if(!b||b.closest('.over'))return;var d=b.dataset;
+document.addEventListener('submit',function(e){var f=e.target;if(!f.dataset||f.dataset.form!=='ans')return;e.preventDefault();
+  if(view.name==='gig'&&grun)gigCheck();else if(view.name==='probs'&&prun){var v=readNum();if(v==null){prun.fb='<div class="why try">Type a number, then tap Check.</div>';probs();}else probAnswer(v);}else if(view.name==='volx'&&vrun)volPack();});
+document.addEventListener('click',function(e){var lw=e.target.closest&&e.target.closest('[data-lw]');if(lw){var tip=$('#lvstip');if(tip)tip.innerHTML=lvsNote(hwState().st,+lw.getAttribute('data-lw'));return;}
+  var b=e.target.closest('button,[data-go]');if(!b||b.closest('.over'))return;var d=b.dataset;
   if(d.go){go(d.go);return;}
   if(d.station){view.rung=null;go('station',d.station);return;}
   if(d.m2){go('m2',d.m2);return;}
@@ -1957,6 +2754,14 @@ document.addEventListener('click',function(e){var b=e.target.closest('button,[da
   if(d.shelp){var s7=standState();s7.helper=!s7.helper;var cp=standCap(s7.up,s7.helper);for(var mi=s7.menu.length-1;mi>=0&&standCups(s7)>cp;mi--){s7.menu[mi].cups=Math.max(0,s7.menu[mi].cups-(standCups(s7)-cp));}save();snd.tap();stand();return;}
   if(d.cing){var s8=standState(),dr=s8.draft||(s8.draft={ing:[]}),ci=dr.ing.indexOf(d.cing);if(ci>=0)dr.ing.splice(ci,1);else if(dr.ing.length<4&&ING[d.cing])dr.ing.push(d.cing);save();snd.tap();stand();return;}
   if(d.wise){wrun=null;go('wise',d.wise);return;}
+  if(d.gig!=null){gigStart(+d.gig);return;}
+  if(d.gq!=null){gigPick(+d.gq);return;}
+  if(d.pa!=null){probAnswer(+d.pa);return;}
+  if(d.plv){hwState().plv=d.plv;prun=null;save();snd.tap();probs();return;}
+  if(d.vol){volStart(d.vol);return;}
+  if(d.vp!=null){var vq=d.vp.split(':');vrun.pick[+vq[0]]=+vq[1];snd.tap();volx();return;}
+  if(d.vb!=null){vrun.book=+d.vb;snd.tap();volx();return;}
+  if(d.vt!=null){vrun.to=+d.vt;snd.tap();volx();return;}
   if(d.wans!=null){if(wrun&&wrun.ans==null){wrun.ans=+d.wans;if(wrun.ans===WISE[wrun.z][wrun.i].w)snd.ok();else snd.tap();wise(wrun.z);}return;}
   if(d.sc!=null){var q2=d.sc.split(':'),s2=standState(),m2c=s2.menu[+q2[0]];if(m2c){var room=standCap(s2.up,s2.helper)-standCups(s2);m2c.cups=Math.max(0,m2c.cups+Math.min(+q2[1],room));save();snd.tap();stand();}return;}
   if(d.sj){var sp2=standState().pend;if(sp2){var rem=sp2.profit-sp2.save-sp2.give-sp2.grow;if(+d.d>0)sp2[d.sj]+=Math.min(STAND.step,rem);else sp2[d.sj]-=Math.min(STAND.step,sp2[d.sj]);save();snd.tap();stand();}return;}
@@ -1989,29 +2794,38 @@ document.addEventListener('click',function(e){var b=e.target.closest('button,[da
     case 'standpractice':var pr=standOpen(true);if(pr){overlay('hattie','thinking','<h2>Practice day</h2><p class="small muted">Nothing here is real. No workles moved.</p>'+standReport(pr),[['Back to the stand',function(){}]]);}break;
     case 'custsave':var cs=standState(),nm=(($('#cname')||{}).value||'').replace(/\s+/g,' ').trim().slice(0,22)||'Felix’s Special';if(cs.up.book&&cs.draft&&cs.draft.ing.length>=2&&(cs.draft.ing.indexOf('coco')>=0||cs.draft.ing.indexOf('oat')>=0)){cs.custom={name:nm,ing:cs.draft.ing.slice()};save();snd.pay();stand();}break;
     case 'wnext':if(wrun&&wrun.ans!=null){var wz=wrun.z;if(wrun.i+1<WISE[wz].length){wrun.i++;wrun.ans=null;wise(wz);}else{var firstW=!S.wise[wz];if(firstW){S.wise[wz]=1;S.cash+=S.params.bonus;}save();wrun=null;overlay('hattie','happy','<h2>Deck done</h2><p>Every one of those people can still choose differently tomorrow. So can you, always.</p>'+(firstW?'<p>Here is <b>'+fmtW(S.params.bonus)+'</b> and a star.</p>':''),[[ZONES[wz].back,function(){go(wz);}]]);if(firstW)snd.pay();}}break;
+    case 'pnext':prun=null;probs();window.scrollTo(0,0);break;
+    case 'say':say(d.say||'');break;
+    case 'lvsbuy':lvsTrade(true);break;
+    case 'lvssell':lvsTrade(false);break;
+    case 'voldone':volDone();break;
+    case 'savehw':hwSaveParams();b.textContent='Saved';break;
+    case 'hwfresh':hwState().day='';hwDay();b.textContent='Fresh for today';break;
     case 'standsplit':standSplit();snd.pay();go('stand');break;
     case 'standagain':standState().last='';save();b.textContent='The stand can open again today.';break;
     case 'saveparams':['wage','bonus','mission'].forEach(function(k){var v=Math.max(0,parseFloat($('#p-'+k).value)||0);S.params[k]=Math.round(v*10);});S.params.rate=Math.max(0,Math.min(50,parseFloat($('#p-rate').value)||0));S.params.days=Math.max(1,Math.min(365,parseInt($('#p-days').value,10)||7));S.params.tax=Math.max(0,Math.min(25,parseFloat($('#p-tax').value)||0));save();b.textContent='Saved';break;
-    case 'skipweek':S.lastInt=(S.lastInt||Date.now())-S.params.days*864e5;save();accrue();b.textContent='Paid. Savings: '+fmtW(S.bank);break;
+    case 'skipweek':S.lastInt=(S.lastInt||Date.now())-S.params.days*864e5;var stk=hwState().st;if(stk.t)stk.t-=S.params.days*864e5;save();accrue();lvsTick();b.textContent='Paid. Savings: '+fmtW(S.bank);break;
   }
 });
 document.addEventListener('input',function(e){var t=e.target;
   if(t.id==='dial'){setEra();}
   else if(t.id&&t.id.indexOf('mc-')===0){missionTotal();}
   else if(t.id&&t.id.indexOf('m2-')===0){m2calc();}
+  else if(t.id==='vmsg'&&vrun){vrun.msg=t.value;}
 });
 document.addEventListener('change',function(e){var t=e.target;
   if(t.id==='dial') save();
+  if(t.id==='vphoto'&&t.files&&t.files[0]){var vf=new FileReader();vf.onload=function(){var im=new Image();im.onload=function(){var sc=Math.min(1,480/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);c.getContext('2d').drawImage(im,0,0,c.width,c.height);try{hwState().vol.ph[t.dataset.v]=c.toDataURL('image/jpeg',.7);save();}catch(err){}volx();};im.src=vf.result;};vf.readAsDataURL(t.files[0]);}
   if(t.id==='mphoto'&&t.files&&t.files[0]){var fr=new FileReader();fr.onload=function(){var im=new Image();im.onload=function(){var s=Math.min(1,480/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);var mid=t.dataset.m;try{(mid?(S.m2[mid]||(S.m2[mid]={})):S.mission).photo=c.toDataURL('image/jpeg',.7);save();}catch(err){}if(mid)m2(mid);else mission();};im.src=fr.result;};fr.readAsDataURL(t.files[0]);}
 });
-window.__ml={S:function(){return S;},run:function(){return run;},fmtW:fmtW,fmtUS:fmtUS,gens:{coins:genCoinQuiz,count:genCount,make:genMake,change:genChange,penny:genPenny,bills:genBillQuiz,workle:genWorkle,scam:genScam,secret:genSecret,lost:genLost,check:genCheck,care:genCare,train:genTrain,pool:genPool,bill:genBill,well:genWell,inout:genInOut,spendplan:genSpendPlan,oops:genOops,watch:genWatch,road:genRoad,gov:genGov,kinds:genKinds,stub2:genStub2,vote:genVote,jars:genJars,goal:genGoal,pick:genPick,bankb:genBank,seed:genSeed,slice:genSlice,race:genRace,jobs:genJobs,boss:genBoss,time:genTime,hourly:genHourly,payday:genPayday,stand:genStand,why:genWhy,order:genOrder,goods:genGoods,needs:genNeeds,tag:genTag,cart:genCart,tax:genTax,better:genBetter,chain:genChain,tricks:genTricks},m2say:m2say,SHOP:SHOP,WISE:WISE,stand:{K:STAND,REC:REC,ING:ING,recCost:recCost,rec:standRec,slots:standSlots,valid:standValid,cups:standCups,day:standDay,cap:standCap,demand:standDemand,wx:standWx,open:standOpen,split:standSplit,state:standState},plans:{P:PLANS,total:ppTotal,say:ppSay},town:{TAXLV:TAXLV,SERV:SERV,LVC:LVC,cost:townCost,say:budgetSay},lists:{PUB:PUB,PRIV:PRIV,GOVJOBS:GOVJOBS,GOVS:GOVS,TAXS:TAXS,TAXK:TAXK,JARITEMS:JARITEMS,JARS:JARS,JOBS:JOBS,JOBGS:JOBGS,GOODS:GOODS,SERVICES:SERVICES,WGOOD:WGOOD,WSERV:WSERV},shopTax:shopTax,minPieces:minPieces,US:US,WK:WK,accrue:accrue,POOL:POOL};
+window.__ml={S:function(){return S;},run:function(){return run;},fmtW:fmtW,fmtUS:fmtUS,gens:{coins:genCoinQuiz,count:genCount,make:genMake,change:genChange,penny:genPenny,bills:genBillQuiz,workle:genWorkle,scam:genScam,secret:genSecret,lost:genLost,check:genCheck,care:genCare,train:genTrain,pool:genPool,bill:genBill,well:genWell,inout:genInOut,spendplan:genSpendPlan,oops:genOops,watch:genWatch,road:genRoad,gov:genGov,kinds:genKinds,stub2:genStub2,vote:genVote,jars:genJars,goal:genGoal,pick:genPick,bankb:genBank,seed:genSeed,slice:genSlice,race:genRace,jobs:genJobs,boss:genBoss,time:genTime,hourly:genHourly,payday:genPayday,stand:genStand,why:genWhy,order:genOrder,goods:genGoods,needs:genNeeds,tag:genTag,cart:genCart,tax:genTax,better:genBetter,chain:genChain,tricks:genTricks},m2say:m2say,SHOP:SHOP,WISE:WISE,stand:{K:STAND,REC:REC,ING:ING,recCost:recCost,rec:standRec,slots:standSlots,valid:standValid,cups:standCups,day:standDay,cap:standCap,demand:standDemand,wx:standWx,open:standOpen,split:standSplit,state:standState},plans:{P:PLANS,total:ppTotal,say:ppSay},town:{TAXLV:TAXLV,SERV:SERV,LVC:LVC,cost:townCost,say:budgetSay},lists:{PUB:PUB,PRIV:PRIV,GOVJOBS:GOVJOBS,GOVS:GOVS,TAXS:TAXS,TAXK:TAXK,JARITEMS:JARITEMS,JARS:JARS,JOBS:JOBS,JOBGS:JOBGS,GOODS:GOODS,SERVICES:SERVICES,WGOOD:WGOOD,WSERV:WSERV},shopTax:shopTax,minPieces:minPieces,US:US,WK:WK,accrue:accrue,POOL:POOL,hw:{PROBS:PROBS,HW:HW,state:hwState,day:hwDay,make:gigMake,fair:gigFairQ,opts:gigQuoteOpts,quote:gigQuoteSay,settle:gigSettleQ,net:gigNet,tick:lvsTick,stars:repStars,week:weekKey,inc:function(){return S.inc;},prun:function(){return prun;},grun:function(){return grun;}}};
 render();
 })();
 
 </script>
 <!-- app-version: start -->
 <!-- Kept in step with BATON.md. To change it, change BATON.md and run tools/sync_versions.py. -->
-<script>window.APP_VERSION={"app": "Money Lab", "version": "v1", "date": "2026-11-26"};</script>
+<script>window.APP_VERSION={"app": "Money Lab", "code": "WGT-112", "version": "v2", "date": "2026-12-13"};</script>
 <!-- app-version: end -->
 </body>
 </html>

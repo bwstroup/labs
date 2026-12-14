@@ -1,6 +1,5 @@
-# Vehicle Lot: changelog
+# Vehicle Lot address: changelog
 
 Newest first. One line per change: date, who (Code or Chat), what changed.
 
-- 2026-12-02 · Code · Version stamp added (v1, from BATON.md). No change to what the kids see.
-- 2026-11-21 · Code · Add Everett's Vehicle Lot, first batch (Wash, Park, Shop, Jar)
+- 2026-12-12 · Code · v2: this folder is now only a page that forwards to The Lot in Vroom Garage, so home-screen icons keep working. The old app and its history are in archive/vehicle-lot/.

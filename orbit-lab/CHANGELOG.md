@@ -2,6 +2,7 @@
 
 Newest first. One line per change: date, who (Code or Chat), what changed.
 
+- 2026-12-12 · Code · Orbit Lab: new Fuel Gauge zone, the first view built from the concept library: read a fuel graph for the rate (MA.CHG.01) and work out the total burned (MA.CHG.02), with practice numbers and mix-up hints from the library at Felix's level. Code WGT-109.
 - 2026-12-02 · Code · Version stamp added (v12, from BATON.md). No change to what the kids see.
 - 2026-11-20 · Code · Orbit Lab batch 12: Fact Trainer, mental math rework and animations
 - 2026-11-20 · Code · Orbit Lab batch 11: four new Space Science zones

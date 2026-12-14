@@ -1,0 +1,9 @@
+{
+  "id": "felix",
+  "name": "Felix",
+  "updated": "2026-12-12",
+  "levels": {"MA": 2},
+  "interests": ["space", "machines", "building", "puzzles"],
+  "access": {"touchOnly": false, "reads": true},
+  "notes": "Levels not listed are not set yet. Nothing private goes in this file: the repository is public."
+}

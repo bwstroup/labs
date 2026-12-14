@@ -1,0 +1,15 @@
+{
+  "code": "WGT-121",
+  "name": "History Lab",
+  "world": "History Lab",
+  "learners": [
+    "felix"
+  ],
+  "domains": [
+    "HC"
+  ],
+  "engine": null,
+  "status": "Active",
+  "mergedInto": null,
+  "concepts": []
+}

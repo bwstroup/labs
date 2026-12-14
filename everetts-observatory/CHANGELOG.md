@@ -1,7 +1,5 @@
-# Observatory: changelog
+# Observatory address: changelog
 
 Newest first. One line per change: date, who (Code or Chat), what changed.
 
-- 2026-12-02 · Code · Version stamp added (v1, from BATON.md). No change to what the kids see.
-- 2026-11-01 · Code · Everett's Observatory: 48 objects, Star Pictures (14 constellations), new Line Them Up and Draw It modes, bigger celebrations
-- 2026-11-01 · Code · Add Everett's Observatory (space app for Everett)
+- 2026-12-12 · Code · v2: this folder is now only a page that forwards to Letter Lookout's Sky wing, so home-screen icons keep working. The old app and its history are in archive/everetts-observatory/.

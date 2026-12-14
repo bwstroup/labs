@@ -29,7 +29,7 @@ Open it at https://bwstroup.github.io/labs/build-lab/
 
 # Orbit Lab
 
-Space-station math and science: Flashcard Run, Pattern Nebula, the Fuel Depot (big addition), Number Ops (visual multiplication and division), the Shape Forge (shapes, area, volume), the Pi Vault, Shortcut Station (a spaced-review Fact Trainer, 14 mental math tricks, Estimate First and Head or Paper?), the Observatory (constellations, star plotting, cone slicing), the Solar System Tour (planet files, line-ups, weigh-ins, scale walk, sidewalk paper mission), Rockets and Orbits (Newton's cannon), Seasons and Eclipses (a year of daylight, Moon phases), Stars and Galaxies (star maker) and Mission Control (Mars rover planning), with the Orbit Lab crew, station ranks and level-up prompts.
+Space-station math and science: Flashcard Run, Pattern Nebula, the Fuel Depot (big addition), the Fuel Gauge (rate and total from a graph, the first zone built from the shared concept library), Number Ops (visual multiplication and division), the Shape Forge (shapes, area, volume), the Pi Vault, Shortcut Station (a spaced-review Fact Trainer, 14 mental math tricks, Estimate First and Head or Paper?), the Observatory (constellations, star plotting, cone slicing), the Solar System Tour (planet files, line-ups, weigh-ins, scale walk, sidewalk paper mission), Rockets and Orbits (Newton's cannon), Seasons and Eclipses (a year of daylight, Moon phases), Stars and Galaxies (star maker) and Mission Control (Mars rover planning), with the Orbit Lab crew, station ranks and level-up prompts.
 
 Open it at https://bwstroup.github.io/labs/orbit-lab/
 
@@ -41,21 +41,25 @@ Open it at https://bwstroup.github.io/labs/logic-lab/
 
 # Vroom Garage
 
-57 realistic 3D vehicles, each with its own number, plus number games, Fire Rescue missions and a Letters worksite with a Letter Book.
+Realistic 3D vehicles, each with its own number, with spoken instructions on every game: Garage, Match, Park It, How Many?, In Order, Rescue (Who Do We Call? and Fire Rescue) and Puzzle. The Lot (from Vehicle Lot, December 2026): wash or fill up vehicles to earn coins, then buy vehicles for his own lot. Where Is It?: bigger, smaller, above, below, left and right, said aloud; missed words come back on later days. Vehicle Lot's old address forwards to The Lot; the original is in archive/vehicle-lot/.
 
 Open it at https://bwstroup.github.io/labs/vroom-garage/
 
-# Everett's Alphabet Zoo
+# Everett's Letter Lookout
 
-Everett's letters app with Keeper Lucy, a human zookeeper. Real animal photos for every letter A to Z (Alligator to Zebra) and a recorded Kokoro voice (Heart) that says each letter's name and sound: "B. B says buh. B is for bear!" Six games: Letter Book (26 stickers), First Letter, Find It, Trace It, Name Builder and Count, each with three levels. Photo credits and a press-and-hold reset are under Grown-ups.
+Everett's letters app (called Alphabet Zoo until December 12, 2026; the folder keeps that name so home-screen icons still work), with Keeper Lucy, a human zookeeper, and a recorded Kokoro voice (Heart) that says each letter's name and sound: "B. B says buh. B is for bear!" Two wings, switched on the home screen. Animals: real animal photos for every letter A to Z and five games (Letter Book with 26 stickers, First Letter, Find It, Trace It, Name Builder). Sky (from Everett's Observatory, December 2026): Sky Spotter, The Sun's Family (with a guided trip from the Sun outward), Star Pictures (14 constellations, Match the Stars, Connect the Stars), First Letter, Spell It and a sky Letter Book. Letters Everett misses come back first on later days, and the Grown-ups screen lists them. Photo credits and a press-and-hold reset are under Grown-ups.
 
 Open it at https://bwstroup.github.io/labs/alphabet-zoo/
 
-# Everett's Observatory
+# Everett's Wellness Lab
 
-Everett's space app on Moonberry Hill with Juniper Bear, Pip the Field Mouse and Mo the Moth: 31 realistic space pictures (the Sun's family plus stars, comets, nebulae, galaxies, eclipses and more), with Spot It, First Letter, Spell It, Line Them Up, Count, Draw It and a Letter Book.
+Everett's health center (formerly Move Lab, with Check-Up Clinic folded in). A hallway with six rooms: the gym (his two prescribed PT moves with a daily log and family move night), the doctor (a picture-by-picture visit, Find it body words, and Heartbeat counting with a stethoscope), the dentist (a picture visit and Brush with me, four sides on a timer), How I feel (a check-in with 13 feeling faces, Find the face, Belly breath), the kitchen (Rainbow plate and a Food shelf where he marks foods he tried) and bedtime (a picture routine). Every line is spoken (Kokoro, af_heart). Pictures are Bryan's Image Playground art; striped "Picture coming" boxes mark art still on the way. Content lives in `content.js`; the grown-ups back office (press and hold the gear) has the weekly move log, therapist notes, feelings, brushing and foods tried.
 
-Open it at https://bwstroup.github.io/labs/everetts-observatory/
+Open it at https://bwstroup.github.io/labs/wellness-lab/
+
+# Everett's Observatory (archived)
+
+Folded into Letter Lookout's Sky wing on December 12, 2026. Its old address forwards there. The original app is kept at https://bwstroup.github.io/labs/archive/everetts-observatory/
 
 # Gizmo Lab
 

@@ -1,0 +1,118 @@
+{
+  "code": "MA.CHG.02",
+  "title": "Accumulation",
+  "domain": "MA",
+  "strand": "CHG",
+  "status": "pilot",
+  "updated": "2026-12-12",
+  "idea": "A total builds up from many small changes: keep adding what arrives, and the running total is the accumulation.",
+  "prereqs": [
+    "MA.NUM.01",
+    "MA.CHG.01"
+  ],
+  "leadsTo": [],
+  "modes": [
+    "things arriving one at a time",
+    "a running total said aloud",
+    "repeated addition",
+    "area under a rate graph",
+    "an equation"
+  ],
+  "mixups": [
+    {
+      "id": "recount",
+      "text": "Starts again from one instead of counting on from the total so far.",
+      "hint": "You already know how many. Count on from there."
+    },
+    {
+      "id": "rate-for-total",
+      "text": "Gives the amount for one minute instead of the total for all the minutes.",
+      "hint": "That is one minute. Add the same amount for every minute that passed."
+    },
+    {
+      "id": "off-by-one",
+      "text": "Counts the moments instead of the gaps between them.",
+      "hint": "Count the minutes that went by, from the start to now."
+    }
+  ],
+  "levels": {
+    "0": {
+      "ican": "I can say how many there are now when one more arrives.",
+      "practice": {
+        "bands": [
+          {
+            "label": "One more",
+            "start": [
+              1,
+              4
+            ],
+            "add": 1
+          }
+        ]
+      }
+    },
+    "1": {
+      "ican": "I can add the same amount again and again to find a total."
+    },
+    "2": {
+      "ican": "I can work out the total used after some minutes when the same amount goes each minute.",
+      "practice": {
+        "bands": [
+          {
+            "after": [
+              2,
+              3,
+              4,
+              5
+            ]
+          },
+          {
+            "after": [
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          },
+          {
+            "after": [
+              3,
+              4,
+              5,
+              6
+            ]
+          }
+        ]
+      }
+    },
+    "3": {
+      "ican": "I can find a total from a rate graph as the area under it.",
+      "practice": {
+        "bands": [
+          {
+            "after": [
+              4,
+              6,
+              8
+            ]
+          },
+          {
+            "after": [
+              3,
+              6,
+              9
+            ]
+          }
+        ]
+      }
+    },
+    "4": {
+      "ican": "I can estimate a total from a changing rate by adding up small strips."
+    },
+    "5": {
+      "ican": "I can find the integral as accumulated change and link it to the derivative."
+    }
+  },
+  "credits": []
+}

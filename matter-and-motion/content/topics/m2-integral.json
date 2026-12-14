@@ -3,6 +3,7 @@
  "module": "M2",
  "title": "The integral and the fundamental theorem",
  "level": "L1",
+ "concepts": ["MA.CHG.02"],
  "prereqs": [
   {
    "id": "m2-derivative",

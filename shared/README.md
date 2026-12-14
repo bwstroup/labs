@@ -5,6 +5,8 @@ Parts that more than one app uses, kept once. Apps link to them with `../shared/
 | Folder | What it is | Used by |
 |---|---|---|
 | `engine/` | The study-app engine, by version (`engine/v1/`): shell, card blocks, graph playground and slider models, Pencil pad with label-the-diagram, KaTeX equations, the Lab Design Sheet look. Its own `README.md`, `CHANGELOG.md` and `VERSION`. | Matter and Motion, Code Lab; Life Lab next |
+| `concepts/` | The concept library: one file per concept (`ma/MA.CHG.01.json`), with its idea, an I-can line per level 0 to 5, practice numbers, common mix-ups and credits. `concepts/concepts.js` loads concepts and a learner for an app. The single source of truth for what is taught (SOP-012). | Vroom Garage, Orbit Lab (pilot) |
+| `learners/` | One small file per learner: level per domain, interests, access needs. Public, so nothing private. | The concept loader |
 | `content/index.json` | The address book: every study card's address (`app/module/card`) mapped to its file or an outside link. Built by `tools/build_index.py`. | The engine, for chips between apps |
 | `vendor/` | Third-party code, copied in with its licence, never loaded from a CDN. `vendor/katex/` (MIT). | The engine |
 

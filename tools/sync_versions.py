@@ -3,7 +3,7 @@
 Run from anywhere: python3 tools/sync_versions.py
 
 Each app's index.html gets one stamp block (between the two app-version comments).
-The block sets window.APP_VERSION = {app, version, date}; an app shows it on its own Grown-ups screen once it has been wired in.
+The block sets window.APP_VERSION = {app, code, version, date}; an app shows it on its own Grown-ups screen once it has been wired in.
 The launchers' Grown-ups sheet lists every app's version from the same table.
 Apps on the shared engine also get ?v=... on their local scripts and style sheets (engine files: shared/engine/VERSION;
 the app's own files: its version and date), so phones fetch fresh files after every change.
@@ -20,7 +20,7 @@ BLOCK_RE = re.compile(re.escape(START) + r".*?" + re.escape(END), re.S)
 
 def stamp(path, info):
     text = path.read_text()
-    data = json.dumps(dict(app=info["app"], version=info["version"], date=info["date"]), ensure_ascii=False)
+    data = json.dumps(dict(app=info["app"], code=info["code"], version=info["version"], date=info["date"]), ensure_ascii=False)
     block = (f"{START}\n<!-- Kept in step with BATON.md. To change it, change BATON.md and run tools/sync_versions.py. -->\n"
              f"<script>window.APP_VERSION={data};</script>\n{END}")
     if START in text:
@@ -68,3 +68,4 @@ for folder, info in rows.items():
     print(("stamped " if changed else "already up to date ") + f"{info['app']} {info['version']} {info['date']}")
 
 runpy.run_path(str(ROOT / "launcher" / "build_launchers.py"), run_name="__main__")
+runpy.run_path(str(ROOT / "tools" / "build_register.py"), run_name="__main__")
