@@ -1,0 +1,110 @@
+{
+ "id": "b3-membranes",
+ "module": "B3",
+ "title": "Membranes and transport",
+ "level": "L1",
+ "prereqs": [],
+ "interactive": {
+  "tool": "graph",
+  "model": "membrane-transport",
+  "caption": "Fig. 1 · A patch of membrane, with the outside on the left.",
+  "eqCaption": "Flow through the bare bilayer."
+ },
+ "idea": [
+  "A cell is wrapped in a film of fat two molecules thick, about 5 nm, that small uncharged molecules slip through and ions almost never do.",
+  "Everything else crosses through proteins: channels and carriers let things run downhill, and pumps spend ATP to push them uphill."
+ ],
+ "mechanism": {
+  "text": [
+   "Each phospholipid has a head that likes water and two fatty tails that avoid it. In water they line up tail to tail, heads facing out, and the sheet closes on itself into a bag.",
+   "To cross, a molecule must pass the oily middle. Oxygen does so easily, glucose slowly, and a sodium ion, charged and wrapped in water, about 100 000 times more slowly than glucose."
+  ],
+  "equation": {
+   "tex": "J = P\\,(C_{out} - C_{in})",
+   "caption": "Flow per unit area (J) is the permeability (P) times the difference in concentration. No difference, no net flow."
+  },
+  "after": [
+   "Proteins change the picture. A channel opens a water-filled pore for one kind of ion; a carrier changes shape to pass a molecule such as glucose. Both only go downhill. The sodium-potassium pump spends one ATP to move 3 sodium ions out and 2 potassium ions in, building the gradients the others run down."
+  ]
+ },
+ "try": {
+  "q": "Glucose is 5 mM in the blood and 1 mM inside a muscle cell. Which way does it flow through the bare bilayer, and why does the cell bother with carriers?",
+  "a": [
+   "Inward, from 5 mM toward 1 mM: always down the gradient.",
+   "Through the bare bilayer that is only about 2400 molecules per µm² per second. Carriers move glucose far faster, and the cell can add or remove them to set the rate: insulin sends more carriers to the surface of muscle and fat cells."
+  ]
+ },
+ "mission": {
+  "task": "Label the membrane from memory: drag each label onto its box, then check. Then open the answer figure.",
+  "mode": "label",
+  "figure": {
+   "src": "figures/membrane-blank.svg",
+   "alt": "A cell membrane with a channel and a pump; the label boxes are empty.",
+   "aspect": 1.6216
+  },
+  "labels": [
+   {
+    "text": "outside the cell",
+    "x": 0.167,
+    "y": 0.108
+   },
+   {
+    "text": "phospholipid head",
+    "x": 0.503,
+    "y": 0.108
+   },
+   {
+    "text": "fatty acid tails",
+    "x": 0.847,
+    "y": 0.108
+   },
+   {
+    "text": "cytoplasm",
+    "x": 0.15,
+    "y": 0.905
+   },
+   {
+    "text": "channel protein",
+    "x": 0.408,
+    "y": 0.932
+   },
+   {
+    "text": "pump",
+    "x": 0.9,
+    "y": 0.905
+   }
+  ],
+  "answer": {
+   "src": "figures/membrane.svg",
+   "alt": "The membrane labelled: outside, cytoplasm, phospholipid head, fatty acid tails, channel protein and pump.",
+   "caption": "The answer: the bilayer, a channel and a pump.",
+   "credit": "Hand-built SVG for Life Lab · Code"
+  }
+ },
+ "threads": [
+  {
+   "id": "b1-atp",
+   "label": "ATP: the cell's energy currency"
+  },
+  {
+   "id": "matter-and-motion/P2/p2-entropy",
+   "label": "Entropy counts the ways"
+  },
+  {
+   "id": "b8-kidney-and-nephron",
+   "label": "Kidney and nephron"
+  }
+ ],
+ "reading": [
+  {
+   "cite": "Bruce Alberts and others, Molecular Biology of the Cell, 4th edition (Garland Science, 2002), chapter 10: The Lipid Bilayer.",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK26871/",
+   "note": "Free on the NCBI Bookshelf."
+  },
+  {
+   "cite": "Bruce Alberts and others, Molecular Biology of the Cell, 4th edition (Garland Science, 2002), chapter 11: Principles of Membrane Transport.",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK26815/",
+   "note": "Figure 11-4 has the bare-bilayer permeabilities used in the model, to the nearest power of ten."
+  }
+ ]
+}

@@ -1,0 +1,90 @@
+{
+ "id": "b3-cytoskeleton",
+ "module": "B3",
+ "title": "The cytoskeleton",
+ "level": "L1",
+ "prereqs": [],
+ "interactive": {
+  "tool": "graph",
+  "model": "filaments",
+  "caption": "Fig. 1 · The three filaments of the cytoskeleton, cut across and drawn to one scale. Choose one.",
+  "eqCaption": "How the widths compare."
+ },
+ "idea": [
+  "A cell keeps its shape and moves with a skeleton of protein filaments that it builds and takes apart all the time.",
+  "There are three kinds: thin actin filaments at the edge, rope-like intermediate filaments for strength, and hollow microtubules as tracks."
+ ],
+ "mechanism": {
+  "text": [
+   "Actin filaments, about 7 nm across, form a dense mesh just under the membrane. Growing at the front of a crawling cell, they push it forward; with myosin they contract muscle and pinch a dividing cell in two.",
+   "Intermediate filaments, about 10 nm, are fibrous proteins wound into ropes. They carry nothing; they take strain, which is why skin cells are packed with the keratin kind.",
+   "Microtubules, about 25 nm, are hollow tubes of tubulin, usually 13 strands around. They grow out from the centrosome near the nucleus, carry motor proteins, and form the spindle that separates the chromosomes."
+  ]
+ },
+ "try": {
+  "q": "Which filament would you expect a lot of in a cell that must resist stretching, and which in a cell that crawls?",
+  "a": [
+   "Resisting stretch: intermediate filaments, as in skin and the lining of the gut.",
+   "Crawling: actin, which grows at the leading edge and pushes the membrane out."
+  ]
+ },
+ "mission": {
+  "task": "Label the cytoskeleton from memory: drag each label onto its box, then check.",
+  "mode": "label",
+  "figure": {
+   "src": "figures/cytoskeleton-blank.svg",
+   "alt": "A cell with its filaments drawn in; the label boxes are empty.",
+   "aspect": 1.7
+  },
+  "labels": [
+   {
+    "text": "actin filaments",
+    "x": 0.169,
+    "y": 0.07
+   },
+   {
+    "text": "centrosome",
+    "x": 0.544,
+    "y": 0.055
+   },
+   {
+    "text": "microtubule",
+    "x": 0.882,
+    "y": 0.1
+   },
+   {
+    "text": "nucleus",
+    "x": 0.081,
+    "y": 0.525
+   },
+   {
+    "text": "intermediate filament",
+    "x": 0.294,
+    "y": 0.95
+   }
+  ],
+  "answer": {
+   "src": "figures/cytoskeleton.svg",
+   "alt": "The cytoskeleton labelled: actin filaments, centrosome, microtubule, nucleus and intermediate filament.",
+   "caption": "The answer: actin at the edge, microtubules from the centrosome, intermediate filaments round the nucleus.",
+   "credit": "Hand-built SVG for Life Lab · Code"
+  }
+ },
+ "threads": [
+  {
+   "id": "b3-motors",
+   "label": "Motor proteins"
+  },
+  {
+   "id": "b8-muscle-contraction",
+   "label": "Muscle contraction"
+  }
+ ],
+ "reading": [
+  {
+   "cite": "Bruce Alberts and others, Molecular Biology of the Cell, 4th edition (Garland Science, 2002), chapter 16: The Self-Assembly and Dynamic Structure of Cytoskeletal Filaments.",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK26862/",
+   "note": "The source of the three widths."
+  }
+ ]
+}

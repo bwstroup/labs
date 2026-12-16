@@ -1,0 +1,75 @@
+{
+ "id": "b3-motors",
+ "module": "B3",
+ "title": "Motor proteins",
+ "level": "L1",
+ "prereqs": [
+  {
+   "id": "b3-cytoskeleton",
+   "label": "The cytoskeleton"
+  }
+ ],
+ "interactive": {
+  "tool": "graph",
+  "model": "kinesin",
+  "caption": "Fig. 1 · Kinesin carrying cargo along a microtubule. Each step is 8 nm and costs one ATP. Drag it along, or use the slider.",
+  "eqCaption": "Distance is the number of steps times 8 nm."
+ },
+ "idea": [
+  "Motor proteins are molecular walkers: they turn the energy of ATP into steps along a filament, carrying cargo across the cell.",
+  "Kinesin walks outward along microtubules, 8 nm and one ATP per step; dynein walks back in, and myosin pulls on actin."
+ ],
+ "mechanism": {
+  "text": [
+   "Kinesin has two heads that take turns, like feet: the back head lets go, swings past the front one and binds the next tubulin 8 nm on. Each step uses one ATP. With a light load it takes about 100 steps a second, so it moves about 0.8 µm a second.",
+   "Microtubules have a direction. Their plus ends point out toward the edge of the cell. Most kinesins walk toward the plus end, carrying vesicles outward; dynein walks toward the minus end, bringing them back to the centre.",
+   "Myosin II pulls actin filaments past the thick filaments in muscle, and in the ring that pinches a dividing cell in two."
+  ],
+  "equation": {
+   "tex": "\\begin{gathered}v = 8\\ \\text{nm} \\times 100\\ \\text{s}^{-1}\\\\ = 0.8\\ \\mu\\text{m/s}\\end{gathered}",
+   "caption": "Speed is step length times steps per second."
+  }
+ },
+ "try": {
+  "q": "How many steps and how many ATP does kinesin need to carry a vesicle 10 µm? How long does that take at 100 steps a second?",
+  "a": [
+   "10 µm is 10 000 nm: 10 000 / 8 = 1250 steps and 1250 ATP.",
+   "1250 / 100 = 12.5 seconds."
+  ]
+ },
+ "mission": {
+  "task": "From memory, draw kinesin on a microtubule: mark the plus and minus ends, the two heads, the cargo, the step length and where ATP is used. Then check.",
+  "answer": {
+   "src": "figures/kinesin-answer.svg",
+   "alt": "Kinesin with two heads and cargo on a microtubule, walking toward the plus end, 8 nm and one ATP per step.",
+   "caption": "The answer: hand over hand toward the plus end.",
+   "credit": "Hand-built SVG for Life Lab · Code"
+  }
+ },
+ "threads": [
+  {
+   "id": "b3-diffusion",
+   "label": "Diffusion and cell size"
+  },
+  {
+   "id": "b8-muscle-contraction",
+   "label": "Muscle contraction"
+  },
+  {
+   "id": "b1-atp",
+   "label": "ATP: the cell's energy currency"
+  }
+ ],
+ "reading": [
+  {
+   "cite": "Bruce Alberts and others, Molecular Biology of the Cell, 4th edition (Garland Science, 2002), chapter 16: Molecular Motors.",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK26888/",
+   "note": "Kinesin, dynein and myosin, and which way each walks."
+  },
+  {
+   "cite": "BioNumbers 101857: kinesin step size, 8 nm.",
+   "url": "https://bionumbers.hms.harvard.edu/bionumber.aspx?id=101857",
+   "note": "Speed with a light load is BioNumbers 105241."
+  }
+ ]
+}

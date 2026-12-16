@@ -2,6 +2,7 @@
  "about": "The address book of the study apps. Built by tools/build_index.py: edit only \"outside\" by hand.",
  "apps": {
   "code-lab": "Code Lab",
+  "life-lab": "Life Lab",
   "matter-and-motion": "Matter and Motion"
  },
  "cards": {
@@ -220,6 +221,54 @@
    "title": "Python on a real computer",
    "level": "L2",
    "app": "Code Lab"
+  },
+  "life-lab/B3/b3-apoptosis": {
+   "file": "life-lab/content/topics/b3-apoptosis.json",
+   "title": "Apoptosis: dying on purpose",
+   "level": "L1",
+   "app": "Life Lab"
+  },
+  "life-lab/B3/b3-cell-cycle": {
+   "file": "life-lab/content/topics/b3-cell-cycle.json",
+   "title": "The cell cycle",
+   "level": "L1",
+   "app": "Life Lab"
+  },
+  "life-lab/B3/b3-cytoskeleton": {
+   "file": "life-lab/content/topics/b3-cytoskeleton.json",
+   "title": "The cytoskeleton",
+   "level": "L1",
+   "app": "Life Lab"
+  },
+  "life-lab/B3/b3-diffusion": {
+   "file": "life-lab/content/topics/b3-diffusion.json",
+   "title": "Diffusion and cell size",
+   "level": "L1",
+   "app": "Life Lab"
+  },
+  "life-lab/B3/b3-membranes": {
+   "file": "life-lab/content/topics/b3-membranes.json",
+   "title": "Membranes and transport",
+   "level": "L1",
+   "app": "Life Lab"
+  },
+  "life-lab/B3/b3-motors": {
+   "file": "life-lab/content/topics/b3-motors.json",
+   "title": "Motor proteins",
+   "level": "L1",
+   "app": "Life Lab"
+  },
+  "life-lab/B3/b3-organelles": {
+   "file": "life-lab/content/topics/b3-organelles.json",
+   "title": "Organelles: the cell's rooms",
+   "level": "L1",
+   "app": "Life Lab"
+  },
+  "life-lab/B3/b3-signaling": {
+   "file": "life-lab/content/topics/b3-signaling.json",
+   "title": "Signalling: one molecule, a big answer",
+   "level": "L1",
+   "app": "Life Lab"
   },
   "matter-and-motion/M2/m2-derivative": {
    "file": "matter-and-motion/content/topics/m2-derivative.json",

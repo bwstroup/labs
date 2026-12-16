@@ -1,0 +1,106 @@
+{
+ "id": "b3-apoptosis",
+ "module": "B3",
+ "title": "Apoptosis: dying on purpose",
+ "level": "L1",
+ "prereqs": [
+  {
+   "id": "b3-organelles",
+   "label": "Organelles"
+  }
+ ],
+ "figure": {
+  "src": "figures/apoptosis.svg",
+  "alt": "Two rows. Apoptosis: the cell shrinks, breaks into wrapped pieces and is eaten by a neighbour. Necrosis: the cell swells, bursts and spills, causing inflammation.",
+  "caption": "Fig. 1 · Two ways for a cell to die.",
+  "credit": "Hand-built SVG for Life Lab · Code"
+ },
+ "idea": [
+  "Cells can kill themselves in a tidy, programmed way, called apoptosis, that leaves no mess and no inflammation.",
+  "The body uses it all the time: to shape fingers in the embryo, to remove damaged cells, and to keep cell numbers steady."
+ ],
+ "mechanism": {
+  "text": [
+   "Apoptosis is run by caspases, protein-cutting enzymes made in an inactive form. Once a few are switched on they switch on more, a cascade like the one in signalling, and then cut up hundreds of the cell's proteins.",
+   "The cell shrinks, its DNA is chopped into pieces, and it breaks into small bundles wrapped in membrane. Neighbouring cells and white blood cells eat them before anything leaks.",
+   "Necrosis is the opposite: a cell injured by a blow, a burn or a lack of blood swells and bursts, spilling its contents and causing inflammation."
+  ],
+  "after": [
+   "The signal can come from outside, when an immune cell binds a death receptor on its target, or from inside, when damaged mitochondria release a protein, cytochrome c, that starts the caspases. In a developing hand, apoptosis removes the tissue between the fingers."
+  ]
+ },
+ "try": {
+  "q": "Why does it matter to the body whether a cell dies by apoptosis or by necrosis?",
+  "a": [
+   "Apoptosis leaves nothing to alarm the immune system, so it can happen billions of times a day without harm. Necrosis spills the cell's contents, which brings inflammation."
+  ]
+ },
+ "mission": {
+  "task": "Label the stages from memory: drag each label onto its box, then check.",
+  "mode": "label",
+  "figure": {
+   "src": "figures/apoptosis-blank.svg",
+   "alt": "Two rows of cells, apoptosis above and necrosis below; the label boxes are empty.",
+   "aspect": 1.5238
+  },
+  "labels": [
+   {
+    "text": "shrinks",
+    "x": 0.359,
+    "y": 0.424
+   },
+   {
+    "text": "breaks into wrapped pieces",
+    "x": 0.578,
+    "y": 0.143
+   },
+   {
+    "text": "eaten by a neighbour",
+    "x": 0.812,
+    "y": 0.429
+   },
+   {
+    "text": "swells",
+    "x": 0.336,
+    "y": 0.94
+   },
+   {
+    "text": "bursts and spills",
+    "x": 0.578,
+    "y": 0.94
+   },
+   {
+    "text": "inflammation",
+    "x": 0.875,
+    "y": 0.94
+   }
+  ],
+  "answer": {
+   "src": "figures/apoptosis.svg",
+   "alt": "The stages labelled: shrinks, breaks into wrapped pieces, eaten by a neighbour; swells, bursts and spills, inflammation.",
+   "caption": "The answer: tidy above, messy below.",
+   "credit": "Hand-built SVG for Life Lab · Code"
+  }
+ },
+ "threads": [
+  {
+   "id": "b3-signaling",
+   "label": "Signalling"
+  },
+  {
+   "id": "b9-inflammation",
+   "label": "Inflammation"
+  },
+  {
+   "id": "b4-regeneration",
+   "label": "Regeneration"
+  }
+ ],
+ "reading": [
+  {
+   "cite": "Bruce Alberts and others, Molecular Biology of the Cell, 4th edition (Garland Science, 2002), chapter 17: Programmed Cell Death (Apoptosis).",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK26873/",
+   "note": "Caspases, the two routes in, and the difference from necrosis."
+  }
+ ]
+}

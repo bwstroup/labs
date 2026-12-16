@@ -1,0 +1,15 @@
+{
+ "app": "life-lab",
+ "engine": "v1",
+ "layout": "steps",
+ "look": {
+  "accent1": "patina",
+  "accent2": "copper",
+  "titleFont": { "family": "\"Atkinson Hyperlegible\", system-ui, sans-serif" }
+ },
+ "blocks": ["interactive", "figure", "idea", "mechanism", "try", "mission", "threads", "reading"],
+ "blockNames": { "interactive": "Model", "figure": "Look", "idea": "Idea", "mechanism": "How it works", "try": "Try it", "mission": "Pencil", "threads": "Threads", "reading": "Reading" },
+ "scripts": ["models.js"],
+ "credits": "credits.json",
+ "backButton": true
+}
