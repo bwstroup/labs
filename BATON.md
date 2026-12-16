@@ -40,6 +40,7 @@ Code copies Version and Date into each app with `python3 tools/sync_versions.py`
 | Relationships Lab | WGT-108 | `relationships-lab` | free | v4 | 2026-12-10 |
 | Wellness Lab | WGT-107 | `wellness-lab` | free | v3 | 2026-12-16 |
 | Engineering Lab | WGT-127 | `engineering-lab` | free | v3 | 2026-12-10 |
+| Life Lab | — | `life-lab` | Code | v1 | 2026-12-16 |
 
 ## Where the starting versions came from (December 2, 2026)
 
@@ -50,6 +51,10 @@ These numbers start the stamps; they do not reset any work.
 - Every other app: v1. If Chat has a higher artifact number for one of these, use Chat's number on the next hand-off.
 - Launchers v2: this change added the version list to their Grown-ups sheet.
 - Word Lab v2, Launchers v3, Front page v1 (later that day): Word Lab moved from the top of the site into `word-lab/`, and a front page with Felix and Everett buttons took its place.
+
+## Life Lab's code (December 16, 2026)
+
+- Life Lab has no WGT code yet: the Systems Binder issues it (SOP-012). Until then its Code column shows `—` and it has no `view.json`, so it is not in `REGISTER.md`. When the code arrives, put it here and add `life-lab/view.json`.
 
 ## Design sheet
 
