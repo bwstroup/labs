@@ -1,0 +1,138 @@
+/* Orbit Lab number checks: Number Telescope. Run: node orbit-lab/tests/check.js  (tools/check_numbers.js runs it too)
+   Opens the app in headless Chromium (no taps) and checks:
+     1. The content file: every anomaly has an id, title, fact and hint; ids are unique.
+     2. Every anomaly fact in the brief, recomputed here by brute force (independent of the app's code), including the
+        Phase 2 facts (squares and cubes, mirror primes, Fibonacci) so they are known good before they ship.
+     3. The app's prime test against a sieve up to 2,000,000, and against a separate test at spot values up to 999,999,999.
+     4. The checklist board (Cadet): Felix's three questions stamp in exactly the primes from 2 to 20.
+     5. Pilot gates and the Commander detector on sample windows, including the top window, and the window labels.
+     6. The spiral puts 1 to 40,401 on distinct squares, in the right order.
+   Exit code 1 if anything fails. */
+const path = require('path');
+const { chromium } = require('playwright');
+const FILE = 'file://' + path.join(__dirname, '..', 'index.html');
+let fails = 0, passes = 0;
+const ok = (what, cond, detail = '') => { if (cond) passes++; else { fails++; console.log(`  FAIL ${what}${detail ? ': ' + detail : ''}`); } };
+
+/* ---- independent helpers (not the app's code) ---- */
+function sieve(N) { const s = new Uint8Array(N + 1).fill(1); s[0] = s[1] = 0; for (let i = 2; i * i <= N; i++) if (s[i]) for (let j = i * i; j <= N; j += i) s[j] = 0; return s; }
+function mulmod(a, b, m) { return Number((BigInt(a) * BigInt(b)) % BigInt(m)); }
+function powmod(a, e, m) { let r = 1; a %= m; while (e > 0) { if (e & 1) r = mulmod(r, a, m); a = mulmod(a, a, m); e = Math.floor(e / 2); } return r; }
+function mr(n) { if (n < 2) return false; for (const p of [2, 3, 5, 7, 11, 13]) { if (n % p === 0) return n === p; } let d = n - 1, s = 0; while (d % 2 === 0) { d /= 2; s++; }
+  for (const a of [2, 7, 61]) { let x = powmod(a, d, n); if (x === 1 || x === n - 1) continue; let comp = true; for (let r = 1; r < s; r++) { x = mulmod(x, x, n); if (x === n - 1) { comp = false; break; } } if (comp) return false; } return true; }
+
+(async () => {
+  /* 2. the facts, brute force */
+  const N = 10000000, P = sieve(N);
+  const primes = []; for (let i = 2; i <= N; i++) if (P[i]) primes.push(i);
+  ok('2 is the only even prime (to 10,000,000)', JSON.stringify(primes.filter(p => p % 2 === 0)) === '[2]');
+  ok('5 is the only prime ending in 5 (to 10,000,000)', JSON.stringify(primes.filter(p => p % 10 === 5)) === '[5]');
+  ok('3 is the only prime multiple of 3 (to 10,000,000)', JSON.stringify(primes.filter(p => p % 3 === 0)) === '[3]');
+  ok('1 is not prime', !P[1]);
+  ok('every prime after 3 sits in the two 6-wide columns (to 10,000,000)', primes.every(p => p <= 3 || p % 6 === 1 || p % 6 === 5));
+  ok('2 and 3 are outside the two columns', [2, 3].every(p => p % 6 !== 1 && p % 6 !== 5));
+  let lastDigitOk = true, digitSumOk = true;
+  for (let n = 1; n <= 1000000; n++) { const l = n % 10, ds = String(n).split('').reduce((a, c) => a + +c, 0);
+    if ((n % 2 === 0) !== (l % 2 === 0) || (n % 5 === 0) !== (l % 5 === 0)) lastDigitOk = false;
+    if ((n % 3 === 0) !== (ds % 3 === 0) || (n % 9 === 0) !== (ds % 9 === 0)) digitSumOk = false; }
+  ok('last digit decides 2 and 5 (to 1,000,000)', lastDigitOk);
+  ok('digit sum decides 3 and 9 (to 1,000,000)', digitSumOk);
+  const sixth = []; for (let k = 1; k <= 1000; k++) { const c = k ** 3, r = Math.round(Math.sqrt(c)); if (r * r === c) sixth.push(c); }
+  ok('1 is both a square and a cube; 64 is the next', sixth[0] === 1 && sixth[1] === 64, sixth.slice(0, 3).join(', '));
+  const evenMirror = primes.filter(p => { const s = String(p); return s.length % 2 === 0 && s === [...s].reverse().join(''); });
+  ok('11 is the only mirror prime with an even number of digits (to 10,000,000)', JSON.stringify(evenMirror) === '[11]');
+  let pal11 = true; for (const L of [2, 4, 6, 8, 10]) { const h = L / 2; for (let a = 10 ** (h - 1); a < 10 ** h; a += (h > 3 ? 7 : 1)) { const x = BigInt(String(a) + [...String(a)].reverse().join('')); if (x % 11n !== 0n) pal11 = false; } }
+  ok('every mirror number with an even number of digits divides by 11 (the reason)', pal11);
+  const fib = [1n, 1n]; while (fib.length < 300) fib.push(fib[fib.length - 1] + fib[fib.length - 2]);
+  const isSq = x => { if (x < 0n) return false; let r = BigInt(Math.floor(Math.sqrt(Number(x)))); while (r * r > x) r--; while ((r + 1n) * (r + 1n) <= x) r++; return r * r === x; };
+  ok('1 appears twice in the Fibonacci sequence', fib.filter(x => x === 1n).length === 2);
+  ok('144 is the only Fibonacci square above 1 (first 60 terms checked exactly)', JSON.stringify(fib.slice(0, 60).filter(isSq).map(String)) === '["1","1","144"]');
+
+  /* the app */
+  const browser = await chromium.launch();
+  const page = await browser.newPage();
+  const errors = [];
+  page.on('pageerror', e => errors.push(e.message));
+  await page.goto(FILE);
+  const out = await page.evaluate(() => {
+    const T = window.__nt, D = window.NT_DATA, r = {};
+    r.data = D ? { n: D.anomalies.length, ids: D.anomalies.map(a => a.id), bad: D.anomalies.filter(a => !a.id || !a.title || !a.fact || !a.where || !a.fam).map(a => a.id || '?'),
+      rect: D.rectNumbers, sieveTo: D.sieveTo, qs: D.sieveQuestions.length } : null;
+    const sp = []; for (let n = 0; n <= 2000000; n++) if (T.ntIsPrime(n)) sp.push(n);
+    r.primeCount = sp.length; r.primeSum = sp.reduce((a, b) => a + b, 0);
+    const spots = []; for (let n = 999999000; n <= 999999999; n++) if (T.ntIsPrime(n)) spots.push(n);
+    r.topPrimes = spots;
+    r.sf = [91, 49, 1001, 999999999, 999999937, 2, 97].map(n => [n, T.ntSmallestFactor(n)]);
+    // Cadet checklist
+    const stamped = []; for (let n = 2; n <= D.sieveTo; n++) { let out = false, anom = false;
+      for (const q of D.sieveQuestions) { if (q.test(n)) { if (n === q.base) anom = true; else out = true; break; } } if (!out) stamped.push(n); }
+    r.stamped = stamped;
+    r.sieveText = []; for (let n = 2; n <= 20; n++) for (const q of D.sieveQuestions) for (const t of [q.ask(n), q.why(n), q.whyNot(n)]) if (/undefined|NaN|\.\d/.test(t) && !(q.test(n) ? t === q.whyNot(n) : t === q.why(n))) r.sieveText.push(t);
+    // Pilot
+    const nums = []; for (let n = 1; n <= 100; n++) nums.push(n);
+    const lit = ids => { const R = T.ntPilotRun(nums, ids); return nums.filter(n => !R.fate.has(n)); };
+    r.pilotThree = lit(['g2', 'g5', 'g3']).filter(n => !T.ntIsPrime(n));
+    r.pilotFull = lit(['one', 'g2', 'g5', 'g3', 'g7']);
+    r.pilotOrder = [T.ntPilotRun(nums, ['g2', 'g3']).counts, T.ntPilotRun(nums, ['g3', 'g2']).counts];
+    // Commander
+    const det = [{ act: 'out', part: 'exact', n: 1 }, { act: 'keep', part: 'exact', n: 2 }, { act: 'keep', part: 'exact', n: 3 }, { act: 'keep', part: 'exact', n: 5 }, { act: 'keep', part: 'exact', n: 7 }, { act: 'out', part: 'sweep', n: 10 }];
+    const F = T.ntFire(nums, det), Sc = T.ntScore(nums, F.lit); r.cmd100 = { caught: Sc.caught, members: Sc.members, fakes: Sc.fakes.length, checks: F.checks };
+    const W = T.ntWin(9999999), top = []; for (let n = W.a; n <= W.b; n++) top.push(n);
+    let t0 = performance.now(); const F2 = T.ntFire(top, [{ act: 'out', part: 'sweep', n: 31622 }]); r.topMs = performance.now() - t0;
+    const S2 = T.ntScore(top, F2.lit); r.top = { a: W.a, b: W.b, n: top.length, caught: S2.caught, members: S2.members, fakes: S2.fakes.length, checks: F2.checks };
+    const F3 = T.ntFire(top, [{ act: 'out', part: 'sweep', n: 99999 }]); r.topLong = T.ntScore(top, F3.lit).fakes.length === 0 && F3.checks > F2.checks;
+    const W4 = T.ntWin(1); const w4 = []; for (let n = W4.a; n <= W4.b; n++) w4.push(n);
+    r.short = T.ntScore(w4, T.ntFire(w4, [{ act: 'out', part: 'sweep', n: 7 }]).lit).fakes; // 101-200 needs 11 and 13
+    r.parts = T.ntFire([12, 25, 30, 99], [{ act: 'keep', part: 'ends', n: 5 }, { act: 'out', part: 'dsum', n: 3 }]).lit;
+    r.ruleOk = [T.ntRuleOk({ act: 'out', part: 'sweep', n: 1 }), T.ntRuleOk({ act: 'out', part: 'sweep', n: 100000 }), T.ntRuleOk({ act: 'out', part: 'div', n: 0 }), T.ntRuleOk({ act: 'out', part: 'ends', n: 0 }), T.ntRuleOk({ act: 'out', part: 'div', n: NaN })];
+    r.tails = [[0], [9], [1000], [9999999], [7382046], [9999], [99999]].map(([k]) => { const w = T.ntWin(k); return [w.a, w.b, T.ntTail(w), T.ntLabel(w.a, T.ntTail(w)), T.ntLabel(w.b, T.ntTail(w))]; });
+    // Spiral
+    const NS = 201 * 201, Z = T.ntSpiral(NS), seen = new Set(); let dup = 0, far = 0;
+    for (let n = 1; n <= NS; n++) { const k = Z.xs[n] + ',' + Z.ys[n]; if (seen.has(k)) dup++; seen.add(k); if (Math.abs(Z.xs[n]) > 100 || Math.abs(Z.ys[n]) > 100) far++; }
+    let steps = 0; for (let n = 2; n <= NS; n++) if (Math.abs(Z.xs[n] - Z.xs[n - 1]) + Math.abs(Z.ys[n] - Z.ys[n - 1]) !== 1) steps++;
+    r.spiral = { dup, far, steps, first: [1, 2, 3, 4, 5, 9, 10].map(n => [Z.xs[n], Z.ys[n]]) };
+    const sv = T.ntSieve(NS); let sm = 0; for (let n = 0; n <= NS; n++) if (!!sv[n] !== T.ntIsPrime(n)) sm++; r.sieveMismatch = sm;
+    return r;
+  });
+
+  /* 1. data */
+  ok('content file loaded', !!out.data);
+  if (out.data) {
+    ok('8 Primes anomalies', out.data.n === 8, String(out.data.n));
+    ok('anomaly ids unique', new Set(out.data.ids).size === out.data.ids.length);
+    ok('every anomaly has a title, fact, hint and family', !out.data.bad.length, out.data.bad.join(', '));
+    ok('Rectangle Builder numbers include a prime, a composite, a square and 1', ['12', '7', '9', '1'].every(n => out.data.rect.includes(+n)));
+  }
+  /* 3. prime test */
+  const want = primes.filter(p => p <= 2000000);
+  ok('prime test matches the sieve to 2,000,000', out.primeCount === want.length && out.primeSum === want.reduce((a, b) => a + b, 0), `${out.primeCount} vs ${want.length}`);
+  const topWant = []; for (let n = 999999000; n <= 999999999; n++) if (mr(n)) topWant.push(n);
+  ok('prime test matches a separate test from 999,999,000 to 999,999,999', JSON.stringify(out.topPrimes) === JSON.stringify(topWant), `${out.topPrimes.length} vs ${topWant.length}`);
+  ok('999,999,937 is prime (the largest below 10^9)', out.topPrimes[out.topPrimes.length - 1] === 999999937);
+  ok('smallest factors', JSON.stringify(out.sf) === JSON.stringify([[91, 7], [49, 7], [1001, 7], [999999999, 3], [999999937, 999999937], [2, 2], [97, 97]]), JSON.stringify(out.sf));
+  ok('spiral sieve agrees with the prime test', out.sieveMismatch === 0);
+  /* 4. Cadet checklist */
+  ok('checklist stamps in exactly the primes 2 to 20', JSON.stringify(out.stamped) === JSON.stringify([2, 3, 5, 7, 11, 13, 17, 19]), out.stamped.join(','));
+  ok('checklist sentences are whole', !out.sieveText.length, out.sieveText.slice(0, 3).join(' | '));
+  /* 5. Pilot and Commander */
+  ok('Pilot: Even, 0/5 and ÷3 let fakes through, including 49 and 91', out.pilotThree.includes(49) && out.pilotThree.includes(91) && out.pilotThree.includes(1), out.pilotThree.join(','));
+  ok('Pilot: adding Knock out 1 and ÷7 leaves exactly the 25 primes to 100', JSON.stringify(out.pilotFull) === JSON.stringify(want.filter(p => p <= 100)));
+  ok('Pilot: order changes the counts', out.pilotOrder[0].join() === '49,16' && out.pilotOrder[1].join() === '32,33', JSON.stringify(out.pilotOrder));
+  ok('Commander: keep 2, 3, 5, 7 + sweep to 10 is perfect on 1-100', out.cmd100.caught === 25 && out.cmd100.members === 25 && out.cmd100.fakes === 0, JSON.stringify(out.cmd100));
+  ok('Commander: top window is 999,999,901 to 999,999,999 (99 numbers)', out.top.a === 999999901 && out.top.b === 999999999 && out.top.n === 99);
+  ok('Commander: sweep to 31,622 is perfect on the top window', out.top.caught === out.top.members && out.top.fakes === 0, JSON.stringify(out.top));
+  ok('Commander: a longer sweep is still perfect but uses more checks', out.topLong);
+  ok('Commander: a sweep to 7 lets fakes through on 101-200 (121, 143, 169, 187)', JSON.stringify(out.short) === '[121,143,169,187]', JSON.stringify(out.short));
+  ok('Commander: keep "ends in 5" before "digit sum ÷3" keeps 15-style numbers', JSON.stringify(out.parts) === '[25]', JSON.stringify(out.parts));
+  ok('Commander: rules with bad numbers are refused', JSON.stringify(out.ruleOk) === '[false,false,false,true,false]', JSON.stringify(out.ruleOk));
+  ok('Commander fire on the top window is fast (under 150 ms here)', out.topMs < 150, out.topMs.toFixed(1) + ' ms');
+  const tails = out.tails.map(t => t.join(' '));
+  ok('window labels', JSON.stringify(out.tails) === JSON.stringify([[1, 100, 0, '1', '100'], [901, 1000, 0, '901', '1,000'], [100001, 100100, 3, '001', '100'], [999999901, 999999999, 3, '901', '999'], [738204601, 738204700, 3, '601', '700'], [999901, 1000000, -1, '999901', '1000000'], [9999901, 10000000, -1, '9999901', '10000000']]), tails.join(' | '));
+  /* 6. spiral */
+  ok('spiral: 40,401 numbers on distinct squares, each one step from the last', out.spiral.dup === 0 && out.spiral.far === 0 && out.spiral.steps === 0, JSON.stringify(out.spiral));
+  ok('spiral: 1 in the middle, 2 to its right, 3 above 2, 9 on the corner', JSON.stringify(out.spiral.first) === JSON.stringify([[0, 0], [1, 0], [1, -1], [0, -1], [-1, -1], [1, 1], [2, 1]]), JSON.stringify(out.spiral.first));
+  ok('no errors on the page', !errors.length, errors.join(' | '));
+  await browser.close();
+  console.log(`Orbit Lab checks: ${passes} passed, ${fails} failed.`);
+  process.exit(fails ? 1 : 0);
+})();
