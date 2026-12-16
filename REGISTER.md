@@ -34,6 +34,7 @@ The Systems Binder (SOP-012) holds the full register, including apps that are no
 | WGT-128 | Matter and Motion | `matter-and-motion` | Bryan | PS, MA | v11 · 2026-12-16 | Active |
 | WGT-129 | Code Lab | `code-lab` | Bryan | CS | v6 · 2026-12-10 | Active |
 | WGT-135 | Sound Atlas | `sound-atlas` | Bryan | WL | v5 · 2026-12-09 | Active |
+| WGT-145 | Life Lab | `life-lab` | Bryan | LS | v2 · 2026-12-16 | Active |
 
 ## Concept library
 
