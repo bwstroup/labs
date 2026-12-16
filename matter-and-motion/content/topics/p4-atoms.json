@@ -1,0 +1,98 @@
+{
+ "id": "p4-atoms",
+ "module": "P4",
+ "title": "Standing waves in the atom",
+ "level": "L2",
+ "prereqs": [
+  {
+   "id": "p3-spectra",
+   "label": "Standing waves and harmonics"
+  },
+  {
+   "id": "p4-quanta",
+   "label": "Energy in whole units"
+  }
+ ],
+ "interactive": {
+  "tool": "graph",
+  "model": "hydrogen",
+  "up": 3,
+  "lo": 2,
+  "caption": "Fig. 1 · Hydrogen's energy levels, and the electron wave round the starting level.",
+  "eqCaption": "Energy given off, and the colour of the light."
+ },
+ "idea": [
+  "An electron bound in an atom behaves like a wave that must fit round on itself, so only certain energies are allowed.",
+  "When it falls from one level to a lower one, it gives off one photon carrying exactly the difference. That is why each element glows in its own set of colours."
+ ],
+ "mechanism": {
+  "text": [
+   "In Niels Bohr's 1913 picture, a whole number of electron wavelengths fits round each orbit. With the pull of the nucleus, that fixes the levels; the full wave equation agrees for hydrogen."
+  ],
+  "equation": {
+   "tex": "\\begin{gathered}E_n = -\\frac{13.6\\ \\text{eV}}{n^2}\\\\ hf = E_{\\text{upper}} - E_{\\text{lower}}\\end{gathered}",
+   "caption": "Level energies of hydrogen, and the photon from one fall."
+  },
+  "figure": {
+   "tool": "graph",
+   "model": "hydrogen",
+   "up": 4,
+   "lo": 2,
+   "caption": "Level 4 to 2: blue-green light at 486 nm, the second visible line of hydrogen.",
+   "alt": "An energy ladder with an arrow from level 4 to level 2, beside a circle with four waves round it"
+  }
+ },
+ "try": {
+  "q": "Hydrogen's visible lines are at 656, 486, 434 and 410 nm. Which falls make them, and why does no fall to level 1 give visible light?",
+  "a": [
+   "All four end on level 2: from levels 3, 4, 5 and 6.",
+   "Any fall to level 1 releases at least 10.2 eV, which is ultraviolet at 122 nm or shorter."
+  ]
+ },
+ "mission": {
+  "task": "Bohr's model: an electron of mass m and speed v circles a proton at radius r. Fit n de Broglie wavelengths round the circle, let the electric pull supply the inward force, and find r and the energy.",
+  "solution": [
+   {
+    "eq": {
+     "tex": "\\begin{gathered}2\\pi r = n\\frac{h}{mv}\\\\ \\frac{mv^2}{r} = \\frac{e^2}{4\\pi\\varepsilon_0 r^2}\\end{gathered}",
+     "caption": "The wave fits round the orbit; the electric pull bends the path."
+    }
+   },
+   {
+    "eq": {
+     "tex": "\\begin{gathered}r_n = n^2\\,\\frac{\\varepsilon_0 h^2}{\\pi m e^2}\\\\ = n^2 \\times 0.0529\\ \\text{nm}\\end{gathered}",
+     "caption": "Solve the two for r; the smallest orbit is the Bohr radius."
+    }
+   },
+   {
+    "eq": {
+     "tex": "\\begin{gathered}E_n = \\tfrac12 mv^2 - \\frac{e^2}{4\\pi\\varepsilon_0 r}\\\\ = -\\frac{me^4}{8\\varepsilon_0^2h^2}\\,\\frac{1}{n^2} = -\\frac{13.6\\ \\text{eV}}{n^2}\\end{gathered}",
+     "caption": "The motion energy is half the size of the electric energy, so the total is negative: the electron is bound."
+    }
+   }
+  ]
+ },
+ "threads": [
+  {
+   "id": "c1-orbitals",
+   "label": "Orbitals and the periodic table"
+  },
+  {
+   "id": "a2-spectra",
+   "label": "Reading starlight"
+  }
+ ],
+ "reading": [
+  {
+   "cite": "Richard Feynman, The Feynman Lectures on Physics, Volume III, chapter 19: The Hydrogen Atom and the Periodic Table.",
+   "url": "https://www.feynmanlectures.caltech.edu/III_19.html",
+   "note": "Free to read online."
+  }
+ ],
+ "extend": {
+  "text": [
+   "Bohr's orbits are not right in detail: the real electron is a cloud of waves in three dimensions, not a ring. But the energy levels come out the same for hydrogen, and the count of whole waves survives as the quantum number n.",
+   "Johann Balmer found the formula for the four visible lines in 1885, as a pattern in numbers, 28 years before anyone knew why."
+  ]
+ }
+}

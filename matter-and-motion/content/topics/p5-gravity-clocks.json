@@ -1,0 +1,93 @@
+{
+ "id": "p5-gravity-clocks",
+ "module": "P5",
+ "title": "Gravity slows time: clocks in orbit",
+ "level": "L2",
+ "prereqs": [
+  {
+   "id": "p5-light-speed",
+   "label": "Light's speed for everyone"
+  },
+  {
+   "id": "p1-orbits",
+   "label": "Orbits"
+  }
+ ],
+ "interactive": {
+  "tool": "graph",
+  "model": "orbit-clocks",
+  "h": 20200,
+  "caption": "Fig. 1 · Microseconds a day an orbiting clock gains on a ground clock, against height in km.",
+  "eqCaption": "Gravity's part, then speed's part."
+ },
+ "idea": [
+  "Clocks run slower deeper in gravity: a clock on the floor loses to one on a shelf.",
+  "GPS satellites gain 38 microseconds a day on clocks on the ground. Left uncorrected, positions would drift about 11 km a day."
+ ],
+ "mechanism": {
+  "text": [
+   "Two effects pull apart. Higher up, gravity slows a clock less, so it runs fast. Moving at orbital speed, it runs slow. Low orbits lose; above about 3200 km, gravity wins."
+  ],
+  "equation": {
+   "tex": "\\begin{gathered}\\frac{\\Delta t}{t} \\approx \\frac{gh}{c^2}\\\\ \\text{(near the ground)}\\end{gathered}",
+   "caption": "Fractional gain of a clock h higher up."
+  },
+  "figure": {
+   "tool": "graph",
+   "model": "orbit-clocks",
+   "h": 400,
+   "caption": "The space station at 400 km: speed wins, and its clocks lose 25 microseconds a day.",
+   "alt": "Three curves, with a dot below zero near the left"
+  }
+ },
+ "try": {
+  "q": "A clock sits on a shelf 1 m higher than another for 80 years. How far ahead is it?",
+  "a": [
+   "g h over c squared is 1.1 times 10 to the minus 16. Over 80 years that is about 0.28 microseconds.",
+   "In 2010 optical atomic clocks measured the difference for a height of just 33 cm."
+  ]
+ },
+ "mission": {
+  "task": "A GPS satellite orbits 26 571 km from Earth's centre; Earth's radius is 6371 km and GM is 3.986 times 10 to the 14 in SI units. Find its speed and both daily clock effects.",
+  "solution": [
+   {
+    "eq": {
+     "tex": "\\begin{gathered}v = \\sqrt{GM/r} = 3.87\\ \\text{km/s}\\\\ \\frac{v^2}{2c^2} \\times 86\\,400\\ \\text{s} = 7.2\\ \\mu\\text{s}\\end{gathered}",
+     "caption": "Speed's part: the clock loses."
+    }
+   },
+   {
+    "eq": {
+     "tex": "\\begin{gathered}\\frac{GM}{c^2}\\left(\\frac{1}{R} - \\frac{1}{r}\\right) \\times 86\\,400\\ \\text{s}\\\\ = 45.7\\ \\mu\\text{s}\\end{gathered}",
+     "caption": "Gravity's part: the clock gains."
+    }
+   },
+   {
+    "t": "Net gain: 45.7 minus 7.2 is 38.5 microseconds a day. Light goes 11.5 km in that time."
+   }
+  ]
+ },
+ "threads": [
+  {
+   "id": "p5-geodesics",
+   "label": "Geodesics"
+  },
+  {
+   "id": "p1-orbits",
+   "label": "Orbits"
+  }
+ ],
+ "reading": [
+  {
+   "cite": "Neil Ashby, Relativity in the Global Positioning System, Living Reviews in Relativity 6, 1 (2003).",
+   "url": "https://link.springer.com/article/10.12942/lrr-2003-1",
+   "note": "Free to read online. Every correction GPS makes, by the physicist who worked them out."
+  }
+ ],
+ "extend": {
+  "text": [
+   "GPS satellite clocks are set before launch to run slow by 4.5 parts in 10 billion, so that in orbit they keep time with the ground.",
+   "In 1971 Hafele and Keating flew atomic clocks round the world on airliners. Eastward they lost 59 nanoseconds, westward they gained 273, as relativity predicted within the errors."
+  ]
+ }
+}

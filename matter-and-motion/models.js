@@ -1,4 +1,4 @@
-/* Matter and Motion's own models (P1 Mechanics, P2 Thermodynamics, P3 Waves and electromagnetism). Loaded through settings.json "scripts".
+/* Matter and Motion's own models (P1 Mechanics, P2 Thermodynamics, P3 Waves and electromagnetism, P4 Quantum physics, P5 Relativity and the limits of nature). Loaded through settings.json "scripts".
    Each model: init, controls, scene, drag (optional) and checks [what, got, want, tolerance],
    which node tools/check_numbers.js runs before publishing. */
 (function (root) {
@@ -630,6 +630,481 @@
       ['100 turns at 50 Hz in 0.1 T, 0.01 m²: peak 31.4 V', gen.peak(100, 50), 31.416, 1e-3],
       ['the voltage is greatest a quarter turn in', gen.emf(1 / 200, 100, 50), gen.peak(100, 50), 1e-9],
       ['light speed from the electric and magnetic constants: 299 792 km/s', 1 / Math.sqrt(1.25663706212e-6 * 8.8541878128e-12) / 1000, 299792.458, 0.01]
+    ]
+  };
+
+  /* ======================= P4 Quantum physics ======================= */
+  const HP = 6.62607015e-34, HB = HP / (2 * PI), QE = 1.602176634e-19, ME = 9.1093837015e-31, CL = 299792458, EPS0 = 8.8541878128e-12;
+  const HC = (HP * CL) / QE * 1e9; // 1239.84 eV nm
+  const colourName = nm => nm < 380 ? 'ultraviolet' : nm < 450 ? 'violet' : nm < 495 ? 'blue' : nm < 570 ? 'green' : nm < 590 ? 'yellow' : nm < 620 ? 'orange' : nm <= 750 ? 'red' : 'infrared';
+  const mulberry = seed => () => { seed |= 0; seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+
+  /* ---------- Quanta: light on a metal. Each photon brings hf; the electron pays W to get out. ---------- */
+  const pe = {
+    metals: { sodium: 2.28, calcium: 2.87, zinc: 4.33 },
+    E: nm => HC / nm, K: (nm, W) => Math.max(0, HC / nm - W),
+    thz: nm => CL / (nm * 1e-9) / 1e12, kAt: (thz, W) => (HP * thz * 1e12) / QE - W
+  };
+  MODELS['photoelectric'] = {
+    init: cfg => ({ m: cfg.m ?? 'sodium', lam: cfg.lam ?? 450 }),
+    controls: () => [
+      { key: 'm', label: 'Metal', choices: [['sodium', 'sodium'], ['calcium', 'calcium'], ['zinc', 'zinc']] },
+      { key: 'lam', label: 'Wavelength of the light', min: 200, max: 700, step: 5, d: 0, unit: 'nm' }],
+    scene(cfg, s) {
+      const W = pe.metals[s.m], E = pe.E(s.lam), K = pe.K(s.lam, W), f = pe.thz(s.lam), f0 = (W * QE) / HP / 1e12;
+      const others = Object.entries(pe.metals).filter(([k]) => k !== s.m);
+      return {
+        x: [360, 1540], y: [-0.35, 4.45], xticks: [[400, '400'], [800, '800'], [1200, '1200 THz']], yticks: [[1, '1'], [2, '2'], [3, '3'], [4, '4 eV']],
+        curves: [...others.map(([, w]) => ({ f: x => pe.kAt(x, w), cls: 'ghost', from: (w * QE) / HP / 1e12, to: 1540 })), { f: x => pe.kAt(x, W), cls: 'main', from: f0, to: 1540 }],
+        dots: [{ x: f0, y: 0, cls: 'fixed' }, { x: f, y: K, cls: 'handle' }],
+        legend: [['main', s.m], ['ghost', 'the other two metals']],
+        readout: `${colourName(s.lam)[0].toUpperCase() + colourName(s.lam).slice(1)} photon: <b>${fmt(E, 2)} eV</b> · ` + (K > 0 ? `electrons out with up to <b>${fmt(K, 2)} eV</b>` : `<b>none out</b>, however bright`),
+        tex: `\\begin{gathered}E = \\frac{hc}{\\lambda} = ${fmt(E, 2)}\\ \\text{eV}\\\\ ` +
+          (K > 0 ? `K_{\\max} = E - W = ${fmt(K, 2)}\\ \\text{eV}` : `E < W = ${fmt(W, 2)}\\ \\text{eV}`) + `\\end{gathered}`
+      };
+    },
+    drag: (cfg, s, x) => ({ ...s, lam: clamp(Math.round(CL / (Math.max(x, 1) * 1e12) * 1e9 / 5) * 5, 200, 700) }),
+    checks: [
+      ['a 500 nm photon carries 2.48 eV', pe.E(500), 2.4797, 1e-4],
+      ['light longer than 544 nm frees nothing from sodium', HC / 2.28, 543.8, 0.1],
+      ['the slope of electron energy against frequency is h/e = 4.136e-15 eV s', (pe.K(300, 2.28) - pe.K(400, 2.28)) / ((pe.thz(300) - pe.thz(400)) * 1e12) * 1e15, 4.1357, 1e-4],
+      ['green light at 532 nm frees no electrons from zinc', pe.K(532, 4.33), 0, 0],
+      ['a 1 W green laser at 532 nm sends 2.68e18 photons a second', 1 / ((HP * CL) / 532e-9) / 1e18, 2.678, 1e-3]
+    ]
+  };
+
+  /* ---------- Electrons through two slits, one at a time. x across the screen in band spacings. ---------- */
+  const eh = {
+    MAX: 5000, X: 4, ENV: 4.5,
+    I(x, watch) { const u = (PI * x) / eh.ENV, env = u === 0 ? 1 : (Math.sin(u) / u) ** 2; return watch ? env : Math.cos(PI * x) ** 2 * env; },
+    cache: {},
+    hits(watch) {
+      const k = watch ? 'w' : 'n'; if (eh.cache[k]) return eh.cache[k];
+      const r = mulberry(watch ? 1801 : 1989), out = [];
+      while (out.length < eh.MAX) { const x = (2 * r() - 1) * eh.X, u = r(), y = r(); if (u < eh.I(x, watch)) out.push([x, y]); }
+      return (eh.cache[k] = out);
+    },
+    area: watch => simpson(x => eh.I(x, watch), -4, 4, 4000),
+    lam: V => HP / Math.sqrt(2 * ME * QE * V * (1 + (QE * V) / (2 * ME * CL * CL)))
+  };
+  MODELS['electron-hits'] = {
+    init: cfg => ({ n: cfg.n ?? 300, watch: cfg.watch ?? 'no' }),
+    controls: () => [
+      { key: 'n', label: 'Electrons sent, one at a time', min: 1, max: 5000, step: 1, d: 0, scale: 'log' },
+      { key: 'watch', label: 'Detector at the slits', choices: [['no', 'off'], ['yes', 'on: see which slit']] }],
+    scene(cfg, s) {
+      const w = s.watch === 'yes', n = Math.round(s.n), hs = eh.hits(w).slice(0, n), sx = x => 20 + ((x + 4) / 8) * 320, r = n <= 30 ? 4 : n <= 600 ? 2.4 : 1.5;
+      let svg = `<rect x="20" y="10" width="320" height="112" style="fill:var(--card);stroke:var(--rule)"/>`;
+      svg += hs.map(([x, y], i) => `<circle cx="${sx(x).toFixed(1)}" cy="${(14 + y * 104).toFixed(1)}" r="${i === n - 1 && n < 600 ? 5 : r}" ${fill(i === n - 1 && n < 600 ? '--a1' : '--ink')}/>`).join('');
+      const bins = 64, bw = 8 / bins, c = new Array(bins).fill(0); for (const [x] of hs) c[Math.min(bins - 1, Math.floor((x + 4) / bw))]++;
+      const per = (n * bw) / eh.area(w), H0 = 206, Hs = 62;
+      svg += c.map((k, i) => `<rect x="${(20 + i * 5).toFixed(1)}" y="${(H0 - Math.min(78, (k / per) * Hs)).toFixed(1)}" width="4.2" height="${Math.min(78, (k / per) * Hs).toFixed(1)}" style="fill:var(--a1);fill-opacity:.45"/>`).join('');
+      let d = ''; for (let i = 0; i <= 320; i++) { const x = -4 + (8 * i) / 320; d += (i ? 'L' : 'M') + (20 + i) + ',' + (H0 - eh.I(x, w) * Hs).toFixed(1); }
+      svg += `<path d="${d}" ${st('--ink-2', 1.5)}/><line x1="20" y1="${H0}" x2="340" y2="${H0}" ${st('--rule', 1.5)}/>` + `<text x="22" y="138" style="fill:var(--ink-2);font-size:12px">count across the screen</text>`;
+      return {
+        viewBox: '0 0 360 220', svg,
+        readout: n === 1 ? 'One electron makes <b>one dot</b>. Where it lands looks random.' : `<b>${n} electrons</b> · ` + (w ? 'watched: <b>no bands</b>' : n < 80 ? 'scattered so far' : '<b>bands</b> appear'),
+        tex: w ? `P(x) = |\\psi_1|^2 + |\\psi_2|^2` : `\\begin{gathered}P(x) = |\\psi_1 + \\psi_2|^2\\\\ = |\\psi_1|^2 + |\\psi_2|^2 + 2\\,\\mathrm{Re}\\,\\psi_1^{*}\\psi_2\\end{gathered}`
+      };
+    },
+    drag: (cfg, s, x) => ({ ...s, n: clamp(Math.round(Math.pow(5000, clamp((x - 20) / 320, 0, 1))), 1, 5000) }),
+    checks: [
+      ['an electron at 100 eV has a wavelength of 0.123 nm', eh.lam(100) * 1e9, 0.1226, 1e-4],
+      ['electrons at 50 kV (Tonomura, 1989) have a wavelength of 5.36 pm', eh.lam(50000) * 1e12, 5.355, 2e-3],
+      ['halfway between bright bands no electron is expected', eh.I(0.5, false), 0, 1e-12],
+      ['with the detector on, that same place gets electrons', eh.I(0.5, true) > 0.9 ? 1 : 0, 1, 0],
+      ['of 5000 dots, the share in the middle band matches the prediction', eh.hits(false).filter(([x]) => Math.abs(x) < 0.5).length / 5000, simpson(x => eh.I(x, false), -0.5, 0.5) / eh.area(false), 0.02]
+    ]
+  };
+
+  /* ---------- Uncertainty: a narrower packet in space is wider in speed (an electron). ---------- */
+  const wp = {
+    sv: sx => HB / (2 * ME * sx * 1e-9) / 1000, // km/s
+    sx: sv => HB / (2 * ME * sv * 1000) * 1e9,
+    product() { // numeric: Fourier transform of a Gaussian, sigma_x times sigma_k
+      const psi = x => Math.exp(-x * x / 4), phi = k => simpson(x => psi(x) * Math.cos(k * x), -12, 12, 600);
+      const sxx = Math.sqrt(simpson(x => x * x * psi(x) ** 2, -12, 12) / simpson(x => psi(x) ** 2, -12, 12));
+      const ks = [], n = 240; for (let i = 0; i <= n; i++) ks.push(-6 + (12 * i) / n);
+      const p2 = ks.map(k => phi(k) ** 2), h = 12 / n; let a = 0, b = 0;
+      p2.forEach((v, i) => { const w = i === 0 || i === n ? 1 : i % 2 ? 4 : 2; a += w * v; b += w * v * ks[i] ** 2; });
+      return sxx * Math.sqrt(b / a);
+    }
+  };
+  MODELS['wave-packet'] = {
+    init: cfg => ({ sx: cfg.sx ?? 0.1 }),
+    controls: () => [{ key: 'sx', label: 'How tightly the position is known', min: 0.05, max: 0.5, step: 0.01, d: 2, unit: 'nm', scale: 'log' }],
+    scene(cfg, s) {
+      const sv = wp.sv(s.sx), B = 168, Hh = 112;
+      const panel = (cx, sig, half, unit, lab, title) => {
+        let d = ''; const X = v => cx + (v / half) * 78;
+        for (let i = 0; i <= 120; i++) { const v = -half + (2 * half * i) / 120; d += (i ? 'L' : 'M') + X(v).toFixed(1) + ',' + (B - Hh * Math.exp(-(v * v) / (2 * sig * sig))).toFixed(1); }
+        const w = Math.min(sig, half) / half * 78;
+        return `<path d="${d}L${cx + 78},${B}L${cx - 78},${B}Z" style="fill:var(--a1);fill-opacity:.2"/><path d="${d}" ${st('--ink', 2.5)}/>` +
+          `<line x1="${cx - 80}" y1="${B}" x2="${cx + 80}" y2="${B}" ${st('--rule', 1.5)}/>` + `<path d="M${cx - w},183V197M${cx - w},190H${cx + w}M${cx + w},183V197" ${st('--a2', 2.5)}/>` +
+          txt(cx, 212, lab, 'text-anchor="middle"') + txt(cx, 26, title, 'text-anchor="middle"') +
+          `<line x1="${cx - 78}" y1="${B - 3}" x2="${cx - 78}" y2="${B + 3}" ${st('--ink-2', 1)}/><line x1="${cx + 78}" y1="${B - 3}" x2="${cx + 78}" y2="${B + 3}" ${st('--ink-2', 1)}/>` +
+          `<text x="${cx + 78}" y="${B + 14}" text-anchor="end" style="fill:var(--ink-2);font-size:11px">${unit}</text>`;
+      };
+      return {
+        viewBox: '0 0 360 220',
+        svg: panel(92, s.sx, 1, '1 nm', `± ${fmt(s.sx, 2)} nm`, 'where it is') + panel(268, sv, 3000, '3000 km/s', `± ${fmt(sv, 0)} km/s`, 'how fast it moves') +
+          `<line x1="180" y1="40" x2="180" y2="200" ${st('--rule', 1)}/>`,
+        readout: `Position known to ± ${fmt(s.sx, 2)} nm · <b>speed spread ± ${fmt(sv, 0)} km/s</b> · halve one and the other doubles`,
+        tex: `\\begin{gathered}\\sigma_x \\sigma_p = \\hbar/2\\\\ \\sigma_v = \\frac{\\hbar}{2 m \\sigma_x} = ${fmt(sv, 0)}\\ \\text{km/s}\\end{gathered}`
+      };
+    },
+    drag(cfg, s, x) {
+      const sx = x < 180 ? Math.abs(x - 92) / 78 : wp.sx((Math.abs(x - 268) / 78) * 3000);
+      return { ...s, sx: clamp(Math.round(sx * 100) / 100, 0.05, 0.5) };
+    },
+    checks: [
+      ['a Gaussian and its Fourier transform: spreads multiply to exactly one half', wp.product(), 0.5, 1e-4],
+      ['an electron pinned to 0.1 nm has a speed spread of 579 km/s', wp.sv(0.1), 578.9, 0.1],
+      ['a 1 g marble pinned to 1 micrometre: speed spread 5.27e-26 m/s', (HB / (2 * 1e-3 * 1e-6)) * 1e26, 5.273, 1e-3],
+      ['twice as wide in space, half as wide in speed', wp.sv(0.4) / wp.sv(0.2), 0.5, 1e-12]
+    ]
+  };
+
+  /* ---------- Hydrogen: energy levels, and the electron wave that fits round each one. ---------- */
+  const hy = {
+    RY: HC * 1.09677583e7 * 1e-9, // 13.598 eV (with the nucleus's recoil)
+    E: n => -hy.RY / (n * n),
+    lam: (up, lo) => HC / (hy.E(up) - hy.E(lo)),
+    a0: (EPS0 * HP * HP) / (PI * ME * QE * QE),
+    ryConst: (ME * QE ** 4) / (8 * EPS0 * EPS0 * HP * HP) / QE,
+    y: n => 24 + (-hy.E(n) / hy.RY) * 180
+  };
+  MODELS['hydrogen'] = {
+    init: cfg => ({ up: String(cfg.up ?? 3), lo: String(cfg.lo ?? 2) }),
+    controls: () => [
+      { key: 'up', label: 'Starting level', choices: [['2', '2'], ['3', '3'], ['4', '4'], ['5', '5'], ['6', '6']] },
+      { key: 'lo', label: 'Falls to level', choices: [['1', '1'], ['2', '2'], ['3', '3']] }],
+    scene(cfg, s) {
+      const up = +s.up, lo = +s.lo, ok = lo < up;
+      let svg = `<line x1="30" y1="24" x2="150" y2="24" style="stroke:var(--rule);stroke-width:1.5;stroke-dasharray:4 4"/>` + `<text x="154" y="28" style="fill:var(--ink-2);font-size:12px">free</text>`;
+      for (let n = 1; n <= 6; n++) {
+        const yy = hy.y(n), hi = ok && (n === up || n === lo);
+        svg += `<line x1="30" y1="${yy}" x2="150" y2="${yy}" ${st(hi ? '--ink' : '--ink-2', hi ? 3 : 1.5)}/>`;
+        if (n <= 3) svg += `<text x="154" y="${yy + 5}" style="fill:var(--ink-2);font-size:12px">${n}  ${fmt(hy.E(n), 1)} eV</text>`;
+      }
+      if (ok) svg += arrow(100, hy.y(up), 100, hy.y(lo), '--a2');
+      const cx = 286, cy = 112, R = 52, A = 7;
+      let d = ''; for (let i = 0; i <= 360; i++) { const t = (i * PI) / 180, r = R + A * Math.sin(up * t); d += (i ? 'L' : 'M') + (cx + r * Math.cos(t)).toFixed(1) + ',' + (cy - r * Math.sin(t)).toFixed(1); }
+      svg += `<circle cx="${cx}" cy="${cy}" r="${R}" ${st('--rule', 1.5)}/><path d="${d}" ${st('--a1', 2.5)}/><circle cx="${cx}" cy="${cy}" r="5" ${fill('--a2')}/>` + txt(cx, 200, `level ${up}: ${up} waves round`, 'text-anchor="middle"');
+      const L = ok ? hy.lam(up, lo) : 0, dE = ok ? hy.E(up) - hy.E(lo) : 0;
+      return {
+        viewBox: '0 0 360 220', svg,
+        readout: ok ? `<b>${fmt(dE, 2)} eV</b>: ${colourName(L)} light at <b>${fmt(L, 1)} nm</b>` : 'Choose a lower level under the starting one.',
+        tex: ok ? `\\begin{gathered}\\Delta E = 13.6\\left(\\frac{1}{${lo}^2} - \\frac{1}{${up}^2}\\right) = ${fmt(dE, 2)}\\ \\text{eV}\\\\ \\lambda = \\frac{hc}{\\Delta E} = ${fmt(L, 1)}\\ \\text{nm}\\end{gathered}` : `E_n = -\\frac{13.6\\ \\text{eV}}{n^2}`
+      };
+    },
+    drag(cfg, s, x, y) {
+      if (x > 180) return s;
+      let best = 2; for (let n = 2; n <= 6; n++) if (Math.abs(hy.y(n) - y) < Math.abs(hy.y(best) - y)) best = n;
+      return best > +s.lo ? { ...s, up: String(best) } : s;
+    },
+    checks: [
+      ['level 3 to 2 gives red light at 656.5 nm (656.3 nm in air)', hy.lam(3, 2), 656.47, 0.05],
+      ['level 2 to 1 gives ultraviolet at 121.6 nm', hy.lam(2, 1), 121.57, 0.05],
+      ['binding energy from the constants of nature: 13.606 eV', hy.ryConst, 13.6057, 1e-3],
+      ['the smallest orbit, from the constants: 0.0529 nm', hy.a0 * 1e9, 0.052918, 1e-6],
+      ['level 3 fits exactly three electron wavelengths round', (2 * PI * 9 * hy.a0) / (HP / (ME * (QE * QE) / (2 * EPS0 * HP * 3))), 3, 1e-9]
+    ]
+  };
+
+  /* ---------- An electron in a box: only standing waves fit, so only some energies are allowed. ---------- */
+  const bx = {
+    E: (n, L) => (n * n * HP * HP) / (8 * ME * (L * 1e-9) ** 2) / QE, // eV
+    grid(k, L, N = 400) { // k-th lowest eigenvalue of the Hamiltonian as an N by N matrix (Sturm count and bisection), in eV
+      const dx = (L * 1e-9) / (N + 1), t = (HB * HB) / (2 * ME * dx * dx) / QE;
+      const count = lam => { let c = 0, d = 2 * t - lam; if (d < 0) c++; for (let i = 1; i < N; i++) { d = 2 * t - lam - (t * t) / (d || 1e-300); if (d < 0) c++; } return c; };
+      let a = 0, b = 4 * t; for (let i = 0; i < 100; i++) { const m = (a + b) / 2; if (count(m) >= k) b = m; else a = m; }
+      return (a + b) / 2;
+    },
+    top: (n, L) => bx.E(Math.max(n, 3), L) * 1.3
+  };
+  MODELS['box'] = {
+    init: cfg => ({ n: String(cfg.n ?? 2), L: cfg.L ?? 1 }),
+    controls: () => [
+      { key: 'n', label: 'Level', choices: [['1', '1'], ['2', '2'], ['3', '3'], ['4', '4'], ['5', '5']] },
+      { key: 'L', label: 'Width of the box', min: 0.5, max: 2, step: 0.05, d: 2, unit: 'nm' }],
+    scene(cfg, s) {
+      const n = +s.n, L = s.L, E = bx.E(n, L), top = bx.top(n, L), amp = 0.11 * top, k = (n * PI) / L, stp = niceStep(top), yt = [];
+      for (let v = stp; v < top * 0.98; v += stp) yt.push([v, fmt(v, stp < 1 ? (stp < 0.1 ? 2 : 1) : 0)]);
+      if (yt.length) yt[yt.length - 1][1] += ' eV';
+      const lv = []; for (let j = 1; j <= Math.max(n, 3); j++) if (j !== n) lv.push({ x1: 0, y1: bx.E(j, L), x2: L, y2: bx.E(j, L), cls: 'ghost' });
+      return {
+        x: [-0.12, 2.12], y: [-top * 0.04, top * 1.12], xticks: [[0.5, '0.5'], [1, '1'], [1.5, '1.5'], [2, '2 nm']], yticks: yt,
+        curves: [{ f: x => E + amp * Math.sin(k * x) ** 2, cls: 'second', from: 0, to: L }, { f: x => E + amp * Math.sin(k * x), cls: 'main', from: 0, to: L }],
+        lines: [...lv, { x1: 0, y1: E, x2: L, y2: E, cls: 'ghost' }, { x1: 0, y1: 0, x2: 0, y2: top * 1.12, cls: 'tool' }, { x1: L, y1: 0, x2: L, y2: top * 1.12, cls: 'tool' }],
+        dots: [{ x: L / (2 * n), y: E + amp, cls: 'handle' }],
+        legend: [['main', 'the wave'], ['second', 'chance of finding it'], ['ghost', 'other energies']],
+        readout: `Level ${n}: <b>${fmt(E, 3)} eV</b>, ${n * n} times level 1`,
+        tex: `\\begin{gathered}E_n = \\frac{n^2 h^2}{8 m L^2} = ${n}^2 \\times \\frac{0.376\\ \\text{eV}}{${fmt(L, 2)}^2}\\\\ = ${fmt(E, 3)}\\ \\text{eV}\\end{gathered}`
+      };
+    },
+    drag(cfg, s, x, y) {
+      const n = clamp(Math.round(Math.sqrt(Math.max(y, 0) / bx.E(1, s.L))), 1, 5);
+      return { ...s, n: String(n) };
+    },
+    checks: [
+      ['an electron in a 1 nm box: lowest energy 0.376 eV', bx.E(1, 1), 0.37603, 1e-4],
+      ['level 2 has four times the energy of level 1', bx.E(2, 1) / bx.E(1, 1), 4, 1e-12],
+      ['the Hamiltonian as a 400 by 400 matrix gives the same lowest energy', bx.grid(1, 1) / bx.E(1, 1), 1, 1e-4],
+      ['and the same third energy', bx.grid(3, 1) / bx.E(3, 1), 1, 1e-3],
+      ['the chance of finding it somewhere in the box is 1', simpson(x => 2 * Math.sin(3 * PI * x) ** 2, 0, 1), 1, 1e-9],
+      ['twice as wide a box, a quarter of the energy', bx.E(1, 2) / bx.E(1, 1), 0.25, 1e-12]
+    ]
+  };
+
+  /* ---------- Sum over paths: Feynman's mirror. Every strip of the mirror sends an arrow; add them head to tail. ---------- */
+  const fm = {
+    S: [40, 26], P: [176, 26], Y: 112, X0: 12, X1: 204, N: 384, LAM: 6,
+    len: x => Math.hypot(x - 40, 112 - 26) + Math.hypot(176 - x, 112 - 26),
+    xs: null,
+    strips() { if (!fm.xs) { fm.xs = []; for (let i = 0; i < fm.N; i++) fm.xs.push(fm.X0 + ((i + 0.5) * (fm.X1 - fm.X0)) / fm.N); } return fm.xs; },
+    phase: x => (2 * PI * fm.len(x)) / fm.LAM,
+    keep(m, x) {
+      if (m === 'middle') return Math.abs(x - 108) < 32;
+      if (m === 'ends') return Math.abs(x - 108) >= 32;
+      if (m === 'grating') return x < 76 && Math.cos(fm.phase(x)) > 0;
+      if (m === 'left') return x < 76;
+      return true;
+    },
+    walk(m) { const pts = [[0, 0]]; let a = 0, b = 0; for (const x of fm.strips()) if (fm.keep(m, x)) { a += Math.cos(fm.phase(x)); b += Math.sin(fm.phase(x)); pts.push([a, b]); } return pts; },
+    size(m) { const p = fm.walk(m), e = p[p.length - 1]; return Math.hypot(e[0], e[1]); },
+    best() { let a = 12, b = 204; for (let i = 0; i < 200; i++) { const m1 = a + (b - a) / 3, m2 = b - (b - a) / 3; if (fm.len(m1) < fm.len(m2)) b = m2; else a = m1; } return (a + b) / 2; }
+  };
+  MODELS['mirror-paths'] = {
+    init: cfg => ({ m: cfg.m ?? 'whole', p: cfg.p ?? 0.2 }),
+    controls: () => [
+      { key: 'm', label: 'Mirror', choices: [['whole', 'whole'], ['middle', 'middle'], ['ends', 'ends'], ['grating', 'striped end']] },
+      { key: 'p', label: 'Path to follow', min: 0, max: 1, step: 0.01, d: 2 }],
+    scene(cfg, s) {
+      const xs = fm.strips(), x = fm.X0 + s.p * (fm.X1 - fm.X0), on = fm.keep(s.m, x);
+      let svg = `<line x1="108" y1="8" x2="108" y2="56" ${st('--ink-2', 3)}/>`;
+      let run = null; const seg = (a, b, k) => `<line x1="${a.toFixed(1)}" y1="${fm.Y}" x2="${b.toFixed(1)}" y2="${fm.Y}" ${st(k ? '--ink' : '--rule', k ? 4 : 1.5)}/>`;
+      const dx = (fm.X1 - fm.X0) / fm.N;
+      xs.forEach(xx => { const k = fm.keep(s.m, xx); if (!run || run.k !== k) { if (run) svg += seg(run.a, xx - dx / 2, run.k); run = { a: xx - dx / 2, k }; } });
+      svg += seg(run.a, fm.X1, run.k);
+      svg += `<path d="M40,26L108,${fm.Y}L176,26" ${st('--rule', 2)}/><path d="M40,26L${x.toFixed(1)},${fm.Y}L176,26" ${st(on ? '--a1' : '--ink-2', 2.5)}/>` +
+        `<circle cx="40" cy="26" r="6" ${fill('--a2')}/><circle cx="176" cy="26" r="6" ${fill('--a2')}/>` + txt(40, 14, 'light', 'text-anchor="middle"') + txt(176, 14, 'eye', 'text-anchor="middle"') +
+        `<circle cx="${x.toFixed(1)}" cy="${fm.Y}" r="9" style="fill:var(--a1);stroke:var(--card);stroke-width:2.5"/>`;
+      // the arrows, added head to tail, on a fixed scale so the four mirrors compare
+      const pts = fm.walk(s.m), sc = fm.scale(), xsArr = pts.map(q => q[0]), ysArr = pts.map(q => q[1]);
+      const cxp = 286 - ((Math.min(...xsArr) + Math.max(...xsArr)) / 2) * sc, cyp = 112 + ((Math.min(...ysArr) + Math.max(...ysArr)) / 2) * sc;
+      const P = q => [(cxp + q[0] * sc).toFixed(1), (cyp - q[1] * sc).toFixed(1)];
+      svg += `<rect x="216" y="6" width="140" height="208" style="fill:var(--card);stroke:var(--rule)"/>`;
+      if (pts.length > 1) svg += `<path d="M${pts.map(P).join('L')}" ${st('--ink-2', 1.5)}/>`;
+      const e = pts[pts.length - 1], [ax, ay] = P([0, 0]), [bx2, by2] = P(e);
+      svg += arrow(+ax, +ay, +bx2, +by2, '--a2');
+      if (on) { let i = 0; for (const xx of xs) { if (fm.keep(s.m, xx)) i++; if (xx >= x) break; } const [qx, qy] = P(pts[Math.min(i, pts.length - 1)]); svg += `<circle cx="${qx}" cy="${qy}" r="5" ${fill('--a1')}/>`; }
+      svg += `<text x="222" y="208" style="fill:var(--ink-2);font-size:12px">arrows added</text>`;
+      const ratio = fm.size(s.m) / fm.size('whole'), extra = (fm.len(x) - fm.len(108)) / fm.LAM;
+      const note = { whole: 'mostly from the middle', middle: 'the middle gives most', ends: 'their arrows curl and cancel', grating: 'the end now reflects' }[s.m];
+      return {
+        viewBox: '0 0 360 220', svg,
+        readout: `<b>Final arrow ${fmt(ratio, 2)} times</b> the whole mirror's: ${note} · this path: ${on ? '' : 'removed, '}${fmt(extra, 1)} wavelengths longer`,
+        tex: `\\begin{gathered}\\text{arrow} = \\sum_{\\text{paths}} e^{\\,2\\pi i\\,\\ell/\\lambda}\\\\ |\\text{arrow}|^2 = ${fmt(ratio * ratio, 2)} \\times \\text{whole mirror}\\end{gathered}`
+      };
+    },
+    drag(cfg, s, x, y) { return x < 212 ? { ...s, p: clamp(Math.round(((x - fm.X0) / (fm.X1 - fm.X0)) * 100) / 100, 0, 1) } : s; },
+    checks: [
+      ['the quickest path bounces in the middle, at equal angles', fm.best(), 108, 0.01],
+      ['the middle third alone gives about three quarters of the whole arrow', fm.size('middle') / fm.size('whole'), 0.77, 0.01],
+      ['the two outer thirds, twice as much mirror, give about a quarter', fm.size('ends') / fm.size('whole'), 0.27, 0.01],
+      ['striping the left end gives a much bigger arrow than the whole left end', fm.size('grating') > 5 * fm.size('left') ? 1 : 0, 1, 0],
+      ['a 1 g ball moving 1 m in 1 s: action divided by h-bar is 4.74e30', (0.5 * 1e-3 * 1 * 1) / HB / 1e30, 4.741, 1e-3]
+    ]
+  };
+  fm.scale = () => { if (!fm.sc) { let m = 0; for (const k of ['whole', 'middle', 'ends', 'grating']) { const p = fm.walk(k); const xs = p.map(q => q[0]), ys = p.map(q => q[1]); m = Math.max(m, (Math.max(...xs) - Math.min(...xs)) / 128, (Math.max(...ys) - Math.min(...ys)) / 196); } fm.sc = 1 / m; } return fm.sc; };
+
+  /* ======================= P5 Relativity and the limits of nature ======================= */
+  const GN = 6.67430e-11, GMS = 1.32712440018e20, GME = 3.986004418e14, RE = 6.371e6, RSUN = 6.957e8, DAY = 86400, ARCSEC = PI / 648000;
+  const gam = b => 1 / Math.sqrt(1 - b * b);
+  const SUP = { '-': '⁻', 0: '⁰', 1: '¹', 2: '²', 3: '³', 4: '⁴', 5: '⁵', 6: '⁶', 7: '⁷', 8: '⁸', 9: '⁹' };
+  const sci = (v, d = 2) => { const e = Math.floor(Math.log10(Math.abs(v))), m = v / 10 ** e; return e >= -2 && e <= 3 ? fmt(v, Math.max(0, d - e)) : `${fmt(m, d)} × 10${String(e).split('').map(c => SUP[c]).join('')}`; };
+  const texSci = (v, d = 2) => { const e = Math.floor(Math.log10(Math.abs(v))), m = v / 10 ** e; return e >= -2 && e <= 3 ? fmt(v, Math.max(0, d - e)) : `${fmt(m, d)}\\times10^{${e}}`; };
+
+  /* ---------- A light clock: light bouncing between two mirrors, at rest and moving. ---------- */
+  const lc = { muon: b => (gam(b) * b * CL * 2.197e-6) / 1000 }; // km travelled in one muon lifetime
+  MODELS['light-clock'] = {
+    init: cfg => ({ b: cfg.b ?? 0.6 }),
+    controls: () => [{ key: 'b', label: 'Speed of the moving clock (fraction of light speed)', min: 0, max: 0.99, step: 0.01, d: 2 }],
+    scene(cfg, s) {
+      const g = gam(s.b), H0 = 140, k = Math.min(1, 210 / (H0 * g * s.b || 1)), H = H0 * k, w = H * g * s.b, y1 = 190, y0 = y1 - H;
+      const mir = (x, y) => `<line x1="${x - 16}" y1="${y}" x2="${x + 16}" y2="${y}" ${st('--ink', 4)}/>`;
+      let svg = mir(50, y0) + mir(50, y1) + `<line x1="50" y1="${y1}" x2="50" y2="${y0}" ${st('--a1', 2.5)}/>` + txt(50, 214, 'at rest', 'text-anchor="middle"');
+      svg += mir(120, y1) + mir(120 + w, y0) + `<line x1="120" y1="${y0}" x2="${120 + w}" y2="${y0}" style="stroke:var(--rule);stroke-width:1.5;stroke-dasharray:4 4"/>` +
+        `<line x1="120" y1="${y1}" x2="120" y2="${y0}" ${st('--rule', 1.5)}/>` + `<line x1="120" y1="${y1}" x2="${120 + w}" y2="${y0}" ${st('--a2', 2.5)}/>` +
+        `<circle cx="${120 + w}" cy="${y0}" r="6" ${fill('--a2')}/>` + txt(120, 214, 'moving: the same light, a longer path');
+      return {
+        viewBox: '0 0 360 220', svg,
+        readout: s.b === 0 ? 'At rest, both clocks tick together.' : `At ${fmt(s.b, 2)} of light speed, the moving clock ticks <b>${fmt(g, 3)} times slower</b> · its 1 second takes ${fmt(g, 3)} s here`,
+        tex: `\\begin{gathered}\\gamma = \\frac{1}{\\sqrt{1 - v^2/c^2}}\\\\ = \\frac{1}{\\sqrt{1 - ${fmt(s.b, 2)}^2}} = ${fmt(g, 3)}\\end{gathered}`
+      };
+    },
+    drag: (cfg, s, x) => ({ ...s, b: clamp(Math.round(((x - 20) / 320) * 99) / 100, 0, 0.99) }),
+    checks: [
+      ['at 0.6 of light speed, clocks run 1.25 times slower', gam(0.6), 1.25, 1e-12],
+      ['at 0.8, 1.667 times', gam(0.8), 5 / 3, 1e-12],
+      ['a muon at 0.995 c lives long enough to travel 6.6 km, not 0.66 km', lc.muon(0.995), 6.56, 0.01],
+      ['an airliner at 300 m/s for 15 hours: its clock falls 27 ns behind', (gam(300 / CL) - 1) * 15 * 3600 * 1e9, 27.0, 0.1]
+    ]
+  };
+
+  /* ---------- Spacetime diagram: two flashes, simultaneous for the platform, seen from a train. c = 1. ---------- */
+  const stm = {
+    to: (b, x, t) => { const g = gam(b); return [g * (x - b * t), g * (t - b * x)]; }, // [x', t']
+    s2: (x, t) => t * t - x * x
+  };
+  MODELS['spacetime'] = {
+    init: cfg => ({ b: cfg.b ?? 0.3 }),
+    controls: () => [{ key: 'b', label: 'Speed of the train (fraction of light speed)', min: -0.8, max: 0.8, step: 0.01, d: 2 }],
+    scene(cfg, s) {
+      const b = s.b, [xr, tr] = stm.to(b, 2, 1), [xl, tl] = stm.to(b, -2, 1), d = tr - tl;
+      return {
+        x: [-4.2, 4.2], y: [-0.4, 4.2], xticks: [[-2, '−2'], [2, '2'], [4, '4']], yticks: [[1, '1'], [2, '2'], [3, '3'], [4, '4 s']],
+        curves: [{ f: x => 1 + b * (x - 2), cls: 'second', from: -4.2, to: 4.2 }],
+        lines: [{ x1: 0, y1: 0, x2: 4.2, y2: 4.2, cls: 'ghost' }, { x1: 0, y1: 0, x2: -4.2, y2: 4.2, cls: 'ghost' },
+          { x1: 0, y1: 0, x2: 4.2 * b, y2: 4.2, cls: 'tool' }, { x1: -4.2, y1: -4.2 * b, x2: 4.2, y2: 4.2 * b, cls: 'tool' },
+          { x1: -4.2, y1: 1, x2: 4.2, y2: 1, cls: 'ghost' }],
+        dots: [{ x: -2, y: 1, cls: 'fixed', label: 'left flash', lx: -40, ly: -12 }, { x: 2, y: 1, cls: 'fixed', label: 'right flash', lx: -30, ly: 22 }, { x: 4 * b, y: 4, cls: 'handle' }],
+        legend: [['ghost', 'light, and "now" on the platform'], ['second', '"now" on the train']],
+        readout: Math.abs(b) < 0.005 ? 'Train at rest: <b>both flashes at once</b> for everyone.' : `On the train the ${d < 0 ? 'right' : 'left'} flash comes <b>${fmt(Math.abs(d), 2)} s earlier</b> · interval ${fmt(stm.s2(xr, tr), 2)} in both frames`,
+        tex: `\\begin{gathered}t' = \\gamma\\,(t - vx/c^2)\\\\ t'_{\\text{right}} = ${fmt(tr, 2)}\\ \\text{s},\\ t'_{\\text{left}} = ${fmt(tl, 2)}\\ \\text{s}\\\\ (ct')^2 - x'^2 = ${fmt(stm.s2(xr, tr), 2)}\\end{gathered}`
+      };
+    },
+    drag: (cfg, s, x, y) => ({ ...s, b: clamp(Math.round((x / Math.max(y, 0.5)) * 100) / 100, -0.8, 0.8) }),
+    checks: [
+      ['the interval is the same seen from the train: (ct)² − x² = −3', stm.s2(...stm.to(0.6, 2, 1)), -3, 1e-12],
+      ['at half light speed the right flash happens at the train\'s time zero', stm.to(0.5, 2, 1)[1], 0, 1e-12],
+      ['a light ray stays a light ray: x\' = ct\'', (([x, t]) => x - t)(stm.to(0.7, 1.5, 1.5)), 0, 1e-12],
+      ['at 0.6 c the flashes are 3 s apart for the train', stm.to(0.6, -2, 1)[1] - stm.to(0.6, 2, 1)[1], 3, 1e-12]
+    ]
+  };
+
+  /* ---------- Mass and energy: kinetic energy against speed, Einstein against Newton. ---------- */
+  const me2 = { electron: (ME * CL * CL) / QE / 1e6, proton: (1.67262192369e-27 * CL * CL) / QE / 1e6 }; // MeV
+  MODELS['mass-energy'] = {
+    init: cfg => ({ b: cfg.b ?? 0.8, p: cfg.p ?? 'electron' }),
+    controls: () => [
+      { key: 'p', label: 'Particle', choices: [['electron', 'electron'], ['proton', 'proton']] },
+      { key: 'b', label: 'Speed (fraction of light speed)', min: 0, max: 0.99, step: 0.01, d: 2 }],
+    scene(cfg, s) {
+      const E0 = me2[s.p], K = (gam(s.b) - 1) * E0, N = 0.5 * s.b * s.b * E0, u = s.p === 'electron' ? 'MeV' : 'MeV';
+      return {
+        x: [0, 1], y: [-0.25, 6.4], xticks: [[0.25, '0.25'], [0.5, '0.5'], [0.75, '0.75'], [1, 'c']], yticks: [[2, '2'], [4, '4'], [6, '6']],
+        curves: [{ f: b => 0.5 * b * b, cls: 'ghost', from: 0, to: 1 }, { f: b => gam(b) - 1, cls: 'main', from: 0, to: 0.995, n: 400 }],
+        lines: [{ x1: 1, y1: 0, x2: 1, y2: 6.4, cls: 'ghost' }],
+        dots: [{ x: s.b, y: gam(s.b) - 1, cls: 'handle' }],
+        legend: [['main', 'Einstein'], ['ghost', 'Newton']],
+        readout: `Motion energy <b>${fmt(K, K < 10 ? 3 : 0)} ${u}</b> · Newton says ${fmt(N, N < 10 ? 3 : 0)} ${u} · rest energy ${fmt(E0, s.p === 'electron' ? 3 : 0)} ${u}`,
+        tex: `\\begin{gathered}K = (\\gamma - 1)mc^2\\\\ = (${fmt(gam(s.b), 3)} - 1)\\times ${fmt(E0, s.p === 'electron' ? 3 : 0)}\\\\ = ${fmt(K, K < 10 ? 3 : 0)}\\ \\text{MeV}\\end{gathered}`
+      };
+    },
+    drag: (cfg, s, x) => ({ ...s, b: clamp(Math.round(x * 100) / 100, 0, 0.99) }),
+    checks: [
+      ['an electron\'s rest energy is 0.511 MeV', me2.electron, 0.51100, 1e-5],
+      ['a proton\'s rest energy is 938.3 MeV', me2.proton, 938.27, 0.01],
+      ['1 g of mass is 8.99e13 J, about 21.5 kilotons of TNT', (1e-3 * CL * CL) / 4.184e12, 21.48, 0.01],
+      ['at everyday speeds Einstein agrees with Newton', (gam(0.01) - 1) / (0.5 * 0.01 * 0.01), 1, 1e-4],
+      ['helium-4 weighs 0.0304 u less than its parts: 28.3 MeV of binding', (2 * 1.007276467 + 2 * 1.008664916 - 4.001506179) * 931.49410242, 28.30, 0.01]
+    ]
+  };
+
+  /* ---------- Clocks in orbit: gravity speeds them up, orbital speed slows them down. In microseconds a day. ---------- */
+  const gps = {
+    grav: h => ((GME / (CL * CL)) * (1 / RE - 1 / (RE + h * 1000))) * DAY * 1e6,
+    speed: h => -(GME / (RE + h * 1000) / (2 * CL * CL)) * DAY * 1e6,
+    net: h => gps.grav(h) + gps.speed(h)
+  };
+  MODELS['orbit-clocks'] = {
+    init: cfg => ({ h: cfg.h ?? 20200 }),
+    controls: () => [{ key: 'h', label: 'Height of the orbit', min: 0, max: 40000, step: 100, d: 0, unit: 'km' }],
+    scene(cfg, s) {
+      const g = gps.grav(s.h), v = gps.speed(s.h), n = g + v;
+      return {
+        x: [-1500, 41000], y: [-34, 58], xticks: [[10000, '10 000'], [20000, '20 000'], [30000, '30 000'], [40000, '40 000']], yticks: [[-30, '−30'], [-15, '−15'], [15, '15'], [30, '30'], [45, '45 µs']],
+        curves: [{ f: gps.grav, cls: 'second', from: 0, to: 41000 }, { f: gps.speed, cls: 'ghost', from: 0, to: 41000 }, { f: gps.net, cls: 'main', from: 0, to: 41000 }],
+        dots: [{ x: s.h, y: n, cls: 'handle' }],
+        legend: [['second', 'gravity: faster'], ['ghost', 'speed: slower'], ['main', 'together']],
+        readout: `At ${fmt(s.h, 0)} km: gravity +${fmt(g, 1)}, speed ${fmt(v, 1)}, <b>net ${n >= 0 ? '+' : ''}${fmt(n, 1)} µs a day</b> · uncorrected, positions drift ${fmt((Math.abs(n) * 1e-6 * CL) / 1000, 1)} km a day`,
+        tex: `\\begin{gathered}\\frac{\\Delta t}{t} = \\frac{GM}{c^2}\\left(\\frac{1}{R} - \\frac{1}{r}\\right) - \\frac{v^2}{2c^2}\\\\ = ${n >= 0 ? '+' : ''}${fmt(n, 1)}\\ \\mu\\text{s a day}\\end{gathered}`
+      };
+    },
+    drag: (cfg, s, x) => ({ ...s, h: clamp(Math.round(x / 100) * 100, 0, 40000) }),
+    checks: [
+      ['GPS at 20 200 km: gravity gains 45.7 µs a day', gps.grav(20200), 45.7, 0.1],
+      ['its orbital speed loses 7.2 µs a day', gps.speed(20200), -7.21, 0.02],
+      ['net, GPS clocks gain 38.5 µs a day', gps.net(20200), 38.5, 0.1],
+      ['uncorrected, that is 11.5 km of position error a day', gps.net(20200) * 1e-6 * CL / 1000, 11.5, 0.1],
+      ['the two effects cancel at half an Earth radius up, 3186 km', 0.5 * RE / 1000, (() => { let a = 100, b = 10000; for (let i = 0; i < 100; i++) { const m = (a + b) / 2; if (gps.net(m) < 0) a = m; else b = m; } return a; })(), 1],
+      ['Pound and Rebka, 22.5 m up a tower at Harvard: 2.46e-15', (9.81 * 22.5) / (CL * CL) * 1e15, 2.456, 1e-3]
+    ]
+  };
+
+  /* ---------- Light bending past the Sun: Einstein's full curved spacetime against Newton's half. ---------- */
+  const lb = {
+    ein: R => ((4 * GMS) / (CL * CL * R * RSUN)) / ARCSEC,
+    newt: R => ((2 * GMS) / (CL * CL * R * RSUN)) / ARCSEC,
+    mercury: () => { const a = 5.7909e10, e = 0.2056, per = (6 * PI * GMS) / (CL * CL * a * (1 - e * e)); return (per * (36525 / 87.969)) / ARCSEC; }
+  };
+  MODELS['light-bending'] = {
+    init: cfg => ({ R: cfg.R ?? 2 }),
+    controls: () => [{ key: 'R', label: 'Closest approach to the Sun (in Sun radii)', min: 1, max: 10, step: 0.1, d: 1 }],
+    scene(cfg, s) {
+      const e = lb.ein(s.R), n = lb.newt(s.R);
+      return {
+        x: [0.4, 10.4], y: [-0.12, 2.05], xticks: [[1, '1'], [2, '2'], [4, '4'], [6, '6'], [8, '8'], [10, '10']], yticks: [[0.5, '0.5'], [1, '1'], [1.5, '1.5'], [2, '2″']],
+        curves: [{ f: lb.newt, cls: 'ghost', from: 1, to: 10.4 }, { f: lb.ein, cls: 'main', from: 1, to: 10.4 }],
+        lines: [{ x1: 1, y1: 0, x2: 1, y2: 2.05, cls: 'tool' }],
+        dots: [{ x: s.R, y: e, cls: 'handle' }, { x: s.R, y: n, cls: 'fixed' }],
+        legend: [['main', 'Einstein: space and time both curved'], ['ghost', 'Newton: half as much']],
+        readout: `Starlight passing ${fmt(s.R, 1)} Sun radii out bends <b>${fmt(e, 2)} arcseconds</b> · Newton's gravity alone gives ${fmt(n, 2)}`,
+        tex: `\\begin{gathered}\\delta = \\frac{4GM}{c^2 b}\\\\ = ${fmt(e, 2)}''\\end{gathered}`
+      };
+    },
+    drag: (cfg, s, x) => ({ ...s, R: clamp(Math.round(x * 10) / 10, 1, 10) }),
+    checks: [
+      ['starlight grazing the Sun bends 1.75 arcseconds (Eddington, 1919)', lb.ein(1), 1.751, 1e-3],
+      ['Newton\'s gravity alone gives half: 0.875', lb.newt(1), 0.875, 1e-3],
+      ['Mercury\'s orbit turns an extra 43 arcseconds a century', lb.mercury(), 42.98, 0.05],
+      ['the Sun\'s GM/c² is 1.48 km', GMS / (CL * CL) / 1000, 1.4766, 1e-4]
+    ]
+  };
+
+  /* ---------- The limits of nature: black-hole size and quantum blur against mass, on log scales. ---------- */
+  const lim = {
+    rs: m => (2 * GN * m) / (CL * CL), lam: m => HP / (m * CL),
+    mP: Math.sqrt((HB * CL) / GN), lP: Math.sqrt((HB * GN) / CL ** 3),
+    cross: () => Math.sqrt((HP * CL) / (2 * GN)),
+    things: [['proton', 1.6726e-27, 0.84e-15], ['you', 70, 1.7], ['Earth', 5.972e24, 6.371e6], ['Sun', 1.989e30, 6.957e8]]
+  };
+  MODELS['limits'] = {
+    init: cfg => ({ lm: cfg.lm ?? 30.3 }),
+    controls: () => [{ key: 'lm', label: 'Mass, as a power of ten in kg', min: -30, max: 32, step: 0.1, d: 1 }],
+    scene(cfg, s) {
+      const m = 10 ** s.lm, rs = lim.rs(m), la = lim.lam(m), L10 = Math.log10, mc = lim.cross();
+      return {
+        x: [-32, 33], y: [-42, 14], xticks: [[-30, '10⁻³⁰'], [-15, '10⁻¹⁵'], [0, '1'], [15, '10¹⁵'], [30, '10³⁰']], yticks: [[-40, '10⁻⁴⁰'], [-20, '10⁻²⁰'], [10, '10¹⁰ m']],
+        curves: [{ f: x => L10(lim.rs(10 ** x)), cls: 'main', from: -32, to: 33 }, { f: x => L10(lim.lam(10 ** x)), cls: 'second', from: -32, to: 33 }],
+        dots: [...lim.things.map(([n, M, R]) => ({ x: L10(M), y: L10(R), cls: 'fixed', label: n, lx: n === 'Sun' ? -40 : n === 'Earth' ? -52 : 9, ly: n === 'Sun' ? -10 : n === 'Earth' ? 14 : 4 })),
+          { x: L10(mc), y: L10(lim.rs(mc)), cls: 'fixed', label: 'Planck scale', lx: 10, ly: 4 },
+          { x: s.lm, y: L10(Math.max(rs, la)), cls: 'handle' }],
+        legend: [['main', 'black-hole size'], ['second', 'quantum blur']],
+        readout: `Mass ${sci(m)} kg: black-hole size <b>${sci(rs)} m</b> · quantum blur <b>${sci(la)} m</b> · nothing this heavy can be smaller than ${sci(Math.max(rs, la))} m`,
+        tex: `\\begin{gathered}r_s = \\frac{2GM}{c^2} = ${texSci(rs)}\\ \\text{m}\\\\ \\lambda = \\frac{h}{Mc} = ${texSci(la)}\\ \\text{m}\\end{gathered}`
+      };
+    },
+    drag: (cfg, s, x) => ({ ...s, lm: clamp(Math.round(x * 10) / 10, -30, 32) }),
+    checks: [
+      ['a black hole of the Sun\'s mass has a radius of 2.95 km', lim.rs(1.98847e30) / 1000, 2.953, 1e-3],
+      ['of Earth\'s mass: 8.87 mm', lim.rs(5.9722e24) * 1000, 8.870, 1e-3],
+      ['the Planck mass is 21.8 micrograms', lim.mP * 1e9, 21.76, 0.01],
+      ['the Planck length is 1.616e-35 m', lim.lP * 1e35, 1.616, 1e-3],
+      ['the two lines cross at the square root of pi Planck masses', lim.cross() / lim.mP, Math.sqrt(PI), 1e-12],
+      ['a proton\'s quantum blur (Compton wavelength) is 1.32 fm', lim.lam(1.67262192369e-27) * 1e15, 1.3214, 1e-4]
     ]
   };
 })(typeof window !== 'undefined' ? window : globalThis);
