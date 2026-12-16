@@ -88,10 +88,10 @@ window.WL = {
     { id: "frustrated",  word: "Frustrated",  img: "face-frustrated",  help: "breathe" },
     { id: "tired",       word: "Tired",       img: "face-tired",       help: "rest" },
     { id: "hungry",      word: "Hungry",      img: "face-hungry",      help: "food" },
-    { id: "calm",        word: "Calm",        img: null,               help: null },
-    { id: "scared",      word: "Scared",      img: null,               help: "hug" },
-    { id: "silly",       word: "Silly",       img: null,               help: null },
-    { id: "hurt",        word: "Hurt",        img: null,               help: "hug" },
+    { id: "calm",        word: "Calm",        img: "face-calm",        help: null },
+    { id: "scared",      word: "Scared",      img: "face-scared",      help: "hug" },
+    { id: "silly",       word: "Silly",       img: "face-silly",       help: null },
+    { id: "hurt",        word: "Hurt",        img: "face-hurt",        help: "hug" },
     { id: "thirsty",     word: "Thirsty",     img: null,               help: "drink" }
   ],
   helps: {
