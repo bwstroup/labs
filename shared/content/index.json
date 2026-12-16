@@ -370,6 +370,42 @@
    "title": "Waves: a shape that travels",
    "level": "L2",
    "app": "Matter and Motion"
+  },
+  "matter-and-motion/P4/p4-atoms": {
+   "file": "matter-and-motion/content/topics/p4-atoms.json",
+   "title": "Standing waves in the atom",
+   "level": "L2",
+   "app": "Matter and Motion"
+  },
+  "matter-and-motion/P4/p4-double-slit": {
+   "file": "matter-and-motion/content/topics/p4-double-slit.json",
+   "title": "One electron at a time through two slits",
+   "level": "L2",
+   "app": "Matter and Motion"
+  },
+  "matter-and-motion/P4/p4-hamiltonian": {
+   "file": "matter-and-motion/content/topics/p4-hamiltonian.json",
+   "title": "From the Lagrangian to the Hamiltonian of quantum physics",
+   "level": "L3",
+   "app": "Matter and Motion"
+  },
+  "matter-and-motion/P4/p4-path-integral": {
+   "file": "matter-and-motion/content/topics/p4-path-integral.json",
+   "title": "Feynman's sum over paths",
+   "level": "L3",
+   "app": "Matter and Motion"
+  },
+  "matter-and-motion/P4/p4-quanta": {
+   "file": "matter-and-motion/content/topics/p4-quanta.json",
+   "title": "Energy in whole units: Planck and Einstein",
+   "level": "L2",
+   "app": "Matter and Motion"
+  },
+  "matter-and-motion/P4/p4-uncertainty": {
+   "file": "matter-and-motion/content/topics/p4-uncertainty.json",
+   "title": "Position and momentum as a Fourier pair",
+   "level": "L3",
+   "app": "Matter and Motion"
   }
  },
  "outside": {

@@ -1,0 +1,99 @@
+{
+ "id": "p4-path-integral",
+ "module": "P4",
+ "title": "Feynman's sum over paths",
+ "level": "L3",
+ "prereqs": [
+  {
+   "id": "p1-least-action",
+   "label": "Least action"
+  },
+  {
+   "id": "p3-fermat",
+   "label": "Fermat's least time"
+  }
+ ],
+ "interactive": {
+  "tool": "graph",
+  "model": "mirror-paths",
+  "m": "whole",
+  "p": 0.2,
+  "caption": "Fig. 1 · Each strip of mirror sends an arrow toward the eye; right, the arrows added.",
+  "eqCaption": "Add an arrow for every path; brightness is the final arrow squared."
+ },
+ "idea": [
+  "Light, and every particle, takes all paths at once. Each path adds a small arrow that turns with the path's length, or its action.",
+  "Near the quickest path the arrows line up; far from it they curl round and cancel. That is why least time and least action seem to rule."
+ ],
+ "mechanism": {
+  "text": [
+   "Where the path length is stationary, nearby paths have nearly the same arrow and add up. Elsewhere they cancel. Scrape off the wrong-way strips and even the mirror's end reflects."
+  ],
+  "equation": {
+   "tex": "\\begin{gathered}\\text{amplitude} = \\sum_{\\text{paths}} e^{iS/\\hbar}\\\\ \\text{light: } \\frac{S}{\\hbar} = \\frac{2\\pi\\,\\ell}{\\lambda}\\end{gathered}",
+   "caption": "Each arrow turns with the path's action; for light, with its length in wavelengths."
+  },
+  "figure": {
+   "tool": "graph",
+   "model": "mirror-paths",
+   "m": "grating",
+   "p": 0.2,
+   "caption": "Stripes of the left end only: their arrows point one way, so that end now reflects to the eye.",
+   "alt": "A mirror with its left end striped and a long arrow built from aligned small arrows"
+  }
+ },
+ "try": {
+  "q": "A 1 g ball moves 1 m in 1 s. Its action is about 4.7 times 10 to the 30 in units of h-bar. Why do we never see it take other paths?",
+  "a": [
+   "A tiny change of path changes the action by a huge number of h-bars, so the arrows spin round and cancel everywhere except right next to the path of least action.",
+   "Only that path survives: classical mechanics. An electron's action is a few h-bar, so many paths take part and it interferes."
+  ]
+ },
+ "mission": {
+  "task": "Near the quickest point x0 on the mirror, the path length is about L0 plus a times (x minus x0) squared. Show why the arrows from near x0 line up, and estimate the width of mirror that really does the reflecting.",
+  "solution": [
+   {
+    "eq": {
+     "tex": "\\begin{gathered}\\phi(x) = \\frac{2\\pi}{\\lambda}\\,\\ell(x)\\\\ \\ell(x) \\approx L_0 + a(x - x_0)^2\\end{gathered}",
+     "caption": "There is no first-order term, because x0 is where the length is stationary."
+    }
+   },
+   {
+    "t": "So near x0 the arrow's angle changes only slowly. Arrows stay within half a turn of each other while a times (x minus x0) squared is under half a wavelength."
+   },
+   {
+    "eq": {
+     "tex": "|x - x_0| \\lesssim \\sqrt{\\frac{\\lambda}{2a}}",
+     "caption": "The working width of the mirror. For visible light and a mirror a metre away it is under a millimetre."
+    }
+   }
+  ]
+ },
+ "threads": [
+  {
+   "id": "p1-least-action",
+   "label": "The principle of least action"
+  },
+  {
+   "id": "p4-double-slit",
+   "label": "Two slits: two paths"
+  }
+ ],
+ "reading": [
+  {
+   "cite": "Richard Feynman, QED: The Strange Theory of Light and Matter (Princeton University Press, 1985), chapter 2.",
+   "note": "This card's mirror, the striped grating and the arrows, all from here."
+  },
+  {
+   "cite": "Richard Feynman, The Feynman Lectures on Physics, Volume II, chapter 19: The Principle of Least Action.",
+   "url": "https://www.feynmanlectures.caltech.edu/II_19.html",
+   "note": "Free to read online."
+  }
+ ],
+ "extend": {
+  "text": [
+   "Feynman worked this out in his 1942 thesis, starting from a remark of Paul Dirac. The sum over paths gives the same predictions as Schrödinger's equation, and it is the form used in particle physics today.",
+   "The striped mirror is a diffraction grating. Scraping a CD's surface into fine tracks does the same thing, which is why it shows colours: each colour has its own spacing of stripes."
+  ]
+ }
+}
