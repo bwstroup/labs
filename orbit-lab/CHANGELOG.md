@@ -2,6 +2,7 @@
 
 Newest first. One line per change: date, who (Code or Chat), what changed.
 
+- 2026-12-16 · Code · Orbit Lab v15 (Bryan's feedback): Number Telescope starts with every section open; numbers go up to 999,999; new Light Board tab where every number starts dark and buttons (Prime, Odd, Even, divisible by 3, 5, 9, Square, Ends in, Digit sum) light up their set, stacking as AND.
 - 2026-12-16 · Code · Orbit Lab v14: new Math Mission zone, Number Telescope (Phase 1, Primes), hosted by Pix: a lit number board, Cadet lessons (Rectangle Builder, checklist board 1-20), Pilot gates with the Column switch, a Commander detector builder with the Odometer and Star Clusters, the Prime Spiral reward, an Anomaly Log and Show Dad cards. Grown-ups screen now shows the version. Brief: briefs/orbit-lab-number-telescope.md.
 - 2026-12-12 · Code · Orbit Lab: new Fuel Gauge zone, the first view built from the concept library: read a fuel graph for the rate (MA.CHG.01) and work out the total burned (MA.CHG.02), with practice numbers and mix-up hints from the library at Felix's level. Code WGT-109.
 - 2026-12-02 · Code · Version stamp added (v12, from BATON.md). No change to what the kids see.

@@ -530,6 +530,10 @@ h1,h2,h3{font-family:var(--display);font-weight:400;letter-spacing:1.5px;margin:
 button.nt-cell{cursor:pointer}
 .nt-cell .num{white-space:nowrap}
 .nt-cell.blank{visibility:hidden}
+.nt-cell.dark{border-color:#2E3B78;background:var(--navy);color:#8590C0}
+.nt-paramgroup{display:inline-flex;align-items:center;gap:6px}
+.nt-sel.nt-param{flex:none;width:auto;min-width:76px}
+.nt-paramgroup .chip{white-space:nowrap}
 .nt-cell.out{opacity:.3;border-color:transparent;background:var(--navy);color:var(--muted)}
 .nt-cell.wait{border-color:#3A4A8C;background:var(--navy);color:var(--cream)}
 .nt-cell.cur{border-color:var(--cream);box-shadow:0 0 0 3px var(--ink),0 0 0 6px var(--cream)}
@@ -3707,7 +3711,7 @@ sound();showHome();
    Motion rule: something only moves when Felix pressed, dragged or turned it, and one thing moves at a time. */
 var NT_OBS=[];function ntObserve(node,fn){if(window.ResizeObserver){const ro=new ResizeObserver(()=>fn());ro.observe(node);(NT_OBS=NT_OBS||[]).push(ro);}}
 function ntUnobserve(){(NT_OBS||[]).forEach(o=>o.disconnect());NT_OBS=[];}
-const NT_MAXN=999999999,NT_KMAX=9999999,NT_SWEEPMAX=99999,NT_RULEMAX=30,NT_DADMAX=24;
+const NT_MAXN=999999,NT_KMAX=9999,NT_SWEEPMAX=9999,NT_RULEMAX=30,NT_DADMAX=24;
 function ntIsPrime(n){if(n<2||n!==Math.floor(n))return false;if(n<4)return true;if(n%2===0||n%3===0)return false;
   for(let d=5;d*d<=n;d+=6)if(n%d===0||n%(d+2)===0)return false;return true;}
 function ntSmallestFactor(n){if(n%2===0)return 2;for(let d=3;d*d<=n;d+=2)if(n%d===0)return d;return n;}
@@ -3747,12 +3751,12 @@ function ntSpiral(N){const xs=new Int16Array(N+1),ys=new Int16Array(N+1);let x=0
 function ntSieve(N){const s=new Uint8Array(N+1).fill(1);s[0]=0;if(N>=1)s[1]=0;for(let i=2;i*i<=N;i++)if(s[i])for(let j=i*i;j<=N;j+=i)s[j]=0;return s;}
 
 /* ---------- state ---------- */
-function ntFresh(){return {v:1,tab:'cadet',rect:false,sieve:false,pilot:{clears:[],k:0,cols:10,gates:[]},cmd:{k:0,rules:[],fires:0,best:{},perfect:[]},spiral:false,spiralN:121,log:{},dad:[]};}
+function ntFresh(){return {v:1,tab:'cadet',rect:false,sieve:false,pilot:{clears:[],k:0,cols:10,gates:[]},cmd:{k:0,rules:[],fires:0,best:{},perfect:[]},spiral:false,spiralN:121,light:{k:0,on:[],ends:7,dsum:9},log:{},dad:[]};}
 function NTS(){if(!S.nt||S.nt.v!==1)S.nt=ntFresh();const f=ntFresh();for(const k of Object.keys(f))if(S.nt[k]==null)S.nt[k]=f[k];
-  for(const k of ['pilot','cmd'])for(const j of Object.keys(f[k]))if(S.nt[k][j]==null)S.nt[k][j]=f[k][j];return S.nt;}
+  for(const k of ['pilot','cmd','light'])for(const j of Object.keys(f[k]))if(S.nt[k][j]==null)S.nt[k][j]=f[k][j];return S.nt;}
 function ntToday(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;}
 function ntRank(){const s=NTS();return s.spiral?'Primes cleared':s.pilot.clears.length>=3?'Commander':s.sieve?'Pilot':'Cadet';}
-function ntUnlocked(tab){const s=NTS();return tab==='pilot'?s.sieve:tab==='cmd'?s.pilot.clears.length>=3:tab==='spiral'?s.spiral:true;}
+function ntUnlocked(tab){return true;} /* every rank is open from the start (Bryan, 2026-12-16) */
 function ntAnom(id){return (window.NT_DATA?NT_DATA.anomalies:[]).find(a=>a.id===id);}
 function ntClaim(id,btn){const s=NTS(),a=ntAnom(id);if(!a)return;
   if(!s.log[id]){s.log[id]=ntToday();award(1);SFX.ok();say('cheer',`Logged! ${a.title}. ${a.fact} (+1 ★)`);}
@@ -3761,11 +3765,11 @@ function ntClaim(id,btn){const s=NTS(),a=ntAnom(id);if(!a)return;
 function ntLogged(id){return !!NTS().log[id];}
 
 /* ---------- the zone ---------- */
-const NT_TABS=[['cadet','Cadet'],['pilot','Pilot'],['cmd','Commander'],['spiral','Spiral'],['log','Anomaly Log'],['dad','Show Dad']];
+const NT_TABS=[['cadet','Cadet'],['pilot','Pilot'],['cmd','Commander'],['light','Light Board'],['spiral','Spiral'],['log','Anomaly Log'],['dad','Show Dad']];
 function ntBadge(){return ntRank();}
 function startNT(){
   keyHandler=null;stopTimers();ntUnobserve();const st=$('#stage');st.textContent='';const s=NTS();
-  $('#dial').hidden=true;$('#peek').textContent='';$('#peek').append(el('b',{},'Rank: '+ntRank()+'. '),'Cadet, Pilot and Commander open in order. The level dial is not used here.');
+  $('#dial').hidden=true;$('#peek').textContent='';$('#peek').append(el('b',{},'Rank: '+ntRank()+'. '),'Every section is open: start anywhere. The level dial is not used here.');
   if(!window.NT_DATA){st.append(el('div',{class:'panel',style:'padding:20px'},'The Number Telescope could not load its words. Check the connection and open the zone again.'));return;}
   const tabs=el('div',{class:'mode-tabs nt-tabs',role:'group','aria-label':'Number Telescope sections'},NT_TABS.map(([k,lab])=>{
     const open=ntUnlocked(k);return el('button',{class:'chip'+(open?'':' nt-locked'),type:'button','aria-pressed':String(s.tab===k),
@@ -3775,7 +3779,7 @@ function startNT(){
   const k=s.tab;
   if(!ntUnlocked(k)){const P=NT_DATA.pix;say('hint',k==='pilot'?P.lockedPilot:k==='cmd'?P.lockedCmd:P.lockedSpiral);
     box.append(el('div',{class:'panel nt-lockpanel'},el('h2',{},NT_TABS.find(t=>t[0]===k)[1]+' is locked'),el('p',{},k==='pilot'?P.lockedPilot:k==='cmd'?`${P.lockedCmd} Cleared so far: ${s.pilot.clears.length} of 3.`:P.lockedSpiral)));return;}
-  ({cadet:ntCadet,pilot:ntPilot,cmd:ntCmd,spiral:ntSpiralView,log:ntLogView,dad:ntDadView})[k](box);
+  ({cadet:ntCadet,pilot:ntPilot,cmd:ntCmd,light:ntLight,spiral:ntSpiralView,log:ntLogView,dad:ntDadView})[k](box);
 }
 function ntDone({title,lines,stars,next,nextLabel}){
   const before=rankOf(S.stars);award(stars);SFX.win();S.done=S.done||{};S.done.nt=(S.done.nt||0)+1;save();
@@ -3953,14 +3957,14 @@ function ntSieveBoard(box){
     c.classList.remove('wait');c.classList.add('stamp');anim(c,'pop');stamped.push(n);SFX.ok();say('cheer',`No to everything: ${n} is stamped in. Prime!`);n++;qi=0;show();readout();}
   function done(){ask.textContent='All 20 checked.';btns.textContent='';const first=!s.sieve;s.sieve=true;save();
     btns.append(el('button',{class:'btn',type:'button',onclick:()=>ntGo('pilot')},'Go to Pilot'));
-    ntDone({title:'Checklist board done!',lines:[`Primes from 1 to 20: ${stamped.join(', ')}.`,`That is ${stamped.length} primes.`,first?'Pilot rank is open: ready-made gates and bigger boards.':'Run it again any time.'],stars:first?3:1,next:()=>ntGo('pilot'),nextLabel:'Go to Pilot'});}
+    ntDone({title:'Checklist board done!',lines:[`Primes from 1 to 20: ${stamped.join(', ')}.`,`That is ${stamped.length} primes.`,'Next: Pilot, with ready-made gates on bigger boards.'],stars:first?3:1,next:()=>ntGo('pilot'),nextLabel:'Go to Pilot'});}
   readout();show();
 }
 
 /* ---------- Pilot ---------- */
 function ntPilot(box){
   const s=NTS(),P=s.pilot,D=NT_DATA.pix;say('hero',D.pilot);
-  const maxK=P.clears.includes(1)?9:0;if(P.k>maxK)P.k=0;
+  const maxK=9;if(P.k>maxK)P.k=0;
   const w=ntWin(P.k),nums=ntRange(w);
   P.gates=P.gates.filter(id=>ntGate(id));
   let tries=0,lastFake=null;
@@ -3968,7 +3972,6 @@ function ntPilot(box){
     el('button',{class:'btn alt nt-step',type:'button','aria-label':'Aim at the hundred before',disabled:P.k<=0,onclick:()=>{SFX.tap();P.k--;save();startNT();}},'◀ Back 100'),
     el('div',{class:'nt-window'},el('span',{class:'label'},'Window'),el('b',{},`${withCommas(w.a)} – ${withCommas(w.b)}`)),
     el('button',{class:'btn alt nt-step',type:'button','aria-label':'Aim at the next hundred',disabled:P.k>=maxK,onclick:()=>{SFX.tap();P.k++;save();startNT();}},'Next 100 ▶'));
-  if(!maxK)aim.append(el('span',{class:'label nt-note'},'Clear 1 – 100 to aim at other hundreds.'));
   const colsRow=el('div',{class:'row',role:'radiogroup','aria-label':'Board width'},[10,6].map(c=>el('button',{class:'chip',type:'button',role:'radio','aria-checked':String(P.cols===c),'aria-pressed':String(P.cols===c),onclick:()=>{if(P.cols===c)return;SFX.tap();P.cols=c;save();startNT();}},c+' wide')));
   const gates=el('div',{class:'nt-gates',role:'group','aria-label':'Gates'});
   const {board,cells}=ntBoard({nums,cols:P.cols,tail:0,start:w.a});
@@ -4011,7 +4014,7 @@ function ntPilot(box){
     if(!fakes.length){SFX.ok();const first=!P.clears.includes(w.a);if(first)P.clears.push(w.a);save();say('cheer',D.clear);
       const open=P.clears.length>=3,justOpened=first&&P.clears.length===3;
       ntDone({title:'Board cleared!',lines:[`${cur.lit.length} primes between ${withCommas(w.a)} and ${withCommas(w.b)}.`,`Gates used: ${P.gates.map(id=>ntGate(id).label).join(' → ')}.`,
-        w.a===1&&first?'You can now aim at other hundreds.':'',justOpened?'Commander rank is open: build your own detector.':open?'':`Boards cleared: ${P.clears.length} of 3 for Commander.`].filter(Boolean),
+        justOpened?'Three boards cleared: try Commander and build your own detector.':''].filter(Boolean),
         stars:first?2:1,next:justOpened?()=>ntGo('cmd'):(P.k<9&&P.clears.includes(1))?()=>{P.k++;save();startNT();}:null,nextLabel:justOpened?'Go to Commander':'Next 100'});return;}
     const f=fakes[0];if(f!==lastFake){tries=0;lastFake=f;}tries++;SFX.no();
     fakes.forEach(n=>cells.get(n).classList.add('fake'));
@@ -4025,19 +4028,19 @@ function ntPilot(box){
 
 /* ---------- Commander ---------- */
 function ntOdometer(start,onAim,from){/* nine wheels; the last two stay at 01 because every window starts at a hundred-and-one */
-  const digits=String(start).padStart(9,'0').split(''),old=from!=null?String(from).padStart(9,'0').split(''):digits,wrap=el('div',{class:'nt-odo',role:'group','aria-label':`Telescope aim: ${withCommas(start)}`});
-  digits.forEach((d,i)=>{const p=8-i,fixed=p<2;
+  const digits=String(start).padStart(6,'0').split(''),old=from!=null?String(from).padStart(6,'0').split(''):digits,wrap=el('div',{class:'nt-odo',role:'group','aria-label':`Telescope aim: ${withCommas(start)}`});
+  digits.forEach((d,i)=>{const p=5-i,fixed=p<2;
     const wheel=el('div',{class:'nt-wheel'+(fixed?' fixed':'')},el('span',{class:'nt-digit'},el('span',{class:'nt-strip',style:`--d:${old[i]}`,'data-d':d},'0123456789'.split('').map(x=>el('i',{},x)))));
     if(!fixed){wheel.prepend(el('button',{class:'nt-roll',type:'button','aria-label':`Turn the ${NT_PLACES[p]} wheel up`,onclick:()=>onAim(p,1)},'▲'));
       wheel.append(el('button',{class:'nt-roll',type:'button','aria-label':`Turn the ${NT_PLACES[p]} wheel down`,onclick:()=>onAim(p,-1)},'▼'));}
-    wrap.append(wheel);if(p===6||p===3)wrap.append(el('span',{class:'nt-comma','aria-hidden':'true'},','));});
+    wrap.append(wheel);if(p===3)wrap.append(el('span',{class:'nt-comma','aria-hidden':'true'},','));});
   requestAnimationFrame(()=>requestAnimationFrame(()=>wrap.querySelectorAll('.nt-strip').forEach(x=>x.style.setProperty('--d',x.dataset.d))));
   return wrap;}
 const NT_PLACES=['ones','tens','hundreds','thousands','ten-thousands','hundred-thousands','millions','ten-millions','hundred-millions'];
 function ntCmd(box){
   const s=NTS(),C=s.cmd,D=NT_DATA.pix;say('hero',D.cmd);
   C.rules=C.rules.filter(r=>r&&NT_PARTS[r.part]);
-  if(C.k>NT_KMAX)C.k=0;
+  if(C.k>NT_KMAX)C.k=0;C.rules.forEach(r=>{if(r.part==='sweep'&&r.n>NT_SWEEPMAX)r.n=NT_SWEEPMAX;});
   let w=ntWin(C.k),nums=ntRange(w),tail=ntTail(w);
   const aimBox=el('div',{class:'panel nt-ctl'}),rulesBox=el('div',{class:'panel nt-ctl'}),boardBox=el('div',{class:'panel nt-boardpanel'}),readBox=el('div',{class:'panel nt-askpanel','aria-live':'polite'}),look=el('div',{class:'nt-look'});
   box.append(aimBox,rulesBox,boardBox,readBox,look);
@@ -4048,8 +4051,8 @@ function ntCmd(box){
     const odo=ntOdometer(w.a,(p,dir)=>{SFX.flip();const digit=Math.floor(C.k/10**(p-2))%10,nd=(digit+dir+10)%10;setK(C.k+(nd-digit)*10**(p-2),true);},from);
     aimBox.append(el('div',{class:'nt-aimtop'},el('span',{class:'label'},'Telescope aim (turn the wheels)'),el('b',{class:'nt-window'},`${withCommas(w.a)} – ${withCommas(w.b)}`)),odo,
       el('div',{class:'row nt-zoom'},el('span',{class:'label'},'Jump further out'),
-        ...[[10,'× 10'],[1000,'× 1,000'],[1000000,'× 1,000,000']].map(([f,lab])=>el('button',{class:'chip',type:'button',disabled:C.k===0||C.k*f>NT_KMAX,'aria-label':`Aim ${lab.replace('×','times')} further out`,onclick:()=>{SFX.tap();setK(C.k*f);}},lab)),
-        el('button',{class:'chip',type:'button',onclick:()=>{SFX.tap();const dg=ri(3,9);setK(ri(Math.floor(10**(dg-1)/100),Math.floor((10**dg-1)/100)-1));}},'Random window'),
+        ...[[10,'× 10'],[100,'× 100'],[1000,'× 1,000']].map(([f,lab])=>el('button',{class:'chip',type:'button',disabled:C.k===0||C.k*f>NT_KMAX,'aria-label':`Aim ${lab.replace('×','times')} further out`,onclick:()=>{SFX.tap();setK(C.k*f);}},lab)),
+        el('button',{class:'chip',type:'button',onclick:()=>{SFX.tap();const dg=ri(3,6);setK(ri(Math.floor(10**(dg-1)/100),Math.floor((10**dg-1)/100)-1));}},'Random window'),
         el('button',{class:'chip',type:'button',disabled:C.k===0,onclick:()=>{SFX.tap();setK(0);}},'Back to 1 – 100')),
       w.a===1?el('div',{class:'label nt-note'},'The jumps work once the window is past 1 – 100: turn a wheel first.'):'');
   }
@@ -4060,8 +4063,8 @@ function ntCmd(box){
       const actBtn=el('button',{class:'chip nt-act '+(r.act==='keep'?'keep':'outr'),type:'button','aria-label':`Rule ${i+1}: ${r.act==='keep'?'Keep':'Knock out'}. Tap to switch.`,onclick:()=>{SFX.tap();r.act=r.act==='keep'?'out':'keep';save();paintRules();}},r.act==='keep'?'Keep':'Knock out');
       const sel=el('select',{class:'nt-sel','aria-label':`Rule ${i+1} test`,onchange:e=>{r.part=e.target.value;if(r.part==='sweep'&&r.n<2)r.n=2;save();paintRules();}},
         Object.entries(NT_PARTS).map(([k,p])=>{const o=el('option',{value:k},'if it '+p.label);if(k===r.part)o.selected=true;return o;}));
-      const inp=el('input',{class:'nt-num',type:'text',inputmode:'numeric',pattern:'[0-9]*',maxlength:r.part==='sweep'?'5':'9',value:String(r.n),'aria-label':`Rule ${i+1} number`,
-        oninput:e=>{const v=e.target.value.replace(/[^0-9]/g,'');e.target.value=v;r.n=v===''?NaN:parseInt(v,10);bad.textContent=ntRuleOk(r)?'':(r.part==='sweep'?'Use 2 to 99,999.':'Type a number.');save();}});
+      const inp=el('input',{class:'nt-num',type:'text',inputmode:'numeric',pattern:'[0-9]*',maxlength:r.part==='sweep'?'4':'6',value:String(r.n),'aria-label':`Rule ${i+1} number`,
+        oninput:e=>{const v=e.target.value.replace(/[^0-9]/g,'');e.target.value=v;r.n=v===''?NaN:parseInt(v,10);bad.textContent=ntRuleOk(r)?'':(r.part==='sweep'?'Use 2 to 9,999.':'Type a number.');save();}});
       const bad=el('span',{class:'nt-bad'},ntRuleOk(r)?'':'Type a number.');
       list.append(el('li',{class:'nt-rule'},el('span',{class:'nt-ord'},String(i+1)),actBtn,sel,inp,bad,
         el('span',{class:'nt-ruleops'},
@@ -4084,7 +4087,7 @@ function ntCmd(box){
       el('div',{class:'nt-score'},el('span',{},el('b',{},`${Sc.caught} of ${Sc.members}`),' primes caught'),el('span',{},el('b',{},String(Sc.fakes.length)),' fakes let through'),el('span',{},el('b',{},withCommas(F.checks)),' checks used')),
       F.best!=null?el('div',{class:'label'},`Fewest checks for a perfect fire on a ${F.dg}-digit window: ${withCommas(F.best)}`):'');}
   function fire(){
-    const bad=C.rules.findIndex(r=>!ntRuleOk(r));if(bad>=0){SFX.no();say('hint',`Rule ${bad+1} needs a number${C.rules[bad].part==='sweep'?' from 2 to 99,999':''}.`);return;}
+    const bad=C.rules.findIndex(r=>!ntRuleOk(r));if(bad>=0){SFX.no();say('hint',`Rule ${bad+1} needs a number${C.rules[bad].part==='sweep'?' from 2 to 9,999':''}.`);return;}
     if(!C.rules.length){SFX.no();say('hint','Add at least one rule first.');return;}
     SFX.tap();stopTimers();look.textContent='';
     const R=ntFire(nums,C.rules),Sc=ntScore(nums,R.lit);C.fires++;
@@ -4100,7 +4103,7 @@ function ntCmd(box){
       if(perfect){SFX.ok();const first=!C.perfect.includes(w.a);if(first)C.perfect.push(w.a);
         const unlock=!s.spiral&&w.a>100;if(unlock)s.spiral=true;save();say('cheer',D.perfect);
         if(first||unlock)ntDone({title:unlock?'Primes cleared!':'Perfect detector!',lines:[`${Sc.members} ${Sc.members===1?'prime':'primes'} in ${withCommas(w.a)} – ${withCommas(w.b)}, all caught, no fakes.`,`Checks used: ${withCommas(R.checks)}. Can a shorter detector still be perfect?`,
-          unlock?'The Prime Spiral is open.':''].filter(Boolean),stars:unlock?5:3,next:unlock?()=>ntGo('spiral'):null,nextLabel:'See the Spiral'});
+          unlock?'That is a perfect detector beyond 100: Primes cleared.':''].filter(Boolean),stars:unlock?5:3,next:unlock?()=>ntGo('spiral'):null,nextLabel:'See the Spiral'});
         return;}
       SFX.no();
       if(Sc.fakes.length)say('hint',`${withCommas(Sc.fakes[0])}${Sc.fakes.length>1?` and ${Sc.fakes.length-1} more`:''} got through, but ${Sc.fakes.length>1?'they are':'it is'} not prime. Tap ${Sc.fakes.length>1?'one':'it'} to look closer, then add a rule that catches ${Sc.fakes.length>1?'them':'it'}.`);
@@ -4140,7 +4143,7 @@ function ntCloser(N){
 function ntCluster(N){
   const wrap=el('div',{class:'nt-cluster'}),msg=el('div',{class:'nt-odoout','aria-live':'polite'});
   const root={n:N,kids:null,tries:0};let sel=root;
-  const inp=el('input',{class:'nt-num',type:'text',inputmode:'numeric',pattern:'[0-9]*',maxlength:'9','aria-label':'Split by'});
+  const inp=el('input',{class:'nt-num',type:'text',inputmode:'numeric',pattern:'[0-9]*',maxlength:'6','aria-label':'Split by'});
   const tree=el('div',{class:'nt-tree'});
   function leaves(t){return t.kids?leaves(t.kids[0]).concat(leaves(t.kids[1])):[t];}
   function node(t){const isP=ntIsPrime(t.n),b=el('button',{class:'nt-star'+(t===sel?' sel':'')+(t.kids?' split':'')+(isP&&!t.kids?' prime':'')+(t.fresh?' fresh':''),type:'button',
@@ -4165,6 +4168,69 @@ function ntCluster(N){
     split();}},'Split'));
   inp.addEventListener('keydown',e=>{if(e.key==='Enter')row.querySelector('.btn').click();});
   wrap.append(tree,row,msg);paint();return wrap;
+}
+
+/* ---------- Light Board: every number starts dark; each button lights the numbers in its set.
+   Buttons stack as AND: Prime, then Odd lights only the odd primes. (Bryan, 2026-12-16) */
+const NT_LIGHTS=[
+  {id:'prime',label:()=>'Prime',test:n=>ntIsPrime(n)},
+  {id:'odd',label:()=>'Odd',test:n=>n%2===1},
+  {id:'even',label:()=>'Even',test:n=>n%2===0},
+  {id:'d3',label:()=>'Divisible by 3',test:n=>n%3===0},
+  {id:'d5',label:()=>'Divisible by 5',test:n=>n%5===0},
+  {id:'d9',label:()=>'Divisible by 9',test:n=>n%9===0},
+  {id:'sq',label:()=>'Square',test:n=>{const r=Math.round(Math.sqrt(n));return r*r===n;}},
+  {id:'ends',label:L=>`Ends in ${L.ends}`,test:(n,L)=>n%10===L.ends,param:'ends',opts:[0,1,2,3,4,5,6,7,8,9]},
+  {id:'dsum',label:L=>`Digit sum is ${L.dsum}`,test:(n,L)=>ntDigitSum(n)===L.dsum,param:'dsum',opts:Array.from({length:54},(_,i)=>i+1)},
+];
+function ntLightSet(nums,on,L){const F=on.map(id=>NT_LIGHTS.find(f=>f.id===id)).filter(Boolean);return F.length?nums.filter(n=>F.every(f=>f.test(n,L))):[];}
+function ntLight(box){
+  const s=NTS(),L=s.light;if(!(L.k>=0&&L.k<=NT_KMAX))L.k=0;L.on=L.on.filter(id=>NT_LIGHTS.some(f=>f.id===id));
+  say('hero',NT_DATA.pix.light);
+  const w=ntWin(L.k),nums=ntRange(w),tail=ntTail(w);
+  const go=k=>{SFX.tap();L.k=Math.max(0,Math.min(NT_KMAX,k));save();startNT();};
+  const jump=el('input',{class:'nt-num',type:'text',inputmode:'numeric',pattern:'[0-9]*',maxlength:'6','aria-label':'A number to aim at, 1 to 999,999'});
+  const doJump=()=>{const n=parseInt(jump.value,10);if(!(n>=1&&n<=NT_MAXN)){SFX.no();say('hint','Type a number from 1 to 999,999.');return;}go(Math.floor((n-1)/100));};
+  jump.addEventListener('keydown',e=>{if(e.key==='Enter')doJump();});
+  const aim=el('div',{class:'row nt-aim'},
+    el('button',{class:'btn alt nt-step',type:'button','aria-label':'Aim at the hundred before',disabled:L.k<=0,onclick:()=>go(L.k-1)},'◀ Back 100'),
+    el('div',{class:'nt-window'},el('span',{class:'label'},'Window'),el('b',{},`${withCommas(w.a)} – ${withCommas(w.b)}`)),
+    el('button',{class:'btn alt nt-step',type:'button','aria-label':'Aim at the next hundred',disabled:L.k>=NT_KMAX,onclick:()=>go(L.k+1)},'Next 100 ▶'));
+  const aim2=el('div',{class:'row nt-aim'},el('span',{class:'label'},'Aim at'),jump,el('button',{class:'chip',type:'button',onclick:doJump},'Go'),
+    el('button',{class:'chip',type:'button',onclick:()=>go(ri(0,NT_KMAX))},'Random hundred'),el('button',{class:'chip',type:'button',disabled:L.k===0,onclick:()=>go(0)},'Back to 1 – 100'));
+  const btns=el('div',{class:'nt-gates',role:'group','aria-label':'Light-up buttons'});
+  const {board,cells}=ntBoard({nums,cols:10,tail,start:w.a});
+  cells.forEach(c=>c.classList.add('dark'));
+  const read=el('div',{class:'nt-read','aria-live':'polite'});
+  let lit=[],prevAnom=new Set();
+  box.append(el('div',{class:'panel nt-ctl'},aim,aim2,el('div',{class:'label'},'Light up the numbers that are… (more buttons: a number must fit all of them)'),btns),
+    el('div',{class:'panel nt-boardpanel'},tail?el('div',{class:'label nt-note'},tail>0?`Each square shows the last ${tail} digits.`:'Squares show the numbers without commas.'):'',board),
+    el('div',{class:'panel nt-askpanel'},read,el('div',{class:'row'},
+      el('button',{class:'btn alt',type:'button',disabled:!L.on.length,onclick:()=>{SFX.tap();L.on=[];save();startNT();}},'All dark again'),
+      ntDadButton(()=>({kind:'board',title:`Light Board ${withCommas(w.a)} – ${withCommas(w.b)}: ${L.on.map(id=>NT_LIGHTS.find(f=>f.id===id).label(L)).join(' AND ')||'nothing on'}`,a:w.a,b:w.b,cols:10,lit,anom:[...prevAnom],lines:[`Lit: ${lit.length} of ${nums.length}`]})))));
+  function paintBtns(){btns.textContent='';NT_LIGHTS.forEach(f=>{const on=L.on.includes(f.id);
+    const b=el('button',{class:'chip nt-gate',type:'button','aria-pressed':String(on),onclick:()=>{SFX.tap();if(on)L.on=L.on.filter(x=>x!==f.id);else L.on.push(f.id);save();paintBtns();apply();}},f.label(L));
+    if(!f.param){btns.append(b);return;}
+    const sel=el('select',{class:'nt-sel nt-param','aria-label':f.id==='ends'?'Last digit':'Digit sum',onchange:e=>{L[f.param]=+e.target.value;save();paintBtns();apply();}},
+      f.opts.map(v=>{const o=el('option',{value:String(v)},String(v));if(v===L[f.param])o.selected=true;return o;}));
+    btns.append(el('span',{class:'nt-paramgroup'},b,sel));});}
+  function apply(){
+    lit=ntLightSet(nums,L.on,L);const Ls=new Set(lit);
+    cells.forEach((c,n)=>{c.classList.toggle('dark',!Ls.has(n));});
+    /* anomalies: a single lit prime that a "never prime" rule should have ruled out */
+    const anom=[];cells.forEach(c=>{if(c.classList.contains('anom'))ntUntag(c);});
+    if(L.on.includes('prime')&&lit.length===1){const n=lit[0],on=id=>L.on.includes(id);
+      const id=n===2&&on('even')?'p-two':n===5&&(on('d5')||(on('ends')&&L.ends===5))?'p-five':n===3&&on('d3')?'p-three':null;
+      if(id){ntTag(cells.get(n),id,String(n),!prevAnom.has(n));anom.push(n);}}
+    prevAnom=new Set(anom);
+    read.textContent='';const names=L.on.map(id=>NT_LIGHTS.find(f=>f.id===id).label(L));
+    read.append(el('div',{},el('span',{class:'label'},'Buttons on: '),names.length?names.join(' AND '):'none. Press a button to light up its numbers.'),
+      el('div',{},el('span',{class:'label'},'Lit: '),L.on.length?ntListLine(lit):'nothing yet'),
+      el('div',{},el('span',{class:'label'},'Count: '),`${lit.length} of ${nums.length}`));
+    if(L.on.length&&!lit.length)say('hint','Nothing lights up: no number in this window fits every button. Turn one off, or aim somewhere else.');
+    else if(anom.length)say('hint','Only one number lit up, and it should not be there. An anomaly: tap it to log it.');
+  }
+  paintBtns();apply();
 }
 
 /* ---------- Prime Spiral ---------- */
@@ -4200,13 +4266,13 @@ function ntSpiralView(box){
   ntObserve(cv.parentNode,draw);
   requestAnimationFrame(draw);
 }
-window.__nt={ntIsPrime,ntSmallestFactor,ntDigitSum,ntWin,ntTail,ntLabel,ntPilotRun,ntFire,ntScore,ntSpiral,ntSieve,NT_GATES,NT_PARTS,ntRuleOk};
+window.__nt={ntLightSet,NT_LIGHTS,ntIsPrime,ntSmallestFactor,ntDigitSum,ntWin,ntTail,ntLabel,ntPilotRun,ntFire,ntScore,ntSpiral,ntSieve,NT_GATES,NT_PARTS,ntRuleOk};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#overlay').hidden&&$('#overlay .crew-win, #overlay .grown')){closeOverlay();buildMap();}});
 </script>
 
 <!-- app-version: start -->
 <!-- Kept in step with BATON.md. To change it, change BATON.md and run tools/sync_versions.py. -->
-<script>window.APP_VERSION={"app": "Orbit Lab", "code": "WGT-109", "version": "v14", "date": "2026-12-16"};</script>
+<script>window.APP_VERSION={"app": "Orbit Lab", "code": "WGT-109", "version": "v15", "date": "2026-12-16"};</script>
 <!-- app-version: end -->
 </body>
 </html>

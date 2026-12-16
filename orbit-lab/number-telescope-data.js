@@ -11,7 +11,7 @@ window.NT_DATA = {
   anomalies: [
     { id: 'p-two', fam: 'primes', title: '2 is the only even prime',
       fact: 'Every other even number has 2 as a factor, so it makes more than one rectangle. 2 makes only one: a line of 2 dots.',
-      where: 'Watch what the Even gate does to 2.' },
+      where: 'Watch what Even does to 2.' },
     { id: 'p-five', fam: 'primes', title: '5 is the only prime that ends in 5',
       fact: 'Every number that ends in 0 or 5 can be split into fives. 5 itself is just one five, so it stays prime.',
       where: 'Watch the numbers that end in 5.' },
@@ -32,7 +32,7 @@ window.NT_DATA = {
       where: 'Use the Odometer on a big number.' },
     { id: 'p-spiral', fam: 'primes', title: 'The spiral\'s arms: an open mystery',
       fact: 'Stanislaw Ulam found these diagonal arms in 1963, doodling during a long talk. Some diagonals are crowded with primes and others are nearly empty. Mathematicians have a good guess why, but nobody has proved it yet.',
-      where: 'Something is waiting at the end of the Primes ranks.' }
+      where: 'Wind the Prime Spiral far out.' }
   ],
 
   /* Cadet, Rectangle Builder: the numbers, in order, and what Pix says. */
@@ -71,6 +71,7 @@ window.NT_DATA = {
     pilot: 'Turn on gates to knock numbers out. When only primes are lit, press Check my set.',
     cmd: 'No ready-made gates here. Build your own detector, aim the telescope, then fire.',
     spiral: 'The numbers wind out from 1 in the middle. Primes are lit. Drag the slider to wind it further.',
+    light: 'Every number starts dark. Press a button to light up the numbers in its set. Press more buttons, and a number has to fit all of them.',
     log: 'Your Anomaly Log. Empty slots are anomalies still out there.',
     dad: 'Cards you saved to show Dad.',
     lockedPilot: 'Pilot opens after the Cadet checklist board.',
