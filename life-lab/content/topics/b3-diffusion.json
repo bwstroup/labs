@@ -1,0 +1,93 @@
+{
+ "id": "b3-diffusion",
+ "module": "B3",
+ "title": "Diffusion and cell size",
+ "level": "L1",
+ "prereqs": [
+  {
+   "id": "b3-membranes",
+   "label": "Membranes"
+  }
+ ],
+ "interactive": {
+  "tool": "graph",
+  "model": "diffusion-size",
+  "caption": "Fig. 1 · Left, the cell to scale. Right, time to cross the radius by diffusion in one dimension, against radius; both in powers of ten. In three dimensions it is a third.",
+  "eqCaption": "Surface per volume, and crossing time."
+ },
+ "idea": [
+  "Food and oxygen enter through the surface, but the whole volume needs them. As a cell grows, its volume outgrows its surface.",
+  "Diffusion is quick over a few micrometres and slow over a millimetre, so most cells stay small."
+ ],
+ "mechanism": {
+  "text": [
+   "For a sphere, surface over volume is 3 over r: double the radius and each bit of volume has half the surface.",
+   "A diffusing molecule wanders at random, so the time to go a distance r grows with r squared: ten times as far takes a hundred times as long. D says how fast it wanders; a protein in crowded cytoplasm is about eighty times slower than oxygen in water."
+  ],
+  "equation": {
+   "tex": "\\begin{gathered}\\frac{A}{V} = \\frac{3}{r}\\\\ t \\approx \\frac{r^2}{2D}\\ \\text{(1D)},\\ \\ \\frac{r^2}{6D}\\ \\text{(3D)}\\end{gathered}",
+   "caption": "Surface per volume, and time to wander r."
+  },
+  "figure": {
+   "tool": "graph",
+   "model": "diffusion-size",
+   "r": 100,
+   "m": "protein",
+   "caption": "A protein across a 100 µm cell: about 3 minutes.",
+   "alt": "A large cell and the time-against-radius graph at 100 micrometres for a protein"
+  }
+ },
+ "try": {
+  "q": "A nerve cell's axon can be a metre long. How long would a protein take to diffuse from the cell body to the end?",
+  "a": [
+   "t = (10⁶ µm)² / (2 × 27 µm²/s) ≈ 2 × 10¹⁰ s: about 600 years.",
+   "So nerve cells do not wait for diffusion. Motor proteins carry cargo down the axon at about a micrometre a second."
+  ]
+ },
+ "mission": {
+  "task": "With D = 1000 µm²/s, work out surface over volume and the one-dimensional crossing time for cells of radius 1, 10 and 100 µm. What happens to each when the radius goes up ten times?",
+  "solution": [
+   {
+    "eq": {
+     "tex": "\\begin{gathered}r = 1,\\ 10,\\ 100\\ \\mu\\text{m}\\\\ A/V = 3,\\ 0.3,\\ 0.03\\ \\mu\\text{m}^{-1}\\end{gathered}",
+     "caption": "Surface per volume falls ten times."
+    }
+   },
+   {
+    "eq": {
+     "tex": "\\begin{gathered}t = \\frac{r^2}{2000}\\\\ = 0.0005,\\ 0.05,\\ 5\\ \\text{s}\\end{gathered}",
+     "caption": "Crossing time rises a hundred times."
+    }
+   }
+  ]
+ },
+ "threads": [
+  {
+   "id": "life-lab/B7/b7-kleiber",
+   "label": "Kleiber's law: scaling"
+  },
+  {
+   "id": "life-lab/B10/b10-nutrient-cycles",
+   "label": "Diffusion in ecosystems"
+  },
+  {
+   "id": "b3-motors",
+   "label": "Motor proteins"
+  }
+ ],
+ "reading": [
+  {
+   "cite": "Howard Berg, Random Walks in Biology (Princeton University Press).",
+   "note": "Diffusion in cells, short and exact."
+  },
+  {
+   "cite": "Swaminathan, Hoang and Verkman, Photobleaching recovery and anisotropy decay of green fluorescent protein GFP-S65T in solution and cells, Biophysical Journal 72 (1997) 1900–1907.",
+   "note": "The protein value used here: 27 µm²/s in cytoplasm.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/9083693/"
+  },
+  {
+   "cite": "CRC Handbook of Chemistry and Physics, diffusion coefficients in water at 25 °C.",
+   "note": "Oxygen 2.1 and glucose 0.67, in 10⁻⁹ m²/s."
+  }
+ ]
+}

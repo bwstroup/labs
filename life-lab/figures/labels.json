@@ -1,0 +1,130 @@
+{
+ "cell": [
+  {
+   "text": "cell membrane",
+   "x": 0.3115,
+   "y": 0.3406
+  },
+  {
+   "text": "nucleolus",
+   "x": 0.4621,
+   "y": 0.4947
+  },
+  {
+   "text": "rough ER",
+   "x": 0.3504,
+   "y": 0.5131
+  },
+  {
+   "text": "mitochondrion",
+   "x": 0.3292,
+   "y": 0.6328
+  },
+  {
+   "text": "ribosomes",
+   "x": 0.4319,
+   "y": 0.7391
+  },
+  {
+   "text": "nucleus",
+   "x": 0.5204,
+   "y": 0.585
+  },
+  {
+   "text": "lysosome",
+   "x": 0.6038,
+   "y": 0.2875
+  },
+  {
+   "text": "Golgi",
+   "x": 0.6763,
+   "y": 0.3937
+  },
+  {
+   "text": "smooth ER",
+   "x": 0.6267,
+   "y": 0.6912
+  }
+ ],
+ "filaments": [
+  {
+   "text": "microtubule",
+   "x": 0.3958,
+   "y": 0.3
+  },
+  {
+   "text": "intermediate filament",
+   "x": 0.3958,
+   "y": 0.6719
+  },
+  {
+   "text": "actin filament",
+   "x": 0.3958,
+   "y": 0.8906
+  }
+ ],
+ "death": [
+  {
+   "text": "shrinks",
+   "x": 0.2958,
+   "y": 0.2969
+  },
+  {
+   "text": "blebs",
+   "x": 0.4875,
+   "y": 0.2313
+  },
+  {
+   "text": "apoptotic bodies",
+   "x": 0.6792,
+   "y": 0.2969
+  },
+  {
+   "text": "eaten whole",
+   "x": 0.8708,
+   "y": 0.2031
+  },
+  {
+   "text": "swells",
+   "x": 0.2958,
+   "y": 0.7656
+  },
+  {
+   "text": "bursts",
+   "x": 0.4875,
+   "y": 0.7656
+  },
+  {
+   "text": "inflammation",
+   "x": 0.6792,
+   "y": 0.7656
+  }
+ ],
+ "membrane": [
+  {
+   "text": "lipid bilayer",
+   "x": 0.0958,
+   "y": 0.5
+  },
+  {
+   "text": "channel",
+   "x": 0.2292,
+   "y": 0.5
+  },
+  {
+   "text": "carrier",
+   "x": 0.4792,
+   "y": 0.5
+  },
+  {
+   "text": "pump",
+   "x": 0.75,
+   "y": 0.5
+  },
+  {
+   "text": "ATP",
+   "x": 0.6875,
+   "y": 0.7688
+  }
+ ]
+}

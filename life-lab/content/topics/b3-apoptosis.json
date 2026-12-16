@@ -1,0 +1,113 @@
+{
+ "id": "b3-apoptosis",
+ "module": "B3",
+ "title": "Apoptosis: a tidy death",
+ "level": "L1",
+ "prereqs": [
+  {
+   "id": "b3-organelles",
+   "label": "Organelles"
+  }
+ ],
+ "figure": {
+  "src": "figures/death.svg",
+  "alt": "Two rows of cells. Top: a cell shrinks, blebs, breaks into bodies and is eaten. Bottom: a cell swells, bursts and causes inflammation",
+  "caption": "Fig. 1 · Apoptosis above, necrosis below.",
+  "credit": "Hand-built SVG · Code"
+ },
+ "idea": [
+  "Cells can kill themselves on purpose, in a tidy way that harms nothing around them. This is apoptosis.",
+  "A cell that dies by injury swells and bursts instead, spilling its contents and causing inflammation. This is necrosis."
+ ],
+ "mechanism": {
+  "text": [
+   "Apoptosis is run by enzymes called caspases, kept switched off until needed. A damaged cell, or a signal from outside, switches the first ones on, and each switches on more.",
+   "The cell shrinks, cuts its DNA into pieces and bulges into blebs. It breaks into small sealed packages that flag themselves to be eaten. Nothing leaks.",
+   "Apoptosis shapes the body as it grows: the webs between a foetus's fingers die this way. Cancer cells often learn to switch it off."
+  ]
+ },
+ "try": {
+  "q": "Why does a sunburn peel?",
+  "a": [
+   "Ultraviolet light damages the DNA of skin cells. Too badly damaged cells start apoptosis rather than risk dividing with broken DNA.",
+   "The dead layer comes away in sheets."
+  ]
+ },
+ "mission": {
+  "task": "Label the two ways to die from memory: the four stages of apoptosis on the top row and the three of necrosis on the bottom. Then show the answer figure and check.",
+  "mode": "label",
+  "figure": {
+   "src": "figures/death-blank.svg",
+   "alt": "Two rows of cells dying, unlabelled",
+   "aspect": 1.5
+  },
+  "labels": [
+   {
+    "text": "shrinks",
+    "x": 0.2958,
+    "y": 0.2969
+   },
+   {
+    "text": "blebs",
+    "x": 0.4875,
+    "y": 0.2313
+   },
+   {
+    "text": "apoptotic bodies",
+    "x": 0.6792,
+    "y": 0.2969
+   },
+   {
+    "text": "eaten whole",
+    "x": 0.8708,
+    "y": 0.2031
+   },
+   {
+    "text": "swells",
+    "x": 0.2958,
+    "y": 0.7656
+   },
+   {
+    "text": "bursts",
+    "x": 0.4875,
+    "y": 0.7656
+   },
+   {
+    "text": "inflammation",
+    "x": 0.6792,
+    "y": 0.7656
+   }
+  ],
+  "answer": {
+   "src": "figures/death.svg",
+   "alt": "Apoptosis and necrosis labelled",
+   "caption": "Apoptosis: shrinks, blebs, apoptotic bodies, eaten whole. Necrosis: swells, bursts, inflammation.",
+   "credit": "Hand-built SVG · Code"
+  }
+ },
+ "threads": [
+  {
+   "id": "b3-cell-cycle",
+   "label": "Checkpoints"
+  },
+  {
+   "id": "life-lab/B9/b9-inflammation",
+   "label": "Inflammation"
+  },
+  {
+   "id": "life-lab/B4/b4-morphogens",
+   "label": "Shaping an embryo"
+  }
+ ],
+ "reading": [
+  {
+   "cite": "Alberts and others, Molecular Biology of the Cell, chapter on cell death (W. W. Norton).",
+   "note": "Caspases and the two routes in."
+  },
+  {
+   "cite": "Kerr, Wyllie and Currie, Apoptosis: a basic biological phenomenon with wide-ranging implications in tissue kinetics, British Journal of Cancer 26 (1972) 239–257.",
+   "note": "The paper that named it.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/4561027/"
+  }
+ ]
+}

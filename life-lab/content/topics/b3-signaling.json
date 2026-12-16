@@ -1,0 +1,71 @@
+{
+ "id": "b3-signaling",
+ "module": "B3",
+ "title": "Cell signaling",
+ "level": "L1",
+ "prereqs": [
+  {
+   "id": "b3-membranes",
+   "label": "Membranes"
+  }
+ ],
+ "interactive": {
+  "tool": "graph",
+  "model": "cascade",
+  "caption": "Fig. 1 · An amplifying chain. Bars are on a scale of powers of ten. Drag sideways to change the gain.",
+  "eqCaption": "Output after k steps that each switch on g."
+ },
+ "idea": [
+  "A signal such as a hormone cannot pass the membrane. It docks on a receptor outside, and the receptor passes the message on inside.",
+  "Each step switches on many molecules of the next, so one hormone molecule can change a whole cell."
+ ],
+ "mechanism": {
+  "text": [
+   "Adrenaline on a liver cell is the classic case. One receptor switches on several G proteins; each G protein switches on an enzyme that makes many messenger molecules; these switch on kinases, which switch on enzymes that release sugar.",
+   "With a gain of g at each of k steps, the output is g to the power k. The chain also lets the cell add brakes and cross-links at each step."
+  ],
+  "equation": {
+   "tex": "N = g^{k}",
+   "caption": "Gain g at each of k steps."
+  }
+ },
+ "try": {
+  "q": "Three steps each switch on 10. If one step is made twice as strong, switching on 20, how much does the output change?",
+  "a": [
+   "It doubles, from 1000 to 2000. Doubling every step would give 8000, eight times."
+  ]
+ },
+ "mission": {
+  "task": "Draw a signal pathway from memory: a hormone outside, its receptor in the membrane, two kinases, a transcription factor and the gene it switches on. Mark where the signal is amplified. Then show the answer figure and check.",
+  "answer": {
+   "src": "figures/signaling-answer.svg",
+   "alt": "A pathway from a hormone outside to a receptor, two kinases, a transcription factor and a gene in the nucleus",
+   "caption": "Each step switches on many of the next.",
+   "credit": "Hand-built SVG · Code"
+  }
+ },
+ "threads": [
+  {
+   "id": "life-lab/B8/b8-endocrine",
+   "label": "Endocrine control"
+  },
+  {
+   "id": "life-lab/B8/b8-homeostasis",
+   "label": "Feedback in homeostasis"
+  },
+  {
+   "id": "life-lab/B1/b1-allostery",
+   "label": "Allostery and Hill"
+  }
+ ],
+ "reading": [
+  {
+   "cite": "Wendell Lim, Bruce Mayer and Tony Pawson, Cell Signaling (Garland Science).",
+   "note": "Signaling as wiring, with many diagrams."
+  },
+  {
+   "cite": "Alberts and others, Molecular Biology of the Cell, chapter on cell signaling (W. W. Norton).",
+   "note": "The adrenaline cascade step by step."
+  }
+ ]
+}

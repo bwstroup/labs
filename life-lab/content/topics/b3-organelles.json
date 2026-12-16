@@ -1,0 +1,117 @@
+{
+ "id": "b3-organelles",
+ "module": "B3",
+ "title": "Organelles: the rooms of a cell",
+ "level": "L1",
+ "prereqs": [],
+ "figure": {
+  "src": "figures/cell.svg",
+  "alt": "An animal cell with its nucleus, nucleolus, rough and smooth ER, Golgi, mitochondrion, lysosome and ribosomes labelled",
+  "caption": "Fig. 1 · An animal cell, simplified. A real one holds hundreds of mitochondria.",
+  "credit": "Hand-built SVG · Code"
+ },
+ "idea": [
+  "An animal cell is divided into rooms by membranes. Each room keeps its own chemistry apart from the rest.",
+  "The nucleus keeps the DNA, the ER and Golgi build and ship proteins, mitochondria make ATP, and lysosomes break things down."
+ ],
+ "mechanism": {
+  "text": [
+   "Follow one secreted protein. Its gene is read in the nucleus; the message goes out to ribosomes on the rough ER, which thread the new protein inside the ER.",
+   "Small bubbles of membrane carry it to the Golgi, which trims and labels it, then on to the cell membrane, where it is released.",
+   "Mitochondria run the whole time, burning sugar and fat to make ATP. Lysosomes, full of acid and enzymes, digest worn-out parts. The smooth ER makes lipids and stores calcium."
+  ]
+ },
+ "try": {
+  "q": "Why might a cell that makes a lot of a hormone, such as insulin, have a lot of rough ER?",
+  "a": [
+   "Insulin is a protein that the cell sends out. Proteins for export are made by ribosomes on the rough ER.",
+   "More export means more rough ER, and a large Golgi as well."
+  ]
+ },
+ "mission": {
+  "task": "Label the cell from memory: cell membrane, nucleus, nucleolus, rough ER, smooth ER, Golgi, mitochondrion, lysosome and ribosomes. Then show the answer figure and check.",
+  "mode": "label",
+  "figure": {
+   "src": "figures/cell-blank.svg",
+   "alt": "An animal cell, unlabelled",
+   "aspect": 1.5
+  },
+  "labels": [
+   {
+    "text": "cell membrane",
+    "x": 0.3115,
+    "y": 0.3406
+   },
+   {
+    "text": "nucleolus",
+    "x": 0.4621,
+    "y": 0.4947
+   },
+   {
+    "text": "rough ER",
+    "x": 0.3504,
+    "y": 0.5131
+   },
+   {
+    "text": "mitochondrion",
+    "x": 0.3292,
+    "y": 0.6328
+   },
+   {
+    "text": "ribosomes",
+    "x": 0.4319,
+    "y": 0.7391
+   },
+   {
+    "text": "nucleus",
+    "x": 0.5204,
+    "y": 0.585
+   },
+   {
+    "text": "lysosome",
+    "x": 0.6038,
+    "y": 0.2875
+   },
+   {
+    "text": "Golgi",
+    "x": 0.6763,
+    "y": 0.3937
+   },
+   {
+    "text": "smooth ER",
+    "x": 0.6267,
+    "y": 0.6912
+   }
+  ],
+  "answer": {
+   "src": "figures/cell.svg",
+   "alt": "The animal cell with every part labelled",
+   "caption": "The nine parts, labelled.",
+   "credit": "Hand-built SVG · Code"
+  }
+ },
+ "threads": [
+  {
+   "id": "b3-membranes",
+   "label": "Membranes"
+  },
+  {
+   "id": "life-lab/B2/b2-translation",
+   "label": "Translation"
+  },
+  {
+   "id": "life-lab/B1/b1-electron-transport",
+   "label": "Electron transport"
+  }
+ ],
+ "reading": [
+  {
+   "cite": "Alberts and others, Molecular Biology of the Cell, chapters on compartments and protein sorting (W. W. Norton).",
+   "note": "The standard text on organelles."
+  },
+  {
+   "cite": "David Goodsell, The Machinery of Life (Springer).",
+   "note": "Paintings of the inside of a cell at true scale and crowding."
+  }
+ ]
+}

@@ -1,0 +1,118 @@
+{
+ "id": "b3-membranes",
+ "module": "B3",
+ "title": "Membranes and transport",
+ "level": "L1",
+ "prereqs": [
+  {
+   "id": "matter-and-motion/P2/p2-entropy",
+   "label": "Entropy"
+  }
+ ],
+ "interactive": {
+  "tool": "graph",
+  "model": "sodium",
+  "caption": "Fig. 1 · Sodium at a nerve cell's membrane, 37 °C. Drag above or below it to change a side.",
+  "eqCaption": "Energy to move a mole in. Negative: it goes on its own."
+ },
+ "idea": [
+  "A cell is wrapped in a film of fat two molecules thick. Water, salts and sugars cannot cross it on their own.",
+  "Proteins in the film let them through: channels and carriers let things run downhill, and pumps spend ATP to push them uphill."
+ ],
+ "mechanism": {
+  "text": [
+   "Two pushes decide which way an ion goes: the concentrations on each side, and the voltage across the membrane.",
+   "For sodium both push inward, so an open channel is enough. Getting it back out is uphill: the sodium-potassium pump pays with ATP."
+  ],
+  "equation": {
+   "tex": "\\begin{gathered}\\Delta G = RT\\ln\\frac{c_{\\text{in}}}{c_{\\text{out}}} + zFV\\\\ RT = 2.58\\ \\text{kJ/mol at 37 °C}\\end{gathered}",
+   "caption": "Concentration push plus voltage push."
+  },
+  "figure": {
+   "tool": "graph",
+   "model": "sodium",
+   "route": "pump",
+   "caption": "The pump: 3 sodium out and 2 potassium in for one ATP.",
+   "alt": "A membrane with a pump carrying three sodium out and two potassium in, using ATP"
+  }
+ },
+ "try": {
+  "q": "Make sodium equal on both sides, 50 mM each. Does sodium still flow in through an open channel?",
+  "a": [
+   "Yes. The concentration push is gone, but the inside is still at −70 mV, and sodium carries a positive charge.",
+   "The voltage alone gives 6.75 kJ per mole, pulling it in."
+  ]
+ },
+ "mission": {
+  "task": "Label the parts of the membrane from memory: the lipid bilayer, a channel, a carrier, a pump, and the ATP the pump uses. Then show the answer figure and check.",
+  "mode": "label",
+  "figure": {
+   "src": "figures/membrane-blank.svg",
+   "alt": "A cell membrane with three proteins in it, unlabelled",
+   "aspect": 1.5
+  },
+  "labels": [
+   {
+    "text": "lipid bilayer",
+    "x": 0.0958,
+    "y": 0.5
+   },
+   {
+    "text": "channel",
+    "x": 0.2292,
+    "y": 0.5
+   },
+   {
+    "text": "carrier",
+    "x": 0.4792,
+    "y": 0.5
+   },
+   {
+    "text": "pump",
+    "x": 0.75,
+    "y": 0.5
+   },
+   {
+    "text": "ATP",
+    "x": 0.6875,
+    "y": 0.7688
+   }
+  ],
+  "answer": {
+   "src": "figures/membrane.svg",
+   "alt": "The membrane labelled: lipid bilayer, channel, carrier, pump, ATP and ADP",
+   "caption": "Channel and carrier let things run downhill; the pump spends ATP to go uphill.",
+   "credit": "Hand-built SVG · Code"
+  }
+ },
+ "threads": [
+  {
+   "id": "life-lab/B1/b1-atp",
+   "label": "ATP, the cell's currency"
+  },
+  {
+   "id": "matter-and-motion/P2/p2-entropy",
+   "label": "Entropy and free energy"
+  },
+  {
+   "id": "life-lab/B8/b8-homeostasis",
+   "label": "Homeostasis loops"
+  }
+ ],
+ "reading": [
+  {
+   "cite": "Alberts and others, Molecular Biology of the Cell, chapters on membrane transport (W. W. Norton).",
+   "note": "The standard text; ion concentrations and the pump in detail."
+  },
+  {
+   "cite": "BioNumbers database, Harvard: concentrations of sodium and potassium in mammalian cells.",
+   "note": "Looked-up values with their sources.",
+   "url": "https://bionumbers.hms.harvard.edu/"
+  }
+ ],
+ "extend": {
+  "text": [
+   "The pump uses about a fifth of a resting body's energy, and far more in the brain. Its numbers are the same equation, run three times for sodium and twice for potassium."
+  ]
+ }
+}

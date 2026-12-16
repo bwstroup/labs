@@ -1,0 +1,92 @@
+{
+ "id": "b3-cytoskeleton",
+ "module": "B3",
+ "title": "The cytoskeleton",
+ "level": "L1",
+ "prereqs": [
+  {
+   "id": "b3-organelles",
+   "label": "Organelles"
+  }
+ ],
+ "figure": {
+  "src": "figures/filaments.svg",
+  "alt": "Three filaments drawn to scale: a wide hollow microtubule, a rope-like intermediate filament and a thin twisted actin filament",
+  "caption": "Fig. 1 · The three filaments to scale: 25, 10 and 7 nm across.",
+  "credit": "Hand-built SVG · Code"
+ },
+ "idea": [
+  "Inside every cell is a frame of protein rods that is built and taken apart all the time.",
+  "Three kinds do three jobs: microtubules are tracks, actin filaments push and pull at the edge, and intermediate filaments take strain like rope."
+ ],
+ "mechanism": {
+  "text": [
+   "Microtubules are hollow tubes of tubulin, 25 nm wide, grown out from near the nucleus. Motor proteins walk along them carrying cargo, and in division they pull the chromosomes apart.",
+   "Actin filaments are thin double strands, 7 nm wide, packed under the membrane. They push the edge forward when a cell crawls and, with myosin, make muscle contract.",
+   "Intermediate filaments, 10 nm wide, are made of tough fibrous proteins like keratin. They do not carry anything; they keep the cell from tearing."
+  ]
+ },
+ "try": {
+  "q": "Which filament would a drug that stops cells dividing most likely target?",
+  "a": [
+   "Microtubules. They build the spindle that pulls the copied chromosomes apart.",
+   "Several cancer drugs, such as taxol, work this way."
+  ]
+ },
+ "mission": {
+  "task": "Label the three filaments from memory and give each one's width. Then show the answer figure and check.",
+  "mode": "label",
+  "figure": {
+   "src": "figures/filaments-blank.svg",
+   "alt": "Three filaments to scale, unlabelled",
+   "aspect": 1.5
+  },
+  "labels": [
+   {
+    "text": "microtubule",
+    "x": 0.3958,
+    "y": 0.3
+   },
+   {
+    "text": "intermediate filament",
+    "x": 0.3958,
+    "y": 0.6719
+   },
+   {
+    "text": "actin filament",
+    "x": 0.3958,
+    "y": 0.8906
+   }
+  ],
+  "answer": {
+   "src": "figures/filaments.svg",
+   "alt": "The three filaments labelled with their widths",
+   "caption": "Microtubule 25 nm, intermediate filament 10 nm, actin filament 7 nm.",
+   "credit": "Hand-built SVG · Code"
+  }
+ },
+ "threads": [
+  {
+   "id": "b3-motors",
+   "label": "Motor proteins"
+  },
+  {
+   "id": "b3-cell-cycle",
+   "label": "The cell cycle"
+  },
+  {
+   "id": "life-lab/B8/b8-muscle",
+   "label": "Muscle contraction"
+  }
+ ],
+ "reading": [
+  {
+   "cite": "Alberts and others, Molecular Biology of the Cell, chapter on the cytoskeleton (W. W. Norton).",
+   "note": "Filament structure and widths."
+  },
+  {
+   "cite": "Rob Phillips and others, Physical Biology of the Cell (Garland Science).",
+   "note": "The cytoskeleton as a physical material."
+  }
+ ]
+}

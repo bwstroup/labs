@@ -1,0 +1,78 @@
+{
+ "id": "b3-cell-cycle",
+ "module": "B3",
+ "title": "The cell cycle",
+ "level": "L1",
+ "prereqs": [
+  {
+   "id": "b3-organelles",
+   "label": "Organelles"
+  }
+ ],
+ "interactive": {
+  "tool": "graph",
+  "model": "cell-cycle",
+  "caption": "Fig. 1 · A human cell growing in a dish, dividing about once a day. Drag round the clock or along the graph.",
+  "eqCaption": "The four phases, and the DNA now."
+ },
+ "idea": [
+  "A cell grows, copies its DNA, checks the copy, then splits in two. The loop is the cell cycle.",
+  "Checkpoints stop the cycle if something is wrong. When they fail, cells divide when they should not: that is cancer."
+ ],
+ "mechanism": {
+  "text": [
+   "G1 is growth. S is synthesis: the DNA is copied, so it goes from 2C, two copies of the genome, to 4C. G2 is more growth and a check of the copy. M is mitosis, when the copies are pulled apart, and then the cell splits.",
+   "Each daughter gets 2C again. Times vary a great deal: some embryo cells cycle in 30 minutes, and nerve cells leave the cycle for good."
+  ],
+  "equation": {
+   "tex": "\\begin{gathered}2C \\xrightarrow{\\ S\\ } 4C \\xrightarrow{\\ M\\ } 2 \\times 2C\\end{gathered}",
+   "caption": "DNA content through one cycle."
+  },
+  "figure": {
+   "tool": "graph",
+   "model": "cell-cycle",
+   "t": 15,
+   "caption": "Halfway through S: the DNA is half copied, 3C.",
+   "alt": "The cell cycle clock in S phase, with the DNA curve halfway between 2C and 4C"
+  }
+ },
+ "try": {
+  "q": "A cell's DNA content reads 4C. Which phases could it be in?",
+  "a": [
+   "G2 or M. The copy is finished at the end of S, and the cell keeps 4C until it splits."
+  ]
+ },
+ "mission": {
+  "task": "Draw the cell cycle as a clock from memory: the four phases in order, about how long each lasts in a 24-hour cycle, and where the three checkpoints sit. Then show the answer figure and check.",
+  "answer": {
+   "src": "figures/cycle-answer.svg",
+   "alt": "The cell cycle as a circle: G1 11 hours, S 8, G2 4, M 1, with the G1/S, G2/M and spindle checkpoints",
+   "caption": "G1 11 h, S 8 h, G2 4 h, M 1 h, and the three checkpoints.",
+   "credit": "Hand-built SVG · Code"
+  }
+ },
+ "threads": [
+  {
+   "id": "b3-cytoskeleton",
+   "label": "The spindle"
+  },
+  {
+   "id": "b3-apoptosis",
+   "label": "Apoptosis"
+  },
+  {
+   "id": "life-lab/B2/b2-replication",
+   "label": "Replication fidelity"
+  }
+ ],
+ "reading": [
+  {
+   "cite": "David Morgan, The Cell Cycle: Principles of Control (New Science Press).",
+   "note": "The control system, clearly drawn."
+  },
+  {
+   "cite": "Alberts and others, Molecular Biology of the Cell, chapter on the cell cycle (W. W. Norton).",
+   "note": "Phase lengths for cells in culture."
+  }
+ ]
+}

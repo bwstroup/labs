@@ -1,0 +1,39 @@
+{
+ "app": "life-lab",
+ "engine": "v1",
+ "layout": "steps",
+ "look": {
+  "accent1": "patina",
+  "accent2": "dusk-purple",
+  "titleFont": {
+   "family": "\"Zilla Slab\", Georgia, serif"
+  }
+ },
+ "blocks": [
+  "interactive",
+  "figure",
+  "idea",
+  "mechanism",
+  "extend",
+  "try",
+  "mission",
+  "threads",
+  "reading"
+ ],
+ "blockNames": {
+  "interactive": "Play",
+  "figure": "See",
+  "idea": "Idea",
+  "mechanism": "How it works",
+  "try": "Try it",
+  "mission": "Pencil",
+  "threads": "Threads",
+  "reading": "Reading",
+  "extend": "Further"
+ },
+ "scripts": [
+  "models.js"
+ ],
+ "credits": "credits.json",
+ "backButton": true
+}

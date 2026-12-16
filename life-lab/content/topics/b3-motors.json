@@ -1,0 +1,80 @@
+{
+ "id": "b3-motors",
+ "module": "B3",
+ "title": "Motor proteins",
+ "level": "L1",
+ "prereqs": [
+  {
+   "id": "b3-cytoskeleton",
+   "label": "Cytoskeleton"
+  }
+ ],
+ "interactive": {
+  "tool": "graph",
+  "model": "kinesin",
+  "caption": "Fig. 1 · Kinesin carrying cargo along a microtubule, 8 nm per ATP. Drag along the track to move through time.",
+  "eqCaption": "Speed against ATP supply."
+ },
+ "idea": [
+  "Motor proteins are machines that walk along the cytoskeleton, one ATP per step, carrying cargo.",
+  "Kinesin walks on microtubules hand over hand, 8 nm a step, about a hundred steps a second."
+ ],
+ "mechanism": {
+  "text": [
+   "Kinesin has two heads. One stays bound while the other, powered by one ATP, swings 16 nm past it to the next site; the cargo moves 8 nm.",
+   "The speed depends on the ATP supply in the same way an enzyme's rate depends on its substrate: half speed at 60 µM, close to full speed at the 1 to 5 mM in a cell."
+  ],
+  "equation": {
+   "tex": "\\begin{gathered}v = \\frac{v_{\\max}[\\text{ATP}]}{K_m + [\\text{ATP}]}\\\\ v_{\\max} \\approx 800\\ \\text{nm/s}\\end{gathered}",
+   "caption": "Kinesin speed, measured on single molecules."
+  },
+  "figure": {
+   "tool": "graph",
+   "model": "kinesin",
+   "atp": 60,
+   "t": 1,
+   "caption": "At 60 µM ATP: half speed, 400 nm a second.",
+   "alt": "Kinesin on a microtubule halfway along after one second"
+  }
+ },
+ "try": {
+  "q": "How many ATP does a kinesin use carrying cargo 1 µm?",
+  "a": [
+   "1000 nm ÷ 8 nm a step = 125 steps, so 125 ATP."
+  ]
+ },
+ "mission": {
+  "task": "Draw kinesin taking one step from memory: the two heads on the microtubule before and after, how far the rear head moves, how far the cargo moves, and what it costs. Then show the answer figure and check.",
+  "answer": {
+   "src": "figures/kinesin-answer.svg",
+   "alt": "Kinesin before and after a step: the rear head swings 16 nm past the front one and the cargo moves 8 nm",
+   "caption": "The rear head swings 16 nm; the cargo moves 8 nm; one ATP.",
+   "credit": "Hand-built SVG · Code"
+  }
+ },
+ "threads": [
+  {
+   "id": "b3-cytoskeleton",
+   "label": "Microtubules"
+  },
+  {
+   "id": "life-lab/B1/b1-michaelis-menten",
+   "label": "Michaelis-Menten"
+  },
+  {
+   "id": "life-lab/B8/b8-muscle",
+   "label": "Myosin in muscle"
+  }
+ ],
+ "reading": [
+  {
+   "cite": "Visscher, Schnitzer and Block, Single kinesin molecules studied with a molecular force clamp, Nature 400 (1999) 184–189.",
+   "note": "Speed against ATP and load.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/10408448/"
+  },
+  {
+   "cite": "Jonathon Howard, Mechanics of Motor Proteins and the Cytoskeleton (Sinauer).",
+   "note": "The physics of motors."
+  }
+ ]
+}

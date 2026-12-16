@@ -1,0 +1,246 @@
+{
+ "title": "Life Lab",
+ "subtitle": "Biology from molecules to populations",
+ "comingText": "Coming in a later stage",
+ "levels": {
+  "L1": "orientation",
+  "L2": "mechanics",
+  "L3": "rigor and frontier"
+ },
+ "about": [
+  "A study app for biology, from the molecules of life to whole populations: twelve modules on four rungs.",
+  "Each card opens on something to drag or a figure to look at. Then comes the idea in two lines, then how it works, a question to try, a Pencil mission to draw or label from memory, threads to other modules and reading.",
+  "Prerequisite chips are suggestions, never locks. Any module opens from any rung. Every module starts at L1.",
+  "Stage 1 has the eight B3 Cell biology cards. The other modules arrive in later stages. Cell facts were checked against open sources (BioNumbers and the papers cited on each card).",
+  "Human anatomy and physiology, and Immunology, are education, not medical advice."
+ ],
+ "rungs": [
+  {
+   "id": "chem",
+   "name": "Chemistry of life",
+   "modules": [
+    "B1",
+    "B2"
+   ]
+  },
+  {
+   "id": "cell",
+   "name": "The cell",
+   "modules": [
+    "B3",
+    "B4"
+   ]
+  },
+  {
+   "id": "org",
+   "name": "Organisms",
+   "modules": [
+    "B5",
+    "B6",
+    "B7",
+    "B8",
+    "B9"
+   ]
+  },
+  {
+   "id": "pop",
+   "name": "Populations",
+   "modules": [
+    "B10",
+    "B11",
+    "B12"
+   ]
+  }
+ ],
+ "modules": {
+  "B1": {
+   "title": "Biochemistry",
+   "start": "L1",
+   "target": "L3",
+   "seedTopics": [
+    "Michaelis-Menten",
+    "inhibition",
+    "allostery and Hill",
+    "ATP",
+    "electron transport",
+    "protein folding",
+    "metabolic control",
+    "nutrition energetics"
+   ]
+  },
+  "B2": {
+   "title": "Genetics and molecular biology",
+   "start": "L1",
+   "target": "L3",
+   "seedTopics": [
+    "genetic code",
+    "replication fidelity",
+    "transcription control",
+    "translation",
+    "mutation and repair",
+    "epigenetics",
+    "CRISPR basics",
+    "Mendel to linkage"
+   ]
+  },
+  "B3": {
+   "title": "Cell biology",
+   "start": "L1",
+   "target": "L2",
+   "seedTopics": [
+    "membranes and transport",
+    "cytoskeleton",
+    "organelles",
+    "cell cycle",
+    "signaling",
+    "apoptosis",
+    "diffusion and cell size",
+    "motor proteins"
+   ],
+   "intro": "What a cell is made of and how it runs: the membrane and what crosses it, the frame inside, the rooms, the cycle of growth and division, signals, a tidy death, why cells stay small, and the motors that carry cargo.",
+   "cards": [
+    "b3-membranes",
+    "b3-cytoskeleton",
+    "b3-organelles",
+    "b3-cell-cycle",
+    "b3-signaling",
+    "b3-apoptosis",
+    "b3-diffusion",
+    "b3-motors"
+   ]
+  },
+  "B4": {
+   "title": "Developmental biology",
+   "start": "L1",
+   "target": "L2",
+   "seedTopics": [
+    "gastrulation",
+    "morphogen gradients",
+    "Turing patterns",
+    "Hox genes",
+    "stem cells",
+    "regeneration"
+   ]
+  },
+  "B5": {
+   "title": "Microbiology, with viruses",
+   "start": "L1",
+   "target": "L2",
+   "seedTopics": [
+    "bacterial growth curve",
+    "cell wall and Gram stain",
+    "antibiotics and resistance",
+    "biofilms",
+    "viruses and replication",
+    "the microbiome",
+    "archaea"
+   ]
+  },
+  "B6": {
+   "title": "Botany",
+   "start": "L1",
+   "target": "L2",
+   "seedTopics": [
+    "photosynthesis (light and Calvin)",
+    "stomata and water transport",
+    "phyllotaxis",
+    "plant hormones",
+    "seeds and germination",
+    "mycorrhizae",
+    "plant defense"
+   ]
+  },
+  "B7": {
+   "title": "Zoology",
+   "start": "L1",
+   "target": "L2",
+   "seedTopics": [
+    "body plans",
+    "Kleiber's law and allometry",
+    "locomotion",
+    "sensory systems",
+    "metamorphosis",
+    "migration",
+    "the major phyla in one tour"
+   ]
+  },
+  "B8": {
+   "title": "Human anatomy and physiology",
+   "start": "L1",
+   "target": "L2",
+   "seedTopics": [
+    "heart and circulation",
+    "lungs and gas exchange",
+    "kidney and nephron",
+    "digestion",
+    "endocrine control",
+    "muscle contraction",
+    "bone",
+    "homeostasis loops"
+   ],
+   "notice": "Education, not medical advice.",
+   "intro": "The action potential card stays in the Science Ladder; this module will link to it."
+  },
+  "B9": {
+   "title": "Immunology",
+   "start": "L1",
+   "target": "L2",
+   "seedTopics": [
+    "innate vs adaptive",
+    "antibodies",
+    "clonal selection",
+    "MHC and T cells",
+    "vaccines",
+    "inflammation",
+    "autoimmunity (concept level)"
+   ],
+   "notice": "Education, not medical advice."
+  },
+  "B10": {
+   "title": "Ecology",
+   "start": "L1",
+   "target": "L2",
+   "seedTopics": [
+    "logistic growth",
+    "predator-prey cycles",
+    "niches",
+    "food webs",
+    "succession",
+    "island biogeography",
+    "nutrient cycles"
+   ]
+  },
+  "B11": {
+   "title": "Evolutionary biology",
+   "start": "L1",
+   "target": "L3",
+   "seedTopics": [
+    "Hardy-Weinberg",
+    "selection and fixation",
+    "drift",
+    "Hamilton's rule",
+    "ESS",
+    "Fisher's sex ratio",
+    "molecular clock",
+    "coalescent",
+    "counting trees",
+    "Red Queen",
+    "RNA world",
+    "convergent evolution"
+   ]
+  },
+  "B12": {
+   "title": "Methods and measurement",
+   "start": "L1",
+   "target": "L2",
+   "seedTopics": [
+    "microscopy",
+    "PCR and sequencing",
+    "controls and bias",
+    "experimental design",
+    "reading a paper",
+    "error bars and p-values"
+   ]
+  }
+ }
+}
