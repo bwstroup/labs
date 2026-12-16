@@ -61,3 +61,9 @@ Code, 2026-12-15. Builds Phase 1 of `orbit-lab-number-telescope.md` inside `orbi
 ## Not in Phase 1
 
 Squares, Multiples, Mirror numbers, Fibonacci, Hop Line, the games, paper missions (Phase 2 and 3). Their anomaly facts are still checked now, as asked.
+
+## Changes after Bryan's feedback (2026-12-16, v15)
+
+- **Everything is unlocked from the start.** Ranks still record progress (the map badge), but no tab is locked and Pilot can aim at any hundred to 1,000 straight away.
+- **Range cut to 999,999** (was 999,999,999). Odometer has 6 wheels; jumps are × 10, × 100, × 1,000; the sweep part goes up to 9,999.
+- **New Light Board tab**, the opposite of the gate boards: every number starts dark; buttons light up their set. Buttons stack as AND (Prime, then Odd lights only the odd primes). Buttons: Prime, Odd, Even, Divisible by 3, 5, 9, Square, Ends in (digit), Digit sum is (1 to 54). 10 x 10 board, aimable at any hundred up to 999,999. When Prime plus a "never prime" button leaves one number lit (2, 3 or 5), it shows as an anomaly. Not in the original brief; the closest planned items were the Phase 3 games Rule Finder and Mystery Rule, which can be built on this board.

@@ -14,7 +14,7 @@ The Systems Binder (SOP-012) holds the full register, including apps that are no
 | WGT-105 | Vehicle Lot forward page | `vehicle-lot` | Everett | MA, LK | v2 · 2026-12-12 | Merged into WGT-103 |
 | WGT-107 | Wellness Lab | `wellness-lab` | Everett | PE, LS | v3 · 2026-12-16 | Active |
 | WGT-108 | Relationships Lab | `relationships-lab` | Everett, Felix | PE | v4 · 2026-12-10 | Active |
-| WGT-109 | Orbit Lab | `orbit-lab` | Felix | MA, ES | v14 · 2026-12-16 | Active |
+| WGT-109 | Orbit Lab | `orbit-lab` | Felix | MA, ES | v15 · 2026-12-16 | Active |
 | WGT-110 | Data Lab | `data-lab` | Felix | MA | v1 · 2026-11-04 | Active |
 | WGT-111 | Time Lab | `time-lab` | Felix | MA, LK, ES | v1 · 2026-11-24 | Active |
 | WGT-112 | Money Lab | `money-lab` | Felix | LK, MA | v2 · 2026-12-13 | Active |

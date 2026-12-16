@@ -118,25 +118,35 @@ async function run(browser, base, size) {
   if (!(await page.$('#overlay h2:has-text("Primes cleared")'))) fail(W, 'Commander: a perfect fire on 101-200 should clear Primes');
   await overlayBtn(page, 'Stay here');
   /* top window, timed */
-  await page.evaluate(() => { const s = JSON.parse(localStorage.getItem('orbitlab.v1')); s.nt.cmd.k = 9999999; s.nt.cmd.rules = [{ act: 'out', part: 'sweep', n: 31622 }]; localStorage.setItem('orbitlab.v1', JSON.stringify(s)); });
+  await page.evaluate(() => { const s = JSON.parse(localStorage.getItem('orbitlab.v1')); s.nt.cmd.k = 9999; s.nt.cmd.rules = [{ act: 'out', part: 'sweep', n: 999 }]; localStorage.setItem('orbitlab.v1', JSON.stringify(s)); });
   await page.reload(); await page.click('.planet:has-text("Number Telescope")'); await page.waitForSelector('.nt-odo');
   await audit(page, W + ' / Commander top window'); await shot(page, size, '7-cmdtop');
   await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
-  timings.fire = await page.evaluate(() => { const T = window.__nt, w = T.ntWin(9999999), a = []; for (let n = w.a; n <= w.b; n++) a.push(n); const t = performance.now(); T.ntFire(a, [{ act: 'out', part: 'sweep', n: 31622 }]); return Math.round(performance.now() - t); });
+  timings.fire = await page.evaluate(() => { const T = window.__nt, w = T.ntWin(9999), a = []; for (let n = w.a; n <= w.b; n++) a.push(n); const t = performance.now(); T.ntFire(a, [{ act: 'out', part: 'sweep', n: 999 }]); return Math.round(performance.now() - t); });
   await cdp.send('Emulation.setCPUThrottlingRate', { rate: 1 });
   await page.click('button:has-text("Fire the detector")'); await page.waitForSelector('#overlay:not([hidden])'); await overlayBtn(page, 'Stay here');
   /* closer look: Odometer and Star Cluster */
-  await page.click('.nt-cell[data-n="999999999"]'); await page.waitForSelector('.nt-closer');
+  await page.click('.nt-cell[data-n="999999"]'); await page.waitForSelector('.nt-closer');
   await page.click('button:has-text("Last digit check")'); await page.click('.nt-odoout button:has-text("No")'); await page.click('.nt-odoout button:has-text("No")');
   const lastTag = await page.$('button:has-text("Anomaly! Log it")'); if (!lastTag) fail(W, 'Odometer: last-digit anomaly should appear'); else await lastTag.click();
-  await page.click('button:has-text("Digit sum check")'); await page.fill('.nt-odoout .nt-num', '81'); await page.click('.nt-odoout button:has-text("Check")');
+  await page.click('button:has-text("Digit sum check")'); await page.fill('.nt-odoout .nt-num', '54'); await page.click('.nt-odoout button:has-text("Check")');
   await page.click('.nt-odoout button:has-text("Yes")'); await page.click('.nt-odoout button:has-text("Yes")');
-  for (const f of ['3', '3', '37', '3', '3']) { await page.fill('.nt-cluster .nt-num', f); await page.click('.nt-cluster button:has-text("Split")'); await page.waitForTimeout(50); }
+  for (const f of ['3', '3', '3', '7', '11', '13']) { await page.fill('.nt-cluster .nt-num', f); await page.click('.nt-cluster button:has-text("Split")'); await page.waitForTimeout(50); }
   const recipe = await page.textContent('.nt-cluster .nt-odoout');
-  if (!/Recipe: 3 × 3 × 3 × 3 × 37 × 333,667/.test(recipe)) fail(W, 'Star Cluster recipe for 999,999,999: ' + recipe);
+  if (!/Recipe: 3 × 3 × 3 × 7 × 11 × 13 × 37/.test(recipe)) fail(W, 'Star Cluster recipe for 999,999: ' + recipe);
   await page.click('.nt-star:text-is("37")'); for (let i = 0; i < 2; i++) { await page.fill('.nt-cluster .nt-num', '5'); await page.click('.nt-cluster button:has-text("Split")'); }
   const splitTag = await page.$('button:has-text("Primes don\'t split")'); if (!splitTag) fail(W, 'Star Cluster: the primes-don\'t-split anomaly should appear'); else await splitTag.click();
   await audit(page, W + ' / Closer look'); await shot(page, size, '8-closer');
+  /* Light Board */
+  await page.click('.nt-tabs button:has-text("Light Board")'); await page.waitForSelector('.nt-cell.dark');
+  if ((await page.$$('.nt-cell.dark')).length !== 100) fail(W, 'Light Board should start with all 100 numbers dark');
+  await page.click('.nt-gate:text-is("Prime")'); await page.waitForTimeout(350);
+  const litP = await page.$$eval('.nt-cell:not(.dark):not(.blank)', a => a.length); if (litP !== 25) fail(W, 'Light Board Prime should light 25, got ' + litP);
+  await page.click('.nt-gate:text-is("Even")'); await page.waitForTimeout(350);
+  if (!(await page.$('.nt-cell.anom[data-n="2"]'))) fail(W, 'Light Board Prime AND Even should light 2 as an anomaly');
+  await audit(page, W + ' / Light Board'); await shot(page, size, '8b-light');
+  await page.fill('.nt-aim .nt-num', '999999'); await page.click('.nt-aim .chip:text-is("Go")'); await page.waitForSelector('.nt-cell[data-n="999999"]');
+  await audit(page, W + ' / Light Board top');
   /* Spiral */
   await page.click('.nt-tabs button:has-text("Spiral")'); await page.waitForSelector('.nt-canvas');
   await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
