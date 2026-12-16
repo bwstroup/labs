@@ -13,7 +13,7 @@ Code copies Version and Date into each app with `python3 tools/sync_versions.py`
 | Front page | — | `/` (top level) | free | v1 | 2026-12-02 |
 | Word Lab | WGT-124 | `word-lab` | free | v2 | 2026-12-02 |
 | Build Lab | WGT-118 | `build-lab` | free | v1 | 2026-11-08 |
-| Orbit Lab | WGT-109 | `orbit-lab` | free | v13 | 2026-12-12 |
+| Orbit Lab | WGT-109 | `orbit-lab` | free | v14 | 2026-12-16 |
 | Logic Lab | WGT-125 | `logic-lab` | free | v1 | 2026-10-31 |
 | Gizmo Lab | WGT-117 | `gizmo-lab` | free | v5 | 2026-11-04 |
 | Culture Lab | WGT-122 | `culture-lab` | free | v1 | 2026-11-04 |
@@ -38,7 +38,7 @@ Code copies Version and Date into each app with `python3 tools/sync_versions.py`
 | Sound Atlas | WGT-135 | `sound-atlas` | free | v5 | 2026-12-09 |
 | Code Lab | WGT-129 | `code-lab` | free | v6 | 2026-12-10 |
 | Relationships Lab | WGT-108 | `relationships-lab` | free | v4 | 2026-12-10 |
-| Wellness Lab | WGT-107 | `wellness-lab` | free | v1 | 2026-12-13 |
+| Wellness Lab | WGT-107 | `wellness-lab` | free | v3 | 2026-12-16 |
 | Engineering Lab | WGT-127 | `engineering-lab` | free | v3 | 2026-12-10 |
 
 ## Where the starting versions came from (December 2, 2026)

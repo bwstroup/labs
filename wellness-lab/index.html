@@ -469,7 +469,7 @@ const ROOMS={
   move:{scene:"scene-gym",cap:"Mat, two moves, one family.",tiles:()=>[
     {lbl:"My moves",sub:W.moves.filter(m=>cnt(today(),m.id)>=m.daily).length+" of "+W.moves.length+" today",img:"move-bridgeUp",go:openMoves},
     {lbl:"Family move night",sub:weekDays(0).filter(d=>M.fam[dkey(d)]).length+" nights this week",img:"helper-pt",go:openFam}]},
-  doctor:{scene:"room-doctor",cap:"Scale, stethoscope, ear light, knee hammer.",tiles:()=>[
+  doctor:{scene:"scene-doctor",cap:"Scale, stethoscope, ear light, knee hammer.",tiles:()=>[
     {lbl:"Visit the doctor",sub:"Picture by picture",img:"everett-exam",go:()=>openSteps("doctor")},
     {lbl:"Find it",sub:"Head, hands, knees, feet",img:"everett-stand",go:startFind},
     {lbl:"Heartbeat",sub:"Listen and count",img:"tool-stethoscope",go:startHeart}]},
@@ -484,7 +484,7 @@ const ROOMS={
     {lbl:"Rainbow plate",sub:"One food of every color",img:"room-kitchen",go:startPlate},
     {lbl:"Food shelf",sub:"Hear the names, mark what you tried",img:"everett-carrot",go:openShelf}]},
   rest:{scene:"room-bedroom",cap:"Ready for bed.",tiles:()=>[
-    {lbl:"Get ready for bed",sub:"Picture by picture",img:"everett-sleep",go:()=>openSteps("rest")},
+    {lbl:"Get ready for bed",sub:"Picture by picture",img:"everett-sleep-pj",go:()=>openSteps("rest")},
     {lbl:"Belly breath",sub:"Slow down before sleep",img:"everett-breathe",go:startBreathe}]}
 };
 function openRoom(id){curRoom=id;const r=W.rooms.find(x=>x.id===id),R=ROOMS[id];
@@ -759,7 +759,7 @@ goHome();
 </script>
 <!-- app-version: start -->
 <!-- Kept in step with BATON.md. To change it, change BATON.md and run tools/sync_versions.py. -->
-<script>window.APP_VERSION={"app": "Wellness Lab", "code": "WGT-107", "version": "v1", "date": "2026-12-13"};</script>
+<script>window.APP_VERSION={"app": "Wellness Lab", "code": "WGT-107", "version": "v3", "date": "2026-12-16"};</script>
 <!-- app-version: end -->
 </body>
 </html>
