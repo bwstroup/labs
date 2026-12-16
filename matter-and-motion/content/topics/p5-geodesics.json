@@ -1,0 +1,91 @@
+{
+ "id": "p5-geodesics",
+ "module": "P5",
+ "title": "Geodesics: the straightest paths in curved spacetime",
+ "level": "L3",
+ "prereqs": [
+  {
+   "id": "m2-variations",
+   "label": "Calculus of variations"
+  },
+  {
+   "id": "p5-gravity-clocks",
+   "label": "Gravity slows time"
+  }
+ ],
+ "interactive": {
+  "tool": "graph",
+  "model": "light-bending",
+  "R": 2,
+  "caption": "Fig. 1 · Bending of starlight in arcseconds, against closest approach in Sun radii.",
+  "eqCaption": "Bending of light by the Sun."
+ },
+ "idea": [
+  "In general relativity gravity is not a force. Mass curves spacetime, and a falling body follows the straightest path through it, a geodesic.",
+  "Light follows geodesics too, so it bends past the Sun: twice as much as Newton's gravity would bend it."
+ ],
+ "mechanism": {
+  "text": [
+   "A geodesic makes the time a falling clock records as long as possible: least action again. Half of light's bending comes from curved time, the slowing of clocks; half from curved space."
+  ],
+  "equation": {
+   "tex": "\\begin{gathered}\\delta \\int d\\tau = 0\\\\ \\delta = \\frac{4GM}{c^2 b}\\end{gathered}",
+   "caption": "Falling bodies make their own time stationary; light passing at distance b bends by this angle."
+  },
+  "figure": {
+   "tool": "graph",
+   "model": "light-bending",
+   "R": 1,
+   "caption": "Grazing the Sun: 1.75 arcseconds, tested at the 1919 eclipse.",
+   "alt": "Two falling curves with a dot at the left edge"
+  }
+ },
+ "try": {
+  "q": "Mercury's orbit turns about 575 arcseconds a century, and the pulls of the other planets explain about 532. What explains the rest?",
+  "a": [
+   "Curved spacetime near the Sun. General relativity predicts an extra 43 arcseconds a century, exactly the gap.",
+   "Einstein found this in November 1915. He wrote that he was beside himself with joy for days."
+  ]
+ },
+ "mission": {
+  "task": "The Sun's GM over c squared is 1.48 km and its radius is 696 000 km. Find the bending of starlight that grazes it, in arcseconds, and Newton's value.",
+  "solution": [
+   {
+    "eq": {
+     "tex": "\\begin{gathered}\\delta = \\frac{4 \\times 1.48}{696\\,000}\\\\ = 8.49\\times10^{-6}\\ \\text{rad}\\\\ = 1.75''\\end{gathered}",
+     "caption": "One radian is 206 265 arcseconds."
+    }
+   },
+   {
+    "t": "Newton's gravity, treating light as fast particles, gives half: 0.875 arcseconds. Eddington's 1919 eclipse photographs favoured Einstein's value; radio measurements now agree to better than 0.1 percent."
+   }
+  ]
+ },
+ "threads": [
+  {
+   "id": "m2-variations",
+   "label": "Calculus of variations: the mathematics"
+  },
+  {
+   "id": "p5-limits",
+   "label": "Black holes and the Planck scale"
+  }
+ ],
+ "reading": [
+  {
+   "cite": "Richard Feynman, The Feynman Lectures on Physics, Volume II, chapter 42: Curved Space.",
+   "url": "https://www.feynmanlectures.caltech.edu/II_42.html",
+   "note": "Free to read online."
+  },
+  {
+   "cite": "James Hartle, Gravity: An Introduction to Einstein's General Relativity (Addison-Wesley, 2003).",
+   "note": "Geodesics and their tests, physics first."
+  }
+ ],
+ "extend": {
+  "text": [
+   "Inside a falling lift you float: no experiment there can tell falling from floating in empty space. Einstein called this the happiest thought of his life, and it is why gravity can be geometry.",
+   "Galaxies bend light from galaxies behind them into arcs and rings. Astronomers use this lensing to weigh dark matter."
+  ]
+ }
+}

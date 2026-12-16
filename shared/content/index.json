@@ -406,6 +406,42 @@
    "title": "Position and momentum as a Fourier pair",
    "level": "L3",
    "app": "Matter and Motion"
+  },
+  "matter-and-motion/P5/p5-geodesics": {
+   "file": "matter-and-motion/content/topics/p5-geodesics.json",
+   "title": "Geodesics: the straightest paths in curved spacetime",
+   "level": "L3",
+   "app": "Matter and Motion"
+  },
+  "matter-and-motion/P5/p5-gravity-clocks": {
+   "file": "matter-and-motion/content/topics/p5-gravity-clocks.json",
+   "title": "Gravity slows time: clocks in orbit",
+   "level": "L2",
+   "app": "Matter and Motion"
+  },
+  "matter-and-motion/P5/p5-light-speed": {
+   "file": "matter-and-motion/content/topics/p5-light-speed.json",
+   "title": "Why light's speed is the same for everyone",
+   "level": "L2",
+   "app": "Matter and Motion"
+  },
+  "matter-and-motion/P5/p5-limits": {
+   "file": "matter-and-motion/content/topics/p5-limits.json",
+   "title": "The limits of nature: black holes and the Planck scale",
+   "level": "L3",
+   "app": "Matter and Motion"
+  },
+  "matter-and-motion/P5/p5-mass-energy": {
+   "file": "matter-and-motion/content/topics/p5-mass-energy.json",
+   "title": "Mass is energy",
+   "level": "L2",
+   "app": "Matter and Motion"
+  },
+  "matter-and-motion/P5/p5-spacetime": {
+   "file": "matter-and-motion/content/topics/p5-spacetime.json",
+   "title": "Spacetime and the relativity of now",
+   "level": "L2",
+   "app": "Matter and Motion"
   }
  },
  "outside": {

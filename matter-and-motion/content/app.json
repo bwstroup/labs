@@ -11,7 +11,7 @@
     "A study app for the physical sciences: mathematics, physics, chemistry, earth science, astronomy and cosmology.",
     "Each card opens on something to drag. Then comes the idea in two lines, then how it works with the equation boxed beside its graph, a question to try, a Pencil mission, threads to other modules and reading.",
     "Prerequisite chips are suggestions, never locks. Any module opens from any rung.",
-    "Stage 1 has the M2 Calculus cards and the P1 Mechanics, P2 Thermodynamics, P3 Waves and electromagnetism and P4 Quantum physics cards. Modules M1 and M3 to M5 open Math Lab, the home for all mathematics. The other modules arrive in later stages."
+    "Stage 1 has the M2 Calculus cards and the P1 Mechanics, P2 Thermodynamics, P3 Waves and electromagnetism, P4 Quantum physics and P5 Relativity cards. Modules M1 and M3 to M5 open Math Lab, the home for all mathematics. The other modules arrive in later stages."
   ],
   "rungs": [
     {
@@ -215,7 +215,16 @@
     },
     "P5": {
       "title": "Relativity and the limits of nature",
-      "start": "L2"
+      "start": "L2",
+      "intro": "Light's fixed speed, then spacetime and the relativity of now, mass as energy, clocks slowed by gravity, curved spacetime, and the floor that black holes and quantum blur set together.",
+      "cards": [
+        "p5-light-speed",
+        "p5-spacetime",
+        "p5-mass-energy",
+        "p5-gravity-clocks",
+        "p5-geodesics",
+        "p5-limits"
+      ]
     },
     "C1": {
       "title": "Atoms and bonds",
