@@ -4,7 +4,7 @@
 window.WL = {
   rooms: [
     { id: "move",    name: "The gym",        img: "scene-gym",     say: "r_move" },
-    { id: "doctor",  name: "Doctor",         img: "room-doctor",   say: "r_doctor" },
+    { id: "doctor",  name: "Doctor",         img: "scene-doctor",  say: "r_doctor" },
     { id: "dentist", name: "Dentist",        img: "scene-dentist", say: "r_dentist" },
     { id: "feel",    name: "How I feel",     img: "face-happy",    say: "r_feel" },
     { id: "food",    name: "Kitchen",        img: "scene-kitchen", say: "r_food" },
@@ -37,7 +37,7 @@ window.WL = {
   visits: {
     doctor: [
       { img: "everett-scale",    say: "v1", text: "First, stand on the scale. It shows how big you are growing." },
-      { img: "everett-exam",     say: "v2", text: "Now sit on the table. The paper crinkles." },
+      { img: "scene-doctor",     say: "v2", text: "Now sit on the table. The paper crinkles." },
       { img: "tool-stethoscope", say: "v3", text: "The stethoscope listens to your heart. Thump, thump." },
       { img: "tool-ear-light",   say: "v4", text: "The ear light looks inside your ears. It doesn't hurt." },
       { img: "tool-thermometer", say: "v5", text: "The thermometer checks if you are too warm." },
@@ -56,7 +56,7 @@ window.WL = {
     rest: [
       { img: "everett-wash",  say: "s1", text: "Wash your hands." },
       { img: "everett-brush", say: "s2", text: "Brush your teeth." },
-      { img: null, label: "Pajamas", say: "s3", text: "Put on your pajamas." },
+      { img: "everett-pajamas", say: "s3", text: "Put on your pajamas." },
       { img: "everett-drink", say: "s4", text: "A little sip of water." },
       { img: "everett-sleep", say: "s5", text: "Into bed. Snuggle under the blanket." },
       { img: "room-bedroom",  say: "s6", text: "Close your eyes. Goodnight." }
