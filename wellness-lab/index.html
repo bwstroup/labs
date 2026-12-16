@@ -484,7 +484,7 @@ const ROOMS={
     {lbl:"Rainbow plate",sub:"One food of every color",img:"room-kitchen",go:startPlate},
     {lbl:"Food shelf",sub:"Hear the names, mark what you tried",img:"everett-carrot",go:openShelf}]},
   rest:{scene:"room-bedroom",cap:"Ready for bed.",tiles:()=>[
-    {lbl:"Get ready for bed",sub:"Picture by picture",img:"everett-sleep",go:()=>openSteps("rest")},
+    {lbl:"Get ready for bed",sub:"Picture by picture",img:"everett-sleep-pj",go:()=>openSteps("rest")},
     {lbl:"Belly breath",sub:"Slow down before sleep",img:"everett-breathe",go:startBreathe}]}
 };
 function openRoom(id){curRoom=id;const r=W.rooms.find(x=>x.id===id),R=ROOMS[id];

@@ -57,8 +57,8 @@ window.WL = {
       { img: "everett-wash",  say: "s1", text: "Wash your hands." },
       { img: "everett-brush", say: "s2", text: "Brush your teeth." },
       { img: "everett-pajamas", say: "s3", text: "Put on your pajamas." },
-      { img: "everett-drink", say: "s4", text: "A little sip of water." },
-      { img: "everett-sleep", say: "s5", text: "Into bed. Snuggle under the blanket." },
+      { img: "everett-drink-pj", say: "s4", text: "A little sip of water." },
+      { img: "everett-sleep-pj", say: "s5", text: "Into bed. Snuggle under the blanket." },
       { img: "room-bedroom",  say: "s6", text: "Close your eyes. Goodnight." }
     ]
   },
@@ -96,7 +96,7 @@ window.WL = {
   ],
   helps: {
     breathe: { label: "Belly breath", img: "everett-breathe" },
-    rest:    { label: "Go to bed",    img: "everett-sleep" },
+    rest:    { label: "Go to bed",    img: "everett-sleep-pj" },
     food:    { label: "Kitchen",      img: "everett-carrot" },
     drink:   { label: "Drink water",  img: "everett-drink" },
     hug:     { label: "Find a grown-up", img: "everett-wave" }
