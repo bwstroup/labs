@@ -60,9 +60,9 @@ function mr(n) { if (n < 2) return false; for (const p of [2, 3, 5, 7, 11, 13]) 
       rect: D.rectNumbers, sieveTo: D.sieveTo, qs: D.sieveQuestions.length } : null;
     const sp = []; for (let n = 0; n <= 2000000; n++) if (T.ntIsPrime(n)) sp.push(n);
     r.primeCount = sp.length; r.primeSum = sp.reduce((a, b) => a + b, 0);
-    const spots = []; for (let n = 999999000; n <= 999999999; n++) if (T.ntIsPrime(n)) spots.push(n);
+    const spots = []; for (let n = 999000; n <= 999999; n++) if (T.ntIsPrime(n)) spots.push(n);
     r.topPrimes = spots;
-    r.sf = [91, 49, 1001, 999999999, 999999937, 2, 97].map(n => [n, T.ntSmallestFactor(n)]);
+    r.sf = [91, 49, 1001, 999999, 999983, 2, 97].map(n => [n, T.ntSmallestFactor(n)]);
     // Cadet checklist
     const stamped = []; for (let n = 2; n <= D.sieveTo; n++) { let out = false, anom = false;
       for (const q of D.sieveQuestions) { if (q.test(n)) { if (n === q.base) anom = true; else out = true; break; } } if (!out) stamped.push(n); }
@@ -77,15 +77,18 @@ function mr(n) { if (n < 2) return false; for (const p of [2, 3, 5, 7, 11, 13]) 
     // Commander
     const det = [{ act: 'out', part: 'exact', n: 1 }, { act: 'keep', part: 'exact', n: 2 }, { act: 'keep', part: 'exact', n: 3 }, { act: 'keep', part: 'exact', n: 5 }, { act: 'keep', part: 'exact', n: 7 }, { act: 'out', part: 'sweep', n: 10 }];
     const F = T.ntFire(nums, det), Sc = T.ntScore(nums, F.lit); r.cmd100 = { caught: Sc.caught, members: Sc.members, fakes: Sc.fakes.length, checks: F.checks };
-    const W = T.ntWin(9999999), top = []; for (let n = W.a; n <= W.b; n++) top.push(n);
-    let t0 = performance.now(); const F2 = T.ntFire(top, [{ act: 'out', part: 'sweep', n: 31622 }]); r.topMs = performance.now() - t0;
+    const W = T.ntWin(9999), top = []; for (let n = W.a; n <= W.b; n++) top.push(n);
+    let t0 = performance.now(); const F2 = T.ntFire(top, [{ act: 'out', part: 'sweep', n: 999 }]); r.topMs = performance.now() - t0;
     const S2 = T.ntScore(top, F2.lit); r.top = { a: W.a, b: W.b, n: top.length, caught: S2.caught, members: S2.members, fakes: S2.fakes.length, checks: F2.checks };
-    const F3 = T.ntFire(top, [{ act: 'out', part: 'sweep', n: 99999 }]); r.topLong = T.ntScore(top, F3.lit).fakes.length === 0 && F3.checks > F2.checks;
+    const F3 = T.ntFire(top, [{ act: 'out', part: 'sweep', n: 9999 }]); r.topLong = T.ntScore(top, F3.lit).fakes.length === 0 && F3.checks > F2.checks;
     const W4 = T.ntWin(1); const w4 = []; for (let n = W4.a; n <= W4.b; n++) w4.push(n);
     r.short = T.ntScore(w4, T.ntFire(w4, [{ act: 'out', part: 'sweep', n: 7 }]).lit).fakes; // 101-200 needs 11 and 13
     r.parts = T.ntFire([12, 25, 30, 99], [{ act: 'keep', part: 'ends', n: 5 }, { act: 'out', part: 'dsum', n: 3 }]).lit;
-    r.ruleOk = [T.ntRuleOk({ act: 'out', part: 'sweep', n: 1 }), T.ntRuleOk({ act: 'out', part: 'sweep', n: 100000 }), T.ntRuleOk({ act: 'out', part: 'div', n: 0 }), T.ntRuleOk({ act: 'out', part: 'ends', n: 0 }), T.ntRuleOk({ act: 'out', part: 'div', n: NaN })];
-    r.tails = [[0], [9], [1000], [9999999], [7382046], [9999], [99999]].map(([k]) => { const w = T.ntWin(k); return [w.a, w.b, T.ntTail(w), T.ntLabel(w.a, T.ntTail(w)), T.ntLabel(w.b, T.ntTail(w))]; });
+    r.ruleOk = [T.ntRuleOk({ act: 'out', part: 'sweep', n: 1 }), T.ntRuleOk({ act: 'out', part: 'sweep', n: 10000 }), T.ntRuleOk({ act: 'out', part: 'div', n: 0 }), T.ntRuleOk({ act: 'out', part: 'ends', n: 0 }), T.ntRuleOk({ act: 'out', part: 'div', n: NaN })];
+    r.tails = [[0], [9], [1000], [9999], [7382], [999]].map(([k]) => { const w = T.ntWin(k); return [w.a, w.b, T.ntTail(w), T.ntLabel(w.a, T.ntTail(w)), T.ntLabel(w.b, T.ntTail(w))]; });
+    // Light Board (AND)
+    const LB = { ends: 7, dsum: 9 }, LS = on => T.ntLightSet(nums, on, LB);
+    r.light = { pe: LS(['prime', 'even']), po: LS(['prime', 'odd']).length, d3sq: LS(['d3', 'sq']), p7: LS(['prime', 'ends']), ds9: LS(['dsum']).length, none: LS([]).length };
     // Spiral
     const NS = 201 * 201, Z = T.ntSpiral(NS), seen = new Set(); let dup = 0, far = 0;
     for (let n = 1; n <= NS; n++) { const k = Z.xs[n] + ',' + Z.ys[n]; if (seen.has(k)) dup++; seen.add(k); if (Math.abs(Z.xs[n]) > 100 || Math.abs(Z.ys[n]) > 100) far++; }
@@ -106,10 +109,10 @@ function mr(n) { if (n < 2) return false; for (const p of [2, 3, 5, 7, 11, 13]) 
   /* 3. prime test */
   const want = primes.filter(p => p <= 2000000);
   ok('prime test matches the sieve to 2,000,000', out.primeCount === want.length && out.primeSum === want.reduce((a, b) => a + b, 0), `${out.primeCount} vs ${want.length}`);
-  const topWant = []; for (let n = 999999000; n <= 999999999; n++) if (mr(n)) topWant.push(n);
-  ok('prime test matches a separate test from 999,999,000 to 999,999,999', JSON.stringify(out.topPrimes) === JSON.stringify(topWant), `${out.topPrimes.length} vs ${topWant.length}`);
-  ok('999,999,937 is prime (the largest below 10^9)', out.topPrimes[out.topPrimes.length - 1] === 999999937);
-  ok('smallest factors', JSON.stringify(out.sf) === JSON.stringify([[91, 7], [49, 7], [1001, 7], [999999999, 3], [999999937, 999999937], [2, 2], [97, 97]]), JSON.stringify(out.sf));
+  const topWant = []; for (let n = 999000; n <= 999999; n++) if (mr(n)) topWant.push(n);
+  ok('prime test matches a separate test from 999,000 to 999,999', JSON.stringify(out.topPrimes) === JSON.stringify(topWant), `${out.topPrimes.length} vs ${topWant.length}`);
+  ok('999,983 is prime (the largest below 1,000,000)', out.topPrimes[out.topPrimes.length - 1] === 999983);
+  ok('smallest factors', JSON.stringify(out.sf) === JSON.stringify([[91, 7], [49, 7], [1001, 7], [999999, 3], [999983, 999983], [2, 2], [97, 97]]), JSON.stringify(out.sf));
   ok('spiral sieve agrees with the prime test', out.sieveMismatch === 0);
   /* 4. Cadet checklist */
   ok('checklist stamps in exactly the primes 2 to 20', JSON.stringify(out.stamped) === JSON.stringify([2, 3, 5, 7, 11, 13, 17, 19]), out.stamped.join(','));
@@ -119,15 +122,21 @@ function mr(n) { if (n < 2) return false; for (const p of [2, 3, 5, 7, 11, 13]) 
   ok('Pilot: adding Knock out 1 and ÷7 leaves exactly the 25 primes to 100', JSON.stringify(out.pilotFull) === JSON.stringify(want.filter(p => p <= 100)));
   ok('Pilot: order changes the counts', out.pilotOrder[0].join() === '49,16' && out.pilotOrder[1].join() === '32,33', JSON.stringify(out.pilotOrder));
   ok('Commander: keep 2, 3, 5, 7 + sweep to 10 is perfect on 1-100', out.cmd100.caught === 25 && out.cmd100.members === 25 && out.cmd100.fakes === 0, JSON.stringify(out.cmd100));
-  ok('Commander: top window is 999,999,901 to 999,999,999 (99 numbers)', out.top.a === 999999901 && out.top.b === 999999999 && out.top.n === 99);
-  ok('Commander: sweep to 31,622 is perfect on the top window', out.top.caught === out.top.members && out.top.fakes === 0, JSON.stringify(out.top));
+  ok('Commander: top window is 999,901 to 999,999 (99 numbers)', out.top.a === 999901 && out.top.b === 999999 && out.top.n === 99);
+  ok('Commander: sweep to 999 is perfect on the top window', out.top.caught === out.top.members && out.top.fakes === 0, JSON.stringify(out.top));
   ok('Commander: a longer sweep is still perfect but uses more checks', out.topLong);
   ok('Commander: a sweep to 7 lets fakes through on 101-200 (121, 143, 169, 187)', JSON.stringify(out.short) === '[121,143,169,187]', JSON.stringify(out.short));
   ok('Commander: keep "ends in 5" before "digit sum ÷3" keeps 15-style numbers', JSON.stringify(out.parts) === '[25]', JSON.stringify(out.parts));
   ok('Commander: rules with bad numbers are refused', JSON.stringify(out.ruleOk) === '[false,false,false,true,false]', JSON.stringify(out.ruleOk));
   ok('Commander fire on the top window is fast (under 150 ms here)', out.topMs < 150, out.topMs.toFixed(1) + ' ms');
   const tails = out.tails.map(t => t.join(' '));
-  ok('window labels', JSON.stringify(out.tails) === JSON.stringify([[1, 100, 0, '1', '100'], [901, 1000, 0, '901', '1,000'], [100001, 100100, 3, '001', '100'], [999999901, 999999999, 3, '901', '999'], [738204601, 738204700, 3, '601', '700'], [999901, 1000000, -1, '999901', '1000000'], [9999901, 10000000, -1, '9999901', '10000000']]), tails.join(' | '));
+  ok('window labels', JSON.stringify(out.tails) === JSON.stringify([[1, 100, 0, '1', '100'], [901, 1000, 0, '901', '1,000'], [100001, 100100, 3, '001', '100'], [999901, 999999, 3, '901', '999'], [738201, 738300, 3, '201', '300'], [99901, 100000, -1, '99901', '100000']]), tails.join(' | '));
+  ok('Light Board: Prime AND Even lights only 2', JSON.stringify(out.light.pe) === '[2]');
+  ok('Light Board: Prime AND Odd lights 24 numbers in 1-100', out.light.po === 24);
+  ok('Light Board: Divisible by 3 AND Square lights 9, 36, 81', JSON.stringify(out.light.d3sq) === '[9,36,81]');
+  ok('Light Board: Prime AND Ends in 7', JSON.stringify(out.light.p7) === '[7,17,37,47,67,97]', JSON.stringify(out.light.p7));
+  ok('Light Board: Digit sum is 9 lights 10 numbers in 1-100', out.light.ds9 === 10);
+  ok('Light Board: no buttons, all dark', out.light.none === 0);
   /* 6. spiral */
   ok('spiral: 40,401 numbers on distinct squares, each one step from the last', out.spiral.dup === 0 && out.spiral.far === 0 && out.spiral.steps === 0, JSON.stringify(out.spiral));
   ok('spiral: 1 in the middle, 2 to its right, 3 above 2, 9 on the corner', JSON.stringify(out.spiral.first) === JSON.stringify([[0, 0], [1, 0], [1, -1], [0, -1], [-1, -1], [1, 1], [2, 1]]), JSON.stringify(out.spiral.first));

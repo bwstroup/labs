@@ -1,0 +1,101 @@
+{
+ "id": "p4-hamiltonian",
+ "module": "P4",
+ "title": "From the Lagrangian to the Hamiltonian of quantum physics",
+ "level": "L3",
+ "prereqs": [
+  {
+   "id": "p1-lagrangian",
+   "label": "The Lagrangian"
+  },
+  {
+   "id": "p4-atoms",
+   "label": "Standing waves in the atom"
+  }
+ ],
+ "interactive": {
+  "tool": "graph",
+  "model": "box",
+  "n": 2,
+  "L": 1,
+  "caption": "Fig. 1 · An electron trapped in a box. Drag up or down to change level.",
+  "eqCaption": "Energy of this level."
+ },
+ "idea": [
+  "The Hamiltonian is the total energy written in terms of position and momentum. In quantum physics it becomes an instruction for acting on a wave.",
+  "The waves it leaves unchanged except for a number are the allowed states, and that number is their energy."
+ ],
+ "mechanism": {
+  "text": [
+   "In a box the wave must be zero at both walls, like a guitar string, so only whole numbers of half waves fit."
+  ],
+  "equation": {
+   "tex": "\\begin{gathered}H = \\frac{p^2}{2m} + V\\\\ p \\to -i\\hbar\\frac{d}{dx}\\\\ E_n = \\frac{n^2h^2}{8mL^2}\\end{gathered}",
+   "caption": "Momentum becomes a slope of the wave."
+  },
+  "figure": {
+   "tool": "graph",
+   "model": "box",
+   "n": 3,
+   "L": 1,
+   "caption": "Level 3 in a 1 nm box: 3.38 eV.",
+   "alt": "A box with three half waves between its walls, above two lower energy lines"
+  }
+ },
+ "try": {
+  "q": "Squeeze the box from 1 nm to 0.5 nm. What happens to the lowest energy?",
+  "a": [
+   "It goes up four times, from 0.38 eV to 1.50 eV.",
+   "Confinement costs energy. Quantum dots use this: the same material glows red in larger dots and blue in smaller ones."
+  ]
+ },
+ "mission": {
+  "task": "Start from the Lagrangian, half m v squared minus V. Find the momentum and the Hamiltonian, make momentum act on a wave, and solve inside a box of width L with V = 0.",
+  "solution": [
+   {
+    "eq": {
+     "tex": "\\begin{gathered}p = \\frac{\\partial \\mathcal{L}}{\\partial v} = mv\\\\ H = pv - \\mathcal{L} = \\frac{p^2}{2m} + V\\end{gathered}",
+     "caption": "The Legendre step from the P1 card: the Hamiltonian is the total energy."
+    }
+   },
+   {
+    "eq": {
+     "tex": "-\\frac{\\hbar^2}{2m}\\psi'' + V\\psi = E\\psi",
+     "caption": "Replace p by minus i h-bar times the slope; this is Schrödinger's time-independent equation."
+    }
+   },
+   {
+    "eq": {
+     "tex": "\\begin{gathered}\\psi = \\sin kx\\\\ \\psi(L) = 0 \\Rightarrow k = \\frac{n\\pi}{L}\\\\ E = \\frac{\\hbar^2k^2}{2m} = \\frac{n^2h^2}{8mL^2}\\end{gathered}",
+     "caption": "Zero at both walls allows only these waves, and so only these energies."
+    }
+   }
+  ]
+ },
+ "threads": [
+  {
+   "id": "p1-lagrangian",
+   "label": "The Lagrangian"
+  },
+  {
+   "id": "c1-bonds",
+   "label": "Why atoms bond: electrons in a bigger box"
+  }
+ ],
+ "reading": [
+  {
+   "cite": "David Griffiths and Darrell Schroeter, Introduction to Quantum Mechanics, 3rd edition (Cambridge University Press, 2018), section 2.2: The Infinite Square Well.",
+   "note": "The standard first course; this card is its first worked example."
+  },
+  {
+   "cite": "Leonard Susskind and Art Friedman, Quantum Mechanics: The Theoretical Minimum (Basic Books, 2014).",
+   "note": "The Hamiltonian as the rule for change in time, compactly."
+  }
+ ],
+ "extend": {
+  "text": [
+   "The same Hamiltonian also says how the wave changes in time: i h-bar times its rate of change equals H acting on it. The allowed states are the ones whose shape does not change; they only turn in phase.",
+   "Computers solve the equation the same way the checks for this card do: chop the box into a grid, write H as a large matrix, and find its eigenvalues. A 400-point grid matches the formula to 0.01 percent."
+  ]
+ }
+}

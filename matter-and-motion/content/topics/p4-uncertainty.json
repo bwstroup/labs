@@ -1,0 +1,96 @@
+{
+ "id": "p4-uncertainty",
+ "module": "P4",
+ "title": "Position and momentum as a Fourier pair",
+ "level": "L3",
+ "prereqs": [
+  {
+   "id": "m2-fourier",
+   "label": "Fourier series"
+  },
+  {
+   "id": "p4-double-slit",
+   "label": "One electron through two slits"
+  }
+ ],
+ "interactive": {
+  "tool": "graph",
+  "model": "wave-packet",
+  "sx": 0.1,
+  "caption": "Fig. 1 · An electron's wave packet. Left, where it may be; right, how fast it may be moving. Drag either curve.",
+  "eqCaption": "The spread in speed for this spread in position."
+ },
+ "idea": [
+  "A wave confined to a small region has to be built from many wavelengths, and each wavelength is a momentum.",
+  "So pinning down where a particle is spreads out how fast it moves. This is a fact about waves, not about clumsy measuring."
+ ],
+ "mechanism": {
+  "text": [
+   "The packet in space and its mix of wavelengths are Fourier transforms of each other. Narrow one and the other widens; their spreads multiply to at least one half. With momentum equal to h-bar times the wave number, that becomes Heisenberg's rule."
+  ],
+  "equation": {
+   "tex": "\\begin{gathered}p = \\hbar k\\\\ \\sigma_x\\,\\sigma_p \\ge \\frac{\\hbar}{2}\\end{gathered}",
+   "caption": "The smallest product is reached by a bell-shaped packet, as drawn here."
+  },
+  "figure": {
+   "tool": "graph",
+   "model": "wave-packet",
+   "sx": 0.3,
+   "caption": "Position known to 0.3 nm: speed spread 193 km/s.",
+   "alt": "A wide hump on the left and a narrow hump on the right"
+  }
+ },
+ "try": {
+  "q": "An electron held inside a hydrogen atom is known to within about 0.05 nm. How large is its speed spread, and how does that compare with 2190 km/s, the speed in Bohr's smallest orbit?",
+  "a": [
+   "About 1160 km/s: the same size as the orbit speed.",
+   "Squeezing the electron closer to the nucleus would raise this speed and its energy. That balance is why atoms have a size and do not collapse."
+  ]
+ },
+ "mission": {
+  "task": "Take the bell-shaped packet psi(x) = exp(-x squared over 4 sigma squared). Find its Fourier transform, the spread of each, and show the product is one half.",
+  "solution": [
+   {
+    "eq": {
+     "tex": "\\begin{gathered}\\tilde\\psi(k) = \\int e^{-x^2/4\\sigma^2} e^{-ikx}\\,dx\\\\ \\propto e^{-\\sigma^2 k^2}\\end{gathered}",
+     "caption": "Complete the square in the exponent; the transform of a bell is a bell."
+    }
+   },
+   {
+    "eq": {
+     "tex": "\\begin{gathered}|\\psi|^2 \\propto e^{-x^2/2\\sigma^2} \\Rightarrow \\sigma_x = \\sigma\\\\ |\\tilde\\psi|^2 \\propto e^{-2\\sigma^2 k^2} \\Rightarrow \\sigma_k = \\frac{1}{2\\sigma}\\end{gathered}",
+     "caption": "Read each spread off its squared bell."
+    }
+   },
+   {
+    "eq": {
+     "tex": "\\sigma_x\\,\\sigma_p = \\hbar\\,\\sigma_x\\,\\sigma_k = \\frac{\\hbar}{2}",
+     "caption": "Multiply by h-bar to turn wave number into momentum."
+    }
+   }
+  ]
+ },
+ "threads": [
+  {
+   "id": "m2-fourier",
+   "label": "Fourier series: the mathematics"
+  },
+  {
+   "id": "p4-hamiltonian",
+   "label": "Why a squeezed electron costs energy"
+  }
+ ],
+ "reading": [
+  {
+   "cite": "Richard Feynman, The Feynman Lectures on Physics, Volume III, chapter 2: The Relation of Wave and Particle Viewpoints.",
+   "url": "https://www.feynmanlectures.caltech.edu/III_02.html",
+   "note": "Free to read online."
+  }
+ ],
+ "extend": {
+  "text": [
+   "Musicians know the same rule: a very short note has no clear pitch. A sound lasting a time t has a spread of frequencies of about 1 over t.",
+   "For a 1 g marble located to a micrometre, the speed spread is about 5 times 10 to the minus 26 m/s, far too small to notice. The rule only matters for very light things in very small places."
+  ]
+ }
+}

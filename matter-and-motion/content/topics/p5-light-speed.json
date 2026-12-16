@@ -1,0 +1,94 @@
+{
+ "id": "p5-light-speed",
+ "module": "P5",
+ "title": "Why light's speed is the same for everyone",
+ "level": "L2",
+ "prereqs": [
+  {
+   "id": "p3-light",
+   "label": "Light as a wave of fields"
+  },
+  {
+   "id": "p1-newton",
+   "label": "Newton's laws"
+  }
+ ],
+ "interactive": {
+  "tool": "graph",
+  "model": "light-clock",
+  "b": 0.6,
+  "caption": "Fig. 1 · A light clock: one tick is light crossing between two mirrors. Change the speed.",
+  "eqCaption": "How much slower the moving clock ticks."
+ },
+ "idea": [
+  "Every measurement of light's speed gives 299 792 km/s, however fast the lamp or the person measuring moves.",
+  "If that speed is fixed, time has to give way: a moving clock runs slow, and a moving ruler is short."
+ ],
+ "mechanism": {
+  "text": [
+   "Watch a moving light clock. Its light must cross a longer, slanted path at the same speed, so each tick takes longer. Pythagoras gives the factor, gamma."
+  ],
+  "equation": {
+   "tex": "\\begin{gathered}(ct)^2 = (ct_0)^2 + (vt)^2\\\\ t = \\gamma t_0,\\quad \\gamma = \\frac{1}{\\sqrt{1 - v^2/c^2}}\\end{gathered}",
+   "caption": "The slanted path is the long side of a right triangle."
+  },
+  "figure": {
+   "tool": "graph",
+   "model": "light-clock",
+   "b": 0.95,
+   "caption": "At 0.95 of light speed: 3.20 times slower.",
+   "alt": "A short upright light path beside a long slanted one"
+  }
+ },
+ "try": {
+  "q": "Cosmic rays make muons about 15 km up. A muon lives 2.2 microseconds and moves at 0.995 of light speed. Why do so many reach the ground?",
+  "a": [
+   "Without relativity a muon would go only 0.66 km before decaying, and about 1 in 9 billion would reach the ground.",
+   "Its clock runs 10 times slow, so it goes 6.6 km per lifetime and about 1 in 10 arrives, as measured."
+  ]
+ },
+ "mission": {
+  "task": "Draw a light clock of height L moving sideways at speed v. In the time t of one crossing, as seen from the ground, the clock moves v t. Find t in terms of the clock's own tick, t0 = L over c.",
+  "solution": [
+   {
+    "eq": {
+     "tex": "(ct)^2 = L^2 + (vt)^2",
+     "caption": "Light travels ct along the slant; the clock moves vt sideways."
+    }
+   },
+   {
+    "eq": {
+     "tex": "\\begin{gathered}t^2(c^2 - v^2) = L^2\\\\ t = \\frac{L/c}{\\sqrt{1 - v^2/c^2}} = \\gamma t_0\\end{gathered}",
+     "caption": "Gather the t terms and take the square root."
+    }
+   }
+  ]
+ },
+ "threads": [
+  {
+   "id": "p5-spacetime",
+   "label": "Spacetime and the relativity of now"
+  },
+  {
+   "id": "p3-light",
+   "label": "Light as a wave of fields"
+  }
+ ],
+ "reading": [
+  {
+   "cite": "Richard Feynman, The Feynman Lectures on Physics, Volume I, chapter 15: The Special Theory of Relativity.",
+   "url": "https://www.feynmanlectures.caltech.edu/I_15.html",
+   "note": "Free to read online."
+  },
+  {
+   "cite": "Edwin Taylor and John Wheeler, Spacetime Physics, 2nd edition (W. H. Freeman, 1992).",
+   "note": "Special relativity from clocks and rulers, with many worked problems."
+  }
+ ],
+ "extend": {
+  "text": [
+   "In 1887 Michelson and Morley looked for a change in light's speed as Earth moves round the Sun and found none. In 1905 Einstein took the constant speed as a law and worked out what it costs.",
+   "A ruler moving along its length shrinks by the same factor gamma. The muon sees it the other way: for it, the 15 km of air is squeezed to 1.5 km."
+  ]
+ }
+}

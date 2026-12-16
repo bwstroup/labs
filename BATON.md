@@ -13,7 +13,7 @@ Code copies Version and Date into each app with `python3 tools/sync_versions.py`
 | Front page | — | `/` (top level) | free | v1 | 2026-12-02 |
 | Word Lab | WGT-124 | `word-lab` | free | v2 | 2026-12-02 |
 | Build Lab | WGT-118 | `build-lab` | free | v1 | 2026-11-08 |
-| Orbit Lab | WGT-109 | `orbit-lab` | free | v14 | 2026-12-16 |
+| Orbit Lab | WGT-109 | `orbit-lab` | free | v15 | 2026-12-16 |
 | Logic Lab | WGT-125 | `logic-lab` | free | v1 | 2026-10-31 |
 | Gizmo Lab | WGT-117 | `gizmo-lab` | free | v5 | 2026-11-04 |
 | Culture Lab | WGT-122 | `culture-lab` | free | v1 | 2026-11-04 |
@@ -33,7 +33,7 @@ Code copies Version and Date into each app with `python3 tools/sync_versions.py`
 | Vehicle Lot forward page | WGT-105 | `vehicle-lot` | free | v2 | 2026-12-12 |
 | Letter Lookout | WGT-101 | `alphabet-zoo` | free | v4 | 2026-12-12 |
 | Launchers | — | `launcher` | free | v7 | 2026-12-13 |
-| Matter and Motion | WGT-128 | `matter-and-motion` | free | v9 | 2026-12-12 |
+| Matter and Motion | WGT-128 | `matter-and-motion` | free | v11 | 2026-12-16 |
 | Shared engine | ENG-01 | `shared/engine` | free | v5 | 2026-12-08 |
 | Sound Atlas | WGT-135 | `sound-atlas` | free | v5 | 2026-12-09 |
 | Code Lab | WGT-129 | `code-lab` | free | v6 | 2026-12-10 |

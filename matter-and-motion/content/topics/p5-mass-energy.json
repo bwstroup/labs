@@ -1,0 +1,92 @@
+{
+ "id": "p5-mass-energy",
+ "module": "P5",
+ "title": "Mass is energy",
+ "level": "L2",
+ "prereqs": [
+  {
+   "id": "p5-spacetime",
+   "label": "Spacetime"
+  },
+  {
+   "id": "p1-noether",
+   "label": "Conservation"
+  }
+ ],
+ "interactive": {
+  "tool": "graph",
+  "model": "mass-energy",
+  "b": 0.8,
+  "p": "electron",
+  "caption": "Fig. 1 · Motion energy against speed, in units of the rest energy mc squared.",
+  "eqCaption": "Motion energy of this particle."
+ },
+ "idea": [
+  "A body's mass is energy at rest: one gram holds 90 trillion joules, about 21 kilotons of TNT.",
+  "Pushing a body toward light's speed takes energy without limit, so nothing with mass ever reaches it."
+ ],
+ "mechanism": {
+  "text": [
+   "Energy and momentum mix like time and space, and their interval is the mass. So a body at rest still has energy, mc squared. At low speed the extra is Newton's half m v squared."
+  ],
+  "equation": {
+   "tex": "\\begin{gathered}E = \\gamma mc^2\\\\ E^2 = (pc)^2 + (mc^2)^2\\end{gathered}",
+   "caption": "Total energy; and the rule every observer agrees on."
+  },
+  "figure": {
+   "tool": "graph",
+   "model": "mass-energy",
+   "b": 0.9,
+   "p": "proton",
+   "caption": "A proton at 0.9 of light speed: 1214 MeV of motion energy, more than its rest energy.",
+   "alt": "A curve rising steeply toward light speed above a gentle parabola"
+  }
+ },
+ "try": {
+  "q": "The Sun shines with 3.83 times 10 to the 26 watts. How much mass does it lose each second?",
+  "a": [
+   "Divide by c squared: 4.3 billion kg a second, about 4 million tonnes.",
+   "Fusion turns 0.7% of the hydrogen's mass into energy, so the Sun burns about 600 million tonnes of hydrogen a second."
+  ]
+ },
+ "mission": {
+  "task": "Expand gamma for speeds much smaller than c, and show that the motion energy, gamma minus 1 times m c squared, is Newton's half m v squared plus a small correction.",
+  "solution": [
+   {
+    "eq": {
+     "tex": "\\begin{gathered}\\gamma = \\left(1 - \\frac{v^2}{c^2}\\right)^{-1/2}\\\\ \\approx 1 + \\frac{v^2}{2c^2} + \\frac{3v^4}{8c^4}\\end{gathered}",
+     "caption": "The binomial series."
+    }
+   },
+   {
+    "eq": {
+     "tex": "\\begin{gathered}(\\gamma - 1)mc^2\\\\ \\approx \\tfrac12 mv^2 + \\tfrac38 mv^2\\,\\frac{v^2}{c^2}\\end{gathered}",
+     "caption": "Newton's term first; the correction is tiny at everyday speeds."
+    }
+   }
+  ]
+ },
+ "threads": [
+  {
+   "id": "a2-fusion",
+   "label": "How stars shine"
+  },
+  {
+   "id": "p5-limits",
+   "label": "The limits of nature"
+  }
+ ],
+ "reading": [
+  {
+   "cite": "Richard Feynman, The Feynman Lectures on Physics, Volume I, chapter 16: Relativistic Energy and Momentum.",
+   "url": "https://www.feynmanlectures.caltech.edu/I_16.html",
+   "note": "Free to read online."
+  }
+ ],
+ "extend": {
+  "text": [
+   "Every release of energy loses mass, chemistry included. Burning a kilogram of coal gives about 30 MJ and loses a third of a microgram: far too little to weigh. Nuclear reactions release millions of times more per atom, so there the loss shows.",
+   "A helium-4 nucleus weighs 0.0304 atomic mass units less than two protons and two neutrons. That missing mass is its 28.3 MeV of binding energy."
+  ]
+ }
+}
