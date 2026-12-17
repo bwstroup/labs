@@ -158,6 +158,11 @@ async function run(browser, base, size) {
   const dotsTxt = await page.textContent('.nt-read'); if (!/10,001/.test(dotsTxt)) fail(W, 'Chaos game dot count: ' + dotsTxt);
   await audit(page, W + ' / Chaos game'); await shot(page, size, '8e-chaos');
   await page.click('button:has-text("Show Dad: save this")'); await overlayBtn(page, 'Save card');
+  await page.click('button:has-text("Fractal tree")'); await page.waitForSelector('canvas[aria-label="Fractal tree"]');
+  await page.evaluate(() => { const r = document.querySelector('input[aria-label="Branch angle in degrees"]'); r.value = '60'; r.dispatchEvent(new Event('input')); });
+  await page.click('button[aria-label="Add a level of branches"]');
+  const treeTxt = await page.textContent('.nt-read'); if (!/1,023, with 512 tips/.test(treeTxt)) fail(W, 'Fractal tree count: ' + treeTxt);
+  await audit(page, W + ' / Fractal tree'); await shot(page, size, '8f-tree');
   /* Spiral */
   await page.click('.nt-tabs button:has-text("Spiral")'); await page.waitForSelector('.nt-canvas');
   await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });

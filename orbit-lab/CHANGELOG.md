@@ -2,6 +2,7 @@
 
 Newest first. One line per change: date, who (Code or Chat), what changed.
 
+- 2026-12-17 · Code · Orbit Lab v17: Fractals tab gets a Fractal tree with branch-angle and branch-length sliders and − / + level buttons.
 - 2026-12-17 · Code · Orbit Lab v16: Number Telescope gets a Fractals tab: Pascal's triangle with light-up buttons (odd numbers make the Sierpinski triangle) and a chaos game with corner and jump sliders; Show Dad cards keep a picture of the fractal.
 - 2026-12-16 · Code · Orbit Lab v15 (Bryan's feedback): Number Telescope starts with every section open; numbers go up to 999,999; new Light Board tab where every number starts dark and buttons (Prime, Odd, Even, divisible by 3, 5, 9, Square, Ends in, Digit sum) light up their set, stacking as AND.
 - 2026-12-16 · Code · Orbit Lab v14: new Math Mission zone, Number Telescope (Phase 1, Primes), hosted by Pix: a lit number board, Cadet lessons (Rectangle Builder, checklist board 1-20), Pilot gates with the Column switch, a Commander detector builder with the Odometer and Star Clusters, the Prime Spiral reward, an Anomaly Log and Show Dad cards. Grown-ups screen now shows the version. Brief: briefs/orbit-lab-number-telescope.md.

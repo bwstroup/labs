@@ -104,6 +104,9 @@ function mr(n) { if (n < 2) return false; for (const p of [2, 3, 5, 7, 11, 13]) 
     const C4 = T.ntCorners(4), s4 = { x: 0, y: 0, last: -1 }, rnd4 = T.ntRand(7); let repeats = 0, prev = -1;
     for (let i = 0; i < 5000; i++) { const c = T.ntChaosStep(s4, C4, 0.5, 'nosame', rnd4); if (c === prev) repeats++; prev = c; }
     r.nosameRepeats = repeats;
+    // Fractal tree
+    const tr = T.ntTreeSegs(10, 30, 0.7); r.tree = { n: tr.length, top: tr[0].map(v => +v.toFixed(6)).join(','),
+      sym: tr.filter(s => s[4] === 9).reduce((a, s) => a + s[2], 0), last: Math.max(...tr.map(s => Math.hypot(s[2] - s[0], s[3] - s[1]))) , tipLen: Math.hypot(tr[tr.length - 1][2] - tr[tr.length - 1][0], tr[tr.length - 1][3] - tr[tr.length - 1][1]) };
     // Spiral
     const NS = 201 * 201, Z = T.ntSpiral(NS), seen = new Set(); let dup = 0, far = 0;
     for (let n = 1; n <= NS; n++) { const k = Z.xs[n] + ',' + Z.ys[n]; if (seen.has(k)) dup++; seen.add(k); if (Math.abs(Z.xs[n]) > 100 || Math.abs(Z.ys[n]) > 100) far++; }
@@ -160,6 +163,10 @@ function mr(n) { if (n < 2) return false; for (const p of [2, 3, 5, 7, 11, 13]) 
   ok("Pascal's triangle: odd exactly where Lucas's rule says, to row 127", out.lucasBad === 0, String(out.lucasBad));
   ok('Chaos game: 3 corners, halfway jumps: no dot lands in the middle hole or outside the triangle (50,000 dots)', out.chaos.inHole === 0 && out.chaos.outside === 0, JSON.stringify(out.chaos));
   ok('Chaos game: "not the same corner twice" never repeats a corner', out.nosameRepeats === 0);
+  ok('Fractal tree: 10 levels make 1,023 branches (1 + 2 + 4 + ... + 512)', out.tree.n === 1023, String(out.tree.n));
+  ok('Fractal tree: the trunk goes straight up', out.tree.top === '0,0,0,-1,0', out.tree.top);
+  ok('Fractal tree: left and right halves are mirror images', Math.abs(out.tree.sym) < 1e-9, String(out.tree.sym));
+  ok('Fractal tree: a tip at level 10 is 0.7^9 as long as the trunk', Math.abs(out.tree.tipLen - 0.7 ** 9) < 1e-9);
   /* 6. spiral */
   ok('spiral: 40,401 numbers on distinct squares, each one step from the last', out.spiral.dup === 0 && out.spiral.far === 0 && out.spiral.steps === 0, JSON.stringify(out.spiral));
   ok('spiral: 1 in the middle, 2 to its right, 3 above 2, 9 on the corner', JSON.stringify(out.spiral.first) === JSON.stringify([[0, 0], [1, 0], [1, -1], [0, -1], [-1, -1], [1, 1], [2, 1]]), JSON.stringify(out.spiral.first));
