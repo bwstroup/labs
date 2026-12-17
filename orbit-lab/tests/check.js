@@ -89,6 +89,21 @@ function mr(n) { if (n < 2) return false; for (const p of [2, 3, 5, 7, 11, 13]) 
     // Light Board (AND)
     const LB = { ends: 7, dsum: 9 }, LS = on => T.ntLightSet(nums, on, LB);
     r.light = { pe: LS(['prime', 'even']), po: LS(['prime', 'odd']).length, d3sq: LS(['d3', 'sq']), p7: LS(['prime', 'ends']), ds9: LS(['dsum']).length, none: LS([]).length };
+    // Fractals
+    r.pascalExact = T.ntPascal(30).map(row => row.join(',')).join(';');
+    let modBad = 0; const ex = T.ntPascal(40); for (const k of [2, 3, 5]) { const M = T.ntPascalMod(40, k); for (let a = 0; a < 40; a++) for (let b = 0; b <= a; b++) if (M[a][b] !== ex[a][b] % k) modBad++; }
+    r.pascalModBad = modBad;
+    const M2 = T.ntPascalMod(128, 2); r.oddCounts = M2.map(row => row.filter(v => v).length);
+    r.lucasBad = 0; for (let n = 0; n < 128; n++) for (let k = 0; k <= n; k++) if ((M2[n][k] === 1) !== ((k & ~n) === 0)) r.lucasBad++;
+    const C3 = T.ntCorners(3), st = { x: 0, y: 0, last: -1 }, rnd = T.ntRand(12345); let inHole = 0, outside = 0;
+    const bary = (x, y) => { const [a, b, c] = C3, d = (b[1] - c[1]) * (a[0] - c[0]) + (c[0] - b[0]) * (a[1] - c[1]);
+      const l1 = ((b[1] - c[1]) * (x - c[0]) + (c[0] - b[0]) * (y - c[1])) / d, l2 = ((c[1] - a[1]) * (x - c[0]) + (a[0] - c[0]) * (y - c[1])) / d; return [l1, l2, 1 - l1 - l2]; };
+    for (let i = 0; i < 50000; i++) { T.ntChaosStep(st, C3, 0.5, 'any', rnd); if (i < 30) continue; const l = bary(st.x, st.y);
+      if (l.every(v => v < 0.5 - 1e-6)) inHole++; if (l.some(v => v < -1e-9)) outside++; }
+    r.chaos = { inHole, outside };
+    const C4 = T.ntCorners(4), s4 = { x: 0, y: 0, last: -1 }, rnd4 = T.ntRand(7); let repeats = 0, prev = -1;
+    for (let i = 0; i < 5000; i++) { const c = T.ntChaosStep(s4, C4, 0.5, 'nosame', rnd4); if (c === prev) repeats++; prev = c; }
+    r.nosameRepeats = repeats;
     // Spiral
     const NS = 201 * 201, Z = T.ntSpiral(NS), seen = new Set(); let dup = 0, far = 0;
     for (let n = 1; n <= NS; n++) { const k = Z.xs[n] + ',' + Z.ys[n]; if (seen.has(k)) dup++; seen.add(k); if (Math.abs(Z.xs[n]) > 100 || Math.abs(Z.ys[n]) > 100) far++; }
@@ -137,6 +152,14 @@ function mr(n) { if (n < 2) return false; for (const p of [2, 3, 5, 7, 11, 13]) 
   ok('Light Board: Prime AND Ends in 7', JSON.stringify(out.light.p7) === '[7,17,37,47,67,97]', JSON.stringify(out.light.p7));
   ok('Light Board: Digit sum is 9 lights 10 numbers in 1-100', out.light.ds9 === 10);
   ok('Light Board: no buttons, all dark', out.light.none === 0);
+  const binom = (n, k) => { let v = 1n; for (let i = 1n; i <= BigInt(k); i++) v = v * (BigInt(n) - i + 1n) / i; return v; };
+  const pascalWant = []; for (let n = 0; n < 30; n++) { const row = []; for (let k = 0; k <= n; k++) row.push(String(binom(n, k))); pascalWant.push(row.join(',')); }
+  ok("Pascal's triangle: first 30 rows match n-choose-k", out.pascalExact === pascalWant.join(';'));
+  ok("Pascal's triangle: the lit/dark patterns (mod 2, 3, 5) match the real numbers", out.pascalModBad === 0, String(out.pascalModBad));
+  ok("Pascal's triangle: row n has 2^(number of 1s in n written in binary) odd numbers, to row 127 (why it makes a Sierpinski triangle)", out.oddCounts.every((c, n) => c === 2 ** n.toString(2).split('').filter(d => d === '1').length));
+  ok("Pascal's triangle: odd exactly where Lucas's rule says, to row 127", out.lucasBad === 0, String(out.lucasBad));
+  ok('Chaos game: 3 corners, halfway jumps: no dot lands in the middle hole or outside the triangle (50,000 dots)', out.chaos.inHole === 0 && out.chaos.outside === 0, JSON.stringify(out.chaos));
+  ok('Chaos game: "not the same corner twice" never repeats a corner', out.nosameRepeats === 0);
   /* 6. spiral */
   ok('spiral: 40,401 numbers on distinct squares, each one step from the last', out.spiral.dup === 0 && out.spiral.far === 0 && out.spiral.steps === 0, JSON.stringify(out.spiral));
   ok('spiral: 1 in the middle, 2 to its right, 3 above 2, 9 on the corner', JSON.stringify(out.spiral.first) === JSON.stringify([[0, 0], [1, 0], [1, -1], [0, -1], [-1, -1], [1, 1], [2, 1]]), JSON.stringify(out.spiral.first));

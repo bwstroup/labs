@@ -644,6 +644,7 @@ button.nt-cell{cursor:pointer}
 .nt-dadwin{max-width:560px}
 .nt-dadwin p{font-size:18px;margin:0}
 .nt-dadwin .label{font-size:16px}
+.nt-dadimg{display:block;width:220px;max-width:100%;height:auto;border:3px solid var(--ink)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 
@@ -3751,9 +3752,9 @@ function ntSpiral(N){const xs=new Int16Array(N+1),ys=new Int16Array(N+1);let x=0
 function ntSieve(N){const s=new Uint8Array(N+1).fill(1);s[0]=0;if(N>=1)s[1]=0;for(let i=2;i*i<=N;i++)if(s[i])for(let j=i*i;j<=N;j+=i)s[j]=0;return s;}
 
 /* ---------- state ---------- */
-function ntFresh(){return {v:1,tab:'cadet',rect:false,sieve:false,pilot:{clears:[],k:0,cols:10,gates:[]},cmd:{k:0,rules:[],fires:0,best:{},perfect:[]},spiral:false,spiralN:121,light:{k:0,on:[],ends:7,dsum:9},log:{},dad:[]};}
+function ntFresh(){return {v:1,tab:'cadet',rect:false,sieve:false,pilot:{clears:[],k:0,cols:10,gates:[]},cmd:{k:0,rules:[],fires:0,best:{},perfect:[]},spiral:false,spiralN:121,light:{k:0,on:[],ends:7,dsum:9},frac:{mode:'pascal',rows:32,set:'odd',corners:3,jump:50,rule:'any'},log:{},dad:[]};}
 function NTS(){if(!S.nt||S.nt.v!==1)S.nt=ntFresh();const f=ntFresh();for(const k of Object.keys(f))if(S.nt[k]==null)S.nt[k]=f[k];
-  for(const k of ['pilot','cmd','light'])for(const j of Object.keys(f[k]))if(S.nt[k][j]==null)S.nt[k][j]=f[k][j];return S.nt;}
+  for(const k of ['pilot','cmd','light','frac'])for(const j of Object.keys(f[k]))if(S.nt[k][j]==null)S.nt[k][j]=f[k][j];return S.nt;}
 function ntToday(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;}
 function ntRank(){const s=NTS();return s.spiral?'Primes cleared':s.pilot.clears.length>=3?'Commander':s.sieve?'Pilot':'Cadet';}
 function ntUnlocked(tab){return true;} /* every rank is open from the start (Bryan, 2026-12-16) */
@@ -3765,7 +3766,7 @@ function ntClaim(id,btn){const s=NTS(),a=ntAnom(id);if(!a)return;
 function ntLogged(id){return !!NTS().log[id];}
 
 /* ---------- the zone ---------- */
-const NT_TABS=[['cadet','Cadet'],['pilot','Pilot'],['cmd','Commander'],['light','Light Board'],['spiral','Spiral'],['log','Anomaly Log'],['dad','Show Dad']];
+const NT_TABS=[['cadet','Cadet'],['pilot','Pilot'],['cmd','Commander'],['light','Light Board'],['spiral','Spiral'],['frac','Fractals'],['log','Anomaly Log'],['dad','Show Dad']];
 function ntBadge(){return ntRank();}
 function startNT(){
   keyHandler=null;stopTimers();ntUnobserve();const st=$('#stage');st.textContent='';const s=NTS();
@@ -3779,7 +3780,7 @@ function startNT(){
   const k=s.tab;
   if(!ntUnlocked(k)){const P=NT_DATA.pix;say('hint',k==='pilot'?P.lockedPilot:k==='cmd'?P.lockedCmd:P.lockedSpiral);
     box.append(el('div',{class:'panel nt-lockpanel'},el('h2',{},NT_TABS.find(t=>t[0]===k)[1]+' is locked'),el('p',{},k==='pilot'?P.lockedPilot:k==='cmd'?`${P.lockedCmd} Cleared so far: ${s.pilot.clears.length} of 3.`:P.lockedSpiral)));return;}
-  ({cadet:ntCadet,pilot:ntPilot,cmd:ntCmd,light:ntLight,spiral:ntSpiralView,log:ntLogView,dad:ntDadView})[k](box);
+  ({cadet:ntCadet,pilot:ntPilot,cmd:ntCmd,light:ntLight,spiral:ntSpiralView,frac:ntFracView,log:ntLogView,dad:ntDadView})[k](box);
 }
 function ntDone({title,lines,stars,next,nextLabel}){
   const before=rankOf(S.stars);award(stars);SFX.win();S.done=S.done||{};S.done.nt=(S.done.nt||0)+1;save();
@@ -3843,7 +3844,7 @@ function ntDadView(box){
   if(!s.dad.length){box.append(el('div',{class:'panel nt-lockpanel'},el('h2',{},'No cards yet'),el('p',{},'On any board, press "Show Dad: save this" to keep it here until you can show him.')));return;}
   box.append(el('div',{class:'nt-dadlist'},s.dad.map((c,i)=>el('div',{class:'panel nt-dad'},
     el('div',{class:'nt-dadtop'},el('b',{},c.why),el('span',{class:'label'},c.d)),el('h3',{},c.title),
-    ntMini(c),c.lines?el('ul',{class:'paper-list'},c.lines.map(t=>el('li',{},t))):null,
+    ntMini(c),c.img?el('img',{src:c.img,alt:'',class:'nt-dadimg'}):null,c.lines?el('ul',{class:'paper-list'},c.lines.map(t=>el('li',{},t))):null,
     el('button',{class:'btn alt',type:'button',onclick:()=>{SFX.tap();s.dad.splice(i,1);save();startNT();}},'We looked at it')))));
 }
 
@@ -4233,6 +4234,114 @@ function ntLight(box){
   paintBtns();apply();
 }
 
+/* ---------- Fractals (Bryan, 2026-12-17): two parts.
+   Pascal's triangle: each number is the sum of the two above it. Light up a set (odd, divisible by 3, ...) and a pattern appears.
+   Chaos game: pick corners, then press to jump part of the way toward a random corner and leave a dot. Motion only on his press. */
+const NT_PASCAL_SETS=[
+  {id:'odd',label:'Odd',k:2,lit:r=>r!==0},{id:'even',label:'Even',k:2,lit:r=>r===0},
+  {id:'d3',label:'Divisible by 3',k:3,lit:r=>r===0},{id:'n3',label:'Not divisible by 3',k:3,lit:r=>r!==0},
+  {id:'d5',label:'Divisible by 5',k:5,lit:r=>r===0},{id:'n5',label:'Not divisible by 5',k:5,lit:r=>r!==0}];
+function ntPascalMod(rows,k){/* rows of Pascal's triangle, each entry taken mod k (so huge numbers never overflow) */
+  const out=[[1%k]];for(let r=1;r<rows;r++){const p=out[r-1],row=[1%k];for(let i=1;i<r;i++)row.push((p[i-1]+p[i])%k);row.push(1%k);out.push(row);}return out;}
+function ntPascal(rows){const out=[[1]];for(let r=1;r<rows;r++){const p=out[r-1],row=[1];for(let i=1;i<r;i++)row.push(p[i-1]+p[i]);row.push(1);out.push(row);}return out;}
+function ntRand(seed){let s=seed>>>0||1;return ()=>{s^=s<<13;s>>>=0;s^=s>>>17;s^=s<<5;s>>>=0;return s/4294967296;};}
+function ntCorners(n){const c=[];for(let i=0;i<n;i++){const a=-Math.PI/2+i*2*Math.PI/n;c.push([Math.cos(a),Math.sin(a)]);}return c;}
+function ntChaosStep(st,C,jump,rule,rnd){/* one jump: pick a corner (maybe not the last one), move jump of the way there */
+  let i;do{i=Math.floor(rnd()*C.length);}while(rule==='nosame'&&C.length>1&&i===st.last);
+  st.x+=(C[i][0]-st.x)*jump;st.y+=(C[i][1]-st.y)*jump;st.last=i;return i;}
+function ntFracView(box){
+  const s=NTS();if(!s.frac)s.frac={mode:'pascal',rows:32,set:'odd',corners:3,jump:50,rule:'any'};const F=s.frac;
+  const modes=el('div',{class:'row',role:'group','aria-label':'Which fractal'},[['pascal',"Pascal's triangle"],['chaos','Chaos game']].map(([k,lab])=>
+    el('button',{class:'btn'+(F.mode===k?'':' alt'),type:'button','aria-pressed':String(F.mode===k),onclick:()=>{if(F.mode===k)return;SFX.tap();F.mode=k;save();startNT();}},lab)));
+  box.append(el('div',{class:'panel nt-ctl'},modes));
+  (F.mode==='pascal'?ntPascalView:ntChaosView)(box,F);
+}
+function ntCanvasCard(cv){/* a small picture of the canvas for a Show Dad card */
+  try{const t=document.createElement('canvas'),w=220,h=Math.round(220*cv.height/cv.width);t.width=w;t.height=h;const g=t.getContext('2d');g.fillStyle='#16204A';g.fillRect(0,0,w,h);g.drawImage(cv,0,0,w,h);return t.toDataURL('image/jpeg',0.8);}catch(e){return null;}}
+function ntPascalView(box,F){
+  say('hero',NT_DATA.pix.pascal);
+  const MAXR=128;
+  const cv=el('canvas',{class:'nt-canvas',role:'img','aria-label':"Pascal's triangle"});
+  const slider=el('input',{type:'range',min:'1',max:String(MAXR),step:'1',value:String(F.rows),class:'nt-range','aria-label':'How many rows'});
+  const rowsOut=el('b',{class:'nt-sideout'});
+  const sets=el('div',{class:'nt-gates',role:'group','aria-label':'Light up the numbers that are'});
+  const read=el('div',{class:'nt-read','aria-live':'polite'});
+  const step=d=>el('button',{class:'btn alt nt-step',type:'button','aria-label':d>0?'One more row':'One row fewer',onclick:()=>{const r=Math.max(1,Math.min(MAXR,F.rows+d));if(r===F.rows)return;SFX.tap();F.rows=r;slider.value=String(r);save();draw();}},d>0?'+ row':'− row');
+  box.append(el('div',{class:'panel nt-ctl'},
+      el('label',{class:'nt-slide'},el('span',{class:'label'},'Rows'),slider,rowsOut),el('div',{class:'row'},step(-1),step(1)),
+      el('div',{class:'label'},'Light up the numbers that are… (pick one)'),sets,read),
+    el('div',{class:'panel nt-boardpanel nt-spiralbox'},cv),
+    el('div',{class:'row'},ntDadButton(()=>({kind:'fractal',title:`Pascal's triangle, ${F.rows} rows, ${NT_PASCAL_SETS.find(x=>x.id===F.set).label.toLowerCase()} lit`,img:ntCanvasCard(cv),lines:[]}))));
+  function paintSets(){sets.textContent='';NT_PASCAL_SETS.forEach(x=>sets.append(el('button',{class:'chip nt-gate',type:'button','aria-pressed':String(F.set===x.id),
+    onclick:()=>{if(F.set===x.id)return;SFX.tap();F.set=x.id;save();paintSets();draw();}},x.label)));}
+  let geo=null;
+  function draw(){
+    const W=Math.min(cv.parentNode.clientWidth-8,1000);if(W<=0)return;const dpr=Math.min(2,window.devicePixelRatio||1),R=F.rows,set=NT_PASCAL_SETS.find(x=>x.id===F.set);
+    const cs=W/Math.max(R,4),H=Math.ceil(cs*Math.max(R,4)*0.9);
+    cv.width=W*dpr;cv.height=H*dpr;cv.style.width=W+'px';cv.style.height=H+'px';
+    const g=cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,H);
+    const M=ntPascalMod(R,set.k),showNum=cs>=40&&R<=16,exact=showNum?ntPascal(R):null,rh=cs*0.9;let litN=0,all=0;
+    geo={cs,rh,R,W};
+    for(let r=0;r<R;r++){const x0=W/2-(r+1)*cs/2;
+      for(let i=0;i<=r;i++){const on=set.lit(M[r][i]);litN+=on;all++;const x=x0+i*cs,y=r*rh;
+        if(showNum){g.fillStyle=on?'#FFD23F':'#24357A';g.fillRect(x+2,y+2,cs-4,rh-4);g.fillStyle=on?'#14121F':'#C3CBEE';
+          const t=String(exact[r][i]);g.font=`700 ${Math.max(16,Math.min(22,cs/(t.length*0.62+0.4)))}px Lexend,system-ui,sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillText(t,x+cs/2,y+rh/2+1);}
+        else{g.fillStyle=on?'#FFD23F':'#24357A';const p=cs>=6?Math.max(1,cs*0.08):0;g.fillRect(x+p,y+p,cs-2*p,rh-2*p);}}}
+    rowsOut.textContent=`${R} ${R===1?'row':'rows'}`;
+    read.textContent='';read.append(el('div',{},el('span',{class:'label'},'Lit: '),`${withCommas(litN)} of ${withCommas(all)} numbers`),
+      el('div',{},showNum?'Tap a number to see where it comes from.':R<=16?'':'The numbers are too big to fit now, so each square is just lit or dark.'));
+  }
+  cv.addEventListener('click',e=>{if(!geo)return;const b=cv.getBoundingClientRect(),y=e.clientY-b.top,x=e.clientX-b.left,r=Math.floor(y/geo.rh);if(r<0||r>=geo.R)return;
+    const i=Math.floor((x-(geo.W/2-(r+1)*geo.cs/2))/geo.cs);if(i<0||i>r)return;SFX.tap();
+    if(geo.R<=60){const P=ntPascal(Math.min(geo.R,60)),v=P[r][i];say('hero',r===0||i===0||i===r?`Row ${r+1}: ${withCommas(v)}. The edges are always 1.`:`Row ${r+1}: ${withCommas(v)} = ${withCommas(P[r-1][i-1])} + ${withCommas(P[r-1][i])}, the two numbers above it.`);}
+    else say('hero',`Row ${r+1}, number ${i+1}. It is too big to read here, but it is still the sum of the two above it.`);});
+  slider.addEventListener('input',()=>{F.rows=+slider.value;save();draw();});
+  ntObserve(cv.parentNode,draw);paintSets();requestAnimationFrame(draw);
+}
+function ntChaosView(box,F){
+  say('hero',NT_DATA.pix.chaos);
+  const cv=el('canvas',{class:'nt-canvas',role:'img','aria-label':'Chaos game'});
+  const read=el('div',{class:'nt-read','aria-live':'polite'});
+  const cornS=el('input',{type:'range',min:'3',max:'8',step:'1',value:String(F.corners),class:'nt-range','aria-label':'Corners'});
+  const jumpS=el('input',{type:'range',min:'30',max:'75',step:'1',value:String(F.jump),class:'nt-range','aria-label':'How far each jump goes, in percent'});
+  const cornOut=el('b',{class:'nt-sideout'}),jumpOut=el('b',{class:'nt-sideout'});
+  const rules=el('div',{class:'row',role:'group','aria-label':'Corner rule'});
+  let st,dots,rnd,C,lastPick=null;
+  const add=n=>el('button',{class:n===1?'btn':'btn alt',type:'button',onclick:()=>{SFX.tap();run(n);}},n===1?'Jump once':`+ ${withCommas(n)} dots`);
+  box.append(el('div',{class:'panel nt-ctl'},
+      el('label',{class:'nt-slide'},el('span',{class:'label'},'Corners'),cornS,cornOut),
+      el('label',{class:'nt-slide'},el('span',{class:'label'},'Each jump goes'),jumpS,jumpOut),
+      el('div',{class:'label'},'Which corner can it jump to?'),rules,
+      el('div',{class:'row'},add(1),add(100),add(1000),add(10000),el('button',{class:'btn alt',type:'button',onclick:()=>{SFX.tap();reset();}},'Clear the dots')),read),
+    el('div',{class:'panel nt-boardpanel nt-spiralbox'},cv),
+    el('div',{class:'row'},ntDadButton(()=>({kind:'fractal',title:`Chaos game: ${F.corners} corners, jumps ${F.jump}% of the way${F.rule==='nosame'?', never the same corner twice':''}, ${withCommas(dots)} dots`,img:ntCanvasCard(cv),lines:[]}))));
+  function paintRules(){rules.textContent='';[['any','Any corner'],['nosame','Not the same corner twice']].forEach(([k,lab])=>rules.append(el('button',{class:'chip',type:'button','aria-pressed':String(F.rule===k),
+    onclick:()=>{if(F.rule===k)return;SFX.tap();F.rule=k;save();paintRules();reset();}},lab)));}
+  let W=0,ctx=null;
+  const toX=v=>W/2+v*W*0.46,toY=v=>W/2+0.04*W+v*W*0.46;
+  function frame(){W=Math.min(cv.parentNode.clientWidth-8,900);if(W<=0)return false;const dpr=Math.min(2,window.devicePixelRatio||1);
+    cv.width=W*dpr;cv.height=W*dpr;cv.style.width=W+'px';cv.style.height=W+'px';ctx=cv.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);return true;}
+  let pts=[];
+  function corners(){ctx.fillStyle='#F4F1E8';C.forEach((c,i)=>{ctx.beginPath();ctx.arc(toX(c[0]),toY(c[1]),Math.max(6,W*0.012),0,7);ctx.fill();});}
+  function redraw(){if(!frame())return;ctx.clearRect(0,0,W,W);ctx.fillStyle='#FFD23F';const r=W>500?1.2:1;for(let i=0;i<pts.length;i+=2)ctx.fillRect(toX(pts[i])-r/2,toY(pts[i+1])-r/2,r,r);corners();
+    if(lastPick){const [px,py,qx,qy,ci]=lastPick;ctx.strokeStyle='#F4F1E8';ctx.lineWidth=2;ctx.setLineDash([6,6]);ctx.beginPath();ctx.moveTo(toX(px),toY(py));ctx.lineTo(toX(C[ci][0]),toY(C[ci][1]));ctx.stroke();ctx.setLineDash([]);
+      ctx.fillStyle='#FFD23F';ctx.beginPath();ctx.arc(toX(qx),toY(qy),7,0,7);ctx.fill();ctx.strokeStyle='#14121F';ctx.lineWidth=2;ctx.stroke();}
+    paintRead();}
+  function reset(){C=ntCorners(F.corners);rnd=ntRand(Date.now());st={x:0,y:0,last:-1};dots=0;pts=[];lastPick=null;
+    cornOut.textContent=String(F.corners);jumpOut.textContent=`${F.jump}% of the way`;redraw();}
+  function run(n){const j=F.jump/100;
+    if(n===1){const px=st.x,py=st.y,ci=ntChaosStep(st,C,j,F.rule,rnd);lastPick=[px,py,st.x,st.y,ci];pts.push(st.x,st.y);dots++;redraw();
+      say('hero',dots<=3?`It picked a corner at random and jumped ${F.jump}% of the way there. A dot marks where it landed. Press again.`:'Every jump leaves a dot. Try + 1,000 dots and look at the shape.');return;}
+    lastPick=null;for(let i=0;i<n;i++){ntChaosStep(st,C,j,F.rule,rnd);if(dots+i>=5)pts.push(st.x,st.y);}dots+=n;
+    if(pts.length>400000)pts=pts.slice(pts.length-400000);redraw();
+    if(dots>=1000&&F.corners===3&&F.jump===50&&F.rule==='any')say('cheer','That is the Sierpinski triangle: triangles with triangle-shaped holes, all the way down.');
+    else if(dots>=1000&&F.corners===4&&F.jump===50&&F.rule==='any')say('hint','Four corners, halfway jumps: the dots just fill the square. No pattern! Try "Not the same corner twice".');}
+  function paintRead(){read.textContent='';read.append(el('div',{},el('span',{class:'label'},'Dots: '),withCommas(dots)));}
+  cornS.addEventListener('input',()=>{F.corners=+cornS.value;save();reset();});
+  jumpS.addEventListener('input',()=>{F.jump=+jumpS.value;save();reset();});
+  paintRules();requestAnimationFrame(reset);ntObserve(cv.parentNode,()=>{if(C)redraw();});
+}
+
 /* ---------- Prime Spiral ---------- */
 let NT_SP=null;
 function ntSpiralView(box){
@@ -4266,13 +4375,13 @@ function ntSpiralView(box){
   ntObserve(cv.parentNode,draw);
   requestAnimationFrame(draw);
 }
-window.__nt={ntLightSet,NT_LIGHTS,ntIsPrime,ntSmallestFactor,ntDigitSum,ntWin,ntTail,ntLabel,ntPilotRun,ntFire,ntScore,ntSpiral,ntSieve,NT_GATES,NT_PARTS,ntRuleOk};
+window.__nt={ntPascalMod,ntPascal,ntChaosStep,ntCorners,ntRand,NT_PASCAL_SETS,ntLightSet,NT_LIGHTS,ntIsPrime,ntSmallestFactor,ntDigitSum,ntWin,ntTail,ntLabel,ntPilotRun,ntFire,ntScore,ntSpiral,ntSieve,NT_GATES,NT_PARTS,ntRuleOk};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#overlay').hidden&&$('#overlay .crew-win, #overlay .grown')){closeOverlay();buildMap();}});
 </script>
 
 <!-- app-version: start -->
 <!-- Kept in step with BATON.md. To change it, change BATON.md and run tools/sync_versions.py. -->
-<script>window.APP_VERSION={"app": "Orbit Lab", "code": "WGT-109", "version": "v15", "date": "2026-12-16"};</script>
+<script>window.APP_VERSION={"app": "Orbit Lab", "code": "WGT-109", "version": "v16", "date": "2026-12-17"};</script>
 <!-- app-version: end -->
 </body>
 </html>

@@ -147,6 +147,17 @@ async function run(browser, base, size) {
   await audit(page, W + ' / Light Board'); await shot(page, size, '8b-light');
   await page.fill('.nt-aim .nt-num', '999999'); await page.click('.nt-aim .chip:text-is("Go")'); await page.waitForSelector('.nt-cell[data-n="999999"]');
   await audit(page, W + ' / Light Board top');
+  /* Fractals */
+  await page.click('.nt-tabs button:has-text("Fractals")'); await page.waitForSelector('.nt-canvas'); await page.waitForTimeout(200);
+  await audit(page, W + " / Pascal's triangle"); await shot(page, size, '8c-pascal');
+  await page.fill('input[aria-label="How many rows"]', '8').catch(() => {});
+  await page.evaluate(() => { const r = document.querySelector('input[aria-label="How many rows"]'); r.value = '8'; r.dispatchEvent(new Event('input')); });
+  await page.waitForTimeout(100); await audit(page, W + " / Pascal's triangle 8 rows"); await shot(page, size, '8d-pascal8');
+  await page.click('button:has-text("Chaos game")'); await page.waitForSelector('.nt-canvas');
+  await page.click('button:has-text("Jump once")'); await page.click('button:has-text("+ 10,000 dots")');
+  const dotsTxt = await page.textContent('.nt-read'); if (!/10,001/.test(dotsTxt)) fail(W, 'Chaos game dot count: ' + dotsTxt);
+  await audit(page, W + ' / Chaos game'); await shot(page, size, '8e-chaos');
+  await page.click('button:has-text("Show Dad: save this")'); await overlayBtn(page, 'Save card');
   /* Spiral */
   await page.click('.nt-tabs button:has-text("Spiral")'); await page.waitForSelector('.nt-canvas');
   await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
@@ -159,7 +170,8 @@ async function run(browser, base, size) {
   await page.click('.nt-tabs button:has-text("Anomaly Log")'); await audit(page, W + ' / Log'); await shot(page, size, '10-log');
   const got = await page.textContent('.nt-count'); if (got !== '8 of 8 found') fail(W, 'Log count after a full run should be 8 of 8, got ' + got + ': ' + await page.evaluate(() => Object.keys(JSON.parse(localStorage.getItem('orbitlab.v1')).nt.log).sort().join()));
   await page.click('.nt-tabs button:has-text("Show Dad")'); await audit(page, W + ' / Show Dad'); await shot(page, size, '11-dad');
-  if ((await page.$$('.nt-dad')).length !== 1) fail(W, 'Show Dad should list the saved card');
+  if ((await page.$$('.nt-dad')).length !== 2) fail(W, 'Show Dad should list the two saved cards');
+  if (!(await page.$('.nt-dadimg'))) fail(W, 'Show Dad fractal card should have its picture');
   await page.click('#homeBtn'); await page.waitForSelector('#v-home:not([hidden])');
   const badge = await page.textContent('.planet:has-text("Number Telescope") .lvl'); if (badge !== 'Primes cleared') fail(W, 'map badge: ' + badge);
   if (errors.length) fail(W, 'errors: ' + errors.join(' | '));
