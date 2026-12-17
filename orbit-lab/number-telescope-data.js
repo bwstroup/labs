@@ -72,6 +72,8 @@ window.NT_DATA = {
     cmd: 'No ready-made gates here. Build your own detector, aim the telescope, then fire.',
     spiral: 'The numbers wind out from 1 in the middle. Primes are lit. Drag the slider to wind it further.',
     light: 'Every number starts dark. Press a button to light up the numbers in its set. Press more buttons, and a number has to fit all of them.',
+    pascal: 'Pascal\'s triangle: every number is the two numbers above it added together. Light up the odd ones, then add rows. What shape appears?',
+    chaos: 'The chaos game. Start in the middle. Each jump picks a corner at random and goes part of the way there, leaving a dot. Press Jump once to watch one jump.',
     log: 'Your Anomaly Log. Empty slots are anomalies still out there.',
     dad: 'Cards you saved to show Dad.',
     lockedPilot: 'Pilot opens after the Cadet checklist board.',
