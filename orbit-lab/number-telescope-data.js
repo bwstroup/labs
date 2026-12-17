@@ -74,6 +74,7 @@ window.NT_DATA = {
     light: 'Every number starts dark. Press a button to light up the numbers in its set. Press more buttons, and a number has to fit all of them.',
     pascal: 'Pascal\'s triangle: every number is the two numbers above it added together. Light up the odd ones, then add rows. What shape appears?',
     chaos: 'The chaos game. Start in the middle. Each jump picks a corner at random and goes part of the way there, leaving a dot. Press Jump once to watch one jump.',
+    tree: 'A fractal tree. The trunk splits into two branches, and every branch splits the same way. Slide the angle and the length, and add levels.',
     log: 'Your Anomaly Log. Empty slots are anomalies still out there.',
     dad: 'Cards you saved to show Dad.',
     lockedPilot: 'Pilot opens after the Cadet checklist board.',

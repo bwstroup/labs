@@ -4251,10 +4251,10 @@ function ntChaosStep(st,C,jump,rule,rnd){/* one jump: pick a corner (maybe not t
   st.x+=(C[i][0]-st.x)*jump;st.y+=(C[i][1]-st.y)*jump;st.last=i;return i;}
 function ntFracView(box){
   const s=NTS();if(!s.frac)s.frac={mode:'pascal',rows:32,set:'odd',corners:3,jump:50,rule:'any'};const F=s.frac;
-  const modes=el('div',{class:'row',role:'group','aria-label':'Which fractal'},[['pascal',"Pascal's triangle"],['chaos','Chaos game']].map(([k,lab])=>
+  const modes=el('div',{class:'row',role:'group','aria-label':'Which fractal'},[['pascal',"Pascal's triangle"],['chaos','Chaos game'],['tree','Fractal tree']].map(([k,lab])=>
     el('button',{class:'btn'+(F.mode===k?'':' alt'),type:'button','aria-pressed':String(F.mode===k),onclick:()=>{if(F.mode===k)return;SFX.tap();F.mode=k;save();startNT();}},lab)));
   box.append(el('div',{class:'panel nt-ctl'},modes));
-  (F.mode==='pascal'?ntPascalView:ntChaosView)(box,F);
+  (F.mode==='pascal'?ntPascalView:F.mode==='tree'?ntTreeView:ntChaosView)(box,F);
 }
 function ntCanvasCard(cv){/* a small picture of the canvas for a Show Dad card */
   try{const t=document.createElement('canvas'),w=220,h=Math.round(220*cv.height/cv.width);t.width=w;t.height=h;const g=t.getContext('2d');g.fillStyle='#16204A';g.fillRect(0,0,w,h);g.drawImage(cv,0,0,w,h);return t.toDataURL('image/jpeg',0.8);}catch(e){return null;}}
@@ -4297,6 +4297,45 @@ function ntPascalView(box,F){
     else say('hero',`Row ${r+1}, number ${i+1}. It is too big to read here, but it is still the sum of the two above it.`);});
   slider.addEventListener('input',()=>{F.rows=+slider.value;save();draw();});
   ntObserve(cv.parentNode,draw);paintSets();requestAnimationFrame(draw);
+}
+/* Fractal tree: a trunk splits into two branches, each turned by the angle and shrunk; each branch splits the same way. */
+function ntTreeSegs(levels,angle,shrink){/* segments [x1,y1,x2,y2,level] with the trunk from (0,0) up to (0,-1) */
+  const out=[],rad=angle*Math.PI/180;
+  const grow=(x,y,dir,len,lv)=>{const x2=x+Math.sin(dir)*len,y2=y-Math.cos(dir)*len;out.push([x,y,x2,y2,lv]);if(lv+1<levels){grow(x2,y2,dir-rad,len*shrink,lv+1);grow(x2,y2,dir+rad,len*shrink,lv+1);}};
+  if(levels>0)grow(0,0,0,1,0);return out;}
+function ntTreeView(box,F){
+  say('hero',NT_DATA.pix.tree);
+  if(F.angle==null)F.angle=25;if(F.shrink==null)F.shrink=70;if(F.levels==null)F.levels=9;
+  const cv=el('canvas',{class:'nt-canvas',role:'img','aria-label':'Fractal tree'});
+  const angS=el('input',{type:'range',min:'0',max:'120',step:'1',value:String(F.angle),class:'nt-range','aria-label':'Branch angle in degrees'});
+  const shrS=el('input',{type:'range',min:'40',max:'85',step:'1',value:String(F.shrink),class:'nt-range','aria-label':'How long each new branch is, in percent'});
+  const angOut=el('b',{class:'nt-sideout'}),shrOut=el('b',{class:'nt-sideout'}),lvOut=el('b',{class:'nt-rowsout'});
+  const read=el('div',{class:'nt-read','aria-live':'polite'});
+  const lv=d=>el('button',{class:'btn alt nt-step',type:'button','aria-label':d>0?'Add a level of branches':'Take away a level of branches',onclick:()=>{const v=Math.max(1,Math.min(12,F.levels+d));if(v===F.levels)return;SFX.tap();F.levels=v;save();draw();}},d>0?'+ level':'− level');
+  box.append(el('div',{class:'panel nt-ctl'},
+      el('label',{class:'nt-slide'},el('span',{class:'label'},'Branch angle'),angS,angOut),
+      el('label',{class:'nt-slide'},el('span',{class:'label'},'Each new branch is'),shrS,shrOut),
+      el('div',{class:'row'},lv(-1),lvOut,lv(1)),read),
+    el('div',{class:'panel nt-boardpanel nt-spiralbox'},cv),
+    el('div',{class:'row'},ntDadButton(()=>({kind:'fractal',title:`Fractal tree: ${F.angle}° branches, each ${F.shrink}% as long, ${F.levels} levels`,img:ntCanvasCard(cv),lines:[]}))));
+  function draw(){
+    const W=Math.min(cv.parentNode.clientWidth-8,900);if(W<=0)return;const dpr=Math.min(2,window.devicePixelRatio||1);
+    const segs=ntTreeSegs(F.levels,F.angle,F.shrink/100);
+    let x0=0,x1=0,y0=-1,y1=0;for(const s of segs){x0=Math.min(x0,s[0],s[2]);x1=Math.max(x1,s[0],s[2]);y0=Math.min(y0,s[1],s[3]);y1=Math.max(y1,s[1],s[3]);}
+    const H=Math.round(W*0.8),pad=16,sc=Math.min((W-2*pad)/Math.max(x1-x0,0.01),(H-2*pad)/Math.max(y1-y0,0.01));
+    cv.width=W*dpr;cv.height=H*dpr;cv.style.width=W+'px';cv.style.height=H+'px';
+    const g=cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,H);g.lineCap='round';
+    const ox=W/2-(x0+x1)/2*sc,oy=H-pad-y1*sc;
+    for(const s of segs){g.strokeStyle=s[4]>=F.levels-2&&F.levels>2?'#FFD23F':'#F4F1E8';g.lineWidth=Math.max(1,10*Math.pow(F.shrink/100,s[4])*Math.min(1,W/600));
+      g.beginPath();g.moveTo(ox+s[0]*sc,oy+s[1]*sc);g.lineTo(ox+s[2]*sc,oy+s[3]*sc);g.stroke();}
+    angOut.textContent=`${F.angle}°`;shrOut.textContent=`${F.shrink}% as long`;lvOut.textContent=`${F.levels} ${F.levels===1?'level':'levels'}`;
+    const tips=2**(F.levels-1);
+    read.textContent='';read.append(el('div',{},el('span',{class:'label'},'Branches: '),`${withCommas(segs.length)}, with ${withCommas(tips)} tips`),
+      el('div',{},el('span',{class:'label'},'Every level: '),'each tip splits in two, so the tips double.'));
+  }
+  angS.addEventListener('input',()=>{F.angle=+angS.value;save();draw();});
+  shrS.addEventListener('input',()=>{F.shrink=+shrS.value;save();draw();});
+  ntObserve(cv.parentNode,draw);requestAnimationFrame(draw);
 }
 function ntChaosView(box,F){
   say('hero',NT_DATA.pix.chaos);
@@ -4375,13 +4414,13 @@ function ntSpiralView(box){
   ntObserve(cv.parentNode,draw);
   requestAnimationFrame(draw);
 }
-window.__nt={ntPascalMod,ntPascal,ntChaosStep,ntCorners,ntRand,NT_PASCAL_SETS,ntLightSet,NT_LIGHTS,ntIsPrime,ntSmallestFactor,ntDigitSum,ntWin,ntTail,ntLabel,ntPilotRun,ntFire,ntScore,ntSpiral,ntSieve,NT_GATES,NT_PARTS,ntRuleOk};
+window.__nt={ntTreeSegs,ntPascalMod,ntPascal,ntChaosStep,ntCorners,ntRand,NT_PASCAL_SETS,ntLightSet,NT_LIGHTS,ntIsPrime,ntSmallestFactor,ntDigitSum,ntWin,ntTail,ntLabel,ntPilotRun,ntFire,ntScore,ntSpiral,ntSieve,NT_GATES,NT_PARTS,ntRuleOk};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#overlay').hidden&&$('#overlay .crew-win, #overlay .grown')){closeOverlay();buildMap();}});
 </script>
 
 <!-- app-version: start -->
 <!-- Kept in step with BATON.md. To change it, change BATON.md and run tools/sync_versions.py. -->
-<script>window.APP_VERSION={"app": "Orbit Lab", "code": "WGT-109", "version": "v16", "date": "2026-12-17"};</script>
+<script>window.APP_VERSION={"app": "Orbit Lab", "code": "WGT-109", "version": "v17", "date": "2026-12-17"};</script>
 <!-- app-version: end -->
 </body>
 </html>
