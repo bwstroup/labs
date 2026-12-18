@@ -528,6 +528,12 @@ main{max-width:1180px;margin:0 auto;padding-block:18px 56px;padding-left:max(16p
 @media (max-width:420px){.mb{grid-template-columns:minmax(0,7.5em) minmax(0,1fr) 3em;gap:8px;font-size:12.5px}}
 .cluetag{align-self:flex-start;display:inline-block;font:600 12px var(--f-body);letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:3px 11px;background:var(--c);color:var(--card)}
 .cluetag+.ch-title{margin-top:8px}
+/* batch 6: violet bay tricks */
+.claimline{font:600 18px/1.35 var(--f-body);margin:0 0 6px;padding:8px 12px;border-radius:12px;background:var(--soft);border-left:5px solid var(--v)}
+.claimline.fixed{border-left-color:var(--good)}
+.fixbtns{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.fixb.done{background:var(--good);border-color:var(--good);color:var(--card)}
+.talkback{display:flex;flex-direction:column;gap:10px;border:2px dashed var(--v)}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
 </style>
 
@@ -2285,7 +2291,62 @@ if (typeof module !== 'undefined') module.exports = C;
       ask: 'Where should Zola put the new doormat?',
       right: function (c) { return 'At the ' + c.toLowerCase() + '. The most muddy footprints came in there.'; },
       cant: 'At the door the muddiest robot uses. The log shows who made each footprint.',
-      nm: function (c) { return 'the ' + c.toLowerCase(); }, never: 'who made each footprint' }
+      nm: function (c) { return 'the ' + c.toLowerCase(); }, never: 'who made each footprint' },
+    /* batch 5 (Nov 7, 2026): six more peaceful cases, so the daily rotation runs 12 days */
+    { id: 'bulbs', title: 'The Case of the Blinking Bulbs', icon: '💡', col: 'Room', unit: 'bulbs', per: 'room',
+      story: 'Blink, blink, pop! Light bulbs keep burning out all over Spectrum Works. Prism has one box of spare bulbs and wants to keep it where it will be needed most.',
+      log: 'Ari\'s bulb log: one line for every bulb that burned out, and the room it was in.',
+      cats: ['Hallway', 'Paint shop', 'Garden room', 'Library', 'Charging room'],
+      ask: 'Where should Prism keep the box of spare bulbs?',
+      right: function (c) { return 'In the ' + c.toLowerCase() + '. The most bulbs burned out there.'; },
+      cant: 'In the room with the brightest lamps. The log shows how bright each lamp is.',
+      nm: function (c) { return 'the ' + c.toLowerCase(); }, never: 'how bright the lamps are',
+      more: function (a, b) { return 'How many more bulbs burned out in the ' + a.toLowerCase() + ' than in the ' + b.toLowerCase() + '?'; } },
+    { id: 'sprouts', title: 'The Case of the Sprouting Seeds', icon: '🌱', col: 'Seed packet', unit: 'sprouts', per: 'seed packet',
+      story: 'Fern planted a row from each of five seed packets in the garden room. Some rows are bursting with sprouts. Next spring she can only plant more of one kind.',
+      log: 'Fern\'s garden log: one line for every sprout that came up, and which packet it came from.',
+      cats: ['Sunflowers', 'Beans', 'Peas', 'Radishes', 'Marigolds'],
+      colors: ['#F2C230', '#2BA84A', '#86DB9B', '#E8483D', '#F28C1E'],
+      ask: 'Which seeds should Fern plant more of next spring?',
+      right: function (c) { return c + '. That packet had the most sprouts.'; },
+      cant: 'The seeds that grow the tallest. The log shows how tall each plant grows.',
+      nm: function (c) { return 'the ' + c.toLowerCase() + ' packet'; }, never: 'how tall the plants grow' },
+    { id: 'books', title: 'The Case of the Popular Shelf', icon: '📚', col: 'Shelf', unit: 'checkouts', per: 'shelf topic',
+      story: 'The workshop library got a gift of new books. Vio wants to add them to the shelf the robots borrow from most.',
+      log: 'The library log: one line every time a robot checked out a book, and which shelf it came from.',
+      cats: ['Robots', 'Space', 'Animals', 'Maps', 'Jokes'],
+      ask: 'Which shelf should get the new books first?',
+      right: function (c) { return 'The ' + c + ' shelf. Its books were checked out the most.'; },
+      cant: 'The shelf with the longest books. The log shows how many pages each book has.',
+      nm: function (c) { return 'the ' + c + ' shelf'; }, never: 'how many pages the books have' },
+    { id: 'chargers', title: 'The Case of the Busy Chargers', icon: '🔌', col: 'Time', unit: 'plug-ins', per: 'hour',
+      story: 'Robots keep waiting in line to charge their batteries. Nia can turn on one extra charger, but only at one time of day.',
+      log: 'The charger log: one line for every robot that plugged in, and the time it plugged in.',
+      cats: ['8 a.m.', '10 a.m.', '12 noon', '2 p.m.', '4 p.m.'],
+      ask: 'When should Nia turn on the extra charger?',
+      right: function (c) { return 'At ' + c + (/\.$/.test(c) ? '' : '.') + ' The most robots plugged in then.'; },
+      cant: 'At midnight. The log shows midnight is the busiest time.',
+      nm: function (c) { return c; }, never: 'anything at midnight',
+      more: function (a, b) { return 'How many more robots plugged in at ' + a + ' than at ' + b + '?'; } },
+    { id: 'pencils', title: 'The Case of the Wandering Pencils', icon: '✏️', col: 'Desk', unit: 'pencils', per: 'desk',
+      story: 'Pencils keep disappearing from the desks. Nobody is in trouble! Grid just wants to put a new pencil cup where pencils go missing most.',
+      log: 'Grid\'s pencil log: one line for every pencil that went missing, and the desk it went missing from.',
+      cats: ['Map desk', 'Art desk', 'Math desk', 'Reading nook', 'Front desk'],
+      ask: 'Where should Grid put the new pencil cup?',
+      right: function (c) { return 'At the ' + c.toLowerCase() + '. The most pencils went missing from there.'; },
+      cant: 'Next to the robot who borrows the most pencils. The log shows who took each pencil.',
+      nm: function (c) { return 'the ' + c.toLowerCase(); }, never: 'who took each pencil',
+      more: function (a, b) { return 'How many more pencils went missing from the ' + a.toLowerCase() + ' than from the ' + b.toLowerCase() + '?'; } },
+    { id: 'feeder', title: 'The Case of the Busy Bird Feeder', icon: '🐦', col: 'Bird', unit: 'visits', per: 'kind of bird', pers: 'kinds of birds',
+      story: 'The bird feeder outside the workshop window is always busy. Zola can buy one big bag of seed, and wants the kind that the most frequent visitors like best.',
+      log: 'Zola\'s window log: one line for every bird that visited the feeder.',
+      cats: ['Cardinals', 'Chickadees', 'Finches', 'Sparrows', 'Blue jays'],
+      colors: ['#E8483D', '#8C9AB3', '#F2C230', '#A97B50', '#2E7FE0'],
+      ask: 'Whose favorite seed should Zola buy?',
+      right: function (c) { return 'The ' + c.toLowerCase() + '\' favorite. ' + c + ' visited the most.'; },
+      cant: 'The loudest bird\'s favorite. The log shows how loudly each bird sings.',
+      nm: function (c) { return 'the ' + c.toLowerCase() + ' row'; }, never: 'how loudly the birds sing',
+      more: function (a, b) { return 'How many more visits did ' + a.toLowerCase() + ' make than ' + b.toLowerCase() + '?'; } }
   ];
 
   /* seeded random, so a case is the same all day */
@@ -2320,7 +2381,7 @@ if (typeof module !== 'undefined') module.exports = C;
       why: vals.join(' + ') + ' = ' + tot + '.' };
     else { var mean = tot / vals.length; q3 = { q: 'If the ' + T.unit + ' were shared out evenly, how many would each ' + T.per + ' get? (That\'s the mean.)', a: String(mean),
       opts: spread(mean, [mean - 1, mean - 2, mean - 3], [mean + 1, mean + 2, mean + 3], rnd),
-      why: 'There are ' + tot + ' ' + T.unit + ' and ' + vals.length + ' ' + T.per + 's. ' + tot + ' ÷ ' + vals.length + ' = ' + mean + '.' }; }
+      why: 'There are ' + tot + ' ' + T.unit + ' and ' + vals.length + ' ' + (T.pers || T.per + 's') + '. ' + tot + ' ÷ ' + vals.length + ' = ' + mean + '.' }; }
     var right = T.right(cats[top]), wrong = T.right(cats[low]);
     var solve = { q: T.ask, a: right, opts: shuffle([right, wrong, T.cant], rnd),
       why: cap(A) + ' has the most ' + T.unit + ' (' + vals[top] + '). ' + cap(B) + ' has the fewest (' + vals[low] + '), not the most. And the log never counted ' + T.never + '.' };
@@ -4165,13 +4226,277 @@ function caseDone() {
   window.scrollTo(0, 0);
 }
 
+/* ================= Batch 6 (Nov 7, 2026): more chart tricks, Fix the Graph, Sneaky Numbers, Talk Back ================= */
+/* Bryan asked for the tricks in Darrell Huff's "How to Lie with Statistics" plus modern graph tricks, pitched up to
+   about sixth grade (Circuit). Data and answers live in DLQ3 so check-violet.py can verify every round. */
+window.DLQ3 = (function () {
+  const rint = (a, b, r) => a + Math.floor((r || Math.random)() * (b - a + 1));
+  const shuf = (a, r) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor((r || Math.random)() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const pick = (a, r) => a[Math.floor((r || Math.random)() * a.length)];
+  const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+  /* chart scenarios shared by Tricky Graphs and Fix the Graph */
+  function scen(kind, r) {
+    if (kind === 'pie100') { const v = [rint(55, 62, r), rint(45, 50, r), rint(35, 40, r)], sum = v[0] + v[1] + v[2];
+      return { kind: 'bar', title: 'Which snacks do you like? Pick all you like.', labels: ['Oil drops', 'Bolt bites', 'Gear gummies'], vals: v, top100: true, yname: 'Percent of robots',
+        claim: 'Oil drops got less than half the pie, so most robots don\'t like them!',
+        q: { q: 'Now each snack has its own bar. Do most robots like Oil drops?', opts: ['Yes: ' + v[0] + '% is more than half', 'No: less than half do', 'We can\'t tell'], a: 'Yes: ' + v[0] + '% is more than half',
+          why: 'The Oil drops bar reaches ' + v[0] + '%, past the 50% line. In the pie, the parts added up to ' + sum + '%, so every slice got squeezed.' } }; }
+    if (kind === 'trunc') { const v = [rint(46, 49, r), rint(50, 52, r), rint(53, 56, r)];
+      return { kind: 'bar', title: 'Crates each bay delivered', labels: ['Red bay', 'Blue bay', 'Green bay'], vals: v, lo: 44, yname: 'Crates',
+        claim: 'Green bay delivered WAY more than Red bay!',
+        q: { q: 'Now the side starts at 0. How different are the three bays really?', opts: ['Almost the same', 'Green did about 3 times as many', 'Red did almost none'], a: 'Almost the same',
+          why: v.join(', ') + ' are close together. Starting the side at 44 made Red bay\'s bar look tiny.' } }; }
+    if (kind === 'window') { const v = [10, 12, 15, 17, 20, 22, 25, 27, 30, 32, 29, 27].map(x => x + rint(-1, 1, r));
+      return { kind: 'line', title: 'Laps Ari flew each month', labels: MONTHS, vals: v, yname: 'Laps', claim: 'Ari\'s laps have been falling all year!',
+        q: { q: 'Look at the whole year. What really happened?', opts: ['Laps went way up, with a small dip at the end', 'Laps fell all year', 'Laps stayed about the same'], a: 'Laps went way up, with a small dip at the end',
+          why: 'In January Ari flew ' + v[0] + ' laps, and in December ' + v[11] + '. It only dipped in the last 2 months.' } }; }
+    if (kind === 'pie3d') { const front = rint(28, 32, r), back = rint(42, 46, r), side = 100 - front - back, nm = shuf(['Oil drops', 'Bolt bites', 'Gear gummies'], r);
+      return { kind: 'pie', title: 'Votes for the new snack', labels: [nm[0], nm[1], nm[2]], vals: [front, side, back],
+        claim: nm[0] + ' won the vote!',
+        q: { q: 'Which snack really got the most votes?', opts: nm.slice(), a: nm[2], why: nm[2] + ' got ' + back + '%. ' + nm[0] + ' got only ' + front + '%, but the tilt and the thick front edge made its slice look biggest.' } }; }
+    if (kind === 'uneven') { const a = rint(2, 3, r) * 10;
+      return { kind: 'bar', title: 'Bolts sorted this week', labels: ['Red bay', 'Blue bay', 'Green bay'], vals: [a, a * 2, a * 3], yname: 'Bolts',
+        claim: 'Blue bay and Green bay sorted about the same!',
+        q: { q: 'With even steps, how does Green bay compare with Red bay?', opts: ['About 3 times as much', 'About the same', 'A little more'], a: 'About 3 times as much', why: a * 3 + ' is 3 times ' + a + '.' } }; }
+    if (kind === 'stretch') { const v = [50, 52, 54, 56];
+      return { kind: 'line', title: 'Height of the tallest robot each year (cm)', labels: ['Yr 1', 'Yr 2', 'Yr 3', 'Yr 4'], vals: v, lo: 49, yname: 'cm',
+        claim: 'The tallest robot is SHOOTING up!',
+        q: { q: 'Now that the chart is fixed, did the height change a lot or a little?', opts: ['A little: from 50 to 56 cm', 'A lot: it shot up', 'It went down'], a: 'A little: from 50 to 56 cm',
+          why: '6 cm in 3 years is a small change. Squeezing the chart thin and starting the side at 49 made it look like a rocket.' } }; }
+    if (kind === 'cumul') { const d = [rint(9, 11, r), rint(7, 8, r), rint(5, 6, r), rint(3, 4, r), rint(1, 2, r)];
+      return { kind: 'line', title: 'Squeaks fixed', labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'], vals: d, yname: 'Each day',
+        claim: 'We fix more squeaks every day!',
+        q: { q: 'Each day, did they fix more squeaks or fewer?', opts: ['Fewer each day', 'More each day', 'The same each day'], a: 'Fewer each day',
+          why: d.join(', ') + ': fewer each day. A running total never goes down, even when less happens.' } }; }
+    if (kind === 'flip') { const v = [4, 6, 9, 12].map(x => x + rint(0, 1, r));
+      return { kind: 'line', title: 'Oil spills each month', labels: ['Sep', 'Oct', 'Nov', 'Dec'], vals: v, lo: 3, yname: 'Spills',
+        claim: 'Spills went way down!',
+        q: { q: 'Did spills really go up or down?', opts: ['Up: from ' + v[0] + ' to ' + v[3], 'Down', 'They stayed the same'], a: 'Up: from ' + v[0] + ' to ' + v[3],
+          why: 'The side was upside down, with the small numbers at the top, so the line going down really meant the numbers went up.' } }; }
+  }
+
+  /* ---------- Tricky Graphs: 10 tricks ---------- */
+  const TRICKS = {
+    window: 'It only shows the last 3 months. The whole year might tell a different story.',
+    pie100: 'Robots could pick more than one snack, so the numbers add up to more than 100%. That is fine, but a pie means one whole that adds up to 100%. Pick-all-you-like answers belong in a bar chart.',
+    pie3d: 'Tilting a pie and giving it a thick edge makes the front slice look bigger than it is. Flat pies are fair.',
+    cumul: 'It shows a running total ("so far"). A running total never goes down, even if fewer get fixed each day.',
+    flip: 'The side is upside down, with the small numbers at the top. The line going down really means the numbers went up.'
+  };
+  const NAMES = { window: 'It only shows part of the time', pie100: 'A pie can\'t show pick-all-you-like answers', pie3d: 'The 3-D tilt makes one slice look bigger',
+    cumul: 'It shows a running total', flip: 'The side is upside down' };
+  const LEVELS = { 1: ['truncated', 'nolabels', 'window', 'pie100', 'honest'], 2: ['truncated', 'nolabels', 'bigpics', 'window', 'pie100', 'pie3d', 'honest'],
+    3: ['truncated', 'nolabels', 'bigpics', 'uneven', 'window', 'pie100', 'pie3d', 'cumul', 'flip', 'honest'] };
+  function trickyRound(C, lv, r) {
+    r = r || Math.random; const V = C.violet, kinds = LEVELS[lv], name = k => NAMES[k] || V.trickNames[k], why = k => TRICKS[k] || V.tricks[k];
+    const tricks = kinds.filter(k => k !== 'honest');
+    let order = shuf(tricks, r).slice(0, 5); while (order.length < 5) order.push(pick(tricks, r)); order = shuf(order.concat(['honest']), r);
+    return order.map(k => {
+      const d = pick(V.trickData, r); let t = { kind: k, title: d.title, items: d.items };
+      if (k === 'truncated') t.vals = [rint(46, 49, r), rint(50, 52, r), rint(53, 56, r)];
+      else if (k === 'bigpics' || k === 'uneven') t.vals = d.items.map(() => rint(3, 9, r) * 10);
+      else if (k === 'pie100') { t.title = 'Which snacks do you like? Pick all you like.'; t.items = ['Oil drops', 'Bolt bites', 'Gear gummies']; t.vals = [rint(55, 62, r), rint(45, 50, r), rint(35, 40, r)]; const sum = t.vals[0] + t.vals[1] + t.vals[2];
+        t.why0 = 'Robots could pick more than one snack, so these add up to ' + sum + '%. That is fine, but a pie means one whole that adds up to 100%. Squeezed into a pie, the ' + t.vals[0] + '% slice takes up less than half the pie, even though more than half the robots like Oil drops. Pick-all-you-like answers belong in a bar chart.'; }
+      else if (k === 'window' || k === 'pie3d' || k === 'cumul' || k === 'flip') { t.sc = scen(k === 'window' ? 'window' : k, r); t.title = t.sc.title; t.claim = t.sc.claim; }
+      else t.vals = d.items.map(() => rint(40, 60, r));
+      const wrong = shuf(kinds.filter(x => x !== k), r).slice(0, 3);
+      return Object.assign(t, { q: 'Is anything tricky about this chart?', a: name(k), opts: shuf([k].concat(wrong), r).map(name), why: t.why0 || why(k) });
+    });
+  }
+
+  /* ---------- Fix the Graph ---------- */
+  const FIXB = { trunc: 'Start the side at 0', window: 'Show the whole year', stretch: 'Un-squeeze it', pie3d: 'Flatten the 3-D', uneven: 'Make the steps even', cumul: 'Show each day, not the total', flip: 'Turn the side right way up' };
+  const FIXDONE = { trunc: 'Now the side starts at 0, so the bars and points are fair.', window: 'Now you can see the whole year, not just the end.', stretch: 'Now the chart is its normal width.',
+    pie3d: 'Now the pie is flat, so every slice gets a fair size.', uneven: 'Now the steps go up by the same amount.', cumul: 'Now it shows each day by itself.', flip: 'Now the small numbers are at the bottom, where they belong.' };
+  const FIXHINT = { trunc: 'Check the numbers up the side. Where do they start?', window: 'Look along the bottom. How much of the year does it show?', stretch: 'Look at the shape. Is the chart squeezed thin?',
+    pie3d: 'The pie is tilted, with a thick front edge.', uneven: 'Check the steps up the side. Do they jump by the same amount?', cumul: 'Read the side label. "Total so far" never goes down.', flip: 'Look at the side. Are the small numbers at the top?' };
+  function fixRound(lv, r) {
+    r = r || Math.random;
+    const plan = lv === 1 ? shuf(['trunc', 'window', 'pie3d'], r).concat([pick(['trunc', 'window', 'pie3d'], r)]).map(k => [k])
+      : lv === 2 ? shuf(['trunc', 'window', 'pie3d', 'uneven', 'pie100'], r).slice(0, 3).map(k => [k]).concat([['stretch', 'trunc']])
+      : [['cumul'], ['flip', 'trunc'], ['stretch', 'trunc'], [pick(['uneven', 'window', 'pie3d', 'pie100'], r)]];
+    return shuf(plan, r).map(probs => {
+      const sc = scen(probs[0], r);
+      const decoys = shuf(Object.keys(FIXB).filter(f => !probs.includes(f) && f !== 'pie100' && !(sc.kind !== 'bar' && f === 'uneven')), r).slice(0, (lv === 1 ? 3 : 4) - probs.length);
+      return Object.assign({}, sc, { probs: probs, buttons: shuf(probs.concat(decoys), r) });
+    });
+  }
+
+  /* ---------- Sneaky Numbers (Huff chapters 1, 2, 3, 4, 7, 8 and 9, plus his five questions) ---------- */
+  const SNEAKY = [
+    { lv: 1, tag: 'Out of how many?', card: 'A sign says: "4 out of 5 robots pick Gear Gummies!" Zola asked only 5 robots, and 4 of them were her best friends.', ask: 'What\'s the problem?',
+      opts: ['Only 5 robots were asked, and most were her friends', '4 is more than 5', 'Gear Gummies are too chewy'], why: 'A fair survey asks lots of robots, picked fairly. Always ask: out of how many, and who?' },
+    { lv: 1, tag: 'Big words, tiny numbers', card: 'Headline: "Squeaks DOUBLED this week!" Last week there was 1 squeak. This week there were 2.', ask: 'Is this big news?',
+      opts: ['No. It\'s only 1 more squeak', 'Yes. Doubling is always huge', 'We can\'t tell anything'], why: '1 × 2 = 2. "Doubled" sounds big, but it was only 1 more squeak.' },
+    { lv: 1, tag: 'Changing the subject', card: 'Ad: "Shiny Oil makes robots faster! Robots bought 500 cans last month."', ask: 'Does selling 500 cans show that robots got faster?',
+      opts: ['No. It only shows how many cans were sold', 'Yes, 500 is a lot', 'Yes, ads are always true'], why: 'The number is about selling, not speed. The ad changed the subject.' },
+    { lv: 1, tag: 'Too close to call', card: 'In a vote, Sparky got 6 votes and Bolt got 5. Grid says, "Robots like Sparky WAY more!"', ask: 'Is Grid right?',
+      opts: ['No. 6 and 5 are almost the same', 'Yes. 6 is way more than 5', 'Nobody liked either name'], why: 'Winning by 1 vote out of 11 is close. If just one robot had voted the other way, Bolt would have won.' },
+    { lv: 1, tag: 'Compared with what?', card: 'Fern says, "My bean plants grew 5 cm this week with Super Soil!"', ask: 'What do we need to know before we believe Super Soil works?',
+      opts: ['How much bean plants grow without Super Soil', 'What color the soil is', 'How much the soil costs'], why: 'If bean plants grow 5 cm a week anyway, the soil did nothing. You need something to compare with.' },
+    { lv: 1, tag: 'Which average?', card: 'Five robots have 1, 1, 1, 2 and 20 stickers. Prism says, "On average, we have 5 stickers each!"', ask: 'Do most robots have about 5 stickers?',
+      opts: ['No. Most have just 1 or 2', 'Yes. Most have 5', 'Yes. Everyone has 20'], why: '1 + 1 + 1 + 2 + 20 = 25, and 25 ÷ 5 = 5. That\'s the mean, but one robot with 20 pulls it up. The middle number is only 1.', check: { mean: [[1, 1, 1, 2, 20], 5], median: [[1, 1, 1, 2, 20], 1] } },
+
+    { lv: 2, tag: 'Totals or fair shares?', card: 'Blue bay has 20 robots, and they fixed 20 bolts. Red bay has 5 robots, and they fixed 10 bolts. Blue bay says, "We work hardest. We fixed the most!"', ask: 'Which bay fixed more bolts for each robot?',
+      opts: ['Red bay: 2 bolts per robot', 'Blue bay: it fixed the most', 'They are the same'], why: 'Blue: 20 ÷ 20 = 1 bolt per robot. Red: 10 ÷ 5 = 2 bolts per robot. Totals can hide the fair comparison.', check: { div: [[20, 20, 1], [10, 5, 2]] } },
+    { lv: 2, tag: 'Out of how many?', card: '"100% of the robots we asked love Oil Drops!" Grid asked 2 robots.', ask: 'Why isn\'t 100% impressive here?',
+      opts: ['2 robots is far too few to know', '100% sounds nice', 'Oil Drops are popular'], why: '2 out of 2 is 100%, but 2 robots can\'t speak for the whole workshop.' },
+    { lv: 2, tag: 'Which average?', card: 'Seven robots get allowances of 2, 2, 3, 3, 3, 4 and 46 bolts. An ad says, "Our robots\' average allowance is 9 bolts!"', ask: 'Which number tells you what a typical robot gets?',
+      opts: ['The median, 3 bolts', 'The mean, 9 bolts', 'The biggest, 46 bolts'], why: 'They add up to 63, and 63 ÷ 7 = 9. But one robot gets 46. Put them in order and the middle one is 3.', check: { mean: [[2, 2, 3, 3, 3, 4, 46], 9], median: [[2, 2, 3, 3, 3, 4, 46], 3] } },
+    { lv: 2, tag: 'Changing the subject', card: 'Ari asked 10 robots, "Is Shiny Oil better than no oil at all?" 9 said yes. The ad says, "9 out of 10 robots pick Shiny Oil over every other oil!"', ask: 'What did the ad do?',
+      opts: ['It changed the question the robots answered', 'It asked too many robots', 'Nothing. It\'s fair'], why: 'Better than nothing isn\'t the same as better than every other oil.' },
+    { lv: 2, tag: 'Luck can fool you', card: 'Zola flipped a coin 10 times and got 7 heads. She says, "This coin loves heads!"', ask: 'Is that good proof?',
+      opts: ['No. A fair coin can do that by luck', 'Yes. 7 is more than half', 'Yes. Coins have favorites'], why: 'With only 10 flips, results wobble a lot. A fair coin gets 7 or more heads about 1 time in 6. Flip it 100 times before deciding.', check: { binom: [10, 7, 0.17] } },
+    { lv: 2, tag: 'Something else changed', card: 'After the new lamps went in, the robots solved 20 puzzles, up from 15. "The lamps make us smarter!"', ask: 'What else could explain it?',
+      opts: ['More practice, or easier puzzles', 'Nothing else could', 'Lamps always make robots smarter'], why: 'Lots of things change at once. To test the lamps, change only the lamps.' },
+    { lv: 2, tag: 'Percent or amount?', card: 'Red bay grew from 2 robots to 4: "100% growth!" Blue bay grew from 40 robots to 50: "Only 25% growth."', ask: 'Which bay added more robots?',
+      opts: ['Blue bay added 10. Red bay added 2', 'Red bay, because 100% is bigger', 'They added the same'], why: '4 − 2 = 2 robots. 50 − 40 = 10 robots. A big percent of a small number can still be small.', check: { pct: [[2, 4, 100], [40, 50, 25]] } },
+
+    { lv: 3, tag: 'Compared with what?', card: 'A box says, "Now with 50% more crunch!"', ask: 'What is missing from this claim?',
+      opts: ['What it is being compared with', 'The color of the box', 'Nothing is missing'], why: '50% more than what? The old recipe? Another brand? A wet noodle? Without the comparison, the number means nothing.' },
+    { lv: 3, tag: 'Totals or fair shares?', card: 'Bay A had 30 squeaks from 60 robots. Bay B had 20 squeaks from 20 robots.', ask: 'Which bay has the bigger squeak problem for its size?',
+      opts: ['Bay B: 1 squeak per robot', 'Bay A: it had more squeaks', 'They are the same'], why: '30 ÷ 60 = 0.5 squeaks per robot. 20 ÷ 20 = 1 squeak per robot. Bay B is squeakier for its size.', check: { div: [[30, 60, 0.5], [20, 20, 1]] } },
+    { lv: 3, tag: 'Which average?', card: 'Six robots are 90, 92, 95, 95, 98 and 200 cm tall. The one at 200 cm is on stilts.', ask: 'Which number best describes a typical height?',
+      opts: ['The median, 95 cm', 'The mean, about 112 cm', 'The tallest, 200 cm'], why: 'They add up to 670, and 670 ÷ 6 is about 112. The stilts pull the mean up. The two middle numbers are 95 and 95, so the median is 95.', check: { mean: [[90, 92, 95, 95, 98, 200], 111.67], median: [[90, 92, 95, 95, 98, 200], 95] } },
+    { lv: 3, tag: 'Big words, tiny numbers', card: '"Sales up 300%!" They sold 1 box last week and 4 boxes this week.', ask: 'How many more boxes is that?',
+      opts: ['3 more boxes', '300 more boxes', '30 more boxes'], why: '4 − 1 = 3 more. 3 is 300% of 1, so the percent sounds huge but the amount is tiny.', check: { pct: [[1, 4, 300]] } },
+    { lv: 3, tag: 'Who is missing?', card: 'Prism checked every robot still working after 10 years. All of them had Brand X batteries. "Brand X lasts forever!"', ask: 'What\'s the problem?',
+      opts: ['Robots whose Brand X batteries failed aren\'t in the count', '10 years is too long to wait', 'Brand X is the only brand'], why: 'Only the survivors were counted. Maybe lots of robots had Brand X and broke down. You have to count everyone who started.' },
+    { lv: 3, tag: 'Who says so?', card: 'Gizmo School says, "We\'re the best school: 95% of our students pass the test." Gizmo School writes the test itself.', ask: 'Which talk-back question fits best?',
+      opts: ['Who says so, and how do they know?', 'Does it have a picture?', 'Is 95 an odd number?'], why: 'The school made the test and reports the score. A fair check would use a test made by someone else.' },
+    { lv: 3, tag: 'Too close to call', card: 'Two batteries were tested once each. Brand A lasted 101 hours. Brand B lasted 100 hours. The ad says, "Brand A lasts longer!"', ask: 'What\'s the problem?',
+      opts: ['One test each, and the gap is tiny', '101 is less than 100', 'Nothing. The ad is right'], why: 'A 1-hour gap from one test each could be luck. Test many batteries of each brand.' }
+  ];
+  function sneakyRound(lv, r) {
+    r = r || Math.random;
+    const at = shuf(SNEAKY.filter(s => s.lv === lv), r), below = shuf(SNEAKY.filter(s => s.lv < lv), r);
+    return at.slice(0, lv === 1 ? 6 : 5).concat(below).slice(0, 6).map(s => ({ tag: s.tag, card: s.card, q: s.card, ask: s.ask, opts: shuf(s.opts, r), a: s.opts[0], why: s.why }));
+  }
+  return { scen, trickyRound, fixRound, sneakyRound, SNEAKY, FIXB, FIXDONE, FIXHINT, TRICKS, NAMES, LEVELS };
+})();
+
+/* one renderer for every new chart: bars, lines and pies, with any of the tricks switched on */
+function fixSVG(F, on) {
+  const W = 640, H = 380, ml = 64, mr = 24, mt = 26, mb = 58, base = H - mb, chh = base - mt;
+  if (F.kind === 'pie') return on.has('pie3d') ? pie3dSVG(F) : pieFlatSVG(F, true);
+  if (on.has('pie100')) return pieFlatSVG(F, true);
+  let labels = F.labels, vals = F.vals.slice(), yname = F.yname;
+  if (on.has('window')) { labels = labels.slice(-3); vals = vals.slice(-3); }
+  if (on.has('cumul')) { let t = 0; vals = vals.map(v => (t += v)); yname = 'Total so far'; }
+  const lo = on.has('trunc') ? F.lo || 0 : 0, mx = Math.max(...vals);
+  let ticks, pos;
+  if (on.has('uneven')) { ticks = [0, 10, 20, 50, 100]; pos = v => { let i = 0; while (i < ticks.length - 2 && v > ticks[i + 1]) i++; return (i + (v - ticks[i]) / (ticks[i + 1] - ticks[i])) / (ticks.length - 1); }; }
+  else if (F.top100) { ticks = [0, 25, 50, 75, 100]; pos = v => v / 100; }
+  else { const span = mx - lo, st = lo ? Math.max(1, Math.ceil(span / 6)) : (DLQ.niceScale(mx * 1.08).step), top = lo ? lo + st * Math.ceil((mx - lo) / st + 0.0001) : DLQ.niceScale(mx * 1.08).top;
+    ticks = []; for (let v = lo; v <= top + 1e-9; v += st) ticks.push(Math.round(v * 10) / 10); pos = v => (v - lo) / (top - lo); }
+  const y = v => on.has('flip') ? mt + pos(v) * chh : base - pos(v) * chh;
+  const x0 = on.has('stretch') ? W / 2 - 70 : ml, x1 = on.has('stretch') ? W / 2 + 70 : W - mr, n = vals.length, slot = (x1 - x0) / n, cx = k => x0 + slot * (k + 0.5);
+  const cols = ['#E8483D', '#2E7FE0', '#2BA84A', '#F28C1E'];
+  let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${esc(F.title)}">`;
+  ticks.forEach(v => { const yy = y(v); s += `<line class="gl" x1="${x0}" x2="${x1}" y1="${yy}" y2="${yy}"/><text class="tk" x="${x0 - 8}" y="${yy + 5}" text-anchor="end">${v}</text>`; });
+  s += `<text class="tk" transform="translate(${x0 - 46} ${mt + chh / 2}) rotate(-90)" text-anchor="middle">${esc(yname)}</text>`;
+  if (F.kind === 'bar') { const bw = slot * 0.56; vals.forEach((v, k) => { const top = y(v), b0 = on.has('flip') ? mt : base; s += `<rect x="${cx(k) - bw / 2}" y="${Math.min(top, b0)}" width="${bw}" height="${Math.abs(b0 - top)}" fill="${cols[k % 4]}" rx="4"/>`; }); }
+  else { s += `<path d="M${vals.map((v, k) => cx(k) + ' ' + y(v)).join(' L')}" fill="none" stroke="var(--v)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`;
+    vals.forEach((v, k) => { s += `<circle cx="${cx(k)}" cy="${y(v)}" r="7" fill="var(--v)" stroke="var(--card)" stroke-width="2.5"/>`; }); }
+  const small = slot < 48;
+  labels.forEach((l, k) => { s += `<text class="xl" x="${cx(k)}" y="${base + 28}" text-anchor="middle"${small ? ' style="font-size:12px"' : ''}>${esc(small && l.length > 4 ? l.slice(0, 3) : l)}</text>`; });
+  s += `<line class="axis" x1="${x0}" x2="${x1}" y1="${on.has('flip') ? mt : base}" y2="${on.has('flip') ? mt : base}"/><line class="axis" x1="${x0}" x2="${x0}" y1="${mt}" y2="${base}"/>`;
+  return s + '</svg>';
+}
+function pieFlatSVG(F, pct) {
+  const cols = ['#E8483D', '#F2C230', '#2E7FE0'], c = 170, R = 140, tot = F.vals.reduce((a, b) => a + b, 0); let a = -Math.PI / 2;
+  let s = `<svg viewBox="0 0 640 340" width="100%" role="img" aria-label="${esc(F.title)}">`, leg = '';
+  F.vals.forEach((v, k) => { const a2 = a + v / tot * Math.PI * 2, m = (a + a2) / 2, L = a2 - a > Math.PI ? 1 : 0;
+    s += `<path d="M${c} ${c} L${c + R * Math.cos(a)} ${c + R * Math.sin(a)} A${R} ${R} 0 ${L} 1 ${c + R * Math.cos(a2)} ${c + R * Math.sin(a2)}Z" fill="${cols[k]}" stroke="var(--card)" stroke-width="3"/>`;
+    if (pct) s += `<text class="pl" x="${c + Math.cos(m) * R * 0.6}" y="${c + Math.sin(m) * R * 0.6 + 6}" text-anchor="middle">${v}%</text>`;
+    leg += `<rect x="350" y="${90 + k * 56}" width="26" height="26" rx="6" fill="${cols[k]}"/><text class="hl" x="388" y="${110 + k * 56}">${esc(F.labels[k])}${pct ? ' · ' + v + '%' : ''}</text>`; a = a2; });
+  return s + leg + '</svg>';
+}
+function pie3dSVG(F) {
+  /* the first value sits at the front, with a thick edge and a slight pop-out, like a real "3-D" pie */
+  const cols = ['#E8483D', '#F2C230', '#2E7FE0'], dark = ['#A82F26', '#B58D17', '#1D5BB0'], cx = 230, cy = 140, rx = 210, ry = 70, dep = 64, tot = F.vals.reduce((a, b) => a + b, 0);
+  const P = (a, dy, ox, oy) => { const k = 0.62 + 0.38 * (1 + Math.sin(a)) / 2; return [(cx + ox + rx * k * Math.cos(a)).toFixed(1), (cy + oy + dy + ry * Math.sin(a)).toFixed(1)]; }; /* perspective: the back is farther away, so narrower */
+  const f0 = F.vals[0] / tot * Math.PI * 2; let a = Math.PI / 2 - f0 / 2; const sl = F.vals.map((v, k) => { const a1 = a, a2 = a + v / tot * Math.PI * 2; a = a2; return { k, a1, a2 }; });
+  let s = `<svg viewBox="0 0 640 340" width="100%" role="img" aria-label="${esc(F.title)}, drawn tilted in 3-D">`, leg = '';
+  const off = k => k === 0 ? [0, 22] : [0, 0];
+  // walls first: only the front half of the rim (angles 0 to π) shows; farther slices are painted first
+  const mid = q => Math.abs(((((q.a1 + q.a2) / 2) % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI) - Math.PI / 2);
+  sl.slice().sort((p, q) => mid(q) - mid(p)).forEach(({ k, a1, a2 }) => { const [ox, oy] = off(k);
+    for (const m of [-2 * Math.PI, 0, 2 * Math.PI]) { const lo = Math.max(a1, m), hi = Math.min(a2, m + Math.PI); if (hi <= lo) continue;
+      const pts = []; for (let i = 0; i <= 24; i++) pts.push(P(lo + (hi - lo) * i / 24, 0, ox, oy)); for (let i = 24; i >= 0; i--) pts.push(P(lo + (hi - lo) * i / 24, dep, ox, oy));
+      s += `<path d="M${pts.map(p => p.join(' ')).join(' L')}Z" fill="${dark[k]}"/>`; } });
+  sl.forEach(({ k, a1, a2 }) => { const [ox, oy] = off(k), pts = [[(cx + ox).toFixed(1), (cy + oy).toFixed(1)]]; for (let t = a1; t <= a2 + 1e-6; t += (a2 - a1) / 30) pts.push(P(t, 0, ox, oy));
+    s += `<path d="M${pts.map(p => p.join(' ')).join(' L')}Z" fill="${cols[k]}" stroke="var(--card)" stroke-width="2"/>`; });
+  F.labels.forEach((l, k) => { leg += `<rect x="460" y="${100 + k * 50}" width="24" height="24" rx="6" fill="${cols[k]}"/><text class="hl" x="494" y="${118 + k * 50}">${esc(l)}</text>`; });
+  return s + leg + '</svg>';
+}
+
+/* Tricky Graphs: draw the new tricks, fall back to the batch-3 drawings for the old ones */
+function trickSVG6(t) {
+  if (t.kind === 'pie100') return pieFlatSVG({ title: t.title, labels: t.items, vals: t.vals }, true);
+  if (t.sc) { const on = new Set([t.kind === 'cumul' ? 'cumul' : t.kind === 'flip' ? 'flip' : t.kind === 'window' ? 'window' : 'pie3d']); return fixSVG(t.sc, on); }
+  return trickSVG(t);
+}
+DRAW.tricky = () => quizStation('tricky', DLQ3.trickyRound(C, S.level), (q, el) => {
+  el.innerHTML = `<h3 class="ch-title" style="margin-top:0">${q.kind === 'nolabels' ? '&nbsp;' : esc(q.title)}</h3>${q.claim ? `<p class="claimline">"${esc(q.claim)}"</p>` : ''}${trickSVG6(q)}`;
+}, { intro: C.violet.say.trickIntro });
+
+/* ---------- Fix the Graph (hands-on) ---------- */
+DRAW.fixit = () => {
+  const lv = S.level, R = DLQ3.fixRound(lv), st = { i: 0, first: 0 };
+  const one = () => {
+    const F = R[st.i]; window.__dlCur = F; const el = $('#s-fixit'), last = st.i === R.length - 1, on = new Set(F.probs); let slips = 0;
+    el.innerHTML = `<div class="ptop"><h2>Fix the Graph · ${LV().name}</h2>${progBar(R.length, st.i)}</div>
+      <div class="play"><div class="panel"><h3 class="ch-title" style="margin-top:0">${esc(F.title)}</h3><p class="claimline" id="fx-claim">"${esc(F.claim)}"</p><div id="fx-chart"></div></div>
+      <div class="panel" style="display:flex;flex-direction:column;gap:14px"><p class="qtext">This chart is playing ${F.probs.length === 1 ? 'a trick' : 'two tricks'}. Tap the ${F.probs.length === 1 ? 'fix' : 'two fixes'} it needs.</p>
+        <div class="fixbtns">${F.buttons.map(b => `<button class="btn big fixb" data-f="${b}">${esc(DLQ3.FIXB[b])}</button>`).join('')}</div>
+        <div id="fx-fb">${st.i === 0 ? say('vio', 'hero', 'Sneaky charts can be fixed! Find what\'s tricky, tap the fix, and watch the truth show up.', 'sm') : ''}</div></div></div>`;
+    const draw = () => { $('#fx-chart').innerHTML = fixSVG(F, on); const c = $('#fx-claim'); if (!on.size) { c.innerHTML = '<b>Fixed!</b> Now the chart is honest. Was the claim true?'; c.classList.add('fixed'); } };
+    draw(); const fb = $('#fx-fb');
+    $$('.fixb', el).forEach(b => b.onclick = () => {
+      const f = b.dataset.f; if (!on.size || b.disabled) return;
+      if (on.has(f)) { on.delete(f); b.disabled = true; b.classList.add('done'); sfx.right(); draw();
+        if (on.size) { setSay(fb, 'vio', 'cheer', `<b>${esc(pickOne(C.violet.say.right))}</b> ${esc(DLQ3.FIXDONE[f])} One more trick to fix.`, 'sm'); return; }
+        $$('.fixb', el).forEach(x => x.disabled = true);
+        fb.innerHTML = say('vio', 'cheer', `<b>${esc(pickOne(C.violet.say.right))}</b> ${esc(DLQ3.FIXDONE[f])}`, 'sm') + '<div id="fx-q" style="margin-top:10px"></div>';
+        zmcq($('#fx-q'), F.q, (first, f2) => { if (first && !slips) { st.first++; addStars(1); }
+          nextButton(f2, 'fx-next', last, 'Next graph', () => { st.i++; if (st.i < R.length) { one(); window.scrollTo(0, 0); } else finish('fixit', st.first, R.length, 'graphs fixed with no slips'); }); }, { grid: 'opts1' });
+      } else { slips++; sfx.wrong(); wiggle(b); setSay(fb, 'vio', 'think', `That part is fine already. ${esc(DLQ3.FIXHINT[[...on][0]])}`, 'sm'); }
+    });
+  };
+  one();
+};
+
+/* ---------- Sneaky Numbers ---------- */
+DRAW.sneaky = () => quizStation('sneaky', DLQ3.sneakyRound(S.level), (q, el) => { el.innerHTML = `<span class="realtag">${esc(q.tag)}</span><p class="bigcard">${esc(q.card)}</p>`; },
+  { intro: 'Numbers can play tricks too. Ask: out of how many? Compared with what? Did they change the subject?', mcq: { grid: 'opts1' } });
+
+/* ---------- register the two new stations in the violet bay ---------- */
+BAY.violet.st.splice(1, 0, ['fixit', 'Fix the Graph', 'A sneaky chart and a row of fix-it buttons. Tap the right fixes and watch it turn honest.'],
+  ['sneaky', 'Sneaky Numbers', 'Numbers play tricks too. Out of how many? Compared with what? Which average?']);
+['fixit', 'sneaky'].forEach(id => { ZONE_ST.violet.push(id); SCREENS.push(id); PARENT[id] = 'violet'; TITLE[id] = ['Make Sense of It', BAY.violet.st.find(s => s[0] === id)[1]];
+  if (!$('#s-' + id)) { const s = document.createElement('section'); s.className = 'scr'; s.id = 's-' + id; s.hidden = true; $('#s-grownups').before(s); } });
+Object.assign(ICON, {
+  fixit: ic('<path d="M5 4v25h25" stroke="var(--ink)" stroke-width="2.2" fill="none"/><rect x="9" y="18" width="5" height="11" fill="var(--v)"/><rect x="17" y="13" width="5" height="16" fill="var(--v)"/><path d="M24 4l6 6-3 3-2-2-6 6-2-2 6-6-2-2z" fill="var(--o)" stroke="var(--ink)" stroke-width="1.4" stroke-linejoin="round"/>'),
+  sneaky: ic('<circle cx="14" cy="14" r="9" fill="var(--card)" stroke="var(--ink)" stroke-width="2.4"/><path d="M21 21l8 8" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/><text x="14" y="18.5" font-size="12" font-weight="800" text-anchor="middle" fill="var(--v)">%</text>')
+});
+/* the violet hub gets Huff's five talk-back questions under the stations */
+const TALKBACK = [['Who says so?', 'Do they want you to buy something, or to pick them?'], ['How do they know?', 'Who did they ask, and how many?'], ['What\'s missing?', 'Out of how many? Compared with what?'],
+  ['Did they change the subject?', 'Does the number really match the claim?'], ['Does it make sense?', 'Could luck, or something else, explain it?']];
+DRAW.violet = () => { hubFor('violet');
+  $('#s-violet').insertAdjacentHTML('beforeend', `<div class="panel talkback"><h2 class="sec">Talk back to a number</h2><p class="sub" style="margin:0">Five questions from a famous book about number tricks. Ask them about any number or chart you see.</p>
+    <ol class="steps">${TALKBACK.map(([q, d]) => `<li><b>${esc(q)}</b> ${esc(d)}</li>`).join('')}</ol></div>`); };
+C.violet.mission.note += ' Use the five Talk Back questions from the violet bay.';
+window.__dlFix = { fixSVG }; // read-only hook for the play-test script
+
 
 /* ---------- grown-ups ---------- */
 DRAW.grownups = () => {
   $('#s-grownups').innerHTML = `<div class="gu">
     <div class="panel"><h2>For grown-ups</h2>
       <p>Data Lab keeps everything on this device: stars, stamps, mission photos and saved charts. Nothing is sent anywhere, and no Claude features are used.</p>
-      <p>All seven bays are open: Count It, Ask It, Table It, Chart It, Track It, Crunch It and Make Sense of It. Each has four stations at three levels and a paper mission. Chief Prism also posts a new Data Case every day on the home screen, using a skill from several bays.</p></div>
+      <p>All seven bays are open: Count It, Ask It, Table It, Chart It, Track It, Crunch It and Make Sense of It. Each has four stations at three levels and a paper mission (Make Sense of It has six: Fix the Graph and Sneaky Numbers were added Nov 7, with tricks from Darrell Huff's How to Lie with Statistics, and Tricky Graphs now covers 10 chart tricks). Chart Studio has four ideas with real numbers from Time Lab, and a Stripes and dots switch for color-blind-friendly charts (also below). Chief Prism also posts a new Data Case every day on the home screen (12 stories in rotation), using a skill from several bays.</p></div>
     <div class="panel"><h3 class="lab" style="margin:0">Sound</h3><label class="tog"><input type="checkbox" id="gu-sound"${S.sound ? ' checked' : ''}> Sound effects on</label></div>
     <div class="panel"><h3 class="lab" style="margin:0">Progress</h3><p>${S.stars} stars, ${stampCount()} of ${stampTotal()} stamps and ${casesSolved()} daily case${casesSolved() === 1 ? '' : 's'} solved so far.</p>
       <div><button class="btn" id="gu-reset">Reset progress</button></div><div id="gu-c1"></div></div>
@@ -4187,6 +4512,77 @@ DRAW.grownups = () => {
     gallery.length = 0; store.set('datalab.v1.gallery', gallery); drawGallery(); DRAW.grownups(); $('#gu-c2').innerHTML = '<p class="msg">All saved charts deleted.</p>'; });
 };
 
+/* ================= Batch 7 (Nov 7, 2026): pie fix, chart patterns, Time Lab ideas ================= */
+/* 1. "Turn it into a bar chart" joins Fix the Graph (the pick-all-you-like pie, after Bryan's note on Nov 7). */
+Object.assign(DLQ3.FIXB, { pie100: 'Turn it into a bar chart' });
+Object.assign(DLQ3.FIXDONE, { pie100: 'Now each snack gets its own bar, measured from 0 to 100%. Pick-all-you-like answers belong in bars.' });
+Object.assign(DLQ3.FIXHINT, { pie100: 'Add up the slices. A pie should make exactly 100%.' });
+
+/* 2. Stripes and dots on chart colors, so every part can be told apart without color. */
+const PATT = (function () {
+  const cols = [];
+  [...PAL, ...Object.values(DLQ.COLORS), '#8C9AB3', '#3A4458'].forEach(c => { if (!cols.includes(c)) cols.push(c); });
+  const shapes = [
+    ink => `<path d="M-3 3L3 -3M0 12L12 0M9 15L15 9" stroke="${ink}" stroke-width="2.6"/>`,
+    ink => `<circle cx="3" cy="3" r="1.9" fill="${ink}"/><circle cx="9" cy="9" r="1.9" fill="${ink}"/>`,
+    ink => `<path d="M0 0L12 12M12 0L0 12" stroke="${ink}" stroke-width="1.5"/>`,
+    ink => `<path d="M0 3H12M0 9H12" stroke="${ink}" stroke-width="2.4"/>`,
+    ink => `<path d="M3 0V12M9 0V12" stroke="${ink}" stroke-width="2.4"/>`,
+    ink => `<path d="M-3 9L3 15M0 0L12 12M9 -3L15 3" stroke="${ink}" stroke-width="2.6"/>`,
+    ink => `<path d="M0 .75H12M.75 0V12" stroke="${ink}" stroke-width="1.5"/>`,
+    ink => `<circle cx="6" cy="6" r="3.3" fill="${ink}"/>`,
+    ink => `<path d="M0 8L3 4L6 8L9 4L12 8" fill="none" stroke="${ink}" stroke-width="1.8"/>`,
+    ink => `<rect width="6" height="6" fill="${ink}"/><rect x="6" y="6" width="6" height="6" fill="${ink}"/>`,
+    ink => `<path d="M-6 6L6 -6M-6 18L18 -6M6 18L18 6" stroke="${ink}" stroke-width="5"/>`,
+    ink => `<circle cx="6" cy="6" r="3.6" fill="none" stroke="${ink}" stroke-width="1.6"/>`
+  ];
+  const EXTRA = { '#E4E8EF': 7, '#2E3340': 2, '#A7B0BE': 6, '#8C9AB3': 9, '#3A4458': 4 }; /* keeps the cars and weather ideas distinct */
+  const lum = h => { const n = parseInt(h.slice(1), 16); return (0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255; };
+  let defs = '', css = '';
+  cols.forEach((c, i) => {
+    const ink = lum(c) < 0.35 ? 'rgba(255,255,255,.62)' : 'rgba(25,20,45,.42)', tex = shapes[c in EXTRA ? EXTRA[c] : i % shapes.length](ink);
+    defs += `<pattern id="dlp${i}" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="${c}"/>${tex}</pattern>`;
+    const uri = 'url("data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12"><rect width="12" height="12" fill="${c}"/>${tex}</svg>`) + '")';
+    for (const cc of [c, c.toLowerCase()]) {
+      css += `body.pat :is(.cv,#fx-chart) svg [fill="${cc}"],body.pat .ch-title~svg [fill="${cc}"]{fill:url(#dlp${i})}`;
+      css += `body.pat :is(.legend,.series) i[style*="${cc}"]{background-image:${uri}!important}`;
+    }
+  });
+  const box = document.createElement('div');
+  box.innerHTML = `<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>${defs}</defs></svg>`;
+  document.body.appendChild(box.firstChild);
+  const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
+  const set = on => { S.patterns = !!on; save(); document.body.classList.toggle('pat', S.patterns); const m = $('#m-patt'); if (m) m.checked = S.patterns; };
+  return { set, count: cols.length };
+})();
+document.body.classList.toggle('pat', !!S.patterns);
+$('#m-pct').closest('label').insertAdjacentHTML('afterend', `<label class="tog"><input type="checkbox" id="m-patt"${S.patterns ? ' checked' : ''}> Stripes and dots</label>`);
+$('#m-patt').onchange = e => { PATT.set(e.target.checked); sfx.tap(); };
+
+const gu0 = DRAW.grownups;
+DRAW.grownups = () => { gu0();
+  $('#gu-sound').closest('.panel').insertAdjacentHTML('afterend', `<div class="panel"><h3 class="lab" style="margin:0">Chart patterns</h3>
+    <label class="tog"><input type="checkbox" id="gu-patt"${S.patterns ? ' checked' : ''}> Add stripes and dots to chart colors</label>
+    <p class="sub" style="margin:0">Chart colors get stripes, dots or grids, so bars, slices and keys can be told apart without seeing color. It can help with color blindness. Felix can also switch it in Chart Studio.</p></div>`);
+  $('#gu-patt').onchange = e => { PATT.set(e.target.checked); sfx.tap(); }; };
+
+/* 3. Chart Studio ideas with real numbers from Felix's Time Lab (same sources as Time Lab). */
+IDEAS.push(
+  { name: '🪐 How long a planet\'s year is', real: true, chart: { title: 'How long one year lasts on each planet (Earth years)', type: 'hbar', sort: 'none', pct: false,
+    items: [['Mercury', 0.2], ['Venus', 0.6], ['Earth', 1], ['Mars', 1.9], ['Jupiter', 11.9], ['Saturn', 29.5], ['Uranus', 84], ['Neptune', 165]].map(([l, v], i) => ({ emoji: '', label: l, value: v, color: PAL[i % PAL.length] })) } },
+  { name: '☀️ Daylight in Cincinnati', real: true, chart: { title: 'Hours of daylight in Cincinnati on the 21st of each month', type: 'line', sort: 'none', pct: false,
+    items: [['Jan', 9.9], ['Feb', 11], ['Mar', 12.1], ['Apr', 13.4], ['May', 14.5], ['Jun', 14.9], ['Jul', 14.5], ['Aug', 13.5], ['Sep', 12.3], ['Oct', 11], ['Nov', 9.9], ['Dec', 9.4]].map(([l, v]) => ({ emoji: '', label: l, value: v, color: PAL[7] })) } },
+  { name: '🐢 How long animals can live', real: true, chart: { title: 'About how many years each one can live', type: 'hbar', sort: 'none', pct: false,
+    items: [['🐭', 'House mouse', 2], ['🐦', 'Ruby-throated hummingbird', 5], ['🐕', 'Dog', 13], ['🧑', 'Human', 80], ['🐢', 'Giant tortoise', 150]].map(([e, l, v], i) => ({ emoji: e, label: l, value: v, color: PAL[(i * 2) % PAL.length] })) } },
+  { name: '🏜️ Grand Canyon rock layers', real: true, chart: { title: 'How old each Grand Canyon layer is (millions of years)', type: 'hbar', sort: 'none', pct: false,
+    items: [['Kaibab Limestone', 270], ['Coconino Sandstone', 280], ['Hermit Formation', 285], ['Supai Group', 300], ['Redwall Limestone', 340], ['Bright Angel Formation', 506], ['Vishnu Schist', 1750]].map(([l, v], i) => ({ emoji: '', label: l, value: v, color: PAL[[8, 7, 0, 1, 5, 2, 4][i]] })) } }
+);
+$('#m-ideas').innerHTML = IDEAS.map((d, i) => `<button data-i="${i}">${esc(d.name)}</button>`).join('');
+$('#m-ideas').onclick = e => { const b = e.target.closest('button'); if (!b) return; const idea = IDEAS[+b.dataset.i];
+  confirmThen(() => { loadChart(idea.chart); if (idea.chart === EXAMPLE) return; const m = $('#m-msg'); m.style.color = 'var(--ink-2)';
+    m.textContent = idea.real ? 'Real numbers from Time Lab. Try other chart types: which one tells the story best?' : 'Now fill in your own numbers with + and −.'; }); };
+window.__dlIdeas = IDEAS; // read-only hook for the play-test script
+
 window.__dlTest = { get RD() { return RD; }, get BD() { return BD; }, get PK() { return PK; } }; // read-only hook for the play-test script
 /* ---------- boot ---------- */
 $('#stars').textContent = S.stars; syncDial();
@@ -4198,7 +4594,7 @@ go((location.hash || '').replace('#', '') || 'home');
 
 <!-- app-version: start -->
 <!-- Kept in step with BATON.md. To change it, change BATON.md and run tools/sync_versions.py. -->
-<script>window.APP_VERSION={"app": "Data Lab", "code": "WGT-110", "version": "v1", "date": "2026-11-04"};</script>
+<script>window.APP_VERSION={"app": "Data Lab", "code": "WGT-110", "version": "v2", "date": "2026-12-17"};</script>
 <!-- app-version: end -->
 </body>
 </html>
