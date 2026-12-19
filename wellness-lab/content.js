@@ -8,7 +8,26 @@ window.WL = {
     { id: "dentist", name: "Dentist",        img: "scene-dentist", say: "r_dentist" },
     { id: "feel",    name: "How I feel",     img: "face-happy",    say: "r_feel" },
     { id: "food",    name: "Kitchen",        img: "scene-kitchen", say: "r_food" },
-    { id: "rest",    name: "Bedtime",        img: "room-bedroom",  say: "r_rest" }
+    { id: "rest",    name: "Bedtime",        img: "room-bedroom",  say: "r_rest" },
+    { id: "play",    name: "Play time",      img: null,            say: "r_play" }
+  ],
+
+  /* Stars: one star the first time each day he finishes a move, a game, a visit or a play activity.
+     Every "goal" stars is a real-life prize, given by a grown-up. */
+  stars: { goal: 10 },
+
+  /* Play room: everyday play any child does. NOT from the therapist; kept apart from the gym.
+     img: the picture made in Image Playground (null until it arrives). */
+  play: [
+    { id: "run",        name: "Running",          img: null, say: "pl_run",        tip: "Run, run, run!" },
+    { id: "jump",       name: "Jumping",          img: null, say: "pl_jump",       tip: "Feet together. Jump!" },
+    { id: "up",         name: "Up the stairs",    img: null, say: "pl_up",         tip: "Hold the rail. Step up." },
+    { id: "down",       name: "Down the stairs",  img: null, say: "pl_down",       tip: "Hold the rail. Step down slowly." },
+    { id: "ladder",     name: "Climbing ladder",  img: null, say: "pl_ladder",     tip: "Hands on the rung, then a foot." },
+    { id: "swing",      name: "Swing",            img: null, say: "pl_swing",      tip: "Hold on tight and swing." },
+    { id: "crashpad",   name: "Crash pad",        img: null, say: "pl_crashpad",   tip: "Ready, set, crash!" },
+    { id: "trampoline", name: "Trampoline",       img: null, say: "pl_trampoline", tip: "Bounce, bounce, bounce." },
+    { id: "mat",        name: "Mat rolls",        img: null, say: "pl_mat",        tip: "Arms up. Roll like a log." }
   ],
 
   /* Move room: only what the therapists prescribe (copied from Move Lab, text paraphrased from the PT handout). */
@@ -144,9 +163,10 @@ window.WL = {
   ],
 
   credits: [
-    "Everett, the helpers, rooms, tools and feeling faces: made by Bryan in Apple Image Playground · BWS (credit wording to confirm).",
+    "Everett, the helpers, rooms and tools: made by Bryan in Apple Image Playground · BWS.",
+    "Feeling faces: drawn and colored by Danielle, animated by Bryan with AI tools · DS · BWS.",
     "Move pictures: from Move Lab, made in Image Playground · BWS.",
-    "Vegetable drawings: credit to confirm with Bryan.",
+    "Vegetable drawings: drawn by Danielle, colored by Bryan · DS · BWS.",
     "Voice: Kokoro (af_heart), recorded with tools/record_voice.py.",
     "Exercise text: paraphrased from Everett's physical therapy handout."
   ]
