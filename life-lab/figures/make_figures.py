@@ -12,7 +12,7 @@ import json, math, pathlib, sys
 
 HERE = pathlib.Path(__file__).resolve().parent
 INK, INK2 = "var(--ink,#1D2924)", "var(--ink-2,#55645D)"
-A1, A2 = "var(--a1,#2F5D4B)", "var(--a2,#A8704F)"
+A1, A2 = "var(--a1,#2F5D4B)", "var(--a2,#6B3FA0)"
 RULE, CARD = "var(--rule,#CBD3CC)", "var(--card,#F6F7F3)"
 FONT = 'font-family="Atkinson Hyperlegible, system-ui, sans-serif"'
 
