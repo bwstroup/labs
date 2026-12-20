@@ -1,0 +1,15 @@
+{
+  "code": "WGT-145",
+  "name": "Pattern Lab",
+  "world": "Pattern Lab field station",
+  "learners": [
+    "felix"
+  ],
+  "domains": [
+    "MA"
+  ],
+  "engine": null,
+  "status": "Active",
+  "mergedInto": null,
+  "concepts": []
+}
