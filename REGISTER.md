@@ -12,7 +12,7 @@ The Systems Binder (SOP-012) holds the full register, including apps that are no
 | WGT-103 | Vroom Garage | `vroom-garage` | Everett | MA, LA, EN, LK | v5 · 2026-12-20 | Active |
 | WGT-104 | Dino World | `dino-world` | Everett | HC, MA, LS, ES | v6 · 2026-12-12 | Active |
 | WGT-105 | Vehicle Lot forward page | `vehicle-lot` | Everett | MA, LK | v2 · 2026-12-12 | Merged into WGT-103 |
-| WGT-107 | Wellness Lab | `wellness-lab` | Everett | PE, LS | v4 · 2026-12-19 | Active |
+| WGT-107 | Wellness Lab | `wellness-lab` | Everett | PE, LS | v5 · 2026-12-20 | Active |
 | WGT-108 | Relationships Lab | `relationships-lab` | Everett, Felix | PE | v4 · 2026-12-10 | Active |
 | WGT-109 | Orbit Lab | `orbit-lab` | Felix | MA, ES | v18 · 2026-12-20 | Active |
 | WGT-110 | Data Lab | `data-lab` | Felix | MA | v2 · 2026-12-17 | Active |

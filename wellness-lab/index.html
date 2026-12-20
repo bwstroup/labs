@@ -572,8 +572,8 @@ const ROOMS={
   food:{scene:"scene-kitchen",cap:"Eat the rainbow.",tiles:()=>[
     {lbl:"Rainbow plate",sub:"One food of every color",img:"room-kitchen",go:startPlate},
     {lbl:"Food shelf",sub:"Hear the names, mark what you tried",img:"everett-carrot",go:openShelf}]},
-  play:{scene:null,cap:"Run, jump, climb and bounce.",tiles:()=>[
-    {lbl:"Pick a play",sub:W.play.filter(p=>S.stars.got[today()+"|play|"+p.id]).length+" of "+W.play.length+" today",img:null,go:openPlay},
+  play:{scene:"play-jump",cap:"Run, jump, climb and bounce.",tiles:()=>[
+    {lbl:"Pick a play",sub:W.play.filter(p=>S.stars.got[today()+"|play|"+p.id]).length+" of "+W.play.length+" today",img:"play-run",go:openPlay},
     {lbl:"My stars",sub:Math.min(starNow(),GOAL)+" of "+GOAL+" stars",img:null,go:openStars}]},
   rest:{scene:"room-bedroom",cap:"Ready for bed.",tiles:()=>[
     {lbl:"Get ready for bed",sub:"Picture by picture",img:"everett-sleep-pj",go:()=>openSteps("rest")},
@@ -872,7 +872,7 @@ goHome();
 </script>
 <!-- app-version: start -->
 <!-- Kept in step with BATON.md. To change it, change BATON.md and run tools/sync_versions.py. -->
-<script>window.APP_VERSION={"app": "Wellness Lab", "code": "WGT-107", "version": "v4", "date": "2026-12-19"};</script>
+<script>window.APP_VERSION={"app": "Wellness Lab", "code": "WGT-107", "version": "v5", "date": "2026-12-20"};</script>
 <!-- app-version: end -->
 </body>
 </html>
