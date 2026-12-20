@@ -184,34 +184,6 @@ SCENES = [
       r("That's what you get for going so fast.", False, "Blame can wait. Right now his knee needs a bandage.")]),
 ]
 
-EVERETT = ["happy", "sad", "angry", "afraid", "surprised", "calm"]
-SAY = {"happy": "happy", "sad": "sad", "angry": "angry", "afraid": "scared", "surprised": "surprised", "calm": "calm"}
-CHECKIN = {
-    "happy": "You feel happy. Yay!",
-    "calm": "You feel calm. Nice and easy.",
-    "surprised": "You feel surprised. Wow!",
-    "sad": "You feel sad. That's okay. Want to breathe with me?",
-    "angry": "You feel angry. That's okay. Want to breathe with me?",
-    "afraid": "You feel scared. That's okay. A grown-up can give you a hug. Want to breathe with me?",
-}
-
-lines = {
-    "home_everett": "Hi! I'm Echo. Tap Nana or Ollie to play.",
-    "home_felix": "Welcome to the Lagoon. Nana's and Ollie's stations are open.",
-    "feel_menu_everett": "I'm Nana. Find the face, or tell me how you feel.",
-    "find_done": "You found them all! Here is a tile.",
-    "checkin_ask": "How do you feel? Tap a face.",
-    "breathe_start": "Let's breathe together. Watch the circle.",
-    "breathe_in": "Breathe in.",
-    "breathe_out": "Breathe out.",
-    "breathe_done": "All done. Good breathing.",
-}
-for f in EVERETT:
-    lines[f"find_{f}"] = f"Find {SAY[f]}."
-    lines[f"yes_{f}"] = f"Yes! That's {SAY[f]}."
-    lines[f"no_{f}"] = f"That one is {SAY[f]}. Try again."
-    lines[f"checkin_{f}"] = CHECKIN[f]
-
 # ---- Station 2: Connection (Ollie, Kelp Raft) ----
 # Felix: Bid Spotter. Each scene is a bid. Step 1: what is the friend asking for? Step 2: pick the reply.
 # Every reply is one of three ways to answer a bid: toward, away or against (Dr. John Gottman's terms).
@@ -289,50 +261,16 @@ BID_GUIDE = [
     ("Why it matters", "Dr. John Gottman, who studies relationships, watched couples talk in his lab and counted their bids. Six years later, the couples still happily together had turned toward each other about 86 times out of 100. The couples who had split up: about 33. Small moments add up, in families and friendships too."),
 ]
 
-# Everett: two games with Ollie.
-LOOKS = [("starfish", "A starfish! Thanks for looking."), ("shell", "A shell! Thanks for looking."),
-         ("fish", "A little fish! Thanks for looking."), ("pebble", "A heart pebble! Thanks for looking."),
-         ("crab", "A tiny crab! Thanks for looking.")]
-HELP_ITEMS = [("hug", "Hug", "Thanks for the hug."), ("five", "High five", "High five! Yay!"),
-              ("bandage", "Bandage", "A bandage! That feels better."), ("paws", "Hold paws", "Holding paws helps. Thank you.")]
-HELP = [  # feeling, face, what Ollie says, what helps, hint if you pick something else
-    ("sad", "otter-sad", "I dropped my ice cream. I feel sad.", ["hug", "paws"], "I'm sad. A hug would help."),
-    ("happy", "otter-happy", "I won the race! I feel happy!", ["five"], "I'm happy! Give me a high five!"),
-    ("pain", "otter-pain", "Ow! I bumped my paw.", ["bandage"], "My paw hurts. A bandage would help."),
-    ("worried", "otter-worried", "The storm is so loud. I feel worried.", ["paws", "hug"], "I'm worried. Will you hold my paw?"),
-    ("shy", "otter-shy", "There are so many new otters here. I feel shy.", ["paws"], "I'm shy. Will you hold my paw?"),
-]
-c_lines = {
-    "conn_menu_everett": "I'm Ollie! Look with me, or help me.",
-    "look_ask": "Look! Look what I found!",
-    "look_away": "Hey, over here! Will you look?",
-    "look_done": "You looked every time! Here is a tile.",
-    "help_done": "You helped me five times! Here is a tile.",
-}
-for i, say in LOOKS:
-    c_lines[f"look_{i}"] = say
-for i, name, say in HELP_ITEMS:
-    c_lines[f"helped_{i}"] = say
-for f, face, say, ok, hint in HELP:
-    c_lines[f"help_{f}"] = say
-    c_lines[f"hint_{f}"] = hint
-
 content = {
-    "version": 1,
+    "version": 2,
     "cast": CAST,
     "faces": FACES,
     "feelings": [dict(id=i, word=w, who=who, energy=e, pleasant=p, img=FACES[i][0], means=m, body=b, helps=h)
                  for i, w, who, e, p, m, b, h in FEELINGS],
-    "everett": EVERETT,
     "scenes": [dict(id=i, who=who, text=t, feeling=f, options=o, ask=a, responses=rs)
                for i, who, t, f, o, a, rs in SCENES],
-    "lines": {**lines, **c_lines},
-    "speaker": {**{k: "nana" for k in lines}, "home_everett": "echo", "home_felix": "echo", **{k: "ollie" for k in c_lines}},
     "bids": [dict(id=i, who=who, text=t, asks=a, ask_right=ar, replies=rs) for i, who, t, a, ar, rs in BIDS],
     "bid_guide": [dict(head=h, text=x) for h, x in BID_GUIDE],
-    "looks": [dict(id=i) for i, _ in LOOKS],
-    "help_items": [dict(id=i, name=n) for i, n, _ in HELP_ITEMS],
-    "help": [dict(feeling=f, img=face, ok=ok) for f, face, _, ok, _ in HELP],
 }
 
 # ---- checks ----
@@ -347,25 +285,9 @@ for s in content["scenes"]:
     assert all(o in ids for o in s["options"]), s["id"]
     assert sum(x["best"] for x in s["responses"]) == 1, s["id"]
     assert s["who"] in CAST
-for e in EVERETT:
-    assert e in ids
 for s in content["bids"]:
     assert sorted(x["kind"] for x in s["replies"]) == ["against", "away", "toward"], s["id"]
     assert len(s["asks"]) == 3 and 0 <= s["ask_right"] < 3, s["id"]
     assert s["who"] in CAST, s["id"]
-for h in content["help"]:
-    assert (imgdir / f'{h["img"]}.webp').exists(), h["img"]
-    assert all(o in {i["id"] for i in content["help_items"]} for o in h["ok"])
-# one voice per spoken text
-said = {}
-for k, text in content["lines"].items():
-    who = content["speaker"][k]
-    assert said.setdefault(text, who) == who, f"two speakers say: {text}"
 json.dump(content, open(OUT / "content.json", "w"), ensure_ascii=False, indent=1)
-# voice script and plain list of lines, rebuilt from the same source
-vs = {"_note": "Built by make_content.py from each line's speaker. Record: python3 tools/record_voice.py relationships-lab/voice_script.json relationships-lab/voice.json",
-      "voice": CAST["nana"]["voice"], "speed": 0.95,
-      "lines": {t: (t if CAST[w]["voice"] == CAST["nana"]["voice"] else [t, CAST[w]["voice"]]) for t, w in sorted(said.items())}}
-json.dump(vs, open(OUT / "voice_script.json", "w"), ensure_ascii=False, indent=1)
-open(OUT / "VOICE_LINES.txt", "w").write("".join(t + "\n" for t in sorted(said)))
-print("ok:", len(content["feelings"]), "feelings,", len(content["scenes"]), "scenes,", len(content["bids"]), "bids,", len(said), "spoken lines")
+print("ok:", len(content["feelings"]), "feelings,", len(content["scenes"]), "scenes,", len(content["bids"]), "bids")
