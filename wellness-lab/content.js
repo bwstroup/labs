@@ -24,10 +24,10 @@ window.WL = {
     { id: "up",         name: "Up the stairs",    img: "play-up", say: "pl_up",         tip: "Hold the rail. Step up." },
     { id: "down",       name: "Down the stairs",  img: "play-down", say: "pl_down",       tip: "Hold the rail. Step down slowly." },
     { id: "ladder",     name: "Climbing ladder",  img: "play-ladder", say: "pl_ladder",     tip: "Hands on the rung, then a foot." },
-    { id: "swing",      name: "Swing",            img: null, say: "pl_swing",      tip: "Hold on tight and swing." },
-    { id: "crashpad",   name: "Crash pad",        img: "play-crashpad", say: "pl_crashpad",   tip: "Ready, set, crash!" },
+    { id: "swing",      name: "Swing",            img: "play-swing", say: "pl_swing",      tip: "Hold on tight and swing." },
+    { id: "crashpad",   name: "Crash pad",        img: "play-crashpad", say: "pl_crashpad",   tip: "Ready, set, flop!" },
     { id: "trampoline", name: "Trampoline",       img: "play-trampoline", say: "pl_trampoline", tip: "Bounce, bounce, bounce." },
-    { id: "mat",        name: "Mat time",         img: "play-mat", say: "pl_mat",        tip: "Lie on the mat. Arms out wide." }
+    { id: "mat",        name: "Mat rolls",        img: null, say: "pl_mat",        tip: "Arms up. Roll like a log." }
   ],
 
   /* Move room: only what the therapists prescribe (copied from Move Lab, text paraphrased from the PT handout). */
