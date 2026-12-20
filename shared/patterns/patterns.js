@@ -59,6 +59,74 @@
     return out;
   }
 
+  /* ---------- Koch snowflake ---------- */
+  /* The closed edge of the snowflake after `level` steps, as points [x, y]. Level 0 is an equilateral triangle with sides 1,
+     centred on (0, 0), point up. Each step replaces every side with four sides a third as long (a bump pointing out). */
+  function kochPoints(level) {
+    const h = Math.sqrt(3) / 2;
+    let P = [[0, -2 * h / 3], [0.5, h / 3], [-0.5, h / 3]];
+    for (let l = 0; l < level; l++) {
+      const Q = [];
+      for (let i = 0; i < P.length; i++) {
+        const [ax, ay] = P[i], [bx, by] = P[(i + 1) % P.length], dx = (bx - ax) / 3, dy = (by - ay) / 3;
+        /* the bump: turn the middle third 60 degrees outward (points go clockwise on screen, so outward is to the left) */
+        const c = 0.5, s = -Math.sqrt(3) / 2;
+        Q.push([ax, ay], [ax + dx, ay + dy], [ax + dx + (dx * c - dy * s), ay + dy + (dx * s + dy * c)], [ax + 2 * dx, ay + 2 * dy]);
+      }
+      P = Q;
+    }
+    return P;
+  }
+  /* The numbers for one level, worked out exactly (not measured from the drawing): sides, each side's length and the
+     whole edge (first side = side), and the area as a multiple of the first triangle: 1 + 3/5 (1 - (4/9)^level). */
+  function kochStats(level, side) {
+    side = side || 1;
+    return { sides: 3 * 4 ** level, side: side / 3 ** level, perimeter: 3 * side * (4 / 3) ** level, area: 1 + 0.6 * (1 - (4 / 9) ** level) };
+  }
+
+  /* ---------- Sierpinski carpet ---------- */
+  /* The holes cut after `level` steps in a square from (0, 0) to (1, 1), as [x, y, size]. Each step cuts every square
+     left into 9 and takes out the middle one. */
+  function carpetHoles(level) {
+    const out = [];
+    const cut = (x, y, s, l) => { if (l === 0) return; const t = s / 3; out.push([x + t, y + t, t]);
+      for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) if (i !== 1 || j !== 1) cut(x + i * t, y + j * t, t, l - 1); };
+    cut(0, 0, 1, level);
+    return out;
+  }
+  /* Squares left 8^level, holes (8^level - 1) / 7, the part of the square left (8/9)^level. */
+  function carpetStats(level) { return { squares: 8 ** level, holes: (8 ** level - 1) / 7, left: (8 / 9) ** level }; }
+
+  /* ---------- seed spirals (phyllotaxis, Vogel's model) ---------- */
+  const GOLDEN_ANGLE = 180 * (3 - Math.sqrt(5)); /* 137.5077... degrees: the smaller part of a circle cut in the golden ratio */
+  /* Seed k (1 to n) sits at angle k x turn and distance sqrt(k) from the middle, so every seed gets the same room.
+     Angles go counterclockwise with y pointing up (an app that draws with y down must flip y). Returns [x, y] per seed. */
+  function seeds(n, turn) {
+    const out = [], a = turn * Math.PI / 180;
+    for (let k = 1; k <= n; k++) { const r = Math.sqrt(k); out.push([r * Math.cos(k * a), r * Math.sin(k * a)]); }
+    return out;
+  }
+  /* If the turn is a simple fraction p/q of a full circle (q up to maxQ), the seeds line up on q straight arms: {p, q}. Else null. */
+  function turnFraction(turn, maxQ) {
+    maxQ = maxQ || 12;
+    for (let q = 1; q <= maxQ; q++) { const p = turn * q / 360; if (Math.abs(p - Math.round(p)) < 1e-9) { const P = Math.round(p); return { p: P, q }; } }
+    return null;
+  }
+  /* Seed spirals: where the eye joins each seed to its nearest neighbours. In a band of seeds where seeds k +- a and k +- b
+     are always among seed k's 3 nearest neighbours, the seeds line up on spirals of two families: spiral i of family m is
+     every seed in the band with k mod m = i, so there are exactly m spirals in family m.
+     spiralBand(n, turn, a, b) walks in from the rim (seed n) and gives the first seed of that band (0 if seed n is not in it),
+     and cw: whether each family turns clockwise going outward (as drawn with y up). */
+  function spiralBand(n, turn, a, b) {
+    const P = seeds(n, turn), near3 = k => { const d = []; for (let j = 0; j < n; j++) if (j !== k) d.push([(P[j][0] - P[k][0]) ** 2 + (P[j][1] - P[k][1]) ** 2, Math.abs(j - k)]);
+      d.sort((x, y) => x[0] - y[0]); return d.slice(0, 3).map(x => x[1]); };
+    const inBand = k => { const nb = near3(k); return nb.includes(a) && nb.includes(b); };
+    if (!inBand(n - 1)) return { start: 0, cw: {} };
+    let k = n - 1; while (k > 0 && inBand(k - 1)) k--;
+    const cw = m => ((m * turn) % 360 + 360) % 360 > 180;
+    return { start: k + 1, cw: { [a]: cw(a), [b]: cw(b) } };
+  }
+
   /* ---------- drawing ---------- */
   /* Size a canvas to w x h CSS pixels, sharp on a Retina screen. Returns the 2-D context, scaled to CSS pixels. */
   function fit(cv, w, h) {
@@ -114,5 +182,44 @@
       g.fillStyle = Cl.dot; g.beginPath(); g.arc(toX(qx), toY(qy), 7, 0, 7); g.fill(); g.strokeStyle = Cl.ring; g.lineWidth = 2; g.stroke(); }
   }
 
-  root.Patterns = { version: 1, pascal, pascalMod, PASCAL_SETS, pascalAt, rand, corners, chaosStep, chaosGame, treeSegs, fit, drawPascal, drawTree, drawChaos };
+  /* Koch snowflake. o: {level, width, colors: {fill, edge, ring, ground}}. A dashed ring marks the circle round the first
+     triangle: the snowflake never leaves it. The canvas is square. Returns {sides}. */
+  function drawKoch(cv, o) {
+    const C = Object.assign({ fill: '#C9DDD3', edge: '#2F5D4B', ring: '#A8704F', ground: null }, o.colors || {}), W = o.width, g = fit(cv, W, W);
+    if (C.ground) { g.fillStyle = C.ground; g.fillRect(0, 0, W, W); }
+    const R = 1 / Math.sqrt(3), sc = W * 0.46 / R, cx = W / 2, cy = W / 2, P = kochPoints(o.level);
+    g.setLineDash([7, 7]); g.strokeStyle = C.ring; g.lineWidth = 2; g.beginPath(); g.arc(cx, cy, R * sc, 0, 2 * Math.PI); g.stroke(); g.setLineDash([]);
+    g.beginPath(); P.forEach(([x, y], i) => i ? g.lineTo(cx + x * sc, cy + y * sc) : g.moveTo(cx + x * sc, cy + y * sc)); g.closePath();
+    g.fillStyle = C.fill; g.fill(); g.strokeStyle = C.edge; g.lineWidth = o.level >= 5 ? 1.2 : 2; g.lineJoin = 'round'; g.stroke();
+    return { sides: P.length };
+  }
+  /* Sierpinski carpet. o: {level, width, colors: {fill, hole, ground}}. The canvas is square. Returns {holes}. */
+  function drawCarpet(cv, o) {
+    const C = Object.assign({ fill: '#2F5D4B', hole: '#F6F7F3', ground: null }, o.colors || {}), W = o.width, g = fit(cv, W, W), pad = 8, s = W - 2 * pad;
+    if (C.ground) { g.fillStyle = C.ground; g.fillRect(0, 0, W, W); }
+    g.fillStyle = C.fill; g.fillRect(pad, pad, s, s); g.fillStyle = C.hole;
+    const H = carpetHoles(o.level); for (const [x, y, t] of H) g.fillRect(pad + x * s, pad + y * s, t * s, t * s);
+    return { holes: H.length };
+  }
+  /* Seeds. o: {n, turn, width, colors: {seed, ground}, color(k) (optional, a colour per seed or null), size (seed size, 0-1),
+     fill (how much of the half-width the seeds fill, default 0.47), before(g, pts, sc) (optional: draws under the seeds)}.
+     Draws with y up, so the turns go counterclockwise as in seeds(). Returns geo for seedAt. The canvas is square. */
+  function drawSeeds(cv, o) {
+    const C = Object.assign({ seed: '#2F5D4B', ground: null }, o.colors || {}), W = o.width, g = fit(cv, W, W), P = seeds(o.n, o.turn);
+    if (C.ground) { g.fillStyle = C.ground; g.fillRect(0, 0, W, W); }
+    const R = Math.sqrt(Math.max(o.n, 1)) + 0.7, sc = W * (o.fill || 0.47) / R, rr = Math.max(1.2, sc * (o.size || 0.46));
+    const pts = P.map(([x, y]) => [W / 2 + x * sc, W / 2 - y * sc]);
+    if (o.before) { g.save(); o.before(g, pts, sc); g.restore(); }
+    pts.forEach(([X, Y], i) => { const c = o.color ? o.color(i + 1) : null;
+      g.fillStyle = c || C.seed; g.beginPath(); g.arc(X, Y, rr, 0, 2 * Math.PI); g.fill(); });
+    return { pts, rr, W };
+  }
+  /* Which seed (1 to n) a tap at (x, y) hits, or 0. from: the first seed that can be tapped. */
+  function seedAt(geo, x, y, from) {
+    let best = 0, bd = (geo.rr * 1.6) ** 2;
+    geo.pts.forEach(([X, Y], i) => { if (i + 1 < (from || 1)) return; const d = (X - x) ** 2 + (Y - y) ** 2; if (d < bd) { bd = d; best = i + 1; } });
+    return best;
+  }
+
+  root.Patterns = { version: 2, kochPoints, kochStats, carpetHoles, carpetStats, GOLDEN_ANGLE, seeds, turnFraction, spiralBand, drawKoch, drawCarpet, drawSeeds, seedAt, pascal, pascalMod, PASCAL_SETS, pascalAt, rand, corners, chaosStep, chaosGame, treeSegs, fit, drawPascal, drawTree, drawChaos };
 })(typeof window !== 'undefined' ? window : globalThis);
