@@ -1,7 +1,9 @@
 /* Pattern Lab device test. Run: node pattern-lab/tests/device.js   (SHOTS=folder saves screenshots)
    Serves the repository locally and plays the app with taps at iPad sizes, portrait and landscape:
    carry-over from Orbit Lab → Shape Forge (a full Name it round, Area, Volume with the calculator) → Pi Vault (learn three
-   digits, recite) → Fractals (Pascal, chaos game, tree, with finds logged) → Field Notebook → Show Dad → Grown-ups.
+   digits, recite) → Fractals (Pascal, chaos game, tree, Koch snowflake, Sierpinski carpet, with finds logged) → Nature Patterns
+   (seed spiral: golden angle and 135°; count both spiral families on the pine cone, with a wrong try and a tick) → Shape Forge's
+   solid shelf (the five Platonic solids) → Field Notebook → Show Dad → Grown-ups.
    On every screen it checks: no errors, no sideways scrolling, every visible button, chip and input at least 44 px tall,
    no visible text under 16 px. Exit code 1 if anything fails. */
 const path = require('path'), fs = require('fs'), http = require('http');
@@ -105,11 +107,73 @@ async function run(browser, base, size) {
   if (!/1,023, with 512 tips/.test(await page.textContent('.pl-read'))) fail(W, 'tree count: ' + await page.textContent('.pl-read'));
   const tf = await page.$('.pl-find'); if (!tf) fail(W, 'tree: 10 levels should show the find'); else await tf.click();
   await audit(page, W + ' / Fractal tree'); await shot(page, size, '9-tree');
+  /* round 2: Koch snowflake and Sierpinski carpet */
+  await page.click('.mode-tabs button:has-text("Koch snowflake")'); await page.waitForSelector('canvas[aria-label="Koch snowflake"]');
+  await page.click('button[aria-label="Add a level"]'); await page.click('button[aria-label="Add a level"]');
+  if (!/Sides: 768[\s\S]*Each side: 1\/3 cm[\s\S]*Whole edge: 256 cm[\s\S]*1\.577 times/.test(await page.textContent('.pl-read'))) fail(W, 'Koch level 4: ' + await page.textContent('.pl-read'));
+  const kf = await page.$('.pl-find'); if (!kf) fail(W, 'Koch: level 4 should show the find'); else await kf.click();
+  await audit(page, W + ' / Koch'); await shot(page, size, '9b-koch');
+  await page.click('.mode-tabs button:has-text("Sierpinski carpet")'); await page.waitForSelector('canvas[aria-label="Sierpinski carpet"]');
+  await page.click('button[aria-label="Add a level"]');
+  if (!/Squares left: 512[\s\S]*Holes: 73[\s\S]*70%/.test(await page.textContent('.pl-read'))) fail(W, 'carpet level 3: ' + await page.textContent('.pl-read'));
+  const kc = await page.$('.pl-find'); if (!kc) fail(W, 'carpet: level 3 should show the find'); else await kc.click();
+  await audit(page, W + ' / Carpet'); await shot(page, size, '9c-carpet');
+  await page.click('#homeBtn');
+  /* Nature Patterns: seed spiral */
+  await page.click('.station[data-zone="nature"]'); await page.waitForSelector('canvas[aria-label="Seeds in a flower head"]');
+  await slide(page, 'How many seeds', 400);
+  await page.waitForTimeout(300);
+  if (!/137\.5° from the one before: 0\.382[\s\S]*no gaps/.test(await page.textContent('.pl-read'))) fail(W, 'golden angle read: ' + await page.textContent('.pl-read'));
+  const gf = await page.$('.pl-find'); if (!gf) fail(W, 'golden angle with 400 seeds should show the find'); else { await page.waitForTimeout(300); await page.click('.pl-find[aria-pressed="false"]'); }
+  await page.click('.chip:has-text("3/8 turn")');
+  if (!/3\/8 of a turn, so every 8th seed lands on the same line: 8 straight arms/.test(await page.textContent('.pl-read'))) fail(W, '135° read: ' + await page.textContent('.pl-read'));
+  const sf = await page.$('.pl-find'); if (!sf) fail(W, '135° should show the find'); else { await page.waitForTimeout(300); await page.click('.pl-find[aria-pressed="false"]'); }
+  await page.click('button[aria-label="Turn a tenth of a degree more"]');
+  if (!/135\.1° from the one before[\s\S]*bend into spirals/.test(await page.textContent('.pl-read'))) fail(W, '135.1° read: ' + await page.textContent('.pl-read'));
+  await page.click('button:has-text("+ 1 seed")'); if (!/401 seeds/.test(await page.textContent('.pl-ctl'))) fail(W, '+ 1 seed should make 401');
+  await audit(page, W + ' / Seed spiral'); await shot(page, size, '9d-seeds');
+  /* Count the spirals: the pine cone, both ways, one wrong try first */
+  await page.click('.mode-tabs button:has-text("Count the spirals")'); await page.waitForSelector('canvas[aria-label^="Pine cone"]');
+  const typeN = async n => { for (const d of String(n)) await page.click(`.pad button[aria-label="${d}"]`); await page.click('.pad .go'); };
+  const cvs = await page.$('canvas.pl-canvas'); await page.evaluate(() => { const c = document.querySelector('canvas.pl-canvas'); scrollBy(0, c.getBoundingClientRect().top - 60); });
+  const cb = await cvs.boundingBox();
+  for (const [fx, fy] of [[0.5, 0.08], [0.92, 0.5], [0.5, 0.92], [0.08, 0.5], [0.3, 0.3], [0.7, 0.7], [0.3, 0.7], [0.7, 0.3], [0.45, 0.2], [0.8, 0.4]]) {
+    await page.locator('canvas.pl-canvas').click({ position: { x: cb.width * fx, y: cb.height * fy } });
+    if (/\(\d+ ticked\)/.test(await page.textContent('.pl-read'))) break; }
+  if (!/\(\d+ ticked\)/.test(await page.textContent('.pl-read'))) fail(W, 'tapping a spiral should tick it');
+  await audit(page, W + ' / Count the spirals'); await shot(page, size, '9e-cone');
+  const sp = await page.evaluate(() => { const N = window.__pl.S().nature, x = window.PL_DATA.specimens.find(s => s.id === N.spec); return { first: N.dir === 'b' ? x.b : x.a, second: N.dir === 'b' ? x.a : x.b }; });
+  await typeN(sp.first + 1); if (!/Not yet/.test(await page.textContent('#hostSay'))) fail(W, 'a wrong count should say "Not yet"');
+  await typeN(sp.first); await page.waitForTimeout(1000);
+  if (!new RegExp(`Yes, ${sp.first} `).test(await page.textContent('#hostSay'))) fail(W, 'right count: ' + await page.textContent('#hostSay'));
+  await page.click('.pl-gates[aria-label="Which way"] .chip[aria-pressed="false"]'); await page.waitForSelector('.pad');
+  await typeN(sp.second); await page.waitForTimeout(1000);
+  if (!/8 spirals one way and 13 the other: next-door Fibonacci numbers/.test(await page.textContent('#hostSay'))) fail(W, 'both counts: ' + await page.textContent('#hostSay'));
+  if ((await page.$$('.pl-fib span.on')).length < 2) fail(W, 'the Fibonacci strip should light 8 and 13');
+  const ff = await page.$('.pl-find:has-text("Spirals in Fibonacci numbers")'); if (!ff) fail(W, 'both counts should show the Fibonacci find'); else await ff.click();
+  await audit(page, W + ' / Counted both ways'); await shot(page, size, '9f-counted');
+  await page.click('.chip:has-text("Sunflower, big head")'); await page.waitForSelector('canvas[aria-label^="Sunflower, big head"]'); await audit(page, W + ' / Big sunflower');
+  await page.click('#homeBtn');
+  if (!/1 of 3 specimens counted both ways/.test(await page.textContent('.station[data-zone="nature"]'))) fail(W, 'Nature station plate: ' + await page.textContent('.station[data-zone="nature"]'));
+  /* Shape Forge: the solid shelf, all five Platonic solids */
+  await page.click('.station[data-zone="shapes"]'); await page.click('.mode-tabs button:has-text("Solid shelf")'); await page.waitForSelector('.pl-gates[aria-label="Pick a solid"]');
+  const want = await page.evaluate(() => Object.fromEntries(window.__pl.PLATONIC.map(id => [window.__pl.S3D[id].name, window.__pl.S3D[id]])));
+  let firstSolid = true;
+  for (const [name, x] of Object.entries(want)) {
+    const chip = await page.$(`.pl-gates[aria-label="Pick a solid"] .chip:has-text("${name}")`); if ((await chip.getAttribute('aria-pressed')) !== 'true') await chip.click();
+    await page.waitForSelector('.work .ansbox');
+    if (firstSolid) { await audit(page, W + ' / Solid shelf'); await shot(page, size, '9g-shelf'); firstSolid = false; }
+    for (const v of [x.F, x.V, x.E]) { await page.waitForSelector('.work .ansbox:not(.right)'); await typeN(v); await page.waitForTimeout(950); }
+    if (!(await page.textContent('.work')).includes(`${x.F} + ${x.V} − ${x.E} = 2`)) fail(W, `${name} should end with ${x.F} + ${x.V} − ${x.E} = 2`);
+  }
+  if ((await page.$$('.pl-table tbody tr')).length !== 5) fail(W, 'the table should hold 5 solids');
+  for (const t of ['Faces + vertices − edges = 2', 'Only five']) { const b = await page.$(`.pl-find:has-text("${t}")`); if (!b) fail(W, 'solid shelf find missing: ' + t); else await b.click(); }
+  await audit(page, W + ' / Solid table'); await shot(page, size, '9h-table');
   await page.click('#homeBtn');
   /* Field Notebook and Show Dad */
   await page.click('.station[data-zone="notebook"]'); await audit(page, W + ' / Notebook'); await shot(page, size, '10-notebook');
   const counts = await page.$$eval('.nb-count', a => a.map(x => x.textContent).join(' | '));
-  if (!/^3 of 4 found \| [12] of 2 found$/.test(counts)) fail(W, 'notebook counts: ' + counts);
+  if (!/^5 of 6 found \| [34] of 4 found \| 3 of 3 found$/.test(counts)) fail(W, 'notebook counts: ' + counts);
   await page.click('#homeBtn'); await page.click('.station[data-zone="dad"]'); await audit(page, W + ' / Show Dad'); await shot(page, size, '11-dad');
   if ((await page.$$('.dad')).length !== 2) fail(W, 'Show Dad should list the carried card and the new one');
   if (!(await page.$('.dad-img'))) fail(W, 'the new fractal card should have its picture');

@@ -248,6 +248,17 @@ h3{font-family:var(--plate);font-weight:700;font-size:21px}
 @keyframes settle{from{transform:translateY(-2px)}to{transform:none}}
 .stat,.pl-out,.tilepill,.dial button,.plate b,.plate span,.win .earned,.digits,h1,h2,h3{font-variant-numeric:lining-nums tabular-nums}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* round 2: tables, the Fibonacci strip, the solid shelf */
+.pl-table{width:100%;border-collapse:collapse;font-size:18px;font-variant-numeric:tabular-nums}
+.pl-table th,.pl-table td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:right}
+.pl-table th:first-child,.pl-table td:first-child{text-align:left}
+.pl-table th{font-size:16px;color:var(--ink-muted)}
+.pl-table td.two{font-weight:700;color:var(--patina)}
+.pl-fib{display:flex;flex-wrap:wrap;gap:6px}
+.pl-fib span{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);font:700 18px var(--body);background:var(--paper)}
+.pl-fib span.on{background:var(--patina);border-color:var(--patina);color:var(--paper)}
+.pl-tag{font-size:16px;font-weight:700;color:var(--copper-deep)}
+.pl-count{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 </style>
 <script src="../shared/patterns/patterns.js"></script>
 <script src="host.js"></script>
@@ -322,10 +333,12 @@ const S2D={
   nonagon:{name:'Nonagon',n:9},decagon:{name:'Decagon',n:10},circle:{name:'Circle'},
 };
 const S3D={
-  cube:{name:'Cube',also:['rectprism'],F:6,E:12,V:8},rectprism:{name:'Rectangular prism',F:6,E:12,V:8},
+  cube:{name:'Cube',also:['rectprism'],F:6,E:12,V:8,plat:true},rectprism:{name:'Rectangular prism',F:6,E:12,V:8},
   triprism:{name:'Triangular prism',F:5,E:9,V:6},sqpyramid:{name:'Square pyramid',F:5,E:8,V:5},
   tripyramid:{name:'Triangular pyramid',F:4,E:6,V:4},pentprism:{name:'Pentagonal prism',F:7,E:15,V:10},
   hexprism:{name:'Hexagonal prism',F:8,E:18,V:12},cylinder:{name:'Cylinder'},cone:{name:'Cone'},sphere:{name:'Sphere'},
+  tetra:{name:'Tetrahedron',F:4,E:6,V:4,plat:true},octa:{name:'Octahedron',F:8,E:12,V:6,plat:true},
+  dodeca:{name:'Dodecahedron',F:12,E:30,V:20,plat:true},icosa:{name:'Icosahedron',F:20,E:30,V:12,plat:true},
 };
 const POLYS=['cube','rectprism','triprism','sqpyramid','tripyramid','pentprism','hexprism'];
 const NAME_POOLS=[
@@ -369,11 +382,11 @@ function makeVol(L){
    patternlab.v1 on this device. The first time Pattern Lab opens, it copies Felix's Shape Forge, Pi Vault and Fractals
    progress from Orbit Lab's save (orbitlab.v1, same site) once, and notes the day in S.from.orbit. */
 const KEY='patternlab.v1',ORBIT_KEY='orbitlab.v1';
-let S={v:1,tiles:0,levels:{},done:{},pi:{groups:1,best:0},calc:false,frac:null,notebook:{},dad:[],sound:true,from:{}};
+let S={v:1,tiles:0,levels:{},done:{},pi:{groups:1,best:0},calc:false,frac:null,nature:null,solids:null,notebook:{},dad:[],sound:true,from:{}};
 try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(S,JSON.parse(raw));}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
 function today(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;}
-const FRAC_DEF={mode:'pascal',rows:32,set:'odd',corners:3,jump:50,rule:'any',angle:25,shrink:70,levels:9};
+const FRAC_DEF={mode:'pascal',rows:32,set:'odd',corners:3,jump:50,rule:'any',angle:25,shrink:70,levels:9,koch:2,carpet:2};
 /* Copy once from Orbit Lab. Returns a list of what was carried over, for the welcome note, or null. */
 function carryFromOrbit(){
   if(S.from&&S.from.orbit)return null;
@@ -392,6 +405,9 @@ function carryFromOrbit(){
 }
 const CARRIED=carryFromOrbit();
 function F(){if(!S.frac)S.frac=Object.assign({},FRAC_DEF);for(const k of Object.keys(FRAC_DEF))if(S.frac[k]==null)S.frac[k]=FRAC_DEF[k];return S.frac;}
+const NAT_DEF={mode:'seed',turn:137.5,golden:true,n:200,spec:'cone',dir:'a',counted:{}};
+function NAT(){if(!S.nature||typeof S.nature!=='object')S.nature=JSON.parse(JSON.stringify(NAT_DEF));for(const k of Object.keys(NAT_DEF))if(S.nature[k]==null)S.nature[k]=JSON.parse(JSON.stringify(NAT_DEF[k]));
+  if(!PL_DATA.specimens.some(x=>x.id===S.nature.spec))S.nature.spec=PL_DATA.specimens[0].id;return S.nature;}
 
 /* ---------- sound and helpers (from Orbit Lab) ---------- */
 /* ---------- sound (synthesized) ---------- */
@@ -429,16 +445,20 @@ const PICS={
   notebook:'<svg viewBox="0 0 160 120" aria-hidden="true"><rect x="34" y="14" width="92" height="96" fill="#F1ECDD" stroke="#1D2924" stroke-width="2"/><path d="M48 36 H112 M48 52 H112 M48 68 H96" stroke="#CBD3CC" stroke-width="2"/><path d="M58 96 C64 80 74 74 86 76" stroke="#2F5D4B" stroke-width="2.5" fill="none"/><rect x="34" y="14" width="10" height="96" fill="#A8704F"/></svg>',
   dad:'<svg viewBox="0 0 160 120" aria-hidden="true"><rect x="28" y="22" width="70" height="84" fill="#F6F7F3" stroke="#1D2924" stroke-width="2" transform="rotate(-6 63 64)"/><rect x="62" y="18" width="70" height="84" fill="#F6F7F3" stroke="#1D2924" stroke-width="2" transform="rotate(5 97 60)"/><path d="M80 74 L96 46 L112 74 Z" fill="#B7CFC2" stroke="#2F5D4B" stroke-width="2" transform="rotate(5 97 60)"/></svg>'
 };
+/* the Nature Patterns plate: 120 seeds turned by the golden angle, one spiral of 8 in copper */
+PICS.nature=(()=>{const P=Patterns.seeds(120,Patterns.GOLDEN_ANGLE);return '<svg viewBox="0 0 160 120" aria-hidden="true">'+P.map(([x,y],i)=>`<circle cx="${(80+x*4.6).toFixed(1)}" cy="${(60-y*4.6).toFixed(1)}" r="2.3" fill="${(i+1)%8===3&&i>8?'#A8704F':'#2F5D4B'}"/>`).join('')+'</svg>';})();
 const ZONES={
-  shapes:{name:'Shape Forge',station:1,blurb:'Name 2-D and 3-D shapes, then measure area and volume.',start:()=>startShapes(),
+  shapes:{name:'Shape Forge',station:1,blurb:'Name 2-D and 3-D shapes, measure area and volume, and count faces on the solid shelf.',start:()=>startShapes(),
     peek:['Shape names · rectangle area · counting cubes','Triangle and 4-sided shape types · L-shaped areas · box volume','3-D solids · triangles and parallelograms · joined boxes','Faces, edges and vertices · roofs and trapezoids · cylinders with π','Challenge: mixed names · circles with π · spheres and cones']},
   pi:{name:'Pi Vault',station:2,blurb:'Memorize the digits of π, three at a time, then recite from memory.',start:()=>startPi(),
     peek:PI_GOALS.map((g,i)=>`Recite goal: ${g} digits of π${i===4?' (challenge)':''}`)},
-  frac:{name:'Fractals',station:3,blurb:'Pascal\'s triangle, the chaos game and a fractal tree: simple rules, repeated, make the pattern.',start:()=>startFrac(),noDial:true,
-    peek:'Three parts. Every slider and button is open.'},
-  notebook:{name:'Field Notebook',station:4,blurb:'Your finds, one page each. Empty pages are finds still out there.',start:()=>startNotebook(),noDial:true,
+  frac:{name:'Fractals',station:3,blurb:'Pascal\'s triangle, the chaos game, a fractal tree, the Koch snowflake and the Sierpinski carpet: simple rules, repeated, make the pattern.',start:()=>startFrac(),noDial:true,
+    peek:'Five parts. Every slider and button is open.'},
+  nature:{name:'Nature Patterns',station:4,blurb:'How seeds pack in a flower head: turn the golden angle, then count the spirals on a pine cone and two sunflowers.',start:()=>startNature(),noDial:true,
+    peek:'Two parts. Every slider and button is open.'},
+  notebook:{name:'Field Notebook',station:5,blurb:'Your finds, one page each. Empty pages are finds still out there.',start:()=>startNotebook(),noDial:true,
     peek:'Finds you logged, and hints for the ones still out there.'},
-  dad:{name:'Show Dad',station:5,blurb:'Pictures and finds you saved to show Dad.',start:()=>startDad(),noDial:true,peek:'Cards wait here until you have shown him.'}
+  dad:{name:'Show Dad',station:6,blurb:'Pictures and finds you saved to show Dad.',start:()=>startDad(),noDial:true,peek:'Cards wait here until you have shown him.'}
 };
 let Z=null;
 function level(){return S.levels[Z]??0;}
@@ -447,7 +467,8 @@ function noteFor(id){
   if(id==='pi')return `${S.pi.groups*3} digits unlocked · best ${S.pi.best}`;
   if(id==='notebook'){const n=PL_DATA.finds.filter(f=>S.notebook[f.id]).length;return `${n} of ${PL_DATA.finds.length} finds`;}
   if(id==='dad')return `${S.dad.length} ${S.dad.length===1?'card':'cards'} waiting`;
-  return 'Pascal · chaos game · tree';
+  if(id==='nature'){const N=NAT(),n=PL_DATA.specimens.filter(x=>N.counted[x.id]&&N.counted[x.id].a&&N.counted[x.id].b).length;return `${n} of ${PL_DATA.specimens.length} specimens counted both ways`;}
+  return 'Pascal · chaos game · tree · snowflake · carpet';
 }
 function buildStations(){
   const box=$('#stations');box.textContent='';
@@ -788,7 +809,32 @@ function solidMesh(id,col){
   else if(id==='cylinder')addPrism(m,regPoly(36,1),2.2,col,'side');
   else if(id==='cone')addPyramid(m,regPoly(36,1.1),2.3,col,'side');
   else if(id==='sphere')addSphere(m,1.3,28,16,[col,darkHex(col,0.82)]);
+  else if(PLATONIC_PTS[id])addHull(m,PLATONIC_PTS[id](),col);
   return m;
+}
+/* the Platonic solids: corner points, centred on (0, 0, 0); the faces are found from the points (addHull) */
+const PHI=(1+Math.sqrt(5))/2;
+const PLATONIC_PTS={
+  tetra:()=>[[1,1,1],[1,-1,-1],[-1,1,-1],[-1,-1,1]],
+  octa:()=>[[1.5,0,0],[-1.5,0,0],[0,1.5,0],[0,-1.5,0],[0,0,1.5],[0,0,-1.5]],
+  icosa:()=>{const o=[];for(const a of [-1,1])for(const b of [-PHI,PHI])o.push([0,a,b],[a,b,0],[b,0,a]);return o;},
+  dodeca:()=>{const o=[],q=1/PHI;for(const a of [-1,1])for(const b of [-1,1]){for(const c of [-1,1])o.push([a,b,c]);o.push([0,a*q,b*PHI],[a*q,b*PHI,0],[a*PHI,0,b*q]);}return o;}
+};
+/* Faces of a convex solid from its corner points: every plane through three corners with all other corners on one side
+   is a face; its corners are put in order round the face. */
+function addHull(m,V,col){
+  const b=m.v.length;V.forEach(p=>m.v.push(p));const n=V.length,seen=new Set(),eps=1e-6;
+  const cross=(a,c)=>[a[1]*c[2]-a[2]*c[1],a[2]*c[0]-a[0]*c[2],a[0]*c[1]-a[1]*c[0]];
+  for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)for(let k=j+1;k<n;k++){
+    const nv=cross(v3sub(V[j],V[i]),v3sub(V[k],V[i]));if(Math.hypot(...nv)<eps)continue;
+    const d=v3dot(nv,V[i]);let pos=0,neg=0;const on=[];
+    for(let l=0;l<n;l++){const t=v3dot(nv,V[l])-d;if(Math.abs(t)<eps)on.push(l);else if(t>0)pos++;else neg++;}
+    if(pos&&neg)continue;const key=on.join(',');if(seen.has(key))continue;seen.add(key);
+    const c=on.reduce((s,l)=>[s[0]+V[l][0]/on.length,s[1]+V[l][1]/on.length,s[2]+V[l][2]/on.length],[0,0,0]);
+    const u=v3norm(v3sub(V[on[0]],c)),w=v3norm(cross(nv,u));
+    const ord=on.slice().sort((x,y)=>{const px=v3sub(V[x],c),py=v3sub(V[y],c);return Math.atan2(v3dot(px,w),v3dot(px,u))-Math.atan2(v3dot(py,w),v3dot(py,u));});
+    addFace(m,ord.map(l=>b+l),[0,0,0],{col});
+  }
 }
 
 /* =================== 2-D shape drawings =================== */
@@ -867,9 +913,11 @@ const AREA_PROMPT=PL_DATA.areaPrompt;
 
 /* =================== SHAPE FORGE (Kofi) =================== */
 let SHMODE='name';
+const SHAPE_MODES=[['name','Name it'],['area','Area'],['vol','Volume'],['shelf','Solid shelf']];
 function startShapes(){
+  if(SHMODE==='shelf'){startShelf();return;}
   const L=level();
-  runZone({modes:[['name','Name it'],['area','Area'],['vol','Volume']],mode:SHMODE,setMode:k=>SHMODE=k,
+  runZone({modes:SHAPE_MODES,mode:SHMODE,setMode:k=>SHMODE=k,
     round:SHMODE==='name'?8:SHMODE==='area'?6:5,title:'Forge work done!',
     make:()=>SHMODE==='name'?makeName(L):SHMODE==='area'?makeArea(L):makeVol(L),
     play:(P,w,p,d)=>SHMODE==='name'?(P.kind==='count'?shapeCount(P,w,p,d):shapeName(P,w,p,d)):SHMODE==='area'?areaPlay(P,w,p,d):volPlay(P,w,p,d),
@@ -955,6 +1003,63 @@ function volPlay(V,work,padWrap,done){
   say('hero',V.shape==='cubes'?'Spin it to count the layers.':'Measure twice, answer once.');
 }
 
+
+/* =================== Shape Forge: the solid shelf (round 2) =================== */
+const SHELF=['cube','rectprism','triprism','pentprism','hexprism','tripyramid','sqpyramid','tetra','octa','dodeca','icosa'];
+const PLATONIC=['tetra','cube','octa','dodeca','icosa'];
+function SOL(){if(!S.solids||typeof S.solids!=='object')S.solids={};if(!S.solids.counted)S.solids.counted={};if(!SHELF.includes(S.solids.pick))S.solids.pick='cube';return S.solids;}
+function startShelf(){
+  stopTimers();keyHandler=null;const st=$('#stage');st.textContent='';const so=SOL();
+  st.append(modeTabs(SHAPE_MODES,'shelf',k=>{SHMODE=k;stopTimers();startShapes();}));
+  const shelf=el('div',{class:'pl-gates',role:'group','aria-label':'Pick a solid'});
+  const work=el('div',{class:'panel work'}),padWrap=el('div',{}),table=el('div',{class:'panel pl-ctl'});
+  st.append(el('div',{class:'panel pl-ctl'},el('div',{class:'label'},'Pick a solid from the shelf. Platonic solids are marked ★.'),shelf),work,padWrap,table);
+  say('hero',H.shelf);
+  function paintShelf(){shelf.textContent='';SHELF.forEach(id=>shelf.append(el('button',{class:'chip',type:'button','aria-pressed':String(so.pick===id),
+    onclick:()=>{if(so.pick===id)return;SFX.tap();so.pick=id;save();paintShelf();count(id);}},(S3D[id].plat?'★ ':'')+S3D[id].name+(so.counted[id]?' ✓':''))));}
+  function paintTable(){
+    table.textContent='';const ids=SHELF.filter(id=>so.counted[id]);
+    table.append(el('h2',{},'Your count'));
+    if(!ids.length){table.append(el('p',{},'Count a solid and it goes in this table.'));return;}
+    table.append(el('table',{class:'pl-table'},el('thead',{},el('tr',{},['Solid','Faces','Vertices','Edges','F + V − E'].map(t=>el('th',{scope:'col'},t)))),
+      el('tbody',{},ids.map(id=>{const x=S3D[id];return el('tr',{},el('td',{},(x.plat?'★ ':'')+x.name),el('td',{},x.F),el('td',{},x.V),el('td',{},x.E),el('td',{class:'two'},x.F+x.V-x.E));}))));
+    const finds=el('div',{class:'row'});
+    if(ids.length>=5)finds.append(findButton('f-euler'));
+    if(PLATONIC.every(id=>so.counted[id]))finds.append(findButton('f-platonic'));
+    else table.append(el('p',{class:'label'},`Platonic solids counted: ${PLATONIC.filter(id=>so.counted[id]).length} of 5`));
+    table.append(finds);
+  }
+  function count(id){
+    work.textContent='';padWrap.textContent='';keyHandler=null;stopSpin();
+    const x=S3D[id],view=el('div',{class:'shape-view'}),cv=el('canvas',{role:'img','aria-label':`A ${x.name.toLowerCase()} you can spin`});
+    view.append(cv,el('div',{class:'spin-tip'},'Drag to spin it. Dashed lines are edges on the back.'));
+    const steps=[['F','faces','faces (flat sides)'],['V','vertices','vertices (corners)'],['E','edges','edges (where two faces meet)']];
+    const got={},line=el('div',{class:'eq','aria-live':'polite'}),prompt=el('div',{class:'prompt'}),ansRow=el('div',{class:'row'});
+    const paintLine=()=>{const v=k=>got[k]!=null?got[k]:'?';line.textContent=`${v('F')} + ${v('V')} − ${v('E')} = ${got.E!=null?got.F+got.V-got.E:'?'}`;};
+    work.append(el('h2',{},x.name),x.plat?el('p',{class:'pl-tag'},'★ '+H.platonic):null,view,prompt,ansRow,
+      el('div',{class:'row'},el('span',{class:'label'},'Faces + vertices − edges:'),line),
+      el('div',{class:'row'},dadButton(()=>({kind:'solid',title:`${x.name}: ${x.F} faces, ${x.V} vertices, ${x.E} edges`,img:canvasCard(cv),lines:[`${x.F} + ${x.V} − ${x.E} = ${x.F+x.V-x.E}`]}))));
+    paintLine();
+    let step=0;
+    const ask=()=>{
+      const [k,word,long]=steps[step];let tries=0;prompt.textContent=`How many ${long}?`;ansRow.textContent='';padWrap.textContent='';
+      const inp=numInput({max:3,onCheck:v=>{
+        if(sameNum(v,x[k])){SFX.ok();inp.box.classList.add('right');got[k]=x[k];paintLine();step++;
+          if(step<3){sayLine('cheer',`${x[k]} ${word}.`);later(ask,900);}else finished();}
+        else{tries++;SFX.no();anim(inp.box,'wiggle');inp.clear();
+          if(tries===1)say('enc',k==='E'?'Spin it slowly and count every line, the dashed ones too.':k==='F'?'Count the top and bottom, then the sides around.':'Count the corners on top, then the ones lower down.');
+          else{say('hint',`It has ${x[k]} ${word}.`);got[k]=x[k];paintLine();step++;if(step<3)later(ask,1400);else later(finished,1400);}}}});
+      ansRow.append(el('span',{class:'eq',style:'font-size:22px'},word[0].toUpperCase()+word.slice(1)+':'),inp.box);padWrap.append(inp.pad);
+    };
+    const finished=()=>{keyHandler=null;padWrap.textContent='';ansRow.textContent='';prompt.textContent=`${x.F} faces + ${x.V} vertices − ${x.E} edges = ${x.F+x.V-x.E}.`;
+      const isNew=!so.counted[id];if(isNew){so.counted[id]=today();award(1);save();}
+      sayLine('cheer',`${x.name}: ${x.F} + ${x.V} − ${x.E} = ${x.F+x.V-x.E}.${isNew?' (+1 tile)':''}`);paintShelf();paintTable();};
+    later(()=>spinner(cv,solidMesh(id,SOLID_COLS[SHELF.indexOf(id)%SOLID_COLS.length]),{ghost:true}),0);
+    ask();
+  }
+  paintShelf();paintTable();count(so.pick);
+}
+
 /* =================== Field Notebook: finds, logged like the Anomaly Log =================== */
 function find(id){return PL_DATA.finds.find(f=>f.id===id);}
 function logged(id){return !!S.notebook[id];}
@@ -997,7 +1102,7 @@ function dadSave(card){
 }
 function startDad(){
   const st=$('#stage');st.textContent='';keyHandler=null;say('hero',H.dad);
-  if(!S.dad.length){st.append(el('div',{class:'panel empty'},el('h2',{},'No cards yet'),el('p',{},'In Fractals or the Field Notebook, press "Show Dad: save this" to keep it here until you can show him.')));return;}
+  if(!S.dad.length){st.append(el('div',{class:'panel empty'},el('h2',{},'No cards yet'),el('p',{},'In Fractals, Nature Patterns, the solid shelf or the Field Notebook, press "Show Dad: save this" to keep it here until you can show him.')));return;}
   st.append(el('div',{class:'dad-list'},S.dad.map((c,i)=>el('div',{class:'panel dad'},
     el('div',{class:'dad-top'},el('b',{},c.why),el('span',{class:'label'},c.d)),el('h3',{},c.title),
     c.img?el('img',{src:c.img,alt:'',class:'dad-img'}):null,c.lines&&c.lines.length?el('ul',{},c.lines.map(t=>el('li',{},t))):null,
@@ -1011,16 +1116,19 @@ function unobserve(){OBS.forEach(o=>o.disconnect());OBS=[];}
 const LOOK={
   pascal:{lit:'#2F5D4B',dark:'#DFE7E1',litText:'#F6F7F3',darkText:'#55645D',font:'"Atkinson Hyperlegible",system-ui,sans-serif'},
   tree:{branch:'#8A4B2E',tip:'#2F5D4B'},
-  chaos:{dot:'#2F5D4B',corner:'#A8704F',guide:'#1D2924',ring:'#F6F7F3'}
+  chaos:{dot:'#2F5D4B',corner:'#A8704F',guide:'#1D2924',ring:'#F6F7F3'},
+  koch:{fill:'#C9DDD3',edge:'#2F5D4B',ring:'#A8704F'},
+  carpet:{fill:'#2F5D4B',hole:'#F6F7F3'},
+  seeds:{seed:'#2F5D4B'}
 };
 function canvasCard(cv){/* a small picture of the canvas for a Show Dad card */
   try{const t=document.createElement('canvas'),w=220,h=Math.round(220*cv.height/cv.width);t.width=w;t.height=h;const g=t.getContext('2d');g.fillStyle='#F6F7F3';g.fillRect(0,0,w,h);g.drawImage(cv,0,0,w,h);return t.toDataURL('image/jpeg',0.85);}catch(e){return null;}}
 function startFrac(){
   stopTimers();unobserve();keyHandler=null;const st=$('#stage');st.textContent='';const f=F();
-  const modes=el('div',{class:'mode-tabs',role:'group','aria-label':'Which fractal'},[['pascal',"Pascal's triangle"],['chaos','Chaos game'],['tree','Fractal tree']].map(([k,lab])=>
+  const modes=el('div',{class:'mode-tabs',role:'group','aria-label':'Which fractal'},[['pascal',"Pascal's triangle"],['chaos','Chaos game'],['tree','Fractal tree'],['koch','Koch snowflake'],['carpet','Sierpinski carpet']].map(([k,lab])=>
     el('button',{class:'chip',type:'button','aria-pressed':String(f.mode===k),onclick:()=>{if(f.mode===k)return;SFX.tap();f.mode=k;save();startFrac();}},lab)));
   const box=el('div',{class:'pl-body'});st.append(modes,box);
-  (f.mode==='pascal'?pascalView:f.mode==='tree'?treeView:chaosView)(box,f);
+  ({pascal:pascalView,tree:treeView,koch:kochView,carpet:carpetView}[f.mode]||chaosView)(box,f);
 }
 function pascalView(box,f){
   say('hero',H.pascal);
@@ -1111,13 +1219,183 @@ function chaosView(box,f){
   paintRules();requestAnimationFrame(reset);observe(cv.parentNode,redraw);
 }
 
+/* Koch snowflake and Sierpinski carpet (round 2): every number comes from the engine's exact rules (kochStats, carpetStats) */
+function levelButtons(f,key,max,draw,onTop){
+  return d=>el('button',{class:'btn alt pl-step',type:'button','aria-label':d>0?'Add a level':'Take away a level',
+    onclick:()=>{const v=Math.max(0,Math.min(max,f[key]+d));if(v===f[key])return;SFX.tap();f[key]=v;save();draw();if(v===max&&onTop)onTop();}},d>0?'+ level':'− level');
+}
+function kochSide(l){return l<=3?`${27/3**l} cm`:`1/${3**(l-3)} cm`;}
+function kochView(box,f){
+  say('hero',H.koch);
+  const cv=el('canvas',{class:'pl-canvas',role:'img','aria-label':'Koch snowflake'});
+  const lvOut=el('b',{class:'pl-out',style:'text-align:center'}),read=el('div',{class:'pl-read','aria-live':'polite'}),findBox=el('div',{class:'row'});
+  const lv=levelButtons(f,'koch',6,()=>draw(),()=>say('cheer','Level 6: 12,288 sides. The edge gets longer every level, forever, but the snowflake stays inside the dashed circle.'));
+  box.append(el('div',{class:'panel pl-ctl'},el('div',{class:'row'},lv(-1),lvOut,lv(1)),read,findBox),
+    el('div',{class:'panel pl-picture'},cv),
+    el('div',{class:'row'},dadButton(()=>({kind:'fractal',title:`Koch snowflake, level ${f.koch}: ${withCommas(3*4**f.koch)} sides`,img:canvasCard(cv),lines:[]}))));
+  function draw(){
+    const W=Math.min(cv.parentNode.clientWidth-26,640);if(W<=0)return;
+    Patterns.drawKoch(cv,{level:f.koch,width:W,colors:LOOK.koch});
+    const K=Patterns.kochStats(f.koch,27);lvOut.textContent=`Level ${f.koch}`;
+    read.textContent='';read.append(
+      el('div',{},el('span',{class:'label'},'Sides: '),withCommas(K.sides)),
+      el('div',{},el('span',{class:'label'},'Each side: '),kochSide(f.koch)),
+      el('div',{},el('span',{class:'label'},'Whole edge: '),`${fmtNum(K.perimeter)} cm`),
+      el('div',{},el('span',{class:'label'},'Area: '),`${K.area.toFixed(3)} times the first triangle`),
+      el('div',{},f.koch?'Each level: every side becomes 4 sides, each a third as long, so the edge gets 4/3 as long.':'The first triangle: 3 sides of 27 cm. Add a level.'));
+    findBox.textContent='';if(f.koch>=4)findBox.append(findButton('f-koch-edge'));
+  }
+  observe(cv.parentNode,draw);requestAnimationFrame(draw);
+}
+function carpetView(box,f){
+  say('hero',H.carpet);
+  const cv=el('canvas',{class:'pl-canvas',role:'img','aria-label':'Sierpinski carpet'});
+  const lvOut=el('b',{class:'pl-out',style:'text-align:center'}),read=el('div',{class:'pl-read','aria-live':'polite'}),findBox=el('div',{class:'row'});
+  const lv=levelButtons(f,'carpet',5,()=>draw(),()=>say('cheer','Level 5: 4,681 holes, and still more than half of the square is left.'));
+  box.append(el('div',{class:'panel pl-ctl'},el('div',{class:'row'},lv(-1),lvOut,lv(1)),read,findBox),
+    el('div',{class:'panel pl-picture'},cv),
+    el('div',{class:'row'},dadButton(()=>({kind:'fractal',title:`Sierpinski carpet, level ${f.carpet}: ${withCommas(Patterns.carpetStats(f.carpet).holes)} holes`,img:canvasCard(cv),lines:[]}))));
+  function draw(){
+    const W=Math.min(cv.parentNode.clientWidth-26,640);if(W<=0)return;
+    Patterns.drawCarpet(cv,{level:f.carpet,width:W,colors:LOOK.carpet});
+    const K=Patterns.carpetStats(f.carpet);lvOut.textContent=`Level ${f.carpet}`;
+    read.textContent='';read.append(
+      el('div',{},el('span',{class:'label'},'Squares left: '),withCommas(K.squares)),
+      el('div',{},el('span',{class:'label'},'Holes: '),withCommas(K.holes)),
+      el('div',{},el('span',{class:'label'},'Part of the square left: '),`${Math.round(K.left*100)}%`),
+      el('div',{},f.carpet?'Each level: every square left is cut into 9 and the middle one comes out, so 8 are left.':'One whole square. Add a level.'));
+    findBox.textContent='';if(f.carpet>=3)findBox.append(findButton('f-carpet-holes'));
+  }
+  observe(cv.parentNode,draw);requestAnimationFrame(draw);
+}
+
+/* =================== Nature Patterns (round 2): seeds by the shared pattern engine =================== */
+function startNature(){
+  stopTimers();unobserve();keyHandler=null;const st=$('#stage');st.textContent='';const nat=NAT();
+  const modes=el('div',{class:'mode-tabs',role:'group','aria-label':'Which part'},[['seed','Seed spiral'],['count','Count the spirals']].map(([k,lab])=>
+    el('button',{class:'chip',type:'button','aria-pressed':String(nat.mode===k),onclick:()=>{if(nat.mode===k)return;SFX.tap();nat.mode=k;save();startNature();}},lab)));
+  const box=el('div',{class:'pl-body'});st.append(modes,box);
+  (nat.mode==='count'?spiralView:seedView)(box,nat);
+}
+function natTurn(nat){return nat.golden?Patterns.GOLDEN_ANGLE:nat.turn;}
+function degText(t){return Math.abs(t-Patterns.GOLDEN_ANGLE)<1e-9?'137.5':String(Math.round(t*10)/10);}
+function ordinal(n){return n+(n%100>=11&&n%100<=13?'th':({1:'st',2:'nd',3:'rd'}[n%10]||'th'));}
+const TURN_PRESETS=[[120,'1/3 turn (120°)'],[144,'2/5 turn (144°)'],[135,'3/8 turn (135°)'],['golden','Golden angle (137.5°)']];
+function seedView(box,nat){
+  say('hero',H.seeds);
+  const cv=el('canvas',{class:'pl-canvas',role:'img','aria-label':'Seeds in a flower head'});
+  const turnS=el('input',{type:'range',min:'100',max:'160',step:'0.1',value:String(natTurn(nat)),class:'pl-range','aria-label':'Turn between seeds, in degrees'});
+  const nS=el('input',{type:'range',min:'1',max:'600',step:'1',value:String(nat.n),class:'pl-range','aria-label':'How many seeds'});
+  const turnOut=el('b',{class:'pl-out'}),nOut=el('b',{class:'pl-out'}),presets=el('div',{class:'pl-gates',role:'group','aria-label':'Try a turn'});
+  const read=el('div',{class:'pl-read','aria-live':'polite'}),findBox=el('div',{class:'row'});
+  const setTurn=(v,golden)=>{nat.golden=!!golden;nat.turn=golden?137.5:Math.max(100,Math.min(160,Math.round(v*10)/10));turnS.value=String(natTurn(nat));save();paintPresets();draw();};
+  const fine=d=>el('button',{class:'btn alt pl-step',type:'button','aria-label':d>0?'Turn a tenth of a degree more':'Turn a tenth of a degree less',onclick:()=>{SFX.tap();setTurn(natTurn(nat)+d/10);}},d>0?'+ 0.1°':'− 0.1°');
+  const addSeed=el('button',{class:'btn alt pl-step',type:'button',onclick:()=>{if(nat.n>=600)return;SFX.tap();nat.n++;nS.value=String(nat.n);save();draw();}},'+ 1 seed');
+  box.append(el('div',{class:'panel pl-ctl'},
+      el('label',{class:'pl-slide'},el('span',{class:'label'},'Turn between seeds'),turnS,turnOut),el('div',{class:'row'},fine(-1),fine(1)),
+      el('div',{class:'label'},'Try a turn'),presets,
+      el('label',{class:'pl-slide'},el('span',{class:'label'},'Seeds'),nS,nOut),el('div',{class:'row'},addSeed),read,findBox),
+    el('div',{class:'panel pl-picture'},cv),
+    el('div',{class:'row'},dadButton(()=>({kind:'nature',title:`Seed spiral: ${nat.n} seeds, each turned ${degText(natTurn(nat))}°`,img:canvasCard(cv),lines:[]}))));
+  function paintPresets(){presets.textContent='';TURN_PRESETS.forEach(([v,lab])=>{const on=v==='golden'?nat.golden:!nat.golden&&nat.turn===v;
+    presets.append(el('button',{class:'chip',type:'button','aria-pressed':String(on),onclick:()=>{if(on)return;SFX.tap();v==='golden'?setTurn(0,true):setTurn(v);}},lab));});}
+  function draw(){
+    const W=Math.min(cv.parentNode.clientWidth-26,640);if(W<=0)return;const t=natTurn(nat);
+    Patterns.drawSeeds(cv,{n:nat.n,turn:t,width:W,colors:LOOK.seeds,color:k=>k===nat.n?'#A8704F':null});
+    turnOut.textContent=`${degText(t)}°`;nOut.textContent=`${nat.n} ${nat.n===1?'seed':'seeds'}`;
+    const tf=nat.golden?null:Patterns.turnFraction(t,12);
+    const msg=nat.golden?'The golden angle. It never lines up into rows, so the seeds spread out with no gaps.'
+      :tf?`That is exactly ${tf.p}/${tf.q} of a turn, so every ${ordinal(tf.q)} seed lands on the same line: ${tf.q} straight arms with gaps between.`
+      :'Not a simple fraction of a turn, so the arms bend into spirals.';
+    read.textContent='';read.append(el('div',{},el('span',{class:'label'},'Each new seed turns '),`${degText(t)}° from the one before: ${(t/360).toFixed(3)} of a full turn.`),
+      el('div',{},msg),el('div',{class:'label'},'The newest seed is copper.'));
+    findBox.textContent='';
+    if(nat.golden&&nat.n>=300)findBox.append(findButton('f-golden'));
+    if(tf&&tf.q>=3&&tf.q<=8&&nat.n>=100)findBox.append(findButton('f-spokes'));
+  }
+  turnS.addEventListener('input',()=>{nat.golden=false;nat.turn=+turnS.value;save();paintPresets();draw();});
+  nS.addEventListener('input',()=>{nat.n=+nS.value;save();draw();});
+  paintPresets();observe(cv.parentNode,draw);requestAnimationFrame(draw);
+}
+/* Count the spirals: the counting band and the spirals' order round the rim, worked out once per specimen */
+const BANDS={};
+function bandFor(sp){
+  if(BANDS[sp.id])return BANDS[sp.id];
+  const B=Patterns.spiralBand(sp.n,Patterns.GOLDEN_ANGLE,sp.a,sp.b),P=Patterns.seeds(sp.n,Patterns.GOLDEN_ANGLE),order={};
+  for(const m of [sp.a,sp.b]){/* each spiral's outermost seed, sorted by angle: neighbours round the rim get different shades */
+    const out=[];for(let r=0;r<m;r++){let k=sp.n;while(k%m!==r)k--;out.push([r,Math.atan2(P[k-1][1],P[k-1][0])]);}
+    out.sort((x,y)=>x[1]-y[1]);order[m]={};out.forEach(([r],i)=>order[m][r]=i);}
+  return BANDS[sp.id]={start:B.start,cw:B.cw,order};
+}
+const SPEC_LOOK={
+  cone:{fill:0.47,size:0.6,ground:null,inner:'#8A6A4E',plain:'#D9C6AC',dark:'#2F5D4B',light:'#7FA898',start:'#A8704F',tick:'#1D2924'},
+  sun:{fill:0.34,size:0.44,disc:'#3B3226',petal:'#E3C3A8',petalEdge:'#A8704F',inner:'#6E5B47',plain:'#8C7660',dark:'#BFE0CF',light:'#6FB59A',start:'#E3A577',tick:'#F6F7F3'}
+};
+function spiralView(box,nat){
+  const sp=PL_DATA.specimens.find(x=>x.id===nat.spec)||PL_DATA.specimens[0];
+  const B=bandFor(sp),m=nat.dir==='b'?sp.b:sp.a,LK=SPEC_LOOK[sp.look],done=(nat.counted[sp.id]=nat.counted[sp.id]||{});
+  const dirWord=x=>B.cw[x]?'clockwise':'counterclockwise';
+  say('hero',`${sp.note} ${H.spirals}`);
+  const specs=el('div',{class:'pl-gates',role:'group','aria-label':'Which specimen'},PL_DATA.specimens.map(x=>el('button',{class:'chip',type:'button','aria-pressed':String(x.id===sp.id),
+    onclick:()=>{if(x.id===sp.id)return;SFX.tap();nat.spec=x.id;save();startNature();}},x.name)));
+  const dirKeys=['a','b'].sort((x,y)=>(B.cw[sp[y]]?1:0)-(B.cw[sp[x]]?1:0));
+  const dirs=el('div',{class:'pl-gates',role:'group','aria-label':'Which way'},dirKeys.map(k=>el('button',{class:'chip',type:'button','aria-pressed':String(nat.dir===k),
+    onclick:()=>{if(nat.dir===k)return;SFX.tap();nat.dir=k;save();startNature();}},`${dirWord(sp[k])[0].toUpperCase()+dirWord(sp[k]).slice(1)} spirals${done[k]?' ✓':''}`)));
+  const cv=el('canvas',{class:'pl-canvas',role:'img','aria-label':`${sp.name}, with its ${dirWord(m)} spirals lit`});
+  const ticked=new Set(),read=el('div',{class:'pl-read','aria-live':'polite'}),fib=el('div',{}),findBox=el('div',{class:'row'}),padWrap=el('div',{}),ansRow=el('div',{class:'pl-count'});
+  let geo=null,tries=0;
+  box.append(el('div',{class:'panel pl-ctl'},el('div',{class:'label'},'Specimen'),specs,el('div',{class:'label'},'Which way'),dirs,read,
+      el('div',{class:'row'},el('button',{class:'btn alt',type:'button',onclick:()=>{SFX.tap();ticked.clear();draw();}},'Clear the ticks'))),
+    el('div',{class:'panel pl-picture'},cv),el('div',{class:'panel pl-ctl'},ansRow,fib,findBox),padWrap,
+    el('div',{class:'row'},dadButton(()=>({kind:'nature',title:done.a&&done.b?`${sp.name}: ${sp.a} spirals one way, ${sp.b} the other`:`${sp.name}: the ${dirWord(m)} spirals`,img:canvasCard(cv),lines:[]}))));
+  const colorOf=k=>{if(k<B.start)return LK.inner;const r=k%m,i=B.order[m][r];if(ticked.has(r))return LK.tick;return i===0?LK.start:i%2?LK.light:LK.dark;};
+  function draw(){
+    const W=Math.min(cv.parentNode.clientWidth-26,640);if(W<=0)return;
+    geo=Patterns.drawSeeds(cv,{n:sp.n,turn:Patterns.GOLDEN_ANGLE,width:W,fill:LK.fill,size:LK.size,color:colorOf,before:(g,pts)=>{
+      if(sp.look==='sun'){const c=W/2,R0=W*LK.fill;g.fillStyle=LK.petal;g.strokeStyle=LK.petalEdge;g.lineWidth=1.5;
+        for(let i=0;i<34;i++){const a=i*2*Math.PI/34;g.save();g.translate(c+Math.cos(a)*R0*1.2,c+Math.sin(a)*R0*1.2);g.rotate(a);g.beginPath();g.ellipse(0,0,R0*0.24,R0*0.08,0,0,2*Math.PI);g.fill();g.stroke();g.restore();}
+        g.fillStyle=LK.disc;g.beginPath();g.arc(c,c,R0*1.04,0,2*Math.PI);g.fill();}
+      /* a thin line joins each lit spiral's seeds, outward */
+      g.lineWidth=Math.max(1.5,W/320);g.lineCap='round';
+      for(let r=0;r<m;r++){const ks=[];for(let k=B.start;k<=sp.n;k++)if(k%m===r)ks.push(k);if(ks.length<2)continue;
+        g.strokeStyle=colorOf(ks[0]);g.beginPath();ks.forEach((k,j)=>j?g.lineTo(pts[k-1][0],pts[k-1][1]):g.moveTo(pts[k-1][0],pts[k-1][1]));g.stroke();}
+    }});
+    read.textContent='';read.append(el('div',{},`The ${dirWord(m)} spirals are lit, one shade then the other. Start at the copper one and count round.`),
+      el('div',{class:'label'},`Tap a spiral to tick it off as you count${ticked.size?` (${ticked.size} ticked)`:''}. Tap it again to untick it.`));
+  }
+  function paintFib(){fib.textContent='';findBox.textContent='';if(!done.a&&!done.b)return;
+    fib.append(el('div',{class:'label'},'Fibonacci numbers: each is the two before it added.'),
+      el('div',{class:'pl-fib'},PL_DATA.fibonacci.map(v=>el('span',{class:(done.a&&v===sp.a)||(done.b&&v===sp.b)?'on':''},String(v)))));
+    if(done.a&&done.b)findBox.append(findButton('f-fib-spirals'));}
+  function ask(){
+    ansRow.textContent='';padWrap.textContent='';keyHandler=null;
+    if(done[nat.dir]){ansRow.append(el('span',{class:'eq',style:'font-size:22px'},`${m} ${dirWord(m)} spirals. Counted.`));return;}
+    const inp=numInput({max:3,onCheck:v=>{
+      if(sameNum(v,m)){SFX.ok();inp.box.classList.add('right');keyHandler=null;done[nat.dir]=today();award(1);save();
+        const other=nat.dir==='a'?'b':'a';
+        sayLine('cheer',done[other]?`${m}. So this ${sp.name.toLowerCase()} has ${sp.a} spirals one way and ${sp.b} the other: next-door Fibonacci numbers. (+1 tile)`:`Yes, ${m} ${dirWord(m)} spirals. Now count the ones going the other way. (+1 tile)`);
+        later(()=>{paintFib();ask();
+          const db=dirs.querySelectorAll('.chip');db.forEach((c,i)=>{if(done[dirKeys[i]]&&!c.textContent.endsWith('✓'))c.textContent+=' ✓';});},900);}
+      else{tries++;SFX.no();anim(inp.box,'wiggle');inp.clear();
+        say(tries>=3?'hint':'enc',tries===1?'Not yet. Start at the copper spiral and tap each one as you count it, all the way round.'
+          :tries===2?(+v<m?'You missed some. Count again and tick each one.':'That is too many. A spiral counted twice? Clear the ticks and go again.')
+          :`There are ${m}. Tap them all and you will see.`);}}});
+    ansRow.append(el('span',{class:'eq',style:'font-size:22px'},'Spirals:'),inp.box);padWrap.append(inp.pad);
+  }
+  cv.addEventListener('click',e=>{if(!geo)return;const b=cv.getBoundingClientRect(),k=Patterns.seedAt(geo,(e.clientX-b.left)*geo.W/b.width,(e.clientY-b.top)*geo.W/b.height,B.start);if(!k)return;
+    const r=k%m;SFX.tap();if(ticked.has(r))ticked.delete(r);else ticked.add(r);draw();});
+  observe(cv.parentNode,draw);requestAnimationFrame(draw);paintFib();ask();
+}
+
 /* =================== grown-ups =================== */
 const RESETS=[
   {id:'tiles',label:'Tiles and station counts',on:true,note:()=>`${S.tiles} tiles earned`,run(){S.tiles=0;S.done={};}},
   {id:'pi',label:'Pi Vault',on:true,note:()=>`${S.pi.groups*3} digits unlocked · best recite ${S.pi.best}`,run(){S.pi={groups:1,best:0};}},
   {id:'notebook',label:'Field Notebook',on:false,note:()=>`${Object.keys(S.notebook).length} of ${PL_DATA.finds.length} finds logged`,run(){S.notebook={};}},
   {id:'dad',label:'Show Dad cards',on:false,note:()=>`${S.dad.length} ${S.dad.length===1?'card':'cards'}`,run(){S.dad=[];}},
-  {id:'frac',label:'Fractals settings',on:false,note:()=>'back to 32 rows, 3 corners, a 25° tree',run(){S.frac=null;}},
+  {id:'frac',label:'Fractals settings',on:false,note:()=>'back to 32 rows, 3 corners, a 25° tree, level 2 snowflake and carpet',run(){S.frac=null;}},
+  {id:'nature',label:'Nature Patterns',on:false,note:()=>{const N=NAT();return `settings and ${Object.values(N.counted).reduce((a,c)=>a+(c.a?1:0)+(c.b?1:0),0)} spiral counts`;},run(){S.nature=null;}},
+  {id:'solids',label:'Solid shelf',on:false,note:()=>`${Object.keys(SOL().counted).length} of ${SHELF.length} solids counted`,run(){S.solids=null;}},
   {id:'levels',label:'Level picks',on:false,note:()=>{const set=Object.entries(S.levels).filter(([,v])=>v>0);return set.length?`${set.length} station${set.length===1?'':'s'} above level 4 · resets to 4`:'every station is on level 4';},run(){S.levels={};}},
 ];
 function openGrownUps(){
@@ -1158,11 +1436,11 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#overlay').hidd
 /* ---------- boot ---------- */
 sound();showHome();
 if(CARRIED){const c=$('#carried');c.hidden=false;c.textContent='';c.append(el('b',{},'Moved in from Orbit Lab: '),CARRIED.join(' · ')+'.');}
-window.__pl={S:()=>S,makeName,makeArea,makeVol,S2D,S3D,PI_DIGITS,PI_GOALS,carryFromOrbit};
+window.__pl={S:()=>S,makeName,makeArea,makeVol,S2D,S3D,PI_DIGITS,PI_GOALS,carryFromOrbit,solidMesh,prepMesh,SHELF,PLATONIC,bandFor,kochSide};
 </script>
 <!-- app-version: start -->
 <!-- Kept in step with BATON.md. To change it, change BATON.md and run tools/sync_versions.py. -->
-<script>window.APP_VERSION={"app": "Pattern Lab", "code": "WGT-146", "version": "v1", "date": "2026-12-20"};</script>
+<script>window.APP_VERSION={"app": "Pattern Lab", "code": "WGT-146", "version": "v2", "date": "2026-12-20"};</script>
 <!-- app-version: end -->
 </body>
 </html>

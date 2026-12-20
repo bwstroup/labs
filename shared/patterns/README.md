@@ -15,6 +15,15 @@ Used by: Pattern Lab (Felix). Planned: Everett's pattern makers.
 | `drawChaos(canvas, game, {width, colors})` | `colors`: dot, corner, guide, ring, ground | |
 | `treeSegs(levels, angle, shrink)` | levels, angle in degrees, shrink 0 to 1 | the branches |
 | `drawTree(canvas, {levels, angle, shrink, width, height, colors, thick})` | `colors`: branch, tip, ground | branches and tips |
+| `kochPoints(level)`, `kochStats(level, side)` | level 0 is a triangle with sides 1 | the snowflake's edge points; sides, side length, whole edge, area as a multiple of the triangle |
+| `drawKoch(canvas, {level, width, colors})` | `colors`: fill, edge, ring, ground | the snowflake inside a dashed circle round the first triangle |
+| `carpetHoles(level)`, `carpetStats(level)` | | the holes in a unit square; squares left, holes, part left |
+| `drawCarpet(canvas, {level, width, colors})` | `colors`: fill, hole, ground | |
+| `GOLDEN_ANGLE`, `seeds(n, turn)`, `turnFraction(turn, maxQ)` | turn in degrees | seed positions (Vogel's model, y up); the fraction of a turn if it is a simple one |
+| `spiralBand(n, turn, a, b)` | the two spiral families | the first seed of the band where both families are seen, and which way each turns |
+| `drawSeeds(canvas, {n, turn, width, colors, color(k), size, fill, before(g, pts)})`, `seedAt(geo, x, y, from)` | `colors`: seed, ground | seed positions on the canvas; which seed a tap hits |
 
-Checked by `pattern-lab/tests/check.js` (every number in Pascal's triangle, the Sierpinski rule, the chaos game, the tree).
+Version 2 (2026-12-20) added the Koch snowflake, the Sierpinski carpet and seed spirals.
+
+Checked by `pattern-lab/tests/check.js` (every number in Pascal's triangle, the Sierpinski rule, the chaos game, the tree, the snowflake, the carpet and the seed spirals).
 When you change this file, run that check and the device test of every app that uses it.

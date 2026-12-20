@@ -172,6 +172,28 @@ async function run(browser, base, size) {
   const got = await page.textContent('.nt-count'); if (got !== '8 of 8 found') fail(W, 'Log count after a full run should be 8 of 8, got ' + got + ': ' + await page.evaluate(() => Object.keys(JSON.parse(localStorage.getItem('orbitlab.v1')).nt.log).sort().join()));
   await page.click('.nt-tabs button:has-text("Show Dad")'); await audit(page, W + ' / Show Dad'); await shot(page, size, '11-dad');
   if ((await page.$$('.nt-dad')).length !== 1) fail(W, 'Show Dad should list the one saved card');
+  /* Number Facts: tap a number on the Light Board, then the Number Facts tab */
+  await page.click('.nt-tabs button:has-text("Light Board")'); await page.waitForSelector('.nt-cell');
+  if (!(await page.$('.nf-tap'))) fail(W, 'Light Board should show the tap-a-number hint');
+  await page.click('.nt-cell[data-n="28"]'); await page.waitForSelector('.nf-card h2');
+  { const t = await page.textContent('.nf-card'); if (!/28/.test(await page.textContent('.nf-card h2')) || !/perfect/.test(t) || !/2 × 2 × 7/.test(t)) fail(W, 'tapping 28 should show its card (perfect, 2 × 2 × 7): ' + t.slice(0, 120)); }
+  if (!(await page.$('.nt-cell.nf-sel[data-n="28"]'))) fail(W, 'the tapped number should stay marked');
+  await audit(page, W + ' / Light Board card'); await shot(page, size, '8d-lightcard');
+  await page.click('.nt-tabs button:has-text("Number Facts")'); await page.waitForSelector('.nf-card h2');
+  if ((await page.textContent('.nf-card h2')).trim() !== '28') fail(W, 'Number Facts should open on the number tapped last (28)');
+  await audit(page, W + ' / Number Facts'); await shot(page, size, '13-facts');
+  await page.click('button[aria-label="The number after"]'); await page.waitForTimeout(150);
+  if ((await page.textContent('.nf-card h2')).trim() !== '29') fail(W, 'the after button should go to 29');
+  await page.click('button:has-text("Next fun fact")'); await page.waitForTimeout(150);
+  { const n = (await page.textContent('.nf-card h2')).trim(); if (!(await page.$('.nf-fun'))) fail(W, 'Next fun fact should land on a number with a fun fact, got ' + n); }
+  await page.fill('.nt-aim .nt-num', '1729'); await page.click('.nt-aim .chip:text-is("Go")'); await page.waitForTimeout(150);
+  { const t = await page.textContent('.nf-card'); if (!/1,729/.test(t) || !/cubes/.test(t)) fail(W, 'looking up 1729 should show the taxicab fact: ' + t.slice(0, 160)); }
+  await page.fill('.nt-aim .nt-num', 'abc'); await page.click('.nt-aim .chip:text-is("Go")'); await page.waitForTimeout(150);
+  if ((await page.textContent('.nf-card h2')).trim() !== '1,729') fail(W, 'letters in the look-up box should be turned away, not shown');
+  { const seen = await page.textContent('.nt-ctl > .label'); if (!/^Fun facts seen: [3-9] of \d+$/.test(seen.trim())) fail(W, 'seen count: ' + seen); }
+  await page.click('.nf-card button:has-text("Show Dad: save this")'); await page.click('#overlay .chip:has-text("I have a question")'); await audit(page, W + ' / fact Show Dad dialog'); await overlayBtn(page, 'Save card');
+  await page.click('.nt-tabs button:has-text("Show Dad")');
+  if ((await page.$$('.nt-dad')).length !== 2) fail(W, 'Show Dad should now list two saved cards');
   await page.click('#homeBtn'); await page.waitForSelector('#v-home:not([hidden])');
   const badge = await page.textContent('.planet:has-text("Number Telescope") .lvl'); if (badge !== 'Primes cleared') fail(W, 'map badge: ' + badge);
   /* old fractal Show Dad cards: a pointer until Pattern Lab copies them, then they leave */

@@ -14,7 +14,7 @@ The Systems Binder (SOP-012) holds the full register, including apps that are no
 | WGT-105 | Vehicle Lot forward page | `vehicle-lot` | Everett | MA, LK | v2 · 2026-12-12 | Merged into WGT-103 |
 | WGT-107 | Wellness Lab | `wellness-lab` | Everett | PE, LS | v6 · 2026-12-20 | Active |
 | WGT-108 | Relationships Lab | `relationships-lab` | Everett, Felix | PE | v4 · 2026-12-10 | Active |
-| WGT-109 | Orbit Lab | `orbit-lab` | Felix | MA, ES | v18 · 2026-12-20 | Active |
+| WGT-109 | Orbit Lab | `orbit-lab` | Felix | MA, ES | v19 · 2026-12-20 | Active |
 | WGT-110 | Data Lab | `data-lab` | Felix | MA | v2 · 2026-12-17 | Active |
 | WGT-111 | Time Lab | `time-lab` | Felix | MA, LK, ES | v1 · 2026-11-24 | Active |
 | WGT-112 | Money Lab | `money-lab` | Felix | LK, MA | v2 · 2026-12-13 | Active |
@@ -35,7 +35,7 @@ The Systems Binder (SOP-012) holds the full register, including apps that are no
 | WGT-129 | Code Lab | `code-lab` | Bryan | CS | v6 · 2026-12-10 | Active |
 | WGT-135 | Sound Atlas | `sound-atlas` | Bryan | WL | v5 · 2026-12-09 | Active |
 | WGT-145 | Life Lab | `life-lab` | Bryan | LS | v2 · 2026-12-20 | Active |
-| WGT-146 | Pattern Lab | `pattern-lab` | Felix | MA | v1 · 2026-12-20 | Active |
+| WGT-146 | Pattern Lab | `pattern-lab` | Felix | MA | v2 · 2026-12-20 | Active |
 
 ## Concept library
 

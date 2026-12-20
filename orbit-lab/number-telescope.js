@@ -53,9 +53,9 @@ function ntClaim(id,btn){const s=NTS(),a=ntAnom(id);if(!a)return;
 function ntLogged(id){return !!NTS().log[id];}
 
 /* ---------- the zone ---------- */
-const NT_TABS=[['cadet','Cadet'],['pilot','Pilot'],['cmd','Commander'],['light','Light Board'],['spiral','Spiral'],['log','Anomaly Log'],['dad','Show Dad']];
+const NT_TABS=[['cadet','Cadet'],['pilot','Pilot'],['cmd','Commander'],['light','Light Board'],['spiral','Spiral'],['facts','Number Facts'],['log','Anomaly Log'],['dad','Show Dad']];
 /* tabs in three groups (2026-12-20). Fractals moved to Pattern Lab: a small card stands in the Explore group. */
-const NT_GROUPS=[['Hunt',['cadet','pilot','cmd']],['Explore',['light','spiral'],true],['Collect',['log','dad']]];
+const NT_GROUPS=[['Hunt',['cadet','pilot','cmd']],['Explore',['light','spiral','facts'],true],['Collect',['log','dad']]];
 function startNT(){
   keyHandler=null;stopTimers();ntUnobserve();const st=$('#stage');st.textContent='';const s=NTS();
   $('#dial').hidden=true;$('#peek').textContent='';$('#peek').append(el('b',{},'Rank: '+ntRank()+'. '),'Every section is open: start anywhere. The level dial is not used here.');
@@ -73,7 +73,7 @@ function startNT(){
   const k=s.tab;
   if(!ntUnlocked(k)){const P=NT_DATA.pix;say('hint',k==='pilot'?P.lockedPilot:k==='cmd'?P.lockedCmd:P.lockedSpiral);
     box.append(el('div',{class:'panel nt-lockpanel'},el('h2',{},NT_TABS.find(t=>t[0]===k)[1]+' is locked'),el('p',{},k==='pilot'?P.lockedPilot:k==='cmd'?`${P.lockedCmd} Cleared so far: ${s.pilot.clears.length} of 3.`:P.lockedSpiral)));return;}
-  ({cadet:ntCadet,pilot:ntPilot,cmd:ntCmd,light:ntLight,spiral:ntSpiralView,log:ntLogView,dad:ntDadView})[k](box);
+  ({cadet:ntCadet,pilot:ntPilot,cmd:ntCmd,light:ntLight,spiral:ntSpiralView,facts:ntFacts,log:ntLogView,dad:ntDadView})[k](box);
 }
 function ntDone({title,lines,stars,next,nextLabel}){
   const before=rankOf(S.stars);award(stars);SFX.win();S.done=S.done||{};S.done.nt=(S.done.nt||0)+1;save();
@@ -500,12 +500,15 @@ function ntLight(box){
   const aim2=el('div',{class:'row nt-aim'},el('span',{class:'label'},'Aim at'),jump,el('button',{class:'chip',type:'button',onclick:doJump},'Go'),
     el('button',{class:'chip',type:'button',onclick:()=>go(ri(0,NT_KMAX))},'Random hundred'),el('button',{class:'chip',type:'button',disabled:L.k===0,onclick:()=>go(0)},'Back to 1 – 100'));
   const btns=el('div',{class:'nt-gates',role:'group','aria-label':'Light-up buttons'});
-  const {board,cells}=ntBoard({nums,cols:10,tail,start:w.a});
+  const cardBox=el('div',{},el('div',{class:'panel nf-card nf-tap'},el('p',{class:'label'},NF_DATA.tapHint)));let sel=null;
+  const {board,cells}=ntBoard({nums,cols:10,tail,start:w.a,tap:(n,c)=>{SFX.tap();if(sel)sel.classList.remove('nf-sel');sel=c;c.classList.add('nf-sel');NTS().facts.n=n;save();
+    cardBox.textContent='';cardBox.append(nfCard(n));requestAnimationFrame(()=>cardBox.scrollIntoView({block:'nearest',behavior:'smooth'}));}});
   cells.forEach(c=>c.classList.add('dark'));
   const read=el('div',{class:'nt-read','aria-live':'polite'});
   let lit=[],prevAnom=new Set();
   box.append(el('div',{class:'panel nt-ctl'},aim,aim2,el('div',{class:'label'},'Light up the numbers that are… (more buttons: a number must fit all of them)'),btns),
     el('div',{class:'panel nt-boardpanel'},tail?el('div',{class:'label nt-note'},tail>0?`Each square shows the last ${tail} digits.`:'Squares show the numbers without commas.'):'',board),
+    cardBox,
     el('div',{class:'panel nt-askpanel'},read,el('div',{class:'row'},
       el('button',{class:'btn alt',type:'button',disabled:!L.on.length,onclick:()=>{SFX.tap();L.on=[];save();startNT();}},'All dark again'),
       ntDadButton(()=>({kind:'board',title:`Light Board ${withCommas(w.a)} – ${withCommas(w.b)}: ${L.on.map(id=>NT_LIGHTS.find(f=>f.id===id).label(L)).join(' AND ')||'nothing on'}`,a:w.a,b:w.b,cols:10,lit,anom:[...prevAnom],lines:[`Lit: ${lit.length} of ${nums.length}`]})))));
@@ -532,6 +535,64 @@ function ntLight(box){
     else if(anom.length)say('hint','Only one number lit up, and it should not be there. An anomaly: tap it to log it.');
   }
   paintBtns();apply();
+}
+
+
+/* ---------- Number Facts (2026-12-20): a card for any number 0 to 999,999. The kind words, factors and digit sum are
+   worked out here; the fun facts come from number-facts-data.js (Bryan's list). ---------- */
+function nfFactors(n){const f=[];let m=n;for(let d=2;d*d<=m;d++)while(m%d===0){f.push(d);m/=d;}if(m>1)f.push(m);return f;}
+/* how many divisors, and what all the divisors add up to (the number itself included) */
+function nfDivs(n){if(n<1)return {count:0,sum:0};const f=nfFactors(n),pw={};f.forEach(p=>pw[p]=(pw[p]||0)+1);let count=1,sum=1;
+  for(const [p,e] of Object.entries(pw)){count*=e+1;sum*=(Math.pow(+p,e+1)-1)/(+p-1);}return {count,sum};}
+function nfSq(n){const r=Math.round(Math.sqrt(n));return r*r===n;}
+function nfCube(n){const r=Math.round(Math.cbrt(n));return r*r*r===n;}
+function nfTri(n){return nfSq(8*n+1);}
+function nfFib(n){return nfSq(5*n*n+4)||nfSq(5*n*n-4);}
+function nfKinds(n){
+  if(n===0)return ['zero','even','square','cube','Fibonacci'];
+  const k=[n%2?'odd':'even'],d=nfDivs(n),proper=d.sum-n;
+  if(n===1)k.push('neither prime nor composite');else if(ntIsPrime(n)){k.push('prime');if(ntIsPrime(n-2)||ntIsPrime(n+2))k.push('twin prime');}else k.push('composite');
+  if(nfSq(n))k.push('square');if(nfCube(n))k.push('cube');if(nfTri(n))k.push('triangular');if(nfFib(n))k.push('Fibonacci');
+  if(n>1&&(n&(n-1))===0)k.push('power of 2');if(n>1&&proper===n)k.push('perfect');if(proper>n)k.push('abundant');if(ntIsPal(n))k.push('palindrome');
+  return k;
+}
+function nfFact(n){return window.NF_DATA&&NF_DATA.facts[n]||'';}
+function nfFactList(){return window.NF_DATA?Object.keys(NF_DATA.facts).map(Number).sort((a,b)=>a-b):[];}
+function nfSeen(n){if(nfFact(n)){const F=NTS().facts;if(!F.seen[n]){F.seen[n]=ntToday();save();}}}
+function nfCard(n){
+  const f=nfFactors(n),d=nfDivs(n),fun=nfFact(n),digits=String(n).split('');
+  const factors=n<2?(n===0?'Every number divides 0.':'1 has no prime factors.'):ntIsPrime(n)?`Prime: only 1 and ${withCommas(n)} divide it.`:f.map(withCommas).join(' × ');
+  const card=el('div',{class:'panel nf-card','aria-live':'polite'},
+    el('h2',{},withCommas(n)),
+    el('div',{class:'nf-kinds','aria-label':'What kind of number'},nfKinds(n).map(x=>el('span',{class:'nf-kind'},x))),
+    el('dl',{class:'nf-rows'},
+      el('dt',{},'Factors'),el('dd',{},factors),
+      n>0?el('dt',{},'Divisors'):null,n>0?el('dd',{},`${withCommas(d.count)} ${d.count===1?'divisor':'divisors'}`):null,
+      el('dt',{},'Digit sum'),el('dd',{},digits.length>1?`${digits.join(' + ')} = ${ntDigitSum(n)}`:String(n))),
+    fun?el('p',{class:'nf-fun'},fun):el('p',{class:'label'},'No fun fact for this one yet. Its card is still true.'),
+    el('div',{class:'row'},ntDadButton(()=>({kind:'fact',title:`Number card: ${withCommas(n)}`,lines:[nfKinds(n).join(', '),...(fun?[fun]:[])]}))));
+  nfSeen(n);return card;
+}
+function ntFacts(box){
+  const s=NTS(),F=s.facts,list=nfFactList();if(!(F.n>=0&&F.n<=NT_MAXN))F.n=1;
+  say('hero',NF_DATA.intro);
+  const show=n=>{SFX.tap();F.n=Math.max(0,Math.min(NT_MAXN,n));save();startNT();};
+  const nextFun=dir=>{const n=dir>0?list.find(x=>x>F.n):[...list].reverse().find(x=>x<F.n);return n==null?null:n;};
+  const jump=el('input',{class:'nt-num',type:'text',inputmode:'numeric',pattern:'[0-9]*',maxlength:'6','aria-label':'A number to look up, 0 to 999,999'});
+  const doJump=()=>{const v=jump.value.trim(),n=parseInt(v,10);if(!/^\d+$/.test(v)||!(n>=0&&n<=NT_MAXN)){SFX.no();say('hint','Type a number from 0 to 999,999.');return;}show(n);};
+  jump.addEventListener('keydown',e=>{if(e.key==='Enter')doJump();});
+  const nb=nextFun(-1),na=nextFun(1),seen=list.filter(n=>F.seen[n]).length;
+  box.append(el('div',{class:'panel nt-ctl'},
+    el('div',{class:'row nt-aim'},
+      el('button',{class:'btn alt nt-step',type:'button','aria-label':'The number before',disabled:F.n<=0,onclick:()=>show(F.n-1)},`◀ ${withCommas(Math.max(0,F.n-1))}`),
+      el('button',{class:'btn alt nt-step',type:'button','aria-label':'The number after',disabled:F.n>=NT_MAXN,onclick:()=>show(F.n+1)},`${withCommas(Math.min(NT_MAXN,F.n+1))} ▶`)),
+    el('div',{class:'row nt-aim'},
+      el('button',{class:'chip',type:'button',disabled:nb==null,onclick:()=>show(nb)},'◀ Fun fact before'),
+      el('button',{class:'chip',type:'button',disabled:na==null,onclick:()=>show(na)},'Next fun fact ▶'),
+      el('button',{class:'chip',type:'button',onclick:()=>{const r=list.filter(n=>n!==F.n);show(r[ri(0,r.length-1)]);}},'Random fun fact')),
+    el('div',{class:'row nt-aim'},el('span',{class:'label'},'Look up'),jump,el('button',{class:'chip',type:'button',onclick:doJump},'Go')),
+    el('div',{class:'label'},`Fun facts seen: ${seen} of ${list.length}`)),
+    nfCard(F.n));
 }
 
 /* ---------- Prime Spiral ---------- */
@@ -567,4 +628,4 @@ function ntSpiralView(box){
   ntObserve(cv.parentNode,draw);
   requestAnimationFrame(draw);
 }
-window.__nt={ntIsPal,ntLightSet,NT_LIGHTS,ntIsPrime,ntSmallestFactor,ntDigitSum,ntWin,ntTail,ntLabel,ntPilotRun,ntFire,ntScore,ntSpiral,ntSieve,NT_GATES,NT_PARTS,ntRuleOk};
+window.__nt={nfKinds,nfFactors,nfDivs,nfCard,nfFactList,ntIsPal,ntLightSet,NT_LIGHTS,ntIsPrime,ntSmallestFactor,ntDigitSum,ntWin,ntTail,ntLabel,ntPilotRun,ntFire,ntScore,ntSpiral,ntSieve,NT_GATES,NT_PARTS,ntRuleOk};
