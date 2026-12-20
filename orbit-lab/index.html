@@ -509,6 +509,15 @@ button.nt-cell{cursor:pointer}
 .nt-cell.wait{border-color:#3A4A8C;background:var(--navy);color:var(--cream)}
 .nt-cell.cur{border-color:var(--cream);box-shadow:0 0 0 3px var(--ink),0 0 0 6px var(--cream)}
 .nt-cell.stamp{border-color:var(--yellow);background:#2B3A80;color:var(--yellow)}
+.nt-cell.nf-sel{box-shadow:0 0 0 3px var(--ink),0 0 0 6px var(--cyan)}
+.nf-card{padding:18px;display:flex;flex-direction:column;gap:10px}
+.nf-card h2{margin:0;font-size:34px;font-variant-numeric:tabular-nums}
+.nf-kinds{display:flex;flex-wrap:wrap;gap:8px}
+.nf-kind{display:inline-flex;align-items:center;min-height:32px;padding:2px 12px;border:2px solid var(--cyan);border-radius:16px;font-weight:700;font-size:17px}
+.nf-rows{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:18px;align-items:baseline}
+.nf-rows dt{font-weight:700;color:var(--muted)}
+.nf-rows dd{margin:0;overflow-wrap:anywhere}
+.nf-fun{font-size:19px;line-height:1.45;border-left:4px solid var(--yellow);padding:4px 0 4px 12px;margin:0}
 .nt-cell.anom,.nt-cell.out.anom{opacity:1;border:4px solid var(--cyan);background:#123B55;color:var(--cyan);cursor:pointer}
 .nt-cell.anom{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1px}
 .nt-cell.anom .num{font-size:min(var(--fs,22px),22px);line-height:1}
@@ -973,9 +982,9 @@ Object.keys(CREW).forEach(h=>['hero','cheer','think','encourage'].forEach(e=>{co
 /* Number Telescope: saved state and rank stay here so the star map can show the rank. The zone itself is in number-telescope.js. */
 var NT_OBS=[];function ntObserve(node,fn){if(window.ResizeObserver){const ro=new ResizeObserver(()=>fn());ro.observe(node);(NT_OBS=NT_OBS||[]).push(ro);}}
 function ntUnobserve(){(NT_OBS||[]).forEach(o=>o.disconnect());NT_OBS=[];}
-function ntFresh(){return {v:1,tab:'cadet',rect:false,sieve:false,pilot:{clears:[],k:0,cols:10,gates:[]},cmd:{k:0,rules:[],fires:0,best:{},perfect:[]},spiral:false,spiralN:121,light:{k:0,on:[],ends:7,dsum:9},log:{},dad:[]};}
+function ntFresh(){return {v:1,tab:'cadet',rect:false,sieve:false,pilot:{clears:[],k:0,cols:10,gates:[]},cmd:{k:0,rules:[],fires:0,best:{},perfect:[]},spiral:false,spiralN:121,light:{k:0,on:[],ends:7,dsum:9},facts:{n:1,seen:{}},log:{},dad:[]};}
 function NTS(){if(!S.nt||S.nt.v!==1)S.nt=ntFresh();const f=ntFresh();for(const k of Object.keys(f))if(S.nt[k]==null)S.nt[k]=f[k];
-  for(const k of ['pilot','cmd','light'])for(const j of Object.keys(f[k]))if(S.nt[k][j]==null)S.nt[k][j]=f[k][j];return S.nt;}
+  for(const k of ['pilot','cmd','light','facts'])for(const j of Object.keys(f[k]))if(S.nt[k][j]==null)S.nt[k][j]=f[k][j];return S.nt;}
 function ntToday(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;}
 function ntRank(){const s=NTS();return s.spiral?'Primes cleared':s.pilot.clears.length>=3?'Commander':s.sieve?'Pilot':'Cadet';}
 function ntBadge(){return ntRank();}
@@ -994,7 +1003,7 @@ function lazyStart(files,fn){return ()=>{
     .then(()=>{if(Z===z&&!$('#v-zone').hidden)window[fn]();})
     .catch(()=>{if(Z!==z)return;st.textContent='';st.append(el('div',{class:'panel',style:'padding:20px'},'This zone could not load. Check the connection, then go back to the star map and open it again.'));});
 };}
-const NT_FILES=['number-telescope-data.js','number-telescope.js'],SPACE_FILES=['space-zones.js'];
+const NT_FILES=['number-telescope-data.js','number-facts-data.js','number-telescope.js'],SPACE_FILES=['space-zones.js'];
 
 /* ---------- zones ---------- */
 const LEVEL_LABELS=['4','4+','5','5+','6★'];
@@ -2373,7 +2382,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#overlay').hidd
 
 <!-- app-version: start -->
 <!-- Kept in step with BATON.md. To change it, change BATON.md and run tools/sync_versions.py. -->
-<script>window.APP_VERSION={"app": "Orbit Lab", "code": "WGT-109", "version": "v18", "date": "2026-12-20"};</script>
+<script>window.APP_VERSION={"app": "Orbit Lab", "code": "WGT-109", "version": "v19", "date": "2026-12-20"};</script>
 <!-- app-version: end -->
 </body>
 </html>
