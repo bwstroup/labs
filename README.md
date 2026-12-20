@@ -29,9 +29,15 @@ Open it at https://bwstroup.github.io/labs/build-lab/
 
 # Orbit Lab
 
-Space-station math and science: Flashcard Run, Pattern Nebula, the Fuel Depot (big addition), the Fuel Gauge (rate and total from a graph, the first zone built from the shared concept library), Number Ops (visual multiplication and division), the Shape Forge (shapes, area, volume), the Pi Vault, Shortcut Station (a spaced-review Fact Trainer, 14 mental math tricks, Estimate First and Head or Paper?), the Observatory (constellations, star plotting, cone slicing), the Solar System Tour (planet files, line-ups, weigh-ins, scale walk, sidewalk paper mission), Rockets and Orbits (Newton's cannon), Seasons and Eclipses (a year of daylight, Moon phases), Stars and Galaxies (star maker) and Mission Control (Mars rover planning), with the Orbit Lab crew, station ranks and level-up prompts.
+Space-station math and science: Flashcard Run, Pattern Nebula, the Fuel Depot (big addition), the Fuel Gauge (rate and total from a graph, the first zone built from the shared concept library), Number Ops (visual multiplication and division), Shortcut Station (a spaced-review Fact Trainer, 14 mental math tricks, Estimate First and Head or Paper?), the Observatory (constellations, star plotting, cone slicing), the Solar System Tour (planet files, line-ups, weigh-ins, scale walk, sidewalk paper mission), Rockets and Orbits (Newton's cannon), Seasons and Eclipses (a year of daylight, Moon phases), Stars and Galaxies (star maker) and Mission Control (Mars rover planning), with the Orbit Lab crew, station ranks and level-up prompts. The Number Telescope (primes, the Light Board with Palindrome, the Prime Spiral) and the Space Science zones load from their own files when opened. Shape Forge, Pi Vault and Fractals moved to Pattern Lab in December 2026.
 
 Open it at https://bwstroup.github.io/labs/orbit-lab/
+
+# Pattern Lab
+
+Felix's field station for patterns, hosted by Dr. Phyllis Taxis: the Shape Forge (shapes, area, volume, with the π calculator), the Pi Vault, and Fractals (Pascal's triangle, the chaos game, the fractal tree), with a Field Notebook of finds and a Show Dad pile. The fractals are drawn by the shared pattern engine in shared/patterns/. On first open it copies his Shape Forge, Pi Vault and Fractals progress from Orbit Lab, once.
+
+Open it at https://bwstroup.github.io/labs/pattern-lab/
 
 # Logic Lab
 
@@ -41,7 +47,7 @@ Open it at https://bwstroup.github.io/labs/logic-lab/
 
 # Vroom Garage
 
-Realistic 3D vehicles, each with its own number, with spoken instructions on every game: Garage, Match, Park It, How Many?, In Order, Rescue (Who Do We Call? and Fire Rescue) and Puzzle. The Lot (from Vehicle Lot, December 2026): wash or fill up vehicles to earn coins, then buy vehicles for his own lot. Where Is It?: bigger, smaller, above, below, left and right, said aloud; missed words come back on later days. Vehicle Lot's old address forwards to The Lot; the original is in archive/vehicle-lot/.
+Realistic 3D vehicles, each with its own number, with spoken instructions on every game: Garage, Match, Park It, How Many?, In Order, Rescue (Who Do We Call? and Fire Rescue) and Puzzle. The Lot (from Vehicle Lot, December 2026): wash or fill up vehicles to earn coins, then buy vehicles for his own lot. Where Is It?: bigger, smaller, above, below, left and right, said aloud; missed words come back on later days. Number Lot (December 2026): every number dark on its tile, picture buttons light odd, even, counting by 2s, 5s and 10s, or his own number, said aloud, from 1–20 up to 1–2,000. Vehicle Lot's old address forwards to The Lot; the original is in archive/vehicle-lot/.
 
 Open it at https://bwstroup.github.io/labs/vroom-garage/
 

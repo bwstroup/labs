@@ -1,0 +1,15 @@
+{
+  "code": "WGT-145",
+  "name": "Life Lab",
+  "world": "Life Lab",
+  "learners": [
+    "bryan"
+  ],
+  "domains": [
+    "LS"
+  ],
+  "engine": "ENG-01",
+  "status": "Active",
+  "mergedInto": null,
+  "concepts": []
+}

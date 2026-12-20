@@ -451,6 +451,32 @@ body.gentle .stream{animation-duration:.9s}
 .dbtn.sel{transform:translateY(-4px)}
 @media (max-aspect-ratio:1/1){.jobs{height:clamp(150px,20vh,220px)}.wsign{font-size:22px}}
 @media (prefers-reduced-motion:reduce){.bub{display:none}.fscene>svg{animation:none}}
+
+/* ===== Number Lot (Dec 2026): Everett's number board. Touch only, no reading, 400 ms motion, one thing moves at a time ===== */
+.tiles{grid-template-columns:repeat(4,minmax(0,1fr))} /* 10 tiles: Rescue and The Lot span two, no holes */
+@media (max-aspect-ratio:1/1){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#numbers .nbody{flex:1;min-height:0;display:flex;align-items:stretch;gap:12px}
+.nboard{flex:1;min-width:0;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:8px;padding:12px;border-radius:24px;background:var(--asph);box-shadow:var(--shadow)}
+.nboard[data-lv="0"]{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media (max-aspect-ratio:1/1){.nboard{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.ntile{min-width:0;min-height:0;border-radius:12px;background:var(--asph2);box-shadow:inset 0 0 0 3px rgba(243,241,233,.5);display:grid;place-items:center;font-family:var(--num);font-weight:800;font-size:var(--nfs,32px);line-height:1;color:var(--paint);font-variant-numeric:tabular-nums;transition:background .4s ease-out,color .4s ease-out,box-shadow .4s ease-out}
+.ntile.lit{background:var(--yellow);color:var(--ink);box-shadow:0 0 18px rgba(255,194,26,.75)}
+.ntile.mine{background:var(--orange);color:#fff;box-shadow:0 0 22px rgba(255,90,31,.85)}
+.ntile.tapped{animation:ntap .4s ease-out}
+@keyframes ntap{0%{box-shadow:inset 0 0 0 3px rgba(243,241,233,.5),0 0 0 0 rgba(255,255,255,.9)}100%{box-shadow:inset 0 0 0 3px rgba(243,241,233,.5),0 0 0 14px rgba(255,255,255,0)}}
+.narrow{width:84px;flex:none;border-radius:24px;background:var(--panel);box-shadow:var(--shadow);display:grid;place-items:center}
+.narrow svg{width:46px;height:46px}
+.narrow:disabled{opacity:.3}
+.ndock{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+@media (max-aspect-ratio:1/1){.ndock{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.nbtn{height:92px;border-radius:22px;background:var(--panel);box-shadow:var(--shadow);display:grid;place-items:center;transition:background .4s ease-out}
+.nbtn svg{height:62px;width:auto;max-width:92%}
+.nbtn.on{background:var(--yellow)}
+.nmsg{flex:1;display:grid;place-items:center}
+.nmsg button{width:120px;height:120px;border-radius:50%;background:var(--panel);box-shadow:var(--shadow);display:grid;place-items:center}
+.nmsg svg{width:60px;height:60px}
+.lab-pg{font-size:24px}
+#nbLevels button{height:62px;min-width:72px}
 </style>
 <div id="app">
 <section id="loading" class="screen on">
@@ -544,6 +570,14 @@ body.gentle .stream{animation-duration:.9s}
     <div class="lveh" id="lVeh"></div>
     <div class="lfield" id="lField"></div>
   </div>
+</section>
+
+<section id="numbers" class="screen">
+  <div class="bar"><button class="icon-btn press" data-go="home" data-ic="home" aria-label="Home"></button><div class="title"><span data-ic="nlot"></span>Number Lot</div><button class="icon-btn press sayb" data-ic="say" aria-label="Say it again"></button><div class="grow"></div>
+    <div class="chip lab-pg" id="nbPage" hidden></div><div class="seg" id="nbLevels"></div></div>
+  <div class="nbody"><button class="narrow press" id="nbPrev" data-ic="prev" aria-label="Numbers before" hidden></button><div class="nboard" id="nbBoard"></div><button class="narrow press" id="nbNext" data-ic="next" aria-label="Next numbers" hidden></button></div>
+  <div class="nmsg" id="nbMsg" hidden><button class="press" id="nbRetry" data-ic="redo" aria-label="Try again"></button></div>
+  <div class="ndock" id="nbDock"></div>
 </section>
 
 <section id="lot" class="screen">
@@ -1867,14 +1901,14 @@ async function say(k,force){if(!k||(!VOX.on&&!force))return;hush();const my=VOX.
   const s=AU.c.createBufferSource(),g=AU.c.createGain();g.gain.value=1.6;s.buffer=b;s.connect(g);g.connect(AU.c.destination);s.start();VOX.src=s;s.onended=()=>{if(VOX.src===s)VOX.src=null}}
 /* which line fits the screen right now */
 function sayKey(id){return ({garage:'garage',show:'show',match:'match_'+MA.mode,park:'park',count:'count',order:'order',rescue:'rescue',
-  call:K.phase==='dispatch'?'call_pick':'call_work',fire:FR.phase==='dispatch'?'fire_pick':'fire_work',puzzle:PZ.on?'puzzle':'puzzle_pick',lot:'lot',wash:'wash',fuel:'fuel',shop:'shop',where:'w_'+WH.word})[id]}
+  call:K.phase==='dispatch'?'call_pick':'call_work',fire:FR.phase==='dispatch'?'fire_pick':'fire_work',puzzle:PZ.on?'puzzle':'puzzle_pick',lot:'lot',wash:'wash',fuel:'fuel',shop:'shop',where:'w_'+WH.word,numbers:'nb_intro'})[id]}
 
 /* ---------- navigation ---------- */
 let cur='loading';
 const starters={home:startHome,rescue:startRescue,call:startCall,garage:startGarage,match:startMatch,park:startPark,count:startCount,order:startOrder,puzzle:startPuzzle,fire:()=>startFire(),letters:()=>startLetters()};
-const SAYS_ITSELF=['call','fire','where']; // these say their line each round, from kRound and fireRound
+const SAYS_ITSELF=['call','fire','where','numbers']; // these say their line each round, from kRound and fireRound
 function nextArrow(next){const b=document.getElementById('nextBtn');b.hidden=false;b.onclick=()=>{sfx('tap');b.hidden=true;b.onclick=null;next()}}
-function go(id,arg){{const nb=document.getElementById('nextBtn');if(nb){nb.hidden=true;nb.onclick=null}}if(cur==='show'&&id!=='show')stopShow();$$('.screen').forEach(s=>s.classList.toggle('on',s.id===id));cur=id;hush();if(starters[id])starters[id](arg);if(!SAYS_ITSELF.includes(id))say(sayKey(id))}
+function go(id,arg){{const nb=document.getElementById('nextBtn');if(nb){nb.hidden=true;nb.onclick=null}}if(cur==='show'&&id!=='show')stopShow();if(cur==='numbers'&&id!=='numbers'&&window.NumberLot)NumberLot.leave();$$('.screen').forEach(s=>s.classList.toggle('on',s.id===id));cur=id;hush();if(starters[id])starters[id](arg);if(!SAYS_ITSELF.includes(id))say(sayKey(id))}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){sfx('tap');go(b.dataset.go)}});
 function seg(sel,key,val){$$(sel+' button').forEach(b=>b.classList.toggle('on',b.dataset[key]==String(val)))}
 function stars(sel,n){$(sel).innerHTML=Array.from({length:5},(_,i)=>`<i class="${i<n?'on':''}"></i>`).join('')}
@@ -1923,8 +1957,9 @@ const TILES=[
  {id:'puzzle',ic:'puzzle',lab:'Puzzle',art:()=>`<div class="art" style="background:linear-gradient(160deg,#25b06d,#168a52)"><div class="pzt" style="position:absolute;left:10%;top:10%;width:80%;height:80%;border-radius:12px;background:linear-gradient(#fff,#e3e7ea);box-shadow:0 8px 18px rgba(0,0,0,.2);overflow:hidden">${img(10,'')}<div style="position:absolute;inset:0;background:linear-gradient(90deg,transparent 32.8%,rgba(21,32,42,.25) 33%,transparent 33.4%,transparent 66.4%,rgba(21,32,42,.25) 66.6%,transparent 67%),linear-gradient(transparent 49.6%,rgba(21,32,42,.25) 50%,transparent 50.4%)"></div></div></div>`},
  {id:'lot',ic:'lot',lab:'The Lot',wide:1,art:()=>`<div class="art asph">${[12,24,9].map(n=>img(n,'t-img')).join('')}<span class="coin" style="position:absolute;right:5%;top:8%;font-size:min(11vmin,84px)"></span></div>`,
   fix:a=>{a.querySelectorAll('img').forEach((im,k)=>Object.assign(im.style,{left:(2+k*31)+'%',top:'22%',width:'36%',height:'62%'}))}},
- {id:'where',ic:'where',lab:'Where Is It?',wide:1,art:()=>`<div class="art" style="background:linear-gradient(#bfe3f7 0 62%,#3a4047 62%)">${img(17,'t-img')}${img(17,'t-img')}</div>`,
-  fix:a=>{const [b,s]=a.querySelectorAll('img');Object.assign(b.style,{left:'6%',top:'10%',width:'52%',height:'78%'});Object.assign(s.style,{left:'64%',top:'44%',width:'28%',height:'42%'})}}
+ {id:'where',ic:'where',lab:'Where Is It?',art:()=>`<div class="art" style="background:linear-gradient(#bfe3f7 0 62%,#3a4047 62%)">${img(17,'t-img')}${img(17,'t-img')}</div>`,
+  fix:a=>{const [b,s]=a.querySelectorAll('img');Object.assign(b.style,{left:'6%',top:'10%',width:'52%',height:'78%'});Object.assign(s.style,{left:'64%',top:'44%',width:'28%',height:'42%'})}},
+ {id:'numbers',ic:'nlot',lab:'Number Lot',art:()=>`<div class="art asph" style="display:grid;grid-template-columns:repeat(5,1fr);gap:5%;padding:7%">${Array.from({length:10},(_,i)=>`<span style="display:grid;place-items:center;border-radius:8px;font-family:var(--num);font-weight:800;font-size:min(4.6vmin,36px);${(i+1)%2?'color:var(--paint);box-shadow:inset 0 0 0 2px rgba(243,241,233,.5)':'background:var(--yellow);color:var(--ink)'}">${i+1}</span>`).join('')}</div>`}
 ];
 function buildHome(){$('#tiles').innerHTML=TILES.map(t=>`<button class="tile press${t.wide?' wide':''}" data-go="${t.id}" aria-label="${t.lab}">${t.art()}<span class="lab"><span data-ic="${t.ic}"></span>${t.lab}</span></button>`).join('');
   TILES.forEach((t,i)=>{const a=$('#tiles').children[i].querySelector('.art');if(t.fix)t.fix(a);a.querySelectorAll('img:not(.t-img)').forEach(im=>Object.assign(im.style,{width:'100%',height:'auto',objectFit:'contain'}))});
@@ -2581,7 +2616,7 @@ function openBook(){bookCount();$('#bookGrid').innerHTML=BOOKL.map(L=>{const f=B
 $('#bookBtn').addEventListener('click',()=>{sfx('tap');openBook()});$('#bookClose').addEventListener('click',()=>{sfx('tap');$('#book').classList.remove('on')});
 
 /* ---------- grown-ups ---------- */
-const LVKEYS=['vg.mmode','vg.msize','vg.prange','vg.clevel','vg.orange4','vg.flames','vg.fmis','vg.lmode','vg.lsp','vg.lab','vg.lfl','vg.pzsize'];
+const LVKEYS=['vg.mmode','vg.msize','vg.prange','vg.clevel','vg.orange4','vg.flames','vg.fmis','vg.lmode','vg.lsp','vg.lab','vg.lfl','vg.pzsize','vg.nlevel','vg.npage'];
 function grownRows(){const st=S.stars,bk=Object.keys(BOOK).length;
   $('#gRows').innerHTML=[['stars','Stars',`${st} earned`],['levels','Game levels','Levels and modes chosen in each game'],['lot','The Lot',`${LOT.coins} coins, ${LOT.owned.length} vehicles bought`],['wmiss','Where Is It? words to practise',Object.keys(WH.miss).length?Object.keys(WH.miss).map(w=>WLAB[w][0].toLowerCase()).join(', ')+' (they come back first on later days)':'None waiting'],['pics','Vehicle pictures','Rebuilt the next time the app opens'],['all','Everything above','Start fresh on this iPad']]
    .map(([k,t,d])=>`<div class="grow-row"><div><b>${t}</b><small>${d}</small></div><button class="hold" data-k="${k}"><i></i><span>Hold to reset</span></button></div>`).join('')}
@@ -2612,6 +2647,8 @@ IC.lot=sv('<path d="M3 19V9l9-5 9 5v10"/><path d="M7 19v-5h10v5"/><circle cx="9"
 IC.wash=sv('<path d="M7 12h10a3 3 0 0 1 0 6H7a3 3 0 0 1 0-6z"/><circle cx="8" cy="6" r="2"/><circle cx="14" cy="4.5" r="1.5"/><circle cx="17.5" cy="8" r="1.2"/>');
 IC.fuel=sv('<path d="M5 20V5a1 1 0 0 1 1-1h7a1 1 0 0 1 1 1v15"/><path d="M4 20h11"/><path d="M7 8h5"/><path d="M14 9h2a2 2 0 0 1 2 2v5a1.5 1.5 0 0 0 3 0V8l-3-3"/>');
 IC.shop=sv('<path d="M4 9h16l-1.5 10h-13z"/><path d="M8 9V7a4 4 0 0 1 8 0v2"/>');
+IC.nlot=sv('<rect x="3" y="4" width="7" height="7" rx="1.5"/><rect x="14" y="4" width="7" height="7" rx="1.5" fill="currentColor"/><rect x="3" y="14" width="7" height="7" rx="1.5" fill="currentColor"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>');
+IC.redo=sv('<path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/>');
 IC.where=sv('<path d="M12 3v18M3 12h18"/><path d="M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3"/>');
 IC.big=sv('<rect x="2" y="7" width="12" height="12" rx="2"/><rect x="16" y="13" width="6" height="6" rx="1"/>');
 IC.up=sv('<path d="M12 20V5M6 11l6-6 6 6"/>');IC.down=sv('<path d="M12 4v15M6 13l6 6 6-6"/>');
@@ -2707,6 +2744,17 @@ $('#whScene').addEventListener('click',async e=>{const b=e.target.closest('.wv')
   if(WH.r>=5){const n=+b.querySelector('img').dataset.n;win(n,()=>startWhere())}else whereRound()});
 
 Object.assign(starters,{lot:startLot,wash:startWash,fuel:startFuel,shop:startShop,where:startWhere});
+
+/* ---------- Number Lot: loads on demand (number-lot.js and its voice clips) ---------- */
+window.__vgNB={$,$$,say,hush,vbuf,VOX,AU,sfx,store,reduce,cur:()=>cur};
+let NBLOAD=null;
+function loadNumberLot(){if(window.NumberLot)return Promise.resolve();if(NBLOAD)return NBLOAD;
+  const v=encodeURIComponent(window.APP_VERSION?APP_VERSION.version:'0');
+  return NBLOAD=Promise.all([new Promise((ok,no)=>{const s=document.createElement('script');s.src='number-lot.js?v='+v;s.onload=()=>ok();s.onerror=()=>{s.remove();no()};document.head.append(s)}),
+    fetch('number-lot-voice.json?v='+v).then(r=>r.json()).then(j=>{Object.assign(VOX.clips,j)}).catch(()=>{})]).catch(e=>{NBLOAD=null;throw e})}
+starters.numbers=()=>{$('#nbMsg').hidden=true;$('#numbers .nbody').hidden=false;loadNumberLot().then(()=>{if(cur==='numbers')NumberLot.start()})
+  .catch(()=>{if(cur==='numbers'){$('#numbers .nbody').hidden=true;$('#nbMsg').hidden=false}})};
+$('#nbRetry').addEventListener('click',()=>{sfx('tap');starters.numbers()});
 window.__vg={go,THUMB,S,VOX,K,FR,LOT,WH,sayKey,cur:()=>cur,fireNext:()=>{FR.m++;fireRound()}};
 boot();
 })();
@@ -2715,6 +2763,6 @@ boot();
 
 <!-- app-version: start -->
 <!-- Kept in step with BATON.md. To change it, change BATON.md and run tools/sync_versions.py. -->
-<script>window.APP_VERSION={"app": "Vroom Garage", "code": "WGT-103", "version": "v4", "date": "2026-12-12"};</script>
+<script>window.APP_VERSION={"app": "Vroom Garage", "code": "WGT-103", "version": "v5", "date": "2026-12-20"};</script>
 <!-- app-version: end -->
 </body></html>
