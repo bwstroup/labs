@@ -13,7 +13,7 @@ Code copies Version and Date into each app with `python3 tools/sync_versions.py`
 | Front page | — | `/` (top level) | free | v1 | 2026-12-02 |
 | Word Lab | WGT-124 | `word-lab` | free | v2 | 2026-12-02 |
 | Build Lab | WGT-118 | `build-lab` | free | v1 | 2026-11-08 |
-| Orbit Lab | WGT-109 | `orbit-lab` | free | v17 | 2026-12-17 |
+| Orbit Lab | WGT-109 | `orbit-lab` | Code | v17 | 2026-12-20 |
 | Logic Lab | WGT-125 | `logic-lab` | free | v1 | 2026-10-31 |
 | Gizmo Lab | WGT-117 | `gizmo-lab` | free | v5 | 2026-11-04 |
 | Culture Lab | WGT-122 | `culture-lab` | free | v1 | 2026-11-04 |
@@ -27,7 +27,7 @@ Code copies Version and Date into each app with `python3 tools/sync_versions.py`
 | Energy Lab | WGT-115 | `energy-lab` | free | v1 | 2026-11-23 |
 | Behavior Lab | WGT-123 | `behavior-lab` | free | v1 | 2026-11-23 |
 | Money Lab | WGT-112 | `money-lab` | free | v2 | 2026-12-13 |
-| Vroom Garage | WGT-103 | `vroom-garage` | free | v4 | 2026-12-12 |
+| Vroom Garage | WGT-103 | `vroom-garage` | Code | v4 | 2026-12-20 |
 | Dino World | WGT-104 | `dino-world` | free | v6 | 2026-12-12 |
 | Observatory forward page | WGT-102 | `everetts-observatory` | free | v2 | 2026-12-12 |
 | Vehicle Lot forward page | WGT-105 | `vehicle-lot` | free | v2 | 2026-12-12 |
@@ -41,6 +41,7 @@ Code copies Version and Date into each app with `python3 tools/sync_versions.py`
 | Wellness Lab | WGT-107 | `wellness-lab` | free | v4 | 2026-12-19 |
 | Engineering Lab | WGT-127 | `engineering-lab` | free | v3 | 2026-12-10 |
 | Life Lab | — | `life-lab` | free | v1 | 2026-12-16 |
+| Pattern Lab | WGT-145 | `pattern-lab` | Code | v0 | 2026-12-20 |
 
 ## Where the starting versions came from (December 2, 2026)
 
