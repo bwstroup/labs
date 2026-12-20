@@ -11,6 +11,7 @@ APPS = [
  ("word-lab",            "Word Lab",     "Homophones, palindromes, word origins and alphabets", "felix", "icon-180.png"),
  ("build-lab",           "Build Lab",    "Blueprints, rooms, maps and a whole city",            "felix", "icon-180.png"),
  ("orbit-lab",           "Orbit Lab",    "Space-station math and the Solar System Tour",        "felix", "apple-touch-icon.png"),
+ ("pattern-lab",         "Pattern Lab",  "Shapes, the digits of pi and fractals at a field station", "felix", "apple-touch-icon.png"),
  ("logic-lab",           "Logic Lab",    "Clue grids, riddles and dragon games",                "felix", "apple-touch-icon.png"),
  ("gizmo-lab",           "Gizmo Lab",    "How machines work, room by room",                     "felix", "apple-touch-icon.png"),
  ("culture-lab",         "Culture Lab",  "Letters from nine pen pals around the world",         "felix", "apple-touch-icon.png"),

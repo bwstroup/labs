@@ -1,4 +1,4 @@
-/* Orbit Lab number checks: Number Telescope. Run: node orbit-lab/tests/check.js  (tools/check_numbers.js runs it too)
+/* Orbit Lab number checks: Number Telescope, Light Board and the split. Run: node orbit-lab/tests/check.js  (tools/check_numbers.js runs it too)
    Opens the app in headless Chromium (no taps) and checks:
      1. The content file: every anomaly has an id, title, fact and hint; ids are unique.
      2. Every anomaly fact in the brief, recomputed here by brute force (independent of the app's code), including the
@@ -7,6 +7,9 @@
      4. The checklist board (Cadet): Felix's three questions stamp in exactly the primes from 2 to 20.
      5. Pilot gates and the Commander detector on sample windows, including the top window, and the window labels.
      6. The spiral puts 1 to 40,401 on distinct squares, in the right order.
+     7. The Light Board's Palindrome button, against a separate string check, on every number to 999,999.
+     8. The split: the Number Telescope and space zones load from their own files, and nothing points at the zones that
+        moved to Pattern Lab (Shape Forge, Pi Vault, Fractals).
    Exit code 1 if anything fails. */
 const path = require('path');
 const { chromium } = require('playwright');
@@ -54,8 +57,12 @@ function mr(n) { if (n < 2) return false; for (const p of [2, 3, 5, 7, 11, 13]) 
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
   await page.goto(FILE);
+  await page.evaluate(async () => { for (const f of NT_FILES) await loadPart(f); for (const f of SPACE_FILES) await loadPart(f); });
   const out = await page.evaluate(() => {
     const T = window.__nt, D = window.NT_DATA, r = {};
+    /* Number Facts: the card's kind words, factors and divisors for 0 to 3,000 and every number with a fun fact */
+    const nfNums = [...new Set([...Array.from({ length: 3001 }, (_, i) => i), ...T.nfFactList()])];
+    r.nf = { facts: window.NF_DATA.facts, list: T.nfFactList(), rows: nfNums.map(n => ({ n, kinds: T.nfKinds(n), f: n > 1 ? T.nfFactors(n) : [], d: T.nfDivs(n) })) };
     r.data = D ? { n: D.anomalies.length, ids: D.anomalies.map(a => a.id), bad: D.anomalies.filter(a => !a.id || !a.title || !a.fact || !a.where || !a.fam).map(a => a.id || '?'),
       rect: D.rectNumbers, sieveTo: D.sieveTo, qs: D.sieveQuestions.length } : null;
     const sp = []; for (let n = 0; n <= 2000000; n++) if (T.ntIsPrime(n)) sp.push(n);
@@ -89,6 +96,17 @@ function mr(n) { if (n < 2) return false; for (const p of [2, 3, 5, 7, 11, 13]) 
     // Light Board (AND)
     const LB = { ends: 7, dsum: 9 }, LS = on => T.ntLightSet(nums, on, LB);
     r.light = { pe: LS(['prime', 'even']), po: LS(['prime', 'odd']).length, d3sq: LS(['d3', 'sq']), p7: LS(['prime', 'ends']), ds9: LS(['dsum']).length, none: LS([]).length };
+    // Palindrome (any hundred to 999,999)
+    r.pal = { small: T.ntLightSet(nums, ['pal'], LB), all: [] };
+    const big = []; for (let n = 1; n <= 999999; n++) big.push(n);
+    r.pal.all = T.ntLightSet(big, ['pal'], LB);
+    const w2 = []; for (let n = 101; n <= 200; n++) w2.push(n); r.pal.primes = T.ntLightSet(w2, ['prime', 'pal'], LB);
+    const wt = T.ntWin(9999), tw = []; for (let n = wt.a; n <= wt.b; n++) tw.push(n); r.pal.top = T.ntLightSet(tw, ['pal'], LB);
+    r.pal.label = T.NT_LIGHTS.find(f => f.id === 'pal').label(LB);
+    // the split
+    r.split = { zones: Object.keys(ZONES).filter(id => ZONES[id].moved), startNT: typeof startNT, startSolar: typeof startSolar,
+      gone: ['startShapes', 'startPi', 'calcBox', 'ntFracView', 'ntPascal', 'PI_DIGITS'].filter(n => { try { return typeof eval(n) !== 'undefined'; } catch (e) { return false; } }),
+      tabs: NT_TABS.map(t => t[0]), groups: NT_GROUPS.map(g => g[0] + ':' + g[1].join(',')) };
     // Spiral
     const NS = 201 * 201, Z = T.ntSpiral(NS), seen = new Set(); let dup = 0, far = 0;
     for (let n = 1; n <= NS; n++) { const k = Z.xs[n] + ',' + Z.ys[n]; if (seen.has(k)) dup++; seen.add(k); if (Math.abs(Z.xs[n]) > 100 || Math.abs(Z.ys[n]) > 100) far++; }
@@ -137,9 +155,47 @@ function mr(n) { if (n < 2) return false; for (const p of [2, 3, 5, 7, 11, 13]) 
   ok('Light Board: Prime AND Ends in 7', JSON.stringify(out.light.p7) === '[7,17,37,47,67,97]', JSON.stringify(out.light.p7));
   ok('Light Board: Digit sum is 9 lights 10 numbers in 1-100', out.light.ds9 === 10);
   ok('Light Board: no buttons, all dark', out.light.none === 0);
+  /* 7. palindromes, checked by reversing the digits as text */
+  const isPal = n => { const t = String(n); return t === t.split('').reverse().join(''); };
+  const palWant = []; for (let n = 1; n <= 999999; n++) if (isPal(n)) palWant.push(n);
+  ok('Palindrome: the button is labelled Palindrome', out.pal.label === 'Palindrome');
+  ok('Palindrome: 1 to 100 lights 1-9 and 11, 22, ... 99 (18 numbers)', JSON.stringify(out.pal.small) === JSON.stringify(palWant.filter(n => n <= 100)) && out.pal.small.length === 18, out.pal.small.join(','));
+  ok('Palindrome: every number from 1 to 999,999 matches a separate check (1,998 palindromes)', JSON.stringify(out.pal.all) === JSON.stringify(palWant) && palWant.length === 1998, `${out.pal.all.length} vs ${palWant.length}`);
+  ok('Palindrome AND Prime on 101-200 lights 101, 131, 151, 181, 191', JSON.stringify(out.pal.primes) === JSON.stringify(palWant.filter(n => n >= 101 && n <= 200 && P[n])) && out.pal.primes.join() === '101,131,151,181,191', out.pal.primes.join(','));
+  ok('Palindrome on the top window 999,901-999,999 lights only 999,999', JSON.stringify(out.pal.top) === '[999999]', JSON.stringify(out.pal.top));
+  /* 8. the split */
+  ok('the Number Telescope and the space zones load from their own files', out.split.startNT === 'function' && out.split.startSolar === 'function');
+  ok('Shape Forge and Pi Vault show as moved cards on the star map', JSON.stringify(out.split.zones) === '["shapes","pi"]', JSON.stringify(out.split.zones));
+  ok('no code left from the moved zones', !out.split.gone.length, out.split.gone.join(', '));
+  ok('Number Telescope tabs: Hunt, Explore (with Number Facts), Collect, and no Fractals tab', JSON.stringify(out.split.groups) === JSON.stringify(['Hunt:cadet,pilot,cmd', 'Explore:light,spiral,facts', 'Collect:log,dad']) && !out.split.tabs.includes('frac'), JSON.stringify(out.split.groups));
+  const fs = require('fs'), dir = path.join(__dirname, '..');
+  const files = ['index.html', 'number-telescope.js', 'space-zones.js', 'number-telescope-data.js'].map(f => [f, fs.readFileSync(path.join(dir, f), 'utf8')]);
+  const left = files.flatMap(([f, t]) => ['startShapes', 'startPi', 'calcBox', 'ntFracView', 'ntPascal', 'PI_GOALS', "'frac'"].filter(w => t.includes(w)).map(w => f + ': ' + w));
+  ok('no file points at a removed zone', !left.length, left.join(', '));
+  ok('index.html is under 240 KB (was 440 KB)', fs.statSync(path.join(dir, 'index.html')).size < 240000, String(fs.statSync(path.join(dir, 'index.html')).size));
   /* 6. spiral */
   ok('spiral: 40,401 numbers on distinct squares, each one step from the last', out.spiral.dup === 0 && out.spiral.far === 0 && out.spiral.steps === 0, JSON.stringify(out.spiral));
   ok('spiral: 1 in the middle, 2 to its right, 3 above 2, 9 on the corner', JSON.stringify(out.spiral.first) === JSON.stringify([[0, 0], [1, 0], [1, -1], [0, -1], [-1, -1], [1, 1], [2, 1]]), JSON.stringify(out.spiral.first));
+  /* 7. Number Facts */
+  { const NC = require('./number-facts-checks.js'), C = NC.CHECKS, nf = out.nf, nums = Object.keys(nf.facts).map(Number);
+    ok(`Number Facts: ${nums.length} fun facts, every one for a number from 0 to 999,999`, nums.length >= 140 && nums.every(n => Number.isInteger(n) && n >= 0 && n <= 999999), String(nums.length));
+    const missing = nums.filter(n => !C[n]); ok('Number Facts: every fun fact has its checks listed (tests/number-facts-checks.js)', !missing.length, missing.join(', '));
+    const extra = Object.keys(C).map(Number).filter(n => !(n in nf.facts)); ok('Number Facts: no checks left over for a fact that was removed', !extra.length, extra.join(', '));
+    let claims = 0, world = 0; const bad = [];
+    for (const n of nums) for (const c of C[n] || []) { if (c[0] === 'world') { world++; continue; } claims++; let v = false; try { v = c[1](); } catch (e) { v = false; } if (v !== true) bad.push(`${n}: ${c[0]}`); }
+    ok(`Number Facts: ${claims} maths claims worked out again here, all true (${world} world facts checked by hand, listed in the checks file)`, !bad.length, bad.join(' | '));
+    const kindBad = [];
+    for (const r of nf.rows) { const n = r.n, K = new Set(r.kinds), want = [];
+      if (n === 0) continue;
+      want.push(n % 2 ? 'odd' : 'even');
+      if (n === 1) want.push('neither prime nor composite'); else if (NC.isPrime(n)) { want.push('prime'); if (NC.isPrime(n - 2) || NC.isPrime(n + 2)) want.push('twin prime'); } else want.push('composite');
+      if (NC.isSq(n)) want.push('square'); if (NC.isCube(n)) want.push('cube'); if (NC.isTri(n)) want.push('triangular'); if (NC.isFib(n)) want.push('Fibonacci');
+      if (n > 1 && Number.isInteger(Math.log2(n))) want.push('power of 2'); const ps = n > 1 ? NC.sum(NC.proper(n)) : 0; if (n > 1 && ps === n) want.push('perfect'); if (ps > n) want.push('abundant'); if (NC.pal(n)) want.push('palindrome');
+      if (want.length !== K.size || !want.every(w => K.has(w))) kindBad.push(`${n}: ${r.kinds.join('/')} vs ${want.join('/')}`);
+      if (n > 1 && (r.f.reduce((a, b) => a * b, 1) !== n || !r.f.every(NC.isPrime))) kindBad.push(`${n}: factors ${r.f.join('×')}`);
+      const dv = NC.divisors(n); if (r.d.count !== dv.length || r.d.sum !== NC.sum(dv)) kindBad.push(`${n}: divisors ${r.d.count}/${r.d.sum}`); }
+    ok(`Number Facts: the card's kind words, prime factors and divisor count are right for ${nf.rows.length} numbers (0 to 3,000 and every fun-fact number)`, !kindBad.length, kindBad.slice(0, 4).join(' | '));
+  }
   ok('no errors on the page', !errors.length, errors.join(' | '));
   await browser.close();
   console.log(`Orbit Lab checks: ${passes} passed, ${fails} failed.`);

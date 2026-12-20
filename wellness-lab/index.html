@@ -224,6 +224,36 @@ textarea{width:100%;min-height:96px;font:400 16px/24px var(--body);padding:10px;
 .gu ul{padding-left:20px;font-size:16px}
 .toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:10px 18px;border-radius:8px;font-size:16px;opacity:0;transition:opacity var(--t);pointer-events:none;z-index:9}
 .toast.on{opacity:1}
+/* stars */
+.starBtn{height:64px;padding:0 14px;border-radius:8px;background:var(--paper);border:1px solid var(--ink);display:flex;align-items:center;gap:8px;flex:none;font:700 22px/1 var(--plate)}
+.starBtn svg{width:30px;height:30px}
+.stIc{display:inline-block;vertical-align:middle}
+.stIc .f{fill:var(--copper);stroke:var(--copper-deep);stroke-width:1.2}
+.stIc.empty .f{fill:var(--paper);stroke:var(--line);stroke-width:1.6}
+.stIc.new .f{fill:var(--glow)}
+.starRow{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.starStrip{margin-top:18px;width:100%;background:var(--paper);border:1px solid var(--ink);border-radius:8px;padding:12px 14px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;text-align:left}
+.starStrip .stIc svg{width:34px;height:34px}
+.starStrip .count{font:700 20px/24px var(--plate);color:var(--ink)}
+.jar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;max-width:520px}
+.jar .stIc svg{width:100%;height:auto}
+.pbar{height:22px;border:1px solid var(--ink);background:var(--paper);border-radius:11px;overflow:hidden}
+.pbar i{display:block;height:100%;background:var(--copper);transition:width var(--t) ease-out}
+.prize{border:2px solid var(--copper);background:#FBF3EA;padding:14px 16px;font:700 24px/30px var(--plate);color:var(--copper-deep)}
+.hold{position:relative;overflow:hidden}
+.hold .fillb{position:absolute;left:0;top:0;bottom:0;width:0;background:rgba(47,93,75,.25)}
+.hold.holding .fillb{width:100%;transition:width 1.5s linear}
+.list{font-size:16px;color:var(--ink-muted)}
+/* play room */
+.playGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:16px}
+.pcard{background:var(--paper);border:1px solid var(--ink);border-radius:8px;padding:10px;display:flex;flex-direction:column;align-items:center;gap:6px;position:relative}
+.pcard .im{width:100%;aspect-ratio:1/1;background:#fff;border-radius:4px;overflow:hidden}
+.pcard .im img{width:100%;height:100%;object-fit:contain}
+.pcard .im .ph{min-height:0;border-width:2px}
+.pcard .lbl{font:700 19px/23px var(--plate);text-align:center}
+.pcard .tag{position:absolute;right:10px;top:10px}
+.pcard .tag svg{width:30px;height:30px}
+.note{font-size:16px;color:var(--ink-muted);border-left:3px solid var(--brass);padding-left:10px}
 @media (orientation:portrait),(max-width:860px){
   :root{--matw:16px}
   .hall,.room,.stepv,.ex,.play,.brush,.answer,.breathe{grid-template-columns:1fr}
@@ -235,6 +265,11 @@ textarea{width:100%;min-height:96px;font:400 16px/24px var(--body);padding:10px;
   .doors{grid-template-columns:repeat(2,minmax(0,1fr))}
   .paper{padding:14px}
   .bar h1{font-size:24px}
+  .bar{gap:8px}
+  .ib,.gear{width:50px;height:50px}
+  .starBtn{height:50px;padding:0 8px;gap:4px;font-size:17px}
+  .starBtn svg{width:22px;height:22px}
+  .starStrip .stIc svg{width:24px;height:24px}
   .three{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -250,6 +285,7 @@ textarea{width:100%;min-height:96px;font:400 16px/24px var(--body);padding:10px;
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
     </button>
     <h1 id="title">Wellness Lab</h1>
+    <button class="starBtn" id="starBtn" aria-label="My stars"></button>
     <button class="ib" id="sayBtn" aria-label="Say it again">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h4l5 4v-13l-5 4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>
     </button>
@@ -260,8 +296,8 @@ textarea{width:100%;min-height:96px;font:400 16px/24px var(--body);padding:10px;
   </div>
 
   <section class="screen on" id="s-home">
-    <div class="paper"><div class="hall"><div class="scene" id="hallScene"></div><div class="doors" id="doors"></div></div></div>
-    <div><div class="plate"><b>The hallway</b><span>Six rooms. Pick a door. Wellness Lab.</span></div></div>
+    <div class="paper"><div class="hall"><div class="scene" id="hallScene"></div><div><div class="doors" id="doors"></div><button class="starStrip" id="starStrip" aria-label="My stars"></button></div></div></div>
+    <div><div class="plate"><b>The hallway</b><span>Seven rooms. Pick a door. Wellness Lab.</span></div></div>
   </section>
 
   <section class="screen" id="s-room">
@@ -367,6 +403,24 @@ textarea{width:100%;min-height:96px;font:400 16px/24px var(--body);padding:10px;
     <div><div class="plate"><b>Kitchen · Food shelf</b><span>Tap a food to hear it. Tap the star when you try one. Wellness Lab.</span></div></div>
   </section>
 
+  <section class="screen" id="s-play">
+    <div class="paper side"><p class="note">Everyday play, not from the therapist. Grown-ups stay close for the trampoline, swing and ladder.</p><div class="playGrid" id="playGrid"></div></div>
+    <div><div class="plate"><b>Play time</b><span>Run, jump, climb. One star each a day. Wellness Lab.</span></div></div>
+  </section>
+
+  <section class="screen" id="s-playOne">
+    <div class="paper"><div class="answer">
+      <div class="im" id="poIm"></div>
+      <div class="side"><div class="cap" id="poCap"></div><button class="did" id="poDid"></button></div>
+    </div></div>
+    <div><div class="plate"><b id="poPlate">Play time</b><span>Everyday play. Wellness Lab.</span></div></div>
+  </section>
+
+  <section class="screen" id="s-stars">
+    <div class="paper side" id="starsBox"></div>
+    <div><div class="plate"><b>My stars</b><span>Ten stars, one prize. Wellness Lab.</span></div></div>
+  </section>
+
   <section class="screen" id="s-gu">
     <div class="paper gu" id="gu"></div>
     <div><div class="plate"><b>Back office</b><span>For grown-ups. Wellness Lab.</span></div></div>
@@ -393,6 +447,7 @@ function pic(name,label,cls){return name?`<img class="${cls||"pic"}" src="img/${
 const KEY="wellness.v1";
 const S=Object.assign({feel:{},fmiss:[],ffmiss:[],tried:{},brush:{},visits:{},plates:{},set:{voice:true,brushSec:30}},(()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return {}}})());
 S.set=Object.assign({voice:true,brushSec:30},S.set||{});
+S.stars=Object.assign({got:{},total:0,given:[],prize:""},S.stars||{});
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 /* Move Lab's own log keeps its old key, so the Move room reads the same record Move Lab wrote on this device */
 const MKEY="movelab.v1";
@@ -438,6 +493,39 @@ const CAR='<svg class="car" viewBox="0 0 120 64"><path d="M10 44 L14 28 Q16 22 2
 function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>el.classList.remove("on"),1800)}
 const dotRow=(sel,n,done)=>{$(sel).innerHTML=Array.from({length:n},(_,i)=>`<i class="${i<done?"on":""}"></i>`).join("")};
 
+/* ---------- stars: one per thing per day; every W.stars.goal stars is a real-life prize ---------- */
+const GOAL=(W.stars&&W.stars.goal)||10;
+const STAR=st=>`<span class="stIc ${st||""}"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M12 2.6l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17l-5.7 3.1 1.2-6.4L2.8 9.3l6.4-.8z"/></svg></span>`;
+const starNow=()=>S.stars.total-S.stars.given.length*GOAL;
+const prizeTime=()=>starNow()>=GOAL;
+const NAMES={visit:{doctor:"Doctor visit",dentist:"Dentist visit",rest:"Bedtime"},game:{find:"Find it",heart:"Heartbeat",breathe:"Belly breath",faces:"Find the face"},
+  brush:{teeth:"Brushing"},feel:{checkin:"How I feel"},fam:{night:"Family move night"},food:{plate:"Rainbow plate"}};
+function starName(kind,id){if(kind==="move")return (W.moves.find(m=>m.id===id)||{}).name||id;if(kind==="play")return (W.play.find(p=>p.id===id)||{}).name||id;
+  if(kind==="tried")return "Tried "+((W.foods.find(f=>f.id===id)||{}).name||id);return (NAMES[kind]&&NAMES[kind][id])||id}
+function earn(kind,id){const k=today()+"|"+kind+"|"+id;if(S.stars.got[k])return false;
+  S.stars.got[k]=1;S.stars.total++;save();starUI(true);
+  if(starNow()===GOAL){toast("Ten stars! Prize time");setTimeout(()=>say("prize"),900)}else toast("Star earned · "+Math.min(starNow(),GOAL)+" of "+GOAL);
+  return true}
+function starUI(fresh){const n=Math.min(starNow(),GOAL);
+  $("#starBtn").innerHTML=STAR(n?"":"empty")+`<span>${n}/${GOAL}</span>`;
+  $("#starStrip").innerHTML=`<span class="starRow">${Array.from({length:GOAL},(_,i)=>STAR(i<n?(fresh&&i===n-1?"new":""):"empty")).join("")}</span><span class="count">${prizeTime()?"Prize time!":n+" of "+GOAL+" stars"}</span>`}
+$("#starBtn").onclick=()=>{sfx("tap");openStars()};
+$("#starStrip").onclick=()=>{sfx("tap");openStars()};
+function openStars(){const n=Math.min(starNow(),GOAL),t=today();
+  const todays=Object.keys(S.stars.got).filter(k=>k.startsWith(t+"|")).map(k=>{const [,kind,id]=k.split("|");return starName(kind,id)});
+  let h=`<div class="jar">${Array.from({length:GOAL},(_,i)=>STAR(i<n?"":"empty")).join("")}</div>`;
+  h+=`<div class="pbar" role="progressbar" aria-valuemin="0" aria-valuemax="${GOAL}" aria-valuenow="${n}"><i style="width:${n/GOAL*100}%"></i></div>`;
+  h+=`<div class="cap">${prizeTime()?"Ten stars!":n+" of "+GOAL+" stars"}</div>`;
+  if(prizeTime())h+=`<div class="prize">Prize time! Go find a grown-up.${S.stars.prize?"<br>Your prize: "+esc(S.stars.prize):""}</div><button class="go hold" id="gave"><span class="fillb"></span>${CHECK}<span>Grown-up: hold when the prize is given</span></button>`;
+  else h+=`<p class="list">${GOAL-n} more to your prize${S.stars.prize?": "+esc(S.stars.prize):""}.</p>`;
+  h+=`<p class="list"><b>Today:</b> ${todays.length?todays.map(esc).join(", "):"no stars yet"}.</p>`;
+  h+=`<p class="list">${S.stars.total} stars so far · ${S.stars.given.length} ${S.stars.given.length===1?"prize":"prizes"}</p>`;
+  $("#starsBox").innerHTML=h;
+  const g=$("#gave");if(g){let hh=null;g.addEventListener("pointerdown",()=>{g.classList.add("holding");hh=setTimeout(()=>{g.classList.remove("holding");
+      S.stars.given.push({date:t,prize:S.stars.prize||""});save();sfx("tile");starUI(false);say("prize_given");openStars()},1500)});
+    ["pointerup","pointerleave","pointercancel"].forEach(ev=>g.addEventListener(ev,()=>{clearTimeout(hh);g.classList.remove("holding")}))}
+  show("stars","My stars",!!curRoom);say(prizeTime()?"prize":"stars")}
+
 /* ---------- navigation ---------- */
 let cur="home",curRoom=null;
 function show(id,title,back){
@@ -447,7 +535,7 @@ function show(id,title,back){
   $("#title").textContent=title||"Wellness Lab";window.scrollTo(0,0);
 }
 $("#homeBtn").onclick=()=>{sfx("tap");goHome()};
-$("#backBtn").onclick=()=>{sfx("tap");if(curRoom)openRoom(curRoom);else goHome()};
+$("#backBtn").onclick=()=>{sfx("tap");if(cur==="playOne"){openPlay();return}if(curRoom)openRoom(curRoom);else goHome()};
 
 /* ---------- hallway ---------- */
 function roomDone(id){const t=today();
@@ -456,12 +544,13 @@ function roomDone(id){const t=today();
   if(id==="dentist")return (S.brush[t]||0)>0;
   if(id==="food")return !!S.plates[t];
   if(id==="doctor")return S.visits.doctor===t;
-  if(id==="rest")return S.visits.rest===t;return false}
+  if(id==="rest")return S.visits.rest===t;
+  if(id==="play")return Object.keys(S.stars.got).some(k=>k.startsWith(t+"|play|"));return false}
 function goHome(){curRoom=null;
   $("#hallScene").innerHTML=pic("scene-hall","Everett in the hallway","");
   $("#doors").innerHTML=W.rooms.map(r=>`<button class="door" data-r="${r.id}"><span class="im">${pic(r.img,r.name,"")}</span><span class="lbl">${esc(r.name)}</span>${mos(roomDone(r.id)?"":"empty")}</button>`).join("");
   $$(".door").forEach(b=>b.onclick=()=>{sfx("tap");openRoom(b.dataset.r)});
-  show("home");say("home");
+  starUI(false);show("home");say("home");
 }
 
 /* ---------- rooms ---------- */
@@ -483,6 +572,9 @@ const ROOMS={
   food:{scene:"scene-kitchen",cap:"Eat the rainbow.",tiles:()=>[
     {lbl:"Rainbow plate",sub:"One food of every color",img:"room-kitchen",go:startPlate},
     {lbl:"Food shelf",sub:"Hear the names, mark what you tried",img:"everett-carrot",go:openShelf}]},
+  play:{scene:"play-jump",cap:"Run, jump, climb and bounce.",tiles:()=>[
+    {lbl:"Pick a play",sub:W.play.filter(p=>S.stars.got[today()+"|play|"+p.id]).length+" of "+W.play.length+" today",img:"play-run",go:openPlay},
+    {lbl:"My stars",sub:Math.min(starNow(),GOAL)+" of "+GOAL+" stars",img:null,go:openStars}]},
   rest:{scene:"room-bedroom",cap:"Ready for bed.",tiles:()=>[
     {lbl:"Get ready for bed",sub:"Picture by picture",img:"everett-sleep-pj",go:()=>openSteps("rest")},
     {lbl:"Belly breath",sub:"Slow down before sleep",img:"everett-breathe",go:startBreathe}]}
@@ -511,7 +603,7 @@ function stepRender(){const s=ST.list[ST.i],last=ST.i===ST.list.length-1;
   say(s.say);
 }
 $("#stepGo").onclick=()=>{if(ST.i<ST.list.length-1){sfx("tap");ST.i++;stepRender()}
-  else{sfx("tile");S.visits[ST.kind]=today();save();toast("Tile earned");openRoom(curRoom)}};
+  else{sfx("tile");S.visits[ST.kind]=today();save();earn("visit",ST.kind);openRoom(curRoom)}};
 $("#stepIm").onclick=()=>$("#stepGo").click();
 
 /* ---------- Move room: Move Lab, unchanged in what it asks ---------- */
@@ -549,7 +641,7 @@ function renderEx(){const m=exM,t=today(),c=cnt(t,m.id),btn=$("#did");
   exFresh=false;
 }
 $("#did").onclick=()=>{const m=exM,t=today();if(cnt(t,m.id)>=m.daily){sfx("soft");return}
-  M.log[t]=M.log[t]||{};M.log[t][m.id]=(M.log[t][m.id]||0)+1;msave();exFresh=true;sfx("tile");renderEx();say("m_did")};
+  M.log[t]=M.log[t]||{};M.log[t][m.id]=(M.log[t][m.id]||0)+1;msave();exFresh=true;sfx("tile");earn("move",m.id);renderEx();say("m_did")};
 const fam={move:null,done:{}};
 const famPool=()=>W.moves.filter(m=>M.set.famMoves[m.id]);
 function openFam(){renderFam();show("fam","Family move night",true);say("fam")}
@@ -561,12 +653,12 @@ function renderFam(){const pl=people(),t=today();
   if(!fam.move){$("#famStage").innerHTML='<img class="on" src="img/move-stand.webp" alt="">';$("#famSteps").innerHTML="";
     $("#famHint").textContent=famPool().length?"Tap the button to pick tonight's move.":"No moves are switched on for family night. Grown-ups can choose them in the back office."}
   const all=pl.every(p=>fam.done[p.id]);
-  $("#famDone").textContent=M.fam[t]?(all&&fam.move?"Everyone moved. Tile earned.":"Tonight's tile is earned."):"";
+  $("#famDone").textContent=M.fam[t]?(all&&fam.move?"Everyone moved. Star earned.":"Tonight's star is earned."):"";
   const days=weekDays(0);
   $("#famWeek").innerHTML=days.map((d,i)=>`<span style="display:flex;flex-direction:column;align-items:center;gap:4px;font:700 14px/18px var(--plate);color:var(--ink-muted)">${mos(M.fam[dkey(d)]?"":"empty")}${DL[i]}</span>`).join("");
   $("#famCount").textContent=days.filter(d=>M.fam[dkey(d)]).length+" of 7 family nights this week";
 }
-function checkFam(){const pl=people(),t=today();if(fam.move&&pl.every(p=>fam.done[p.id])&&!M.fam[t]){M.fam[t]=fam.move.id;msave();sfx("tile");say("fam_done")}}
+function checkFam(){const pl=people(),t=today();if(fam.move&&pl.every(p=>fam.done[p.id])&&!M.fam[t]){M.fam[t]=fam.move.id;msave();sfx("tile");earn("fam","night");say("fam_done")}}
 $("#pick").onclick=()=>{const pool=famPool();if(!pool.length){sfx("soft");return}
   const choices=pool.length>1&&fam.move?pool.filter(m=>m.id!==fam.move.id):pool;
   fam.move=pickOne(choices);fam.done={};buildStage($("#famStage"),$("#famSteps"),fam.move);
@@ -590,7 +682,7 @@ $("#findBoard").addEventListener("pointerdown",async e=>{if(cur!=="find"||F.busy
     if(F.miss>=2){if(!F.missed.includes(want.id))F.missed.push(want.id);$("#findFx").innerHTML=want.z.map(([a,b,c])=>ringAt(a,b,c,"hint on")).join("")}return}
   F.busy=true;sfx("good");$("#findFx").innerHTML=want.z.map(([a,b,c])=>ringAt(a,b,c,"on")).join("");say(pickOne(["yes","found"]));
   F.i++;dotRow("#findDots",F.list.length,F.i);await wait(reduce?700:1400);if(cur!=="find")return;
-  if(F.i>=F.list.length){S.fmiss=F.missed;save();sfx("tile");toast("Tile earned");say("done");await wait(1200);if(cur==="find")openRoom("doctor")}else findRound()});
+  if(F.i>=F.list.length){S.fmiss=F.missed;save();sfx("tile");earn("game","find");say("done");await wait(1200);if(cur==="find")openRoom("doctor")}else findRound()});
 
 /* ---------- Heartbeat: drag the stethoscope to the heart, count the thumps ---------- */
 const H={n:0,round:0,on:false,playing:false,token:0,done:false};
@@ -622,7 +714,7 @@ $("#heartAgain").onclick=()=>{sfx("tap");$("#beats").innerHTML="";playBeats(fals
 $("#answers").addEventListener("click",async e=>{const b=e.target.closest(".ans");if(!b||H.done||H.playing)return;const v=+b.dataset.v;
   if(v!==H.n){sfx("soft");b.classList.add("dim");say("try");return}
   H.done=true;b.classList.add("right");sfx("good");await say("n"+v);H.round++;dotRow("#heartDots",3,H.round);await wait(reduce?400:900);if(cur!=="heart")return;
-  if(H.round>=3){sfx("tile");toast("Tile earned");say("done");await wait(1200);if(cur==="heart")openRoom("doctor")}else heartRound()});
+  if(H.round>=3){sfx("tile");earn("game","heart");say("done");await wait(1200);if(cur==="heart")openRoom("doctor")}else heartRound()});
 
 /* ---------- Brush with me: four sides, one at a time ---------- */
 const B={i:0,t0:0,raf:0,on:false};
@@ -640,7 +732,7 @@ function brushSide(){const s=BSIDE[B.i];$$(".q").forEach(q=>{const k=+q.dataset.
   const tick=now=>{if(cur!=="brush"||!B.on)return;const f=Math.min(1,(now-B.t0)/dur);$("#brushBar").style.width=(f*100)+"%";
     if(f>=1){sfx("good");B.i++;if(B.i>=4){brushDone();return}brushSide();return}B.raf=requestAnimationFrame(tick)};B.raf=requestAnimationFrame(tick)}
 function brushDone(){B.on=false;$$(".q").forEach(q=>{q.classList.remove("on");q.classList.add("done")});$("#brushBar").style.width="100%";
-  const t=today();S.brush[t]=(S.brush[t]||0)+1;save();sfx("tile");$("#brushCap").textContent="Sparkly clean!";say("b_done");
+  const t=today();S.brush[t]=(S.brush[t]||0)+1;save();sfx("tile");earn("brush","teeth");$("#brushCap").textContent="Sparkly clean!";say("b_done");
   $("#brushGo").innerHTML=CHECK+"<span>Done</span>";$("#brushGo").hidden=false;brushWeek()}
 $("#brushGo").onclick=()=>{sfx("tap");if(B.on)return;if(B.i>=4){openRoom("dentist");return}B.on=true;$("#brushGo").hidden=true;brushSide()};
 
@@ -648,7 +740,7 @@ $("#brushGo").onclick=()=>{sfx("tap");if(B.on)return;if(B.i>=4){openRoom("dentis
 function faceCard(f,attr){return `<button class="face" ${attr}><span class="im">${pic(f.img,f.word,"")}</span><span class="lbl">${esc(f.word)}</span></button>`}
 function openCheckin(){$("#faces13").innerHTML=W.feelings.map(f=>faceCard(f,`data-f="${f.id}"`)).join("");
   $$("#faces13 .face").forEach(b=>b.onclick=()=>{sfx("tap");feltIt(b.dataset.f)});show("checkin","How do I feel?",true);say("f_check")}
-function feltIt(id){const f=W.feelings.find(x=>x.id===id),t=today();S.feel[t]=S.feel[t]||[];S.feel[t].push(id);save();
+function feltIt(id){const f=W.feelings.find(x=>x.id===id),t=today();S.feel[t]=S.feel[t]||[];S.feel[t].push(id);save();earn("feel","checkin");
   $("#ansIm").innerHTML=pic(f.img,f.word,"");$("#ansCap").textContent=f.word;
   const h=f.help&&W.helps[f.help];
   $("#ansHelp").innerHTML=h?`<button class="tile" id="helpGo"><span class="im">${pic(h.img,h.label,"")}</span><span class="lbl">${esc(h.label)}</span></button>`:`<button class="go quiet" id="helpGo">${CHECK}<span>Okay</span></button>`;
@@ -662,7 +754,7 @@ function startBreathe(){BR.n=0;BR.on=false;BR.tk++;$("#ball").classList.remove("
 $("#brGo").onclick=async()=>{sfx("tap");if(BR.n>=3){openRoom(curRoom||"feel");return}if(BR.on)return;BR.on=true;$("#brGo").hidden=true;const tk=++BR.tk;
   for(let i=0;i<3;i++){if(tk!==BR.tk||cur!=="breathe")return;$("#brCap").textContent="Breathe in.";say("br_in");$("#ball").classList.add("in");await wait(4200);
     if(tk!==BR.tk||cur!=="breathe")return;$("#brCap").textContent="Breathe out.";say("br_out");$("#ball").classList.remove("in");await wait(4200);BR.n=i+1;dotRow("#brDots",3,BR.n)}
-  BR.on=false;sfx("tile");$("#brCap").textContent="Nice and calm.";say("br_done");$("#brGo").hidden=false;$("#brGo").innerHTML=CHECK+"<span>Done</span>"};
+  BR.on=false;sfx("tile");earn("game","breathe");$("#brCap").textContent="Nice and calm.";say("br_done");$("#brGo").hidden=false;$("#brGo").innerHTML=CHECK+"<span>Done</span>"};
 const FG={list:[],i:0,miss:0,busy:false,missed:[]};
 function startFaceGame(){const real=W.feelings.filter(f=>f.img);
   const back=S.ffmiss.map(id=>real.find(f=>f.id===id)).filter(Boolean);
@@ -675,7 +767,7 @@ function fgRound(){const want=FG.list[FG.i],real=W.feelings.filter(f=>f.img&&f.i
 async function fgTap(b){if(FG.busy)return;const want=FG.list[FG.i];
   if(b.dataset.f!==want.id){sfx("soft");b.classList.add("dim");FG.miss++;if(!FG.missed.includes(want.id))FG.missed.push(want.id);say("try");return}
   FG.busy=true;b.classList.add("pick");sfx("good");say("fe_"+want.id);FG.i++;dotRow("#fgDots",FG.list.length,FG.i);await wait(reduce?900:1800);if(cur!=="faceGame")return;
-  if(FG.i>=FG.list.length){S.ffmiss=FG.missed;save();sfx("tile");toast("Tile earned");say("done");await wait(1200);if(cur==="faceGame")openRoom("feel")}else fgRound()}
+  if(FG.i>=FG.list.length){S.ffmiss=FG.missed;save();sfx("tile");earn("game","faces");say("done");await wait(1200);if(cur==="faceGame")openRoom("feel")}else fgRound()}
 
 /* ---------- Kitchen: rainbow plate and food shelf ---------- */
 const PL={i:0,order:[],busy:false,got:{}};
@@ -691,17 +783,29 @@ function plRound(){const c=PL.order[PL.i];PL.busy=false;$("#plWord").textContent
 async function plTap(b){if(PL.busy)return;const f=W.foods.find(x=>x.id===b.dataset.id),c=PL.order[PL.i];
   if(f.color!==c.id){sfx("soft");b.classList.add("dim");say("food_"+f.id);return}
   PL.busy=true;sfx("good");PL.got[c.id]=f;drawPlate();await say("food_"+f.id);PL.i++;await wait(reduce?300:700);if(cur!=="plate")return;
-  if(PL.i>=PL.order.length){S.plates[today()]=1;save();sfx("tile");$("#plWord").textContent="Full!";$("#plWord").style.color="";$("#plChoices").innerHTML="";
+  if(PL.i>=PL.order.length){S.plates[today()]=1;save();sfx("tile");earn("food","plate");$("#plWord").textContent="Full!";$("#plWord").style.color="";$("#plChoices").innerHTML="";
     $("#plMission").hidden=false;$("#plMission").innerHTML=mos("")+"<span>Tonight at dinner, try one new color.</span>";sayAll(["plate_done","mission"])}else plRound()}
 function openShelf(){const t=today();
   $("#shMission").innerHTML=mos("")+"<span>Tonight at dinner, try one new color.</span>";
   $("#shelf").innerHTML=W.foods.map(f=>`<button class="food" data-id="${f.id}"><span class="tag" data-try="${f.id}" aria-label="I tried it">${mos(S.tried[f.id]?"":"empty")}</span><span class="im">${pic(f.img,f.name,"")}</span><span class="lbl">${esc(f.name)}</span></button>`).join("");
   $$("#shelf .food").forEach(b=>b.onclick=e=>{const id=b.dataset.id;
-    if(e.target.closest("[data-try]")){if(!S.tried[id]){S.tried[id]=t;save();sfx("tile");say("tried");openShelfRefresh()}else{sfx("soft")}return}
+    if(e.target.closest("[data-try]")){if(!S.tried[id]){S.tried[id]=t;save();sfx("tile");earn("tried",id);say("tried");openShelfRefresh()}else{sfx("soft")}return}
     sfx("tap");say("food_"+id)});
   show("shelf","Food shelf",true);say("shelf");
 }
 function openShelfRefresh(){$$("#shelf [data-try]").forEach(el=>{el.innerHTML=mos(S.tried[el.dataset.try]?"":"empty")})}
+
+/* ---------- Play time: everyday play, not from the therapist ---------- */
+function openPlay(){const t=today();
+  $("#playGrid").innerHTML=W.play.map(p=>`<button class="pcard" data-id="${p.id}"><span class="tag">${STAR(S.stars.got[t+"|play|"+p.id]?"":"empty")}</span><span class="im">${pic(p.img,p.name,"")}</span><span class="lbl">${esc(p.name)}</span></button>`).join("");
+  $$("#playGrid .pcard").forEach(b=>b.onclick=()=>{sfx("tap");openPlayOne(b.dataset.id)});
+  show("play","Play time",true);say("play_list")}
+let poP=null;
+function openPlayOne(id){poP=W.play.find(p=>p.id===id);$("#poIm").innerHTML=pic(poP.img,poP.name,"");$("#poCap").textContent=poP.tip;$("#poPlate").textContent="Play time · "+poP.name;
+  renderPlayOne();show("playOne",poP.name,true);say(poP.say)}
+function renderPlayOne(){const got=S.stars.got[today()+"|play|"+poP.id],b=$("#poDid");
+  b.className=got?"did after":"did";b.innerHTML=got?STAR("")+"<span>Star earned today</span>":CHECK+"<span>I did it</span>"}
+$("#poDid").onclick=async()=>{if(S.stars.got[today()+"|play|"+poP.id]){sfx("soft");return}sfx("tile");earn("play",poP.id);renderPlayOne();await say("star");await wait(reduce?300:900);if(cur==="playOne")openPlay()};
 
 /* ---------- grown-ups (press and hold the gear) ---------- */
 (function(){const g=$("#gear");let h=null,opened=false;
@@ -725,6 +829,12 @@ function renderGU(){const days=weekDays(guWeek),wk=dkey(days[0]);
   h+=`<h2>Notes for the therapist</h2><textarea id="note" placeholder="Wobbly on the left? Tired? Loved it?">${esc(M.notes[wk]||"")}</textarea>`;
   h+=`<h2>Rescue Rise: front leg</h2><p class="small">Ask the PT which leg should be in front for Everett, then set it here. Use the mirror button so the picture shows the same side.</p><div class="row">${["Left","Right"].map(s=>`<button class="chip${M.set.lead===s.toLowerCase()?" on":""}" data-lead="${s.toLowerCase()}">${s} leg in front</button>`).join("")}<button class="chip${M.set.mirror?" on":""}" id="mir">Mirror the picture</button></div>`;
   h+=`<h2>Family move night</h2><p class="small">Only moves switched on here can be picked. Check with the PT before adding any.</p><div class="row">${W.moves.map(m=>`<button class="chip${M.set.famMoves[m.id]?" on":""}" data-fm="${m.id}">${esc(m.name)}</button>`).join("")}<button class="chip${M.set.felix?" on":""}" id="fx">Felix plays</button></div>`;
+  const sw=days.map(d=>Object.keys(S.stars.got).filter(k=>k.startsWith(dkey(d)+"|")).length);
+  h+=`<h2>Stars</h2><p class="small">One star the first time each day Everett finishes a move, a game, a visit, a food or a play. Every ${GOAL} stars is a real-life prize. Now: ${Math.min(starNow(),GOAL)} of ${GOAL}${prizeTime()?" (prize time)":""}. ${S.stars.total} stars so far, ${S.stars.given.length} prizes given.</p>`;
+  h+=`<div class="scroll"><table><tr><th>Stars</th>${days.map((d,i)=>`<th>${DL[i]}<br>${d.getDate()}</th>`).join("")}<th>Total</th></tr><tr><td>Earned</td>${sw.map(n=>`<td>${n||""}</td>`).join("")}<td><b>${sw.reduce((a,b)=>a+b,0)}</b></td></tr></table></div>`;
+  h+=`<label class="small" for="prizeIn">Next prize (shown to Everett at ten stars)</label><input id="prizeIn" type="text" maxlength="60" value="${esc(S.stars.prize||"")}" placeholder="Ice cream after dinner" style="min-height:44px;font:inherit;font-size:16px;padding:0 10px;border:1px solid var(--ink);border-radius:8px;width:100%;max-width:420px">`;
+  h+=`<div class="row"><button class="chip" id="stPlus">Add a star</button><button class="chip" id="stMinus">Take one away</button></div>`;
+  if(S.stars.given.length)h+=`<p class="small">Prizes given: ${S.stars.given.slice().reverse().map(g=>esc(g.date)+(g.prize?" ("+esc(g.prize)+")":"")).join(", ")}</p>`;
   const tried=Object.keys(S.tried).map(id=>W.foods.find(f=>f.id===id)).filter(Boolean);
   h+=`<h2>Foods tried</h2><p class="small">${tried.length?tried.map(f=>esc(f.name)+" ("+esc(S.tried[f.id])+")").join(", "):"None marked yet. Everett marks a food on the Food shelf after he tries it."}</p>`;
   h+=`<h2>To revisit</h2><p class="small">Body words missed last time: ${S.fmiss.length?S.fmiss.map(esc).join(", "):"none"}. Faces missed last time: ${S.ffmiss.length?S.ffmiss.map(esc).join(", "):"none"}. These come first next time.</p>`;
@@ -741,11 +851,14 @@ function renderGU(){const days=weekDays(guWeek),wk=dkey(days[0]);
   el.querySelector("#mir").onclick=()=>{M.set.mirror=!M.set.mirror;msave();renderGU()};
   el.querySelectorAll("[data-fm]").forEach(b=>b.onclick=()=>{M.set.famMoves[b.dataset.fm]=!M.set.famMoves[b.dataset.fm];msave();fam.move=null;renderGU()});
   el.querySelector("#fx").onclick=()=>{M.set.felix=!M.set.felix;msave();fam.done={};renderGU()};
+  el.querySelector("#prizeIn").oninput=e=>{S.stars.prize=e.target.value.trim();save()};
+  el.querySelector("#stPlus").onclick=()=>{S.stars.total++;S.stars.got[today()+"|grown-up|"+Date.now()]=1;save();starUI(false);renderGU()};
+  el.querySelector("#stMinus").onclick=()=>{if(starNow()<=0)return;const ks=Object.keys(S.stars.got).filter(k=>k.startsWith(today()+"|"));if(ks.length)delete S.stars.got[ks[ks.length-1]];S.stars.total--;save();starUI(false);renderGU()};
   el.querySelector("#vox").onclick=()=>{S.set.voice=!S.set.voice;save();renderGU()};
   el.querySelectorAll("[data-bs]").forEach(b=>b.onclick=()=>{S.set.brushSec=+b.dataset.bs;save();renderGU()});
   el.querySelector("#copy").onclick=()=>{const lines=["Everett, week of "+label];
     W.moves.forEach(m=>lines.push(m.sheet+": "+days.filter(d=>cnt(dkey(d),m.id)>=m.daily).length+" of "+m.weekly+" days"));
-    lines.push("Family move night: "+fn+" nights");lines.push("Brushing: "+days.filter(d=>S.brush[dkey(d)]).length+" days");
+    lines.push("Family move night: "+fn+" nights");lines.push("Stars this week: "+sw.reduce((a,b)=>a+b,0));lines.push("Brushing: "+days.filter(d=>S.brush[dkey(d)]).length+" days");
     if(M.set.lead)lines.push("Half kneeling front leg: "+M.set.lead);if(M.notes[wk])lines.push("Notes: "+M.notes[wk]);
     const txt=lines.join("\n");(navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>toast("Summary copied"),()=>toast("Copy is blocked here"))};
   const rb=el.querySelector("#reset");let rh=null;
@@ -753,13 +866,13 @@ function renderGU(){const days=weekDays(guWeek),wk=dkey(days[0]);
   ["pointerup","pointerleave","pointercancel"].forEach(ev=>rb.addEventListener(ev,()=>clearTimeout(rh)));
 }
 
-window.__wl={S,M,go:openRoom,home:goHome};
+window.__wl={S,M,go:openRoom,home:goHome,earn,openPlay,openStars};
 goHome();
 })();
 </script>
 <!-- app-version: start -->
 <!-- Kept in step with BATON.md. To change it, change BATON.md and run tools/sync_versions.py. -->
-<script>window.APP_VERSION={"app": "Wellness Lab", "code": "WGT-107", "version": "v3", "date": "2026-12-16"};</script>
+<script>window.APP_VERSION={"app": "Wellness Lab", "code": "WGT-107", "version": "v6", "date": "2026-12-20"};</script>
 <!-- app-version: end -->
 </body>
 </html>
