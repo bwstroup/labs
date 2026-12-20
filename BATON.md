@@ -31,7 +31,7 @@ Code copies Version and Date into each app with `python3 tools/sync_versions.py`
 | Dino World | WGT-104 | `dino-world` | free | v6 | 2026-12-12 |
 | Observatory forward page | WGT-102 | `everetts-observatory` | free | v2 | 2026-12-12 |
 | Vehicle Lot forward page | WGT-105 | `vehicle-lot` | free | v2 | 2026-12-12 |
-| Letter Lookout | WGT-101 | `alphabet-zoo` | Code | v4 | 2026-12-20 |
+| Letter Lookout | WGT-101 | `alphabet-zoo` | free | v5 | 2026-12-20 |
 | Launchers | — | `launcher` | free | v8 | 2026-12-20 |
 | Matter and Motion | WGT-128 | `matter-and-motion` | free | v11 | 2026-12-16 |
 | Shared engine | ENG-01 | `shared/engine` | free | v5 | 2026-12-08 |
