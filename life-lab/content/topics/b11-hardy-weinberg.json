@@ -1,0 +1,67 @@
+{
+ "id": "b11-hardy-weinberg",
+ "module": "B11",
+ "title": "Hardy-Weinberg: the baseline",
+ "level": "L1",
+ "prereqs": [],
+ "interactive": {
+  "tool": "graph",
+  "model": "hardy-weinberg",
+  "caption": "Fig. 1 · Two alleles, A and a. Set the share of A; see the three genotypes in 100 people.",
+  "eqCaption": "The three genotype shares always add to 1."
+ },
+ "idea": [
+  "If mating is random and nothing else acts, allele shares stay the same from one generation to the next.",
+  "Genotypes then sit at p², 2pq and q². Any change from this tells you something is acting."
+ ],
+ "mechanism": {
+  "text": [
+   "Each child gets one allele from each parent, picked at random from the gene pool. The chance of two A's is p times p, of two a's q times q, and of one of each 2pq: A from mother and a from father, or the other way.",
+   "Selection, drift, migration, mutation and choosy mating all push away from these numbers. That makes them the zero line evolution is measured from."
+  ],
+  "equation": {
+   "tex": "\\begin{gathered}p + q = 1\\\\ p^2 + 2pq + q^2 = 1\\end{gathered}",
+   "caption": "Allele shares, then genotype shares."
+  }
+ },
+ "try": {
+  "q": "Set p to 0.5. What share of people are carriers, Aa? Is that as high as it gets?",
+  "a": [
+   "Half: 2 × 0.5 × 0.5 = 0.5. That is the most possible; at any other p there are fewer carriers."
+  ]
+ },
+ "mission": {
+  "task": "A recessive trait shows in 9 of every 100 people. Work out q, p and how many of the 100 are carriers. Draw the 100 people as a grid. Then check.",
+  "answer": {
+   "src": "figures/hardy-weinberg-answer.svg",
+   "alt": "A 10 by 10 grid: 49 AA, 42 Aa carriers and 9 aa, with the working q = 0.3, p = 0.7, 2pq = 0.42",
+   "caption": "q = 0.3, p = 0.7, so 42 in 100 are carriers.",
+   "credit": "Hand-built SVG for Life Lab · Code"
+  }
+ },
+ "threads": [
+  {
+   "id": "b11-drift",
+   "label": "Drift: a push away"
+  },
+  {
+   "id": "b11-selection",
+   "label": "Selection: another push"
+  },
+  {
+   "id": "b2-mendel-to-linkage",
+   "label": "Mendel to linkage"
+  }
+ ],
+ "reading": [
+  {
+   "cite": "G. H. Hardy, Mendelian proportions in a mixed population, Science 28 (1908) 49–50.",
+   "url": "https://doi.org/10.1126/science.28.706.49",
+   "note": "A mathematician's one-page letter; Weinberg found the same that year."
+  },
+  {
+   "cite": "John Gillespie, Population Genetics: A Concise Guide, 2nd edition (Johns Hopkins University Press, 2004).",
+   "note": "Short and exact: the models on these cards, worked through."
+  }
+ ]
+}

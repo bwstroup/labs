@@ -282,6 +282,154 @@ def kin_draw():
 figure("kinesin-answer", 600, 410, "Kinesin walks hand over hand toward a microtubule's plus end, 8 nm and one ATP per step", kin_draw)
 
 
+# ======================= B11 Evolutionary biology, Batch A (answer figures) =======================
+def arrowhead(x, y, ang, c=INK, w=2.5, h=10):
+    a1, a2 = ang + 2.6, ang - 2.6
+    return path(f"M{x + h * math.cos(a1):.1f},{y + h * math.sin(a1):.1f} L{x:.1f},{y:.1f} L{x + h * math.cos(a2):.1f},{y + h * math.sin(a2):.1f}", c, w)
+
+
+# ---------- 9. Hardy-Weinberg: 9 in 100 show the recessive trait ----------
+def hw_draw():
+    o = text(20, 34, "100 people, 9 of them aa", 20, INK, "start", 700)
+    k = 0
+    for n, c, fo in [(49, A1, 0.9), (42, A1, 0.35), (9, A2, 0.9)]:
+        for _ in range(n):
+            x, y = 24 + (k % 10) * 26, 56 + (k // 10) * 26
+            o += rect(x, y, 22, 22, INK, 0, c, fo)
+            k += 1
+    for i, (s, c, fo) in enumerate([("AA: 49", A1, 0.9), ("Aa: 42, carriers", A1, 0.35), ("aa: 9, show it", A2, 0.9)]):
+        o += rect(310, 66 + i * 36, 22, 22, INK, 0, c, fo) + text(342, 84 + i * 36, s, 20, INK, "start")
+    steps = ["q² = 0.09, so q = 0.3", "p = 1 − q = 0.7", "carriers 2pq = 2 × 0.7 × 0.3", "= 0.42: 42 in 100"]
+    for i, s in enumerate(steps):
+        o += text(310, 216 + i * 30, s, 20, INK if i < 3 else A2, "start", 700 if i == 3 else 400)
+    o += text(24, 340, "Most copies of a rare recessive allele hide in carriers:", 18, INK2, "start")
+    o += text(24, 366, "42 people carry one a, only 9 show it.", 18, INK2, "start")
+    return o
+
+
+figure("hardy-weinberg-answer", 600, 400, "Hardy-Weinberg: 9 in 100 recessive means 42 in 100 carriers", hw_draw)
+
+
+# ---------- 10. Selection: the S-shaped climb ----------
+def sel_draw():
+    X = lambda t: 70 + 480 * t / 1200
+    Y = lambda p: 330 - 270 * p
+    P = lambda t: (lambda o: o / (1 + o))((0.01 / 0.99) * 1.01 ** t)
+    o = ln(70, 330, 560, 330, INK, 2) + ln(70, 50, 70, 330, INK, 2)
+    for t in range(0, 1201, 300):
+        o += ln(X(t), 330, X(t), 338, INK, 2) + text(X(t), 362, str(t), 18, INK2)
+    for p in (0, 0.5, 1):
+        o += ln(62, Y(p), 70, Y(p), INK, 2) + text(56, Y(p) + 6, f"{p:g}", 18, INK2, "end")
+    o += path(" ".join(f"{'M' if i == 0 else 'L'}{X(i * 10):.1f},{Y(P(i * 10)):.1f}" for i in range(121)), A1, 3.5)
+    tm = math.log(99) / math.log(1.01)
+    o += circ(X(tm), Y(0.5), 8, CARD, 3, A2) + text(X(tm) + 16, Y(0.5) + 6, "fastest at 50%", 20, INK, "start", 700)
+    o += ln(X(370), Y(0.06) - 6, X(150) + 4, Y(P(150)) + 2, INK2, 1.5) + text(X(380), Y(0.06), "slow start: few copies", 18, INK2, "start") + text(X(1180), Y(0.88), "slow finish:", 18, INK2, "end") + text(X(1180), Y(0.88) + 24, "few left to replace", 18, INK2, "end")
+    o += text(315, 394, "generations, s = 1% (1% to 99% in about 920)", 18, INK2)
+    o += text(80, 34, "share of the better allele", 18, INK2, "start")
+    return o
+
+
+figure("selection-answer", 600, 410, "Selection: the better allele climbs in an S-curve, fastest at 50%", sel_draw)
+
+
+# ---------- 11. Drift: small against large populations ----------
+def drift_draw():
+    import random
+    rnd = random.Random(2026)
+    o = ""
+    for col, (N, title) in enumerate([(10, "10 gene copies"), (500, "500 gene copies")]):
+        x0 = 40 + col * 290
+        X = lambda g: x0 + 240 * g / 100
+        Y = lambda p: 300 - 220 * p
+        o += text(x0 + 120, 40, title, 20, INK, "middle", 700) + ln(x0, 300, x0 + 240, 300, INK, 2) + ln(x0, 80, x0, 300, INK, 2)
+        o += text(x0 - 8, Y(1) + 6, "1", 18, INK2, "end") + text(x0 - 8, Y(0) + 6, "0", 18, INK2, "end")
+        for L in range(5):
+            k, pts = N // 2, []
+            for g in range(101):
+                pts.append(k / N)
+                if 0 < k < N:
+                    k = sum(1 for _ in range(N) if rnd.random() < k / N)
+            o += path(" ".join(f"{'M' if g == 0 else 'L'}{X(g):.1f},{Y(p):.1f}" for g, p in enumerate(pts)), A1 if L % 2 == 0 else A2, 2.5)
+        o += text(x0 + 120, 330, "100 generations", 18, INK2)
+    o += text(40, 372, "Small: lines hit 0 (lost) or 1 (fixed) within a few dozen generations.", 18, INK, "start")
+    o += text(40, 398, "Large: lines wander slowly near where they started.", 18, INK, "start")
+    return o
+
+
+figure("drift-answer", 600, 410, "Drift: in a small population a neutral allele is soon lost or fixed; in a large one it wanders slowly", drift_draw)
+
+
+# ---------- 12. Hamilton's rule: a sibling and a cousin ----------
+def ham_draw():
+    o = text(20, 36, "Helping costs you C = 1 offspring. When does it pay?", 20, INK, "start", 700)
+    rows = [("sibling", "r = 1/2", "help if 1/2 × B > 1", "so B > 2", 0.5), ("cousin", "r = 1/8", "help if 1/8 × B > 1", "so B > 8", 0.125)]
+    for i, (who, r, rule, ans, rv) in enumerate(rows):
+        y = 100 + i * 140
+        o += rect(20, y - 34, 560, 118, INK2, 1.5, A1 if i == 0 else A2, 0.08)
+        o += text(40, y, who, 22, INK, "start", 700) + text(40, y + 30, r, 20, INK2, "start")
+        o += text(200, y, rule, 20, INK, "start") + text(200, y + 34, ans, 22, A2, "start", 700)
+        # a small balance: r B on the left, C on the right, level at the break-even point
+        bx = 470
+        o += path(f"M{bx},{y + 4} l-10,44 l20,0 z", INK2, 1.5, INK2, 0.4) + ln(bx - 70, y + 4, bx + 70, y + 4, INK, 3)
+        o += text(bx - 70, y - 6, "r × B", 18, INK) + text(bx + 70, y - 6, "C", 18, INK)
+        o += text(bx, y + 70, f"level at B = {int(1 / rv)}", 18, INK2)
+    o += text(20, 392, "Haldane's joke: he would jump in a river for two brothers or eight cousins.", 18, INK2, "start")
+    return o
+
+
+figure("hamilton-answer", 600, 410, "Hamilton's rule for a sibling (B > 2C) and a cousin (B > 8C)", ham_draw)
+
+
+# ---------- 13. Hawks and doves with V = 2, C = 10 ----------
+def hd_draw():
+    o = text(20, 34, "Payoff to the row player, V = 2, C = 10", 20, INK, "start", 700)
+    cells = [("", "meets hawk", "meets dove"), ("hawk", "(V − C)/2 = −4", "V = 2"), ("dove", "0", "V/2 = 1")]
+    for i, row in enumerate(cells):
+        for j, s in enumerate(row):
+            x, y, w = 20 + [0, 90, 260][j], 50 + i * 44, [90, 170, 130][j]
+            if i and j:
+                o += rect(x, y, w, 44, INK2, 1.5, CARD)
+            o += text(x + w / 2, y + 29, s, 19, INK, "middle", 700 if (i == 0 or j == 0) else 400)
+    X = lambda h: 70 + 460 * h
+    Y = lambda w: 330 - 22 * (w + 4)
+    o += ln(70, 330, 540, 330, INK, 2) + ln(70, 194, 70, 330, INK, 2) + ln(70, Y(0), 540, Y(0), RULE, 1.5)
+    o += ln(X(0), Y(2), X(1), Y(-4), A2, 3.5) + ln(X(0), Y(1), X(1), Y(0), A1, 3.5)
+    o += text(X(1) + 8, Y(-4) + 6, "hawk", 18, INK, "start") + text(X(1) + 8, Y(0) - 4, "dove", 18, INK, "start")
+    o += ln(X(0.2), 194, X(0.2), 330, INK, 2) + circ(X(0.2), Y(0.8), 7, CARD, 3, INK)
+    o += text(X(0.2) + 12, 318, "stable: 20% hawks = V/C", 20, A2, "start", 700)
+    o += text(70, 356, "0", 18, INK2) + text(540, 356, "all hawks", 18, INK2, "end") + text(305, 356, "share of hawks", 18, INK2)
+    o += text(20, 392, "Fewer than 20% hawks: hawks earn more. More: doves earn more.", 18, INK2, "start")
+    return o
+
+
+figure("hawk-dove-answer", 600, 410, "Hawks and doves: with V = 2 and C = 10 the stable share of hawks is 20%", hd_draw)
+
+
+# ---------- 14. Fisher's sex ratio: the loop that holds 1 to 1 ----------
+def fisher_draw():
+    cx, cy, R = 300, 215, 120
+    o = text(300, 34, "Why 1 to 1 holds", 22, INK, "middle", 700)
+    o += circ(cx, cy, 46, INK, 2.5, A1, 0.12) + text(cx, cy - 4, "1 to 1", 22, INK, "middle", 700) + text(cx, cy + 22, "stable", 18, INK2)
+    boxes = [(-90, "too few males"), (0, "each son has more mates:"), (90, "parents with more sons"), (180, "males grow commoner")]
+    lines2 = {0: "sons worth more", 90: "leave more grandchildren", 180: "back toward 1 to 1"}
+    for deg, s in boxes:
+        a = math.radians(deg)
+        x, y = cx + R * 1.55 * math.cos(a), cy + R * 1.0 * math.sin(a)
+        o += text(x, y, s, 19, INK, "middle", 700 if deg == -90 else 400)
+        if deg in lines2:
+            o += text(x, y + 24, lines2[deg], 19, INK)
+    for d0 in (-60, 30, 120, 210):
+        a0, a1 = math.radians(d0 - 22), math.radians(d0 + 22)
+        x0, y0, x1, y1 = cx + 150 * math.cos(a0), cy + 105 * math.sin(a0), cx + 150 * math.cos(a1), cy + 105 * math.sin(a1)
+        o += path(f"M{x0:.1f},{y0:.1f} A150,105 0 0 1 {x1:.1f},{y1:.1f}", A2, 3)
+        o += arrowhead(x1, y1, a1 + math.pi / 2, A2)
+    o += text(300, 396, "The same loop runs the other way when females are rarer.", 18, INK2)
+    return o
+
+
+figure("sex-ratio-answer", 600, 410, "Fisher's sex ratio: whichever sex is rarer is worth more, which pulls the ratio back to 1 to 1", fisher_draw)
+
+
 def main():
     out = {}
     for name, F in FIGS.items():

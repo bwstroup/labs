@@ -1,0 +1,73 @@
+{
+ "id": "b11-drift",
+ "module": "B11",
+ "title": "Drift: evolution by chance",
+ "level": "L1",
+ "prereqs": [
+  {
+   "id": "b11-hardy-weinberg",
+   "label": "Hardy-Weinberg"
+  }
+ ],
+ "interactive": {
+  "tool": "graph",
+  "model": "drift",
+  "caption": "Fig. 1 · Five populations of one size, each a random draw from the last. Pick a run to see other draws.",
+  "eqCaption": "Fixed with chance equal to the starting share."
+ },
+ "idea": [
+  "Each generation is a random sample of the last, so allele shares wander even when no allele is better.",
+  "In a small population an allele is soon lost or fixed by luck alone; in a large one it wanders slowly."
+ ],
+ "mechanism": {
+  "text": [
+   "Picture a bag of N gene copies. The next generation is N copies drawn from it, with replacement. By chance some copies are drawn twice and some not at all, so the shares move.",
+   "Sooner or later every neutral allele is lost or fixed. The chance it ends fixed equals its share now, so a new mutation, one copy in N, wins 1 time in N.",
+   "That is why small populations lose variety fast, and why most new neutral mutations vanish."
+  ],
+  "equation": {
+   "tex": "\\begin{gathered}P(\\text{fixed}) = p_0\\\\ \\text{new mutation: } \\tfrac{1}{N}\\end{gathered}",
+   "caption": "The chance a neutral allele is fixed."
+  }
+ },
+ "try": {
+  "q": "Set 10 gene copies, then 1000. Why do the lines end so differently in 150 generations?",
+  "a": [
+   "Each draw of 10 can move the share by 10% or more; a draw of 1000 moves it by about 2%. Small populations hit 0 or 1 quickly."
+  ]
+ },
+ "mission": {
+  "task": "Draw two sketches of five drifting lines starting at 50%: one for a population of 10 gene copies and one for 500. Then check.",
+  "answer": {
+   "src": "figures/drift-answer.svg",
+   "alt": "Two panels. With 10 copies the five lines hit 0 or 1 within a few dozen generations; with 500 they wander near the middle",
+   "caption": "Small: lost or fixed fast. Large: slow wandering.",
+   "credit": "Hand-built SVG for Life Lab · Code"
+  }
+ },
+ "threads": [
+  {
+   "id": "math-lab/MATH/prob",
+   "label": "Probability"
+  },
+  {
+   "id": "b11-coalescent",
+   "label": "The coalescent: drift backward"
+  },
+  {
+   "id": "b11-molecular-clock",
+   "label": "The molecular clock"
+  }
+ ],
+ "reading": [
+  {
+   "cite": "Motoo Kimura, Evolutionary rate at the molecular level, Nature 217 (1968) 624–626.",
+   "url": "https://doi.org/10.1038/217624a0",
+   "note": "The neutral theory: much of the change in DNA is drift."
+  },
+  {
+   "cite": "John Gillespie, Population Genetics: A Concise Guide, 2nd edition (Johns Hopkins University Press, 2004).",
+   "note": "Short and exact: the models on these cards, worked through."
+  }
+ ]
+}

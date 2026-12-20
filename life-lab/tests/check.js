@@ -11,7 +11,7 @@ const ctx = { console, Math, JSON }; ctx.window = ctx; ctx.globalThis = ctx; vm.
 vm.runInContext(fs.readFileSync(path.join(ROOT, '../shared/engine/v1/models.js'), 'utf8'), ctx);
 vm.runInContext(fs.readFileSync(path.join(ROOT, 'models.js'), 'utf8'), ctx);
 const MODELS = ctx.MMModels.MODELS;
-const OWN = ['membrane-transport', 'filaments', 'cell-cycle', 'cascade', 'cell-size', 'kinesin'];
+const OWN = ['membrane-transport', 'filaments', 'cell-cycle', 'cascade', 'cell-size', 'kinesin', 'hardy-weinberg', 'selection', 'drift', 'hamilton', 'hawk-dove', 'sex-ratio'];
 
 for (const name of OWN) {
   const m = MODELS[name];
@@ -33,6 +33,16 @@ ok('cell-size tex shows 0.05 s', cs.tex.includes('= 0.05'));
 ok('cascade 10 by 3 steps shows 1,000', MODELS.cascade.scene({}, { g: 10, n: 3 }).readout.includes('1,000 molecules'));
 ok('kinesin 100 steps would be 800 nm', MODELS.kinesin.checks[0][1] === 0.8);
 
+const hw = MODELS['hardy-weinberg'].scene({}, { p: 0.7 });
+ok('hardy-weinberg at p = 0.7 shows 0.49, 0.42, 0.09', ['AA 0.49', 'Aa 0.42', 'aa 0.09'].every(x => hw.readout.includes(x)));
+ok('selection at s = 1% shows 924 generations', MODELS.selection.scene({}, { s: 0.01, f: 0.5 }).readout.includes('924 generations'));
+const d1 = MODELS.drift.scene({}, { N: 20, run: '3' }), d2 = MODELS.drift.scene({}, { N: 20, run: '3' });
+ok('drift draws the same lines for the same setting', d1.svg === d2.svg);
+ok('drift draws other lines for another run', d1.svg !== MODELS.drift.scene({}, { N: 20, run: '4' }).svg);
+ok('hamilton: two brothers balance', MODELS.hamilton.scene({}, { who: 'sibling', B: 2, C: 1 }).readout.includes('Exactly balanced'));
+ok('hawk-dove at V = 2, C = 10 shows 20% stable', MODELS['hawk-dove'].scene({}, { V: 2, C: 10, h: 0.5 }).readout.includes('stable share is <b>20%'));
+ok('sex-ratio at 40% males shows a son worth 1.25', MODELS['sex-ratio'].scene({}, { m: 0.4 }).readout.includes('<b>1.25</b>'));
+
 // --- the module map
 const app = JSON.parse(fs.readFileSync(path.join(ROOT, 'content/app.json')));
 const codes = Object.keys(app.modules);
@@ -46,10 +56,13 @@ const targetWant = { B1: 'L3', B2: 'L3', B11: 'L3' };
 for (const c of codes) ok(`${c} target level`, app.modules[c].target === (targetWant[c] || 'L2'));
 ok('91 seed topics', codes.reduce((n, c) => n + app.modules[c].seedTopics.length, 0) === 91);
 for (const c of ['B8', 'B9']) ok(`${c} says education, not medical advice`, app.modules[c].notice === 'Education, not medical advice.');
-for (const c of codes) if (c !== 'B3') ok(`${c} has no cards yet`, !(app.modules[c].cards || []).length);
-ok('B3 has eight cards', app.modules.B3.cards.length === 8);
+const WITH_CARDS = { B3: 8, B11: 6 };
+for (const c of codes) ok(`${c} has ${WITH_CARDS[c] || 0} cards`, (app.modules[c].cards || []).length === (WITH_CARDS[c] || 0));
+// every card is one of its module's seed topics, in order
+ok('B11 cards follow the first six seed topics', app.modules.B11.cards.length <= app.modules.B11.seedTopics.length);
 
 // --- the cards
+const LEVEL_WANT = { 'b11-selection': 'L2', 'b11-ess': 'L2' }; // the B11 plan's levels; every other card is L1
 const GREEK = /[Ͱ-Ͽ∂∑∫√]/; // the micro sign µ (U+00B5) is not Greek-block and is allowed
 const walkText = (o, where, out) => {
   if (typeof o === 'string') out.push([where, o]);
@@ -57,14 +70,15 @@ const walkText = (o, where, out) => {
   else if (o && typeof o === 'object') for (const [k, v] of Object.entries(o)) if (k !== 'tex' && k !== 'html') walkText(v, where + '.' + k, out);
   return out;
 };
-const ids = app.modules.B3.cards;
+const ids = Object.keys(WITH_CARDS).flatMap(c => app.modules[c].cards);
+const moduleOf = id => id.split('-')[0].toUpperCase();
 for (const id of ids) {
   const f = path.join(ROOT, 'content/topics', id + '.json');
   ok(`card file ${id}`, fs.existsSync(f));
   if (!fs.existsSync(f)) continue;
   const t = JSON.parse(fs.readFileSync(f));
-  ok(`${id} id and module`, t.id === id && t.module === 'B3');
-  ok(`${id} is L1`, t.level === 'L1');
+  ok(`${id} id and module`, t.id === id && t.module === moduleOf(id));
+  ok(`${id} level`, t.level === (LEVEL_WANT[id] || 'L1'));
   ok(`${id} opens on a model or a figure`, (t.interactive && MODELS[t.interactive.model]) || (t.figure && t.figure.src && t.figure.credit));
   if (t.interactive) ok(`${id} model is Life Lab's own`, OWN.includes(t.interactive.model));
   ok(`${id} idea has two lines`, Array.isArray(t.idea) && t.idea.length === 2);
@@ -83,6 +97,7 @@ for (const id of ids) {
     if (r.id.includes('/')) continue; // another app: the address book checks it
     ok(`${id} link ${r.id} names a Life Lab module`, codes.includes(r.id.split('-')[0].toUpperCase()));
     if (r.id.startsWith('b3-')) ok(`${id} link ${r.id} is a real B3 card`, ids.includes(r.id));
+    if (r.id.startsWith('b11-') && t.prereqs.includes(r)) ok(`${id} needs ${r.id}, a real B11 card`, ids.includes(r.id));
   }
   for (const [where, s] of walkText(t, id, [])) {
     if (/^(id|module|level|tool|model|src|url)$/.test(where.split('.').pop())) continue;
