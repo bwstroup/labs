@@ -31,14 +31,14 @@ Code copies Version and Date into each app with `python3 tools/sync_versions.py`
 | Dino World | WGT-104 | `dino-world` | free | v6 | 2026-12-12 |
 | Observatory forward page | WGT-102 | `everetts-observatory` | free | v2 | 2026-12-12 |
 | Vehicle Lot forward page | WGT-105 | `vehicle-lot` | free | v2 | 2026-12-12 |
-| Letter Lookout | WGT-101 | `alphabet-zoo` | free | v4 | 2026-12-12 |
+| Letter Lookout | WGT-101 | `alphabet-zoo` | free | v5 | 2026-12-20 |
 | Launchers | — | `launcher` | free | v8 | 2026-12-20 |
 | Matter and Motion | WGT-128 | `matter-and-motion` | free | v11 | 2026-12-16 |
 | Shared engine | ENG-01 | `shared/engine` | free | v5 | 2026-12-08 |
 | Sound Atlas | WGT-135 | `sound-atlas` | free | v5 | 2026-12-09 |
 | Code Lab | WGT-129 | `code-lab` | free | v6 | 2026-12-10 |
-| Relationships Lab | WGT-108 | `relationships-lab` | free | v4 | 2026-12-10 |
-| Wellness Lab | WGT-107 | `wellness-lab` | free | v6 | 2026-12-20 |
+| Relationships Lab | WGT-108 | `relationships-lab` | Code | v4 | 2026-12-20 |
+| Wellness Lab | WGT-107 | `wellness-lab` | Code | v6 | 2026-12-20 |
 | Engineering Lab | WGT-127 | `engineering-lab` | free | v3 | 2026-12-10 |
 | Life Lab | WGT-145 | `life-lab` | free | v4 | 2026-12-20 |
 | Pattern Lab | WGT-146 | `pattern-lab` | free | v2 | 2026-12-20 |
