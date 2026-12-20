@@ -9,7 +9,7 @@ window.WL = {
     { id: "feel",    name: "How I feel",     img: "face-happy",    say: "r_feel" },
     { id: "food",    name: "Kitchen",        img: "scene-kitchen", say: "r_food" },
     { id: "rest",    name: "Bedtime",        img: "room-bedroom",  say: "r_rest" },
-    { id: "play",    name: "Play time",      img: null,            say: "r_play" }
+    { id: "play",    name: "Play time",      img: "play-jump",            say: "r_play" }
   ],
 
   /* Stars: one star the first time each day he finishes a move, a game, a visit or a play activity.
@@ -19,15 +19,15 @@ window.WL = {
   /* Play room: everyday play any child does. NOT from the therapist; kept apart from the gym.
      img: the picture made in Image Playground (null until it arrives). */
   play: [
-    { id: "run",        name: "Running",          img: null, say: "pl_run",        tip: "Run, run, run!" },
-    { id: "jump",       name: "Jumping",          img: null, say: "pl_jump",       tip: "Feet together. Jump!" },
-    { id: "up",         name: "Up the stairs",    img: null, say: "pl_up",         tip: "Hold the rail. Step up." },
-    { id: "down",       name: "Down the stairs",  img: null, say: "pl_down",       tip: "Hold the rail. Step down slowly." },
-    { id: "ladder",     name: "Climbing ladder",  img: null, say: "pl_ladder",     tip: "Hands on the rung, then a foot." },
+    { id: "run",        name: "Running",          img: "play-run", say: "pl_run",        tip: "Run, run, run!" },
+    { id: "jump",       name: "Jumping",          img: "play-jump", say: "pl_jump",       tip: "Feet together. Jump!" },
+    { id: "up",         name: "Up the stairs",    img: "play-up", say: "pl_up",         tip: "Hold the rail. Step up." },
+    { id: "down",       name: "Down the stairs",  img: "play-down", say: "pl_down",       tip: "Hold the rail. Step down slowly." },
+    { id: "ladder",     name: "Climbing ladder",  img: "play-ladder", say: "pl_ladder",     tip: "Hands on the rung, then a foot." },
     { id: "swing",      name: "Swing",            img: null, say: "pl_swing",      tip: "Hold on tight and swing." },
-    { id: "crashpad",   name: "Crash pad",        img: null, say: "pl_crashpad",   tip: "Ready, set, crash!" },
-    { id: "trampoline", name: "Trampoline",       img: null, say: "pl_trampoline", tip: "Bounce, bounce, bounce." },
-    { id: "mat",        name: "Mat rolls",        img: null, say: "pl_mat",        tip: "Arms up. Roll like a log." }
+    { id: "crashpad",   name: "Crash pad",        img: "play-crashpad", say: "pl_crashpad",   tip: "Ready, set, crash!" },
+    { id: "trampoline", name: "Trampoline",       img: "play-trampoline", say: "pl_trampoline", tip: "Bounce, bounce, bounce." },
+    { id: "mat",        name: "Mat time",         img: "play-mat", say: "pl_mat",        tip: "Lie on the mat. Arms out wide." }
   ],
 
   /* Move room: only what the therapists prescribe (copied from Move Lab, text paraphrased from the PT handout). */
