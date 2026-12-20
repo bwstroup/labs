@@ -4,7 +4,7 @@ From Code, 2026-12-20. Built from the approved brief `briefs/pattern-lab-split.m
 
 ## Status in one line
 
-**Pattern Lab v1** (new, WGT-145), **Orbit Lab v18** and **Vroom Garage v5** are built, checked and pushed to the branch `claude/jolly-ramanujan-zi6gh0`. They go live on GitHub Pages once that branch is merged. **All batons are free.** Launchers are v8.
+**Pattern Lab v1** (new, WGT-146), **Orbit Lab v18** and **Vroom Garage v5** are built, checked and pushed to the branch `claude/jolly-ramanujan-zi6gh0`. They go live on GitHub Pages once that branch is merged. **All batons are free.** Launchers are v8.
 
 ## What is built
 
@@ -66,7 +66,7 @@ From Code, 2026-12-20. Built from the approved brief `briefs/pattern-lab-split.m
 
 ## Decisions Code made (please confirm or change in chat)
 
-1. Pattern Lab's code is **WGT-145**, the next free number in the Systems Binder register. **Add it to the Systems Binder.**
+1. Pattern Lab's code is **WGT-146** (Bryan, 2026-12-20: Life Lab is WGT-145). Both are in the Systems Binder register.
 2. Host: Dr. Phyllis Taxis, field naturalist; the notebook is the "Field Notebook".
 3. Palindrome counts 1 to 9 as palindromes (a one-digit number reads the same both ways).
 4. Number Lot pages hold 50 numbers (5 across in portrait, 10 across in landscape) so every tile is big enough for Everett. 1–2,000 is 40 pages.

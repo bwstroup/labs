@@ -114,7 +114,7 @@ async function run(browser, base, size) {
   if ((await page.$$('.dad')).length !== 2) fail(W, 'Show Dad should list the carried card and the new one');
   if (!(await page.$('.dad-img'))) fail(W, 'the new fractal card should have its picture');
   await page.click('#homeBtn'); await page.click('#grownBtn'); await audit(page, W + ' / Grown-ups'); await shot(page, size, '12-grown');
-  if (!/Pattern Lab v\d+ · \d{4}-\d\d-\d\d · WGT-145/.test(await page.textContent('#overlay'))) fail(W, 'grown-ups should show the version and code');
+  if (!/Pattern Lab v\d+ · \d{4}-\d\d-\d\d · WGT-146/.test(await page.textContent('#overlay'))) fail(W, 'grown-ups should show the version and code');
   await page.click('#overlay button:has-text("Done")'); await page.click('#hostBtn'); await audit(page, W + ' / Meet Dr. Taxis'); await page.click('#overlay .btn');
   if (errors.length) fail(W, 'errors: ' + errors.join(' | '));
   await ctx.close();

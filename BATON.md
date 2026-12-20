@@ -40,8 +40,8 @@ Code copies Version and Date into each app with `python3 tools/sync_versions.py`
 | Relationships Lab | WGT-108 | `relationships-lab` | free | v4 | 2026-12-10 |
 | Wellness Lab | WGT-107 | `wellness-lab` | free | v4 | 2026-12-19 |
 | Engineering Lab | WGT-127 | `engineering-lab` | free | v3 | 2026-12-10 |
-| Life Lab | — | `life-lab` | free | v1 | 2026-12-16 |
-| Pattern Lab | WGT-145 | `pattern-lab` | free | v1 | 2026-12-20 |
+| Life Lab | WGT-145 | `life-lab` | free | v2 | 2026-12-20 |
+| Pattern Lab | WGT-146 | `pattern-lab` | free | v1 | 2026-12-20 |
 
 ## Where the starting versions came from (December 2, 2026)
 
