@@ -96,7 +96,7 @@ async function run(browser, base, size) {
   await page.click('button:has-text("Show Dad: save this")'); await page.click('#overlay button:has-text("Save card")');
   await page.click('.mode-tabs button:has-text("Pascal")'); await page.waitForSelector('canvas[aria-label="Pascal\'s triangle"]');
   await page.click('.chip:text-is("Odd")'); await slide(page, 'How many rows', 8); await audit(page, W + " / Pascal 8 rows"); await shot(page, size, '8-pascal8');
-  const box = await page.$('canvas.pl-canvas'); const bb = await box.boundingBox(); await page.mouse.click(bb.x + bb.width / 2, bb.y + bb.height * 0.6);
+  const box = await page.$('canvas.pl-canvas'); await page.evaluate(() => { const c = document.querySelector('canvas.pl-canvas'); scrollBy(0, c.getBoundingClientRect().top - 80); }); const bb = await box.boundingBox(); await page.mouse.click(bb.x + bb.width / 2, bb.y + bb.height * 0.6);
   if (!/Row \d+: /.test(await page.textContent('#hostSay'))) fail(W, 'Pascal tap should read the number: ' + await page.textContent('#hostSay'));
   await slide(page, 'How many rows', 32); const pf = await page.$('.pl-find'); if (!pf) fail(W, 'Pascal: odd lit, 32 rows should show the find'); else await pf.click();
   await page.click('.mode-tabs button:has-text("Fractal tree")'); await page.waitForSelector('canvas[aria-label="Fractal tree"]');

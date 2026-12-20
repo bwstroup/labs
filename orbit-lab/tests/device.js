@@ -1,4 +1,4 @@
-/* Orbit Lab device test: Number Telescope. Run: node orbit-lab/tests/device.js   (SHOTS=folder saves screenshots)
+/* Orbit Lab device test: Number Telescope, star map and the zones that load on demand. Run: node orbit-lab/tests/device.js   (SHOTS=folder saves screenshots)
    Serves the repository locally and plays the zone from a fresh save with taps, at iPad sizes in portrait and landscape:
    Cadet (Rectangle Builder, checklist board) → Pilot (three boards cleared) → Commander (build, fire, closer look,
    Star Cluster) → Spiral → Anomaly Log → Show Dad. On every screen it checks:
@@ -25,7 +25,7 @@ function serve() { return new Promise(ok => { const srv = http.createServer((req
 let fails = 0; const timings = {};
 const fail = (where, what) => { fails++; console.log(`  FAIL ${where}: ${what}`); };
 
-async function audit(page, where) {
+async function audit(page, where, opt = {}) {
   const r = await page.evaluate(() => {
     const out = { small: [], tiny: [], spill: [], wide: document.documentElement.scrollWidth > innerWidth + 1, board: null };
     const vis = e => { const b = e.getBoundingClientRect(); const cs = getComputedStyle(e); return b.width > 0 && b.height > 0 && cs.visibility !== 'hidden' && cs.display !== 'none'; };
@@ -41,7 +41,7 @@ async function audit(page, where) {
   });
   if (r.wide) fail(where, 'sideways scrolling');
   if (r.small.length) fail(where, 'targets under 44 px: ' + r.small.slice(0, 5).join('; '));
-  if (r.tiny.length) fail(where, 'text under 16 px: ' + [...new Set(r.tiny)].slice(0, 5).join('; '));
+  if (r.tiny.length && opt.text !== false) fail(where, 'text under 16 px: ' + [...new Set(r.tiny)].slice(0, 5).join('; '));
   if (r.spill.length) fail(where, 'numbers spill out of their squares: ' + r.spill.slice(0, 5).join(', '));
   if (r.board && (r.board.fill < 0.97 || r.board.emptyBelow > 40)) fail(where, `board does not fill its box (${(r.board.fill * 100).toFixed(0)}% wide, ${r.board.emptyBelow.toFixed(0)} px empty below)`);
 }
@@ -147,22 +147,18 @@ async function run(browser, base, size) {
   await audit(page, W + ' / Light Board'); await shot(page, size, '8b-light');
   await page.fill('.nt-aim .nt-num', '999999'); await page.click('.nt-aim .chip:text-is("Go")'); await page.waitForSelector('.nt-cell[data-n="999999"]');
   await audit(page, W + ' / Light Board top');
-  /* Fractals */
-  await page.click('.nt-tabs button:has-text("Fractals")'); await page.waitForSelector('.nt-canvas'); await page.waitForTimeout(200);
-  await audit(page, W + " / Pascal's triangle"); await shot(page, size, '8c-pascal');
-  await page.fill('input[aria-label="How many rows"]', '8').catch(() => {});
-  await page.evaluate(() => { const r = document.querySelector('input[aria-label="How many rows"]'); r.value = '8'; r.dispatchEvent(new Event('input')); });
-  await page.waitForTimeout(100); await audit(page, W + " / Pascal's triangle 8 rows"); await shot(page, size, '8d-pascal8');
-  await page.click('button:has-text("Chaos game")'); await page.waitForSelector('.nt-canvas');
-  await page.click('button:has-text("Jump once")'); await page.click('button:has-text("+ 10,000 dots")');
-  const dotsTxt = await page.textContent('.nt-read'); if (!/10,001/.test(dotsTxt)) fail(W, 'Chaos game dot count: ' + dotsTxt);
-  await audit(page, W + ' / Chaos game'); await shot(page, size, '8e-chaos');
-  await page.click('button:has-text("Show Dad: save this")'); await overlayBtn(page, 'Save card');
-  await page.click('button:has-text("Fractal tree")'); await page.waitForSelector('canvas[aria-label="Fractal tree"]');
-  await page.evaluate(() => { const r = document.querySelector('input[aria-label="Branch angle in degrees"]'); r.value = '60'; r.dispatchEvent(new Event('input')); });
-  await page.click('button[aria-label="Add a level of branches"]');
-  const treeTxt = await page.textContent('.nt-read'); if (!/1,023, with 512 tips/.test(treeTxt)) fail(W, 'Fractal tree count: ' + treeTxt);
-  await audit(page, W + ' / Fractal tree'); await shot(page, size, '8f-tree');
+  /* Palindrome (top window, then 1-100) */
+  await page.click('button:has-text("All dark again")'); await page.click('.nt-gate:text-is("Palindrome")'); await page.waitForTimeout(350);
+  const litTop = await page.$$eval('.nt-cell:not(.dark):not(.blank)', a => a.map(c => c.dataset.n).join());
+  if (litTop !== '999999') fail(W, 'Palindrome on the top window should light only 999,999, got ' + litTop);
+  await page.click('.nt-aim .chip:has-text("Back to 1")'); await page.waitForTimeout(350);
+  const litPal = await page.$$eval('.nt-cell:not(.dark):not(.blank)', a => a.length); if (litPal !== 18) fail(W, 'Palindrome on 1-100 should light 18, got ' + litPal);
+  await audit(page, W + ' / Light Board Palindrome'); await shot(page, size, '8c-palindrome');
+  /* tab groups and the Fractals card */
+  const groups = await page.$$eval('.nt-grouplabel', a => a.map(e => e.textContent).join());
+  if (groups !== 'Hunt,Explore,Collect') fail(W, 'tab groups: ' + groups);
+  if (await page.$('.nt-tabs button:text-is("Fractals")')) fail(W, 'there should be no Fractals tab');
+  if (!(await page.$('.nt-tabgroup[aria-label="Explore"] .nt-moved button:has-text("Open Pattern Lab")'))) fail(W, 'Explore group should have the Fractals moved card');
   /* Spiral */
   await page.click('.nt-tabs button:has-text("Spiral")'); await page.waitForSelector('.nt-canvas');
   await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
@@ -175,10 +171,32 @@ async function run(browser, base, size) {
   await page.click('.nt-tabs button:has-text("Anomaly Log")'); await audit(page, W + ' / Log'); await shot(page, size, '10-log');
   const got = await page.textContent('.nt-count'); if (got !== '8 of 8 found') fail(W, 'Log count after a full run should be 8 of 8, got ' + got + ': ' + await page.evaluate(() => Object.keys(JSON.parse(localStorage.getItem('orbitlab.v1')).nt.log).sort().join()));
   await page.click('.nt-tabs button:has-text("Show Dad")'); await audit(page, W + ' / Show Dad'); await shot(page, size, '11-dad');
-  if ((await page.$$('.nt-dad')).length !== 2) fail(W, 'Show Dad should list the two saved cards');
-  if (!(await page.$('.nt-dadimg'))) fail(W, 'Show Dad fractal card should have its picture');
+  if ((await page.$$('.nt-dad')).length !== 1) fail(W, 'Show Dad should list the one saved card');
   await page.click('#homeBtn'); await page.waitForSelector('#v-home:not([hidden])');
   const badge = await page.textContent('.planet:has-text("Number Telescope") .lvl'); if (badge !== 'Primes cleared') fail(W, 'map badge: ' + badge);
+  /* old fractal Show Dad cards: a pointer until Pattern Lab copies them, then they leave */
+  await page.evaluate(() => { const s = JSON.parse(localStorage.getItem('orbitlab.v1')); s.nt.dad.unshift({ kind: 'fractal', title: 'Chaos game test card', why: 'Look at this pattern', d: '2026-12-18', lines: [] }); s.nt.tab = 'frac'; localStorage.setItem('orbitlab.v1', JSON.stringify(s)); });
+  await page.reload(); await page.click('.planet:has-text("Number Telescope")'); await page.waitForSelector('.nt-tabs');
+  if (!(await page.$('.nt-tabs button[aria-pressed="true"]:text-is("Light Board")'))) fail(W, 'an old saved Fractals tab should open the Light Board');
+  await page.click('.nt-tabs button:has-text("Show Dad")');
+  if (!(await page.$('.nt-dad:has-text("now live in Pattern Lab")'))) fail(W, 'a fractal card should point to Pattern Lab before it is copied');
+  await page.evaluate(() => localStorage.setItem('patternlab.v1', JSON.stringify({ v: 1, from: { orbit: '2026-12-20' } })));
+  await page.click('.nt-tabs button:has-text("Light Board")'); await page.click('.nt-tabs button:has-text("Show Dad")');
+  if (await page.$('.nt-dad:has-text("Chaos game test card")')) fail(W, 'a fractal card should leave once Pattern Lab has copied it');
+  /* star map: moved cards, and the space zones that load on demand */
+  await page.click('#homeBtn'); await page.waitForSelector('#v-home:not([hidden])');
+  const moved = await page.$$eval('.planet.moved', a => a.map(e => e.querySelector('h2').textContent).join());
+  if (moved !== 'Shape Forge,Pi Vault') fail(W, 'moved cards on the star map: ' + moved);
+  await audit(page, W + ' / star map');
+  await shot(page, size, '0-map');
+  for (const zone of ['Solar System Tour', 'Rockets and Orbits', 'Seasons and Eclipses', 'Stars and Galaxies', 'Mission Control']) {
+    await page.click(`.planet:has-text("${zone}")`); await page.waitForSelector('#stage .mode-tabs', { timeout: 8000 });
+    /* the space zones are unchanged this round; their small labels (13-15 px) are listed in the handoff, not failed here */
+    await audit(page, W + ' / ' + zone, { text: false }); if (zone === 'Solar System Tour') await shot(page, size, '12-solar');
+    await page.click('#homeBtn'); await page.waitForSelector('#v-home:not([hidden])');
+  }
+  await page.click('.planet.moved:has-text("Pi Vault") button:has-text("Open Pattern Lab")'); await page.waitForURL('**/pattern-lab/');
+  if (!(await page.title()).includes('Pattern Lab')) fail(W, 'Open Pattern Lab should open Pattern Lab, got ' + await page.title());
   if (errors.length) fail(W, 'errors: ' + errors.join(' | '));
   await ctx.close();
 }
@@ -188,8 +206,8 @@ async function run(browser, base, size) {
   const browser = await chromium.launch();
   for (const size of SIZES.filter(s => !process.env.ONLY || s.name.includes(process.env.ONLY))) { const before = fails; try { await run(browser, base, size); } catch (e) { fail(size.name, 'stopped: ' + e.message.split('\n').slice(0, 3).join(' ')); } console.log(`${size.name}: ${fails === before ? 'ok' : 'problems above'}`); }
   await browser.close(); srv.close();
-  const kb = (fs.statSync(path.join(ROOT, 'orbit-lab/index.html')).size / 1024).toFixed(0), dkb = (fs.statSync(path.join(ROOT, 'orbit-lab/number-telescope-data.js')).size / 1024).toFixed(1);
-  console.log(`Sizes: index.html ${kb} KB, number-telescope-data.js ${dkb} KB.`);
+  const kb = f => (fs.statSync(path.join(ROOT, 'orbit-lab', f)).size / 1024).toFixed(0) + ' KB';
+  console.log(`Sizes: index.html ${kb('index.html')} (opens first), number-telescope.js ${kb('number-telescope.js')} and space-zones.js ${kb('space-zones.js')} (load when their zone opens).`);
   console.log(`Timings with the CPU slowed 4x (last size): tap on Even to every even number starting its fade ${timings.gate} ms, top-window fire ${timings.fire} ms, full spiral draw ${timings.spiral} ms.`);
   console.log(fails ? `${fails} problem(s).` : 'All device checks passed.');
   process.exit(fails ? 1 : 0);

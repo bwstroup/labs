@@ -1046,7 +1046,7 @@ function pascalView(box,f){
       el('div',{},R.showNum?'Tap a number to see where it comes from.':f.rows<=16?'':'The numbers are too big to fit now, so each square is just lit or dark.'));
     findBox.textContent='';if(f.set==='odd'&&f.rows>=16)findBox.append(findButton('f-sierp-pascal'));
   }
-  cv.addEventListener('click',e=>{if(!geo)return;const b=cv.getBoundingClientRect(),hit=P.pascalAt(geo,e.clientX-b.left,e.clientY-b.top);if(!hit)return;const {r,i}=hit;SFX.tap();
+  cv.addEventListener('click',e=>{if(!geo)return;const b=cv.getBoundingClientRect(),hit=P.pascalAt(geo,(e.clientX-b.left)*geo.W/b.width,(e.clientY-b.top)*geo.H/b.height);if(!hit)return;const {r,i}=hit;SFX.tap();
     if(geo.R<=60){const T=P.pascal(Math.min(geo.R,60)),v=T[r][i];say('hero',r===0||i===0||i===r?`Row ${r+1}: ${withCommas(v)}. The edges are always 1.`:`Row ${r+1}: ${withCommas(v)} = ${withCommas(T[r-1][i-1])} + ${withCommas(T[r-1][i])}, the two numbers above it.`);}
     else say('hero',`Row ${r+1}, number ${i+1}. It is too big to read here, but it is still the sum of the two above it.`);});
   slider.addEventListener('input',()=>{f.rows=+slider.value;save();draw();});
@@ -1160,5 +1160,9 @@ sound();showHome();
 if(CARRIED){const c=$('#carried');c.hidden=false;c.textContent='';c.append(el('b',{},'Moved in from Orbit Lab: '),CARRIED.join(' · ')+'.');}
 window.__pl={S:()=>S,makeName,makeArea,makeVol,S2D,S3D,PI_DIGITS,PI_GOALS,carryFromOrbit};
 </script>
+<!-- app-version: start -->
+<!-- Kept in step with BATON.md. To change it, change BATON.md and run tools/sync_versions.py. -->
+<script>window.APP_VERSION={"app": "Pattern Lab", "code": "WGT-145", "version": "v1", "date": "2026-12-20"};</script>
+<!-- app-version: end -->
 </body>
 </html>

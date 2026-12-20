@@ -1,4 +1,4 @@
-/* Orbit Lab number checks: Number Telescope. Run: node orbit-lab/tests/check.js  (tools/check_numbers.js runs it too)
+/* Orbit Lab number checks: Number Telescope, Light Board and the split. Run: node orbit-lab/tests/check.js  (tools/check_numbers.js runs it too)
    Opens the app in headless Chromium (no taps) and checks:
      1. The content file: every anomaly has an id, title, fact and hint; ids are unique.
      2. Every anomaly fact in the brief, recomputed here by brute force (independent of the app's code), including the
@@ -7,6 +7,9 @@
      4. The checklist board (Cadet): Felix's three questions stamp in exactly the primes from 2 to 20.
      5. Pilot gates and the Commander detector on sample windows, including the top window, and the window labels.
      6. The spiral puts 1 to 40,401 on distinct squares, in the right order.
+     7. The Light Board's Palindrome button, against a separate string check, on every number to 999,999.
+     8. The split: the Number Telescope and space zones load from their own files, and nothing points at the zones that
+        moved to Pattern Lab (Shape Forge, Pi Vault, Fractals).
    Exit code 1 if anything fails. */
 const path = require('path');
 const { chromium } = require('playwright');
@@ -54,6 +57,7 @@ function mr(n) { if (n < 2) return false; for (const p of [2, 3, 5, 7, 11, 13]) 
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
   await page.goto(FILE);
+  await page.evaluate(async () => { for (const f of NT_FILES) await loadPart(f); for (const f of SPACE_FILES) await loadPart(f); });
   const out = await page.evaluate(() => {
     const T = window.__nt, D = window.NT_DATA, r = {};
     r.data = D ? { n: D.anomalies.length, ids: D.anomalies.map(a => a.id), bad: D.anomalies.filter(a => !a.id || !a.title || !a.fact || !a.where || !a.fam).map(a => a.id || '?'),
@@ -89,24 +93,17 @@ function mr(n) { if (n < 2) return false; for (const p of [2, 3, 5, 7, 11, 13]) 
     // Light Board (AND)
     const LB = { ends: 7, dsum: 9 }, LS = on => T.ntLightSet(nums, on, LB);
     r.light = { pe: LS(['prime', 'even']), po: LS(['prime', 'odd']).length, d3sq: LS(['d3', 'sq']), p7: LS(['prime', 'ends']), ds9: LS(['dsum']).length, none: LS([]).length };
-    // Fractals
-    r.pascalExact = T.ntPascal(30).map(row => row.join(',')).join(';');
-    let modBad = 0; const ex = T.ntPascal(40); for (const k of [2, 3, 5]) { const M = T.ntPascalMod(40, k); for (let a = 0; a < 40; a++) for (let b = 0; b <= a; b++) if (M[a][b] !== ex[a][b] % k) modBad++; }
-    r.pascalModBad = modBad;
-    const M2 = T.ntPascalMod(128, 2); r.oddCounts = M2.map(row => row.filter(v => v).length);
-    r.lucasBad = 0; for (let n = 0; n < 128; n++) for (let k = 0; k <= n; k++) if ((M2[n][k] === 1) !== ((k & ~n) === 0)) r.lucasBad++;
-    const C3 = T.ntCorners(3), st = { x: 0, y: 0, last: -1 }, rnd = T.ntRand(12345); let inHole = 0, outside = 0;
-    const bary = (x, y) => { const [a, b, c] = C3, d = (b[1] - c[1]) * (a[0] - c[0]) + (c[0] - b[0]) * (a[1] - c[1]);
-      const l1 = ((b[1] - c[1]) * (x - c[0]) + (c[0] - b[0]) * (y - c[1])) / d, l2 = ((c[1] - a[1]) * (x - c[0]) + (a[0] - c[0]) * (y - c[1])) / d; return [l1, l2, 1 - l1 - l2]; };
-    for (let i = 0; i < 50000; i++) { T.ntChaosStep(st, C3, 0.5, 'any', rnd); if (i < 30) continue; const l = bary(st.x, st.y);
-      if (l.every(v => v < 0.5 - 1e-6)) inHole++; if (l.some(v => v < -1e-9)) outside++; }
-    r.chaos = { inHole, outside };
-    const C4 = T.ntCorners(4), s4 = { x: 0, y: 0, last: -1 }, rnd4 = T.ntRand(7); let repeats = 0, prev = -1;
-    for (let i = 0; i < 5000; i++) { const c = T.ntChaosStep(s4, C4, 0.5, 'nosame', rnd4); if (c === prev) repeats++; prev = c; }
-    r.nosameRepeats = repeats;
-    // Fractal tree
-    const tr = T.ntTreeSegs(10, 30, 0.7); r.tree = { n: tr.length, top: tr[0].map(v => +v.toFixed(6)).join(','),
-      sym: tr.filter(s => s[4] === 9).reduce((a, s) => a + s[2], 0), last: Math.max(...tr.map(s => Math.hypot(s[2] - s[0], s[3] - s[1]))) , tipLen: Math.hypot(tr[tr.length - 1][2] - tr[tr.length - 1][0], tr[tr.length - 1][3] - tr[tr.length - 1][1]) };
+    // Palindrome (any hundred to 999,999)
+    r.pal = { small: T.ntLightSet(nums, ['pal'], LB), all: [] };
+    const big = []; for (let n = 1; n <= 999999; n++) big.push(n);
+    r.pal.all = T.ntLightSet(big, ['pal'], LB);
+    const w2 = []; for (let n = 101; n <= 200; n++) w2.push(n); r.pal.primes = T.ntLightSet(w2, ['prime', 'pal'], LB);
+    const wt = T.ntWin(9999), tw = []; for (let n = wt.a; n <= wt.b; n++) tw.push(n); r.pal.top = T.ntLightSet(tw, ['pal'], LB);
+    r.pal.label = T.NT_LIGHTS.find(f => f.id === 'pal').label(LB);
+    // the split
+    r.split = { zones: Object.keys(ZONES).filter(id => ZONES[id].moved), startNT: typeof startNT, startSolar: typeof startSolar,
+      gone: ['startShapes', 'startPi', 'calcBox', 'ntFracView', 'ntPascal', 'PI_DIGITS'].filter(n => { try { return typeof eval(n) !== 'undefined'; } catch (e) { return false; } }),
+      tabs: NT_TABS.map(t => t[0]), groups: NT_GROUPS.map(g => g[0] + ':' + g[1].join(',')) };
     // Spiral
     const NS = 201 * 201, Z = T.ntSpiral(NS), seen = new Set(); let dup = 0, far = 0;
     for (let n = 1; n <= NS; n++) { const k = Z.xs[n] + ',' + Z.ys[n]; if (seen.has(k)) dup++; seen.add(k); if (Math.abs(Z.xs[n]) > 100 || Math.abs(Z.ys[n]) > 100) far++; }
@@ -155,18 +152,24 @@ function mr(n) { if (n < 2) return false; for (const p of [2, 3, 5, 7, 11, 13]) 
   ok('Light Board: Prime AND Ends in 7', JSON.stringify(out.light.p7) === '[7,17,37,47,67,97]', JSON.stringify(out.light.p7));
   ok('Light Board: Digit sum is 9 lights 10 numbers in 1-100', out.light.ds9 === 10);
   ok('Light Board: no buttons, all dark', out.light.none === 0);
-  const binom = (n, k) => { let v = 1n; for (let i = 1n; i <= BigInt(k); i++) v = v * (BigInt(n) - i + 1n) / i; return v; };
-  const pascalWant = []; for (let n = 0; n < 30; n++) { const row = []; for (let k = 0; k <= n; k++) row.push(String(binom(n, k))); pascalWant.push(row.join(',')); }
-  ok("Pascal's triangle: first 30 rows match n-choose-k", out.pascalExact === pascalWant.join(';'));
-  ok("Pascal's triangle: the lit/dark patterns (mod 2, 3, 5) match the real numbers", out.pascalModBad === 0, String(out.pascalModBad));
-  ok("Pascal's triangle: row n has 2^(number of 1s in n written in binary) odd numbers, to row 127 (why it makes a Sierpinski triangle)", out.oddCounts.every((c, n) => c === 2 ** n.toString(2).split('').filter(d => d === '1').length));
-  ok("Pascal's triangle: odd exactly where Lucas's rule says, to row 127", out.lucasBad === 0, String(out.lucasBad));
-  ok('Chaos game: 3 corners, halfway jumps: no dot lands in the middle hole or outside the triangle (50,000 dots)', out.chaos.inHole === 0 && out.chaos.outside === 0, JSON.stringify(out.chaos));
-  ok('Chaos game: "not the same corner twice" never repeats a corner', out.nosameRepeats === 0);
-  ok('Fractal tree: 10 levels make 1,023 branches (1 + 2 + 4 + ... + 512)', out.tree.n === 1023, String(out.tree.n));
-  ok('Fractal tree: the trunk goes straight up', out.tree.top === '0,0,0,-1,0', out.tree.top);
-  ok('Fractal tree: left and right halves are mirror images', Math.abs(out.tree.sym) < 1e-9, String(out.tree.sym));
-  ok('Fractal tree: a tip at level 10 is 0.7^9 as long as the trunk', Math.abs(out.tree.tipLen - 0.7 ** 9) < 1e-9);
+  /* 7. palindromes, checked by reversing the digits as text */
+  const isPal = n => { const t = String(n); return t === t.split('').reverse().join(''); };
+  const palWant = []; for (let n = 1; n <= 999999; n++) if (isPal(n)) palWant.push(n);
+  ok('Palindrome: the button is labelled Palindrome', out.pal.label === 'Palindrome');
+  ok('Palindrome: 1 to 100 lights 1-9 and 11, 22, ... 99 (18 numbers)', JSON.stringify(out.pal.small) === JSON.stringify(palWant.filter(n => n <= 100)) && out.pal.small.length === 18, out.pal.small.join(','));
+  ok('Palindrome: every number from 1 to 999,999 matches a separate check (1,998 palindromes)', JSON.stringify(out.pal.all) === JSON.stringify(palWant) && palWant.length === 1998, `${out.pal.all.length} vs ${palWant.length}`);
+  ok('Palindrome AND Prime on 101-200 lights 101, 131, 151, 181, 191', JSON.stringify(out.pal.primes) === JSON.stringify(palWant.filter(n => n >= 101 && n <= 200 && P[n])) && out.pal.primes.join() === '101,131,151,181,191', out.pal.primes.join(','));
+  ok('Palindrome on the top window 999,901-999,999 lights only 999,999', JSON.stringify(out.pal.top) === '[999999]', JSON.stringify(out.pal.top));
+  /* 8. the split */
+  ok('the Number Telescope and the space zones load from their own files', out.split.startNT === 'function' && out.split.startSolar === 'function');
+  ok('Shape Forge and Pi Vault show as moved cards on the star map', JSON.stringify(out.split.zones) === '["shapes","pi"]', JSON.stringify(out.split.zones));
+  ok('no code left from the moved zones', !out.split.gone.length, out.split.gone.join(', '));
+  ok('Number Telescope tabs: Hunt, Explore, Collect, and no Fractals tab', JSON.stringify(out.split.groups) === JSON.stringify(['Hunt:cadet,pilot,cmd', 'Explore:light,spiral', 'Collect:log,dad']) && !out.split.tabs.includes('frac'), JSON.stringify(out.split.groups));
+  const fs = require('fs'), dir = path.join(__dirname, '..');
+  const files = ['index.html', 'number-telescope.js', 'space-zones.js', 'number-telescope-data.js'].map(f => [f, fs.readFileSync(path.join(dir, f), 'utf8')]);
+  const left = files.flatMap(([f, t]) => ['startShapes', 'startPi', 'calcBox', 'ntFracView', 'ntPascal', 'PI_GOALS', "'frac'"].filter(w => t.includes(w)).map(w => f + ': ' + w));
+  ok('no file points at a removed zone', !left.length, left.join(', '));
+  ok('index.html is under 240 KB (was 440 KB)', fs.statSync(path.join(dir, 'index.html')).size < 240000, String(fs.statSync(path.join(dir, 'index.html')).size));
   /* 6. spiral */
   ok('spiral: 40,401 numbers on distinct squares, each one step from the last', out.spiral.dup === 0 && out.spiral.far === 0 && out.spiral.steps === 0, JSON.stringify(out.spiral));
   ok('spiral: 1 in the middle, 2 to its right, 3 above 2, 9 on the corner', JSON.stringify(out.spiral.first) === JSON.stringify([[0, 0], [1, 0], [1, -1], [0, -1], [-1, -1], [1, 1], [2, 1]]), JSON.stringify(out.spiral.first));
