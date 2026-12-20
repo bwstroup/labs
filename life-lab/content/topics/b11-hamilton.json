@@ -1,0 +1,72 @@
+{
+ "id": "b11-hamilton",
+ "module": "B11",
+ "title": "Hamilton's rule: helping relatives",
+ "level": "L1",
+ "prereqs": [
+  {
+   "id": "b11-selection",
+   "label": "Selection"
+  }
+ ],
+ "interactive": {
+  "tool": "graph",
+  "model": "hamilton",
+  "caption": "Fig. 1 · Help a relative at a cost to yourself. The balance tips when r × B outweighs C.",
+  "eqCaption": "Helping spreads when r B is greater than C."
+ },
+ "idea": [
+  "A gene that makes you help a relative can spread, because the relative may carry the same gene.",
+  "It spreads when the benefit B, times the relatedness r, is more than your cost C."
+ ],
+ "mechanism": {
+  "text": [
+   "r is the chance that a gene in you is also in the other by descent: 1/2 for a full sibling or a child, 1/4 for a half-sibling, 1/8 for a first cousin.",
+   "A helping gene gains B offspring in the relative, counted r times, and loses C in you. Worker bees, ground squirrels that give alarm calls and birds that help their parents raise chicks all fit this sum."
+  ],
+  "equation": {
+   "tex": "rB > C",
+   "caption": "Hamilton's rule (1964)."
+  }
+ },
+ "try": {
+  "q": "Helping a half-sibling costs you 1 offspring. How many extra offspring must it give them?",
+  "a": [
+   "More than 4: 1/4 × B > 1, so B > 4."
+  ]
+ },
+ "mission": {
+  "task": "Helping costs you one offspring. Work out how many extra offspring the help must give a full sibling, and a first cousin, before a helping gene spreads. Then check.",
+  "answer": {
+   "src": "figures/hamilton-answer.svg",
+   "alt": "Two worked rows: sibling r = 1/2, help if B > 2; cousin r = 1/8, help if B > 8",
+   "caption": "Sibling: B > 2. Cousin: B > 8.",
+   "credit": "Hand-built SVG for Life Lab · Code"
+  }
+ },
+ "threads": [
+  {
+   "id": "b11-ess",
+   "label": "Strategies that hold"
+  },
+  {
+   "id": "b11-sex-ratio",
+   "label": "Fisher's sex ratio"
+  },
+  {
+   "id": "b11-hardy-weinberg",
+   "label": "Counting shared genes"
+  }
+ ],
+ "reading": [
+  {
+   "cite": "W. D. Hamilton, The genetical evolution of social behaviour I, Journal of Theoretical Biology 7 (1964) 1–16.",
+   "url": "https://doi.org/10.1016/0022-5193(64)90038-4",
+   "note": "The paper with the rule."
+  },
+  {
+   "cite": "Richard Dawkins, The Selfish Gene (Oxford University Press, 1976).",
+   "note": "Hamilton's idea for the general reader."
+  }
+ ]
+}

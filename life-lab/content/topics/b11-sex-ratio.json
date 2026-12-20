@@ -1,0 +1,73 @@
+{
+ "id": "b11-sex-ratio",
+ "module": "B11",
+ "title": "Fisher's sex ratio: why 1 to 1",
+ "level": "L1",
+ "prereqs": [
+  {
+   "id": "b11-selection",
+   "label": "Selection"
+  }
+ ],
+ "interactive": {
+  "tool": "graph",
+  "model": "sex-ratio",
+  "caption": "Fig. 1 · Set the share of males. Bars show what a son and a daughter are worth in grandchildren.",
+  "eqCaption": "The rarer sex is worth more."
+ },
+ "idea": [
+  "Every child has exactly one mother and one father, so the males together and the females together leave the same number of offspring.",
+  "If one sex is rarer, each of its members leaves more. Parents who make the rarer sex gain, and the ratio is pulled back to 1 to 1."
+ ],
+ "mechanism": {
+  "text": [
+   "Say 40% of adults are male. The males share the fathering of every child, so each male has 1/0.4 = 2.5 shares and each female 1/0.6, about 1.7.",
+   "A son is then worth 1.25 average children in grandchildren and a daughter 0.83. A gene for more sons spreads until males are half again.",
+   "Strictly, Fisher's argument balances what parents spend on each sex, not the counts. Where sons cost more to raise, fewer are made."
+  ],
+  "equation": {
+   "tex": "\\begin{gathered}\\text{son} = \\frac{1}{2m}\\\\ \\text{daughter} = \\frac{1}{2(1-m)}\\end{gathered}",
+   "caption": "Worth per child, m the share of males."
+  }
+ },
+ "try": {
+  "q": "At 25% males, what is a son worth and what is a daughter worth?",
+  "a": [
+   "A son 1/(2 × 0.25) = 2; a daughter 1/(2 × 0.75), about 0.67. A son is worth three daughters."
+  ]
+ },
+ "mission": {
+  "task": "Draw the loop that holds the sex ratio at 1 to 1, starting from too few males. Then check.",
+  "answer": {
+   "src": "figures/sex-ratio-answer.svg",
+   "alt": "A loop around 1 to 1: too few males, sons worth more, parents with more sons leave more grandchildren, males grow commoner",
+   "caption": "Too few males, sons worth more, more sons made, back to 1 to 1.",
+   "credit": "Hand-built SVG for Life Lab · Code"
+  }
+ },
+ "threads": [
+  {
+   "id": "b11-ess",
+   "label": "Stable strategies"
+  },
+  {
+   "id": "b11-hamilton",
+   "label": "Hamilton's rule"
+  },
+  {
+   "id": "b11-selection",
+   "label": "Selection"
+  }
+ ],
+ "reading": [
+  {
+   "cite": "R. A. Fisher, The Genetical Theory of Natural Selection (Clarendon Press, 1930), chapter 6.",
+   "note": "The argument, in one paragraph."
+  },
+  {
+   "cite": "W. D. Hamilton, Extraordinary sex ratios, Science 156 (1967) 477–488.",
+   "url": "https://doi.org/10.1126/science.156.3774.477",
+   "note": "When the 1 to 1 rule breaks, and why."
+  }
+ ]
+}

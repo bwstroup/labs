@@ -12,7 +12,7 @@
   "Each card opens on something to look at or move. Then come the idea in two lines, how it works with any equation boxed and captioned, a question to try, a Pencil mission and threads to other cards.",
   "Pencil missions ask you to draw the pathway or label the diagram from memory, then check against the answer figure. They are best done on the iPad.",
   "Every module starts at L1. Prerequisite chips are suggestions, never locks; any module opens from any rung.",
-  "Stage 1 has the B3 Cell biology cards. The other modules arrive in later stages. Psychology and sociology live in the Science Ladder.",
+  "B3 Cell biology has eight cards and B11 Evolutionary biology has its first six. The other modules arrive in later stages. Psychology and sociology live in the Science Ladder.",
   "Human anatomy and physiology and Immunology are education, not medical advice."
  ],
  "rungs": [
@@ -227,6 +227,15 @@
     "Red Queen",
     "RNA world",
     "convergent evolution"
+   ],
+   "intro": "How populations change: the Hardy-Weinberg baseline, selection, drift, helping relatives, stable strategies and the sex ratio. More cards on clocks and trees come next.",
+   "cards": [
+    "b11-hardy-weinberg",
+    "b11-selection",
+    "b11-drift",
+    "b11-hamilton",
+    "b11-ess",
+    "b11-sex-ratio"
    ]
   },
   "B12": {

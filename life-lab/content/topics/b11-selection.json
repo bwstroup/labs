@@ -1,0 +1,72 @@
+{
+ "id": "b11-selection",
+ "module": "B11",
+ "title": "Selection and fixation",
+ "level": "L2",
+ "prereqs": [
+  {
+   "id": "b11-hardy-weinberg",
+   "label": "Hardy-Weinberg"
+  }
+ ],
+ "interactive": {
+  "tool": "graph",
+  "model": "selection",
+  "caption": "Fig. 1 · A better allele starting at 1%. Set its advantage s and move through the climb.",
+  "eqCaption": "The odds grow by 1 + s each generation."
+ },
+ "idea": [
+  "An allele that leaves even 1% more copies each generation climbs in an S-curve until it is fixed: every copy is that allele.",
+  "Small advantages win in the end, but slowly: hundreds or thousands of generations."
+ ],
+ "mechanism": {
+  "text": [
+   "If each copy of the better allele leaves 1 + s copies for every 1 the other leaves, the ratio p to q is multiplied by 1 + s every generation.",
+   "The climb is slow while the allele is rare, fastest at 50%, and slow again near the top, when few of the other kind are left to replace.",
+   "A brand new copy is different: it can die out by bad luck before selection has a chance. With advantage s it survives only about 2s of the time, 2% for s = 1%."
+  ],
+  "equation": {
+   "tex": "\\begin{gathered}\\frac{p_t}{q_t} = \\frac{p_0}{q_0}(1+s)^t\\\\ s = 1\\%:\\ 924\\ \\text{generations}\\end{gathered}",
+   "caption": "The climb, and its length from 1% to 99%."
+  }
+ },
+ "try": {
+  "q": "With s = 1%, the climb from 1% to 99% takes about 920 generations. In people, at about 25 years a generation, how long is that?",
+  "a": [
+   "About 23 000 years. Lactase that keeps working in adults spread through some herding peoples in under 10 000 years, so its advantage must have been well above 1%."
+  ]
+ },
+ "mission": {
+  "task": "Sketch the share of a better allele against generations, from 1% to 99%. Mark where the climb is fastest and say why it is slow at both ends. Then check.",
+  "answer": {
+   "src": "figures/selection-answer.svg",
+   "alt": "An S-shaped curve from near 0 to near 1, fastest at 50%, with notes on the slow start and slow finish",
+   "caption": "Fastest at 50%; slow while rare and slow near the top.",
+   "credit": "Hand-built SVG for Life Lab · Code"
+  }
+ },
+ "threads": [
+  {
+   "id": "b10-logistic-growth",
+   "label": "The same S-curve in populations"
+  },
+  {
+   "id": "b11-drift",
+   "label": "Drift: chance against selection"
+  },
+  {
+   "id": "b2-mutation-and-repair",
+   "label": "Where new alleles come from"
+  }
+ ],
+ "reading": [
+  {
+   "cite": "John Gillespie, Population Genetics: A Concise Guide, 2nd edition (Johns Hopkins University Press, 2004).",
+   "note": "Short and exact: the models on these cards, worked through."
+  },
+  {
+   "cite": "Douglas Futuyma and Mark Kirkpatrick, Evolution, 4th edition (Sinauer, 2017).",
+   "note": "The standard text, with real examples of selection."
+  }
+ ]
+}

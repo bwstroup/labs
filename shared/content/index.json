@@ -222,6 +222,42 @@
    "level": "L2",
    "app": "Code Lab"
   },
+  "life-lab/B11/b11-drift": {
+   "file": "life-lab/content/topics/b11-drift.json",
+   "title": "Drift: evolution by chance",
+   "level": "L1",
+   "app": "Life Lab"
+  },
+  "life-lab/B11/b11-ess": {
+   "file": "life-lab/content/topics/b11-ess.json",
+   "title": "Hawks, doves and stable strategies",
+   "level": "L2",
+   "app": "Life Lab"
+  },
+  "life-lab/B11/b11-hamilton": {
+   "file": "life-lab/content/topics/b11-hamilton.json",
+   "title": "Hamilton's rule: helping relatives",
+   "level": "L1",
+   "app": "Life Lab"
+  },
+  "life-lab/B11/b11-hardy-weinberg": {
+   "file": "life-lab/content/topics/b11-hardy-weinberg.json",
+   "title": "Hardy-Weinberg: the baseline",
+   "level": "L1",
+   "app": "Life Lab"
+  },
+  "life-lab/B11/b11-selection": {
+   "file": "life-lab/content/topics/b11-selection.json",
+   "title": "Selection and fixation",
+   "level": "L2",
+   "app": "Life Lab"
+  },
+  "life-lab/B11/b11-sex-ratio": {
+   "file": "life-lab/content/topics/b11-sex-ratio.json",
+   "title": "Fisher's sex ratio: why 1 to 1",
+   "level": "L1",
+   "app": "Life Lab"
+  },
   "life-lab/B3/b3-apoptosis": {
    "file": "life-lab/content/topics/b3-apoptosis.json",
    "title": "Apoptosis: dying on purpose",
