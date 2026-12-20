@@ -4,8 +4,8 @@
  "layout": "steps",
  "look": {
   "accent1": "patina",
-  "accent2": "copper",
-  "titleFont": { "family": "\"Atkinson Hyperlegible\", system-ui, sans-serif" }
+  "accent2": "dusk-purple",
+  "titleFont": { "family": "\"Zilla Slab\", Georgia, serif" }
  },
  "blocks": ["interactive", "figure", "idea", "mechanism", "try", "mission", "threads", "reading"],
  "blockNames": { "interactive": "Model", "figure": "Look", "idea": "Idea", "mechanism": "How it works", "try": "Try it", "mission": "Pencil", "threads": "Threads", "reading": "Reading" },
