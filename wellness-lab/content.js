@@ -9,8 +9,31 @@ window.WL = {
     { id: "feel",    name: "How I feel",     img: "face-happy",    say: "r_feel" },
     { id: "food",    name: "Kitchen",        img: "scene-kitchen", say: "r_food" },
     { id: "rest",    name: "Bedtime",        img: "room-bedroom",  say: "r_rest" },
-    { id: "play",    name: "Play time",      img: "play-jump",            say: "r_play" }
+    { id: "play",    name: "Play time",      img: "play-jump",            say: "r_play" },
+    { id: "friends", name: "Friends",        img: "otter-happy",          say: "r_friends" }
   ],
+
+  /* Friends room: Ollie the sea otter (from Relationships Lab, which is now Felix's app).
+     Look: Ollie finds something; Everett taps Look. Help: Ollie shows a feeling; Everett picks what helps.
+     Ollie speaks in his own voice (Kokoro bm_fable). Five rounds finish a game. */
+  friends: {
+    rounds: 5,
+    looks: ["starfish", "shell", "fish", "pebble", "crab"],
+    helps: [
+      { id: "hug",     name: "Hug" },
+      { id: "five",    name: "High five" },
+      { id: "bandage", name: "Bandage" },
+      { id: "paws",    name: "Hold paws" }
+    ],
+    /* ok: what helps this feeling. Any other pick gets the hint line (hint_<feeling>). */
+    needs: [
+      { feeling: "sad",     img: "otter-sad",     ok: ["hug", "paws"] },
+      { feeling: "happy",   img: "otter-happy",   ok: ["five"] },
+      { feeling: "pain",    img: "otter-pain",    ok: ["bandage"] },
+      { feeling: "worried", img: "otter-worried", ok: ["paws", "hug"] },
+      { feeling: "shy",     img: "otter-shy",     ok: ["paws"] }
+    ]
+  },
 
   /* Stars: one star the first time each day he finishes a move, a game, a visit or a play activity.
      Every "goal" stars is a real-life prize, given by a grown-up. */
@@ -167,7 +190,8 @@ window.WL = {
     "Feeling faces: drawn and colored by Danielle, animated by Bryan with AI tools · DS · BWS.",
     "Move pictures: from Move Lab, made in Image Playground · BWS.",
     "Vegetable drawings: drawn by Danielle, colored by Bryan · DS · BWS.",
-    "Voice: Kokoro (af_heart), recorded with tools/record_voice.py.",
+    "Voice: Kokoro (af_heart; Ollie is bm_fable), recorded with tools/record_voice.py.",
+    "Ollie the otter: made in Apple Image Playground for Relationships Lab · BWS. Sea objects and help pictures in the Friends room: drawn in code.",
     "Exercise text: paraphrased from Everett's physical therapy handout."
   ]
 };

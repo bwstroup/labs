@@ -193,6 +193,20 @@ details.gr p{font-size:16px;line-height:24px;margin-top:8px}
 .ball.in{width:88%}
 .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .three .face{padding:10px}
+/* friends room */
+.lookwrap{display:flex;align-items:center;justify-content:center;gap:24px;min-height:240px}
+.lookwrap .ollie{width:min(240px,38vw)}
+.lookwrap .ollie img{width:100%;display:block}
+.found{width:min(190px,30vw);opacity:0;transform:scale(.92);transition:opacity 400ms ease-out,transform 400ms ease-out}
+.found.show{opacity:1;transform:none}
+.found svg,.four .face svg{width:100%;height:auto;display:block}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.two .go.quiet{background:var(--paper);color:var(--ink-muted);border:1px solid var(--line)}
+.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.four .face .im{display:grid;place-items:center;background:#fff}
+.face.dim,.go.dim{opacity:.4}
+button:disabled{cursor:default}
+@media (max-width:600px){.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* food */
 .plateW{position:relative;aspect-ratio:1/1;max-width:440px;width:100%;margin:0 auto}
 .dish{position:absolute;inset:4%;border-radius:50%;background:#fff;border:2px solid var(--line);box-shadow:inset 0 0 0 14px #F7F6F1,inset 0 0 0 15px var(--line)}
@@ -297,7 +311,7 @@ textarea{width:100%;min-height:96px;font:400 16px/24px var(--body);padding:10px;
 
   <section class="screen on" id="s-home">
     <div class="paper"><div class="hall"><div class="scene" id="hallScene"></div><div><div class="doors" id="doors"></div><button class="starStrip" id="starStrip" aria-label="My stars"></button></div></div></div>
-    <div><div class="plate"><b>The hallway</b><span>Seven rooms. Pick a door. Wellness Lab.</span></div></div>
+    <div><div class="plate"><b>The hallway</b><span>Eight rooms. Pick a door. Wellness Lab.</span></div></div>
   </section>
 
   <section class="screen" id="s-room">
@@ -388,6 +402,18 @@ textarea{width:100%;min-height:96px;font:400 16px/24px var(--body);padding:10px;
   <section class="screen" id="s-faceGame">
     <div class="paper"><div class="side"><div class="word" id="fgWord"></div><div class="three" id="fgChoices"></div><div class="dots" id="fgDots"></div></div></div>
     <div><div class="plate"><b>How I feel · Find the face</b><span>Listen, then tap. Wellness Lab.</span></div></div>
+  </section>
+
+  <section class="screen" id="s-look">
+    <div class="paper"><div class="side"><div class="lookwrap"><span class="ollie" id="lookOllie"></span><span class="found" id="lookFound" aria-hidden="true"></span></div>
+      <div class="two" id="lookChoices"></div><div class="dots" id="lookDots"></div></div></div>
+    <div><div class="plate"><b>Friends · Look!</b><span>When a friend says "Look!", we look. Wellness Lab.</span></div></div>
+  </section>
+
+  <section class="screen" id="s-help">
+    <div class="paper"><div class="side"><div class="lookwrap"><span class="ollie" id="helpOllie"></span></div>
+      <div class="four" id="helpChoices"></div><div class="dots" id="helpDots"></div></div></div>
+    <div><div class="plate"><b>Friends · Help Ollie</b><span>See how a friend feels, then help. Wellness Lab.</span></div></div>
   </section>
 
   <section class="screen" id="s-plate">
@@ -498,7 +524,7 @@ const GOAL=(W.stars&&W.stars.goal)||10;
 const STAR=st=>`<span class="stIc ${st||""}"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M12 2.6l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17l-5.7 3.1 1.2-6.4L2.8 9.3l6.4-.8z"/></svg></span>`;
 const starNow=()=>S.stars.total-S.stars.given.length*GOAL;
 const prizeTime=()=>starNow()>=GOAL;
-const NAMES={visit:{doctor:"Doctor visit",dentist:"Dentist visit",rest:"Bedtime"},game:{find:"Find it",heart:"Heartbeat",breathe:"Belly breath",faces:"Find the face"},
+const NAMES={visit:{doctor:"Doctor visit",dentist:"Dentist visit",rest:"Bedtime"},game:{find:"Find it",heart:"Heartbeat",breathe:"Belly breath",faces:"Find the face",look:"Look with Ollie",help:"Help Ollie"},
   brush:{teeth:"Brushing"},feel:{checkin:"How I feel"},fam:{night:"Family move night"},food:{plate:"Rainbow plate"}};
 function starName(kind,id){if(kind==="move")return (W.moves.find(m=>m.id===id)||{}).name||id;if(kind==="play")return (W.play.find(p=>p.id===id)||{}).name||id;
   if(kind==="tried")return "Tried "+((W.foods.find(f=>f.id===id)||{}).name||id);return (NAMES[kind]&&NAMES[kind][id])||id}
@@ -545,7 +571,8 @@ function roomDone(id){const t=today();
   if(id==="food")return !!S.plates[t];
   if(id==="doctor")return S.visits.doctor===t;
   if(id==="rest")return S.visits.rest===t;
-  if(id==="play")return Object.keys(S.stars.got).some(k=>k.startsWith(t+"|play|"));return false}
+  if(id==="play")return Object.keys(S.stars.got).some(k=>k.startsWith(t+"|play|"));
+  if(id==="friends")return !!(S.stars.got[t+"|game|look"]||S.stars.got[t+"|game|help"]);return false}
 function goHome(){curRoom=null;
   $("#hallScene").innerHTML=pic("scene-hall","Everett in the hallway","");
   $("#doors").innerHTML=W.rooms.map(r=>`<button class="door" data-r="${r.id}"><span class="im">${pic(r.img,r.name,"")}</span><span class="lbl">${esc(r.name)}</span>${mos(roomDone(r.id)?"":"empty")}</button>`).join("");
@@ -575,6 +602,9 @@ const ROOMS={
   play:{scene:"play-jump",cap:"Run, jump, climb and bounce.",tiles:()=>[
     {lbl:"Pick a play",sub:W.play.filter(p=>S.stars.got[today()+"|play|"+p.id]).length+" of "+W.play.length+" today",img:"play-run",go:openPlay},
     {lbl:"My stars",sub:Math.min(starNow(),GOAL)+" of "+GOAL+" stars",img:null,go:openStars}]},
+  friends:{scene:"otter-happy",cap:"Ollie the sea otter. Friends look and help.",tiles:()=>[
+    {lbl:"Look!",sub:"Ollie found something",img:"otter-happy",go:startLook},
+    {lbl:"Help Ollie",sub:"See how he feels, then help",img:"otter-sad",go:startHelp}]},
   rest:{scene:"room-bedroom",cap:"Ready for bed.",tiles:()=>[
     {lbl:"Get ready for bed",sub:"Picture by picture",img:"everett-sleep-pj",go:()=>openSteps("rest")},
     {lbl:"Belly breath",sub:"Slow down before sleep",img:"everett-breathe",go:startBreathe}]}
@@ -769,6 +799,51 @@ async function fgTap(b){if(FG.busy)return;const want=FG.list[FG.i];
   FG.busy=true;b.classList.add("pick");sfx("good");say("fe_"+want.id);FG.i++;dotRow("#fgDots",FG.list.length,FG.i);await wait(reduce?900:1800);if(cur!=="faceGame")return;
   if(FG.i>=FG.list.length){S.ffmiss=FG.missed;save();sfx("tile");earn("game","faces");say("done");await wait(1200);if(cur==="faceGame")openRoom("feel")}else fgRound()}
 
+/* ---------- Friends: Ollie's games (moved from Relationships Lab) ----------
+   One thing at a time: choices stay locked until Ollie finishes talking, then a short beat. */
+const FR_ART={
+  starfish:'<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 8l11 27 29 2-22 19 7 28-25-15-25 15 7-28-22-19 29-2z" fill="#E08A4F" stroke="#1D2924" stroke-width="3" stroke-linejoin="round"/><g fill="#F6C9A5"><circle cx="50" cy="30" r="3"/><circle cx="68" cy="45" r="3"/><circle cx="32" cy="45" r="3"/><circle cx="40" cy="66" r="3"/><circle cx="60" cy="66" r="3"/><circle cx="50" cy="50" r="4"/></g></svg>',
+  shell:'<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 86L14 40a38 38 0 0172 0z" fill="#F2D7C2" stroke="#1D2924" stroke-width="3" stroke-linejoin="round"/><path d="M50 86L28 22M50 86L40 15M50 86V13M50 86L60 15M50 86l22-64" stroke="#C99A7A" stroke-width="3" fill="none"/><path d="M38 86h24l-4 8H42z" fill="#E7B896" stroke="#1D2924" stroke-width="3" stroke-linejoin="round"/></svg>',
+  fish:'<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M14 50c12-20 42-24 60 0-18 24-48 20-60 0z" fill="#F4A259" stroke="#1D2924" stroke-width="3" stroke-linejoin="round"/><path d="M72 50l18-14v28z" fill="#F4A259" stroke="#1D2924" stroke-width="3" stroke-linejoin="round"/><path d="M40 36c6 9 6 19 0 28" stroke="#fff" stroke-width="5" fill="none"/><circle cx="28" cy="46" r="4" fill="#1D2924"/></svg>',
+  pebble:'<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 84C20 64 12 46 16 34c4-14 24-18 34-4 10-14 30-10 34 4 4 12-4 30-34 50z" fill="#9AA7A0" stroke="#1D2924" stroke-width="3" stroke-linejoin="round"/><path d="M28 38c4-6 10-7 14-4" stroke="#DCE3DE" stroke-width="5" stroke-linecap="round" fill="none"/></svg>',
+  crab:'<svg viewBox="0 0 100 100" aria-hidden="true"><g stroke="#1D2924" stroke-width="3" stroke-linecap="round" fill="none"><path d="M30 66l-12 12M38 70l-6 14M70 66l12 12M62 70l6 14M34 48L20 34M66 48l14-14"/></g><path d="M12 22a9 9 0 1114 10l-6 4z" fill="#D9643A" stroke="#1D2924" stroke-width="3" stroke-linejoin="round"/><path d="M88 22a9 9 0 10-14 10l6 4z" fill="#D9643A" stroke="#1D2924" stroke-width="3" stroke-linejoin="round"/><ellipse cx="50" cy="58" rx="26" ry="18" fill="#D9643A" stroke="#1D2924" stroke-width="3"/><circle cx="42" cy="54" r="3.5" fill="#1D2924"/><circle cx="58" cy="54" r="3.5" fill="#1D2924"/><path d="M44 64q6 4 12 0" stroke="#1D2924" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>',
+  hug:'<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 82S18 62 18 40a16 16 0 0132-6 16 16 0 0132 6c0 22-32 42-32 42z" fill="#E7A3A3" stroke="#1D2924" stroke-width="3" stroke-linejoin="round"/><path d="M10 52c8 14 22 22 40 22s32-8 40-22" stroke="#2F5D4B" stroke-width="7" stroke-linecap="round" fill="none"/></svg>',
+  five:'<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M30 88V54l-10-14a6 6 0 0110-7l8 10V18a6 6 0 0112 0v22-28a6 6 0 0112 0v28-24a6 6 0 0112 0v26-18a6 6 0 0112 0v38c0 14-8 26-22 26z" fill="#F2D7C2" stroke="#1D2924" stroke-width="3" stroke-linejoin="round"/><path d="M14 18l6 6M10 34h8M26 8l2 8" stroke="#A8704F" stroke-width="4" stroke-linecap="round"/></svg>',
+  bandage:'<svg viewBox="0 0 100 100" aria-hidden="true"><g transform="rotate(-35 50 50)"><rect x="8" y="34" width="84" height="32" rx="16" fill="#E9C9A3" stroke="#1D2924" stroke-width="3"/><rect x="36" y="34" width="28" height="32" fill="#F7E7D2" stroke="#1D2924" stroke-width="3"/><g fill="#C9A57E"><circle cx="20" cy="45" r="2.5"/><circle cx="20" cy="55" r="2.5"/><circle cx="80" cy="45" r="2.5"/><circle cx="80" cy="55" r="2.5"/></g></g></svg>',
+  paws:'<svg viewBox="0 0 100 100" aria-hidden="true"><g fill="#8A6A52" stroke="#1D2924" stroke-width="3"><ellipse cx="34" cy="60" rx="15" ry="13"/><circle cx="20" cy="40" r="6"/><circle cx="32" cy="33" r="6"/><circle cx="45" cy="38" r="6"/><ellipse cx="66" cy="60" rx="15" ry="13"/><circle cx="55" cy="38" r="6"/><circle cx="68" cy="33" r="6"/><circle cx="80" cy="40" r="6"/></g><path d="M44 74q6 8 12 0" stroke="#2F5D4B" stroke-width="5" fill="none" stroke-linecap="round"/></svg>'
+};
+const EYE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+const BEAT=500,NEXT=1500;
+/* say() resolves when the clip ends; with the voice off or no clip, wait about as long as the line would take */
+async function talk(k){const p=say(k);if(p)await p;else await wait(1400)}
+const FRG={n:0,last:null,tk:0};
+function frLock(sel,on){$$(sel).forEach(b=>{if(!b.classList.contains("dim"))b.disabled=on})}
+async function lookRound(){const F=W.friends,tk=++FRG.tk;
+  const item=shuffle(F.looks.filter(x=>x!==FRG.last))[0];FRG.last=item;
+  $("#lookOllie").innerHTML=pic("otter-happy","Ollie the otter, hiding something","");
+  $("#lookFound").innerHTML=FR_ART[item];$("#lookFound").classList.remove("show");dotRow("#lookDots",F.rounds,FRG.n);
+  $("#lookChoices").innerHTML=`<button class="go" id="lkLook">${EYE}<span>Look</span></button><button class="go quiet" id="lkAway">${ARROW}<span>Walk away</span></button>`;
+  frLock("#lookChoices button",true);
+  $("#lkAway").onclick=async()=>{sfx("soft");frLock("#lookChoices button",true);await talk("fr_look_away");if(tk!==FRG.tk||cur!=="look")return;await wait(BEAT);frLock("#lookChoices button",false)};
+  $("#lkLook").onclick=async()=>{sfx("good");frLock("#lookChoices button",true);$("#lookFound").classList.add("show");FRG.n++;dotRow("#lookDots",F.rounds,FRG.n);
+    await talk("fr_look_"+item);if(tk!==FRG.tk||cur!=="look")return;await wait(NEXT);if(tk!==FRG.tk||cur!=="look")return;
+    if(FRG.n>=F.rounds){sfx("tile");earn("game","look");await talk("fr_look_done");if(cur==="look")openRoom("friends")}else lookRound()};
+  await talk("fr_look_ask");if(tk!==FRG.tk||cur!=="look")return;await wait(BEAT);frLock("#lookChoices button",false)}
+function startLook(){FRG.n=0;FRG.last=null;show("look","Look!",true);lookRound()}
+async function helpRound(){const F=W.friends,tk=++FRG.tk;
+  const need=shuffle(F.needs.filter(x=>x.feeling!==FRG.last))[0];FRG.last=need.feeling;
+  $("#helpOllie").innerHTML=pic(need.img,"Ollie, feeling "+need.feeling,"");dotRow("#helpDots",F.rounds,FRG.n);
+  $("#helpChoices").innerHTML=F.helps.map(h=>`<button class="face" data-h="${h.id}" aria-label="${esc(h.name)}"><span class="im">${FR_ART[h.id]}</span><span class="lbl">${esc(h.name)}</span></button>`).join("");
+  frLock("#helpChoices .face",true);
+  $$("#helpChoices .face").forEach(b=>b.onclick=async()=>{
+    if(!need.ok.includes(b.dataset.h)){sfx("soft");b.classList.add("dim");b.disabled=true;frLock("#helpChoices .face",true);
+      await talk("fr_hint_"+need.feeling);if(tk!==FRG.tk||cur!=="help")return;await wait(BEAT);frLock("#helpChoices .face",false);return}
+    sfx("good");b.classList.add("pick");frLock("#helpChoices .face",true);FRG.n++;dotRow("#helpDots",F.rounds,FRG.n);
+    await talk("fr_helped_"+b.dataset.h);if(tk!==FRG.tk||cur!=="help")return;await wait(NEXT);if(tk!==FRG.tk||cur!=="help")return;
+    if(FRG.n>=F.rounds){sfx("tile");earn("game","help");await talk("fr_help_done");if(cur==="help")openRoom("friends")}else helpRound()});
+  await talk("fr_help_"+need.feeling);if(tk!==FRG.tk||cur!=="help")return;await wait(BEAT);frLock("#helpChoices .face",false)}
+function startHelp(){FRG.n=0;FRG.last=null;show("help","Help Ollie",true);helpRound()}
+
 /* ---------- Kitchen: rainbow plate and food shelf ---------- */
 const PL={i:0,order:[],busy:false,got:{}};
 const SLOT_AT=[[50,22],[80,42],[69,77],[31,77],[20,42]];
@@ -872,7 +947,7 @@ goHome();
 </script>
 <!-- app-version: start -->
 <!-- Kept in step with BATON.md. To change it, change BATON.md and run tools/sync_versions.py. -->
-<script>window.APP_VERSION={"app": "Wellness Lab", "code": "WGT-107", "version": "v6", "date": "2026-12-20"};</script>
+<script>window.APP_VERSION={"app": "Wellness Lab", "code": "WGT-107", "version": "v7", "date": "2026-12-20"};</script>
 <!-- app-version: end -->
 </body>
 </html>

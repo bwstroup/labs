@@ -9,7 +9,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="apple-touch-icon.png">
 <title>Relationships Lab</title>
-<meta name="claude:search" content="A kids' learning app about feelings and friendship, set in a lagoon with five cartoon animal friends. Children find faces that match a feeling, check in with how they feel, breathe along with a circle, read a field guide of 18 feelings, solve short scenes by naming the feeling and choosing a kind reply, and learn to spot and answer a friend's small bids for connection with Ollie the otter. Museum-frame look with sticker-style animal art.">
+<meta name="claude:search" content="A kids' learning app about feelings and friendship, set in a lagoon with five cartoon animal friends. Older kids read a field guide of 18 feelings, solve short scenes by naming the feeling and choosing a kind reply, and learn to spot and answer a friend's small bids for connection with Ollie the otter. Museum-frame look with sticker-style animal art.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Baloo+2:wght@700;800&family=Zilla+Slab:wght@700&display=swap" rel="stylesheet">
 <style>
@@ -23,7 +23,6 @@
   --body:"Atkinson Hyperlegible",system-ui,sans-serif; --plate:"Zilla Slab",Georgia,serif; --title:"Baloo 2","Atkinson Hyperlegible",system-ui,sans-serif;
   --t:280ms;
 }
-body.little{--t:400ms}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--mat);color:var(--ink);font:400 18px/27px var(--body);-webkit-text-size-adjust:100%}
 body{min-height:100vh;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
@@ -36,8 +35,6 @@ img{display:block;max-width:100%}
 .top{display:flex;align-items:center;gap:12px;padding:12px 36px 0;min-height:64px}
 .icon-btn{min-width:48px;min-height:48px;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 14px;border:1px solid var(--ink);border-radius:8px;background:var(--paper);cursor:pointer;font-weight:700}
 .icon-btn svg{width:24px;height:24px}
-body.little .icon-btn{min-width:72px;min-height:72px}
-body.little .icon-btn svg{width:34px;height:34px}
 .top h1{flex:1;margin:0;font:800 28px/1.1 var(--title);color:var(--lagoon)}
 .tilecount{font-size:16px;color:var(--ink-muted);display:flex;align-items:center;gap:8px}
 .gear{border-color:transparent;background:transparent;opacity:.55}
@@ -77,16 +74,6 @@ h2{margin:0 0 6px;font:800 34px/38px var(--title)}
 .hero{display:grid;grid-template-columns:minmax(160px,260px) 1fr;gap:24px;align-items:center;margin-bottom:24px}
 @media (max-width:700px){.hero{grid-template-columns:1fr}.hero img{max-width:200px}}
 
-/* big picture buttons for the little one */
-.bigpick{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
-.bigpick button{background:#fff;border:2px solid var(--ink);border-radius:22px;padding:18px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:10px;min-height:260px}
-.bigpick .pics{display:flex;justify-content:center;align-items:flex-end}
-.bigpick .pics img{width:120px}
-body.little .bigpick .pics img{width:200px}
-body.little .bigpick button{min-height:340px}
-.bigpick svg{width:72px;height:72px;color:var(--lagoon)}
-.cap{font-size:16px;color:var(--ink-muted);font-weight:700}
-
 /* faces */
 .faces{display:grid;gap:16px}
 .faces.three{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -95,8 +82,7 @@ body.little .bigpick button{min-height:340px}
 .face{background:#fff;border:2px solid var(--line);border-radius:22px;padding:10px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;transition:border-color var(--t) ease-out}
 .face img{width:100%;aspect-ratio:1;object-fit:contain}
 .face .w{font-weight:700}
-body:not(.little) #opts .face img{max-height:150px}
-body.little .faces.three .face img{max-height:300px}
+#opts .face img{max-height:150px}
 .face.right{border-color:var(--good)}
 .face.wrong{border-color:var(--not-yet);border-style:dashed}
 .face:disabled{cursor:default}
@@ -142,32 +128,6 @@ body.little .faces.three .face img{max-height:300px}
 .reward .mosaic{grid-template-columns:repeat(3,14px);gap:2px}
 .reward .mosaic i{width:14px;height:14px}
 
-/* breathe */
-.breathe{display:flex;flex-direction:column;align-items:center;gap:20px;padding:20px 0}
-.circle{width:140px;height:140px;border-radius:50%;background:var(--lagoon-soft);border:3px solid var(--lagoon);transition:transform 4s ease-in-out}
-.circle.big{transform:scale(1.8)}
-.breathe .word{font:800 36px/1.1 var(--title);min-height:40px}
-
-/* caption for spoken lines */
-.caption{min-height:27px;color:var(--ink-muted);font-size:16px;margin-top:8px}
-
-
-/* station 2: look and help games */
-.lookwrap{display:flex;align-items:center;justify-content:center;gap:24px;min-height:260px}
-.lookwrap .ollie{width:min(260px,40vw)}
-.found{width:min(200px,30vw);opacity:0;transform:scale(.9);transition:opacity var(--t) ease-out,transform var(--t) ease-out}
-.found.show{opacity:1;transform:none}
-.found svg,.face svg{width:100%;height:auto;display:block}
-.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:20px}
-.choice{min-height:160px;background:#fff;border:2px solid var(--ink);border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;cursor:pointer;color:var(--lagoon)}
-.choice.quiet{border-color:var(--line);color:var(--ink-muted)}
-.choice svg{width:72px;height:72px}
-.choice:disabled{cursor:default;opacity:.6}
-.ollie-face{width:min(220px,36vw)}
-.faces.four{grid-template-columns:repeat(2,minmax(0,1fr))}
-@media (min-width:760px){.faces.four{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.faces.four .face svg{max-height:150px}
-
 /* grown-ups */
 dialog{border:1px solid var(--ink);border-radius:0;padding:24px;max-width:520px;width:calc(100% - 32px);background:var(--paper);color:var(--ink)}
 dialog::backdrop{background:rgba(29,41,36,.45)}
@@ -196,18 +156,13 @@ dialog h2{font-size:28px;line-height:32px}
 
 <dialog id="grown">
   <h2>Grown-ups</h2>
-  <p class="small muted">Who is playing? This sets the level.</p>
-  <div class="seg" id="levelSeg">
-    <button type="button" data-level="little">Everett: pictures and voice</button>
-    <button type="button" data-level="big">Felix: reading and choices</button>
-  </div>
+  <p class="small muted">Relationships Lab is Felix's app. Everett's games with Ollie moved to Wellness Lab (Friends room) on December 20, 2026.</p>
   <p class="small muted">Sound</p>
   <div class="seg" id="soundSeg">
     <button type="button" data-sound="on">Sound on</button>
     <button type="button" data-sound="off">Sound off</button>
   </div>
-  <p class="small" id="voiceState"></p>
-  <p class="small">Character art: images made with Apple Image Playground for this Lab, cleaned up and outlined. Feeling ideas from Dr. John Gottman's emotion coaching and Yale's RULER approach. Bids and turning toward: Dr. John Gottman's research. Sea objects and help pictures in Station 2 drawn in code for this Lab.</p>
+  <p class="small">Character art: images made with Apple Image Playground for this Lab, cleaned up and outlined. Feeling ideas from Dr. John Gottman's emotion coaching and Yale's RULER approach. Bids and turning toward: Dr. John Gottman's research.</p>
   <p class="small muted" id="ver"></p>
   <div class="row">
     <button class="btn quiet" type="button" id="resetBtn">Reset tiles (press and hold)</button>
@@ -219,55 +174,32 @@ dialog h2{font-size:28px;line-height:32px}
 (function(){
 "use strict";
 var KEY="relationshipsLab.v1";
-var state={level:"big",sound:"on",findTiles:0,scenes:[],bids:[],lookTiles:0,helpTiles:0};
+var state={sound:"on",scenes:[],bids:[]};
 try{var saved=JSON.parse(localStorage.getItem(KEY)||"null");if(saved)for(var k in saved)state[k]=saved[k];}catch(e){}
+/* Everett's games moved to Wellness Lab (Friends room) on 2026-12-20. Old Everett links get a forward note. */
 var q=new URLSearchParams(location.search).get("kid");
-if(q==="everett")state.level="little"; else if(q==="felix")state.level="big";
 function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
 save();
 
-var C=null, VOICE={}, newestTile=false;
+var C=null, newestTile=false;
 var paper=document.getElementById("paper"), plate=document.getElementById("plate");
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function img(name){return "img/"+name+".webp";}
-function little(){return state.level==="little";}
 function feeling(id){for(var i=0;i<C.feelings.length;i++)if(C.feelings[i].id===id)return C.feelings[i];}
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
 function pick(a){return a[Math.floor(Math.random()*a.length)];}
 
-/* ---------- sound: recorded voice clips + synthesized clicks ---------- */
+/* ---------- sound: synthesized clicks for right and not-yet ---------- */
 var ac=null;
 function ctx(){if(!ac){try{ac=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}}if(ac&&ac.state==="suspended")ac.resume();return ac;}
 try{if(navigator.audioSession)navigator.audioSession.type="playback";}catch(e){}
-var current=null;
-/* Pacing. One thing at a time: buttons wait for the voice to finish, then a short beat.
+/* Pacing. One thing at a time: notes stay up long enough to read before the next choice.
    epoch changes on every new screen, so timers from an old screen do nothing. */
-var epoch=0, speakId=0, pending=null;
-var BEAT=500, NEXT=1500;
+var epoch=0;
 function after(ms,fn){var e=epoch;setTimeout(function(){if(e===epoch)fn();},ms);}
-function estMs(text){return 600+text.length*65;}
 function readMs(text){return Math.max(1500,Math.min(4500,String(text).split(/\s+/).length*240));}
 function lock(sel){paper.querySelectorAll(sel).forEach(function(x){x.disabled=true;});}
 function unlock(sel){paper.querySelectorAll(sel).forEach(function(x){if(!x.classList.contains("wrong")&&!x.classList.contains("right"))x.disabled=false;});}
-function speak(key,done){
-  var text=C.lines[key]||key; var cap=document.getElementById("caption"); if(cap)cap.textContent=text;
-  var id=++speakId, e=epoch, fired=false;
-  if(!done&&pending)done=pending;   /* tapping the speaker again keeps the wait going */
-  pending=done||null;
-  function fire(){if(fired||id!==speakId||e!==epoch)return;fired=true;pending=null;if(done)done();}
-  var clip=VOICE[text], a=(state.sound==="on")?ctx():null;
-  if(current){try{current.stop();}catch(err){}current=null;}
-  if(!clip||!a){setTimeout(fire,estMs(text));return;}
-  try{
-    var bin=atob(clip.split(",").pop()), buf=new Uint8Array(bin.length);
-    for(var i=0;i<bin.length;i++)buf[i]=bin.charCodeAt(i);
-    a.decodeAudioData(buf.buffer,function(b){
-      if(id!==speakId)return;
-      var s=a.createBufferSource();s.buffer=b;s.connect(a.destination);s.start();current=s;
-      setTimeout(fire,b.duration*1000+150);
-    },function(){setTimeout(fire,estMs(text));});
-  }catch(err){setTimeout(fire,estMs(text));}
-}
 function tone(right){
   if(state.sound!=="on")return; var a=ctx(); if(!a)return;
   try{var o=a.createOscillator(),g=a.createGain(),t=a.currentTime;
@@ -297,42 +229,40 @@ var STATIONS=[
   {id:"circle",n:"5",name:"Riverbank",topic:"Widening the Circle",host:"moss",img:"capybara-rest",blurb:"Kindness beyond your friends."}
 ];
 function setPlate(title,caption){plate.querySelector("b").textContent=title;plate.querySelector("span").textContent=caption;}
-function totalTiles(){return state.findTiles+state.scenes.length+state.bids.length+state.lookTiles+state.helpTiles;}
+function totalTiles(){return state.scenes.length+state.bids.length;}
 function updateTiles(){
   var n=totalTiles(),el=document.getElementById("tilecount");
   el.innerHTML=n?mosaic(newestTile)+'<span>'+n+(n===1?' tile':' tiles')+'</span>':"";
   newestTile=false;
 }
 function show(html,plateTitle,plateCap){
-  epoch++; pending=null;
+  epoch++;
   paper.innerHTML='<div class="screen">'+html+'</div>';
   setPlate(plateTitle,plateCap||"Relationships Lab · Friends of the Pod");
   updateTiles(); window.scrollTo(0,0);
-}
-function applyLevel(){
-  document.body.classList.toggle("little",little());
-  document.querySelector("#homeBtn .hl").style.display=little()?"none":"";
 }
 
 /* ---------- screens ---------- */
 var route={screen:"home"};
 function go(r){route=r;render();}
 function render(){
-  applyLevel();
   var s=route.screen;
-  if(s==="home")return little()?homeLittle():homeBig();
-  if(s==="feelings")return little()?feelLittle():feelBig();
-  if(s==="find")return findFace();
-  if(s==="checkin")return checkin();
-  if(s==="breathe")return breathe();
+  if(q==="everett"){q=null;return moved();}
+  if(s==="home")return homeBig();
+  if(s==="feelings")return feelBig();
   if(s==="guide")return guide();
   if(s==="detail")return detail();
   if(s==="detective")return detective();
-  if(s==="connection")return little()?connLittle():connBig();
+  if(s==="connection")return connBig();
   if(s==="bidguide")return bidGuide();
   if(s==="spotter")return spotter();
-  if(s==="look")return lookGame();
-  if(s==="help")return helpGame();
+}
+function moved(){
+  show('<div class="hero"><img src="'+img("otter-happy")+'" alt="Ollie the sea otter">'+
+    '<div><h2>Everett\'s games moved</h2><p class="lede">Everett\'s games with Ollie are now in Wellness Lab, in the Friends room. Relationships Lab is Felix\'s app now.</p>'+
+    '<div class="row"><a class="btn" href="../wellness-lab/">Open Wellness Lab</a><button class="btn quiet" type="button" data-go="home">Stay in Relationships Lab</button></div></div></div>',
+    "Moved","Relationships Lab · Friends of the Pod");
+  wire();
 }
 document.getElementById("homeBtn").onclick=function(){go({screen:"home"});};
 
@@ -349,15 +279,6 @@ function homeBig(){
     '<div class="grid stations">'+cards+'</div>',"The Lagoon","Home of the Pod · Relationships Lab");
   wire();
 }
-function homeLittle(){
-  show('<div class="hero"><img src="'+img("dolphin-happy")+'" alt="Echo the dolphin, smiling">'+
-    '<div><button class="say" type="button" data-say="home_everett" aria-label="Hear Echo">'+ICON.speaker+'</button><div class="caption" id="caption"></div></div></div>'+
-    '<div class="bigpick"><button type="button" data-go="feelings" aria-label="Feelings with Nana">'+
-    '<div class="pics"><img src="'+img("elephant-happy")+'" alt=""></div><span class="cap">Feelings</span></button>'+
-    '<button type="button" data-go="connection" aria-label="Ollie\'s games"><div class="pics"><img src="'+img("otter-happy")+'" alt=""></div><span class="cap">Ollie</span></button></div>',
-    "The Lagoon","Home of the Pod · Relationships Lab");
-  wire(); lock(".bigpick button"); speak("home_everett",function(){unlock(".bigpick button");});
-}
 function feelBig(){
   var done=state.scenes.length,total=C.scenes.length;
   show('<div class="hero"><img src="'+img("elephant-rest")+'" alt="Nana Tembo the elephant">'+
@@ -368,80 +289,6 @@ function feelBig(){
     '</div>',"Station 1 · Savanna Shade","Feelings, with Nana Tembo · Relationships Lab");
   wire();
 }
-function feelLittle(){
-  show('<div class="row" style="margin-bottom:20px"><button class="say" type="button" data-say="feel_menu_everett" aria-label="Hear Nana">'+ICON.speaker+'</button><div class="caption" id="caption"></div></div>'+
-    '<div class="bigpick">'+
-    '<button type="button" data-go="find" aria-label="Find the face">'+ICON.look+'<div class="pics"><img src="'+img("otter-happy")+'" alt=""><img src="'+img("otter-sad")+'" alt=""></div><span class="cap">Find the face</span></button>'+
-    '<button type="button" data-go="checkin" aria-label="How do you feel?">'+ICON.heart+'<div class="pics"><img src="'+img("elephant-rest")+'" alt=""></div><span class="cap">How do you feel?</span></button>'+
-    '</div>',"Station 1 · Savanna Shade","Feelings, with Nana Tembo · Relationships Lab");
-  wire(); lock(".bigpick button"); speak("feel_menu_everett",function(){unlock(".bigpick button");});
-}
-
-/* Everett: find the face. 5 finds earn a tile. */
-var find={count:0,target:null,opts:[],last:null};
-function newFind(){
-  var pool=C.everett.filter(function(f){return f!==find.last;});
-  find.target=pick(pool); find.last=find.target;
-  var others=shuffle(C.everett.filter(function(f){return f!==find.target;})).slice(0,2);
-  find.opts=shuffle([find.target].concat(others)).map(function(f){return {f:f,img:pick(C.faces[f])};});
-}
-function findFace(){
-  if(!find.target)newFind();
-  var dots=""; for(var i=0;i<5;i++)dots+='<span aria-hidden="true" style="display:inline-block;width:14px;height:14px;border-radius:50%;border:2px solid var(--brass);background:'+(i<find.count?'var(--brass)':'transparent')+'"></span>';
-  show('<div class="prompt"><button class="say" type="button" data-say="find_'+find.target+'" aria-label="Hear it again">'+ICON.speaker+'</button><span>'+esc(C.lines["find_"+find.target])+'</span></div>'+
-    '<div class="faces three">'+find.opts.map(function(o,i){return '<button class="face" type="button" data-i="'+i+'" aria-label="'+esc(C.lines["find_"+o.f].replace("Find ","").replace(".",""))+' face"><img src="'+img(o.img)+'" alt=""></button>';}).join("")+'</div>'+
-    '<div class="row" style="margin-top:16px"><span class="sr">'+find.count+' of 5 found</span>'+dots+'</div><div class="caption" id="caption"></div>',
-    "Station 1 · Find the face","Feelings, with Nana Tembo · Relationships Lab");
-  wire(); lock(".face"); speak("find_"+find.target,function(){after(BEAT,function(){unlock(".face");});});
-  paper.querySelectorAll(".face").forEach(function(b){b.onclick=function(){
-    var o=find.opts[+b.dataset.i];
-    if(o.f===find.target){
-      b.classList.add("right"); tone(true); lock(".face");
-      find.count++;
-      speak("yes_"+o.f,function(){after(NEXT,function(){
-        if(find.count>=5){find.count=0;state.findTiles++;save();newestTile=true;
-          show('<div class="reward">'+mosaic(true)+'<span>'+esc(C.lines.find_done)+'</span></div><div class="caption" id="caption"></div>'+
-            '<div class="row" style="margin-top:24px"><button class="btn" type="button" id="again" style="min-height:72px">Play again</button></div>',"Station 1 · Find the face","Feelings, with Nana Tembo · Relationships Lab");
-          lock("#again"); speak("find_done",function(){after(BEAT,function(){unlock("#again");});}); document.getElementById("again").onclick=function(){newFind();findFace();};
-        } else {newFind();findFace();}
-      });});
-    } else {b.classList.add("wrong");b.disabled=true;tone(false);lock(".face");speak("no_"+o.f,function(){after(BEAT,function(){unlock(".face");});});}
-  };});
-}
-
-/* Everett: check-in */
-function checkin(){
-  show('<div class="prompt"><button class="say" type="button" data-say="checkin_ask" aria-label="Hear it again">'+ICON.speaker+'</button><span>How do you feel?</span></div>'+
-    '<div class="faces six">'+C.everett.map(function(f){return '<button class="face" type="button" data-f="'+f+'" aria-label="'+esc(feeling(f).word)+'"><img src="'+img(C.faces[f][f==="calm"?0:0])+'" alt=""></button>';}).join("")+'</div><div class="caption" id="caption"></div><div id="after"></div>',
-    "Station 1 · How do you feel?","Feelings, with Nana Tembo · Relationships Lab");
-  wire(); lock(".face"); speak("checkin_ask",function(){after(BEAT,function(){unlock(".face");});});
-  paper.querySelectorAll(".face").forEach(function(b){b.onclick=function(){
-    paper.querySelectorAll(".face").forEach(function(x){x.classList.remove("right");});
-    b.classList.add("right"); lock(".face"); document.getElementById("after").innerHTML="";
-    var hard=["sad","angry","afraid"].indexOf(b.dataset.f)>=0;
-    speak("checkin_"+b.dataset.f,function(){after(BEAT,function(){
-    paper.querySelectorAll(".face").forEach(function(x){x.disabled=false;});
-    document.getElementById("after").innerHTML=hard?'<div class="row" style="margin-top:20px"><button class="btn" type="button" data-go="breathe" style="min-height:72px;display:inline-flex;align-items:center;gap:10px">'+ICON.breath.replace('<svg','<svg style="width:32px;height:32px"')+'<span>Breathe with Nana</span></button></div>':"";
-    wire();
-    });});
-  };});
-}
-function breathe(){
-  show('<div class="breathe"><div class="circle" id="circle"></div><div class="word" id="bword"></div>'+
-    '<button class="btn" type="button" id="bstart" style="min-height:72px">Start</button><div class="caption" id="caption"></div></div>',
-    "Station 1 · Breathe with Nana","Feelings, with Nana Tembo · Relationships Lab");
-  var c=document.getElementById("circle"),w=document.getElementById("bword"),st=document.getElementById("bstart");
-  st.onclick=function(){
-    st.style.display="none"; var n=0;
-    speak("breathe_start",function(){after(1000,step);});
-    function step(){
-      if(route.screen!=="breathe")return;
-      if(n>=6){c.classList.remove("big");w.textContent="";speak("breathe_done",function(){after(BEAT,function(){st.textContent="Again";st.style.display="";});});return;}
-      var inn=n%2===0; c.classList.toggle("big",inn); w.textContent=inn?"In":"Out"; speak(inn?"breathe_in":"breathe_out"); n++; setTimeout(step,4000);
-    }
-  };
-}
-
 /* Felix: field guide */
 function guide(){
   show('<h2>Field Guide</h2><p class="lede">Eighteen feelings. Tap one to see what it means, how it shows up in your body, and what helps.</p>'+
@@ -515,24 +362,10 @@ function detective(){
 
 /* ---------- wiring ---------- */
 function wire(){
-  paper.querySelectorAll("[data-go]").forEach(function(b){b.onclick=function(){if(b.dataset.go==="find")find.target=null;go({screen:b.dataset.go});};});
-  paper.querySelectorAll("[data-say]").forEach(function(b){b.onclick=function(){speak(b.dataset.say);};});
+  paper.querySelectorAll("[data-go]").forEach(function(b){b.onclick=function(){go({screen:b.dataset.go});};});
 }
 
 /* ---------- Station 2: Connection (Ollie) ---------- */
-var ART={
-  starfish:'<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 8l11 27 29 2-22 19 7 28-25-15-25 15 7-28-22-19 29-2z" fill="#E08A4F" stroke="#1D2924" stroke-width="3" stroke-linejoin="round"/><g fill="#F6C9A5"><circle cx="50" cy="30" r="3"/><circle cx="68" cy="45" r="3"/><circle cx="32" cy="45" r="3"/><circle cx="40" cy="66" r="3"/><circle cx="60" cy="66" r="3"/><circle cx="50" cy="50" r="4"/></g></svg>',
-  shell:'<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 86L14 40a38 38 0 0172 0z" fill="#F2D7C2" stroke="#1D2924" stroke-width="3" stroke-linejoin="round"/><path d="M50 86L28 22M50 86L40 15M50 86V13M50 86L60 15M50 86l22-64" stroke="#C99A7A" stroke-width="3" fill="none"/><path d="M38 86h24l-4 8H42z" fill="#E7B896" stroke="#1D2924" stroke-width="3" stroke-linejoin="round"/></svg>',
-  fish:'<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M14 50c12-20 42-24 60 0-18 24-48 20-60 0z" fill="#F4A259" stroke="#1D2924" stroke-width="3" stroke-linejoin="round"/><path d="M72 50l18-14v28z" fill="#F4A259" stroke="#1D2924" stroke-width="3" stroke-linejoin="round"/><path d="M40 36c6 9 6 19 0 28" stroke="#fff" stroke-width="5" fill="none"/><circle cx="28" cy="46" r="4" fill="#1D2924"/></svg>',
-  pebble:'<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 84C20 64 12 46 16 34c4-14 24-18 34-4 10-14 30-10 34 4 4 12-4 30-34 50z" fill="#9AA7A0" stroke="#1D2924" stroke-width="3" stroke-linejoin="round"/><path d="M28 38c4-6 10-7 14-4" stroke="#DCE3DE" stroke-width="5" stroke-linecap="round" fill="none"/></svg>',
-  crab:'<svg viewBox="0 0 100 100" aria-hidden="true"><g stroke="#1D2924" stroke-width="3" stroke-linecap="round" fill="none"><path d="M30 66l-12 12M38 70l-6 14M70 66l12 12M62 70l6 14M34 48L20 34M66 48l14-14"/></g><path d="M12 22a9 9 0 1114 10l-6 4z" fill="#D9643A" stroke="#1D2924" stroke-width="3" stroke-linejoin="round"/><path d="M88 22a9 9 0 10-14 10l6 4z" fill="#D9643A" stroke="#1D2924" stroke-width="3" stroke-linejoin="round"/><ellipse cx="50" cy="58" rx="26" ry="18" fill="#D9643A" stroke="#1D2924" stroke-width="3"/><circle cx="42" cy="54" r="3.5" fill="#1D2924"/><circle cx="58" cy="54" r="3.5" fill="#1D2924"/><path d="M44 64q6 4 12 0" stroke="#1D2924" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>',
-  hug:'<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 82S18 62 18 40a16 16 0 0132-6 16 16 0 0132 6c0 22-32 42-32 42z" fill="#E7A3A3" stroke="#1D2924" stroke-width="3" stroke-linejoin="round"/><path d="M10 52c8 14 22 22 40 22s32-8 40-22" stroke="#26679E" stroke-width="7" stroke-linecap="round" fill="none"/></svg>',
-  five:'<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M30 88V54l-10-14a6 6 0 0110-7l8 10V18a6 6 0 0112 0v22-28a6 6 0 0112 0v28-24a6 6 0 0112 0v26-18a6 6 0 0112 0v38c0 14-8 26-22 26z" fill="#F2D7C2" stroke="#1D2924" stroke-width="3" stroke-linejoin="round"/><path d="M14 18l6 6M10 34h8M26 8l2 8" stroke="#C98A1E" stroke-width="4" stroke-linecap="round"/></svg>',
-  bandage:'<svg viewBox="0 0 100 100" aria-hidden="true"><g transform="rotate(-35 50 50)"><rect x="8" y="34" width="84" height="32" rx="16" fill="#E9C9A3" stroke="#1D2924" stroke-width="3"/><rect x="36" y="34" width="28" height="32" fill="#F7E7D2" stroke="#1D2924" stroke-width="3"/><g fill="#C9A57E"><circle cx="20" cy="45" r="2.5"/><circle cx="20" cy="55" r="2.5"/><circle cx="80" cy="45" r="2.5"/><circle cx="80" cy="55" r="2.5"/></g></g></svg>',
-  paws:'<svg viewBox="0 0 100 100" aria-hidden="true"><g fill="#8A6A52" stroke="#1D2924" stroke-width="3"><ellipse cx="34" cy="60" rx="15" ry="13"/><circle cx="20" cy="40" r="6"/><circle cx="32" cy="33" r="6"/><circle cx="45" cy="38" r="6"/><ellipse cx="66" cy="60" rx="15" ry="13"/><circle cx="55" cy="38" r="6"/><circle cx="68" cy="33" r="6"/><circle cx="80" cy="40" r="6"/></g><path d="M44 74q6 8 12 0" stroke="#26679E" stroke-width="5" fill="none" stroke-linecap="round"/></svg>',
-  away:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h12M13 6l6 6-6 6"/></svg>',
-  eyes:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>'
-};
 var KIND={toward:"Turning toward",away:"Turning away",against:"Turning against"};
 var S2="Station 2 · Kelp Raft", S2C="Connection, with Ollie · Relationships Lab";
 
@@ -601,62 +434,6 @@ function spotter(){
   }
 }
 
-/* Everett: Ollie's games */
-function connLittle(){
-  show('<div class="row" style="margin-bottom:20px"><button class="say" type="button" data-say="conn_menu_everett" aria-label="Hear Ollie">'+ICON.speaker+'</button><div class="caption" id="caption"></div></div>'+
-    '<div class="bigpick">'+
-    '<button type="button" data-go="look" aria-label="Look with Ollie">'+ART.eyes+'<div class="pics"><img src="'+img("otter-happy")+'" alt=""></div><span class="cap">Look!</span></button>'+
-    '<button type="button" data-go="help" aria-label="Help Ollie">'+ICON.heart+'<div class="pics"><img src="'+img("otter-sad")+'" alt=""></div><span class="cap">Help Ollie</span></button>'+
-    '</div>',S2,S2C);
-  wire(); lock(".bigpick button"); speak("conn_menu_everett",function(){unlock(".bigpick button");});
-}
-function dots(n){var d="";for(var i=0;i<5;i++)d+='<span aria-hidden="true" style="display:inline-block;width:14px;height:14px;border-radius:50%;border:2px solid var(--brass);background:'+(i<n?'var(--brass)':'transparent')+'"></span>';return '<span class="sr">'+n+' of 5</span>'+d;}
-function doneScreen(line,again,plateT){
-  newestTile=true;
-  show('<div class="reward">'+mosaic(true)+'<span>'+esc(C.lines[line])+'</span></div><div class="caption" id="caption"></div>'+
-    '<div class="row" style="margin-top:24px"><button class="btn" type="button" id="again" style="min-height:72px">Play again</button></div>',plateT,S2C);
-  lock("#again"); speak(line,function(){after(BEAT,function(){unlock("#again");});}); document.getElementById("again").onclick=again;
-}
-var look={count:0,item:null,last:null};
-function lookGame(){
-  var pool=C.looks.filter(function(l){return l.id!==look.last;}); look.item=pick(pool).id; look.last=look.item;
-  show('<div class="lookwrap"><img class="ollie" src="'+img("otter-happy")+'" alt="Ollie the otter, holding something behind his back">'+
-    '<div class="found" id="found" aria-hidden="true">'+ART[look.item]+'</div></div>'+
-    '<div class="caption" id="caption"></div>'+
-    '<div class="choices"><button class="choice" type="button" id="lookBtn" aria-label="Look">'+ART.eyes+'<span class="cap">Look</span></button>'+
-    '<button class="choice quiet" type="button" id="awayBtn" aria-label="Walk away">'+ART.away+'<span class="cap">Walk away</span></button></div>'+
-    '<div class="row" style="margin-top:16px">'+dots(look.count)+'</div>',S2+": Look!",S2C);
-  lock(".choice"); speak("look_ask",function(){after(BEAT,function(){unlock(".choice");});});
-  document.getElementById("awayBtn").onclick=function(){tone(false);lock(".choice");speak("look_away",function(){after(BEAT,function(){unlock(".choice");});});};
-  document.getElementById("lookBtn").onclick=function(){
-    document.getElementById("lookBtn").disabled=true; document.getElementById("awayBtn").disabled=true;
-    document.getElementById("found").classList.add("show"); tone(true); look.count++;
-    speak("look_"+look.item,function(){after(NEXT,function(){
-      if(look.count>=5){look.count=0;state.lookTiles++;save();doneScreen("look_done",function(){lookGame();},S2+": Look!");}
-      else lookGame();
-    });});
-  };
-}
-var help={count:0,need:null,last:null};
-function helpGame(){
-  var pool=C.help.filter(function(h){return h.feeling!==help.last;}); help.need=pick(pool); help.last=help.need.feeling;
-  var h=help.need;
-  show('<div class="prompt"><button class="say" type="button" data-say="help_'+h.feeling+'" aria-label="Hear Ollie again">'+ICON.speaker+'</button><img class="ollie-face" src="'+img(h.img)+'" alt="Ollie, feeling '+esc(h.feeling)+'"></div>'+
-    '<div class="caption" id="caption"></div>'+
-    '<div class="faces four">'+C.help_items.map(function(it){return '<button class="face" type="button" data-id="'+it.id+'" aria-label="'+esc(it.name)+'">'+ART[it.id]+'<span class="w">'+esc(it.name)+'</span></button>';}).join("")+'</div>'+
-    '<div class="row" style="margin-top:16px">'+dots(help.count)+'</div>',S2+": Help Ollie",S2C);
-  wire(); lock(".face"); speak("help_"+h.feeling,function(){after(BEAT,function(){unlock(".face");});});
-  paper.querySelectorAll(".face").forEach(function(b){b.onclick=function(){
-    if(h.ok.indexOf(b.dataset.id)>=0){
-      b.classList.add("right"); tone(true); lock(".face"); help.count++;
-      speak("helped_"+b.dataset.id,function(){after(NEXT,function(){
-        if(help.count>=5){help.count=0;state.helpTiles++;save();doneScreen("help_done",function(){helpGame();},S2+": Help Ollie");}
-        else helpGame();
-      });});
-    } else {b.classList.add("wrong");b.disabled=true;tone(false);lock(".face");speak("hint_"+h.feeling,function(){after(BEAT,function(){unlock(".face");});});}
-  };});
-}
-
 /* grown-ups: press and hold the gear */
 var dlg=document.getElementById("grown"), holdT=null;
 function hold(el,ms,fn){
@@ -665,30 +442,25 @@ function hold(el,ms,fn){
   el.addEventListener("contextmenu",function(e){e.preventDefault();});
 }
 function syncGrown(){
-  document.querySelectorAll("#levelSeg button").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.level===state.level));});
   document.querySelectorAll("#soundSeg button").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.sound===state.sound));});
-  var n=Object.keys(VOICE).length;
-  document.getElementById("voiceState").textContent=n?("Recorded voice: "+n+" clips loaded."):"Recorded voice: not added yet. Everett's lines show as captions until the clips arrive.";
   var v=window.APP_VERSION; document.getElementById("ver").textContent=v?("Relationships Lab "+v.version+" · "+v.date):"Relationships Lab draft";
 }
 hold(document.getElementById("gear"),900,function(){syncGrown();dlg.showModal();});
 document.getElementById("gear").onclick=function(){};
-document.querySelectorAll("#levelSeg button").forEach(function(b){b.onclick=function(){state.level=b.dataset.level;save();syncGrown();go({screen:"home"});};});
 document.querySelectorAll("#soundSeg button").forEach(function(b){b.onclick=function(){state.sound=b.dataset.sound;save();syncGrown();};});
-hold(document.getElementById("resetBtn"),1200,function(){state.findTiles=0;state.scenes=[];state.bids=[];state.lookTiles=0;state.helpTiles=0;save();updateTiles();document.getElementById("resetBtn").textContent="Tiles reset";});
+hold(document.getElementById("resetBtn"),1200,function(){state.scenes=[];state.bids=[];save();updateTiles();document.getElementById("resetBtn").textContent="Tiles reset";});
 document.getElementById("closeGrown").onclick=function(){dlg.close();render();};
 
 /* ---------- start ---------- */
 fetch("content.json").then(function(r){return r.json();}).then(function(c){
   C=c;
-  fetch("voice.json").then(function(r){return r.ok?r.json():{};}).then(function(v){VOICE=v||{};}).catch(function(){});
   render();
 }).catch(function(){paper.innerHTML='<p>The Lab could not load its content. Check the connection and reload.</p>';});
 })();
 </script>
 <!-- app-version: start -->
 <!-- Kept in step with BATON.md. To change it, change BATON.md and run tools/sync_versions.py. -->
-<script>window.APP_VERSION={"app": "Relationships Lab", "code": "WGT-108", "version": "v4", "date": "2026-12-10"};</script>
+<script>window.APP_VERSION={"app": "Relationships Lab", "code": "WGT-108", "version": "v5", "date": "2026-12-20"};</script>
 <!-- app-version: end -->
 </body>
 </html>
