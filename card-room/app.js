@@ -30,8 +30,8 @@
   function load() {
     try {
       const s = JSON.parse(localStorage.getItem(STORE) || '{}');
-      return { v: 1, cards: s.cards || {}, settings: Object.assign({ size: 15, mode: 'recall', theme: 'auto' }, s.settings || {}), days: s.days || {} };
-    } catch (e) { return { v: 1, cards: {}, settings: { size: 15, mode: 'recall', theme: 'auto' }, days: {} }; }
+      return { v: 1, cards: s.cards || {}, settings: Object.assign({ size: 15, mode: 'recall', theme: 'auto' }, s.settings || {}), days: s.days || {}, times: s.times || {} };
+    } catch (e) { return { v: 1, cards: {}, settings: { size: 15, mode: 'recall', theme: 'auto' }, days: {}, times: {} }; }
   }
   function save() { try { localStorage.setItem(STORE, JSON.stringify(store)); } catch (e) { /* private mode: progress lasts this visit */ } }
   const today = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
@@ -115,6 +115,7 @@
   }
   function screen(html, plateTitle, plateCaption, after) {
     lastRender = null;
+    document.body.classList.remove('drilling');
     $paper.innerHTML = html;
     setPlate(plateTitle, plateCaption);
     $paper.scrollTop = 0; window.scrollTo(0, 0);
@@ -169,9 +170,9 @@
     const d = DECKS[id], s = stats([id]);
     const t = TILES.find(x => x.decks.includes(id));
     const canChoose = d.cards.some(c => c.pool || c.choices);
-    const typed = d.cards.every(c => c.input);
+    const typed = isTyped(id);
     const sizeBtns = SIZES.map(n => `<button class="seg ${store.settings.size === n ? 'on' : ''}" data-act="size" data-n="${n}" aria-pressed="${store.settings.size === n}">${n}</button>`).join('');
-    const modeBtns = typed ? '<p class="small muted">Type each answer.</p>' : canChoose ? `
+    const modeBtns = typed ? '<p class="small muted">The clock starts when you tap Start. Type each answer on the keypad, or on a keyboard.</p>' : canChoose ? `
       <div class="set"><span class="set-label">Answer by</span>
         <button class="seg ${store.settings.mode === 'recall' ? 'on' : ''}" data-act="mode" data-m="recall" aria-pressed="${store.settings.mode === 'recall'}">Recall</button>
         <button class="seg ${store.settings.mode === 'choose' ? 'on' : ''}" data-act="mode" data-m="choose" aria-pressed="${store.settings.mode === 'choose'}">Choose from 4</button>
@@ -182,7 +183,8 @@
       <p class="small muted">${s.due} due · ${s.known} known · ${s.fresh} new · ${s.total} cards. From ${esc((d.sources || []).join(', '))}.</p>
       <div class="set"><span class="set-label">Cards this round</span>${sizeBtns}</div>
       ${modeBtns}
-      <div class="row">${btn('Start', 'start', 'primary', `data-id="${id}"`)}${btn('Look through the cards', 'browse', '', `data-id="${id}"`)}</div>`,
+      <div class="row">${btn('Start', 'start', 'primary', `data-id="${id}"`)}${btn('Look through the cards', 'browse', '', `data-id="${id}"`)}</div>
+      ${typed ? timesPanel(id) : ''}`,
       d.name, 'From ' + (d.sources || []).join(', '));
   }
 
@@ -227,10 +229,22 @@
     return shuffle(pick, hash(t + deckIds.join()));
   }
 
+  const isTyped = id => DECKS[id].cards.every(c => c.input);
+
+  // A timed round: cards that are due, then a random draw from the whole bucket, in random order.
+  // It is always full, so rounds of the same size can be compared.
+  function buildTimedRound(id, size) {
+    const mix = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+    const all = mix(DECKS[id].cards.map(c => ({ id, c })));
+    const due = x => { const q = rec(id, x.c.id); return !!q && q.d <= today(); };
+    return mix([...all.filter(due), ...all.filter(x => !due(x))].slice(0, size));
+  }
+
   function startRound(deckIds, title, dueOnly) {
-    const cards = buildRound(deckIds, store.settings.size, dueOnly);
+    const timed = !dueOnly && deckIds.length === 1 && isTyped(deckIds[0]);
+    const cards = timed ? buildTimedRound(deckIds[0], store.settings.size) : buildRound(deckIds, store.settings.size, dueOnly);
     if (!cards.length) { message(title, dueOnly ? 'Nothing is due. Pick a tile to learn something new.' : 'Every card here is scheduled for later. Come back tomorrow, or look through the cards.'); return; }
-    session = { title, deckIds, queue: cards.map(x => ({ id: x.id, c: x.c, again: false })), i: 0, results: [], firstTry: {} };
+    session = { title, deckIds, timed, clock: { ms: 0, since: null }, splits: [], queue: cards.map(x => ({ id: x.id, c: x.c, again: false })), i: 0, results: [], firstTry: {} };
     showCard();
   }
 
@@ -252,14 +266,12 @@
     const s = session, item = s.queue[s.i];
     if (!item) return finish();
     const c = item.c, d = DECKS[item.id];
-    const ch = c.input ? null : choicesFor(item);
+    if (c.input) return padCard(item);
+    const ch = choicesFor(item);
     const big = /^lang-(hiragana|katakana|kanji|jp-words)/.test(item.id) && String(c.front).length <= 4;
     const pic = c.img ? `<figure class="pic"><img src="${esc(c.img)}" alt="${esc(c.imgAlt || '')}"></figure>` : c.svg ? `<div class="pic">${c.svg}</div>` : '';
     const progress = `<div class="progress" aria-label="Card ${s.i + 1} of ${s.queue.length}">${s.queue.map((_, k) => `<i class="${k < s.i ? 'done' : k === s.i ? 'now' : ''}"></i>`).join('')}</div>`;
     const answerArea = () => {
-      if (c.input) return `<form class="typed" data-act="check"><label class="sr" for="ans">Your answer</label>
-        <input id="ans" inputmode="${c.input === 'number' ? 'numeric' : 'text'}" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done">
-        <button class="primary" type="submit">Check</button></form>`;
       if (ch) return `<div class="opts">${ch.opts.map((o, k) => `<button class="opt" data-act="pick" data-k="${k}">${rich(o)}</button>`).join('')}</div>`;
       return `<div class="row">${btn('Show answer', 'reveal', 'primary')}</div><p class="small muted">Say or picture the answer first.</p>`;
     };
@@ -267,29 +279,24 @@
       screen(`
         <header class="top">${btn('End round', 'end', 'quiet')}<span class="count">${s.i + 1} of ${s.queue.length}</span></header>
         ${progress}
-        <article class="card ${c.input ? 'card-typed' : ''} ${big ? 'lang-big' : ''}">
+        <article class="card ${big ? 'lang-big' : ''}">
           ${pic}
           <div class="front">${rich(c.front)}</div>
           <div id="answer">${answerArea()}</div>
         </article>`,
         d.name, c.from || '');
-      const inp = document.getElementById('ans'); if (inp) inp.focus();
     };
     item.ch = ch;
     render();
     lastRender = () => { if (!item.revealed) render(); else reveal(item.lastPick); };
   }
 
-  function reveal(pick, typed) {
+  function reveal(pick) {
     const s = session, item = s.queue[s.i], c = item.c;
     item.revealed = true; item.lastPick = pick;
     const ch = item.ch;
     let html = '', auto = null;
-    if (c.input) {
-      const ok = normalise(typed) === normalise(c.back);
-      auto = ok;
-      html = `<p class="verdict ${ok ? 'good' : 'not-yet'}"><span class="mark" aria-hidden="true">${ok ? '✓' : '○'}</span>${ok ? 'Right' : 'Not yet'}: ${rich(c.front)} = <b>${rich(c.back)}</b>${ok ? '' : ` <span class="muted">(you typed ${esc(typed || 'nothing')})</span>`}</p>`;
-    } else if (ch) {
+    if (ch) {
       const ok = pick === ch.answer;
       auto = ok;
       html = `<div class="opts">${ch.opts.map((o, k) => {
@@ -319,13 +326,16 @@
     if (!item.again) {
       // Only the first try in a round moves the schedule.
       r.n++; if (ok) r.g++;
-      r.b = ok ? Math.min(r.b + 1, INTERVALS.length - 1) : 0;
-      r.d = addDays(today(), ok ? INTERVALS[r.b] : 0);
+      // Extra practice on a card that isn't due yet leaves its schedule alone, unless it is missed.
+      if (!ok || !r.d || r.d <= today()) {
+        r.b = ok ? Math.min(r.b + 1, INTERVALS.length - 1) : 0;
+        r.d = addDays(today(), ok ? INTERVALS[r.b] : 0);
+      }
       r.s = today();
       store.cards[k] = r;
       s.results.push(ok);
     }
-    if (!ok && !item.again) {
+    if (!ok && !item.again && !item.c.input) { // a typed miss was already corrected on the spot
       // Bring it back once, a few cards later in this round.
       const copy = { id: item.id, c: item.c, again: true };
       s.queue.splice(Math.min(s.i + 4, s.queue.length), 0, copy);
@@ -337,6 +347,7 @@
   }
 
   function finish() {
+    if (session.timed) return finishTimed();
     const s = session, got = s.results.filter(Boolean).length, n = s.results.length;
     const missed = n - got;
     const tiles = s.results.map(ok => `<i class="${ok ? 'won' : ''}"></i>`).join('');
@@ -348,6 +359,125 @@
       <div class="row">${btn('Another round', 'again', 'primary')}${btn('Home', 'home')}</div>`,
       s.title, `${got} of ${n} recalled`);
     session.done = true;
+  }
+
+  /* ---------- keypad cards ----------
+     The frame and keypad are drawn once and stay put; only the question, entry and message change. */
+  const PAUSE = 250; // ms that "Right" stays up before the next card
+  const KEYS = ['7', '8', '9', '4', '5', '6', '1', '2', '3', 'del', '0', 'enter'];
+  let pad = null; // { typed, misses, locked, stale, from, timer }
+  const padOpen = () => !!document.querySelector('.drill');
+
+  const clockMs = () => session.clock.ms + (session.clock.since === null ? 0 : performance.now() - session.clock.since);
+  function clockRun(on) {
+    const k = session.clock;
+    if (on && k.since === null) k.since = performance.now();
+    if (!on && k.since !== null) { k.ms = clockMs(); k.since = null; }
+  }
+  const clockText = ms => { const t = Math.floor(ms / 1000); return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); };
+  function timeText(ms) {
+    const t = Math.round(ms / 100), m = Math.floor(t / 600), sec = ((t % 600) / 10).toFixed(1);
+    return m ? `${m}:${sec.padStart(4, '0')}` : `${sec} s`;
+  }
+  setInterval(() => { const el = document.getElementById('clock'); if (el && session) el.textContent = clockText(clockMs()); }, 200);
+  document.addEventListener('visibilitychange', () => { if (padOpen() && session.timed) clockRun(!document.hidden); });
+
+  function padCard(item) {
+    const s = session;
+    if (!padOpen()) {
+      const key = k => k === 'del' ? '<button class="key" data-key="del" aria-label="Delete last digit">⌫</button>'
+        : k === 'enter' ? '<button class="key primary" data-key="enter">Enter</button>' : `<button class="key" data-key="${k}">${k}</button>`;
+      screen(`<div class="drill">
+        <header class="top">${btn('End round', 'end', 'quiet')}${s.timed ? '<span id="clock" class="clock" role="timer">0:00</span>' : ''}<span class="count"></span></header>
+        <div class="progress"></div>
+        <div class="ask"><div class="front"></div><div class="entry" aria-label="Your answer"></div><p class="say" role="status"></p></div>
+        <div class="pad">${KEYS.map(key).join('')}</div></div>`, '', '');
+      document.body.classList.add('drilling');
+    }
+    setPlate(DECKS[item.id].name, item.c.from || '');
+    $paper.querySelector('.count').textContent = `${s.i + 1} of ${s.queue.length}`;
+    $paper.querySelector('.progress').innerHTML = s.queue.map((_, k) => `<i class="${k < s.i ? 'done' : k === s.i ? 'now' : ''}"></i>`).join('');
+    $paper.querySelector('.front').innerHTML = rich(item.c.front);
+    if (s.timed) clockRun(true);
+    pad = { typed: '', misses: 0, locked: false, stale: false, from: clockMs(), timer: null };
+    padShow('', '');
+  }
+  function padShow(state, text) {
+    const ask = $paper.querySelector('.ask');
+    ask.className = 'ask ' + state;
+    ask.querySelector('.entry').textContent = pad.typed;
+    ask.querySelector('.say').textContent = text;
+  }
+  function padPress(k) {
+    if (!pad || pad.locked || !padOpen()) return;
+    const s = session, item = s.queue[s.i];
+    if (k !== 'enter') {
+      if (pad.stale) { pad.typed = ''; pad.stale = false; }
+      pad.typed = k === 'del' ? pad.typed.slice(0, -1) : (pad.typed + k).slice(0, 4);
+      padShow('', pad.misses > 1 ? `The answer is ${item.c.back}. Type it to go on.` : '');
+      return;
+    }
+    if (!pad.typed || pad.stale) return;
+    if (normalise(pad.typed) === normalise(item.c.back)) {
+      pad.locked = true;
+      s.splits.push({ front: item.c.front, back: item.c.back, ms: clockMs() - pad.from });
+      padShow('good', '✓ Right');
+      const ok = pad.misses === 0;
+      if (s.timed && s.i === s.queue.length - 1) clockRun(false);
+      pad.timer = setTimeout(() => grade(ok), PAUSE);
+    } else {
+      pad.misses++; pad.stale = true;
+      padShow('', ''); void $paper.offsetWidth; // so the shake plays again on a second miss
+      padShow('miss', pad.misses > 1 ? `The answer is ${item.c.back}. Type it to go on.` : 'Not yet. Try again.');
+    }
+  }
+  // Keys act on touch-down, which feels faster than waiting for the finger to lift.
+  document.addEventListener('pointerdown', e => {
+    const b = e.target.closest('[data-key]'); if (!b || e.button > 0) return;
+    b.classList.add('down'); setTimeout(() => b.classList.remove('down'), 120);
+    padPress(b.dataset.key);
+  });
+  document.addEventListener('click', e => { const b = e.target.closest('[data-key]'); if (b && e.detail === 0) padPress(b.dataset.key); });
+  document.addEventListener('keydown', e => {
+    if (!padOpen() || e.metaKey || e.ctrlKey || e.altKey || e.repeat) return;
+    const k = /^[0-9]$/.test(e.key) ? e.key : e.key === 'Backspace' ? 'del' : e.key === 'Enter' ? 'enter' : null;
+    if (!k || (k === 'enter' && e.target.closest?.('[data-act]'))) return;
+    e.preventDefault(); padPress(k);
+  });
+
+  /* ---------- times ---------- */
+  const rounds = (id, n) => (store.times[id] || []).filter(x => !n || x.n === n);
+  const fastest = list => list.reduce((m, x) => (m === null || x.ms < m ? x.ms : m), null);
+
+  function timesPanel(id) {
+    const all = rounds(id);
+    if (!all.length) return '<h2>Fastest times</h2><p class="small muted">None yet. Finish a round and its time is saved here.</p>';
+    const best = SIZES.map(n => { const l = rounds(id, n); return `<tr><td>${n} cards</td><td>${l.length ? timeText(fastest(l)) : '–'}</td><td>${l.length}</td></tr>`; }).join('');
+    const last = all.slice(-10).reverse().map(x => `<tr><td>${esc(x.d)}</td><td>${x.n}</td><td>${timeText(x.ms)}</td><td>${x.ok} of ${x.n}</td></tr>`).join('');
+    return `<h2>Fastest times</h2><table class="prog times"><thead><tr><th>Round</th><th>Fastest</th><th>Rounds</th></tr></thead><tbody>${best}</tbody></table>
+      <h2>Last rounds</h2><table class="prog times"><thead><tr><th>Date</th><th>Cards</th><th>Time</th><th>First try</th></tr></thead><tbody>${last}</tbody></table>`;
+  }
+
+  function finishTimed() {
+    const s = session, id = s.deckIds[0], n = s.results.length, got = s.results.filter(Boolean).length, missed = n - got;
+    clearTimeout(pad.timer); clockRun(false);
+    const whole = n === s.queue.length, ms = Math.round(s.clock.ms), old = fastest(rounds(id, n));
+    if (whole) { store.times[id] = [...rounds(id), { d: today(), n, ms, ok: got }].slice(-500); save(); }
+    const verdict = !whole ? 'You ended this round early, so its time is not saved.'
+      : old === null ? `First time for ${n} cards. This is the one to beat.`
+      : ms < old ? `New fastest time for ${n} cards. It was ${timeText(old)}.`
+      : `Your fastest for ${n} cards is ${timeText(old)}.`;
+    const slow = s.splits.slice().sort((a, b) => b.ms - a.ms).slice(0, 3).map(x => `<li>${rich(x.front)} = ${rich(x.back)} <span class="muted">${timeText(x.ms)}</span></li>`).join('');
+    screen(`
+      <header class="top">${btn('← ' + esc(s.title), 'deck', 'quiet', `data-id="${id}"`)}<h1>Round done</h1></header>
+      <div class="mosaic" aria-hidden="true">${s.results.map(ok => `<i class="${ok ? 'won' : ''}"></i>`).join('')}</div>
+      ${whole ? `<p class="bigtime">${timeText(ms)}</p>` : ''}
+      <p class="hook">${verdict}</p>
+      <p>${got} of ${n} right on the first try.${whole ? ` About ${timeText(ms / n)} a card.` : ''}${missed ? ` The ${missed === 1 ? 'one' : missed} you missed will come up in your next round.` : ''}</p>
+      <div class="row">${btn('Another round', 'again', 'primary')}${btn('Home', 'home')}</div>
+      <h2>Slowest this round</h2><ul>${slow}</ul>`,
+      s.title, whole ? `${n} cards in ${timeText(ms)}` : `${got} of ${n} recalled`);
+    s.done = true;
   }
 
   /* ---------- about and progress ---------- */
@@ -396,14 +526,8 @@
     else if (a === 'reveal') reveal();
     else if (a === 'pick') { if (!session.queue[session.i].revealed) reveal(+b.dataset.k); }
     else if (a === 'grade' || a === 'next') grade(b.dataset.ok === '1');
-    else if (a === 'end') { if (session && session.results.length) finish(); else home(); }
+    else if (a === 'end') { if (pad) clearTimeout(pad.timer); if (session && session.results.length) finish(); else home(); }
     else if (a === 'again') startRound(session.deckIds, session.title, session.title === 'Review');
-  });
-  document.addEventListener('submit', e => {
-    const f = e.target.closest('form[data-act="check"]'); if (!f) return;
-    e.preventDefault();
-    const item = session.queue[session.i]; if (item.revealed) return;
-    reveal(null, f.querySelector('input').value);
   });
   // Press-and-hold to clear progress.
   let holdTimer = null;
@@ -411,7 +535,7 @@
     const b = e.target.closest('[data-hold]'); if (!b) return;
     e.preventDefault();
     b.classList.add('holding');
-    holdTimer = setTimeout(() => { store = { v: 1, cards: {}, settings: store.settings, days: {} }; save(); b.textContent = 'Progress cleared'; b.classList.remove('holding'); }, 2000);
+    holdTimer = setTimeout(() => { store = { v: 1, cards: {}, settings: store.settings, days: {}, times: {} }; save(); b.textContent = 'Progress cleared'; b.classList.remove('holding'); }, 2000);
   };
   const holdEnd = () => { clearTimeout(holdTimer); document.querySelectorAll('.holding').forEach(x => x.classList.remove('holding')); };
   document.addEventListener('pointerdown', holdStart);

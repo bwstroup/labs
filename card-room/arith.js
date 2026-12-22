@@ -3,7 +3,6 @@
    Arithmetic facts (typed answers). Every card is exact by construction. */
 (function () {
   const G = (window.FC_GEN = window.FC_GEN || []);
-  const ORDER_NOTE = 'Easiest facts come first; new ones arrive a few at a time.';
 
   function deck(id, name, blurb, cards) {
     return { id, tile: 'math', name, blurb, sources: ['Worked out by the app'], generated: true, cards };
@@ -37,7 +36,7 @@
   [add, sub, mul, div].forEach(list => list.sort(byRank));
 
   G.push(
-    deck('math-add', 'Addition', 'Addition facts to 12 + 12. Type the answer. ' + ORDER_NOTE, add),
+    deck('math-add', 'Addition', 'Addition facts to 12 + 12. Type the answer.', add),
     deck('math-sub', 'Subtraction', 'Subtraction facts up to 24 − 12. Type the answer.', sub),
     deck('math-mul', 'Multiplication', 'Times tables from 2 × 2 to 12 × 12. Type the answer.', mul),
     deck('math-div', 'Division', 'Division facts up to 144 ÷ 12. Type the answer.', div)
