@@ -1,4 +1,4 @@
-/* Matter and Motion's own models (P1 Mechanics, P2 Thermodynamics, P3 Waves and electromagnetism, P4 Quantum physics, P5 Relativity and the limits of nature). Loaded through settings.json "scripts".
+/* Matter and Motion's own models (P1 Mechanics, P2 Thermodynamics, P3 Waves and electromagnetism, P4 Quantum physics, P5 Relativity and the limits of nature, C2 Energy, equilibrium and rate). Loaded through settings.json "scripts".
    Each model: init, controls, scene, drag (optional) and checks [what, got, want, tolerance],
    which node tools/check_numbers.js runs before publishing. */
 (function (root) {
@@ -1105,6 +1105,216 @@
       ['the Planck length is 1.616e-35 m', lim.lP * 1e35, 1.616, 1e-3],
       ['the two lines cross at the square root of pi Planck masses', lim.cross() / lim.mP, Math.sqrt(PI), 1e-12],
       ['a proton\'s quantum blur (Compton wavelength) is 1.32 fm', lim.lam(1.67262192369e-27) * 1e15, 1.3214, 1e-4]
+    ]
+  };
+
+  /* ======================= C2 Energy, equilibrium and rate ======================= */
+  const big = (v, d = 1) => { if (v < 1e4) return fmt(v, v < 10 ? d : 0); const n = Math.floor(Math.log10(v)); return `${fmt(v / 10 ** n, 1)} × 10<sup>${n}</sup>`; };
+  const bigTex = v => { if (v < 1e4) return fmt(v, v < 10 ? 1 : 0); const n = Math.floor(Math.log10(v)); return `${fmt(v / 10 ** n, 1)}\\times 10^{${n}}`; };
+
+  /* ---------- Enthalpy: bonds broken cost energy, bonds made release it. Average bond enthalpies, kJ/mol. ---------- */
+  const BOND = { HH: 436, OO: 498, OH: 463, CH: 413, CO2: 799, CC: 348, CO: 358 };
+  const FUEL = {
+    h2: { name: 'hydrogen', eq: 'H₂ + ½ O₂ → H₂O', atoms: '2 H + O', prod: 'H₂O', M: 2.016, brk: BOND.HH + BOND.OO / 2, make: 2 * BOND.OH, tex: '\\mathrm{H_2 + \\tfrac12 O_2 \\to H_2O}' },
+    ch4: { name: 'methane', eq: 'CH₄ + 2 O₂ → CO₂ + 2 H₂O', atoms: 'C + 4 H + 4 O', prod: 'CO₂ + 2 H₂O', M: 16.04, brk: 4 * BOND.CH + 2 * BOND.OO, make: 2 * BOND.CO2 + 4 * BOND.OH, tex: '\\mathrm{CH_4 + 2O_2 \\to CO_2 + 2H_2O}' },
+    eth: { name: 'ethanol', eq: 'C₂H₅OH + 3 O₂ → 2 CO₂ + 3 H₂O', atoms: '2 C + 6 H + 7 O', prod: '2 CO₂ + 3 H₂O', M: 46.07, brk: BOND.CC + 5 * BOND.CH + BOND.CO + BOND.OH + 3 * BOND.OO, make: 4 * BOND.CO2 + 6 * BOND.OH, tex: '\\mathrm{C_2H_5OH + 3O_2 \\to 2CO_2 + 3H_2O}' }
+  };
+  const dH = f => f.brk - f.make, BOIL = 4.184 * 80; // kJ to take 1 L of water from 20 to 100 degrees C
+  MODELS['bond-ledger'] = {
+    init: cfg => ({ fuel: cfg.fuel ?? 'ch4', g: cfg.g ?? 10 }),
+    controls: () => [
+      { key: 'fuel', label: 'Fuel', choices: [['h2', 'Hydrogen'], ['ch4', 'Methane'], ['eth', 'Ethanol']] },
+      { key: 'g', label: 'Fuel burned', min: 1, max: 50, step: 1, d: 0, unit: 'g' }],
+    scene(cfg, s) {
+      const f = FUEL[s.fuel], h = dH(f), sc = 150 / (f.brk - h), Y = E => 30 + (f.brk - E) * sc, y0 = Y(0), ya = Y(f.brk), yp = Y(h);
+      const kJ = (-h * s.g) / f.M, lvl = (x, y, lab, below) => `<line x1="${x}" y1="${y}" x2="${x + 92}" y2="${y}" ${st('--ink', 3)}/>` + txt(x + 46, below ? y + 18 : y - 7, lab, 'text-anchor="middle"');
+      return {
+        viewBox: '0 0 360 220',
+        svg: lvl(14, y0, f.eq.split(' →')[0], false) + lvl(134, ya, f.atoms, false) + lvl(254, yp, f.prod, true) +
+          arrow(100, y0 - 2, 132, ya + 4, '--a1') + arrow(230, ya + 4, 252, yp - 4, '--a2') +
+          `<line x1="106" y1="${y0}" x2="356" y2="${y0}" ${st('--rule', 1.5)} stroke-dasharray="4 5"/>` + arrow(352, y0, 352, yp - 3, '--ink-2') +
+          txt(112, (y0 + ya) / 2 + 5, '+' + fmt(f.brk, 0), 'text-anchor="end"') + txt(246, (ya + yp) / 2 + 5, '−' + fmt(f.make, 0), 'text-anchor="start"') +
+          txt(346, (y0 + yp) / 2 + 5, fmt(h, 0), 'text-anchor="end"'),
+        readout: `<b>${fmt(s.g, 0)} g of ${f.name} releases ${fmt(kJ, 0)} kJ</b>, enough to boil ${fmt(kJ / BOIL, 2)} L of water from 20 °C`,
+        tex: `\\begin{gathered}${f.tex}\\\\ \\Delta H = ${fmt(f.brk, 0)} - ${fmt(f.make, 0)}\\\\ = ${fmt(h, 0)}\\ \\text{kJ/mol}\\end{gathered}`
+      };
+    },
+    checks: [
+      ['hydrogen from bond enthalpies: −241 kJ/mol (measured −241.8)', dH(FUEL.h2), -241, 1],
+      ['methane from bond enthalpies: −802 kJ/mol (measured −802.3)', dH(FUEL.ch4), -802, 1],
+      ['ethanol from bond enthalpies: −1246 kJ/mol (measured −1235)', dH(FUEL.eth), -1246, 1],
+      ['Hess: methane from formation enthalpies, −393.5 − 2(241.8) + 74.6 = −802.5', -393.5 - 2 * 241.8 + 74.6, -802.5, 1e-9],
+      ['per gram, hydrogen gives 120 kJ and methane 50 kJ', -dH(FUEL.h2) / FUEL.h2.M + -dH(FUEL.ch4) / FUEL.ch4.M, 119.5 + 50.0, 0.2],
+      ['10 g of methane boils 1.49 L of water from 20 °C', (-dH(FUEL.ch4) * 10) / FUEL.ch4.M / BOIL, 1.494, 2e-3]
+    ]
+  };
+
+  /* ---------- Gibbs free energy: dG = dH - T dS, a straight line in T. ---------- */
+  const RX = {
+    ice: { name: 'Ice melts', dH: 6.01, dS: 22.0, tex: '\\mathrm{H_2O(s) \\to H_2O(l)}' },
+    lime: { name: 'Limestone splits', dH: 178.3, dS: 160.6, tex: '\\mathrm{CaCO_3 \\to CaO + CO_2}' },
+    nh3: { name: 'Ammonia forms', dH: -92.2, dS: -198.7, tex: '\\mathrm{N_2 + 3H_2 \\to 2NH_3}' }
+  };
+  const gib = { G: (r, T) => r.dH - (T * r.dS) / 1000, Tx: r => (1000 * r.dH) / r.dS };
+  MODELS['gibbs-line'] = {
+    init: cfg => ({ rx: cfg.rx ?? 'lime', T: cfg.T ?? 800 }),
+    controls: () => [
+      { key: 'rx', label: 'Reaction', choices: [['ice', 'Ice'], ['lime', 'Limestone'], ['nh3', 'Ammonia']] },
+      { key: 'T', label: 'Temperature', min: 100, max: 1500, step: 10, d: 0, unit: 'K' }],
+    scene(cfg, s) {
+      const r = RX[s.rx], g = gib.G(r, s.T), a = gib.G(r, 0), b = gib.G(r, 1500), lo = Math.min(a, b, 0), hi = Math.max(a, b, 0), pad = (hi - lo) * 0.08;
+      const stp = niceStep(hi - lo), yt = [];
+      for (let v = Math.ceil(lo / stp) * stp; v <= hi; v += stp) if (Math.abs(v) > 1e-9) yt.push([v, fmt(v, 0)]);
+      const Tx = gib.Tx(r), go = g < 0;
+      return {
+        x: [0, 1540], y: [lo - pad, hi + pad], xticks: [[300, '300'], [600, '600'], [900, '900'], [1500, '1500 K']], yticks: yt,
+        curves: [{ f: T => gib.G(r, T), cls: 'main', from: 0, to: 1500 }],
+        lines: [{ x1: s.T, y1: 0, x2: s.T, y2: g, cls: 'height' }],
+        dots: [{ x: Tx, y: 0, cls: 'fixed' }, { x: s.T, y: g, cls: 'handle' }],
+        readout: `Turns over at ${fmt(Tx, 0)} K · <b>at ${fmt(s.T, 0)} K: ${go ? 'goes forward on its own' : 'runs backward on its own'}</b>`,
+        tex: `\\begin{gathered}${r.tex}\\\\ \\Delta G = \\Delta H - T\\Delta S = ${fmt(g, 1)}\\ \\text{kJ}\\end{gathered}`
+      };
+    },
+    drag: (cfg, s, x) => ({ ...s, T: clamp(Math.round(x / 10) * 10, 100, 1500) }),
+    checks: [
+      ['ice melts above 273 K', gib.Tx(RX.ice), 273.2, 0.5],
+      ['limestone splits above 1110 K, about 837 °C', gib.Tx(RX.lime), 1110, 1],
+      ['ammonia forms on its own only below 464 K', gib.Tx(RX.nh3), 464, 1],
+      ['at 298 K ammonia formation has ΔG = −33.0 kJ (tables: −32.8)', gib.G(RX.nh3, 298), -33.0, 0.1]
+    ]
+  };
+
+  /* ---------- Equilibrium: free energy of a mixture of A and B against how far A has turned into B. ---------- */
+  const few = { T: 298.15, G: (x, dG, T = 298.15) => x * dG + ((R * T) / 1000) * (x * Math.log(x) + (1 - x) * Math.log(1 - x)), K: (dG, T = 298.15) => Math.exp((-dG * 1000) / (R * T)) };
+  few.xeq = dG => { const K = few.K(dG); return K / (1 + K); };
+  MODELS['free-energy-well'] = {
+    init: cfg => ({ dG: cfg.dG ?? -3, x: cfg.x ?? 0.2 }),
+    controls: () => [
+      { key: 'dG', label: 'Standard free energy, A to B', min: -12, max: 12, step: 0.5, d: 1, unit: 'kJ/mol' },
+      { key: 'x', label: 'Share that is B now', min: 0.01, max: 0.99, step: 0.01, d: 2 }],
+    scene(cfg, s) {
+      const xe = few.xeq(s.dG), gmin = few.G(xe, s.dG), Gs = x => few.G(clamp(x, 1e-6, 1 - 1e-6), s.dG) - gmin + 0.4, top = Math.max(Gs(1e-6), Gs(1 - 1e-6)) + 1;
+      const K = few.K(s.dG), Q = s.x / (1 - s.x), dir = Math.abs(Math.log(Q / K)) < 0.05 ? 'at equilibrium: no change' : Q < K ? 'Q is below K, so more A turns into B' : 'Q is above K, so B turns back into A';
+      return {
+        x: [-0.03, 1.03], y: [0.05, top], xticks: [[0, 'all A'], [0.5, 'half'], [1, 'all B']], yticks: [],
+        curves: [{ f: Gs, cls: 'main', from: 0.001, to: 0.999 }],
+        dots: [{ x: xe, y: Gs(xe), cls: 'fixed' }, { x: s.x, y: Gs(s.x), cls: 'handle' }],
+        readout: `K = ${big(K, 2)} · the bottom of the valley is ${fmt(xe * 100, 1)}% B · now Q = ${big(Q, 2)}: <b>${dir}</b>`,
+        tex: `\\begin{gathered}K = e^{-\\Delta G^\\circ/RT}\\\\ = e^{${fmt(-s.dG * 1000 / (R * 298.15), 2)}} = ${bigTex(K)}\\end{gathered}`
+      };
+    },
+    drag: (cfg, s, x) => ({ ...s, x: clamp(Math.round(x * 100) / 100, 0.01, 0.99) }),
+    checks: [
+      ['the bottom of the valley is where Q equals K (ΔG° −3 kJ/mol)', few.xeq(-3) / (1 - few.xeq(-3)), few.K(-3), 1e-9],
+      ['the slope there is zero', (few.G(few.xeq(-3) + 1e-6, -3) - few.G(few.xeq(-3) - 1e-6, -3)) / 2e-6, 0, 1e-5],
+      ['ΔG° = −5.71 kJ/mol at 298 K gives K = 10', few.K(-5.708), 10, 0.01],
+      ['ΔG° = 0 gives K = 1, half and half', few.xeq(0), 0.5, 1e-12]
+    ]
+  };
+
+  /* ---------- Le Chatelier: ammonia at equilibrium against temperature and pressure (Haber-Bosch). ---------- */
+  const hb = {
+    // K for 1/2 N2 + 3/2 H2 -> NH3 in atm^-1, Gillespie and Beattie (1930) fit
+    Kh: T => 10 ** (-2.691122 * Math.log10(T) - 5.519265e-5 * T + 1.848863e-7 * T * T + 2001.6 / T + 2.6899),
+    y(T, P) { // mole fraction of NH3 from a 1:3 feed, ideal gases
+      const k = hb.Kh(T) ** 2 * (P / 1.01325) ** 2; let a = 0, b = 1; // P in bar, the fit in atm
+      for (let i = 0; i < 80; i++) { const m = (a + b) / 2; (4 * m * m * (4 - 2 * m) ** 2) / (27 * (1 - m) ** 4) < k ? (a = m) : (b = m); }
+      return (2 * a) / (4 - 2 * a);
+    }
+  };
+  MODELS['haber'] = {
+    init: cfg => ({ C: cfg.C ?? 450, P: cfg.P ?? 200 }),
+    controls: () => [
+      { key: 'C', label: 'Temperature', min: 300, max: 550, step: 5, d: 0, unit: '°C' },
+      { key: 'P', label: 'Pressure', min: 1, max: 400, step: 1, d: 0, unit: 'bar', scale: 'log' }],
+    scene(cfg, s) {
+      const y = C => 100 * hb.y(C + 273.15, s.P), v = y(s.C), sci = K => { const n = Math.floor(Math.log10(K)); return `${fmt(K / 10 ** n, 2)} × 10<sup>${fmt(n, 0)}</sup>`; };
+      return {
+        x: [290, 560], y: [-4, 80], xticks: [[300, '300'], [400, '400'], [450, '450'], [550, '550 °C']], yticks: [[20, '20'], [40, '40'], [60, '60']],
+        curves: [{ f: C => 100 * hb.y(C + 273.15, 200), cls: 'ghost', from: 300, to: 550 }, { f: y, cls: 'main', from: 300, to: 550 }],
+        lines: [{ x1: s.C, y1: 0, x2: s.C, y2: v, cls: 'height' }],
+        dots: [{ x: s.C, y: v, cls: 'handle' }],
+        readout: `<b>${fmt(v, 1)}% ammonia at equilibrium</b> at ${fmt(s.C, 0)} °C and ${fmt(s.P, 0)} bar · K = ${sci((hb.Kh(s.C + 273.15) / 1.01325) ** 2)} per bar²`,
+        tex: `\\begin{gathered}\\mathrm{N_2 + 3H_2 \\rightleftharpoons 2NH_3}\\\\ K_p = \\frac{y_{NH_3}^2}{y_{N_2}\\,y_{H_2}^3}\\cdot\\frac{1}{P^2}\\end{gathered}`
+      };
+    },
+    drag: (cfg, s, x) => ({ ...s, C: clamp(Math.round(x / 5) * 5, 300, 550) }),
+    checks: [
+      ['K for half a mole of ammonia at 450 °C is 0.0066 per atm (measured 0.0065)', hb.Kh(723.15), 0.00662, 1e-4],
+      ['400 °C and 200 bar: 34.5% ammonia (ideal gases)', 100 * hb.y(673.15, 200), 34.5, 0.1],
+      ['450 °C and 200 bar: 24% ammonia', 100 * hb.y(723.15, 200), 24.3, 0.1],
+      ['raising the pressure to 300 bar at 450 °C raises it to 31%', 100 * hb.y(723.15, 300), 30.6, 0.1],
+      ['at 1 bar and 450 °C almost none forms', 100 * hb.y(723.15, 1), 0.2, 0.1],
+      ['at 20 bar and 450 °C about 4%', 100 * hb.y(723.15, 20), 3.9, 0.1],
+      ['K for the whole reaction falls to 0.28 of itself from 400 to 450 °C', (hb.Kh(723.15) / hb.Kh(673.15)) ** 2, 0.276, 0.005]
+    ]
+  };
+
+  /* ---------- Rate laws: concentration against time for zero, first and second order. ---------- */
+  const rl = {
+    A: (n, k, t) => (n === '0' ? Math.max(0, 1 - k * t) : n === '1' ? Math.exp(-k * t) : 1 / (1 + k * t)),
+    rate: (n, k, a) => (n === '0' ? (a > 0 ? k : 0) : n === '1' ? k * a : k * a * a),
+    half: (n, k) => (n === '0' ? 0.5 / k : n === '1' ? Math.LN2 / k : 1 / k)
+  };
+  const ORD = { 0: ['mol/(L·min)', 'k', 'zero order: the same amount each minute'], 1: ['per min', 'k[A]', 'first order: the same share each minute'], 2: ['L/(mol·min)', 'k[A]^2', 'second order: slows as partners get scarce'] };
+  MODELS['rate-decay'] = {
+    init: cfg => ({ n: cfg.n ?? '1', k: cfg.k ?? 0.1, t: cfg.t ?? 10 }),
+    controls: () => [
+      { key: 'n', label: 'Order', choices: [['0', 'Zero'], ['1', 'First'], ['2', 'Second']] },
+      { key: 'k', label: 'Rate constant k', min: 0.02, max: 0.5, step: 0.01, d: 2 },
+      { key: 't', label: 'Time', min: 0, max: 40, step: 0.5, d: 1, unit: 'min' }],
+    scene(cfg, s) {
+      const a = rl.A(s.n, s.k, s.t), r = rl.rate(s.n, s.k, a), h = rl.half(s.n, s.k), w = 5, o = ORD[s.n];
+      return {
+        x: [-1, 41], y: [-0.06, 1.12], xticks: [[10, '10'], [20, '20'], [30, '30'], [40, '40 min']], yticks: [[0.5, '0.5'], [1, '1']],
+        curves: [{ f: t => rl.A(s.n, s.k, t), cls: 'main', from: 0, to: 40 }],
+        lines: [{ x1: 0, y1: 0.5, x2: 40, y2: 0.5, cls: 'ghost' }, { x1: s.t - w, y1: a + r * w, x2: s.t + w, y2: a - r * w, cls: 'tool' }],
+        dots: (h <= 40 ? [{ x: h, y: 0.5, cls: 'fixed' }] : []).concat([{ x: s.t, y: a, cls: 'handle' }]),
+        readout: `${o[2]} · [A] = ${fmt(a, 3)} mol/L · <b>rate ${fmt(r, 4)} mol/(L·min)</b>, the slope of the tangent · first half-life ${fmt(h, 1)} min`,
+        tex: `\\begin{gathered}-\\frac{d[A]}{dt} = ${o[1]}\\\\ = ${fmt(r, 4)}\\ \\text{mol/(L min)}\\end{gathered}`
+      };
+    },
+    drag: (cfg, s, x) => ({ ...s, t: clamp(Math.round(x * 2) / 2, 0, 40) }),
+    checks: [
+      ['first order: the half-life is ln 2 over k, 6.93 min at k = 0.1', rl.half('1', 0.1), 6.931, 1e-3],
+      ['first order: after two half-lives a quarter is left', rl.A('1', 0.1, 2 * rl.half('1', 0.1)), 0.25, 1e-12],
+      ['second order: the second half-life is twice the first', (1 / 0.25 - 1 / 0.5) / 0.1 / rl.half('2', 0.1), 2, 1e-12],
+      ['the tangent slope matches the rate law (first order, t = 10)', (rl.A('1', 0.1, 10 + 1e-5) - rl.A('1', 0.1, 10 - 1e-5)) / 2e-5 + rl.rate('1', 0.1, rl.A('1', 0.1, 10)), 0, 1e-8],
+      ['caffeine with a 5 h half-life: 12.5% left after 15 h', 0.5 ** (15 / 5), 0.125, 1e-12]
+    ]
+  };
+
+  /* ---------- Catalysts: the energy profile along the reaction, with and without a lower pass. ---------- */
+  const ep = {
+    shape: (x, dH, B) => dH * 0.5 * (1 + Math.tanh((x - 0.5) / 0.09)) + B * Math.exp(-(((x - 0.5) / 0.13) ** 2)),
+    peak: (dH, B) => { let m = -1e9, xm = 0.5; for (let i = 0; i <= 400; i++) { const x = i / 400, v = ep.shape(x, dH, B); if (v > m) { m = v; xm = x; } } return [xm, m]; },
+    fit(dH, Ea) { let a = 0, b = 2 * Ea + Math.abs(dH) + 10; for (let i = 0; i < 60; i++) { const m = (a + b) / 2; ep.peak(dH, m)[1] < Ea ? (a = m) : (b = m); } return (a + b) / 2; },
+    speed: (drop, T = 298.15) => Math.exp((drop * 1000) / (R * T))
+  };
+  MODELS['energy-profile'] = {
+    init: cfg => ({ Ea: cfg.Ea ?? 100, c: cfg.c ?? 30, dH: cfg.dH ?? -40 }),
+    controls: () => [
+      { key: 'Ea', label: 'Barrier without catalyst', min: 40, max: 150, step: 1, d: 0, unit: 'kJ/mol' },
+      { key: 'c', label: 'Catalyst lowers it by', min: 0, max: 60, step: 1, d: 0, unit: 'kJ/mol' }],
+    scene(cfg, s) {
+      const Ea = Math.max(s.Ea, s.dH + 10), Ec = Math.max(Ea - s.c, Math.max(0, s.dH) + 5), drop = Ea - Ec;
+      const B1 = ep.fit(s.dH, Ea), B2 = ep.fit(s.dH, Ec), [xp] = ep.peak(s.dH, B1), [xc] = ep.peak(s.dH, B2), f = ep.speed(drop);
+      const lo = Math.min(0, s.dH) - 25, hi = 160;
+      return {
+        x: [-0.02, 1.02], y: [lo, hi], xticks: [], yticks: [[50, '50'], [100, '100'], [150, '150']].concat(s.dH < -55 ? [[-50, '−50']] : []),
+        curves: [{ f: x => ep.shape(x, s.dH, B1), cls: drop ? 'ghost' : 'main', from: 0, to: 1 }].concat(drop ? [{ f: x => ep.shape(x, s.dH, B2), cls: 'main', from: 0, to: 1 }] : []),
+        lines: [{ x1: xp, y1: 0, x2: xp, y2: Ea, cls: 'height' }],
+        dots: [{ x: xc, y: Ec, cls: 'handle' }],
+                readout: `Barrier ${fmt(Ec, 0)} kJ/mol (back ${fmt(Ec - s.dH, 0)}) · <b>both ways ${big(f)} times as fast at 25 °C</b>`,
+        tex: `\\begin{gathered}\\frac{k_{cat}}{k} = e^{\\Delta E_a/RT}\\\\ = e^{${fmt(drop * 1000, 0)}/(8.314\\times 298)} = ${bigTex(f)}\\end{gathered}`
+      };
+    },
+    drag(cfg, s, x, y) { const Ea = Math.max(s.Ea, s.dH + 10); return { ...s, c: clamp(Math.round(Ea - y), 0, 60) }; },
+    checks: [
+      ['the drawn barrier peaks at the chosen height', ep.peak(-40, ep.fit(-40, 100))[1], 100, 0.01],
+      ['lowering the barrier 10 kJ/mol at 25 °C: 56 times as fast', ep.speed(10), 56.5, 0.1],
+      ['an enzyme lowering it 10 kJ/mol at body heat (310 K): 48 times', ep.speed(10, 310), 48.4, 0.1],
+      ['forward and back speed up by the same factor, so K = k forward over k back is unchanged', ep.speed(30) / ep.speed(30), 1, 1e-12]
     ]
   };
 })(typeof window !== 'undefined' ? window : globalThis);

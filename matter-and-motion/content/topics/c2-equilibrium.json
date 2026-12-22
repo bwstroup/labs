@@ -1,0 +1,96 @@
+{
+ "id": "c2-equilibrium",
+ "module": "C2",
+ "title": "Equilibrium: the bottom of the free-energy valley",
+ "level": "L3",
+ "prereqs": [
+  {
+   "id": "c2-gibbs",
+   "label": "Free energy: heat against spreading"
+  }
+ ],
+ "interactive": {
+  "tool": "graph",
+  "model": "free-energy-well",
+  "dG": -3,
+  "x": 0.2,
+  "caption": "Fig. 1 · Free energy of a mixture of A and B against how much is B. Drag the dot; the open dot is equilibrium.",
+  "eqCaption": "The equilibrium constant from the standard free energy change."
+ },
+ "idea": [
+  "A mixture slides downhill in free energy until it reaches the bottom of the valley. That bottom is equilibrium, and it is rarely all products.",
+  "Mixing adds entropy, so a little of everything is always cheaper than pure anything. That is why reactions stop part way."
+ ],
+ "mechanism": {
+  "text": [
+   "The free energy of the mixture is the straight line from pure A to pure B plus a mixing dip. The bottom sits where the reaction quotient Q equals the constant K."
+  ],
+  "equation": {
+   "tex": "\\begin{gathered}\\Delta G = \\Delta G^\\circ + RT\\ln Q\\\\ \\text{flat when } Q = K:\\\\ \\Delta G^\\circ = -RT\\ln K\\end{gathered}",
+   "caption": "The slope of the valley at any mixture, and where it is flat."
+  },
+  "figure": {
+   "tool": "graph",
+   "model": "free-energy-well",
+   "dG": 3,
+   "x": 0.5,
+   "caption": "Uphill overall (+3 kJ/mol), yet 23% still becomes B: the mixing dip pays for it.",
+   "alt": "A valley with its bottom left of the middle"
+  }
+ },
+ "try": {
+  "q": "At 25 °C, what standard free energy change gives K = 10? And K = 1000?",
+  "a": [
+   "The change is −RT ln K: 8.314 × 298 × ln 10 is 5.71 kJ, so −5.71 kJ/mol.",
+   "Each factor of 10 costs another 5.71 kJ, so K = 1000 needs −17.1 kJ/mol. A few kJ moves K a lot."
+  ]
+ },
+ "mission": {
+  "task": "For A ⇌ B, write the free energy of a mixture with a share x of B, then show that its slope is zero exactly where x over 1 − x equals K.",
+  "solution": [
+   {
+    "eq": {
+     "tex": "\\begin{gathered}G(x) = x\\,\\Delta G^\\circ\\\\ + RT\\,x\\ln x\\\\ + RT\\,(1-x)\\ln(1-x)\\end{gathered}",
+     "caption": "Measured from pure A: the straight line plus the mixing term."
+    }
+   },
+   {
+    "eq": {
+     "tex": "\\begin{gathered}\\frac{dG}{dx} = \\Delta G^\\circ\\\\ + RT\\ln\\frac{x}{1-x}\\\\ = 0 \\text{ when } \\frac{x}{1-x} = K\\end{gathered}",
+     "caption": "The mixing term's derivative is the log of the ratio, which is Q; K is e to the minus the standard change over RT."
+    }
+   },
+   {
+    "t": "Left of the bottom the slope is negative, so A turns into B; right of it, B turns back. Equilibrium is dynamic: both run, at equal rates."
+   }
+  ]
+ },
+ "threads": [
+  {
+   "id": "c2-le-chatelier",
+   "label": "Le Chatelier and the Haber process"
+  },
+  {
+   "id": "p2-entropy",
+   "label": "Entropy counts the ways"
+  }
+ ],
+ "reading": [
+  {
+   "cite": "Peter Atkins and Julio de Paula, Physical Chemistry, chapters on thermochemistry, chemical equilibrium and kinetics.",
+   "note": "The standard textbook; any recent edition."
+  },
+  {
+   "cite": "OpenStax, Chemistry 2e, chapters 5 (thermochemistry), 13 (equilibrium), 16 (thermodynamics) and 12 (kinetics).",
+   "url": "https://openstax.org/details/books/chemistry-2e",
+   "note": "Free to read online."
+  }
+ ],
+ "extend": {
+  "text": [
+   "Cato Guldberg and Peter Waage stated the law of mass action in 1864 from experiments; Gibbs's free energy explained it a decade later.",
+   "For gases Q uses pressures in bar, for solutions concentrations in mol/L, each divided by the standard value so Q has no units. Pure solids and liquids count as 1.",
+   "Living cells keep many reactions far from equilibrium on purpose. ATP splitting has a standard change of about −30 kJ/mol, but cells hold the ratio so far from K that each mole releases about −50 kJ."
+  ]
+ }
+}
