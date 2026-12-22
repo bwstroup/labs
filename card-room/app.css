@@ -110,6 +110,33 @@ button.opt { width: 100%; }
 .tex-raw { font-family: ui-monospace, Menlo, monospace; font-size: .85em; }
 .katex { font-size: 1.05em; }
 
+/* Reaction pictures: line and atom colours from the Named Reactions Notebook, lightened for Dusk. */
+:root { --rx-ink:#22304A; --rx-o:#B5483A; --rx-n:#3D5A9E; --rx-hal:#4F7A3D; --rx-br:#8E4A2A; --rx-s:#B07A1E; --rx-i:#7A4E9B; }
+:root[data-theme=dusk], :root[data-theme=dark] { --rx-ink:#ECE7DC; --rx-o:#F0907F; --rx-n:#9DB6F0; --rx-hal:#9CCB86; --rx-br:#E0A07C; --rx-s:#E3B45C; --rx-i:#C9A4E6; }
+.mol { display: block; max-width: 100%; height: auto; overflow: visible; }
+.mol path { fill: none; stroke-width: 1.6px; }
+.mol .s0, .mol .s3 { stroke: var(--rx-ink); }
+.mol .s1 { fill: var(--rx-ink); stroke: var(--rx-ink); stroke-width: .4px; }
+.mol .s2 { stroke: var(--rx-ink); stroke-width: .8px; }
+.mol .s4 { stroke: var(--rx-br); } .mol .s5 { stroke: var(--rx-o); } .mol .s6 { stroke: var(--rx-hal); }
+.mol .s7 { stroke: var(--rx-s); } .mol .s9 { stroke: var(--rx-n); } .mol .s10 { stroke: var(--rx-i); }
+.mol [fill="#22304A"] { fill: var(--rx-ink); } .mol [fill="#B5483A"] { fill: var(--rx-o); } .mol [fill="#3D5A9E"] { fill: var(--rx-n); }
+.mol [fill="#4F7A3D"] { fill: var(--rx-hal); } .mol [fill="#8E4A2A"] { fill: var(--rx-br); } .mol [fill="#B07A1E"] { fill: var(--rx-s); } .mol [fill="#7A4E9B"] { fill: var(--rx-i); }
+.scheme { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 14px; padding: 12px 0; }
+.side { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 10px; max-width: 100%; }
+.plus { font-size: 22px; }
+.arrow { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 120px; max-width: 240px; font-size: 16px; line-height: 21px; text-align: center; }
+.arrow svg { width: 120px; height: 12px; } .arrow path { fill: none; stroke: var(--rx-ink); stroke-width: 1.6px; }
+.blank { display: inline-grid; place-items: center; min-width: 92px; min-height: 44px; border: 2px dashed var(--t-copper); border-radius: var(--t-radius-control); color: var(--t-copper-deep); font: 700 26px/1 var(--body); }
+.blank.big { min-width: 130px; min-height: 96px; font-size: 40px; }
+.rx-name { text-align: center; margin: 4px 0 12px; }
+.letter { min-width: 1.2em; }
+.opts.drawn { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+.opts.drawn .opt { align-items: center; min-height: 110px; min-width: 0; }
+.opts.drawn .side { flex: 1; min-width: 0; }
+.opts.drawn .dim { opacity: .75; }
+.peek .scheme { justify-content: flex-start; }
+
 /* Keypad cards: every part has a fixed height, so nothing moves between cards.
    Digits use the reading font: the title font's digits sit at uneven heights. */
 .drilling #paper { min-height: 0; }

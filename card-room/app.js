@@ -93,6 +93,24 @@
     Object.values(DECKS).forEach(d => d.cards.forEach(c => { if (c.pool) c._pool = [...pools[d.id + '|' + c.pool]]; }));
   }
 
+  /* ---------- reaction pictures ----------
+     Molecules are drawn once, in the style of the Named Reactions Notebook, and kept in
+     reaction-drawings.json. A deck's "schemes" says which molecules go either side of each arrow. */
+  let MOLS = null;
+  const molsReady = fetch('reaction-drawings.json?v=' + encodeURIComponent(VERSION)).then(r => r.json()).then(d => { MOLS = d; }).catch(() => null);
+  const mol = s => { const m = MOLS && MOLS[s]; return m ? `<svg class="mol" viewBox="0 0 ${m[0]} ${m[1]}" width="${m[0]}" height="${m[1]}" aria-hidden="true">${m[2]}</svg>` : '<span class="muted">Drawing not loaded</span>'; };
+  const mols = list => `<span class="side">${list.map(mol).join('<span class="plus">+</span>')}</span>`;
+  const blank = (label, cls = '') => `<span class="blank ${cls}" role="img" aria-label="${label}: this is what you are asked for">?</span>`;
+  // The reaction for a card. Until it is answered, the part being asked for is a "?" box.
+  function scheme(deckId, c, answered) {
+    const x = DECKS[deckId].schemes[c.rx], hide = k => c.ask === k && !answered;
+    const cond = hide('cond') ? blank('Reagents and conditions') : `<span>${esc(hide('name') && x.condName || x.cond).replace(/; (?=\d\. )/g, '<br>')}</span>`;
+    return `<div class="scheme">${mols(x.re)}<span class="arrow">${cond}<svg viewBox="0 0 120 12" aria-hidden="true"><path d="M0 6H118M110 1L118 6L110 11"/></svg></span>${hide('prod') ? blank('Product', 'big') : mols(x.pr)}</div>
+      ${c.ask === 'name' ? `<p class="rx-name">Reaction name: ${answered ? `<b>${esc(c.back)}</b>` : blank('Reaction name')}</p>` : ''}`;
+  }
+  // An answer to a five-choice card: a drawing for "which product", words for the rest.
+  const answerHtml = (c, o) => c.ask === 'prod' ? mols(o.split('.')) : rich(o);
+
   /* ---------- counts ---------- */
   function stats(deckIds) {
     const t = today();
@@ -169,10 +187,11 @@
     deckOnScreen = id;
     const d = DECKS[id], s = stats([id]);
     const t = TILES.find(x => x.decks.includes(id));
+    const five = !!d.five;
     const canChoose = d.cards.some(c => c.pool || c.choices);
     const typed = isTyped(id);
     const sizeBtns = SIZES.map(n => `<button class="seg ${store.settings.size === n ? 'on' : ''}" data-act="size" data-n="${n}" aria-pressed="${store.settings.size === n}">${n}</button>`).join('');
-    const modeBtns = typed ? '<p class="small muted">The clock starts when you tap Start. Type each answer on the keypad, or on a keyboard.</p>' : canChoose ? `
+    const modeBtns = typed ? '<p class="small muted">The clock starts when you tap Start. Type each answer on the keypad, or on a keyboard.</p>' : five ? '<p class="small muted">Every card has five choices. The "?" in the picture is what you are asked for.</p>' : canChoose ? `
       <div class="set"><span class="set-label">Answer by</span>
         <button class="seg ${store.settings.mode === 'recall' ? 'on' : ''}" data-act="mode" data-m="recall" aria-pressed="${store.settings.mode === 'recall'}">Recall</button>
         <button class="seg ${store.settings.mode === 'choose' ? 'on' : ''}" data-act="mode" data-m="choose" aria-pressed="${store.settings.mode === 'choose'}">Choose from 4</button>
@@ -189,13 +208,14 @@
   }
 
   function browse(id, page = 0) {
+    if (DECKS[id].five && !MOLS && !browse.waited) { browse.waited = true; molsReady.then(() => browse(id, page)); return; }
     const d = DECKS[id], per = 30, n = d.cards.length;
     const slice = d.cards.slice(page * per, page * per + per);
     // Built on every render, so equations appear once KaTeX has loaded.
     const items = () => slice.map(c => `<li class="peek">
       ${c.img ? `<img src="${esc(c.img)}" alt="${esc(c.imgAlt || '')}" loading="lazy">` : ''}
       ${c.svg ? `<div class="pic">${c.svg}</div>` : ''}
-      <div><div class="peek-q">${rich(c.front)}</div><div class="peek-a">${rich(c.back)}</div></div></li>`).join('');
+      <div><div class="peek-q">${rich(c.front)}</div>${c.ask ? scheme(id, c, true) : `<div class="peek-a">${rich(c.back)}</div>`}</div></li>`).join('');
     const pages = Math.ceil(n / per);
     const render = () => screen(`
       <header class="top">${btn('← ' + esc(d.name), 'deck', 'quiet', `data-id="${id}"`)}<h1>Look through</h1></header>
@@ -245,7 +265,8 @@
     const cards = timed ? buildTimedRound(deckIds[0], store.settings.size) : buildRound(deckIds, store.settings.size, dueOnly);
     if (!cards.length) { message(title, dueOnly ? 'Nothing is due. Pick a tile to learn something new.' : 'Every card here is scheduled for later. Come back tomorrow, or look through the cards.'); return; }
     session = { title, deckIds, timed, clock: { ms: 0, since: null }, splits: [], queue: cards.map(x => ({ id: x.id, c: x.c, again: false })), i: 0, results: [], firstTry: {} };
-    showCard();
+    // Reaction cards wait for their drawings (only on a slow first visit).
+    if (!MOLS && cards.some(x => x.c.ask)) molsReady.then(showCard); else showCard();
   }
 
   function message(title, text) {
@@ -254,6 +275,7 @@
 
   function choicesFor(item) {
     const c = item.c;
+    if (c.wrong) { const opts = [c.back, ...c.wrong]; for (let i = 4; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [opts[i], opts[j]] = [opts[j], opts[i]]; } return { opts, answer: opts.indexOf(c.back) }; }
     if (c.choices) return { opts: c.choices, answer: c.answer };
     if (store.settings.mode !== 'choose' || !c._pool || c._pool.length < 4) return null;
     const others = c._pool.filter(b => b !== c.back);
@@ -262,6 +284,7 @@
     return { opts, answer: opts.indexOf(c.back) };
   }
 
+  const letter = (c, k) => c.ask ? `<b class="letter">${'ABCDE'[k]}</b>` : '';
   function showCard() {
     const s = session, item = s.queue[s.i];
     if (!item) return finish();
@@ -269,10 +292,10 @@
     if (c.input) return padCard(item);
     const ch = choicesFor(item);
     const big = /^lang-(hiragana|katakana|kanji|jp-words)/.test(item.id) && String(c.front).length <= 4;
-    const pic = c.img ? `<figure class="pic"><img src="${esc(c.img)}" alt="${esc(c.imgAlt || '')}"></figure>` : c.svg ? `<div class="pic">${c.svg}</div>` : '';
+    const pic = c.img ? `<figure class="pic"><img src="${esc(c.img)}" alt="${esc(c.imgAlt || '')}"></figure>` : c.svg ? `<div class="pic">${c.svg}</div>` : c.ask ? `<div id="scheme">${scheme(item.id, c, false)}</div>` : '';
     const progress = `<div class="progress" aria-label="Card ${s.i + 1} of ${s.queue.length}">${s.queue.map((_, k) => `<i class="${k < s.i ? 'done' : k === s.i ? 'now' : ''}"></i>`).join('')}</div>`;
     const answerArea = () => {
-      if (ch) return `<div class="opts">${ch.opts.map((o, k) => `<button class="opt" data-act="pick" data-k="${k}">${rich(o)}</button>`).join('')}</div>`;
+      if (ch) return `<div class="opts ${c.ask === 'prod' ? 'drawn' : ''}">${ch.opts.map((o, k) => `<button class="opt" data-act="pick" data-k="${k}">${letter(c, k)}${answerHtml(c, o)}</button>`).join('')}</div>`;
       return `<div class="row">${btn('Show answer', 'reveal', 'primary')}</div><p class="small muted">Say or picture the answer first.</p>`;
     };
     const render = () => {
@@ -299,10 +322,11 @@
     if (ch) {
       const ok = pick === ch.answer;
       auto = ok;
-      html = `<div class="opts">${ch.opts.map((o, k) => {
+      if (c.ask) document.getElementById('scheme').innerHTML = scheme(item.id, c, true); // fill in the blank
+      html = `<div class="opts ${c.ask === 'prod' ? 'drawn' : ''}">${ch.opts.map((o, k) => {
         const cls = k === ch.answer ? 'opt right' : k === pick ? 'opt wrong' : 'opt dim';
         const mark = k === ch.answer ? '<span class="mark" aria-hidden="true">✓</span>' : k === pick ? '<span class="mark" aria-hidden="true">○</span>' : '';
-        return `<div class="${cls}">${mark}${rich(o)}</div>`;
+        return `<div class="${cls}">${mark}${letter(c, k)}${answerHtml(c, o)}</div>`;
       }).join('')}</div>
       <p class="verdict ${ok ? 'good' : 'not-yet'}">${ok ? 'Right.' : 'Not yet. The answer is marked with a check.'}</p>`;
     } else {

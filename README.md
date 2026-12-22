@@ -156,6 +156,6 @@ Open it at https://bwstroup.github.io/labs/engineering-lab/
 
 # Card Room
 
-Bryan's flashcard app. Four tiles (Math, Language, Arts, Science) hold 39 buckets of cards drawn from the other apps, plus cards the app works out itself (arithmetic facts, piano chords, notes on the staff, key signatures). Recall or type the answer, or choose from options; cards come back on a spaced schedule. The four arithmetic buckets run as timed rounds on a fixed keypad and keep fastest times. Decks are one JSON file each in `decks/`, pictures are in `img/`, and every picture card carries its credit (all are listed on About). It uses the shared `tokens.css` and KaTeX. Progress is saved in the browser.
+Bryan's flashcard app. Four tiles (Math, Language, Arts, Science) hold 39 buckets of cards drawn from the other apps, plus cards the app works out itself (arithmetic facts, piano chords, notes on the staff, key signatures). Recall or type the answer, or choose from options; cards come back on a spaced schedule. The four arithmetic buckets run as timed rounds on a fixed keypad and keep fastest times. Named reactions is always five choices: each card draws the reaction with a "?" box for the reagents, the product or the name (molecule drawings in `reaction-drawings.json`). Decks are one JSON file each in `decks/`, pictures are in `img/`, and every picture card carries its credit (all are listed on About). It uses the shared `tokens.css` and KaTeX. Progress is saved in the browser.
 
 Open it at https://bwstroup.github.io/labs/card-room/
