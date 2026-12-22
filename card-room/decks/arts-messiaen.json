@@ -1,0 +1,335 @@
+{
+  "id": "arts-messiaen",
+  "tile": "arts",
+  "name": "Messiaen's modes",
+  "blurb": "The seven modes of limited transposition: their notes, repeating cells, transpositions and missing notes.",
+  "sources": [
+    "Messiaen's Seven Modes"
+  ],
+  "cards": [
+    {
+      "id": "mode1-notes",
+      "front": "Which Messiaen mode, written on C: C D E F♯ A♭ B♭?",
+      "back": "Mode 1",
+      "why": "Debussy's whole-tone scale. Messiaen used it sparingly.",
+      "pool": "mode",
+      "from": "Messiaen's Seven Modes · The seven at a glance"
+    },
+    {
+      "id": "mode1-cell",
+      "front": "Which Messiaen mode repeats the cell 2 (semitones)?",
+      "back": "Mode 1",
+      "why": "Its cell repeats every 2 semitones.",
+      "pool": "mode",
+      "from": "Messiaen's Seven Modes · The seven at a glance"
+    },
+    {
+      "id": "mode1-missing",
+      "front": "Which Messiaen mode leaves out the other whole-tone scale?",
+      "back": "Mode 1",
+      "why": "Missing notes on C: C♯ E♭ F G A B.",
+      "pool": "mode",
+      "from": "Messiaen's Seven Modes · The seven at a glance"
+    },
+    {
+      "id": "mode1-transpositions",
+      "front": "How many transpositions does Messiaen's mode 1 have?",
+      "back": "2",
+      "why": "The cell repeats every 2 semitones, so after 2 steps up you are back on the same notes.",
+      "from": "Messiaen's Seven Modes · The seven at a glance"
+    },
+    {
+      "id": "mode1-size",
+      "front": "How many notes are in Messiaen's mode 1?",
+      "back": "6",
+      "from": "Messiaen's Seven Modes · The seven at a glance"
+    },
+    {
+      "id": "mode2-notes",
+      "front": "Which Messiaen mode, written on C: C C♯ E♭ E F♯ G A B♭?",
+      "back": "Mode 2",
+      "why": "Half step, whole step, over and over. Known elsewhere as the octatonic scale.",
+      "pool": "mode",
+      "from": "Messiaen's Seven Modes · The seven at a glance"
+    },
+    {
+      "id": "mode2-cell",
+      "front": "Which Messiaen mode repeats the cell 1 2 (semitones)?",
+      "back": "Mode 2",
+      "why": "Its cell repeats every 3 semitones.",
+      "pool": "mode",
+      "from": "Messiaen's Seven Modes · The seven at a glance"
+    },
+    {
+      "id": "mode2-missing",
+      "front": "Which Messiaen mode leaves out a diminished-seventh chord?",
+      "back": "Mode 2",
+      "why": "Missing notes on C: D F A♭ B.",
+      "pool": "mode",
+      "from": "Messiaen's Seven Modes · The seven at a glance"
+    },
+    {
+      "id": "mode2-transpositions",
+      "front": "How many transpositions does Messiaen's mode 2 have?",
+      "back": "3",
+      "why": "The cell repeats every 3 semitones, so after 3 steps up you are back on the same notes.",
+      "from": "Messiaen's Seven Modes · The seven at a glance"
+    },
+    {
+      "id": "mode2-size",
+      "front": "How many notes are in Messiaen's mode 2?",
+      "back": "8",
+      "from": "Messiaen's Seven Modes · The seven at a glance"
+    },
+    {
+      "id": "mode3-notes",
+      "front": "Which Messiaen mode, written on C: C D E♭ E F♯ G A♭ B♭ B?",
+      "back": "Mode 3",
+      "why": "Nine notes. The three gaps sit a major third apart.",
+      "pool": "mode",
+      "from": "Messiaen's Seven Modes · The seven at a glance"
+    },
+    {
+      "id": "mode3-cell",
+      "front": "Which Messiaen mode repeats the cell 2 1 1 (semitones)?",
+      "back": "Mode 3",
+      "why": "Its cell repeats every 4 semitones.",
+      "pool": "mode",
+      "from": "Messiaen's Seven Modes · The seven at a glance"
+    },
+    {
+      "id": "mode3-missing",
+      "front": "Which Messiaen mode leaves out an augmented triad?",
+      "back": "Mode 3",
+      "why": "Missing notes on C: C♯ F A.",
+      "pool": "mode",
+      "from": "Messiaen's Seven Modes · The seven at a glance"
+    },
+    {
+      "id": "mode3-transpositions",
+      "front": "How many transpositions does Messiaen's mode 3 have?",
+      "back": "4",
+      "why": "The cell repeats every 4 semitones, so after 4 steps up you are back on the same notes.",
+      "from": "Messiaen's Seven Modes · The seven at a glance"
+    },
+    {
+      "id": "mode3-size",
+      "front": "How many notes are in Messiaen's mode 3?",
+      "back": "9",
+      "from": "Messiaen's Seven Modes · The seven at a glance"
+    },
+    {
+      "id": "mode4-notes",
+      "front": "Which Messiaen mode, written on C: C C♯ D F F♯ G A♭ B?",
+      "back": "Mode 4",
+      "why": "Clusters of three or four neighbours, then a leap.",
+      "pool": "mode",
+      "from": "Messiaen's Seven Modes · The seven at a glance"
+    },
+    {
+      "id": "mode4-cell",
+      "front": "Which Messiaen mode repeats the cell 1 1 3 1 (semitones)?",
+      "back": "Mode 4",
+      "why": "Its cell repeats every 6 semitones.",
+      "pool": "mode",
+      "from": "Messiaen's Seven Modes · The seven at a glance"
+    },
+    {
+      "id": "mode4-missing",
+      "front": "Which Messiaen mode leaves out two half-step pairs a tritone apart?",
+      "back": "Mode 4",
+      "why": "Missing notes on C: E♭ E A B♭.",
+      "pool": "mode",
+      "from": "Messiaen's Seven Modes · The seven at a glance"
+    },
+    {
+      "id": "mode4-transpositions",
+      "front": "How many transpositions does Messiaen's mode 4 have?",
+      "back": "6",
+      "why": "The cell repeats every 6 semitones, so after 6 steps up you are back on the same notes.",
+      "from": "Messiaen's Seven Modes · The seven at a glance"
+    },
+    {
+      "id": "mode4-size",
+      "front": "How many notes are in Messiaen's mode 4?",
+      "back": "8",
+      "from": "Messiaen's Seven Modes · The seven at a glance"
+    },
+    {
+      "id": "mode5-notes",
+      "front": "Which Messiaen mode, written on C: C C♯ F F♯ G B?",
+      "back": "Mode 5",
+      "why": "Mode 4 with notes removed. Rare on its own.",
+      "pool": "mode",
+      "from": "Messiaen's Seven Modes · The seven at a glance"
+    },
+    {
+      "id": "mode5-cell",
+      "front": "Which Messiaen mode repeats the cell 1 4 1 (semitones)?",
+      "back": "Mode 5",
+      "why": "Its cell repeats every 6 semitones.",
+      "pool": "mode",
+      "from": "Messiaen's Seven Modes · The seven at a glance"
+    },
+    {
+      "id": "mode5-missing",
+      "front": "Which Messiaen mode leaves out two three-note clusters a tritone apart?",
+      "back": "Mode 5",
+      "why": "Missing notes on C: D E♭ E A♭ A B♭.",
+      "pool": "mode",
+      "from": "Messiaen's Seven Modes · The seven at a glance"
+    },
+    {
+      "id": "mode5-transpositions",
+      "front": "How many transpositions does Messiaen's mode 5 have?",
+      "back": "6",
+      "why": "The cell repeats every 6 semitones, so after 6 steps up you are back on the same notes.",
+      "from": "Messiaen's Seven Modes · The seven at a glance"
+    },
+    {
+      "id": "mode5-size",
+      "front": "How many notes are in Messiaen's mode 5?",
+      "back": "6",
+      "from": "Messiaen's Seven Modes · The seven at a glance"
+    },
+    {
+      "id": "mode6-notes",
+      "front": "Which Messiaen mode, written on C: C D E F F♯ A♭ B♭ B?",
+      "back": "Mode 6",
+      "why": "Starts like the whole-tone scale, then adds half steps.",
+      "pool": "mode",
+      "from": "Messiaen's Seven Modes · The seven at a glance"
+    },
+    {
+      "id": "mode6-cell",
+      "front": "Which Messiaen mode repeats the cell 2 2 1 1 (semitones)?",
+      "back": "Mode 6",
+      "why": "Its cell repeats every 6 semitones.",
+      "pool": "mode",
+      "from": "Messiaen's Seven Modes · The seven at a glance"
+    },
+    {
+      "id": "mode6-missing",
+      "front": "Which Messiaen mode leaves out two whole-step pairs a tritone apart?",
+      "back": "Mode 6",
+      "why": "Missing notes on C: C♯ E♭ G A.",
+      "pool": "mode",
+      "from": "Messiaen's Seven Modes · The seven at a glance"
+    },
+    {
+      "id": "mode6-transpositions",
+      "front": "How many transpositions does Messiaen's mode 6 have?",
+      "back": "6",
+      "why": "The cell repeats every 6 semitones, so after 6 steps up you are back on the same notes.",
+      "from": "Messiaen's Seven Modes · The seven at a glance"
+    },
+    {
+      "id": "mode6-size",
+      "front": "How many notes are in Messiaen's mode 6?",
+      "back": "8",
+      "from": "Messiaen's Seven Modes · The seven at a glance"
+    },
+    {
+      "id": "mode7-notes",
+      "front": "Which Messiaen mode, written on C: C C♯ D E♭ F F♯ G A♭ A B?",
+      "back": "Mode 7",
+      "why": "Ten of the twelve notes. Only one tritone is left out.",
+      "pool": "mode",
+      "from": "Messiaen's Seven Modes · The seven at a glance"
+    },
+    {
+      "id": "mode7-cell",
+      "front": "Which Messiaen mode repeats the cell 1 1 1 2 1 (semitones)?",
+      "back": "Mode 7",
+      "why": "Its cell repeats every 6 semitones.",
+      "pool": "mode",
+      "from": "Messiaen's Seven Modes · The seven at a glance"
+    },
+    {
+      "id": "mode7-missing",
+      "front": "Which Messiaen mode leaves out a single tritone?",
+      "back": "Mode 7",
+      "why": "Missing notes on C: E B♭.",
+      "pool": "mode",
+      "from": "Messiaen's Seven Modes · The seven at a glance"
+    },
+    {
+      "id": "mode7-transpositions",
+      "front": "How many transpositions does Messiaen's mode 7 have?",
+      "back": "6",
+      "why": "The cell repeats every 6 semitones, so after 6 steps up you are back on the same notes.",
+      "from": "Messiaen's Seven Modes · The seven at a glance"
+    },
+    {
+      "id": "mode7-size",
+      "front": "How many notes are in Messiaen's mode 7?",
+      "back": "10",
+      "from": "Messiaen's Seven Modes · The seven at a glance"
+    },
+    {
+      "id": "octatonic",
+      "front": "Which Messiaen mode is known elsewhere as the octatonic scale?",
+      "back": "Mode 2",
+      "pool": "mode",
+      "from": "Messiaen's Seven Modes · The seven at a glance"
+    },
+    {
+      "id": "wholetone",
+      "front": "Which Messiaen mode is Debussy's whole-tone scale?",
+      "back": "Mode 1",
+      "pool": "mode",
+      "from": "Messiaen's Seven Modes · The seven at a glance"
+    },
+    {
+      "id": "limited-transposition",
+      "front": "Why is a mode 'of limited transposition'?",
+      "back": "It is built from a cell that repeats inside the octave, so moving it up a semitone soon lands back on the same notes.",
+      "from": "Messiaen's Seven Modes · Introduction"
+    },
+    {
+      "id": "charm",
+      "front": "What did Messiaen call the limited transposition of his modes?",
+      "back": "“The charm of impossibilities”",
+      "from": "Messiaen's Seven Modes · Introduction"
+    },
+    {
+      "id": "ex-final",
+      "front": "Which mode does the whole orchestra play in the Final of <i>Turangalîla</i> (movement X)?",
+      "back": "Mode 2 (first transposition)",
+      "why": "Every family is above 99% in the mode.",
+      "from": "Messiaen's Seven Modes · Hear them in your scores"
+    },
+    {
+      "id": "ex-joie",
+      "front": "Which mode opens up in <i>Joie du sang des étoiles</i> (<i>Turangalîla</i> V), compared with the Final?",
+      "back": "Mode 2, shifted up one semitone to its second transposition",
+      "from": "Messiaen's Seven Modes · Hear them in your scores"
+    },
+    {
+      "id": "ex-asc",
+      "front": "Which two modes do the excerpts of <i>L'Ascension</i> I (organ version) use, in order?",
+      "back": "Mode 3 (second transposition), then mode 2",
+      "from": "Messiaen's Seven Modes · Hear them in your scores"
+    },
+    {
+      "id": "ex-intro6",
+      "front": "Which mode does the solo piano play in the <i>Turangalîla</i> Introduction excerpt?",
+      "back": "Mode 6",
+      "why": "Whole-tone stretches broken by pairs of half steps.",
+      "from": "Messiaen's Seven Modes · Hear them in your scores"
+    },
+    {
+      "id": "ex-joie4",
+      "front": "Which mode do piano and keyboard percussion play in the <i>Joie du sang des étoiles</i> excerpt?",
+      "back": "Mode 4",
+      "why": "Listen for the three-note chromatic clusters.",
+      "from": "Messiaen's Seven Modes · Hear them in your scores"
+    },
+    {
+      "id": "ex-poly",
+      "front": "In the <i>Turangalîla</i> Introduction, which modes sound at once in strings, woodwinds, and brass with piano?",
+      "back": "Strings mode 4, woodwinds mode 6, brass and piano mode 3",
+      "from": "Messiaen's Seven Modes · Hear them in your scores"
+    }
+  ]
+}

@@ -1,0 +1,717 @@
+{
+  "id": "lang-kanji-n5",
+  "tile": "language",
+  "name": "Kanji N5",
+  "blurb": "The first 100 kanji: meaning, then on and kun readings.",
+  "sources": [
+    "Kana & Kanji Study"
+  ],
+  "cards": [
+    {
+      "id": "n5-19968",
+      "front": "一",
+      "back": "one<br>On: イチ · Kun: ひと(つ)",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N5"
+    },
+    {
+      "id": "n5-20108",
+      "front": "二",
+      "back": "two<br>On: ニ · Kun: ふた(つ)",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N5"
+    },
+    {
+      "id": "n5-19977",
+      "front": "三",
+      "back": "three<br>On: サン · Kun: みっ(つ)",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N5"
+    },
+    {
+      "id": "n5-22235",
+      "front": "四",
+      "back": "four<br>On: シ · Kun: よ(ん)、よっ(つ)",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N5"
+    },
+    {
+      "id": "n5-20116",
+      "front": "五",
+      "back": "five<br>On: ゴ · Kun: いつ(つ)",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N5"
+    },
+    {
+      "id": "n5-20845",
+      "front": "六",
+      "back": "six<br>On: ロク · Kun: むっ(つ)",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N5"
+    },
+    {
+      "id": "n5-19971",
+      "front": "七",
+      "back": "seven<br>On: シチ · Kun: なな(つ)",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N5"
+    },
+    {
+      "id": "n5-20843",
+      "front": "八",
+      "back": "eight<br>On: ハチ · Kun: やっ(つ)",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N5"
+    },
+    {
+      "id": "n5-20061",
+      "front": "九",
+      "back": "nine<br>On: キュウ、ク · Kun: ここの(つ)",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N5"
+    },
+    {
+      "id": "n5-21313",
+      "front": "十",
+      "back": "ten<br>On: ジュウ · Kun: とお",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N5"
+    },
+    {
+      "id": "n5-30334",
+      "front": "百",
+      "back": "hundred<br>On: ヒャク",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N5"
+    },
+    {
+      "id": "n5-21315",
+      "front": "千",
+      "back": "thousand<br>On: セン · Kun: ち",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N5"
+    },
+    {
+      "id": "n5-19975",
+      "front": "万",
+      "back": "ten thousand<br>On: マン",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N5"
+    },
+    {
+      "id": "n5-26085",
+      "front": "日",
+      "back": "sun, day<br>On: ニチ、ジツ · Kun: ひ、か",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N5"
+    },
+    {
+      "id": "n5-26376",
+      "front": "月",
+      "back": "moon, month<br>On: ゲツ、ガツ · Kun: つき",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N5"
+    },
+    {
+      "id": "n5-28779",
+      "front": "火",
+      "back": "fire<br>On: カ · Kun: ひ",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N5"
+    },
+    {
+      "id": "n5-27700",
+      "front": "水",
+      "back": "water<br>On: スイ · Kun: みず",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N5"
+    },
+    {
+      "id": "n5-26408",
+      "front": "木",
+      "back": "tree<br>On: モク、ボク · Kun: き",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N5"
+    },
+    {
+      "id": "n5-37329",
+      "front": "金",
+      "back": "gold, money<br>On: キン · Kun: かね",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N5"
+    },
+    {
+      "id": "n5-22303",
+      "front": "土",
+      "back": "soil<br>On: ド · Kun: つち",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N5"
+    },
+    {
+      "id": "n5-26412",
+      "front": "本",
+      "back": "book, origin<br>On: ホン · Kun: もと",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N5"
+    },
+    {
+      "id": "n5-35486",
+      "front": "語",
+      "back": "language<br>On: ゴ · Kun: かた(る)",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N5"
+    },
+    {
+      "id": "n5-20154",
+      "front": "人",
+      "back": "person<br>On: ジン、ニン · Kun: ひと",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N5"
+    },
+    {
+      "id": "n5-22899",
+      "front": "女",
+      "back": "woman<br>On: ジョ · Kun: おんな",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N5"
+    },
+    {
+      "id": "n5-30007",
+      "front": "男",
+      "back": "man<br>On: ダン、ナン · Kun: おとこ",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N5"
+    },
+    {
+      "id": "n5-23376",
+      "front": "子",
+      "back": "child<br>On: シ · Kun: こ",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N5"
+    },
+    {
+      "id": "n5-21451",
+      "front": "友",
+      "back": "friend<br>On: ユウ · Kun: とも",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N5"
+    },
+    {
+      "id": "n5-22269",
+      "front": "国",
+      "back": "country<br>On: コク · Kun: くに",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N5"
+    },
+    {
+      "id": "n5-23398",
+      "front": "学",
+      "back": "study<br>On: ガク · Kun: まな(ぶ)",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N5"
+    },
+    {
+      "id": "n5-26657",
+      "front": "校",
+      "back": "school<br>On: コウ",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N5"
+    },
+    {
+      "id": "n5-23567",
+      "front": "小",
+      "back": "small<br>On: ショウ · Kun: ちい(さい)、こ",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N5"
+    },
+    {
+      "id": "n5-22823",
+      "front": "大",
+      "back": "big<br>On: ダイ、タイ · Kun: おお(きい)",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N5"
+    },
+    {
+      "id": "n5-23569",
+      "front": "少",
+      "back": "few<br>On: ショウ · Kun: すく(ない)、すこ(し)",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N5"
+    },
+    {
+      "id": "n5-22810",
+      "front": "多",
+      "back": "many<br>On: タ · Kun: おお(い)",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N5"
+    },
+    {
+      "id": "n5-26178",
+      "front": "時",
+      "back": "time, hour<br>On: ジ · Kun: とき",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N5"
+    },
+    {
+      "id": "n5-20998",
+      "front": "分",
+      "back": "minute, divide<br>On: ブン、フン · Kun: わ(かる)",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N5"
+    },
+    {
+      "id": "n5-24180",
+      "front": "年",
+      "back": "year<br>On: ネン · Kun: とし",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N5"
+    },
+    {
+      "id": "n5-21517",
+      "front": "名",
+      "back": "name<br>On: メイ、ミョウ · Kun: な",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N5"
+    },
+    {
+      "id": "n5-21069",
+      "front": "前",
+      "back": "before, front<br>On: ゼン · Kun: まえ",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N5"
+    },
+    {
+      "id": "n5-24460",
+      "front": "後",
+      "back": "after, behind<br>On: ゴ、コウ · Kun: あと、うし(ろ)",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N5"
+    },
+    {
+      "id": "n5-23665",
+      "front": "山",
+      "back": "mountain<br>On: サン · Kun: やま",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N5"
+    },
+    {
+      "id": "n5-24029",
+      "front": "川",
+      "back": "river<br>On: セン · Kun: かわ",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N5"
+    },
+    {
+      "id": "n5-33457",
+      "front": "花",
+      "back": "flower<br>On: カ · Kun: はな",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N5"
+    },
+    {
+      "id": "n5-39770",
+      "front": "魚",
+      "back": "fish<br>On: ギョ · Kun: さかな",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N5"
+    },
+    {
+      "id": "n5-19978",
+      "front": "上",
+      "back": "above<br>On: ジョウ · Kun: うえ",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N5"
+    },
+    {
+      "id": "n5-20013",
+      "front": "中",
+      "back": "inside, middle<br>On: チュウ · Kun: なか",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N5"
+    },
+    {
+      "id": "n5-19979",
+      "front": "下",
+      "back": "below<br>On: カ、ゲ · Kun: した",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N5"
+    },
+    {
+      "id": "n5-24038",
+      "front": "左",
+      "back": "left<br>On: サ · Kun: ひだり",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N5"
+    },
+    {
+      "id": "n5-21491",
+      "front": "右",
+      "back": "right<br>On: ウ、ユウ · Kun: みぎ",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N5"
+    },
+    {
+      "id": "n5-22806",
+      "front": "外",
+      "back": "outside<br>On: ガイ · Kun: そと",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N5"
+    },
+    {
+      "id": "n5-38632",
+      "front": "雨",
+      "back": "rain<br>On: ウ · Kun: あめ",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N5"
+    },
+    {
+      "id": "n5-38651",
+      "front": "電",
+      "back": "electricity<br>On: デン",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N5"
+    },
+    {
+      "id": "n5-22825",
+      "front": "天",
+      "back": "heaven, sky<br>On: テン · Kun: あま",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N5"
+    },
+    {
+      "id": "n5-24215",
+      "front": "店",
+      "back": "store<br>On: テン · Kun: みせ",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N5"
+    },
+    {
+      "id": "n5-25163",
+      "front": "手",
+      "back": "hand<br>On: シュ · Kun: て",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N5"
+    },
+    {
+      "id": "n5-21476",
+      "front": "古",
+      "back": "old<br>On: コ · Kun: ふる(い)",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N5"
+    },
+    {
+      "id": "n5-26032",
+      "front": "新",
+      "back": "new<br>On: シン · Kun: あたら(しい)",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N5"
+    },
+    {
+      "id": "n5-36023",
+      "front": "買",
+      "back": "buy<br>On: バイ · Kun: か(う)",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N5"
+    },
+    {
+      "id": "n5-29983",
+      "front": "生",
+      "back": "life, birth<br>On: セイ · Kun: い(きる)、う(まれる)",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N5"
+    },
+    {
+      "id": "n5-21320",
+      "front": "午",
+      "back": "noon<br>On: ゴ",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N5"
+    },
+    {
+      "id": "n5-21475",
+      "front": "口",
+      "back": "mouth<br>On: コウ · Kun: くち",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N5"
+    },
+    {
+      "id": "n5-20837",
+      "front": "入",
+      "back": "enter<br>On: ニュウ · Kun: はい(る)、い(れる)",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N5"
+    },
+    {
+      "id": "n5-20986",
+      "front": "出",
+      "back": "exit<br>On: シュツ · Kun: で(る)",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N5"
+    },
+    {
+      "id": "n5-38263",
+      "front": "長",
+      "back": "long<br>On: チョウ · Kun: なが(い)",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N5"
+    },
+    {
+      "id": "n5-39640",
+      "front": "高",
+      "back": "tall, expensive<br>On: コウ · Kun: たか(い)",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N5"
+    },
+    {
+      "id": "n5-20870",
+      "front": "円",
+      "back": "yen, circle<br>On: エン · Kun: まる(い)",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N5"
+    },
+    {
+      "id": "n5-21271",
+      "front": "北",
+      "back": "north<br>On: ホク · Kun: きた",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N5"
+    },
+    {
+      "id": "n5-21335",
+      "front": "南",
+      "back": "south<br>On: ナン · Kun: みなみ",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N5"
+    },
+    {
+      "id": "n5-26481",
+      "front": "東",
+      "back": "east<br>On: トウ · Kun: ひがし",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N5"
+    },
+    {
+      "id": "n5-35199",
+      "front": "西",
+      "back": "west<br>On: セイ、サイ · Kun: にし",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N5"
+    },
+    {
+      "id": "n5-39135",
+      "front": "食",
+      "back": "eat<br>On: ショク · Kun: た(べる)",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N5"
+    },
+    {
+      "id": "n5-39154",
+      "front": "飲",
+      "back": "drink<br>On: イン · Kun: の(む)",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N5"
+    },
+    {
+      "id": "n5-39365",
+      "front": "駅",
+      "back": "station<br>On: エキ",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N5"
+    },
+    {
+      "id": "n5-30446",
+      "front": "目",
+      "back": "eye<br>On: モク · Kun: め",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N5"
+    },
+    {
+      "id": "n5-35211",
+      "front": "見",
+      "back": "see<br>On: ケン · Kun: み(る)",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N5"
+    },
+    {
+      "id": "n5-32819",
+      "front": "耳",
+      "back": "ear<br>On: ジ · Kun: みみ",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N5"
+    },
+    {
+      "id": "n5-32862",
+      "front": "聞",
+      "back": "listen, ask<br>On: ブン · Kun: き(く)",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N5"
+    },
+    {
+      "id": "n5-36275",
+      "front": "足",
+      "back": "foot, leg<br>On: ソク · Kun: あし",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N5"
+    },
+    {
+      "id": "n5-34892",
+      "front": "行",
+      "back": "go<br>On: コウ · Kun: い(く)",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N5"
+    },
+    {
+      "id": "n5-26469",
+      "front": "来",
+      "back": "come<br>On: ライ · Kun: く(る)",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N5"
+    },
+    {
+      "id": "n5-31038",
+      "front": "社",
+      "back": "company, shrine<br>On: シャ · Kun: やしろ",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N5"
+    },
+    {
+      "id": "n5-20241",
+      "front": "休",
+      "back": "rest<br>On: キュウ · Kun: やす(む)",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N5"
+    },
+    {
+      "id": "n5-36554",
+      "front": "車",
+      "back": "car, vehicle<br>On: シャ · Kun: くるま",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N5"
+    },
+    {
+      "id": "n5-36947",
+      "front": "道",
+      "back": "road, way<br>On: ドウ · Kun: みち",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N5"
+    },
+    {
+      "id": "n5-31354",
+      "front": "空",
+      "back": "sky, empty<br>On: クウ · Kun: そら",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N5"
+    },
+    {
+      "id": "n5-35328",
+      "front": "言",
+      "back": "say, word<br>On: ゲン · Kun: い(う)",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N5"
+    },
+    {
+      "id": "n5-35441",
+      "front": "話",
+      "back": "talk<br>On: ワ · Kun: はなし、はな(す)",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N5"
+    },
+    {
+      "id": "n5-35501",
+      "front": "読",
+      "back": "read<br>On: ドク · Kun: よ(む)",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N5"
+    },
+    {
+      "id": "n5-26360",
+      "front": "書",
+      "back": "write<br>On: ショ · Kun: か(く)",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N5"
+    },
+    {
+      "id": "n5-31435",
+      "front": "立",
+      "back": "stand<br>On: リツ · Kun: た(つ)",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N5"
+    },
+    {
+      "id": "n5-27597",
+      "front": "母",
+      "back": "mother<br>On: ボ · Kun: はは",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N5"
+    },
+    {
+      "id": "n5-29238",
+      "front": "父",
+      "back": "father<br>On: フ · Kun: ちち",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N5"
+    },
+    {
+      "id": "n5-27598",
+      "front": "毎",
+      "back": "every<br>On: マイ",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N5"
+    },
+    {
+      "id": "n5-27671",
+      "front": "気",
+      "back": "spirit, feeling<br>On: キ",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N5"
+    },
+    {
+      "id": "n5-30333",
+      "front": "白",
+      "back": "white<br>On: ハク · Kun: しろ",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N5"
+    },
+    {
+      "id": "n5-20309",
+      "front": "何",
+      "back": "what<br>On: カ · Kun: なに、なん",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N5"
+    },
+    {
+      "id": "n5-36913",
+      "front": "週",
+      "back": "week<br>On: シュウ",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N5"
+    },
+    {
+      "id": "n5-38291",
+      "front": "間",
+      "back": "between, interval<br>On: カン · Kun: あいだ",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N5"
+    },
+    {
+      "id": "n5-21322",
+      "front": "半",
+      "back": "half<br>On: ハン · Kun: なか(ば)",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N5"
+    },
+    {
+      "id": "n5-20170",
+      "front": "今",
+      "back": "now<br>On: コン · Kun: いま",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N5"
+    },
+    {
+      "id": "n5-rule-readings",
+      "front": "Kanji readings: when do you use the kun reading, and when the on reading?",
+      "back": "Kun (written in hiragana) when a kanji stands alone: 山 やま. On (katakana) in compounds: 富士山 ふじさん.",
+      "from": "Kana & Kanji Study · Kanji N5"
+    }
+  ]
+}

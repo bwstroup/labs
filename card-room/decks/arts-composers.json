@@ -1,0 +1,2285 @@
+{
+  "id": "arts-composers",
+  "tile": "arts",
+  "name": "Composers and their eras",
+  "blurb": "Score Room's composers: when they were born, their period and region, and which works they wrote.",
+  "sources": [
+    "Score Room"
+  ],
+  "cards": [
+    {
+      "id": "j-s-bach-period",
+      "front": "Which period or school does Score Room give J. S. Bach?",
+      "back": "Baroque",
+      "why": "Born 1685; German & Austrian.",
+      "pool": "period",
+      "from": "Score Room · Works index"
+    },
+    {
+      "id": "j-s-bach-born",
+      "front": "In what year was J. S. Bach born?",
+      "back": "1685",
+      "from": "Score Room · Works index"
+    },
+    {
+      "id": "j-s-bach-region",
+      "front": "Which region does Score Room file J. S. Bach under?",
+      "back": "German & Austrian",
+      "pool": "region",
+      "from": "Score Room · Works index"
+    },
+    {
+      "id": "handel-period",
+      "front": "Which period or school does Score Room give Handel?",
+      "back": "Baroque",
+      "why": "Born 1685; German & Austrian.",
+      "pool": "period",
+      "from": "Score Room · Works index"
+    },
+    {
+      "id": "handel-born",
+      "front": "In what year was Handel born?",
+      "back": "1685",
+      "from": "Score Room · Works index"
+    },
+    {
+      "id": "handel-region",
+      "front": "Which region does Score Room file Handel under?",
+      "back": "German & Austrian",
+      "pool": "region",
+      "from": "Score Room · Works index"
+    },
+    {
+      "id": "haydn-period",
+      "front": "Which period or school does Score Room give Haydn?",
+      "back": "Classical",
+      "why": "Born 1732; German & Austrian.",
+      "pool": "period",
+      "from": "Score Room · Works index"
+    },
+    {
+      "id": "haydn-born",
+      "front": "In what year was Haydn born?",
+      "back": "1732",
+      "from": "Score Room · Works index"
+    },
+    {
+      "id": "haydn-region",
+      "front": "Which region does Score Room file Haydn under?",
+      "back": "German & Austrian",
+      "pool": "region",
+      "from": "Score Room · Works index"
+    },
+    {
+      "id": "mozart-period",
+      "front": "Which period or school does Score Room give Mozart?",
+      "back": "Classical",
+      "why": "Born 1756; German & Austrian.",
+      "pool": "period",
+      "from": "Score Room · Works index"
+    },
+    {
+      "id": "mozart-born",
+      "front": "In what year was Mozart born?",
+      "back": "1756",
+      "from": "Score Room · Works index"
+    },
+    {
+      "id": "mozart-region",
+      "front": "Which region does Score Room file Mozart under?",
+      "back": "German & Austrian",
+      "pool": "region",
+      "from": "Score Room · Works index"
+    },
+    {
+      "id": "beethoven-period",
+      "front": "Which period or school does Score Room give Beethoven?",
+      "back": "Classical",
+      "why": "Born 1770; German & Austrian.",
+      "pool": "period",
+      "from": "Score Room · Works index"
+    },
+    {
+      "id": "beethoven-born",
+      "front": "In what year was Beethoven born?",
+      "back": "1770",
+      "from": "Score Room · Works index"
+    },
+    {
+      "id": "beethoven-region",
+      "front": "Which region does Score Room file Beethoven under?",
+      "back": "German & Austrian",
+      "pool": "region",
+      "from": "Score Room · Works index"
+    },
+    {
+      "id": "rossini-period",
+      "front": "Which period or school does Score Room give Rossini?",
+      "back": "Romantic",
+      "why": "Born 1792; Italian.",
+      "pool": "period",
+      "from": "Score Room · Works index"
+    },
+    {
+      "id": "rossini-born",
+      "front": "In what year was Rossini born?",
+      "back": "1792",
+      "from": "Score Room · Works index"
+    },
+    {
+      "id": "rossini-region",
+      "front": "Which region does Score Room file Rossini under?",
+      "back": "Italian",
+      "pool": "region",
+      "from": "Score Room · Works index"
+    },
+    {
+      "id": "berlioz-period",
+      "front": "Which period or school does Score Room give Berlioz?",
+      "back": "Romantic",
+      "why": "Born 1803; French.",
+      "pool": "period",
+      "from": "Score Room · Works index"
+    },
+    {
+      "id": "berlioz-born",
+      "front": "In what year was Berlioz born?",
+      "back": "1803",
+      "from": "Score Room · Works index"
+    },
+    {
+      "id": "berlioz-region",
+      "front": "Which region does Score Room file Berlioz under?",
+      "back": "French",
+      "pool": "region",
+      "from": "Score Room · Works index"
+    },
+    {
+      "id": "mendelssohn-period",
+      "front": "Which period or school does Score Room give Mendelssohn?",
+      "back": "Romantic",
+      "why": "Born 1809; German & Austrian.",
+      "pool": "period",
+      "from": "Score Room · Works index"
+    },
+    {
+      "id": "mendelssohn-born",
+      "front": "In what year was Mendelssohn born?",
+      "back": "1809",
+      "from": "Score Room · Works index"
+    },
+    {
+      "id": "mendelssohn-region",
+      "front": "Which region does Score Room file Mendelssohn under?",
+      "back": "German & Austrian",
+      "pool": "region",
+      "from": "Score Room · Works index"
+    },
+    {
+      "id": "chopin-period",
+      "front": "Which period or school does Score Room give Chopin?",
+      "back": "Romantic",
+      "why": "Born 1810; Central & Eastern European.",
+      "pool": "period",
+      "from": "Score Room · Works index"
+    },
+    {
+      "id": "chopin-born",
+      "front": "In what year was Chopin born?",
+      "back": "1810",
+      "from": "Score Room · Works index"
+    },
+    {
+      "id": "chopin-region",
+      "front": "Which region does Score Room file Chopin under?",
+      "back": "Central & Eastern European",
+      "pool": "region",
+      "from": "Score Room · Works index"
+    },
+    {
+      "id": "liszt-period",
+      "front": "Which period or school does Score Room give Liszt?",
+      "back": "Romantic",
+      "why": "Born 1811; Central & Eastern European.",
+      "pool": "period",
+      "from": "Score Room · Works index"
+    },
+    {
+      "id": "liszt-born",
+      "front": "In what year was Liszt born?",
+      "back": "1811",
+      "from": "Score Room · Works index"
+    },
+    {
+      "id": "liszt-region",
+      "front": "Which region does Score Room file Liszt under?",
+      "back": "Central & Eastern European",
+      "pool": "region",
+      "from": "Score Room · Works index"
+    },
+    {
+      "id": "wagner-period",
+      "front": "Which period or school does Score Room give Wagner?",
+      "back": "Romantic",
+      "why": "Born 1813; German & Austrian.",
+      "pool": "period",
+      "from": "Score Room · Works index"
+    },
+    {
+      "id": "wagner-born",
+      "front": "In what year was Wagner born?",
+      "back": "1813",
+      "from": "Score Room · Works index"
+    },
+    {
+      "id": "wagner-region",
+      "front": "Which region does Score Room file Wagner under?",
+      "back": "German & Austrian",
+      "pool": "region",
+      "from": "Score Room · Works index"
+    },
+    {
+      "id": "johann-strauss-ii-period",
+      "front": "Which period or school does Score Room give Johann Strauss II?",
+      "back": "Romantic",
+      "why": "Born 1825; German & Austrian.",
+      "pool": "period",
+      "from": "Score Room · Works index"
+    },
+    {
+      "id": "johann-strauss-ii-born",
+      "front": "In what year was Johann Strauss II born?",
+      "back": "1825",
+      "from": "Score Room · Works index"
+    },
+    {
+      "id": "johann-strauss-ii-region",
+      "front": "Which region does Score Room file Johann Strauss II under?",
+      "back": "German & Austrian",
+      "pool": "region",
+      "from": "Score Room · Works index"
+    },
+    {
+      "id": "brahms-period",
+      "front": "Which period or school does Score Room give Brahms?",
+      "back": "Romantic",
+      "why": "Born 1833; German & Austrian.",
+      "pool": "period",
+      "from": "Score Room · Works index"
+    },
+    {
+      "id": "brahms-born",
+      "front": "In what year was Brahms born?",
+      "back": "1833",
+      "from": "Score Room · Works index"
+    },
+    {
+      "id": "brahms-region",
+      "front": "Which region does Score Room file Brahms under?",
+      "back": "German & Austrian",
+      "pool": "region",
+      "from": "Score Room · Works index"
+    },
+    {
+      "id": "wieniawski-period",
+      "front": "Which period or school does Score Room give Wieniawski?",
+      "back": "Romantic",
+      "why": "Born 1835; Central & Eastern European.",
+      "pool": "period",
+      "from": "Score Room · Works index"
+    },
+    {
+      "id": "wieniawski-born",
+      "front": "In what year was Wieniawski born?",
+      "back": "1835",
+      "from": "Score Room · Works index"
+    },
+    {
+      "id": "wieniawski-region",
+      "front": "Which region does Score Room file Wieniawski under?",
+      "back": "Central & Eastern European",
+      "pool": "region",
+      "from": "Score Room · Works index"
+    },
+    {
+      "id": "saint-saens-period",
+      "front": "Which period or school does Score Room give Saint-Saëns?",
+      "back": "Romantic",
+      "why": "Born 1835; French.",
+      "pool": "period",
+      "from": "Score Room · Works index"
+    },
+    {
+      "id": "saint-saens-born",
+      "front": "In what year was Saint-Saëns born?",
+      "back": "1835",
+      "from": "Score Room · Works index"
+    },
+    {
+      "id": "saint-saens-region",
+      "front": "Which region does Score Room file Saint-Saëns under?",
+      "back": "French",
+      "pool": "region",
+      "from": "Score Room · Works index"
+    },
+    {
+      "id": "mussorgsky-period",
+      "front": "Which period or school does Score Room give Mussorgsky?",
+      "back": "Nationalist",
+      "why": "Born 1839; Russian & Soviet.",
+      "pool": "period",
+      "from": "Score Room · Works index"
+    },
+    {
+      "id": "mussorgsky-born",
+      "front": "In what year was Mussorgsky born?",
+      "back": "1839",
+      "from": "Score Room · Works index"
+    },
+    {
+      "id": "mussorgsky-region",
+      "front": "Which region does Score Room file Mussorgsky under?",
+      "back": "Russian & Soviet",
+      "pool": "region",
+      "from": "Score Room · Works index"
+    },
+    {
+      "id": "tchaikovsky-period",
+      "front": "Which period or school does Score Room give Tchaikovsky?",
+      "back": "Romantic",
+      "why": "Born 1840; Russian & Soviet.",
+      "pool": "period",
+      "from": "Score Room · Works index"
+    },
+    {
+      "id": "tchaikovsky-born",
+      "front": "In what year was Tchaikovsky born?",
+      "back": "1840",
+      "from": "Score Room · Works index"
+    },
+    {
+      "id": "tchaikovsky-region",
+      "front": "Which region does Score Room file Tchaikovsky under?",
+      "back": "Russian & Soviet",
+      "pool": "region",
+      "from": "Score Room · Works index"
+    },
+    {
+      "id": "dvorak-period",
+      "front": "Which period or school does Score Room give Dvořák?",
+      "back": "Nationalist",
+      "why": "Born 1841; Central & Eastern European.",
+      "pool": "period",
+      "from": "Score Room · Works index"
+    },
+    {
+      "id": "dvorak-born",
+      "front": "In what year was Dvořák born?",
+      "back": "1841",
+      "from": "Score Room · Works index"
+    },
+    {
+      "id": "dvorak-region",
+      "front": "Which region does Score Room file Dvořák under?",
+      "back": "Central & Eastern European",
+      "pool": "region",
+      "from": "Score Room · Works index"
+    },
+    {
+      "id": "rimsky-korsakov-period",
+      "front": "Which period or school does Score Room give Rimsky-Korsakov?",
+      "back": "Nationalist",
+      "why": "Born 1844; Russian & Soviet.",
+      "pool": "period",
+      "from": "Score Room · Works index"
+    },
+    {
+      "id": "rimsky-korsakov-born",
+      "front": "In what year was Rimsky-Korsakov born?",
+      "back": "1844",
+      "from": "Score Room · Works index"
+    },
+    {
+      "id": "rimsky-korsakov-region",
+      "front": "Which region does Score Room file Rimsky-Korsakov under?",
+      "back": "Russian & Soviet",
+      "pool": "region",
+      "from": "Score Room · Works index"
+    },
+    {
+      "id": "mahler-period",
+      "front": "Which period or school does Score Room give Mahler?",
+      "back": "Late Romantic",
+      "why": "Born 1860; German & Austrian.",
+      "pool": "period",
+      "from": "Score Room · Works index"
+    },
+    {
+      "id": "mahler-born",
+      "front": "In what year was Mahler born?",
+      "back": "1860",
+      "from": "Score Room · Works index"
+    },
+    {
+      "id": "mahler-region",
+      "front": "Which region does Score Room file Mahler under?",
+      "back": "German & Austrian",
+      "pool": "region",
+      "from": "Score Room · Works index"
+    },
+    {
+      "id": "debussy-period",
+      "front": "Which period or school does Score Room give Debussy?",
+      "back": "Impressionist",
+      "why": "Born 1862; French.",
+      "pool": "period",
+      "from": "Score Room · Works index"
+    },
+    {
+      "id": "debussy-born",
+      "front": "In what year was Debussy born?",
+      "back": "1862",
+      "from": "Score Room · Works index"
+    },
+    {
+      "id": "debussy-region",
+      "front": "Which region does Score Room file Debussy under?",
+      "back": "French",
+      "pool": "region",
+      "from": "Score Room · Works index"
+    },
+    {
+      "id": "richard-strauss-period",
+      "front": "Which period or school does Score Room give Richard Strauss?",
+      "back": "Late Romantic",
+      "why": "Born 1864; German & Austrian.",
+      "pool": "period",
+      "from": "Score Room · Works index"
+    },
+    {
+      "id": "richard-strauss-born",
+      "front": "In what year was Richard Strauss born?",
+      "back": "1864",
+      "from": "Score Room · Works index"
+    },
+    {
+      "id": "richard-strauss-region",
+      "front": "Which region does Score Room file Richard Strauss under?",
+      "back": "German & Austrian",
+      "pool": "region",
+      "from": "Score Room · Works index"
+    },
+    {
+      "id": "sibelius-period",
+      "front": "Which period or school does Score Room give Sibelius?",
+      "back": "Late Romantic",
+      "why": "Born 1865; Nordic.",
+      "pool": "period",
+      "from": "Score Room · Works index"
+    },
+    {
+      "id": "sibelius-born",
+      "front": "In what year was Sibelius born?",
+      "back": "1865",
+      "from": "Score Room · Works index"
+    },
+    {
+      "id": "sibelius-region",
+      "front": "Which region does Score Room file Sibelius under?",
+      "back": "Nordic",
+      "pool": "region",
+      "from": "Score Room · Works index"
+    },
+    {
+      "id": "vaughan-williams-period",
+      "front": "Which period or school does Score Room give Vaughan Williams?",
+      "back": "Modernist",
+      "why": "Born 1872; British.",
+      "pool": "period",
+      "from": "Score Room · Works index"
+    },
+    {
+      "id": "vaughan-williams-born",
+      "front": "In what year was Vaughan Williams born?",
+      "back": "1872",
+      "from": "Score Room · Works index"
+    },
+    {
+      "id": "vaughan-williams-region",
+      "front": "Which region does Score Room file Vaughan Williams under?",
+      "back": "British",
+      "pool": "region",
+      "from": "Score Room · Works index"
+    },
+    {
+      "id": "holst-period",
+      "front": "Which period or school does Score Room give Holst?",
+      "back": "Modernist",
+      "why": "Born 1874; British.",
+      "pool": "period",
+      "from": "Score Room · Works index"
+    },
+    {
+      "id": "holst-born",
+      "front": "In what year was Holst born?",
+      "back": "1874",
+      "from": "Score Room · Works index"
+    },
+    {
+      "id": "holst-region",
+      "front": "Which region does Score Room file Holst under?",
+      "back": "British",
+      "pool": "region",
+      "from": "Score Room · Works index"
+    },
+    {
+      "id": "ives-period",
+      "front": "Which period or school does Score Room give Ives?",
+      "back": "American",
+      "why": "Born 1874; Americas.",
+      "pool": "period",
+      "from": "Score Room · Works index"
+    },
+    {
+      "id": "ives-born",
+      "front": "In what year was Ives born?",
+      "back": "1874",
+      "from": "Score Room · Works index"
+    },
+    {
+      "id": "ives-region",
+      "front": "Which region does Score Room file Ives under?",
+      "back": "Americas",
+      "pool": "region",
+      "from": "Score Room · Works index"
+    },
+    {
+      "id": "ravel-period",
+      "front": "Which period or school does Score Room give Ravel?",
+      "back": "Impressionist",
+      "why": "Born 1875; French.",
+      "pool": "period",
+      "from": "Score Room · Works index"
+    },
+    {
+      "id": "ravel-born",
+      "front": "In what year was Ravel born?",
+      "back": "1875",
+      "from": "Score Room · Works index"
+    },
+    {
+      "id": "ravel-region",
+      "front": "Which region does Score Room file Ravel under?",
+      "back": "French",
+      "pool": "region",
+      "from": "Score Room · Works index"
+    },
+    {
+      "id": "falla-period",
+      "front": "Which period or school does Score Room give Falla?",
+      "back": "Nationalist",
+      "why": "Born 1876; Spanish.",
+      "pool": "period",
+      "from": "Score Room · Works index"
+    },
+    {
+      "id": "falla-born",
+      "front": "In what year was Falla born?",
+      "back": "1876",
+      "from": "Score Room · Works index"
+    },
+    {
+      "id": "falla-region",
+      "front": "Which region does Score Room file Falla under?",
+      "back": "Spanish",
+      "pool": "region",
+      "from": "Score Room · Works index"
+    },
+    {
+      "id": "respighi-period",
+      "front": "Which period or school does Score Room give Respighi?",
+      "back": "Late Romantic",
+      "why": "Born 1879; Italian.",
+      "pool": "period",
+      "from": "Score Room · Works index"
+    },
+    {
+      "id": "respighi-born",
+      "front": "In what year was Respighi born?",
+      "back": "1879",
+      "from": "Score Room · Works index"
+    },
+    {
+      "id": "respighi-region",
+      "front": "Which region does Score Room file Respighi under?",
+      "back": "Italian",
+      "pool": "region",
+      "from": "Score Room · Works index"
+    },
+    {
+      "id": "bloch-period",
+      "front": "Which period or school does Score Room give Bloch?",
+      "back": "Modernist",
+      "why": "Born 1880; Americas.",
+      "pool": "period",
+      "from": "Score Room · Works index"
+    },
+    {
+      "id": "bloch-born",
+      "front": "In what year was Bloch born?",
+      "back": "1880",
+      "from": "Score Room · Works index"
+    },
+    {
+      "id": "bloch-region",
+      "front": "Which region does Score Room file Bloch under?",
+      "back": "Americas",
+      "pool": "region",
+      "from": "Score Room · Works index"
+    },
+    {
+      "id": "bartok-period",
+      "front": "Which period or school does Score Room give Bartók?",
+      "back": "Modernist",
+      "why": "Born 1881; Central & Eastern European.",
+      "pool": "period",
+      "from": "Score Room · Works index"
+    },
+    {
+      "id": "bartok-born",
+      "front": "In what year was Bartók born?",
+      "back": "1881",
+      "from": "Score Room · Works index"
+    },
+    {
+      "id": "bartok-region",
+      "front": "Which region does Score Room file Bartók under?",
+      "back": "Central & Eastern European",
+      "pool": "region",
+      "from": "Score Room · Works index"
+    },
+    {
+      "id": "kodaly-period",
+      "front": "Which period or school does Score Room give Kodály?",
+      "back": "Nationalist",
+      "why": "Born 1882; Central & Eastern European.",
+      "pool": "period",
+      "from": "Score Room · Works index"
+    },
+    {
+      "id": "kodaly-born",
+      "front": "In what year was Kodály born?",
+      "back": "1882",
+      "from": "Score Room · Works index"
+    },
+    {
+      "id": "kodaly-region",
+      "front": "Which region does Score Room file Kodály under?",
+      "back": "Central & Eastern European",
+      "pool": "region",
+      "from": "Score Room · Works index"
+    },
+    {
+      "id": "stravinsky-period",
+      "front": "Which period or school does Score Room give Stravinsky?",
+      "back": "Modernist",
+      "why": "Born 1882; Russian & Soviet.",
+      "pool": "period",
+      "from": "Score Room · Works index"
+    },
+    {
+      "id": "stravinsky-born",
+      "front": "In what year was Stravinsky born?",
+      "back": "1882",
+      "from": "Score Room · Works index"
+    },
+    {
+      "id": "stravinsky-region",
+      "front": "Which region does Score Room file Stravinsky under?",
+      "back": "Russian & Soviet",
+      "pool": "region",
+      "from": "Score Room · Works index"
+    },
+    {
+      "id": "prokofiev-period",
+      "front": "Which period or school does Score Room give Prokofiev?",
+      "back": "Modernist",
+      "why": "Born 1891; Russian & Soviet.",
+      "pool": "period",
+      "from": "Score Room · Works index"
+    },
+    {
+      "id": "prokofiev-born",
+      "front": "In what year was Prokofiev born?",
+      "back": "1891",
+      "from": "Score Room · Works index"
+    },
+    {
+      "id": "prokofiev-region",
+      "front": "Which region does Score Room file Prokofiev under?",
+      "back": "Russian & Soviet",
+      "pool": "region",
+      "from": "Score Room · Works index"
+    },
+    {
+      "id": "hindemith-period",
+      "front": "Which period or school does Score Room give Hindemith?",
+      "back": "Modernist",
+      "why": "Born 1895; German & Austrian.",
+      "pool": "period",
+      "from": "Score Room · Works index"
+    },
+    {
+      "id": "hindemith-born",
+      "front": "In what year was Hindemith born?",
+      "back": "1895",
+      "from": "Score Room · Works index"
+    },
+    {
+      "id": "hindemith-region",
+      "front": "Which region does Score Room file Hindemith under?",
+      "back": "German & Austrian",
+      "pool": "region",
+      "from": "Score Room · Works index"
+    },
+    {
+      "id": "gershwin-period",
+      "front": "Which period or school does Score Room give Gershwin?",
+      "back": "American",
+      "why": "Born 1898; Americas.",
+      "pool": "period",
+      "from": "Score Room · Works index"
+    },
+    {
+      "id": "gershwin-born",
+      "front": "In what year was Gershwin born?",
+      "back": "1898",
+      "from": "Score Room · Works index"
+    },
+    {
+      "id": "gershwin-region",
+      "front": "Which region does Score Room file Gershwin under?",
+      "back": "Americas",
+      "pool": "region",
+      "from": "Score Room · Works index"
+    },
+    {
+      "id": "chavez-period",
+      "front": "Which period or school does Score Room give Chávez?",
+      "back": "Nationalist",
+      "why": "Born 1899; Americas.",
+      "pool": "period",
+      "from": "Score Room · Works index"
+    },
+    {
+      "id": "chavez-born",
+      "front": "In what year was Chávez born?",
+      "back": "1899",
+      "from": "Score Room · Works index"
+    },
+    {
+      "id": "chavez-region",
+      "front": "Which region does Score Room file Chávez under?",
+      "back": "Americas",
+      "pool": "region",
+      "from": "Score Room · Works index"
+    },
+    {
+      "id": "copland-period",
+      "front": "Which period or school does Score Room give Copland?",
+      "back": "American",
+      "why": "Born 1900; Americas.",
+      "pool": "period",
+      "from": "Score Room · Works index"
+    },
+    {
+      "id": "copland-born",
+      "front": "In what year was Copland born?",
+      "back": "1900",
+      "from": "Score Room · Works index"
+    },
+    {
+      "id": "copland-region",
+      "front": "Which region does Score Room file Copland under?",
+      "back": "Americas",
+      "pool": "region",
+      "from": "Score Room · Works index"
+    },
+    {
+      "id": "shostakovich-period",
+      "front": "Which period or school does Score Room give Shostakovich?",
+      "back": "Soviet",
+      "why": "Born 1906; Russian & Soviet.",
+      "pool": "period",
+      "from": "Score Room · Works index"
+    },
+    {
+      "id": "shostakovich-born",
+      "front": "In what year was Shostakovich born?",
+      "back": "1906",
+      "from": "Score Room · Works index"
+    },
+    {
+      "id": "shostakovich-region",
+      "front": "Which region does Score Room file Shostakovich under?",
+      "back": "Russian & Soviet",
+      "pool": "region",
+      "from": "Score Room · Works index"
+    },
+    {
+      "id": "britten-period",
+      "front": "Which period or school does Score Room give Britten?",
+      "back": "Modernist",
+      "why": "Born 1913; British.",
+      "pool": "period",
+      "from": "Score Room · Works index"
+    },
+    {
+      "id": "britten-born",
+      "front": "In what year was Britten born?",
+      "back": "1913",
+      "from": "Score Room · Works index"
+    },
+    {
+      "id": "britten-region",
+      "front": "Which region does Score Room file Britten under?",
+      "back": "British",
+      "pool": "region",
+      "from": "Score Room · Works index"
+    },
+    {
+      "id": "bernstein-period",
+      "front": "Which period or school does Score Room give Bernstein?",
+      "back": "American",
+      "why": "Born 1918; Americas.",
+      "pool": "period",
+      "from": "Score Room · Works index"
+    },
+    {
+      "id": "bernstein-born",
+      "front": "In what year was Bernstein born?",
+      "back": "1918",
+      "from": "Score Room · Works index"
+    },
+    {
+      "id": "bernstein-region",
+      "front": "Which region does Score Room file Bernstein under?",
+      "back": "Americas",
+      "pool": "region",
+      "from": "Score Room · Works index"
+    },
+    {
+      "id": "foss-period",
+      "front": "Which period or school does Score Room give Foss?",
+      "back": "American",
+      "why": "Born 1922; Americas.",
+      "pool": "period",
+      "from": "Score Room · Works index"
+    },
+    {
+      "id": "foss-born",
+      "front": "In what year was Foss born?",
+      "back": "1922",
+      "from": "Score Room · Works index"
+    },
+    {
+      "id": "foss-region",
+      "front": "Which region does Score Room file Foss under?",
+      "back": "Americas",
+      "pool": "region",
+      "from": "Score Room · Works index"
+    },
+    {
+      "id": "work-haydn-string-quartet-op-1-no-1",
+      "front": "Who composed <i>String Quartet Op. 1 No. 1</i>?",
+      "back": "Haydn",
+      "why": "Classical, born 1732.",
+      "pool": "composer",
+      "from": "Score Room · Haydn module"
+    },
+    {
+      "id": "work-haydn-symphony-6-le-matin",
+      "front": "Who composed <i>Symphony 6 'Le matin'</i>?",
+      "back": "Haydn",
+      "why": "Classical, born 1732.",
+      "pool": "composer",
+      "from": "Score Room · Haydn module"
+    },
+    {
+      "id": "work-haydn-symphony-7-le-midi",
+      "front": "Who composed <i>Symphony 7 'Le midi'</i>?",
+      "back": "Haydn",
+      "why": "Classical, born 1732.",
+      "pool": "composer",
+      "from": "Score Room · Haydn module"
+    },
+    {
+      "id": "work-haydn-symphony-22-philosopher",
+      "front": "Who composed <i>Symphony 22 'Philosopher'</i>?",
+      "back": "Haydn",
+      "why": "Classical, born 1732.",
+      "pool": "composer",
+      "from": "Score Room · Haydn module"
+    },
+    {
+      "id": "work-haydn-symphony-31-hornsignal",
+      "front": "Who composed <i>Symphony 31 'Hornsignal'</i>?",
+      "back": "Haydn",
+      "why": "Classical, born 1732.",
+      "pool": "composer",
+      "from": "Score Room · Haydn module"
+    },
+    {
+      "id": "work-haydn-symphony-44",
+      "front": "Who composed <i>Symphony 44</i>?",
+      "back": "Haydn",
+      "why": "Classical, born 1732.",
+      "pool": "composer",
+      "from": "Score Room · Haydn module"
+    },
+    {
+      "id": "work-haydn-symphony-45-farewell",
+      "front": "Who composed <i>Symphony 45 'Farewell'</i>?",
+      "back": "Haydn",
+      "why": "Classical, born 1732.",
+      "pool": "composer",
+      "from": "Score Room · Haydn module"
+    },
+    {
+      "id": "work-haydn-symphony-49",
+      "front": "Who composed <i>Symphony 49</i>?",
+      "back": "Haydn",
+      "why": "Classical, born 1732.",
+      "pool": "composer",
+      "from": "Score Room · Haydn module"
+    },
+    {
+      "id": "work-haydn-string-quartet-op-17-no-5",
+      "front": "Who composed <i>String Quartet Op. 17 No. 5</i>?",
+      "back": "Haydn",
+      "why": "Classical, born 1732.",
+      "pool": "composer",
+      "from": "Score Room · Haydn module"
+    },
+    {
+      "id": "work-haydn-string-quartet-op-20-no-2",
+      "front": "Who composed <i>String Quartet Op. 20 No. 2</i>?",
+      "back": "Haydn",
+      "why": "Classical, born 1732.",
+      "pool": "composer",
+      "from": "Score Room · Haydn module"
+    },
+    {
+      "id": "work-haydn-string-quartet-op-33-no-2-the-joke",
+      "front": "Who composed <i>String Quartet Op. 33 No. 2 'The Joke'</i>?",
+      "back": "Haydn",
+      "why": "Classical, born 1732.",
+      "pool": "composer",
+      "from": "Score Room · Haydn module"
+    },
+    {
+      "id": "work-haydn-symphony-88-in-g",
+      "front": "Who composed <i>Symphony 88 in G</i>?",
+      "back": "Haydn",
+      "why": "Classical, born 1732.",
+      "pool": "composer",
+      "from": "Score Room · Haydn module"
+    },
+    {
+      "id": "work-haydn-symphony-94-surprise",
+      "front": "Who composed <i>Symphony 94 'Surprise'</i>?",
+      "back": "Haydn",
+      "why": "Classical, born 1732.",
+      "pool": "composer",
+      "from": "Score Room · Haydn module"
+    },
+    {
+      "id": "work-haydn-symphony-101-the-clock",
+      "front": "Who composed <i>Symphony 101 'The Clock'</i>?",
+      "back": "Haydn",
+      "why": "Classical, born 1732.",
+      "pool": "composer",
+      "from": "Score Room · Haydn module"
+    },
+    {
+      "id": "work-haydn-symphony-103-drumroll",
+      "front": "Who composed <i>Symphony 103 'Drumroll'</i>?",
+      "back": "Haydn",
+      "why": "Classical, born 1732.",
+      "pool": "composer",
+      "from": "Score Room · Haydn module"
+    },
+    {
+      "id": "work-haydn-symphony-104-london",
+      "front": "Who composed <i>Symphony 104 'London'</i>?",
+      "back": "Haydn",
+      "why": "Classical, born 1732.",
+      "pool": "composer",
+      "from": "Score Room · Haydn module"
+    },
+    {
+      "id": "work-haydn-quartet-op-76-no-2-fifths",
+      "front": "Who composed <i>Quartet Op. 76 No. 2 'Fifths'</i>?",
+      "back": "Haydn",
+      "why": "Classical, born 1732.",
+      "pool": "composer",
+      "from": "Score Room · Haydn module"
+    },
+    {
+      "id": "work-haydn-quartet-op-76-no-3-emperor",
+      "front": "Who composed <i>Quartet Op. 76 No. 3 'Emperor'</i>?",
+      "back": "Haydn",
+      "why": "Classical, born 1732.",
+      "pool": "composer",
+      "from": "Score Room · Haydn module"
+    },
+    {
+      "id": "work-haydn-the-creation-the-representation-of-chaos",
+      "front": "Who composed <i>The Creation, 'The Representation of Chaos'</i>?",
+      "back": "Haydn",
+      "why": "Classical, born 1732.",
+      "pool": "composer",
+      "from": "Score Room · Haydn module"
+    },
+    {
+      "id": "work-beethoven-quartet-op-18-no-1",
+      "front": "Who composed <i>Quartet Op. 18 No. 1</i>?",
+      "back": "Beethoven",
+      "why": "Classical, born 1770.",
+      "pool": "composer",
+      "from": "Score Room · Beethoven module"
+    },
+    {
+      "id": "work-beethoven-piano-sonata-op-13-pathetique",
+      "front": "Who composed <i>Piano Sonata Op. 13 'Pathétique'</i>?",
+      "back": "Beethoven",
+      "why": "Classical, born 1770.",
+      "pool": "composer",
+      "from": "Score Room · Beethoven module"
+    },
+    {
+      "id": "work-beethoven-symphony-3-eroica",
+      "front": "Who composed <i>Symphony 3 'Eroica'</i>?",
+      "back": "Beethoven",
+      "why": "Classical, born 1770.",
+      "pool": "composer",
+      "from": "Score Room · Beethoven module"
+    },
+    {
+      "id": "work-beethoven-quartet-op-59-no-1-razumovsky",
+      "front": "Who composed <i>Quartet Op. 59 No. 1 'Razumovsky'</i>?",
+      "back": "Beethoven",
+      "why": "Classical, born 1770.",
+      "pool": "composer",
+      "from": "Score Room · Beethoven module"
+    },
+    {
+      "id": "work-beethoven-piano-sonata-op-57-appassionata",
+      "front": "Who composed <i>Piano Sonata Op. 57 'Appassionata'</i>?",
+      "back": "Beethoven",
+      "why": "Classical, born 1770.",
+      "pool": "composer",
+      "from": "Score Room · Beethoven module"
+    },
+    {
+      "id": "work-beethoven-piano-sonata-op-111",
+      "front": "Who composed <i>Piano Sonata Op. 111</i>?",
+      "back": "Beethoven",
+      "why": "Classical, born 1770.",
+      "pool": "composer",
+      "from": "Score Room · Beethoven module"
+    },
+    {
+      "id": "work-beethoven-piano-sonata-op-110",
+      "front": "Who composed <i>Piano Sonata Op. 110</i>?",
+      "back": "Beethoven",
+      "why": "Classical, born 1770.",
+      "pool": "composer",
+      "from": "Score Room · Beethoven module"
+    },
+    {
+      "id": "work-beethoven-quartet-op-131",
+      "front": "Who composed <i>Quartet Op. 131</i>?",
+      "back": "Beethoven",
+      "why": "Classical, born 1770.",
+      "pool": "composer",
+      "from": "Score Room · Beethoven module"
+    },
+    {
+      "id": "work-beethoven-quartet-op-132-heiliger-dankgesang",
+      "front": "Who composed <i>Quartet Op. 132, 'Heiliger Dankgesang'</i>?",
+      "back": "Beethoven",
+      "why": "Classical, born 1770.",
+      "pool": "composer",
+      "from": "Score Room · Beethoven module"
+    },
+    {
+      "id": "work-beethoven-piano-sonata-op-106-hammerklavier",
+      "front": "Who composed <i>Piano Sonata Op. 106 'Hammerklavier'</i>?",
+      "back": "Beethoven",
+      "why": "Classical, born 1770.",
+      "pool": "composer",
+      "from": "Score Room · Beethoven module"
+    },
+    {
+      "id": "work-beethoven-diabelli-variations-op-120",
+      "front": "Who composed <i>Diabelli Variations, Op. 120</i>?",
+      "back": "Beethoven",
+      "why": "Classical, born 1770.",
+      "pool": "composer",
+      "from": "Score Room · Beethoven module"
+    },
+    {
+      "id": "work-mahler-songs-of-a-wayfarer",
+      "front": "Who composed <i>Songs of a Wayfarer</i>?",
+      "back": "Mahler",
+      "why": "Late Romantic, born 1860.",
+      "pool": "composer",
+      "from": "Score Room · Mahler module"
+    },
+    {
+      "id": "work-mahler-symphony-2-resurrection",
+      "front": "Who composed <i>Symphony 2 'Resurrection'</i>?",
+      "back": "Mahler",
+      "why": "Late Romantic, born 1860.",
+      "pool": "composer",
+      "from": "Score Room · Mahler module"
+    },
+    {
+      "id": "work-mahler-das-lied-von-der-erde-der-abschied",
+      "front": "Who composed <i>Das Lied von der Erde, 'Der Abschied'</i>?",
+      "back": "Mahler",
+      "why": "Late Romantic, born 1860.",
+      "pool": "composer",
+      "from": "Score Room · Mahler module"
+    },
+    {
+      "id": "work-j-s-bach-fugue-in-g-minor-bwv-578-little",
+      "front": "Who composed <i>Fugue in G minor, BWV 578 'Little'</i>?",
+      "back": "J. S. Bach",
+      "why": "Baroque, born 1685.",
+      "pool": "composer",
+      "from": "Score Room · Bach module"
+    },
+    {
+      "id": "work-j-s-bach-orgelbuchlein-ich-ruf-zu-dir-bwv-639",
+      "front": "Who composed <i>Orgelbüchlein: 'Ich ruf zu dir', BWV 639</i>?",
+      "back": "J. S. Bach",
+      "why": "Baroque, born 1685.",
+      "pool": "composer",
+      "from": "Score Room · Bach module"
+    },
+    {
+      "id": "work-j-s-bach-passacaglia-and-fugue-in-c-minor-bwv-582",
+      "front": "Who composed <i>Passacaglia and Fugue in C minor, BWV 582</i>?",
+      "back": "J. S. Bach",
+      "why": "Baroque, born 1685.",
+      "pool": "composer",
+      "from": "Score Room · Bach module"
+    },
+    {
+      "id": "work-j-s-bach-two-part-inventions-no-1-and-no-8-bwv-772-and",
+      "front": "Who composed <i>Two-Part Inventions No. 1 and No. 8, BWV 772 and 779</i>?",
+      "back": "J. S. Bach",
+      "why": "Baroque, born 1685.",
+      "pool": "composer",
+      "from": "Score Room · Bach module"
+    },
+    {
+      "id": "work-j-s-bach-well-tempered-clavier-i",
+      "front": "Who composed <i>Well-Tempered Clavier I</i>?",
+      "back": "J. S. Bach",
+      "why": "Baroque, born 1685.",
+      "pool": "composer",
+      "from": "Score Room · Bach module"
+    },
+    {
+      "id": "work-j-s-bach-cello-suite-no-1",
+      "front": "Who composed <i>Cello Suite No. 1</i>?",
+      "back": "J. S. Bach",
+      "why": "Baroque, born 1685.",
+      "pool": "composer",
+      "from": "Score Room · Bach module"
+    },
+    {
+      "id": "work-j-s-bach-violin-partita-no-2",
+      "front": "Who composed <i>Violin Partita No. 2</i>?",
+      "back": "J. S. Bach",
+      "why": "Baroque, born 1685.",
+      "pool": "composer",
+      "from": "Score Room · Bach module"
+    },
+    {
+      "id": "work-j-s-bach-brandenburg-concerto-no-5",
+      "front": "Who composed <i>Brandenburg Concerto No. 5</i>?",
+      "back": "J. S. Bach",
+      "why": "Baroque, born 1685.",
+      "pool": "composer",
+      "from": "Score Room · Bach module"
+    },
+    {
+      "id": "work-j-s-bach-st-matthew-passion",
+      "front": "Who composed <i>St Matthew Passion</i>?",
+      "back": "J. S. Bach",
+      "why": "Baroque, born 1685.",
+      "pool": "composer",
+      "from": "Score Room · Bach module"
+    },
+    {
+      "id": "work-j-s-bach-cantata-140-zion-hort-die-wachter-singen",
+      "front": "Who composed <i>Cantata 140, 'Zion hört die Wächter singen'</i>?",
+      "back": "J. S. Bach",
+      "why": "Baroque, born 1685.",
+      "pool": "composer",
+      "from": "Score Room · Bach module"
+    },
+    {
+      "id": "work-j-s-bach-mass-in-b-minor",
+      "front": "Who composed <i>Mass in B minor</i>?",
+      "back": "J. S. Bach",
+      "why": "Baroque, born 1685.",
+      "pool": "composer",
+      "from": "Score Room · Bach module"
+    },
+    {
+      "id": "work-j-s-bach-goldberg-variations-bwv-988",
+      "front": "Who composed <i>Goldberg Variations, BWV 988</i>?",
+      "back": "J. S. Bach",
+      "why": "Baroque, born 1685.",
+      "pool": "composer",
+      "from": "Score Room · Bach module"
+    },
+    {
+      "id": "work-j-s-bach-art-of-fugue",
+      "front": "Who composed <i>Art of Fugue</i>?",
+      "back": "J. S. Bach",
+      "why": "Baroque, born 1685.",
+      "pool": "composer",
+      "from": "Score Room · Bach module"
+    },
+    {
+      "id": "work-mozart-symphony-no-29-in-a-k-201",
+      "front": "Who composed <i>Symphony No. 29 in A, K.201</i>?",
+      "back": "Mozart",
+      "why": "Classical, born 1756.",
+      "pool": "composer",
+      "from": "Score Room · Mozart module"
+    },
+    {
+      "id": "work-mozart-sinfonia-concertante-k-364",
+      "front": "Who composed <i>Sinfonia Concertante, K.364</i>?",
+      "back": "Mozart",
+      "why": "Classical, born 1756.",
+      "pool": "composer",
+      "from": "Score Room · Mozart module"
+    },
+    {
+      "id": "work-mozart-string-quartet-k-465-dissonance",
+      "front": "Who composed <i>String Quartet K.465 'Dissonance'</i>?",
+      "back": "Mozart",
+      "why": "Classical, born 1756.",
+      "pool": "composer",
+      "from": "Score Room · Mozart module"
+    },
+    {
+      "id": "work-mozart-piano-sonata-in-c-k-545",
+      "front": "Who composed <i>Piano Sonata in C, K.545</i>?",
+      "back": "Mozart",
+      "why": "Classical, born 1756.",
+      "pool": "composer",
+      "from": "Score Room · Mozart module"
+    },
+    {
+      "id": "work-mozart-piano-concerto-no-20-in-d-minor-k-466",
+      "front": "Who composed <i>Piano Concerto No. 20 in D minor, K.466</i>?",
+      "back": "Mozart",
+      "why": "Classical, born 1756.",
+      "pool": "composer",
+      "from": "Score Room · Mozart module"
+    },
+    {
+      "id": "work-mozart-piano-concerto-no-21-k-467",
+      "front": "Who composed <i>Piano Concerto No. 21, K.467</i>?",
+      "back": "Mozart",
+      "why": "Classical, born 1756.",
+      "pool": "composer",
+      "from": "Score Room · Mozart module"
+    },
+    {
+      "id": "work-mozart-the-marriage-of-figaro",
+      "front": "Who composed <i>The Marriage of Figaro</i>?",
+      "back": "Mozart",
+      "why": "Classical, born 1756.",
+      "pool": "composer",
+      "from": "Score Room · Mozart module"
+    },
+    {
+      "id": "work-mozart-don-giovanni-la-ci-darem-la-mano",
+      "front": "Who composed <i>Don Giovanni, 'Là ci darem la mano'</i>?",
+      "back": "Mozart",
+      "why": "Classical, born 1756.",
+      "pool": "composer",
+      "from": "Score Room · Mozart module"
+    },
+    {
+      "id": "work-mozart-the-magic-flute-ach-ich-fuhl-s",
+      "front": "Who composed <i>The Magic Flute, 'Ach, ich fühl's'</i>?",
+      "back": "Mozart",
+      "why": "Classical, born 1756.",
+      "pool": "composer",
+      "from": "Score Room · Mozart module"
+    },
+    {
+      "id": "work-mozart-symphony-no-40-in-g-minor-k-550",
+      "front": "Who composed <i>Symphony No. 40 in G minor, K.550</i>?",
+      "back": "Mozart",
+      "why": "Classical, born 1756.",
+      "pool": "composer",
+      "from": "Score Room · Mozart module"
+    },
+    {
+      "id": "work-mozart-symphony-no-41-jupiter",
+      "front": "Who composed <i>Symphony No. 41 'Jupiter'</i>?",
+      "back": "Mozart",
+      "why": "Classical, born 1756.",
+      "pool": "composer",
+      "from": "Score Room · Mozart module"
+    },
+    {
+      "id": "work-mozart-requiem-k-626",
+      "front": "Who composed <i>Requiem, K.626</i>?",
+      "back": "Mozart",
+      "why": "Classical, born 1756.",
+      "pool": "composer",
+      "from": "Score Room · Mozart module"
+    },
+    {
+      "id": "work-brahms-piano-sonata-no-3-in-f-minor-op-5",
+      "front": "Who composed <i>Piano Sonata No. 3 in F minor, Op. 5</i>?",
+      "back": "Brahms",
+      "why": "Romantic, born 1833.",
+      "pool": "composer",
+      "from": "Score Room · Brahms module"
+    },
+    {
+      "id": "work-brahms-piano-concerto-no-1-in-d-minor-op-15",
+      "front": "Who composed <i>Piano Concerto No. 1 in D minor, Op. 15</i>?",
+      "back": "Brahms",
+      "why": "Romantic, born 1833.",
+      "pool": "composer",
+      "from": "Score Room · Brahms module"
+    },
+    {
+      "id": "work-brahms-variations-and-fugue-on-a-theme-by-handel-op-24",
+      "front": "Who composed <i>Variations and Fugue on a Theme by Handel, Op. 24</i>?",
+      "back": "Brahms",
+      "why": "Romantic, born 1833.",
+      "pool": "composer",
+      "from": "Score Room · Brahms module"
+    },
+    {
+      "id": "work-brahms-a-german-requiem-op-45-denn-alles-fleisch",
+      "front": "Who composed <i>A German Requiem, Op. 45, 'Denn alles Fleisch'</i>?",
+      "back": "Brahms",
+      "why": "Romantic, born 1833.",
+      "pool": "composer",
+      "from": "Score Room · Brahms module"
+    },
+    {
+      "id": "work-brahms-symphony-no-1-in-c-minor-op-68",
+      "front": "Who composed <i>Symphony No. 1 in C minor, Op. 68</i>?",
+      "back": "Brahms",
+      "why": "Romantic, born 1833.",
+      "pool": "composer",
+      "from": "Score Room · Brahms module"
+    },
+    {
+      "id": "work-brahms-symphony-no-2-in-d-op-73",
+      "front": "Who composed <i>Symphony No. 2 in D, Op. 73</i>?",
+      "back": "Brahms",
+      "why": "Romantic, born 1833.",
+      "pool": "composer",
+      "from": "Score Room · Brahms module"
+    },
+    {
+      "id": "work-brahms-symphony-no-3-in-f-op-90",
+      "front": "Who composed <i>Symphony No. 3 in F, Op. 90</i>?",
+      "back": "Brahms",
+      "why": "Romantic, born 1833.",
+      "pool": "composer",
+      "from": "Score Room · Brahms module"
+    },
+    {
+      "id": "work-brahms-symphony-no-4-in-e-minor-op-98",
+      "front": "Who composed <i>Symphony No. 4 in E minor, Op. 98</i>?",
+      "back": "Brahms",
+      "why": "Romantic, born 1833.",
+      "pool": "composer",
+      "from": "Score Room · Brahms module"
+    },
+    {
+      "id": "work-brahms-clarinet-quintet-in-b-minor-op-115",
+      "front": "Who composed <i>Clarinet Quintet in B minor, Op. 115</i>?",
+      "back": "Brahms",
+      "why": "Romantic, born 1833.",
+      "pool": "composer",
+      "from": "Score Room · Brahms module"
+    },
+    {
+      "id": "work-brahms-intermezzo-in-a-op-118-no-2",
+      "front": "Who composed <i>Intermezzo in A, Op. 118 No. 2</i>?",
+      "back": "Brahms",
+      "why": "Romantic, born 1833.",
+      "pool": "composer",
+      "from": "Score Room · Brahms module"
+    },
+    {
+      "id": "work-brahms-four-serious-songs-op-121",
+      "front": "Who composed <i>Four Serious Songs, Op. 121</i>?",
+      "back": "Brahms",
+      "why": "Romantic, born 1833.",
+      "pool": "composer",
+      "from": "Score Room · Brahms module"
+    },
+    {
+      "id": "work-debussy-suite-bergamasque-clair-de-lune",
+      "front": "Who composed <i>Suite bergamasque, 'Clair de lune'</i>?",
+      "back": "Debussy",
+      "why": "Impressionist, born 1862.",
+      "pool": "composer",
+      "from": "Score Room · Debussy module"
+    },
+    {
+      "id": "work-debussy-string-quartet-in-g-minor-op-10",
+      "front": "Who composed <i>String Quartet in G minor, Op. 10</i>?",
+      "back": "Debussy",
+      "why": "Impressionist, born 1862.",
+      "pool": "composer",
+      "from": "Score Room · Debussy module"
+    },
+    {
+      "id": "work-debussy-prelude-a-l-apres-midi-d-un-faune",
+      "front": "Who composed <i>Prélude à l'après-midi d'un faune</i>?",
+      "back": "Debussy",
+      "why": "Impressionist, born 1862.",
+      "pool": "composer",
+      "from": "Score Room · Debussy module"
+    },
+    {
+      "id": "work-debussy-nocturnes-nuages",
+      "front": "Who composed <i>Nocturnes, 'Nuages'</i>?",
+      "back": "Debussy",
+      "why": "Impressionist, born 1862.",
+      "pool": "composer",
+      "from": "Score Room · Debussy module"
+    },
+    {
+      "id": "work-debussy-pelleas-et-melisande",
+      "front": "Who composed <i>Pelléas et Mélisande</i>?",
+      "back": "Debussy",
+      "why": "Impressionist, born 1862.",
+      "pool": "composer",
+      "from": "Score Room · Debussy module"
+    },
+    {
+      "id": "work-debussy-la-mer",
+      "front": "Who composed <i>La Mer</i>?",
+      "back": "Debussy",
+      "why": "Impressionist, born 1862.",
+      "pool": "composer",
+      "from": "Score Room · Debussy module"
+    },
+    {
+      "id": "work-debussy-estampes-pagodes",
+      "front": "Who composed <i>Estampes, 'Pagodes'</i>?",
+      "back": "Debussy",
+      "why": "Impressionist, born 1862.",
+      "pool": "composer",
+      "from": "Score Room · Debussy module"
+    },
+    {
+      "id": "work-debussy-preludes-book-1-voiles",
+      "front": "Who composed <i>Préludes Book 1, 'Voiles'</i>?",
+      "back": "Debussy",
+      "why": "Impressionist, born 1862.",
+      "pool": "composer",
+      "from": "Score Room · Debussy module"
+    },
+    {
+      "id": "work-debussy-preludes-book-1-la-cathedrale-engloutie",
+      "front": "Who composed <i>Préludes Book 1, 'La cathédrale engloutie'</i>?",
+      "back": "Debussy",
+      "why": "Impressionist, born 1862.",
+      "pool": "composer",
+      "from": "Score Room · Debussy module"
+    },
+    {
+      "id": "work-sibelius-en-saga",
+      "front": "Who composed <i>En saga</i>?",
+      "back": "Sibelius",
+      "why": "Late Romantic, born 1865.",
+      "pool": "composer",
+      "from": "Score Room · Sibelius module"
+    },
+    {
+      "id": "work-sibelius-finlandia",
+      "front": "Who composed <i>Finlandia</i>?",
+      "back": "Sibelius",
+      "why": "Late Romantic, born 1865.",
+      "pool": "composer",
+      "from": "Score Room · Sibelius module"
+    },
+    {
+      "id": "work-sibelius-symphony-no-1-in-e-minor",
+      "front": "Who composed <i>Symphony No. 1 in E minor</i>?",
+      "back": "Sibelius",
+      "why": "Late Romantic, born 1865.",
+      "pool": "composer",
+      "from": "Score Room · Sibelius module"
+    },
+    {
+      "id": "work-sibelius-violin-concerto-in-d-minor",
+      "front": "Who composed <i>Violin Concerto in D minor</i>?",
+      "back": "Sibelius",
+      "why": "Late Romantic, born 1865.",
+      "pool": "composer",
+      "from": "Score Room · Sibelius module"
+    },
+    {
+      "id": "work-sibelius-symphony-no-3-in-c",
+      "front": "Who composed <i>Symphony No. 3 in C</i>?",
+      "back": "Sibelius",
+      "why": "Late Romantic, born 1865.",
+      "pool": "composer",
+      "from": "Score Room · Sibelius module"
+    },
+    {
+      "id": "work-sibelius-symphony-no-4-in-a-minor",
+      "front": "Who composed <i>Symphony No. 4 in A minor</i>?",
+      "back": "Sibelius",
+      "why": "Late Romantic, born 1865.",
+      "pool": "composer",
+      "from": "Score Room · Sibelius module"
+    },
+    {
+      "id": "work-sibelius-symphony-no-5-in-e-flat",
+      "front": "Who composed <i>Symphony No. 5 in E-flat</i>?",
+      "back": "Sibelius",
+      "why": "Late Romantic, born 1865.",
+      "pool": "composer",
+      "from": "Score Room · Sibelius module"
+    },
+    {
+      "id": "work-sibelius-symphony-no-7-in-c",
+      "front": "Who composed <i>Symphony No. 7 in C</i>?",
+      "back": "Sibelius",
+      "why": "Late Romantic, born 1865.",
+      "pool": "composer",
+      "from": "Score Room · Sibelius module"
+    },
+    {
+      "id": "work-sibelius-tapiola",
+      "front": "Who composed <i>Tapiola</i>?",
+      "back": "Sibelius",
+      "why": "Late Romantic, born 1865.",
+      "pool": "composer",
+      "from": "Score Room · Sibelius module"
+    },
+    {
+      "id": "work-ravel-pavane-pour-une-infante-defunte",
+      "front": "Who composed <i>Pavane pour une infante défunte</i>?",
+      "back": "Ravel",
+      "why": "Impressionist, born 1875.",
+      "pool": "composer",
+      "from": "Score Room · Ravel module"
+    },
+    {
+      "id": "work-ravel-jeux-d-eau",
+      "front": "Who composed <i>Jeux d'eau</i>?",
+      "back": "Ravel",
+      "why": "Impressionist, born 1875.",
+      "pool": "composer",
+      "from": "Score Room · Ravel module"
+    },
+    {
+      "id": "work-ravel-sonatine",
+      "front": "Who composed <i>Sonatine</i>?",
+      "back": "Ravel",
+      "why": "Impressionist, born 1875.",
+      "pool": "composer",
+      "from": "Score Room · Ravel module"
+    },
+    {
+      "id": "work-ravel-string-quartet-in-f",
+      "front": "Who composed <i>String Quartet in F</i>?",
+      "back": "Ravel",
+      "why": "Impressionist, born 1875.",
+      "pool": "composer",
+      "from": "Score Room · Ravel module"
+    },
+    {
+      "id": "work-ravel-rapsodie-espagnole",
+      "front": "Who composed <i>Rapsodie espagnole</i>?",
+      "back": "Ravel",
+      "why": "Impressionist, born 1875.",
+      "pool": "composer",
+      "from": "Score Room · Ravel module"
+    },
+    {
+      "id": "work-ravel-ma-mere-l-oye-le-jardin-feerique",
+      "front": "Who composed <i>Ma mère l'Oye, 'Le jardin féerique'</i>?",
+      "back": "Ravel",
+      "why": "Impressionist, born 1875.",
+      "pool": "composer",
+      "from": "Score Room · Ravel module"
+    },
+    {
+      "id": "work-ravel-daphnis-et-chloe-lever-du-jour",
+      "front": "Who composed <i>Daphnis et Chloé, 'Lever du jour'</i>?",
+      "back": "Ravel",
+      "why": "Impressionist, born 1875.",
+      "pool": "composer",
+      "from": "Score Room · Ravel module"
+    },
+    {
+      "id": "work-ravel-le-tombeau-de-couperin",
+      "front": "Who composed <i>Le Tombeau de Couperin</i>?",
+      "back": "Ravel",
+      "why": "Impressionist, born 1875.",
+      "pool": "composer",
+      "from": "Score Room · Ravel module"
+    },
+    {
+      "id": "work-ravel-la-valse",
+      "front": "Who composed <i>La Valse</i>?",
+      "back": "Ravel",
+      "why": "Impressionist, born 1875.",
+      "pool": "composer",
+      "from": "Score Room · Ravel module"
+    },
+    {
+      "id": "work-ravel-bolero",
+      "front": "Who composed <i>Boléro</i>?",
+      "back": "Ravel",
+      "why": "Impressionist, born 1875.",
+      "pool": "composer",
+      "from": "Score Room · Ravel module"
+    },
+    {
+      "id": "work-ravel-piano-concerto-in-g",
+      "front": "Who composed <i>Piano Concerto in G</i>?",
+      "back": "Ravel",
+      "why": "Impressionist, born 1875.",
+      "pool": "composer",
+      "from": "Score Room · Ravel module"
+    },
+    {
+      "id": "work-shostakovich-symphony-no-1-in-f-minor",
+      "front": "Who composed <i>Symphony No. 1 in F minor</i>?",
+      "back": "Shostakovich",
+      "why": "Soviet, born 1906.",
+      "pool": "composer",
+      "from": "Score Room · Shostakovich module"
+    },
+    {
+      "id": "work-shostakovich-lady-macbeth-of-mtsensk",
+      "front": "Who composed <i>Lady Macbeth of Mtsensk</i>?",
+      "back": "Shostakovich",
+      "why": "Soviet, born 1906.",
+      "pool": "composer",
+      "from": "Score Room · Shostakovich module"
+    },
+    {
+      "id": "work-shostakovich-symphony-no-5-in-d-minor",
+      "front": "Who composed <i>Symphony No. 5 in D minor</i>?",
+      "back": "Shostakovich",
+      "why": "Soviet, born 1906.",
+      "pool": "composer",
+      "from": "Score Room · Shostakovich module"
+    },
+    {
+      "id": "work-shostakovich-symphony-no-7-leningrad",
+      "front": "Who composed <i>Symphony No. 7 'Leningrad'</i>?",
+      "back": "Shostakovich",
+      "why": "Soviet, born 1906.",
+      "pool": "composer",
+      "from": "Score Room · Shostakovich module"
+    },
+    {
+      "id": "work-shostakovich-24-preludes-and-fugues-op-87",
+      "front": "Who composed <i>24 Preludes and Fugues, Op. 87</i>?",
+      "back": "Shostakovich",
+      "why": "Soviet, born 1906.",
+      "pool": "composer",
+      "from": "Score Room · Shostakovich module"
+    },
+    {
+      "id": "work-shostakovich-string-quartet-no-8-in-c-minor",
+      "front": "Who composed <i>String Quartet No. 8 in C minor</i>?",
+      "back": "Shostakovich",
+      "why": "Soviet, born 1906.",
+      "pool": "composer",
+      "from": "Score Room · Shostakovich module"
+    },
+    {
+      "id": "work-shostakovich-symphony-no-10-in-e-minor",
+      "front": "Who composed <i>Symphony No. 10 in E minor</i>?",
+      "back": "Shostakovich",
+      "why": "Soviet, born 1906.",
+      "pool": "composer",
+      "from": "Score Room · Shostakovich module"
+    },
+    {
+      "id": "work-shostakovich-symphony-no-15-in-a",
+      "front": "Who composed <i>Symphony No. 15 in A</i>?",
+      "back": "Shostakovich",
+      "why": "Soviet, born 1906.",
+      "pool": "composer",
+      "from": "Score Room · Shostakovich module"
+    },
+    {
+      "id": "work-j-s-bach-brandenburg-concerto-no-4",
+      "front": "Who composed <i>Brandenburg Concerto No. 4</i>?",
+      "back": "J. S. Bach",
+      "why": "Baroque, born 1685.",
+      "pool": "composer",
+      "from": "Score Room · Works index (cited by Bernstein)"
+    },
+    {
+      "id": "work-j-s-bach-violin-partita-no-3-in-e",
+      "front": "Who composed <i>Violin Partita No. 3 in E</i>?",
+      "back": "J. S. Bach",
+      "why": "Baroque, born 1685.",
+      "pool": "composer",
+      "from": "Score Room · Works index (cited by Bernstein)"
+    },
+    {
+      "id": "work-handel-water-music",
+      "front": "Who composed <i>Water Music</i>?",
+      "back": "Handel",
+      "why": "Baroque, born 1685.",
+      "pool": "composer",
+      "from": "Score Room · Works index (cited by Bernstein)"
+    },
+    {
+      "id": "work-handel-harp-concerto",
+      "front": "Who composed <i>Harp Concerto</i>?",
+      "back": "Handel",
+      "why": "Baroque, born 1685.",
+      "pool": "composer",
+      "from": "Score Room · Works index (cited by Bernstein)"
+    },
+    {
+      "id": "work-haydn-symphony-no-102",
+      "front": "Who composed <i>Symphony No. 102</i>?",
+      "back": "Haydn",
+      "why": "Classical, born 1732.",
+      "pool": "composer",
+      "from": "Score Room · Works index (cited by Bernstein)"
+    },
+    {
+      "id": "work-mozart-symphony-no-39",
+      "front": "Who composed <i>Symphony No. 39</i>?",
+      "back": "Mozart",
+      "why": "Classical, born 1756.",
+      "pool": "composer",
+      "from": "Score Room · Works index (cited by Bernstein)"
+    },
+    {
+      "id": "work-mozart-piano-concerto-no-23-k-488",
+      "front": "Who composed <i>Piano Concerto No. 23, K.488</i>?",
+      "back": "Mozart",
+      "why": "Classical, born 1756.",
+      "pool": "composer",
+      "from": "Score Room · Works index (cited by Bernstein)"
+    },
+    {
+      "id": "work-mozart-a-musical-joke",
+      "front": "Who composed <i>A Musical Joke</i>?",
+      "back": "Mozart",
+      "why": "Classical, born 1756.",
+      "pool": "composer",
+      "from": "Score Room · Works index (cited by Bernstein)"
+    },
+    {
+      "id": "work-beethoven-symphony-no-6-pastoral",
+      "front": "Who composed <i>Symphony No. 6 'Pastoral'</i>?",
+      "back": "Beethoven",
+      "why": "Classical, born 1770.",
+      "pool": "composer",
+      "from": "Score Room · Works index (cited by Bernstein)"
+    },
+    {
+      "id": "work-beethoven-fidelio",
+      "front": "Who composed <i>Fidelio</i>?",
+      "back": "Beethoven",
+      "why": "Classical, born 1770.",
+      "pool": "composer",
+      "from": "Score Room · Works index (cited by Bernstein)"
+    },
+    {
+      "id": "work-beethoven-leonore-overture-no-3",
+      "front": "Who composed <i>Leonore Overture No. 3</i>?",
+      "back": "Beethoven",
+      "why": "Classical, born 1770.",
+      "pool": "composer",
+      "from": "Score Room · Works index (cited by Bernstein)"
+    },
+    {
+      "id": "work-beethoven-egmont-overture",
+      "front": "Who composed <i>Egmont Overture</i>?",
+      "back": "Beethoven",
+      "why": "Classical, born 1770.",
+      "pool": "composer",
+      "from": "Score Room · Works index (cited by Bernstein)"
+    },
+    {
+      "id": "work-rossini-william-tell-overture",
+      "front": "Who composed <i>William Tell Overture</i>?",
+      "back": "Rossini",
+      "why": "Romantic, born 1792.",
+      "pool": "composer",
+      "from": "Score Room · Works index (cited by Bernstein)"
+    },
+    {
+      "id": "work-rossini-semiramide-overture",
+      "front": "Who composed <i>Semiramide Overture</i>?",
+      "back": "Rossini",
+      "why": "Romantic, born 1792.",
+      "pool": "composer",
+      "from": "Score Room · Works index (cited by Bernstein)"
+    },
+    {
+      "id": "work-berlioz-symphonie-fantastique",
+      "front": "Who composed <i>Symphonie fantastique</i>?",
+      "back": "Berlioz",
+      "why": "Romantic, born 1803.",
+      "pool": "composer",
+      "from": "Score Room · Works index (cited by Bernstein)"
+    },
+    {
+      "id": "work-berlioz-roman-carnival-overture",
+      "front": "Who composed <i>Roman Carnival Overture</i>?",
+      "back": "Berlioz",
+      "why": "Romantic, born 1803.",
+      "pool": "composer",
+      "from": "Score Room · Works index (cited by Bernstein)"
+    },
+    {
+      "id": "work-berlioz-romeo-et-juliette",
+      "front": "Who composed <i>Roméo et Juliette</i>?",
+      "back": "Berlioz",
+      "why": "Romantic, born 1803.",
+      "pool": "composer",
+      "from": "Score Room · Works index (cited by Bernstein)"
+    },
+    {
+      "id": "work-mendelssohn-violin-concerto-in-e-minor",
+      "front": "Who composed <i>Violin Concerto in E minor</i>?",
+      "back": "Mendelssohn",
+      "why": "Romantic, born 1809.",
+      "pool": "composer",
+      "from": "Score Room · Works index (cited by Bernstein)"
+    },
+    {
+      "id": "work-liszt-a-faust-symphony",
+      "front": "Who composed <i>A Faust Symphony</i>?",
+      "back": "Liszt",
+      "why": "Romantic, born 1811.",
+      "pool": "composer",
+      "from": "Score Room · Works index (cited by Bernstein)"
+    },
+    {
+      "id": "work-wagner-tristan-und-isolde",
+      "front": "Who composed <i>Tristan und Isolde</i>?",
+      "back": "Wagner",
+      "why": "Romantic, born 1813.",
+      "pool": "composer",
+      "from": "Score Room · Works index (cited by Bernstein)"
+    },
+    {
+      "id": "work-wagner-lohengrin",
+      "front": "Who composed <i>Lohengrin</i>?",
+      "back": "Wagner",
+      "why": "Romantic, born 1813.",
+      "pool": "composer",
+      "from": "Score Room · Works index (cited by Bernstein)"
+    },
+    {
+      "id": "work-johann-strauss-ii-the-blue-danube",
+      "front": "Who composed <i>The Blue Danube</i>?",
+      "back": "Johann Strauss II",
+      "why": "Romantic, born 1825.",
+      "pool": "composer",
+      "from": "Score Room · Works index (cited by Bernstein)"
+    },
+    {
+      "id": "work-johann-strauss-ii-wiener-blut",
+      "front": "Who composed <i>Wiener Blut</i>?",
+      "back": "Johann Strauss II",
+      "why": "Romantic, born 1825.",
+      "pool": "composer",
+      "from": "Score Room · Works index (cited by Bernstein)"
+    },
+    {
+      "id": "work-brahms-academic-festival-overture",
+      "front": "Who composed <i>Academic Festival Overture</i>?",
+      "back": "Brahms",
+      "why": "Romantic, born 1833.",
+      "pool": "composer",
+      "from": "Score Room · Works index (cited by Bernstein)"
+    },
+    {
+      "id": "work-saint-saens-carnival-of-the-animals",
+      "front": "Who composed <i>Carnival of the Animals</i>?",
+      "back": "Saint-Saëns",
+      "why": "Romantic, born 1835.",
+      "pool": "composer",
+      "from": "Score Room · Works index (cited by Bernstein)"
+    },
+    {
+      "id": "work-mussorgsky-pictures-at-an-exhibition",
+      "front": "Who composed <i>Pictures at an Exhibition</i>?",
+      "back": "Mussorgsky",
+      "why": "Nationalist, born 1839.",
+      "pool": "composer",
+      "from": "Score Room · Works index (cited by Bernstein)"
+    },
+    {
+      "id": "work-tchaikovsky-romeo-and-juliet",
+      "front": "Who composed <i>Romeo and Juliet</i>?",
+      "back": "Tchaikovsky",
+      "why": "Romantic, born 1840.",
+      "pool": "composer",
+      "from": "Score Room · Works index (cited by Bernstein)"
+    },
+    {
+      "id": "work-tchaikovsky-1812-overture",
+      "front": "Who composed <i>1812 Overture</i>?",
+      "back": "Tchaikovsky",
+      "why": "Romantic, born 1840.",
+      "pool": "composer",
+      "from": "Score Room · Works index (cited by Bernstein)"
+    },
+    {
+      "id": "work-tchaikovsky-variations-on-a-rococo-theme",
+      "front": "Who composed <i>Variations on a Rococo Theme</i>?",
+      "back": "Tchaikovsky",
+      "why": "Romantic, born 1840.",
+      "pool": "composer",
+      "from": "Score Room · Works index (cited by Bernstein)"
+    },
+    {
+      "id": "work-tchaikovsky-swan-lake",
+      "front": "Who composed <i>Swan Lake</i>?",
+      "back": "Tchaikovsky",
+      "why": "Romantic, born 1840.",
+      "pool": "composer",
+      "from": "Score Room · Works index (cited by Bernstein)"
+    },
+    {
+      "id": "work-dvorak-symphony-no-9-from-the-new-world",
+      "front": "Who composed <i>Symphony No. 9 'From the New World'</i>?",
+      "back": "Dvořák",
+      "why": "Nationalist, born 1841.",
+      "pool": "composer",
+      "from": "Score Room · Works index (cited by Bernstein)"
+    },
+    {
+      "id": "work-rimsky-korsakov-scheherazade",
+      "front": "Who composed <i>Scheherazade</i>?",
+      "back": "Rimsky-Korsakov",
+      "why": "Nationalist, born 1844.",
+      "pool": "composer",
+      "from": "Score Room · Works index (cited by Bernstein)"
+    },
+    {
+      "id": "work-debussy-images-iberia",
+      "front": "Who composed <i>Images, 'Ibéria'</i>?",
+      "back": "Debussy",
+      "why": "Impressionist, born 1862.",
+      "pool": "composer",
+      "from": "Score Room · Works index (cited by Bernstein)"
+    },
+    {
+      "id": "work-richard-strauss-don-quixote",
+      "front": "Who composed <i>Don Quixote</i>?",
+      "back": "Richard Strauss",
+      "why": "Late Romantic, born 1864.",
+      "pool": "composer",
+      "from": "Score Room · Works index (cited by Bernstein)"
+    },
+    {
+      "id": "work-richard-strauss-also-sprach-zarathustra",
+      "front": "Who composed <i>Also sprach Zarathustra</i>?",
+      "back": "Richard Strauss",
+      "why": "Late Romantic, born 1864.",
+      "pool": "composer",
+      "from": "Score Room · Works index (cited by Bernstein)"
+    },
+    {
+      "id": "work-richard-strauss-der-rosenkavalier",
+      "front": "Who composed <i>Der Rosenkavalier</i>?",
+      "back": "Richard Strauss",
+      "why": "Late Romantic, born 1864.",
+      "pool": "composer",
+      "from": "Score Room · Works index (cited by Bernstein)"
+    },
+    {
+      "id": "work-holst-the-planets",
+      "front": "Who composed <i>The Planets</i>?",
+      "back": "Holst",
+      "why": "Modernist, born 1874.",
+      "pool": "composer",
+      "from": "Score Room · Works index (cited by Bernstein)"
+    },
+    {
+      "id": "work-ives-a-symphony-new-england-holidays",
+      "front": "Who composed <i>A Symphony: New England Holidays</i>?",
+      "back": "Ives",
+      "why": "American, born 1874.",
+      "pool": "composer",
+      "from": "Score Room · Works index (cited by Bernstein)"
+    },
+    {
+      "id": "work-ives-the-unanswered-question",
+      "front": "Who composed <i>The Unanswered Question</i>?",
+      "back": "Ives",
+      "why": "American, born 1874.",
+      "pool": "composer",
+      "from": "Score Room · Works index (cited by Bernstein)"
+    },
+    {
+      "id": "work-ives-the-circus-band",
+      "front": "Who composed <i>The Circus Band</i>?",
+      "back": "Ives",
+      "why": "American, born 1874.",
+      "pool": "composer",
+      "from": "Score Room · Works index (cited by Bernstein)"
+    },
+    {
+      "id": "work-ravel-introduction-and-allegro",
+      "front": "Who composed <i>Introduction and Allegro</i>?",
+      "back": "Ravel",
+      "why": "Impressionist, born 1875.",
+      "pool": "composer",
+      "from": "Score Room · Works index (cited by Bernstein)"
+    },
+    {
+      "id": "work-falla-the-three-cornered-hat",
+      "front": "Who composed <i>The Three-Cornered Hat</i>?",
+      "back": "Falla",
+      "why": "Nationalist, born 1876.",
+      "pool": "composer",
+      "from": "Score Room · Works index (cited by Bernstein)"
+    },
+    {
+      "id": "work-respighi-pines-of-rome",
+      "front": "Who composed <i>Pines of Rome</i>?",
+      "back": "Respighi",
+      "why": "Late Romantic, born 1879.",
+      "pool": "composer",
+      "from": "Score Room · Works index (cited by Bernstein)"
+    },
+    {
+      "id": "work-bloch-schelomo",
+      "front": "Who composed <i>Schelomo</i>?",
+      "back": "Bloch",
+      "why": "Modernist, born 1880.",
+      "pool": "composer",
+      "from": "Score Room · Works index (cited by Bernstein)"
+    },
+    {
+      "id": "work-bartok-concerto-for-orchestra",
+      "front": "Who composed <i>Concerto for Orchestra</i>?",
+      "back": "Bartók",
+      "why": "Modernist, born 1881.",
+      "pool": "composer",
+      "from": "Score Room · Works index (cited by Bernstein)"
+    },
+    {
+      "id": "work-kodaly-hary-janos-suite",
+      "front": "Who composed <i>Háry János Suite</i>?",
+      "back": "Kodály",
+      "why": "Nationalist, born 1882.",
+      "pool": "composer",
+      "from": "Score Room · Works index (cited by Bernstein)"
+    },
+    {
+      "id": "work-stravinsky-petrushka",
+      "front": "Who composed <i>Petrushka</i>?",
+      "back": "Stravinsky",
+      "why": "Modernist, born 1882.",
+      "pool": "composer",
+      "from": "Score Room · Works index (cited by Bernstein)"
+    },
+    {
+      "id": "work-stravinsky-the-firebird",
+      "front": "Who composed <i>The Firebird</i>?",
+      "back": "Stravinsky",
+      "why": "Modernist, born 1882.",
+      "pool": "composer",
+      "from": "Score Room · Works index (cited by Bernstein)"
+    },
+    {
+      "id": "work-stravinsky-oedipus-rex",
+      "front": "Who composed <i>Oedipus Rex</i>?",
+      "back": "Stravinsky",
+      "why": "Modernist, born 1882.",
+      "pool": "composer",
+      "from": "Score Room · Works index (cited by Bernstein)"
+    },
+    {
+      "id": "work-prokofiev-symphony-no-1-classical",
+      "front": "Who composed <i>Symphony No. 1 'Classical'</i>?",
+      "back": "Prokofiev",
+      "why": "Modernist, born 1891.",
+      "pool": "composer",
+      "from": "Score Room · Works index (cited by Bernstein)"
+    },
+    {
+      "id": "work-prokofiev-peter-and-the-wolf",
+      "front": "Who composed <i>Peter and the Wolf</i>?",
+      "back": "Prokofiev",
+      "why": "Modernist, born 1891.",
+      "pool": "composer",
+      "from": "Score Room · Works index (cited by Bernstein)"
+    },
+    {
+      "id": "work-hindemith-mathis-der-maler",
+      "front": "Who composed <i>Mathis der Maler</i>?",
+      "back": "Hindemith",
+      "why": "Modernist, born 1895.",
+      "pool": "composer",
+      "from": "Score Room · Works index (cited by Bernstein)"
+    },
+    {
+      "id": "work-hindemith-symphonic-metamorphosis",
+      "front": "Who composed <i>Symphonic Metamorphosis</i>?",
+      "back": "Hindemith",
+      "why": "Modernist, born 1895.",
+      "pool": "composer",
+      "from": "Score Room · Works index (cited by Bernstein)"
+    },
+    {
+      "id": "work-hindemith-kleine-kammermusik",
+      "front": "Who composed <i>Kleine Kammermusik</i>?",
+      "back": "Hindemith",
+      "why": "Modernist, born 1895.",
+      "pool": "composer",
+      "from": "Score Room · Works index (cited by Bernstein)"
+    },
+    {
+      "id": "work-gershwin-an-american-in-paris",
+      "front": "Who composed <i>An American in Paris</i>?",
+      "back": "Gershwin",
+      "why": "American, born 1898.",
+      "pool": "composer",
+      "from": "Score Room · Works index (cited by Bernstein)"
+    },
+    {
+      "id": "work-chavez-sinfonia-india",
+      "front": "Who composed <i>Sinfonía India</i>?",
+      "back": "Chávez",
+      "why": "Nationalist, born 1899.",
+      "pool": "composer",
+      "from": "Score Room · Works index (cited by Bernstein)"
+    },
+    {
+      "id": "work-copland-el-salon-mexico",
+      "front": "Who composed <i>El Salón México</i>?",
+      "back": "Copland",
+      "why": "American, born 1900.",
+      "pool": "composer",
+      "from": "Score Room · Works index (cited by Bernstein)"
+    },
+    {
+      "id": "work-copland-rodeo",
+      "front": "Who composed <i>Rodeo</i>?",
+      "back": "Copland",
+      "why": "American, born 1900.",
+      "pool": "composer",
+      "from": "Score Room · Works index (cited by Bernstein)"
+    },
+    {
+      "id": "work-copland-billy-the-kid",
+      "front": "Who composed <i>Billy the Kid</i>?",
+      "back": "Copland",
+      "why": "American, born 1900.",
+      "pool": "composer",
+      "from": "Score Room · Works index (cited by Bernstein)"
+    },
+    {
+      "id": "work-copland-an-outdoor-overture",
+      "front": "Who composed <i>An Outdoor Overture</i>?",
+      "back": "Copland",
+      "why": "American, born 1900.",
+      "pool": "composer",
+      "from": "Score Room · Works index (cited by Bernstein)"
+    },
+    {
+      "id": "work-copland-our-town",
+      "front": "Who composed <i>Our Town</i>?",
+      "back": "Copland",
+      "why": "American, born 1900.",
+      "pool": "composer",
+      "from": "Score Room · Works index (cited by Bernstein)"
+    },
+    {
+      "id": "work-copland-old-american-songs",
+      "front": "Who composed <i>Old American Songs</i>?",
+      "back": "Copland",
+      "why": "American, born 1900.",
+      "pool": "composer",
+      "from": "Score Room · Works index (cited by Bernstein)"
+    },
+    {
+      "id": "work-copland-the-second-hurricane",
+      "front": "Who composed <i>The Second Hurricane</i>?",
+      "back": "Copland",
+      "why": "American, born 1900.",
+      "pool": "composer",
+      "from": "Score Room · Works index (cited by Bernstein)"
+    },
+    {
+      "id": "work-britten-the-young-person-s-guide-to-the-orchestra",
+      "front": "Who composed <i>The Young Person's Guide to the Orchestra</i>?",
+      "back": "Britten",
+      "why": "Modernist, born 1913.",
+      "pool": "composer",
+      "from": "Score Room · Works index (cited by Bernstein)"
+    },
+    {
+      "id": "work-bernstein-candide",
+      "front": "Who composed <i>Candide</i>?",
+      "back": "Bernstein",
+      "why": "American, born 1918.",
+      "pool": "composer",
+      "from": "Score Room · Works index (cited by Bernstein)"
+    },
+    {
+      "id": "work-bernstein-fancy-free",
+      "front": "Who composed <i>Fancy Free</i>?",
+      "back": "Bernstein",
+      "why": "American, born 1918.",
+      "pool": "composer",
+      "from": "Score Room · Works index (cited by Bernstein)"
+    },
+    {
+      "id": "work-bernstein-west-side-story",
+      "front": "Who composed <i>West Side Story</i>?",
+      "back": "Bernstein",
+      "why": "American, born 1918.",
+      "pool": "composer",
+      "from": "Score Room · Works index (cited by Bernstein)"
+    },
+    {
+      "id": "work-foss-phorion",
+      "front": "Who composed <i>Phorion</i>?",
+      "back": "Foss",
+      "why": "American, born 1922.",
+      "pool": "composer",
+      "from": "Score Room · Works index (cited by Bernstein)"
+    }
+  ]
+}

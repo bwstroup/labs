@@ -1,0 +1,138 @@
+/* Card Room. Colours come from the Lab Design Sheet (tokens.css). Accents: patina and copper. */
+:root {
+  --body: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --plate: "Zilla Slab", Georgia, serif;
+  color-scheme: light;
+}
+:root[data-theme=dusk] { color-scheme: dark; }
+/* The Claude viewer may mark its own dark theme; read it as Dusk. */
+:root[data-theme=dark] {
+  color-scheme: dark;
+  --t-paper:#14222B; --t-mat:#0E1A21; --t-ink:#ECE7DC; --t-ink-muted:#A9B5B0; --t-line:#2E434E;
+  --t-patina:#6FB59A; --t-copper:#D9925F; --t-copper-deep:#E6A877; --t-dusk-purple:#B79CE0;
+  --t-brass:#D9C58A; --t-glow:#F4A259; --t-good:#6FD39A; --t-not-yet:#E6A877;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--t-mat); color: var(--t-ink); }
+body { font: 18px/27px var(--body); -webkit-text-size-adjust: 100%; }
+
+/* Frame: mat, square paper with a thin ink line and inner bevel, label plate below. */
+#mat { max-width: 860px; margin: 0 auto; padding: var(--t-space-9) var(--t-space-9) 48px; }
+#paper {
+  background: var(--t-paper); border: 1px solid var(--t-ink); border-radius: 0;
+  box-shadow: inset 0 0 0 6px var(--t-paper), inset 0 0 0 7px var(--t-line);
+  padding: 28px; min-height: 60vh;
+}
+.plate {
+  display: inline-flex; flex-direction: column; margin-top: var(--t-space-3); padding: 8px 14px;
+  background: var(--t-paper); border: 1px solid var(--t-brass); border-radius: 0; max-width: 100%;
+}
+.plate b { font: 700 14px/18px var(--plate); letter-spacing: .02em; }
+.plate span { font-size: 13px; line-height: 18px; color: var(--t-ink-muted); }
+@media (max-width: 600px) { #mat { padding: 16px 16px 40px; } #paper { padding: 20px 16px; } }
+
+h1, h2, h3 { font-family: var(--plate); font-weight: 700; margin: 0; }
+h1 { font-size: 34px; line-height: 38px; }
+h2 { font-size: 24px; line-height: 30px; margin: 28px 0 8px; }
+h3 { font-size: 18px; margin: 18px 0 6px; }
+p { margin: 12px 0; }
+.small { font-size: 16px; line-height: 24px; }
+.muted { color: var(--t-ink-muted); }
+.hook { font-family: var(--plate); font-size: 24px; line-height: 30px; margin: 18px 0 8px; }
+.sr { position: absolute; left: -9999px; }
+
+/* Controls: 44px or more, 8px corners. */
+button {
+  font: inherit; color: var(--t-ink); background: var(--t-paper); min-height: 48px; padding: 10px 18px;
+  border: 1px solid var(--t-ink); border-radius: var(--t-radius-control); cursor: pointer; text-align: left;
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+}
+button:focus-visible, input:focus-visible { outline: 3px solid var(--t-copper); outline-offset: 2px; }
+button.primary { background: var(--t-patina); color: var(--t-paper); border-color: var(--t-patina); font-weight: 700; }
+button.quiet { border-color: var(--t-line); min-height: 44px; padding: 8px 14px; font-size: 16px; }
+button.notyet { border-color: var(--t-copper-deep); color: var(--t-copper-deep); font-weight: 700; }
+button[disabled] { opacity: .5; cursor: default; }
+.row { display: flex; flex-wrap: wrap; gap: var(--t-space-4); margin: 16px 0; }
+.set { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 16px 0 4px; }
+.set-label { font-weight: 700; margin-right: 6px; }
+.seg { min-width: 56px; text-align: center; border-color: var(--t-line); }
+.seg.on { border-color: var(--t-patina); box-shadow: inset 0 0 0 2px var(--t-patina); font-weight: 700; }
+
+.top { display: flex; align-items: center; gap: 16px; justify-content: space-between; margin-bottom: 8px; }
+.top h1 { flex: 1; }
+.top .count { color: var(--t-ink-muted); font-size: 16px; }
+
+/* Home tiles */
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; margin-top: 20px; }
+@media (max-width: 720px) { .tiles { grid-template-columns: 1fr; } }
+.tile { display: grid; grid-template-columns: 44px 1fr; grid-template-rows: auto auto auto; column-gap: 12px; padding: 18px; min-height: 140px; border-color: var(--t-line); align-content: start; }
+.tile-num { grid-row: 1 / 4; font: 700 30px/30px var(--plate); color: var(--t-copper); }
+.tile-name { font: 700 24px/30px var(--plate); }
+.tile-line { color: var(--t-ink-muted); font-size: 16px; line-height: 22px; }
+.tile-count { font-size: 16px; margin-top: 8px; }
+
+/* Buckets */
+.buckets { display: grid; gap: 12px; margin-top: 16px; }
+.bucket { display: grid; gap: 2px; padding: 14px 16px; border-color: var(--t-line); }
+.b-name { font-weight: 700; }
+.b-line { font-size: 16px; line-height: 22px; color: var(--t-ink-muted); }
+.b-count { font-size: 16px; line-height: 22px; }
+.meter { display: block; height: 4px; background: var(--t-line); margin-top: 6px; }
+.meter i { display: block; height: 100%; background: var(--t-patina); }
+
+/* Card */
+.progress { display: flex; gap: 3px; margin: 4px 0 16px; }
+.progress i { flex: 1; height: 5px; background: var(--t-line); }
+.progress i.done { background: var(--t-brass); }
+.progress i.now { background: var(--t-patina); }
+.card { border-top: 1px solid var(--t-line); padding-top: 16px; }
+.front { font-size: 22px; line-height: 32px; margin: 8px 0 16px; overflow-wrap: anywhere; }
+.card-typed .front { font: 700 44px/52px var(--plate); text-align: center; margin: 24px 0; }
+.lang-big .front { font-size: 64px; line-height: 76px; }
+.pic { margin: 0 0 12px; text-align: center; }
+.pic img { max-width: 100%; max-height: 52vh; border: 1px solid var(--t-ink); }
+.pic svg { width: 100%; max-width: 520px; height: auto; }
+.staff-label { font: 700 13px var(--plate); fill: var(--t-ink-muted); }
+.back { font-size: 22px; line-height: 32px; padding: 12px 16px; border-left: 4px solid var(--t-patina); background: color-mix(in srgb, var(--t-patina) 7%, transparent); }
+.back .pic { text-align: left; }
+.why { font-size: 17px; line-height: 26px; }
+.credit { font-size: 13px; line-height: 18px; color: var(--t-ink-muted); }
+.opts { display: grid; gap: 10px; margin: 8px 0; }
+.opt { display: flex; gap: 10px; align-items: baseline; padding: 12px 16px; min-height: 48px; border: 1px solid var(--t-line); border-radius: var(--t-radius-control); }
+button.opt { width: 100%; }
+.opt.right { border: 2px solid var(--t-good); color: var(--t-good); font-weight: 700; }
+.opt.wrong { border: 2px dashed var(--t-not-yet); color: var(--t-not-yet); }
+.opt.dim { opacity: .6; }
+.mark { font-weight: 700; min-width: 1.1em; }
+.verdict { font-weight: 700; }
+.verdict.good { color: var(--t-good); }
+.verdict.not-yet { color: var(--t-not-yet); }
+.verdict .mark { margin-right: 6px; }
+.typed { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.typed input { font: 700 32px/40px var(--plate); width: 7em; text-align: center; padding: 6px 10px; min-height: 56px; color: var(--t-ink); background: var(--t-paper); border: 1px solid var(--t-ink); border-radius: var(--t-radius-control); }
+.tex-raw { font-family: ui-monospace, Menlo, monospace; font-size: .85em; }
+.katex { font-size: 1.05em; }
+
+/* Look through */
+.peeks { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.peek { display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: start; padding: 10px 0; border-bottom: 1px solid var(--t-line); }
+.peek > div:only-child { grid-column: 1 / 3; }
+.peek img { width: 96px; height: 96px; object-fit: cover; border: 1px solid var(--t-line); }
+.peek .pic { width: 160px; margin: 0; }
+.peek-q { font-weight: 700; }
+.peek-a { color: var(--t-ink-muted); }
+
+/* Round done: mosaic tiles in brass, the only shimmer. */
+.mosaic { display: flex; flex-wrap: wrap; gap: 4px; max-width: 320px; margin: 12px 0; }
+.mosaic i { width: 18px; height: 18px; background: var(--t-line); }
+.mosaic i.won { background: var(--t-brass); }
+.mosaic i.won:last-of-type { background: var(--t-glow); }
+
+/* About */
+table.prog { border-collapse: collapse; width: 100%; font-size: 16px; }
+.prog th, .prog td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--t-line); }
+.prog td:not(:first-child), .prog th:not(:first-child) { text-align: right; width: 70px; }
+.credits { font-size: 13px; line-height: 18px; color: var(--t-ink-muted); padding-left: 18px; }
+.hold.holding { box-shadow: inset 0 0 0 3px var(--t-copper-deep); transition: box-shadow 2s linear; }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

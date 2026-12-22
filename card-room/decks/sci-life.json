@@ -1,0 +1,288 @@
+{
+  "id": "sci-life",
+  "tile": "science",
+  "name": "Cells and evolution",
+  "blurb": "How cells are built and run, and how populations evolve: worked questions and key ideas.",
+  "sources": [
+    "Life Lab"
+  ],
+  "cards": [
+    {
+      "id": "life-b3-organelles-try",
+      "front": "A pancreas cell makes digestive enzymes and exports them. Which organelles would you expect it to have plenty of?",
+      "back": "Rough ER and Golgi apparatus, to build the proteins and package them for export, and plenty of mitochondria to pay for it in ATP.",
+      "from": "Life Lab · Organelles: the cell's rooms"
+    },
+    {
+      "id": "life-b3-organelles-k1",
+      "front": "What do the nucleus, mitochondria, ER and Golgi each do?",
+      "back": "The nucleus keeps the DNA, mitochondria make most of the ATP, and the ER and Golgi build, finish and ship proteins.",
+      "from": "Life Lab · Organelles: the cell's rooms",
+      "why": "The nucleus holds the DNA and copies it into RNA; the nucleolus inside it makes ribosomes. Ribosomes on the rough ER build proteins that will be shipped out or set into membranes."
+    },
+    {
+      "id": "life-b3-organelles-k2",
+      "front": "What sign suggests mitochondria began as bacteria living inside another cell?",
+      "back": "They carry their own small loop of DNA.",
+      "from": "Life Lab · Organelles: the cell's rooms",
+      "why": "Mitochondria burn sugar and fat with oxygen to make most of a cell's ATP. They carry their own small loop of DNA, a sign that they began as bacteria living inside another cell."
+    },
+    {
+      "id": "life-b3-membranes-try",
+      "front": "Glucose is 5 mM in the blood and 1 mM inside a muscle cell. Which way does it flow through the bare bilayer, and why does the cell bother with carriers?",
+      "back": "Inward, from 5 mM toward 1 mM: always down the gradient.<br>Through the bare bilayer that is only about 2400 molecules per µm² per second. Carriers move glucose far faster, and the cell can add or remove them to set the rate: insulin sends more carriers to the surface of muscle and fat cells.",
+      "from": "Life Lab · Membranes and transport"
+    },
+    {
+      "id": "life-b3-membranes-k1",
+      "front": "What is a cell membrane, and what passes through it easily?",
+      "back": "A cell is wrapped in a film of fat two molecules thick, about 5 nm, that small uncharged molecules slip through and ions almost never do.",
+      "from": "Life Lab · Membranes and transport",
+      "why": "Each phospholipid has a head that likes water and two fatty tails that avoid it. In water they line up tail to tail, heads facing out, and the sheet closes on itself into a bag."
+    },
+    {
+      "id": "life-b3-membranes-k2",
+      "front": "How do molecules that can’t slip through the bilayer cross a membrane?",
+      "back": "Everything else crosses through proteins: channels and carriers let things run downhill, and pumps spend ATP to push them uphill.",
+      "from": "Life Lab · Membranes and transport",
+      "why": "\\(J = P\\,(C_{out} - C_{in})\\) Flow per unit area (J) is the permeability (P) times the difference in concentration. No difference, no net flow."
+    },
+    {
+      "id": "life-b3-diffusion-try",
+      "front": "A spherical cell has radius 10 µm. What is its surface-to-volume ratio? With D = 1000 µm²/s, how long does a molecule take to spread 10 µm in one dimension?",
+      "back": "SA:V = 3 / 10 = 0.3 per µm.<br>t = 10² / (2 × 1000) = 0.05 s.",
+      "from": "Life Lab · Diffusion and cell size"
+    },
+    {
+      "id": "life-b3-diffusion-try2",
+      "front": "A nerve cell's axon can be 1 m long. Roughly how long would a protein with D = 25 µm²/s take to diffuse that far?",
+      "back": "1 m is a million µm, so t ≈ (10⁶)² / (2 × 25) = 2 × 10¹⁰ s: about 600 years. That is why axons carry cargo on motor proteins instead.",
+      "from": "Life Lab · Diffusion and cell size"
+    },
+    {
+      "id": "life-b3-diffusion-k1",
+      "front": "How does the time to diffuse a distance grow with the distance?",
+      "back": "With the distance squared: ten times as far takes a hundred times as long.",
+      "from": "Life Lab · Diffusion and cell size",
+      "why": "\\(\\frac{SA}{V} = \\frac{3}{r}\\qquad \\langle x^2 \\rangle = 2Dt,\\quad t \\approx \\frac{r^2}{2D}\\ \\text{(1D)},\\quad \\frac{r^2}{6D}\\ \\text{(3D)}\\) Surface over volume falls as a sphere grows. The mean squared distance grows in step with time, so the time to spread grows with the radius squared; D is the diffusion coefficient."
+    },
+    {
+      "id": "life-b3-diffusion-k2",
+      "front": "Why do cells stay small?",
+      "back": "As a cell grows, its volume outpaces its surface, and the time to spread across it grows with the square of its size: two reasons cells stay small.",
+      "from": "Life Lab · Diffusion and cell size",
+      "why": "A cell feeds and breathes through its surface, but its needs grow with its volume. For a sphere, surface over volume is 3 over the radius."
+    },
+    {
+      "id": "life-b3-cytoskeleton-try",
+      "front": "Which filament would you expect a lot of in a cell that must resist stretching, and which in a cell that crawls?",
+      "back": "Resisting stretch: intermediate filaments, as in skin and the lining of the gut.<br>Crawling: actin, which grows at the leading edge and pushes the membrane out.",
+      "from": "Life Lab · The cytoskeleton"
+    },
+    {
+      "id": "life-b3-cytoskeleton-k1",
+      "front": "What are the three kinds of cytoskeleton filament?",
+      "back": "There are three kinds: thin actin filaments at the edge, rope-like intermediate filaments for strength, and hollow microtubules as tracks.",
+      "from": "Life Lab · The cytoskeleton"
+    },
+    {
+      "id": "life-b3-cytoskeleton-k2",
+      "front": "Which filaments form the spindle that separates chromosomes?",
+      "back": "Microtubules: hollow tubes of tubulin, about 25 nm across.",
+      "from": "Life Lab · The cytoskeleton",
+      "why": "Microtubules, about 25 nm, are hollow tubes of tubulin, usually 13 strands around. They grow out from the centrosome near the nucleus, carry motor proteins, and form the spindle that separates the chromosomes."
+    },
+    {
+      "id": "life-b3-motors-try",
+      "front": "How many steps and how many ATP does kinesin need to carry a vesicle 10 µm? How long does that take at 100 steps a second?",
+      "back": "10 µm is 10 000 nm: 10 000 / 8 = 1250 steps and 1250 ATP.<br>1250 / 100 = 12.5 seconds.",
+      "from": "Life Lab · Motor proteins"
+    },
+    {
+      "id": "life-b3-motors-k1",
+      "front": "How do kinesin, dynein and myosin differ?",
+      "back": "Kinesin walks outward along microtubules, 8 nm and one ATP per step; dynein walks back in, and myosin pulls on actin.",
+      "from": "Life Lab · Motor proteins",
+      "why": "Microtubules have a direction. Their plus ends point out toward the edge of the cell. Most kinesins walk toward the plus end, carrying vesicles outward; dynein walks toward the minus end, bringing them back to the centre."
+    },
+    {
+      "id": "life-b3-motors-k2",
+      "front": "How does kinesin walk, and how fast?",
+      "back": "Two heads take turns like feet, 8 nm and one ATP per step; about 100 steps, or 0.8 µm, a second.",
+      "from": "Life Lab · Motor proteins",
+      "why": "Kinesin has two heads that take turns, like feet: the back head lets go, swings past the front one and binds the next tubulin 8 nm on. Each step uses one ATP. With a light load it takes about 100 steps a second, so it moves about 0.8 µm a second."
+    },
+    {
+      "id": "life-b3-signaling-try",
+      "front": "A signalling cascade has 4 steps with a gain of 10 at each. How many molecules are switched on at the end? What if one step’s gain drops to 1?",
+      "back": "10 × 10 × 10 × 10 = 10 000.<br>Then that step passes the signal on without multiplying it: 1000. Many drugs work by damping one step.",
+      "from": "Life Lab · Signalling: one molecule, a big answer"
+    },
+    {
+      "id": "life-b3-signaling-k1",
+      "front": "Why can a few hormone molecules outside a cell change millions of molecules inside?",
+      "back": "Each link switches on many of the next, so a few hormone molecules outside can change millions of molecules within seconds.",
+      "from": "Life Lab · Signalling: one molecule, a big answer",
+      "why": "\\(\\text{output} = \\text{gain}^{\\,\\text{steps}}\\) With a gain of 10 at each of 3 steps, one signal becomes 1000."
+    },
+    {
+      "id": "life-b3-signaling-k2",
+      "front": "What chain carries adrenaline’s signal inside a liver cell?",
+      "back": "Receptor → G protein → adenylyl cyclase → cyclic AMP → protein kinase A → enzymes that break down glycogen.",
+      "from": "Life Lab · Signalling: one molecule, a big answer",
+      "why": "Adrenaline cannot cross the membrane. It fits a receptor on the outside of a liver cell; the receptor changes shape on the inside and switches on a G protein. The G protein switches on an enzyme, adenylyl cyclase, which makes many molecules of a small messenger, cyclic AMP. Cyclic AMP switches on protein kinase A, which adds phosphate groups to other enzymes, switching them on in turn. The last of them break down glycogen, and glucose leaves the cell for the muscles."
+    },
+    {
+      "id": "life-b3-cell-cycle-try",
+      "front": "A cell is halfway through S phase. What is its DNA content, and how many chromosomes does it have?",
+      "back": "3C: halfway from 2C to 4C.<br>Still 2n, 46 in a human cell. Copying doubles the DNA in each chromosome, not the number of chromosomes.",
+      "from": "Life Lab · The cell cycle"
+    },
+    {
+      "id": "life-b3-cell-cycle-k1",
+      "front": "What are the stages of the cell cycle?",
+      "back": "G1 (grow), S (copy the DNA), G2 (grow again), then mitosis (split in two).",
+      "from": "Life Lab · The cell cycle",
+      "why": "For a human cell in culture dividing once a day, G1 takes about 11 hours, S (DNA synthesis) 8, G2 4 and mitosis about 1. G1 varies the most: cells that stop dividing rest in a state called G0, in some cases for years."
+    },
+    {
+      "id": "life-b3-cell-cycle-k2",
+      "front": "What do cell-cycle checkpoints do?",
+      "back": "Checkpoints between the stages stop the loop when something is wrong, such as damaged DNA or a chromosome not yet attached.",
+      "from": "Life Lab · The cell cycle"
+    },
+    {
+      "id": "life-b3-apoptosis-try",
+      "front": "Why does it matter to the body whether a cell dies by apoptosis or by necrosis?",
+      "back": "Apoptosis leaves nothing to alarm the immune system, so it can happen billions of times a day without harm. Necrosis spills the cell's contents, which brings inflammation.",
+      "from": "Life Lab · Apoptosis: dying on purpose"
+    },
+    {
+      "id": "life-b3-apoptosis-k1",
+      "front": "What is apoptosis?",
+      "back": "Cells can kill themselves in a tidy, programmed way, called apoptosis, that leaves no mess and no inflammation.",
+      "from": "Life Lab · Apoptosis: dying on purpose",
+      "why": "The body uses it all the time: to shape fingers in the embryo, to remove damaged cells, and to keep cell numbers steady."
+    },
+    {
+      "id": "life-b3-apoptosis-k2",
+      "front": "Which enzymes carry out apoptosis?",
+      "back": "Caspases: protein-cutting enzymes made in an inactive form that switch each other on in a cascade.",
+      "from": "Life Lab · Apoptosis: dying on purpose",
+      "why": "The cell shrinks, its DNA is chopped into pieces, and it breaks into small bundles wrapped in membrane. Neighbouring cells and white blood cells eat them before anything leaks."
+    },
+    {
+      "id": "life-b11-hardy-weinberg-try",
+      "front": "Under Hardy–Weinberg, if the allele share p is 0.5, what share of people are carriers (Aa)? Is that as high as it gets?",
+      "back": "Half: 2 × 0.5 × 0.5 = 0.5. That is the most possible; at any other p there are fewer carriers.",
+      "from": "Life Lab · Hardy-Weinberg: the baseline"
+    },
+    {
+      "id": "life-b11-hardy-weinberg-k1",
+      "front": "What does Hardy–Weinberg say happens to allele shares with random mating and nothing else acting?",
+      "back": "If mating is random and nothing else acts, allele shares stay the same from one generation to the next.",
+      "from": "Life Lab · Hardy-Weinberg: the baseline",
+      "why": "Selection, drift, migration, mutation and choosy mating all push away from these numbers. That makes them the zero line evolution is measured from."
+    },
+    {
+      "id": "life-b11-hardy-weinberg-k2",
+      "front": "What are the Hardy–Weinberg genotype shares for allele shares p and q?",
+      "back": "p², 2pq and q².",
+      "from": "Life Lab · Hardy-Weinberg: the baseline",
+      "why": "Each child gets one allele from each parent, picked at random from the gene pool. The chance of two A's is p times p, of two a's q times q, and of one of each 2pq: A from mother and a from father, or the other way."
+    },
+    {
+      "id": "life-b11-drift-try",
+      "front": "Why does an allele’s share hit 0 or 1 much sooner in a population of 10 gene copies than in one of 1000?",
+      "back": "Each draw of 10 can move the share by 10% or more; a draw of 1000 moves it by about 2%. Small populations hit 0 or 1 quickly.",
+      "from": "Life Lab · Drift: evolution by chance"
+    },
+    {
+      "id": "life-b11-drift-k1",
+      "front": "What is genetic drift?",
+      "back": "Each generation is a random sample of the last, so allele shares wander even when no allele is better.",
+      "from": "Life Lab · Drift: evolution by chance",
+      "why": "Picture a bag of N gene copies. The next generation is N copies drawn from it, with replacement. By chance some copies are drawn twice and some not at all, so the shares move."
+    },
+    {
+      "id": "life-b11-drift-k2",
+      "front": "What is the chance a neutral allele ends up fixed? And a brand-new mutation?",
+      "back": "Its current share. A new mutation, one copy in N, is fixed 1 time in N.",
+      "from": "Life Lab · Drift: evolution by chance",
+      "why": "\\(P(\\text{fixed}) = p_0,\\quad \\text{new mutation: } \\tfrac{1}{N}\\) The chance a neutral allele is fixed."
+    },
+    {
+      "id": "life-b11-selection-try",
+      "front": "An allele that leaves 1% more copies each generation (s = 1%) takes about 920 generations to climb from 1% to 99%. In people, at about 25 years a generation, how long is that?",
+      "back": "About 23 000 years. Lactase that keeps working in adults spread through some herding peoples in under 10 000 years, so its advantage must have been well above 1%.",
+      "from": "Life Lab · Selection and fixation"
+    },
+    {
+      "id": "life-b11-selection-k1",
+      "front": "How does an allele with a small advantage spread through a population?",
+      "back": "An allele that leaves even 1% more copies each generation climbs in an S-curve until it is fixed: every copy is that allele.",
+      "from": "Life Lab · Selection and fixation",
+      "why": "The climb is slow while the allele is rare, fastest at 50%, and slow again near the top, when few of the other kind are left to replace."
+    },
+    {
+      "id": "life-b11-selection-k2",
+      "front": "What is the chance a brand-new mutation with advantage s escapes being lost by bad luck?",
+      "back": "About 2s: 2% for s = 1%.",
+      "from": "Life Lab · Selection and fixation",
+      "why": "A brand new copy is different: it can die out by bad luck before selection has a chance. With advantage s it survives only about 2s of the time, 2% for s = 1%."
+    },
+    {
+      "id": "life-b11-sex-ratio-try",
+      "front": "If 25% of adults are male, what is a son worth and what is a daughter worth, in grandchildren?",
+      "back": "A son 1/(2 × 0.25) = 2; a daughter 1/(2 × 0.75), about 0.67. A son is worth three daughters.",
+      "from": "Life Lab · Fisher's sex ratio: why 1 to 1"
+    },
+    {
+      "id": "life-b11-sex-ratio-k1",
+      "front": "Why does the sex ratio settle at 1 to 1 (Fisher’s argument)?",
+      "back": "If one sex is rarer, each of its members leaves more. Parents who make the rarer sex gain, and the ratio is pulled back to 1 to 1.",
+      "from": "Life Lab · Fisher's sex ratio: why 1 to 1",
+      "why": "Every child has exactly one mother and one father, so the males together and the females together leave the same number of offspring."
+    },
+    {
+      "id": "life-b11-hamilton-try",
+      "front": "Helping a half-sibling costs you 1 offspring. How many extra offspring must it give them?",
+      "back": "More than 4: 1/4 × B > 1, so B > 4.",
+      "from": "Life Lab · Hamilton's rule: helping relatives"
+    },
+    {
+      "id": "life-b11-hamilton-k1",
+      "front": "What is Hamilton’s rule?",
+      "back": "rB > C: a helping gene spreads when the benefit to the relative, times relatedness, beats the cost to you.",
+      "from": "Life Lab · Hamilton's rule: helping relatives",
+      "why": "A helping gene gains B offspring in the relative, counted r times, and loses C in you. Worker bees, ground squirrels that give alarm calls and birds that help their parents raise chicks all fit this sum."
+    },
+    {
+      "id": "life-b11-hamilton-k2",
+      "front": "What is the relatedness r to a full sibling, a half-sibling and a first cousin?",
+      "back": "1/2, 1/4 and 1/8.",
+      "from": "Life Lab · Hamilton's rule: helping relatives",
+      "why": "r is the chance that a gene in you is also in the other by descent: 1/2 for a full sibling or a child, 1/4 for a half-sibling, 1/8 for a first cousin."
+    },
+    {
+      "id": "life-b11-ess-try",
+      "front": "In the hawk–dove game with prize V = 2 and fight cost C = 10, the stable share of hawks is 20%. What happens to it if fights become less costly, C = 4?",
+      "back": "It rises to 2/4 = 50%. Cheaper fights mean more fighters.",
+      "from": "Life Lab · Hawks, doves and stable strategies"
+    },
+    {
+      "id": "life-b11-ess-k1",
+      "front": "What is an evolutionarily stable strategy?",
+      "back": "A stable strategy is one that no rare newcomer can beat.",
+      "from": "Life Lab · Hawks, doves and stable strategies",
+      "why": "When the best thing to do depends on what everyone else does, selection settles on a stable mix, not on the strongest player."
+    },
+    {
+      "id": "life-b11-ess-k2",
+      "front": "In the hawk–dove game, what is the stable share of hawks?",
+      "back": "V/C, the prize over the cost of a lost fight (when V is less than C).",
+      "from": "Life Lab · Hawks, doves and stable strategies",
+      "why": "When hawks are rare they meet doves and win easily, so they spread. When they are common they mostly fight each other and lose. The two earn the same when the share of hawks is V over C."
+    }
+  ]
+}

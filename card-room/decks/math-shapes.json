@@ -1,0 +1,335 @@
+{
+  "id": "math-shapes",
+  "tile": "math",
+  "name": "Shapes: area and volume",
+  "blurb": "Symmetry, perimeter and area, angles, scaling of area and volume, Pythagoras, moves on coordinates, circles, solids and Euler's formula, and triangles on a sphere.",
+  "sources": [
+    "Math Lab",
+    "Number Lab"
+  ],
+  "cards": [
+    {
+      "id": "g1-square-mirrors",
+      "front": "How many mirror lines does a square have?",
+      "back": "4",
+      "why": "Two through the middles of opposite sides, and two through opposite corners: 4. A square also has 4 turns that leave it looking the same (0, 90, 180 and 270 degrees).",
+      "choices": [
+        "2",
+        "4",
+        "8"
+      ],
+      "answer": 1,
+      "from": "Math Lab · Shapes and symmetry"
+    },
+    {
+      "id": "g1-regular-symmetry",
+      "front": "How many mirror lines and how many symmetric turns does a regular n-sided shape have?",
+      "back": "n mirror lines and n turns.",
+      "from": "Math Lab · Shapes and symmetry"
+    },
+    {
+      "id": "g1-smallest-turn",
+      "front": "What is the smallest turn that leaves a regular n-sided shape looking the same?",
+      "back": "\\(360^\\circ/n\\)",
+      "from": "Math Lab · Shapes and symmetry"
+    },
+    {
+      "id": "g1-inside-angle",
+      "front": "What is each inside angle of a regular n-sided shape?",
+      "back": "\\(180^\\circ-\\frac{360^\\circ}{n}\\)",
+      "why": "The turn at each corner is 360°/n, and the inside angle and the turn make a straight line.",
+      "from": "Math Lab · Shapes and symmetry"
+    },
+    {
+      "id": "g2-fence",
+      "front": "You have 24 m of fence for a rectangular pen. Which encloses the most ground?",
+      "back": "A 6 m by 6 m pen",
+      "why": "All three use 24 m of fence. Areas: \\(10\\times2=20\\), \\(8\\times4=32\\), \\(6\\times6=36\\) square metres. The square wins.",
+      "choices": [
+        "A 10 m by 2 m pen",
+        "An 8 m by 4 m pen",
+        "A 6 m by 6 m pen"
+      ],
+      "answer": 2,
+      "from": "Math Lab · Perimeter and area: fence and field"
+    },
+    {
+      "id": "g2-rect-formulas",
+      "front": "Perimeter and area of a rectangle of width w and length l?",
+      "back": "\\(P=2w+2l\\), \\(A=w\\times l\\)",
+      "from": "Math Lab · Perimeter and area: fence and field"
+    },
+    {
+      "id": "g2-max-area",
+      "front": "For a fixed perimeter P, which rectangle encloses the most area, and how much?",
+      "back": "The square, with side P/4 and area \\((P/4)^2\\).",
+      "from": "Math Lab · Perimeter and area: fence and field"
+    },
+    {
+      "id": "g2-cost-d",
+      "front": "A rectangle with the same perimeter as a square has sides d longer and d shorter than the square. How much area does it lose?",
+      "back": "\\(d^2\\)",
+      "why": "With a 6 m square: \\((6+d)(6-d)=36-d^2\\).",
+      "from": "Math Lab · Perimeter and area: fence and field"
+    },
+    {
+      "id": "g3-third-angle",
+      "front": "A triangle has angles of 50 and 60 degrees. What is the third angle?",
+      "back": "70 degrees",
+      "why": "The three angles of a triangle add to 180 degrees: \\(180-50-60=70\\).",
+      "choices": [
+        "70 degrees",
+        "90 degrees",
+        "110 degrees"
+      ],
+      "answer": 0,
+      "from": "Math Lab · Angles: why a triangle makes 180"
+    },
+    {
+      "id": "g3-polygon-sum",
+      "front": "What do the inside angles of an n-sided shape add up to?",
+      "back": "\\((n-2)\\times180^\\circ\\)",
+      "why": "It splits into n − 2 triangles. A pentagon: 3 × 180° = 540°.",
+      "from": "Math Lab · Angles: why a triangle makes 180"
+    },
+    {
+      "id": "g3-parallel",
+      "front": "The proof that a triangle's angles add to 180° rests on which assumption of Euclid?",
+      "back": "The parallel postulate.",
+      "why": "Draw the line through the top corner parallel to the base; alternate angles do the rest. On a sphere, with no parallels, the sum is bigger.",
+      "from": "Math Lab · Angles: why a triangle makes 180"
+    },
+    {
+      "id": "g4-photo",
+      "front": "A photo is enlarged to twice its width and twice its height. How much more paper does it cover?",
+      "back": "Four times as much",
+      "why": "Each unit square of the photo becomes a 2 by 2 block of four squares. So the area is multiplied by \\(2\\times2=4\\).",
+      "choices": [
+        "Twice as much",
+        "Four times as much",
+        "Eight times as much"
+      ],
+      "answer": 1,
+      "from": "Math Lab · Scaling: why area grows faster than length"
+    },
+    {
+      "id": "g4-scale-rule",
+      "front": "Scale a shape by k in every direction. What happens to lengths, areas and volumes?",
+      "back": "Lengths × k, areas × \\(k^2\\), volumes × \\(k^3\\).",
+      "from": "Math Lab · Scaling: why area grows faster than length"
+    },
+    {
+      "id": "g4-animal",
+      "front": "Double an animal's size in every direction. How do its weight and the strength of its bones change?",
+      "back": "Weight grows 8 times; bone strength (cross-section area) only 4 times.",
+      "why": "Weight goes with volume (k³), strength with cross-section area (k²).",
+      "from": "Math Lab · Scaling: why area grows faster than length"
+    },
+    {
+      "id": "g4-similar",
+      "front": "What makes two shapes similar?",
+      "back": "The same angles, with sides in one fixed ratio.",
+      "from": "Math Lab · Scaling: why area grows faster than length"
+    },
+    {
+      "id": "g4-area-to-length",
+      "front": "A similar shape has m times the area. By what factor did its lengths grow?",
+      "back": "\\(\\sqrt m\\)",
+      "from": "Math Lab · Scaling: why area grows faster than length"
+    },
+    {
+      "id": "g5-3-4-5",
+      "front": "How far is the point (3, 4) from the origin (0, 0)?",
+      "back": "5",
+      "why": "Walk 3 across and 4 up: a right triangle with legs 3 and 4. The straight-line distance is \\(\\sqrt{3^2+4^2}=\\sqrt{25}=5\\).",
+      "choices": [
+        "5",
+        "7",
+        "12"
+      ],
+      "answer": 0,
+      "from": "Math Lab · Pythagoras and distance"
+    },
+    {
+      "id": "g5-pythagoras",
+      "front": "State Pythagoras' theorem.",
+      "back": "In a right triangle with legs a, b and hypotenuse c: \\(a^2+b^2=c^2\\).",
+      "why": "One proof: the altitude splits the triangle into two similar copies of itself.",
+      "from": "Math Lab · Pythagoras and distance"
+    },
+    {
+      "id": "g5-distance",
+      "front": "Distance between \\((x_1,y_1)\\) and \\((x_2,y_2)\\)?",
+      "back": "\\(d=\\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}\\)",
+      "why": "Pythagoras on the across and up differences.",
+      "from": "Math Lab · Pythagoras and distance"
+    },
+    {
+      "id": "g5-law-cosines",
+      "front": "What replaces Pythagoras when the angle C is not a right angle?",
+      "back": "The law of cosines: \\(c^2=a^2+b^2-2ab\\cos C\\).",
+      "from": "Math Lab · Pythagoras and distance"
+    },
+    {
+      "id": "gate-unit-diagonal",
+      "front": "How long is the diagonal of a square of side 1?",
+      "back": "√2.",
+      "why": "Pythagoras: \\(1^2+1^2=2\\).",
+      "from": "Number Lab · Glossary: Pythagorean theorem"
+    },
+    {
+      "id": "g6-reflect-x",
+      "front": "Reflect the point (2, 5) in the x-axis. Where does it land?",
+      "back": "(2, −5)",
+      "why": "Reflecting in the x-axis keeps the across value and flips the up value: \\((x,y)\\to(x,-y)\\), so \\((2,5)\\to(2,-5)\\).",
+      "choices": [
+        "(2, −5)",
+        "(−2, 5)",
+        "(5, 2)"
+      ],
+      "answer": 0,
+      "from": "Math Lab · Moves as rules on coordinates"
+    },
+    {
+      "id": "g6-reflections",
+      "front": "Reflect (x, y) in the y-axis, and in the line y = x.",
+      "back": "y-axis: (−x, y). Line y = x: (y, x).",
+      "from": "Math Lab · Moves as rules on coordinates"
+    },
+    {
+      "id": "pl-geo-turn90",
+      "front": "Turning (x, y) by 90 degrees counterclockwise about the origin gives:",
+      "back": "(−y, x)",
+      "why": "(1, 0) goes to (0, 1): (−y, x).",
+      "choices": [
+        "(−x, −y)",
+        "(−y, x)",
+        "(y, −x)"
+      ],
+      "answer": 1,
+      "from": "Math Lab · Find my level: Geometry"
+    },
+    {
+      "id": "g6-turn180",
+      "front": "Turn (x, y) by 180° about the origin.",
+      "back": "(−x, −y)",
+      "from": "Math Lab · Moves as rules on coordinates"
+    },
+    {
+      "id": "g6-translate",
+      "front": "Slide (translate) the point (x, y) by (a, b).",
+      "back": "(x + a, y + b)",
+      "from": "Math Lab · Moves as rules on coordinates"
+    },
+    {
+      "id": "g6-two-reflections",
+      "front": "Two reflections, one after the other, in lines that cross at an angle θ. What single move is that?",
+      "back": "A turn by 2θ (twice the angle between the lines).",
+      "from": "Math Lab · Moves as rules on coordinates"
+    },
+    {
+      "id": "g7-thales",
+      "front": "Draw a circle and a diameter. Pick any point on the circle and join it to both ends of the diameter. The angle at that point is:",
+      "back": "Always 90 degrees",
+      "why": "Always 90 degrees, wherever the point is (except at the ends of the diameter, where there is no triangle). This is Thales' theorem; the proof is two isosceles triangles.",
+      "choices": [
+        "Always 90 degrees",
+        "Depends on where the point is",
+        "Always 60 degrees"
+      ],
+      "answer": 0,
+      "from": "Math Lab · Proof: the angle in a semicircle"
+    },
+    {
+      "id": "g7-isosceles",
+      "front": "What is special about the base angles of an isosceles triangle?",
+      "back": "They are equal.",
+      "why": "The two equal sides meet at the top; the angles opposite them match. Thales' proof uses two such triangles.",
+      "from": "Math Lab · Proof: the angle in a semicircle"
+    },
+    {
+      "id": "g7-inscribed",
+      "front": "How does an angle at the circle compare with the angle at the centre on the same arc?",
+      "back": "It is half the angle at the centre.",
+      "from": "Math Lab · Proof: the angle in a semicircle"
+    },
+    {
+      "id": "gate-circle",
+      "front": "Circumference and area of a circle of radius r?",
+      "back": "\\(C=2\\pi r\\), \\(A=\\pi r^2\\)",
+      "from": "Number Lab · Glossary: circles and radians"
+    },
+    {
+      "id": "g8-cube-edges",
+      "front": "A cube has 8 corners and 6 faces. How many edges?",
+      "back": "12",
+      "why": "4 edges around the top, 4 around the bottom, 4 upright: 12. Check Euler's rule, corners minus edges plus faces: \\(8-12+6=2\\).",
+      "choices": [
+        "10",
+        "12",
+        "14"
+      ],
+      "answer": 1,
+      "from": "Math Lab · Solids: corners, edges and faces"
+    },
+    {
+      "id": "g8-euler",
+      "front": "State Euler's formula for a solid without holes (V corners, E edges, F faces).",
+      "back": "\\(V-E+F=2\\)",
+      "from": "Math Lab · Solids: corners, edges and faces"
+    },
+    {
+      "id": "g8-prism",
+      "front": "A prism has an n-sided base. How many corners, edges and faces?",
+      "back": "\\(V=2n\\), \\(E=3n\\), \\(F=n+2\\).",
+      "why": "Check with Euler: 2n − 3n + (n + 2) = 2.",
+      "from": "Math Lab · Solids: corners, edges and faces"
+    },
+    {
+      "id": "g8-holes",
+      "front": "How does Euler's count V − E + F change for a solid with g holes?",
+      "back": "It becomes \\(2-2g\\).",
+      "why": "A doughnut-shaped solid (one hole) gives 0.",
+      "from": "Math Lab · Solids: corners, edges and faces"
+    },
+    {
+      "id": "g9-sphere-path",
+      "front": "From the North Pole walk south to the equator, turn left 90°, walk a quarter of the way round the equator, turn left 90° and walk north. What do the three angles add to?",
+      "back": "270 degrees",
+      "why": "You turned through three right angles: 90 at the equator twice, and 90 at the pole between the two north-south lines. \\(90+90+90=270\\) degrees, 90 more than on a flat sheet.",
+      "choices": [
+        "180 degrees",
+        "270 degrees",
+        "360 degrees"
+      ],
+      "answer": 1,
+      "from": "Math Lab · Curved space: triangles on a sphere"
+    },
+    {
+      "id": "g9-great-circles",
+      "front": "On a sphere, what plays the part of straight lines, and are there parallels?",
+      "back": "Great circles; there are no parallels.",
+      "from": "Math Lab · Curved space: triangles on a sphere"
+    },
+    {
+      "id": "g9-girard",
+      "front": "Girard's theorem: what is the angle excess of a triangle on a sphere of radius R?",
+      "back": "\\(A+B+C-\\pi=\\frac{\\text{area}}{R^2}\\), angles in radians.",
+      "why": "Example: a triangle with three right angles has excess π/2.",
+      "from": "Math Lab · Curved space: triangles on a sphere"
+    },
+    {
+      "id": "g9-sphere-area",
+      "front": "Surface area of a sphere of radius R?",
+      "back": "\\(4\\pi R^2\\)",
+      "from": "Math Lab · Curved space: triangles on a sphere"
+    },
+    {
+      "id": "g9-lune",
+      "front": "Area of a lune (orange-segment slice) of angle θ on a sphere of radius R?",
+      "back": "\\(2\\theta R^2\\)",
+      "why": "It is \\(\\frac{\\theta}{2\\pi}\\) of the whole surface \\(4\\pi R^2\\).",
+      "from": "Math Lab · Curved space: triangles on a sphere"
+    }
+  ]
+}

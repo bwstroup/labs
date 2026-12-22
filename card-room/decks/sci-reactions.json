@@ -1,0 +1,2058 @@
+{
+  "id": "sci-reactions",
+  "tile": "science",
+  "name": "Named reactions",
+  "blurb": "Organic named reactions from bachelor to PhD level: their reagents and conditions, and which reaction fits a description.",
+  "sources": [
+    "Named Reactions Notebook"
+  ],
+  "cards": [
+    {
+      "id": "rx-sn2-substitution-cond",
+      "front": "Reagents and conditions for SN2 substitution?",
+      "back": "NaOH, DMSO",
+      "why": "One-step backside displacement with inversion of configuration (Walden inversion).",
+      "from": "Named Reactions Notebook · Bachelor · Substitution and elimination"
+    },
+    {
+      "id": "rx-sn2-substitution-name",
+      "front": "Which reaction? One-step backside displacement with inversion of configuration (Walden inversion).",
+      "back": "SN2 substitution",
+      "why": "Conditions: NaOH, DMSO. Rate = k[RX][Nu]. Methyl > 1° > 2°; 3° does not react. Polar aprotic solvents speed it up.",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · Bachelor · Substitution and elimination"
+    },
+    {
+      "id": "rx-sn1-substitution-cond",
+      "front": "Reagents and conditions for SN1 substitution?",
+      "back": "H₂O, heat",
+      "why": "Stepwise ionization to a carbocation, then capture by a weak nucleophile.",
+      "from": "Named Reactions Notebook · Bachelor · Substitution and elimination"
+    },
+    {
+      "id": "rx-sn1-substitution-name",
+      "front": "Which reaction? Stepwise ionization to a carbocation, then capture by a weak nucleophile.",
+      "back": "SN1 substitution",
+      "why": "Conditions: H₂O, heat. Rate = k[RX]. Racemization at a stereocenter. Watch for hydride and alkyl shifts and competing E1.",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · Bachelor · Substitution and elimination"
+    },
+    {
+      "id": "rx-e2-elimination-cond",
+      "front": "Reagents and conditions for E2 elimination?",
+      "back": "NaOEt, EtOH, heat",
+      "why": "Concerted, anti-periplanar loss of H–X to give the more substituted alkene (Zaitsev).",
+      "from": "Named Reactions Notebook · Bachelor · Substitution and elimination"
+    },
+    {
+      "id": "rx-e2-elimination-name",
+      "front": "Which reaction? Concerted, anti-periplanar loss of H–X to give the more substituted alkene (Zaitsev).",
+      "back": "E2 elimination",
+      "why": "Conditions: NaOEt, EtOH, heat. Bulky bases (t-BuOK, LDA) give the less substituted Hofmann alkene. In cyclohexanes H and X must both be axial.",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · Bachelor · Substitution and elimination"
+    },
+    {
+      "id": "rx-e1-dehydration-of-alcohols-cond",
+      "front": "Reagents and conditions for E1 dehydration of alcohols?",
+      "back": "H₂SO₄, heat",
+      "why": "Acid turns OH into a leaving group; the cation loses a β-proton to give the Zaitsev alkene.",
+      "from": "Named Reactions Notebook · Bachelor · Substitution and elimination"
+    },
+    {
+      "id": "rx-e1-dehydration-of-alcohols-name",
+      "front": "Which reaction? Acid turns OH into a leaving group; the cation loses a β-proton to give the Zaitsev alkene.",
+      "back": "E1 dehydration of alcohols",
+      "why": "Conditions: H₂SO₄, heat. Reversible: remove the alkene by distillation. The cation can rearrange first.",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · Bachelor · Substitution and elimination"
+    },
+    {
+      "id": "rx-williamson-ether-synthesis-cond",
+      "front": "Reagents and conditions for the Williamson ether synthesis?",
+      "back": "K₂CO₃ or NaH, DMF",
+      "why": "An alkoxide or phenoxide displaces a primary halide by SN2.",
+      "from": "Named Reactions Notebook · Bachelor · Substitution and elimination"
+    },
+    {
+      "id": "rx-williamson-ether-synthesis-name",
+      "front": "Which reaction? An alkoxide or phenoxide displaces a primary halide by SN2.",
+      "back": "Williamson ether synthesis",
+      "why": "Conditions: K₂CO₃ or NaH, DMF. Choose the disconnection that puts the leaving group on the less hindered carbon. 2° and 3° halides eliminate instead.",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · Bachelor · Substitution and elimination"
+    },
+    {
+      "id": "rx-alcohol-to-alkyl-halide-socl2-pbr3-cond",
+      "front": "Reagents and conditions for the Alcohol to alkyl halide?",
+      "back": "SOCl₂, pyridine",
+      "why": "Converts OH into a good leaving group in situ, then chloride displaces it.",
+      "from": "Named Reactions Notebook · Bachelor · Substitution and elimination"
+    },
+    {
+      "id": "rx-alcohol-to-alkyl-halide-socl2-pbr3-name",
+      "front": "Which reaction? Converts OH into a good leaving group in situ, then chloride displaces it.",
+      "back": "Alcohol to alkyl halide (SOCl₂, PBr₃)",
+      "why": "Conditions: SOCl₂, pyridine. With pyridine: inversion. Without it, SNi can give retention. PBr₃ works the same way through a phosphite ester, with inversion.",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · Bachelor · Substitution and elimination"
+    },
+    {
+      "id": "rx-tosylate-formation-cond",
+      "front": "Reagents and conditions for the Tosylate formation?",
+      "back": "TsCl, pyridine",
+      "why": "Makes OH a leaving group with retention, because the C–O bond is never broken.",
+      "from": "Named Reactions Notebook · Bachelor · Substitution and elimination"
+    },
+    {
+      "id": "rx-tosylate-formation-name",
+      "front": "Which reaction? Makes OH a leaving group with retention, because the C–O bond is never broken.",
+      "back": "Tosylate formation",
+      "why": "Conditions: TsCl, pyridine. Tosylate then leaves in SN2 (inversion) or E2. Mesylate and triflate behave alike; triflate is roughly 10⁴ times better as a leaving group.",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · Bachelor · Substitution and elimination"
+    },
+    {
+      "id": "rx-epoxide-ring-opening-cond",
+      "front": "Reagents and conditions for the Epoxide ring opening?",
+      "back": "NaOMe, MeOH",
+      "why": "Strain-driven SN2 opening; base attacks the less hindered carbon, anti to the oxygen.",
+      "from": "Named Reactions Notebook · Bachelor · Substitution and elimination"
+    },
+    {
+      "id": "rx-epoxide-ring-opening-name",
+      "front": "Which reaction? Strain-driven SN2 opening; base attacks the less hindered carbon, anti to the oxygen.",
+      "back": "Epoxide ring opening",
+      "why": "Conditions: NaOMe, MeOH. Under acid, the nucleophile attacks the more substituted carbon (cation-like transition state). Both are anti additions.",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · Bachelor · Substitution and elimination"
+    },
+    {
+      "id": "rx-free-radical-halogenation-cond",
+      "front": "Reagents and conditions for the Free-radical halogenation?",
+      "back": "Br₂, hν",
+      "why": "A radical chain replaces the weakest C–H bond with C–Br.",
+      "from": "Named Reactions Notebook · Bachelor · Substitution and elimination"
+    },
+    {
+      "id": "rx-free-radical-halogenation-name",
+      "front": "Which reaction? A radical chain replaces the weakest C–H bond with C–Br.",
+      "back": "Free-radical halogenation",
+      "why": "Conditions: Br₂, hν. Bromination is highly selective (3° ≫ 2° ≫ 1°), a late transition state by Hammond. Chlorination is fast and unselective. NBS brominates allylic and benzylic positions.",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · Bachelor · Substitution and elimination"
+    },
+    {
+      "id": "rx-gabriel-amine-synthesis-cond",
+      "front": "Reagents and conditions for the Gabriel amine synthesis?",
+      "back": "1. DMF; 2. N₂H₄, EtOH, heat",
+      "why": "Phthalimide acts as a protected NH₂⁻, so the amine cannot over-alkylate.",
+      "from": "Named Reactions Notebook · Bachelor · Substitution and elimination"
+    },
+    {
+      "id": "rx-gabriel-amine-synthesis-name",
+      "front": "Which reaction? Phthalimide acts as a protected NH₂⁻, so the amine cannot over-alkylate.",
+      "back": "Gabriel amine synthesis",
+      "why": "Conditions: 1. DMF; 2. N₂H₄, EtOH, heat. Primary amines only. The imide N–H has pKa about 8.3, so K₂CO₃ or KOH deprotonates it.",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · Bachelor · Substitution and elimination"
+    },
+    {
+      "id": "rx-hydrohalogenation-markovnikov-cond",
+      "front": "Reagents and conditions for the Hydrohalogenation (Markovnikov)?",
+      "back": "HBr",
+      "why": "H adds to the less substituted carbon; the halide caps the more stable cation.",
+      "from": "Named Reactions Notebook · Bachelor · Additions to alkenes and alkynes"
+    },
+    {
+      "id": "rx-hydrohalogenation-markovnikov-name",
+      "front": "Which reaction? H adds to the less substituted carbon; the halide caps the more stable cation.",
+      "back": "Hydrohalogenation (Markovnikov)",
+      "why": "Conditions: HBr. Regiochemistry follows cation stability. Expect rearrangements when a better cation is one shift away.",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · Bachelor · Additions to alkenes and alkynes"
+    },
+    {
+      "id": "rx-acid-catalyzed-hydration-cond",
+      "front": "Reagents and conditions for the Acid-catalyzed hydration?",
+      "back": "H₂SO₄, H₂O",
+      "why": "Markovnikov addition of water through a carbocation; the reverse of E1 dehydration.",
+      "from": "Named Reactions Notebook · Bachelor · Additions to alkenes and alkynes"
+    },
+    {
+      "id": "rx-acid-catalyzed-hydration-name",
+      "front": "Which reaction? Markovnikov addition of water through a carbocation; the reverse of E1 dehydration.",
+      "back": "Acid-catalyzed hydration",
+      "why": "Conditions: H₂SO₄, H₂O. Use oxymercuration when you need Markovnikov water without rearrangement.",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · Bachelor · Additions to alkenes and alkynes"
+    },
+    {
+      "id": "rx-oxymercurationdemercuration-cond",
+      "front": "Reagents and conditions for the Oxymercuration–demercuration?",
+      "back": "1. Hg(OAc)₂, H₂O; 2. NaBH₄",
+      "why": "Markovnikov hydration with no rearrangement, through a bridged mercurinium ion.",
+      "from": "Named Reactions Notebook · Bachelor · Additions to alkenes and alkynes"
+    },
+    {
+      "id": "rx-oxymercurationdemercuration-name",
+      "front": "Which reaction? Markovnikov hydration with no rearrangement, through a bridged mercurinium ion.",
+      "back": "Oxymercuration–demercuration",
+      "why": "Conditions: 1. Hg(OAc)₂, H₂O; 2. NaBH₄. In an alcohol solvent the same reaction makes ethers (alkoxymercuration).",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · Bachelor · Additions to alkenes and alkynes"
+    },
+    {
+      "id": "rx-hydroborationoxidation-brown-cond",
+      "front": "Reagents and conditions for the Hydroboration–oxidation (Brown)?",
+      "back": "1. BH₃·THF; 2. H₂O₂, NaOH",
+      "why": "Anti-Markovnikov, syn addition of H and OH.",
+      "from": "Named Reactions Notebook · Bachelor · Additions to alkenes and alkynes"
+    },
+    {
+      "id": "rx-hydroborationoxidation-brown-name",
+      "front": "Which reaction? Anti-Markovnikov, syn addition of H and OH.",
+      "back": "Hydroboration–oxidation (Brown)",
+      "why": "Conditions: 1. BH₃·THF; 2. H₂O₂, NaOH. Boron takes the less hindered carbon for steric and electronic reasons. 9-BBN and disiamylborane raise the selectivity.",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · Bachelor · Additions to alkenes and alkynes"
+    },
+    {
+      "id": "rx-halogenation-of-alkenes-name",
+      "front": "Which reaction? Anti addition of X₂ through a cyclic halonium ion; cyclohexene gives the trans-dibromide.",
+      "back": "Halogenation of alkenes",
+      "why": "Conditions: CH₂Cl₂. Stereospecific: cis-alkenes give racemic product, trans-alkenes give meso (for symmetric cases). One enantiomer of the racemic trans product is drawn.",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · Bachelor · Additions to alkenes and alkynes"
+    },
+    {
+      "id": "rx-halohydrin-formation-cond",
+      "front": "Reagents and conditions for the Halohydrin formation?",
+      "back": "Br₂, H₂O",
+      "why": "Water opens the bromonium ion: anti addition, OH on the more substituted carbon.",
+      "from": "Named Reactions Notebook · Bachelor · Additions to alkenes and alkynes"
+    },
+    {
+      "id": "rx-halohydrin-formation-name",
+      "front": "Which reaction? Water opens the bromonium ion: anti addition, OH on the more substituted carbon.",
+      "back": "Halohydrin formation",
+      "why": "Conditions: Br₂, H₂O. Treat the halohydrin with base to close an epoxide by intramolecular SN2. One enantiomer of the racemic trans product is drawn.",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · Bachelor · Additions to alkenes and alkynes"
+    },
+    {
+      "id": "rx-epoxidation-with-a-peracid-prilezhaev-cond",
+      "front": "Reagents and conditions for the Epoxidation with a peracid (Prilezhaev)?",
+      "back": "mCPBA, CH₂Cl₂",
+      "why": "Concerted, syn transfer of one oxygen; the alkene geometry is preserved.",
+      "from": "Named Reactions Notebook · Bachelor · Additions to alkenes and alkynes"
+    },
+    {
+      "id": "rx-epoxidation-with-a-peracid-prilezhaev-name",
+      "front": "Which reaction? Concerted, syn transfer of one oxygen; the alkene geometry is preserved.",
+      "back": "Epoxidation with a peracid (Prilezhaev)",
+      "why": "Conditions: mCPBA, CH₂Cl₂. More electron-rich alkenes react faster. Allylic OH directs delivery to the same face.",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · Bachelor · Additions to alkenes and alkynes"
+    },
+    {
+      "id": "rx-syn-dihydroxylation-oso4-cond",
+      "front": "Reagents and conditions for the Syn dihydroxylation?",
+      "back": "OsO₄ (cat.), NMO",
+      "why": "A [3+2] cycloaddition gives an osmate ester; hydrolysis leaves the cis-diol.",
+      "from": "Named Reactions Notebook · Bachelor · Additions to alkenes and alkynes"
+    },
+    {
+      "id": "rx-syn-dihydroxylation-oso4-name",
+      "front": "Which reaction? A [3+2] cycloaddition gives an osmate ester; hydrolysis leaves the cis-diol.",
+      "back": "Syn dihydroxylation (OsO₄)",
+      "why": "Conditions: OsO₄ (cat.), NMO. Catalytic osmium with NMO is the Upjohn procedure. For anti diols, epoxidize then open with water.",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · Bachelor · Additions to alkenes and alkynes"
+    },
+    {
+      "id": "rx-ozonolysis-cond",
+      "front": "Reagents and conditions for the Ozonolysis?",
+      "back": "1. O₃, −78 °C; 2. Me₂S",
+      "why": "Cleaves C=C into two carbonyls through the Criegee mechanism.",
+      "from": "Named Reactions Notebook · Bachelor · Additions to alkenes and alkynes"
+    },
+    {
+      "id": "rx-ozonolysis-name",
+      "front": "Which reaction? Cleaves C=C into two carbonyls through the Criegee mechanism.",
+      "back": "Ozonolysis",
+      "why": "Conditions: 1. O₃, −78 °C; 2. Me₂S. Reductive workup (Me₂S, Zn) keeps aldehydes; oxidative workup (H₂O₂) gives carboxylic acids.",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · Bachelor · Additions to alkenes and alkynes"
+    },
+    {
+      "id": "rx-alkyne-hydration-cond",
+      "front": "Reagents and conditions for the Alkyne hydration?",
+      "back": "HgSO₄, H₂SO₄, H₂O",
+      "why": "Markovnikov water addition gives an enol, which tautomerizes to the methyl ketone.",
+      "from": "Named Reactions Notebook · Bachelor · Additions to alkenes and alkynes"
+    },
+    {
+      "id": "rx-alkyne-hydration-name",
+      "front": "Which reaction? Markovnikov water addition gives an enol, which tautomerizes to the methyl ketone.",
+      "back": "Alkyne hydration",
+      "why": "Conditions: HgSO₄, H₂SO₄, H₂O. Hydroboration with a bulky borane, then H₂O₂, gives the aldehyde instead.",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · Bachelor · Additions to alkenes and alkynes"
+    },
+    {
+      "id": "rx-radical-addition-of-hbr-peroxide-effect-cond",
+      "front": "Reagents and conditions for the Radical addition of HBr (peroxide effect)?",
+      "back": "HBr, ROOR, heat",
+      "why": "Anti-Markovnikov HBr addition by a radical chain (Kharasch).",
+      "from": "Named Reactions Notebook · Bachelor · Additions to alkenes and alkynes"
+    },
+    {
+      "id": "rx-radical-addition-of-hbr-peroxide-effect-name",
+      "front": "Which reaction? Anti-Markovnikov HBr addition by a radical chain (Kharasch).",
+      "back": "Radical addition of HBr (peroxide effect)",
+      "why": "Conditions: HBr, ROOR, heat. Works for HBr only: both propagation steps are exothermic only for bromine.",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · Bachelor · Additions to alkenes and alkynes"
+    },
+    {
+      "id": "rx-simmonssmith-cyclopropanation-cond",
+      "front": "Reagents and conditions for the Simmons–Smith cyclopropanation?",
+      "back": "CH₂I₂, Zn(Cu), Et₂O",
+      "why": "A zinc carbenoid delivers CH₂ to one face of the alkene, stereospecifically.",
+      "from": "Named Reactions Notebook · Bachelor · Additions to alkenes and alkynes"
+    },
+    {
+      "id": "rx-simmonssmith-cyclopropanation-name",
+      "front": "Which reaction? A zinc carbenoid delivers CH₂ to one face of the alkene, stereospecifically.",
+      "back": "Simmons–Smith cyclopropanation",
+      "why": "Conditions: CH₂I₂, Zn(Cu), Et₂O. Allylic alcohols direct the carbenoid to their own face. Furukawa variant: Et₂Zn, CH₂I₂.",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · Bachelor · Additions to alkenes and alkynes"
+    },
+    {
+      "id": "rx-grignard-addition-name",
+      "front": "Which reaction? A carbanion equivalent adds to the carbonyl to make a new C–C bond and an alcohol.",
+      "back": "Grignard addition",
+      "why": "Conditions: 1. Et₂O; 2. H₃O⁺. Aldehydes give 2° alcohols, ketones 3°, esters 3° with two equivalents, CO₂ gives acids. Any acidic proton kills the reagent.",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · Bachelor · Carbonyl and enolate chemistry"
+    },
+    {
+      "id": "rx-acetal-formation-cond",
+      "front": "Reagents and conditions for the Acetal formation?",
+      "back": "TsOH (cat.), benzene, −H₂O",
+      "why": "Acid-catalyzed exchange of C=O for two C–O bonds; the standard carbonyl protecting group.",
+      "from": "Named Reactions Notebook · Bachelor · Carbonyl and enolate chemistry"
+    },
+    {
+      "id": "rx-acetal-formation-name",
+      "front": "Which reaction? Acid-catalyzed exchange of C=O for two C–O bonds; the standard carbonyl protecting group.",
+      "back": "Acetal formation",
+      "why": "Conditions: TsOH (cat.), benzene, −H₂O. Every step is reversible: drive it with a Dean–Stark trap, remove it with aqueous acid. Stable to base, hydride, and organometallics.",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · Bachelor · Carbonyl and enolate chemistry"
+    },
+    {
+      "id": "rx-imine-and-enamine-formation-cond",
+      "front": "Reagents and conditions for the Imine and enamine formation?",
+      "back": "cat. H⁺, −H₂O",
+      "why": "Primary amines give imines; secondary amines, with no N–H to lose, give enamines.",
+      "from": "Named Reactions Notebook · Bachelor · Carbonyl and enolate chemistry"
+    },
+    {
+      "id": "rx-imine-and-enamine-formation-name",
+      "front": "Which reaction? Primary amines give imines; secondary amines, with no N–H to lose, give enamines.",
+      "back": "Imine and enamine formation",
+      "why": "Conditions: cat. H⁺, −H₂O. Fastest near pH 4 to 5: enough acid to lose water, not enough to protonate all the amine.",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · Bachelor · Carbonyl and enolate chemistry"
+    },
+    {
+      "id": "rx-fischer-esterification-cond",
+      "front": "Reagents and conditions for the Fischer esterification?",
+      "back": "H₂SO₄ (cat.), heat",
+      "why": "Acid-catalyzed acyl substitution of OH by OR, through a tetrahedral intermediate.",
+      "from": "Named Reactions Notebook · Bachelor · Carbonyl and enolate chemistry"
+    },
+    {
+      "id": "rx-fischer-esterification-name",
+      "front": "Which reaction? Acid-catalyzed acyl substitution of OH by OR, through a tetrahedral intermediate.",
+      "back": "Fischer esterification",
+      "why": "Conditions: H₂SO₄ (cat.), heat. Remember PADPED. Equilibrium constant near 1: use excess alcohol or remove water.",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · Bachelor · Carbonyl and enolate chemistry"
+    },
+    {
+      "id": "rx-saponification-cond",
+      "front": "Reagents and conditions for the Saponification?",
+      "back": "NaOH, H₂O",
+      "why": "Base-promoted ester hydrolysis, made irreversible by the final acid–base step.",
+      "from": "Named Reactions Notebook · Bachelor · Carbonyl and enolate chemistry"
+    },
+    {
+      "id": "rx-saponification-name",
+      "front": "Which reaction? Base-promoted ester hydrolysis, made irreversible by the final acid–base step.",
+      "back": "Saponification",
+      "why": "Conditions: NaOH, H₂O. Acyl–oxygen cleavage, shown by ¹⁸O labeling. Acidify on workup to get the free acid.",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · Bachelor · Carbonyl and enolate chemistry"
+    },
+    {
+      "id": "rx-amide-from-an-acid-chloride-cond",
+      "front": "Reagents and conditions for the Amide from an acid chloride?",
+      "back": "Et₃N, CH₂Cl₂",
+      "why": "Addition–elimination at an acyl carbon with a good leaving group.",
+      "from": "Named Reactions Notebook · Bachelor · Carbonyl and enolate chemistry"
+    },
+    {
+      "id": "rx-amide-from-an-acid-chloride-name",
+      "front": "Which reaction? Addition–elimination at an acyl carbon with a good leaving group.",
+      "back": "Amide from an acid chloride",
+      "why": "Conditions: Et₃N, CH₂Cl₂. Reactivity: acid chloride > anhydride > ester > amide. You can only go downhill.",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · Bachelor · Carbonyl and enolate chemistry"
+    },
+    {
+      "id": "rx-aldol-reaction-and-condensation-cond",
+      "front": "Reagents and conditions for the Aldol reaction and condensation?",
+      "back": "NaOH, H₂O; then heat",
+      "why": "An enolate adds to a second carbonyl; heating dehydrates the β-hydroxy carbonyl to the enone.",
+      "from": "Named Reactions Notebook · Bachelor · Carbonyl and enolate chemistry"
+    },
+    {
+      "id": "rx-aldol-reaction-and-condensation-name",
+      "front": "Which reaction? An enolate adds to a second carbonyl; heating dehydrates the β-hydroxy carbonyl to the enone.",
+      "back": "Aldol reaction and condensation",
+      "why": "Conditions: NaOH, H₂O; then heat. Crossed aldols need one non-enolizable partner or a preformed enolate (LDA).",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · Bachelor · Carbonyl and enolate chemistry"
+    },
+    {
+      "id": "rx-claisen-condensation-cond",
+      "front": "Reagents and conditions for the Claisen condensation?",
+      "back": "1. NaOEt, EtOH; 2. H₃O⁺",
+      "why": "An ester enolate attacks a second ester to give a β-keto ester.",
+      "from": "Named Reactions Notebook · Bachelor · Carbonyl and enolate chemistry"
+    },
+    {
+      "id": "rx-claisen-condensation-name",
+      "front": "Which reaction? An ester enolate attacks a second ester to give a β-keto ester.",
+      "back": "Claisen condensation",
+      "why": "Conditions: 1. NaOEt, EtOH; 2. H₃O⁺. Needs a full equivalent of base and two α-hydrogens. Match the alkoxide to the ester to avoid transesterification.",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · Bachelor · Carbonyl and enolate chemistry"
+    },
+    {
+      "id": "rx-michael-addition-cond",
+      "front": "Reagents and conditions for the Michael addition?",
+      "back": "NaOEt (cat.), EtOH",
+      "why": "A stabilized enolate adds to the β-carbon of an α,β-unsaturated carbonyl (1,4-addition).",
+      "from": "Named Reactions Notebook · Bachelor · Carbonyl and enolate chemistry"
+    },
+    {
+      "id": "rx-michael-addition-name",
+      "front": "Which reaction? A stabilized enolate adds to the β-carbon of an α,β-unsaturated carbonyl (1,4-addition).",
+      "back": "Michael addition",
+      "why": "Conditions: NaOEt (cat.), EtOH. Soft, stabilized nucleophiles go 1,4; hard ones (RLi, RMgX) go 1,2. Product is a 1,5-dicarbonyl.",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · Bachelor · Carbonyl and enolate chemistry"
+    },
+    {
+      "id": "rx-robinson-annulation-cond",
+      "front": "Reagents and conditions for the Robinson annulation?",
+      "back": "KOH, MeOH; then heat",
+      "why": "Michael addition, then intramolecular aldol condensation, builds a cyclohexenone ring.",
+      "from": "Named Reactions Notebook · Bachelor · Carbonyl and enolate chemistry"
+    },
+    {
+      "id": "rx-robinson-annulation-name",
+      "front": "Which reaction? Michael addition, then intramolecular aldol condensation, builds a cyclohexenone ring.",
+      "back": "Robinson annulation",
+      "why": "Conditions: KOH, MeOH; then heat. The product here is the Wieland–Miescher ketone, a classic steroid and terpene building block.",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · Bachelor · Carbonyl and enolate chemistry"
+    },
+    {
+      "id": "rx-wittig-reaction-name",
+      "front": "Which reaction? A phosphorus ylide converts C=O into C=C at a defined position.",
+      "back": "Wittig reaction",
+      "why": "Conditions: THF. Driven by the strong P=O bond. Unstabilized ylides give Z-alkenes, stabilized ylides E. Make the ylide from PPh₃, RCH₂X, then base.",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · Bachelor · Carbonyl and enolate chemistry"
+    },
+    {
+      "id": "rx-malonic-ester-synthesis-cond",
+      "front": "Reagents and conditions for the Malonic ester synthesis?",
+      "back": "1. NaOEt; 2. H₃O⁺, heat",
+      "why": "Alkylate malonate, hydrolyze, decarboxylate: a two-carbon homologation to a carboxylic acid.",
+      "from": "Named Reactions Notebook · Bachelor · Carbonyl and enolate chemistry"
+    },
+    {
+      "id": "rx-malonic-ester-synthesis-name",
+      "front": "Which reaction? Alkylate malonate, hydrolyze, decarboxylate: a two-carbon homologation to a carboxylic acid.",
+      "back": "Malonic ester synthesis",
+      "why": "Conditions: 1. NaOEt; 2. H₃O⁺, heat. Acetoacetic ester synthesis is the same sequence and gives a methyl ketone.",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · Bachelor · Carbonyl and enolate chemistry"
+    },
+    {
+      "id": "rx-hellvolhardzelinsky-bromination-cond",
+      "front": "Reagents and conditions for the Hell–Volhard–Zelinsky bromination?",
+      "back": "1. Br₂, PBr₃ (cat.); 2. H₂O",
+      "why": "α-Bromination of a carboxylic acid through the acyl bromide enol.",
+      "from": "Named Reactions Notebook · Bachelor · Carbonyl and enolate chemistry"
+    },
+    {
+      "id": "rx-hellvolhardzelinsky-bromination-name",
+      "front": "Which reaction? α-Bromination of a carboxylic acid through the acyl bromide enol.",
+      "back": "Hell–Volhard–Zelinsky bromination",
+      "why": "Conditions: 1. Br₂, PBr₃ (cat.); 2. H₂O. The α-bromo acid plus NH₃ gives an amino acid.",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · Bachelor · Carbonyl and enolate chemistry"
+    },
+    {
+      "id": "rx-haloform-reaction-cond",
+      "front": "Reagents and conditions for the Haloform reaction?",
+      "back": "I₂, NaOH, H₂O",
+      "why": "A methyl ketone is tri-halogenated at the α-carbon, then cleaved to a carboxylate and HCX₃.",
+      "from": "Named Reactions Notebook · Bachelor · Carbonyl and enolate chemistry"
+    },
+    {
+      "id": "rx-haloform-reaction-name",
+      "front": "Which reaction? A methyl ketone is tri-halogenated at the α-carbon, then cleaved to a carboxylate and HCX₃.",
+      "back": "Haloform reaction",
+      "why": "Conditions: I₂, NaOH, H₂O. Yellow CHI₃ precipitate is the classical test for methyl ketones.",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · Bachelor · Carbonyl and enolate chemistry"
+    },
+    {
+      "id": "rx-reductive-amination-cond",
+      "front": "Reagents and conditions for the Reductive amination?",
+      "back": "NaBH₃CN, MeOH, pH 5",
+      "why": "Condense to an iminium ion and reduce it in the same pot.",
+      "from": "Named Reactions Notebook · Bachelor · Carbonyl and enolate chemistry"
+    },
+    {
+      "id": "rx-reductive-amination-name",
+      "front": "Which reaction? Condense to an iminium ion and reduce it in the same pot.",
+      "back": "Reductive amination",
+      "why": "Conditions: NaBH₃CN, MeOH, pH 5. NaBH₃CN and NaBH(OAc)₃ reduce iminium ions faster than ketones, so everything can go in together. Avoids over-alkylation.",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · Bachelor · Carbonyl and enolate chemistry"
+    },
+    {
+      "id": "rx-hydride-reduction-nabh4-lialh4-cond",
+      "front": "Reagents and conditions for the Hydride reduction?",
+      "back": "NaBH₄, MeOH",
+      "why": "Nucleophilic hydride adds to the carbonyl carbon.",
+      "from": "Named Reactions Notebook · Bachelor · Oxidation and reduction"
+    },
+    {
+      "id": "rx-hydride-reduction-nabh4-lialh4-name",
+      "front": "Which reaction? Nucleophilic hydride adds to the carbonyl carbon.",
+      "back": "Hydride reduction (NaBH₄, LiAlH₄)",
+      "why": "Conditions: NaBH₄, MeOH. NaBH₄: aldehydes and ketones only. LiAlH₄: also esters, acids, amides, nitriles; must be anhydrous.",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · Bachelor · Oxidation and reduction"
+    },
+    {
+      "id": "rx-chromium-oxidation-pcc-jones-cond",
+      "front": "Reagents and conditions for the Chromium oxidation?",
+      "back": "PCC, CH₂Cl₂",
+      "why": "Alcohol oxidation through a chromate ester and an E2-like loss of the carbinol hydrogen.",
+      "from": "Named Reactions Notebook · Bachelor · Oxidation and reduction"
+    },
+    {
+      "id": "rx-chromium-oxidation-pcc-jones-name",
+      "front": "Which reaction? Alcohol oxidation through a chromate ester and an E2-like loss of the carbinol hydrogen.",
+      "back": "Chromium oxidation (PCC, Jones)",
+      "why": "Conditions: PCC, CH₂Cl₂. PCC (anhydrous) stops at the aldehyde. Jones reagent (CrO₃, H₂SO₄, water) continues through the hydrate to the acid. 3° alcohols do not react.",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · Bachelor · Oxidation and reduction"
+    },
+    {
+      "id": "rx-alkyne-reduction-lindlar-and-dissolving-metal-cond",
+      "front": "Reagents and conditions for the Alkyne reduction: Lindlar and dissolving metal?",
+      "back": "H₂, Lindlar catalyst",
+      "why": "Poisoned Pd adds H₂ syn to give the Z-alkene; Na in NH₃ gives the E-alkene.",
+      "from": "Named Reactions Notebook · Bachelor · Oxidation and reduction"
+    },
+    {
+      "id": "rx-alkyne-reduction-lindlar-and-dissolving-metal-name",
+      "front": "Which reaction? Poisoned Pd adds H₂ syn to give the Z-alkene; Na in NH₃ gives the E-alkene.",
+      "back": "Alkyne reduction: Lindlar and dissolving metal",
+      "why": "Conditions: H₂, Lindlar catalyst. Plain Pd/C takes the alkyne all the way to the alkane.",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · Bachelor · Oxidation and reduction"
+    },
+    {
+      "id": "rx-wolffkishner-reduction-cond",
+      "front": "Reagents and conditions for the Wolff–Kishner reduction?",
+      "back": "N₂H₄, KOH, ethylene glycol, 200 °C",
+      "why": "Reduces C=O to CH₂ under basic conditions by loss of N₂ from the hydrazone.",
+      "from": "Named Reactions Notebook · Bachelor · Oxidation and reduction"
+    },
+    {
+      "id": "rx-wolffkishner-reduction-name",
+      "front": "Which reaction? Reduces C=O to CH₂ under basic conditions by loss of N₂ from the hydrazone.",
+      "back": "Wolff–Kishner reduction",
+      "why": "Conditions: N₂H₄, KOH, ethylene glycol, 200 °C. Clemmensen (Zn(Hg), HCl) does the same under acid. Pick whichever the rest of the molecule tolerates.",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · Bachelor · Oxidation and reduction"
+    },
+    {
+      "id": "rx-electrophilic-aromatic-nitration-cond",
+      "front": "Reagents and conditions for the Electrophilic aromatic nitration?",
+      "back": "HNO₃, H₂SO₄",
+      "why": "The template for all electrophilic aromatic substitution: attack, arenium ion, re-aromatize.",
+      "from": "Named Reactions Notebook · Bachelor · Aromatic and heterocycle chemistry"
+    },
+    {
+      "id": "rx-electrophilic-aromatic-nitration-name",
+      "front": "Which reaction? The template for all electrophilic aromatic substitution: attack, arenium ion, re-aromatize.",
+      "back": "Electrophilic aromatic nitration",
+      "why": "Conditions: HNO₃, H₂SO₄. Donors direct ortho/para and activate; acceptors direct meta and deactivate; halogens are ortho/para but deactivating.",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · Bachelor · Aromatic and heterocycle chemistry"
+    },
+    {
+      "id": "rx-friedelcrafts-alkylation-cond",
+      "front": "Reagents and conditions for the Friedel–Crafts alkylation?",
+      "back": "AlCl₃",
+      "why": "A Lewis acid generates a carbocation that alkylates the ring.",
+      "from": "Named Reactions Notebook · Bachelor · Aromatic and heterocycle chemistry"
+    },
+    {
+      "id": "rx-friedelcrafts-alkylation-name",
+      "front": "Which reaction? A Lewis acid generates a carbocation that alkylates the ring.",
+      "back": "Friedel–Crafts alkylation",
+      "why": "Conditions: AlCl₃. Three limits: cations rearrange, the product is more reactive (polyalkylation), and deactivated rings fail.",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · Bachelor · Aromatic and heterocycle chemistry"
+    },
+    {
+      "id": "rx-friedelcrafts-acylation-cond",
+      "front": "Reagents and conditions for the Friedel–Crafts acylation?",
+      "back": "AlCl₃; then H₂O",
+      "why": "An acylium ion acylates the ring cleanly, once.",
+      "from": "Named Reactions Notebook · Bachelor · Aromatic and heterocycle chemistry"
+    },
+    {
+      "id": "rx-friedelcrafts-acylation-name",
+      "front": "Which reaction? An acylium ion acylates the ring cleanly, once.",
+      "back": "Friedel–Crafts acylation",
+      "why": "Conditions: AlCl₃; then H₂O. No rearrangement, no over-reaction. Needs more than one equivalent of AlCl₃ because the ketone binds it. Follow with Wolff–Kishner to get the unrearranged alkyl arene.",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · Bachelor · Aromatic and heterocycle chemistry"
+    },
+    {
+      "id": "rx-nucleophilic-aromatic-substitution-snar-name",
+      "front": "Which reaction? Addition–elimination on an electron-poor arene through a Meisenheimer complex.",
+      "back": "Nucleophilic aromatic substitution (SNAr)",
+      "why": "Conditions: MeOH. Needs an electron-withdrawing group ortho or para. Leaving group order F > Cl > Br > I, because addition is rate-determining.",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · Bachelor · Aromatic and heterocycle chemistry"
+    },
+    {
+      "id": "rx-sandmeyer-reaction-cond",
+      "front": "Reagents and conditions for the Sandmeyer reaction?",
+      "back": "1. NaNO₂, HCl, 0 °C; 2. CuBr",
+      "why": "An aryl amine becomes a diazonium salt, which copper(I) converts to an aryl halide or nitrile.",
+      "from": "Named Reactions Notebook · Bachelor · Aromatic and heterocycle chemistry"
+    },
+    {
+      "id": "rx-sandmeyer-reaction-name",
+      "front": "Which reaction? An aryl amine becomes a diazonium salt, which copper(I) converts to an aryl halide or nitrile.",
+      "back": "Sandmeyer reaction",
+      "why": "Conditions: 1. NaNO₂, HCl, 0 °C; 2. CuBr. Also: CuCl, CuCN; KI for ArI; H₂O with heat for phenols; HBF₄ for ArF (Balz–Schiemann); H₃PO₂ for Ar–H.",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · Bachelor · Aromatic and heterocycle chemistry"
+    },
+    {
+      "id": "rx-dielsalder-reaction-name",
+      "front": "Which reaction? Concerted [4+2] cycloaddition of a diene and a dienophile to make a cyclohexene.",
+      "back": "Diels–Alder reaction",
+      "why": "Conditions: heat. Diene must be s-cis. Stereospecific and suprafacial on both partners; endo product preferred. Electron-rich diene plus electron-poor dienophile (HOMO–LUMO).",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · Bachelor · Pericyclic reactions"
+    },
+    {
+      "id": "rx-carbocation-rearrangement-wagnermeerwein-cond",
+      "front": "Reagents and conditions for the Carbocation rearrangement (Wagner–Meerwein)?",
+      "back": "H₂SO₄, heat",
+      "why": "A 1,2-hydride or alkyl shift turns a cation into a more stable one before it reacts.",
+      "from": "Named Reactions Notebook · Bachelor · Rearrangements"
+    },
+    {
+      "id": "rx-carbocation-rearrangement-wagnermeerwein-name",
+      "front": "Which reaction? A 1,2-hydride or alkyl shift turns a cation into a more stable one before it reacts.",
+      "back": "Carbocation rearrangement (Wagner–Meerwein)",
+      "why": "Conditions: H₂SO₄, heat. The migrating group moves with its bonding pair. Check for this whenever a cation forms next to a more substituted carbon.",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · Bachelor · Rearrangements"
+    },
+    {
+      "id": "rx-pinacol-rearrangement-cond",
+      "front": "Reagents and conditions for the Pinacol rearrangement?",
+      "back": "H₂SO₄",
+      "why": "A 1,2-diol loses water and a group migrates to give a ketone.",
+      "from": "Named Reactions Notebook · Bachelor · Rearrangements"
+    },
+    {
+      "id": "rx-pinacol-rearrangement-name",
+      "front": "Which reaction? A 1,2-diol loses water and a group migrates to give a ketone.",
+      "back": "Pinacol rearrangement",
+      "why": "Conditions: H₂SO₄. Driven by forming C=O. The group best able to stabilize positive charge migrates; the more stable cation forms first.",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · Bachelor · Rearrangements"
+    },
+    {
+      "id": "rx-hofmann-rearrangement-cond",
+      "front": "Reagents and conditions for the Hofmann rearrangement?",
+      "back": "Br₂, NaOH, H₂O",
+      "why": "A primary amide loses its carbonyl carbon to give the amine with one fewer carbon.",
+      "from": "Named Reactions Notebook · Bachelor · Rearrangements"
+    },
+    {
+      "id": "rx-hofmann-rearrangement-name",
+      "front": "Which reaction? A primary amide loses its carbonyl carbon to give the amine with one fewer carbon.",
+      "back": "Hofmann rearrangement",
+      "why": "Conditions: Br₂, NaOH, H₂O. The migrating group keeps its configuration. Curtius, Schmidt, and Lossen all pass through the same isocyanate.",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · Bachelor · Rearrangements"
+    },
+    {
+      "id": "rx-baeyervilliger-oxidation-cond",
+      "front": "Reagents and conditions for the Baeyer–Villiger oxidation?",
+      "back": "mCPBA, CH₂Cl₂",
+      "why": "A peracid inserts oxygen next to a carbonyl: ketone to ester, cyclic ketone to lactone.",
+      "from": "Named Reactions Notebook · Bachelor · Rearrangements"
+    },
+    {
+      "id": "rx-baeyervilliger-oxidation-name",
+      "front": "Which reaction? A peracid inserts oxygen next to a carbonyl: ketone to ester, cyclic ketone to lactone.",
+      "back": "Baeyer–Villiger oxidation",
+      "why": "Conditions: mCPBA, CH₂Cl₂. Migratory aptitude: 3° > 2° ≈ aryl > 1° > methyl. Migration is with retention.",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · Bachelor · Rearrangements"
+    },
+    {
+      "id": "rx-gilman-reagent-conjugate-addition-cond",
+      "front": "Reagents and conditions for the Gilman reagent: conjugate addition?",
+      "back": "1. Me₂CuLi, Et₂O, −78 °C; 2. H₃O⁺",
+      "why": "Lithium dialkylcuprates add 1,4 to enones and couple with alkyl, vinyl, and aryl halides.",
+      "from": "Named Reactions Notebook · Bachelor · Cross-coupling and organometallics"
+    },
+    {
+      "id": "rx-gilman-reagent-conjugate-addition-name",
+      "front": "Which reaction? Lithium dialkylcuprates add 1,4 to enones and couple with alkyl, vinyl, and aryl halides.",
+      "back": "Gilman reagent: conjugate addition",
+      "why": "Conditions: 1. Me₂CuLi, Et₂O, −78 °C; 2. H₃O⁺. Grignard and organolithium reagents attack the carbonyl (1,2). Make cuprates from 2 RLi + CuI.",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · Bachelor · Cross-coupling and organometallics"
+    },
+    {
+      "id": "rx-mitsunobu-reaction-cond",
+      "front": "Reagents and conditions for the Mitsunobu reaction?",
+      "back": "PPh₃, DIAD, THF",
+      "why": "Replaces a secondary alcohol with an acidic nucleophile, with clean inversion.",
+      "from": "Named Reactions Notebook · Master · Substitution and elimination"
+    },
+    {
+      "id": "rx-mitsunobu-reaction-name",
+      "front": "Which reaction? Replaces a secondary alcohol with an acidic nucleophile, with clean inversion.",
+      "back": "Mitsunobu reaction",
+      "why": "Conditions: PPh₃, DIAD, THF. Hydrolyze the ester to invert an alcohol. Also works with phenols, imides, HN₃ (via DPPA), and thioacids.",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · Master · Substitution and elimination"
+    },
+    {
+      "id": "rx-appel-reaction-cond",
+      "front": "Reagents and conditions for the Appel reaction?",
+      "back": "CBr₄, PPh₃, CH₂Cl₂",
+      "why": "Mild, neutral conversion of an alcohol to a halide with inversion.",
+      "from": "Named Reactions Notebook · Master · Substitution and elimination"
+    },
+    {
+      "id": "rx-appel-reaction-name",
+      "front": "Which reaction? Mild, neutral conversion of an alcohol to a halide with inversion.",
+      "back": "Appel reaction",
+      "why": "Conditions: CBr₄, PPh₃, CH₂Cl₂. CCl₄ gives chlorides; I₂ with imidazole gives iodides.",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · Master · Substitution and elimination"
+    },
+    {
+      "id": "rx-michaelisarbuzov-reaction-name",
+      "front": "Which reaction? A trialkyl phosphite and an alkyl halide give a phosphonate, the reagent for HWE olefination.",
+      "back": "Michaelis–Arbuzov reaction",
+      "why": "Conditions: heat. Volatile EtBr distils out and drives the reaction.",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · Master · Substitution and elimination"
+    },
+    {
+      "id": "rx-cope-elimination-name",
+      "front": "Which reaction? A tertiary amine N-oxide undergoes syn elimination through a five-membered cyclic transition state.",
+      "back": "Cope elimination",
+      "why": "Conditions: heat (100–150 °C). Favors the less substituted alkene. Same family: selenoxide elimination (room temperature) and Chugaev xanthate pyrolysis.",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · Master · Substitution and elimination"
+    },
+    {
+      "id": "rx-bartonmccombie-deoxygenation-cond",
+      "front": "Reagents and conditions for the Barton–McCombie deoxygenation?",
+      "back": "Bu₃SnH, AIBN, toluene, heat",
+      "why": "Radical removal of a hydroxyl group through its xanthate.",
+      "from": "Named Reactions Notebook · Master · Substitution and elimination"
+    },
+    {
+      "id": "rx-bartonmccombie-deoxygenation-name",
+      "front": "Which reaction? Radical removal of a hydroxyl group through its xanthate.",
+      "back": "Barton–McCombie deoxygenation",
+      "why": "Conditions: Bu₃SnH, AIBN, toluene, heat. Driven by the strong Sn–S and C=O bonds. Best for 2° alcohols. (TMS)₃SiH is a tin-free alternative.",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · Master · Substitution and elimination"
+    },
+    {
+      "id": "rx-sharpless-asymmetric-epoxidation-cond",
+      "front": "Reagents and conditions for the Sharpless asymmetric epoxidation?",
+      "back": "Ti(OiPr)₄, (+)-DET, t-BuOOH, 4 Å MS, −20 °C",
+      "why": "Enantioselective epoxidation of allylic alcohols directed by a titanium–tartrate complex.",
+      "from": "Named Reactions Notebook · Master · Additions to alkenes and alkynes"
+    },
+    {
+      "id": "rx-sharpless-asymmetric-epoxidation-name",
+      "front": "Which reaction? Enantioselective epoxidation of allylic alcohols directed by a titanium–tartrate complex.",
+      "back": "Sharpless asymmetric epoxidation",
+      "why": "Conditions: Ti(OiPr)₄, (+)-DET, t-BuOOH, 4 Å MS, −20 °C. Mnemonic: draw the allylic alcohol with CH₂OH at lower right; (−)-DET delivers O from the top, (+)-DET from the bottom. Typically above 90% ee. (+)-DET gives the (S)-epoxy alcohol drawn here.",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · Master · Additions to alkenes and alkynes"
+    },
+    {
+      "id": "rx-sharpless-asymmetric-dihydroxylation-cond",
+      "front": "Reagents and conditions for the Sharpless asymmetric dihydroxylation?",
+      "back": "AD-mix-β, t-BuOH/H₂O, 0 °C",
+      "why": "Catalytic OsO₄ with a cinchona alkaloid ligand gives enantioenriched syn diols.",
+      "from": "Named Reactions Notebook · Master · Additions to alkenes and alkynes"
+    },
+    {
+      "id": "rx-sharpless-asymmetric-dihydroxylation-name",
+      "front": "Which reaction? Catalytic OsO₄ with a cinchona alkaloid ligand gives enantioenriched syn diols.",
+      "back": "Sharpless asymmetric dihydroxylation",
+      "why": "Conditions: AD-mix-β, t-BuOH/H₂O, 0 °C. AD-mix-β contains (DHQD)₂PHAL, AD-mix-α contains (DHQ)₂PHAL; they give opposite enantiomers. AD-mix-β with trans-stilbene gives the (R,R)-diol drawn here. Best for trans and trisubstituted alkenes.",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · Master · Additions to alkenes and alkynes"
+    },
+    {
+      "id": "rx-wacker-oxidation-cond",
+      "front": "Reagents and conditions for the Wacker oxidation?",
+      "back": "PdCl₂ (cat.), CuCl, O₂, DMF/H₂O",
+      "why": "Palladium(II) converts a terminal alkene to a methyl ketone.",
+      "from": "Named Reactions Notebook · Master · Additions to alkenes and alkynes"
+    },
+    {
+      "id": "rx-wacker-oxidation-name",
+      "front": "Which reaction? Palladium(II) converts a terminal alkene to a methyl ketone.",
+      "back": "Wacker oxidation",
+      "why": "Conditions: PdCl₂ (cat.), CuCl, O₂, DMF/H₂O. The Tsuji–Wacker version (DMF/H₂O) is the lab-scale method. Markovnikov selectivity.",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · Master · Additions to alkenes and alkynes"
+    },
+    {
+      "id": "rx-hornerwadsworthemmons-olefination-cond",
+      "front": "Reagents and conditions for the Horner–Wadsworth–Emmons olefination?",
+      "back": "NaH, THF",
+      "why": "A stabilized phosphonate carbanion gives E-alkenes; the phosphate by-product washes out with water.",
+      "from": "Named Reactions Notebook · Master · Carbonyl and enolate chemistry"
+    },
+    {
+      "id": "rx-hornerwadsworthemmons-olefination-name",
+      "front": "Which reaction? A stabilized phosphonate carbanion gives E-alkenes; the phosphate by-product washes out with water.",
+      "back": "Horner–Wadsworth–Emmons olefination",
+      "why": "Conditions: NaH, THF. E-selective because the addition is reversible and the anti intermediate collapses faster. Masamune–Roush (LiCl, DBU) for base-sensitive substrates.",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · Master · Carbonyl and enolate chemistry"
+    },
+    {
+      "id": "rx-coreychaykovsky-epoxidation-name",
+      "front": "Which reaction? A sulfur ylide transfers CH₂ to a carbonyl to make an epoxide.",
+      "back": "Corey–Chaykovsky epoxidation",
+      "why": "Conditions: DMSO/THF, 0 °C. Sulfonium ylides give epoxides from enones; sulfoxonium ylides add 1,4 and give cyclopropanes.",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · Master · Carbonyl and enolate chemistry"
+    },
+    {
+      "id": "rx-mannich-reaction-cond",
+      "front": "Reagents and conditions for the Mannich reaction?",
+      "back": "HCl, EtOH, heat",
+      "why": "An enol attacks an iminium ion to give a β-amino ketone.",
+      "from": "Named Reactions Notebook · Master · Carbonyl and enolate chemistry"
+    },
+    {
+      "id": "rx-mannich-reaction-name",
+      "front": "Which reaction? An enol attacks an iminium ion to give a β-amino ketone.",
+      "back": "Mannich reaction",
+      "why": "Conditions: HCl, EtOH, heat. Eschenmoser's salt is a preformed iminium. Heating the quaternized Mannich base gives an enone.",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · Master · Carbonyl and enolate chemistry"
+    },
+    {
+      "id": "rx-knoevenagel-condensation-cond",
+      "front": "Reagents and conditions for the Knoevenagel condensation?",
+      "back": "piperidine (cat.), EtOH",
+      "why": "An active methylene compound condenses with an aldehyde under mild amine catalysis.",
+      "from": "Named Reactions Notebook · Master · Carbonyl and enolate chemistry"
+    },
+    {
+      "id": "rx-knoevenagel-condensation-name",
+      "front": "Which reaction? An active methylene compound condenses with an aldehyde under mild amine catalysis.",
+      "back": "Knoevenagel condensation",
+      "why": "Conditions: piperidine (cat.), EtOH. Doebner modification: malonic acid in pyridine condenses and decarboxylates to the cinnamic acid.",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · Master · Carbonyl and enolate chemistry"
+    },
+    {
+      "id": "rx-dieckmann-condensation-cond",
+      "front": "Reagents and conditions for the Dieckmann condensation?",
+      "back": "1. NaOEt, EtOH; 2. H₃O⁺",
+      "why": "Intramolecular Claisen condensation that closes five- and six-membered rings.",
+      "from": "Named Reactions Notebook · Master · Carbonyl and enolate chemistry"
+    },
+    {
+      "id": "rx-dieckmann-condensation-name",
+      "front": "Which reaction? Intramolecular Claisen condensation that closes five- and six-membered rings.",
+      "back": "Dieckmann condensation",
+      "why": "Conditions: 1. NaOEt, EtOH; 2. H₃O⁺. Decarboxylation afterwards gives the cyclic ketone.",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · Master · Carbonyl and enolate chemistry"
+    },
+    {
+      "id": "rx-stork-enamine-alkylation-name",
+      "front": "Which reaction? An enamine serves as a neutral, mono-alkylating enolate equivalent.",
+      "back": "Stork enamine alkylation",
+      "why": "Conditions: 1. MeCN, heat; 2. H₃O⁺. Works best with reactive electrophiles: allyl, benzyl, α-halo carbonyls, Michael acceptors, acid chlorides.",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · Master · Carbonyl and enolate chemistry"
+    },
+    {
+      "id": "rx-mukaiyama-aldol-reaction-cond",
+      "front": "Reagents and conditions for the Mukaiyama aldol reaction?",
+      "back": "TiCl₄, CH₂Cl₂, −78 °C",
+      "why": "A Lewis acid activates the aldehyde toward a silyl enol ether; a directed crossed aldol.",
+      "from": "Named Reactions Notebook · Master · Carbonyl and enolate chemistry"
+    },
+    {
+      "id": "rx-mukaiyama-aldol-reaction-name",
+      "front": "Which reaction? A Lewis acid activates the aldehyde toward a silyl enol ether; a directed crossed aldol.",
+      "back": "Mukaiyama aldol reaction",
+      "why": "Conditions: TiCl₄, CH₂Cl₂, −78 °C. Open (acyclic) transition state, so selectivity differs from boron or lithium enolates. Chiral Lewis acids make it asymmetric.",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · Master · Carbonyl and enolate chemistry"
+    },
+    {
+      "id": "rx-weinreb-ketone-synthesis-name",
+      "front": "Which reaction? An N-methoxy-N-methyl amide stops organometallic addition at the ketone.",
+      "back": "Weinreb ketone synthesis",
+      "why": "Conditions: 1. THF, 0 °C; 2. H₃O⁺. DIBAL or LiAlH₄ gives the aldehyde by the same chelate.",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · Master · Carbonyl and enolate chemistry"
+    },
+    {
+      "id": "rx-moritabaylishillman-reaction-cond",
+      "front": "Reagents and conditions for the Morita–Baylis–Hillman reaction?",
+      "back": "DABCO (cat.)",
+      "why": "A nucleophilic amine turns an acrylate into an enolate that adds to an aldehyde at its α-carbon.",
+      "from": "Named Reactions Notebook · Master · Carbonyl and enolate chemistry"
+    },
+    {
+      "id": "rx-moritabaylishillman-reaction-name",
+      "front": "Which reaction? A nucleophilic amine turns an acrylate into an enolate that adds to an aldehyde at its α-carbon.",
+      "back": "Morita–Baylis–Hillman reaction",
+      "why": "Conditions: DABCO (cat.). Atom-economical but slow. Phosphines also catalyze it.",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · Master · Carbonyl and enolate chemistry"
+    },
+    {
+      "id": "rx-coreyfuchs-alkyne-synthesis-cond",
+      "front": "Reagents and conditions for the Corey–Fuchs alkyne synthesis?",
+      "back": "1. CBr₄, PPh₃; 2. n-BuLi (2 equiv); H₂O",
+      "why": "One-carbon homologation of an aldehyde to a terminal alkyne through a 1,1-dibromoalkene.",
+      "from": "Named Reactions Notebook · Master · Carbonyl and enolate chemistry"
+    },
+    {
+      "id": "rx-coreyfuchs-alkyne-synthesis-name",
+      "front": "Which reaction? One-carbon homologation of an aldehyde to a terminal alkyne through a 1,1-dibromoalkene.",
+      "back": "Corey–Fuchs alkyne synthesis",
+      "why": "Conditions: 1. CBr₄, PPh₃; 2. n-BuLi (2 equiv); H₂O. Milder one-step alternative: Ohira–Bestmann reagent with K₂CO₃ in MeOH.",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · Master · Carbonyl and enolate chemistry"
+    },
+    {
+      "id": "rx-steglich-esterification-cond",
+      "front": "Reagents and conditions for the Steglich esterification?",
+      "back": "DCC, DMAP (cat.), CH₂Cl₂",
+      "why": "Carbodiimide activation makes esters of hindered or acid-sensitive alcohols.",
+      "from": "Named Reactions Notebook · Master · Carbonyl and enolate chemistry"
+    },
+    {
+      "id": "rx-steglich-esterification-name",
+      "front": "Which reaction? Carbodiimide activation makes esters of hindered or acid-sensitive alcohols.",
+      "back": "Steglich esterification",
+      "why": "Conditions: DCC, DMAP (cat.), CH₂Cl₂. DMAP outruns the 1,3-acyl shift to unreactive N-acylurea. EDC gives a water-soluble urea.",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · Master · Carbonyl and enolate chemistry"
+    },
+    {
+      "id": "rx-strecker-amino-acid-synthesis-cond",
+      "front": "Reagents and conditions for the Strecker amino acid synthesis?",
+      "back": "1. NH₄Cl, KCN; 2. H₃O⁺, heat",
+      "why": "Aldehyde, ammonia, and cyanide give an α-aminonitrile; hydrolysis gives the amino acid.",
+      "from": "Named Reactions Notebook · Master · Carbonyl and enolate chemistry"
+    },
+    {
+      "id": "rx-strecker-amino-acid-synthesis-name",
+      "front": "Which reaction? Aldehyde, ammonia, and cyanide give an α-aminonitrile; hydrolysis gives the amino acid.",
+      "back": "Strecker amino acid synthesis",
+      "why": "Conditions: 1. NH₄Cl, KCN; 2. H₃O⁺, heat. Racemic as written. Asymmetric versions use chiral thiourea catalysts (Jacobsen).",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · Master · Carbonyl and enolate chemistry"
+    },
+    {
+      "id": "rx-reformatsky-reaction-cond",
+      "front": "Reagents and conditions for the Reformatsky reaction?",
+      "back": "1. Zn, THF; 2. H₃O⁺",
+      "why": "A zinc ester enolate adds to a ketone or aldehyde to give a β-hydroxy ester.",
+      "from": "Named Reactions Notebook · Master · Carbonyl and enolate chemistry"
+    },
+    {
+      "id": "rx-reformatsky-reaction-name",
+      "front": "Which reaction? A zinc ester enolate adds to a ketone or aldehyde to give a β-hydroxy ester.",
+      "back": "Reformatsky reaction",
+      "why": "Conditions: 1. Zn, THF; 2. H₃O⁺. Zinc enolates are too mild to attack esters, so there is no self-condensation.",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · Master · Carbonyl and enolate chemistry"
+    },
+    {
+      "id": "rx-benzoin-condensation-cond",
+      "front": "Reagents and conditions for the Benzoin condensation?",
+      "back": "NaCN (cat.), EtOH/H₂O",
+      "why": "Cyanide reverses aldehyde polarity (umpolung) so one aldehyde carbon attacks another.",
+      "from": "Named Reactions Notebook · Master · Carbonyl and enolate chemistry"
+    },
+    {
+      "id": "rx-benzoin-condensation-name",
+      "front": "Which reaction? Cyanide reverses aldehyde polarity (umpolung) so one aldehyde carbon attacks another.",
+      "back": "Benzoin condensation",
+      "why": "Conditions: NaCN (cat.), EtOH/H₂O. Thiazolium salts (thiamine) and other N-heterocyclic carbenes do the same through the Breslow intermediate.",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · Master · Carbonyl and enolate chemistry"
+    },
+    {
+      "id": "rx-claisen-rearrangement-name",
+      "front": "Which reaction? [3,3]-Sigmatropic shift of an allyl vinyl (or aryl) ether to a γ,δ-unsaturated carbonyl.",
+      "back": "Claisen rearrangement",
+      "why": "Conditions: 200 °C. Driven by forming C=O. Variants: Johnson (orthoester), Eschenmoser (amide acetal), Ireland (silyl ketene acetal).",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · Master · Pericyclic reactions"
+    },
+    {
+      "id": "rx-cope-and-oxy-cope-rearrangement-cond",
+      "front": "Reagents and conditions for the Cope and oxy-Cope rearrangement?",
+      "back": "KH, 18-crown-6, THF",
+      "why": "[3,3]-Sigmatropic shift of a 1,5-diene; an oxyanion at C3 accelerates it enormously.",
+      "from": "Named Reactions Notebook · Master · Pericyclic reactions"
+    },
+    {
+      "id": "rx-cope-and-oxy-cope-rearrangement-name",
+      "front": "Which reaction? [3,3]-Sigmatropic shift of a 1,5-diene; an oxyanion at C3 accelerates it enormously.",
+      "back": "Cope and oxy-Cope rearrangement",
+      "why": "Conditions: KH, 18-crown-6, THF. The anionic oxy-Cope is 10¹⁰ to 10¹⁷ times faster than the neutral reaction (Evans).",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · Master · Pericyclic reactions"
+    },
+    {
+      "id": "rx-electrocyclic-ring-closure-name",
+      "front": "Which reaction? A conjugated π system closes to a ring; orbital symmetry sets the stereochemistry.",
+      "back": "Electrocyclic ring closure",
+      "why": "Conditions: heat. Woodward–Hoffmann: 4n thermal conrotatory, 4n+2 thermal disrotatory; light reverses both.",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · Master · Pericyclic reactions"
+    },
+    {
+      "id": "rx-azidealkyne-cycloaddition-huisgen-cuaac-cond",
+      "front": "Reagents and conditions for the Azide–alkyne cycloaddition (Huisgen, CuAAC)?",
+      "back": "CuSO₄, sodium ascorbate, t-BuOH/H₂O",
+      "why": "1,3-Dipolar cycloaddition; copper makes it fast and 1,4-selective. The original click reaction.",
+      "from": "Named Reactions Notebook · Master · Pericyclic reactions"
+    },
+    {
+      "id": "rx-azidealkyne-cycloaddition-huisgen-cuaac-name",
+      "front": "Which reaction? 1,3-Dipolar cycloaddition; copper makes it fast and 1,4-selective. The original click reaction.",
+      "back": "Azide–alkyne cycloaddition (Huisgen, CuAAC)",
+      "why": "Conditions: CuSO₄, sodium ascorbate, t-BuOH/H₂O. Ruthenium (Cp*RuCl) gives the 1,5-isomer. Strained cyclooctynes react without metal (SPAAC).",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · Master · Pericyclic reactions"
+    },
+    {
+      "id": "rx-beckmann-rearrangement-cond",
+      "front": "Reagents and conditions for the Beckmann rearrangement?",
+      "back": "H₂SO₄, heat",
+      "why": "An oxime rearranges to an amide; the group anti to OH migrates.",
+      "from": "Named Reactions Notebook · Master · Rearrangements"
+    },
+    {
+      "id": "rx-beckmann-rearrangement-name",
+      "front": "Which reaction? An oxime rearranges to an amide; the group anti to OH migrates.",
+      "back": "Beckmann rearrangement",
+      "why": "Conditions: H₂SO₄, heat. Cyclohexanone oxime gives caprolactam, the nylon-6 monomer.",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · Master · Rearrangements"
+    },
+    {
+      "id": "rx-curtius-rearrangement-cond",
+      "front": "Reagents and conditions for the Curtius rearrangement?",
+      "back": "DPPA, Et₃N, t-BuOH, heat",
+      "why": "An acyl azide loses N₂ and rearranges to an isocyanate, which is trapped as a carbamate, urea, or amine.",
+      "from": "Named Reactions Notebook · Master · Rearrangements"
+    },
+    {
+      "id": "rx-curtius-rearrangement-name",
+      "front": "Which reaction? An acyl azide loses N₂ and rearranges to an isocyanate, which is trapped as a carbamate, urea, or amine.",
+      "back": "Curtius rearrangement",
+      "why": "Conditions: DPPA, Et₃N, t-BuOH, heat. Retention at the migrating carbon. The cleanest way to turn RCO₂H into RNH₂ with one fewer carbon.",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · Master · Rearrangements"
+    },
+    {
+      "id": "rx-wolff-rearrangement-and-arndteistert-homologation-cond",
+      "front": "Reagents and conditions for the Wolff rearrangement and Arndt–Eistert homologation?",
+      "back": "1. CH₂N₂; 2. Ag₂O, H₂O, heat",
+      "why": "An α-diazoketone loses N₂ and rearranges to a ketene; water traps it as the one-carbon-longer acid.",
+      "from": "Named Reactions Notebook · Master · Rearrangements"
+    },
+    {
+      "id": "rx-wolff-rearrangement-and-arndteistert-homologation-name",
+      "front": "Which reaction? An α-diazoketone loses N₂ and rearranges to a ketene; water traps it as the one-carbon-longer acid.",
+      "back": "Wolff rearrangement and Arndt–Eistert homologation",
+      "why": "Conditions: 1. CH₂N₂; 2. Ag₂O, H₂O, heat. Alcohols give esters, amines give amides. Used to make β-amino acids from α-amino acids.",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · Master · Rearrangements"
+    },
+    {
+      "id": "rx-favorskii-rearrangement-cond",
+      "front": "Reagents and conditions for the Favorskii rearrangement?",
+      "back": "NaOMe, MeOH",
+      "why": "An α-halo ketone contracts to an ester through a cyclopropanone.",
+      "from": "Named Reactions Notebook · Master · Rearrangements"
+    },
+    {
+      "id": "rx-favorskii-rearrangement-name",
+      "front": "Which reaction? An α-halo ketone contracts to an ester through a cyclopropanone.",
+      "back": "Favorskii rearrangement",
+      "why": "Conditions: NaOMe, MeOH. Ring contraction by one carbon. Without α′-hydrogens the quasi-Favorskii (semibenzilic) path operates.",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · Master · Rearrangements"
+    },
+    {
+      "id": "rx-swern-oxidation-cond",
+      "front": "Reagents and conditions for the Swern oxidation?",
+      "back": "1. (COCl)₂, DMSO, −78 °C; 2. Et₃N",
+      "why": "Activated DMSO oxidizes alcohols to aldehydes or ketones with no over-oxidation.",
+      "from": "Named Reactions Notebook · Master · Oxidation and reduction"
+    },
+    {
+      "id": "rx-swern-oxidation-name",
+      "front": "Which reaction? Activated DMSO oxidizes alcohols to aldehydes or ketones with no over-oxidation.",
+      "back": "Swern oxidation",
+      "why": "Conditions: 1. (COCl)₂, DMSO, −78 °C; 2. Et₃N. Keep below −60 °C or Pummerer side products form. By-product: Me₂S. Parikh–Doering (SO₃·py) runs at 0 °C.",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · Master · Oxidation and reduction"
+    },
+    {
+      "id": "rx-dessmartin-oxidation-cond",
+      "front": "Reagents and conditions for the Dess–Martin oxidation?",
+      "back": "DMP, CH₂Cl₂, rt",
+      "why": "A hypervalent iodine(V) reagent oxidizes alcohols under neutral conditions at room temperature.",
+      "from": "Named Reactions Notebook · Master · Oxidation and reduction"
+    },
+    {
+      "id": "rx-dessmartin-oxidation-name",
+      "front": "Which reaction? A hypervalent iodine(V) reagent oxidizes alcohols under neutral conditions at room temperature.",
+      "back": "Dess–Martin oxidation",
+      "why": "Conditions: DMP, CH₂Cl₂, rt. Tolerates almost everything; buffer with NaHCO₃ for acid-sensitive substrates. IBX is the precursor.",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · Master · Oxidation and reduction"
+    },
+    {
+      "id": "rx-dibal-h-reduction-of-esters-cond",
+      "front": "Reagents and conditions for the DIBAL-H reduction of esters?",
+      "back": "DIBAL-H (1 equiv), toluene, −78 °C; then H₃O⁺",
+      "why": "An electrophilic aluminum hydride stops at the aldehyde oxidation state at low temperature.",
+      "from": "Named Reactions Notebook · Master · Oxidation and reduction"
+    },
+    {
+      "id": "rx-dibal-h-reduction-of-esters-name",
+      "front": "Which reaction? An electrophilic aluminum hydride stops at the aldehyde oxidation state at low temperature.",
+      "back": "DIBAL-H reduction of esters",
+      "why": "Conditions: DIBAL-H (1 equiv), toluene, −78 °C; then H₃O⁺. Warmer or with two equivalents: primary alcohol. Nitriles give aldehydes via the imine. Lactones give lactols.",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · Master · Oxidation and reduction"
+    },
+    {
+      "id": "rx-birch-reduction-cond",
+      "front": "Reagents and conditions for the Birch reduction?",
+      "back": "Na, NH₃ (l), t-BuOH, −78 °C",
+      "why": "Dissolving-metal reduction of an arene to a 1,4-cyclohexadiene.",
+      "from": "Named Reactions Notebook · Master · Oxidation and reduction"
+    },
+    {
+      "id": "rx-birch-reduction-name",
+      "front": "Which reaction? Dissolving-metal reduction of an arene to a 1,4-cyclohexadiene.",
+      "back": "Birch reduction",
+      "why": "Conditions: Na, NH₃ (l), t-BuOH, −78 °C. Donor groups end up on a double bond; acceptor groups end up on an sp³ carbon. Acid hydrolysis of the enol ether gives cyclohexenone.",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · Master · Oxidation and reduction"
+    },
+    {
+      "id": "rx-luche-reduction-cond",
+      "front": "Reagents and conditions for the Luche reduction?",
+      "back": "NaBH₄, CeCl₃·7H₂O, MeOH",
+      "why": "Selective 1,2-reduction of an enone to the allylic alcohol.",
+      "from": "Named Reactions Notebook · Master · Oxidation and reduction"
+    },
+    {
+      "id": "rx-luche-reduction-name",
+      "front": "Which reaction? Selective 1,2-reduction of an enone to the allylic alcohol.",
+      "back": "Luche reduction",
+      "why": "Conditions: NaBH₄, CeCl₃·7H₂O, MeOH. Hard–soft logic: the harder hydride prefers the harder carbonyl carbon. Also reduces ketones in the presence of aldehydes.",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · Master · Oxidation and reduction"
+    },
+    {
+      "id": "rx-pinnick-oxidation-cond",
+      "front": "Reagents and conditions for the Pinnick oxidation?",
+      "back": "NaClO₂, NaH₂PO₄, 2-methyl-2-butene, t-BuOH/H₂O",
+      "why": "Chlorous acid oxidizes aldehydes to acids without touching alkenes or stereocenters.",
+      "from": "Named Reactions Notebook · Master · Oxidation and reduction"
+    },
+    {
+      "id": "rx-pinnick-oxidation-name",
+      "front": "Which reaction? Chlorous acid oxidizes aldehydes to acids without touching alkenes or stereocenters.",
+      "back": "Pinnick oxidation",
+      "why": "Conditions: NaClO₂, NaH₂PO₄, 2-methyl-2-butene, t-BuOH/H₂O. 2-Methyl-2-butene scavenges HOCl, which would otherwise destroy chlorite and chlorinate alkenes.",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · Master · Oxidation and reduction"
+    },
+    {
+      "id": "rx-staudinger-reduction-cond",
+      "front": "Reagents and conditions for the Staudinger reduction?",
+      "back": "PPh₃, THF/H₂O",
+      "why": "A phosphine reduces an azide to an amine through an iminophosphorane.",
+      "from": "Named Reactions Notebook · Master · Oxidation and reduction"
+    },
+    {
+      "id": "rx-staudinger-reduction-name",
+      "front": "Which reaction? A phosphine reduces an azide to an amine through an iminophosphorane.",
+      "back": "Staudinger reduction",
+      "why": "Conditions: PPh₃, THF/H₂O. Trap the iminophosphorane with a carbonyl instead and you have the aza-Wittig reaction.",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · Master · Oxidation and reduction"
+    },
+    {
+      "id": "rx-suzukimiyaura-coupling-cond",
+      "front": "Reagents and conditions for the Suzuki–Miyaura coupling?",
+      "back": "Pd(PPh₃)₄ (cat.), K₂CO₃, dioxane/H₂O, heat",
+      "why": "Palladium couples an organoboron compound with an aryl or vinyl halide.",
+      "from": "Named Reactions Notebook · Master · Cross-coupling and organometallics"
+    },
+    {
+      "id": "rx-suzukimiyaura-coupling-name",
+      "front": "Which reaction? Palladium couples an organoboron compound with an aryl or vinyl halide.",
+      "back": "Suzuki–Miyaura coupling",
+      "why": "Conditions: Pd(PPh₃)₄ (cat.), K₂CO₃, dioxane/H₂O, heat. Boronic acids are stable, non-toxic, and water-tolerant. Rate of oxidative addition: I > OTf ≈ Br ≫ Cl.",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · Master · Cross-coupling and organometallics"
+    },
+    {
+      "id": "rx-mizorokiheck-reaction-cond",
+      "front": "Reagents and conditions for the Mizoroki–Heck reaction?",
+      "back": "Pd(OAc)₂ (cat.), PPh₃, Et₃N, DMF, heat",
+      "why": "An aryl halide adds across an alkene; β-hydride elimination restores the double bond.",
+      "from": "Named Reactions Notebook · Master · Cross-coupling and organometallics"
+    },
+    {
+      "id": "rx-mizorokiheck-reaction-name",
+      "front": "Which reaction? An aryl halide adds across an alkene; β-hydride elimination restores the double bond.",
+      "back": "Mizoroki–Heck reaction",
+      "why": "Conditions: Pd(OAc)₂ (cat.), PPh₃, Et₃N, DMF, heat. No organometallic partner needed. Aryl goes to the less substituted carbon of electron-poor alkenes.",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · Master · Cross-coupling and organometallics"
+    },
+    {
+      "id": "rx-sonogashira-coupling-cond",
+      "front": "Reagents and conditions for the Sonogashira coupling?",
+      "back": "PdCl₂(PPh₃)₂, CuI (cat.), Et₃N",
+      "why": "Palladium and copper together couple a terminal alkyne with an aryl or vinyl halide.",
+      "from": "Named Reactions Notebook · Master · Cross-coupling and organometallics"
+    },
+    {
+      "id": "rx-sonogashira-coupling-name",
+      "front": "Which reaction? Palladium and copper together couple a terminal alkyne with an aryl or vinyl halide.",
+      "back": "Sonogashira coupling",
+      "why": "Conditions: PdCl₂(PPh₃)₂, CuI (cat.), Et₃N. Exclude oxygen, or copper dimerizes the alkyne (Glaser coupling).",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · Master · Cross-coupling and organometallics"
+    },
+    {
+      "id": "rx-stille-coupling-cond",
+      "front": "Reagents and conditions for the Stille coupling?",
+      "back": "Pd(PPh₃)₄ (cat.), toluene, heat",
+      "why": "An organostannane couples with a halide or triflate under neutral conditions.",
+      "from": "Named Reactions Notebook · Master · Cross-coupling and organometallics"
+    },
+    {
+      "id": "rx-stille-coupling-name",
+      "front": "Which reaction? An organostannane couples with a halide or triflate under neutral conditions.",
+      "back": "Stille coupling",
+      "why": "Conditions: Pd(PPh₃)₄ (cat.), toluene, heat. Transfer order from tin: alkynyl > vinyl > aryl > allyl ≈ benzyl ≫ alkyl, so butyl groups stay put. Tin residues are toxic.",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · Master · Cross-coupling and organometallics"
+    },
+    {
+      "id": "rx-negishi-coupling-cond",
+      "front": "Reagents and conditions for the Negishi coupling?",
+      "back": "Pd(PPh₃)₄ (cat.), THF",
+      "why": "Organozinc reagents couple with halides; fast transmetalation and good functional group tolerance.",
+      "from": "Named Reactions Notebook · Master · Cross-coupling and organometallics"
+    },
+    {
+      "id": "rx-negishi-coupling-name",
+      "front": "Which reaction? Organozinc reagents couple with halides; fast transmetalation and good functional group tolerance.",
+      "back": "Negishi coupling",
+      "why": "Conditions: Pd(PPh₃)₄ (cat.), THF. Good for sp³ partners. Kumada coupling uses Grignard reagents with Ni or Pd, with narrower tolerance.",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · Master · Cross-coupling and organometallics"
+    },
+    {
+      "id": "rx-buchwaldhartwig-amination-cond",
+      "front": "Reagents and conditions for the Buchwald–Hartwig amination?",
+      "back": "Pd₂(dba)₃, BINAP or XPhos, NaOt-Bu, toluene, heat",
+      "why": "Palladium forms aryl C–N bonds from aryl halides and amines.",
+      "from": "Named Reactions Notebook · Master · Cross-coupling and organometallics"
+    },
+    {
+      "id": "rx-buchwaldhartwig-amination-name",
+      "front": "Which reaction? Palladium forms aryl C–N bonds from aryl halides and amines.",
+      "back": "Buchwald–Hartwig amination",
+      "why": "Conditions: Pd₂(dba)₃, BINAP or XPhos, NaOt-Bu, toluene, heat. Bulky, electron-rich ligands speed reductive elimination and suppress β-hydride elimination.",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · Master · Cross-coupling and organometallics"
+    },
+    {
+      "id": "rx-olefin-metathesis-grubbs-rcm-cond",
+      "front": "Reagents and conditions for the Olefin metathesis (Grubbs RCM)?",
+      "back": "Grubbs II (cat.), CH₂Cl₂, 40 °C",
+      "why": "A ruthenium carbene swaps alkene partners through metallacyclobutanes (Chauvin mechanism).",
+      "from": "Named Reactions Notebook · Master · Cross-coupling and organometallics"
+    },
+    {
+      "id": "rx-olefin-metathesis-grubbs-rcm-name",
+      "front": "Which reaction? A ruthenium carbene swaps alkene partners through metallacyclobutanes (Chauvin mechanism).",
+      "back": "Olefin metathesis (Grubbs RCM)",
+      "why": "Conditions: Grubbs II (cat.), CH₂Cl₂, 40 °C. Ethylene loss drives ring closing. Same mechanism for cross metathesis and ROMP. Nobel Prize 2005.",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · Master · Cross-coupling and organometallics"
+    },
+    {
+      "id": "rx-tsujitrost-allylation-cond",
+      "front": "Reagents and conditions for the Tsuji–Trost allylation?",
+      "back": "Pd(PPh₃)₄ (cat.), NaH, THF",
+      "why": "Palladium ionizes an allylic leaving group; a soft nucleophile attacks the π-allyl complex.",
+      "from": "Named Reactions Notebook · Master · Cross-coupling and organometallics"
+    },
+    {
+      "id": "rx-tsujitrost-allylation-name",
+      "front": "Which reaction? Palladium ionizes an allylic leaving group; a soft nucleophile attacks the π-allyl complex.",
+      "back": "Tsuji–Trost allylation",
+      "why": "Conditions: Pd(PPh₃)₄ (cat.), NaH, THF. Net retention for soft nucleophiles. Chiral ligands (Trost) make it enantioselective.",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · Master · Cross-coupling and organometallics"
+    },
+    {
+      "id": "rx-benzyne-eliminationaddition-cond",
+      "front": "Reagents and conditions for the Benzyne (elimination–addition)?",
+      "back": "NaNH₂, NH₃ (l)",
+      "why": "Strong base removes H–X from an unactivated aryl halide; the nucleophile adds to the aryne.",
+      "from": "Named Reactions Notebook · Master · Aromatic and heterocycle chemistry"
+    },
+    {
+      "id": "rx-benzyne-eliminationaddition-name",
+      "front": "Which reaction? Strong base removes H–X from an unactivated aryl halide; the nucleophile adds to the aryne.",
+      "back": "Benzyne (elimination–addition)",
+      "why": "Conditions: NaNH₂, NH₃ (l). Substituted arynes give regioisomers (cine substitution). Mild source: o-TMS aryl triflates with fluoride (Kobayashi).",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · Master · Aromatic and heterocycle chemistry"
+    },
+    {
+      "id": "rx-vilsmeierhaack-formylation-cond",
+      "front": "Reagents and conditions for the Vilsmeier–Haack formylation?",
+      "back": "1. POCl₃, DMF; 2. H₂O",
+      "why": "A chloroiminium ion formylates electron-rich arenes.",
+      "from": "Named Reactions Notebook · Master · Aromatic and heterocycle chemistry"
+    },
+    {
+      "id": "rx-vilsmeierhaack-formylation-name",
+      "front": "Which reaction? A chloroiminium ion formylates electron-rich arenes.",
+      "back": "Vilsmeier–Haack formylation",
+      "why": "Conditions: 1. POCl₃, DMF; 2. H₂O. Works on anilines, phenol ethers, pyrroles, indoles (C3).",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · Master · Aromatic and heterocycle chemistry"
+    },
+    {
+      "id": "rx-fischer-indole-synthesis-cond",
+      "front": "Reagents and conditions for the Fischer indole synthesis?",
+      "back": "AcOH or ZnCl₂, heat",
+      "why": "An aryl hydrazone rearranges and cyclizes to an indole with loss of ammonia.",
+      "from": "Named Reactions Notebook · Master · Aromatic and heterocycle chemistry"
+    },
+    {
+      "id": "rx-fischer-indole-synthesis-name",
+      "front": "Which reaction? An aryl hydrazone rearranges and cyclizes to an indole with loss of ammonia.",
+      "back": "Fischer indole synthesis",
+      "why": "Conditions: AcOH or ZnCl₂, heat. The [3,3] step is the key bond construction. Unsymmetrical ketones can give two indoles.",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · Master · Aromatic and heterocycle chemistry"
+    },
+    {
+      "id": "rx-paalknorr-pyrrole-synthesis-cond",
+      "front": "Reagents and conditions for the Paal–Knorr pyrrole synthesis?",
+      "back": "AcOH, heat",
+      "why": "A 1,4-diketone condenses with a primary amine to give a pyrrole.",
+      "from": "Named Reactions Notebook · Master · Aromatic and heterocycle chemistry"
+    },
+    {
+      "id": "rx-paalknorr-pyrrole-synthesis-name",
+      "front": "Which reaction? A 1,4-diketone condenses with a primary amine to give a pyrrole.",
+      "back": "Paal–Knorr pyrrole synthesis",
+      "why": "Conditions: AcOH, heat. Acid alone gives the furan; P₄S₁₀ or Lawesson's reagent gives the thiophene.",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · Master · Aromatic and heterocycle chemistry"
+    },
+    {
+      "id": "rx-pictetspengler-reaction-cond",
+      "front": "Reagents and conditions for the Pictet–Spengler reaction?",
+      "back": "TFA, CH₂Cl₂",
+      "why": "A β-arylethylamine and an aldehyde cyclize through an iminium ion.",
+      "from": "Named Reactions Notebook · Master · Aromatic and heterocycle chemistry"
+    },
+    {
+      "id": "rx-pictetspengler-reaction-name",
+      "front": "Which reaction? A β-arylethylamine and an aldehyde cyclize through an iminium ion.",
+      "back": "Pictet–Spengler reaction",
+      "why": "Conditions: TFA, CH₂Cl₂. Makes tetrahydro-β-carbolines and tetrahydroisoquinolines. Nature uses it too (strictosidine synthase).",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · Master · Aromatic and heterocycle chemistry"
+    },
+    {
+      "id": "rx-directed-ortho-metalation-cond",
+      "front": "Reagents and conditions for the Directed ortho metalation?",
+      "back": "1. s-BuLi, TMEDA, THF, −78 °C; 2. MeI",
+      "why": "A Lewis-basic group steers an alkyllithium to the ortho C–H; the aryllithium is trapped with an electrophile.",
+      "from": "Named Reactions Notebook · Master · Aromatic and heterocycle chemistry"
+    },
+    {
+      "id": "rx-directed-ortho-metalation-name",
+      "front": "Which reaction? A Lewis-basic group steers an alkyllithium to the ortho C–H; the aryllithium is trapped with an electrophile.",
+      "back": "Directed ortho metalation",
+      "why": "Conditions: 1. s-BuLi, TMEDA, THF, −78 °C; 2. MeI. Director strength: OCONR₂ > CONR₂ > SO₂NR₂ > OMOM > OMe > F. Regiochemistry complementary to EAS (Snieckus).",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · Master · Aromatic and heterocycle chemistry"
+    },
+    {
+      "id": "rx-shapiro-reaction-cond",
+      "front": "Reagents and conditions for the Shapiro reaction?",
+      "back": "1. n-BuLi (2 equiv), TMEDA; 2. H₂O",
+      "why": "A tosylhydrazone and two equivalents of alkyllithium give a vinyllithium, placed on the less substituted side.",
+      "from": "Named Reactions Notebook · PhD · Substitution and elimination"
+    },
+    {
+      "id": "rx-shapiro-reaction-name",
+      "front": "Which reaction? A tosylhydrazone and two equivalents of alkyllithium give a vinyllithium, placed on the less substituted side.",
+      "back": "Shapiro reaction",
+      "why": "Conditions: 1. n-BuLi (2 equiv), TMEDA; 2. H₂O. Bamford–Stevens (alkoxide, heat) goes through a carbene or cation and gives the more substituted alkene.",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · PhD · Substitution and elimination"
+    },
+    {
+      "id": "rx-barton-decarboxylation-cond",
+      "front": "Reagents and conditions for the Barton decarboxylation?",
+      "back": "Bu₃SnH, AIBN, benzene, heat (or hν)",
+      "why": "A thiohydroxamate ester turns a carboxylic acid into an alkyl radical.",
+      "from": "Named Reactions Notebook · PhD · Substitution and elimination"
+    },
+    {
+      "id": "rx-barton-decarboxylation-name",
+      "front": "Which reaction? A thiohydroxamate ester turns a carboxylic acid into an alkyl radical.",
+      "back": "Barton decarboxylation",
+      "why": "Conditions: Bu₃SnH, AIBN, benzene, heat (or hν). Without tin hydride, R• adds to another C=S and gives the pyridyl sulfide. Ancestor of today's redox-active esters.",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · PhD · Substitution and elimination"
+    },
+    {
+      "id": "rx-hofmannlofflerfreytag-reaction-cond",
+      "front": "Reagents and conditions for the Hofmann–Löffler–Freytag reaction?",
+      "back": "1. H₂SO₄, hν; 2. NaOH",
+      "why": "A nitrogen radical cation abstracts a δ-hydrogen; the δ-halide then closes a pyrrolidine.",
+      "from": "Named Reactions Notebook · PhD · Substitution and elimination"
+    },
+    {
+      "id": "rx-hofmannlofflerfreytag-reaction-name",
+      "front": "Which reaction? A nitrogen radical cation abstracts a δ-hydrogen; the δ-halide then closes a pyrrolidine.",
+      "back": "Hofmann–Löffler–Freytag reaction",
+      "why": "Conditions: 1. H₂SO₄, hν; 2. NaOH. The prototype for remote C–H functionalization by 1,5-HAT. Suárez modification: PhI(OAc)₂ and I₂ on neutral amides.",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · PhD · Substitution and elimination"
+    },
+    {
+      "id": "rx-jacobsenkatsuki-epoxidation-cond",
+      "front": "Reagents and conditions for the Jacobsen–Katsuki epoxidation?",
+      "back": "(salen)Mn(III)Cl (cat.), NaOCl, CH₂Cl₂",
+      "why": "A chiral manganese–salen complex epoxidizes unfunctionalized cis-alkenes enantioselectively.",
+      "from": "Named Reactions Notebook · PhD · Additions to alkenes and alkynes"
+    },
+    {
+      "id": "rx-jacobsenkatsuki-epoxidation-name",
+      "front": "Which reaction? A chiral manganese–salen complex epoxidizes unfunctionalized cis-alkenes enantioselectively.",
+      "back": "Jacobsen–Katsuki epoxidation",
+      "why": "Conditions: (salen)Mn(III)Cl (cat.), NaOCl, CH₂Cl₂. Complements Sharpless (needs an allylic OH). Best for cis-disubstituted and trisubstituted conjugated alkenes. One enantiomer of the cis epoxide is drawn; the catalyst's handedness decides which.",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · PhD · Additions to alkenes and alkynes"
+    },
+    {
+      "id": "rx-shi-epoxidation-cond",
+      "front": "Reagents and conditions for the Shi epoxidation?",
+      "back": "fructose-derived ketone (cat.), Oxone, K₂CO₃, MeCN/H₂O",
+      "why": "A chiral dioxirane, made in situ from a sugar ketone, epoxidizes trans and trisubstituted alkenes.",
+      "from": "Named Reactions Notebook · PhD · Additions to alkenes and alkynes"
+    },
+    {
+      "id": "rx-shi-epoxidation-name",
+      "front": "Which reaction? A chiral dioxirane, made in situ from a sugar ketone, epoxidizes trans and trisubstituted alkenes.",
+      "back": "Shi epoxidation",
+      "why": "Conditions: fructose-derived ketone (cat.), Oxone, K₂CO₃, MeCN/H₂O. Run at pH about 10.5 to outpace Baeyer–Villiger destruction of the catalyst. Metal-free. One enantiomer of the trans epoxide is drawn; the catalyst's handedness decides which.",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · PhD · Additions to alkenes and alkynes"
+    },
+    {
+      "id": "rx-mukaiyama-hydration-metal-hydride-hat-cond",
+      "front": "Reagents and conditions for the Mukaiyama hydration (metal-hydride HAT)?",
+      "back": "Co(acac)₂ (cat.), PhSiH₃, O₂, i-PrOH",
+      "why": "A cobalt hydride delivers a hydrogen atom to the alkene; the radical is trapped by O₂.",
+      "from": "Named Reactions Notebook · PhD · Additions to alkenes and alkynes"
+    },
+    {
+      "id": "rx-mukaiyama-hydration-metal-hydride-hat-name",
+      "front": "Which reaction? A cobalt hydride delivers a hydrogen atom to the alkene; the radical is trapped by O₂.",
+      "back": "Mukaiyama hydration (metal-hydride HAT)",
+      "why": "Conditions: Co(acac)₂ (cat.), PhSiH₃, O₂, i-PrOH. Markovnikov, chemoselective, mild. The same MHAT step drives Shenvi, Baran, and Carreira hydrofunctionalizations (H–N₃, H–CN, H–C).",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · PhD · Additions to alkenes and alkynes"
+    },
+    {
+      "id": "rx-evans-aldol-reaction-cond",
+      "front": "Reagents and conditions for the Evans aldol reaction?",
+      "back": "Bu₂BOTf, i-Pr₂NEt, CH₂Cl₂, −78 °C",
+      "why": "A chiral oxazolidinone and a Z-boron enolate give the syn aldol with very high diastereocontrol.",
+      "from": "Named Reactions Notebook · PhD · Carbonyl and enolate chemistry"
+    },
+    {
+      "id": "rx-evans-aldol-reaction-name",
+      "front": "Which reaction? A chiral oxazolidinone and a Z-boron enolate give the syn aldol with very high diastereocontrol.",
+      "back": "Evans aldol reaction",
+      "why": "Conditions: Bu₂BOTf, i-Pr₂NEt, CH₂Cl₂, −78 °C. Gives the 'Evans syn' product. Remove the auxiliary with LiOOH (acid), LiBH₄ (alcohol), or Me(MeO)NH·HCl/AlMe₃ (Weinreb amide).",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · PhD · Carbonyl and enolate chemistry"
+    },
+    {
+      "id": "rx-juliakocienski-olefination-cond",
+      "front": "Reagents and conditions for the Julia–Kocienski olefination?",
+      "back": "KHMDS, DME, −60 °C",
+      "why": "A heteroaryl sulfone and an aldehyde give an E-alkene in one pot.",
+      "from": "Named Reactions Notebook · PhD · Carbonyl and enolate chemistry"
+    },
+    {
+      "id": "rx-juliakocienski-olefination-name",
+      "front": "Which reaction? A heteroaryl sulfone and an aldehyde give an E-alkene in one pot.",
+      "back": "Julia–Kocienski olefination",
+      "why": "Conditions: KHMDS, DME, −60 °C. PT (1-phenyltetrazolyl) sulfones give high E. The classical Julia–Lythgoe needs a separate Na/Hg reduction.",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · PhD · Carbonyl and enolate chemistry"
+    },
+    {
+      "id": "rx-stillgennari-olefination-cond",
+      "front": "Reagents and conditions for the Still–Gennari olefination?",
+      "back": "KHMDS, 18-crown-6, THF, −78 °C",
+      "why": "A trifluoroethyl phosphonate makes the HWE reaction Z-selective.",
+      "from": "Named Reactions Notebook · PhD · Carbonyl and enolate chemistry"
+    },
+    {
+      "id": "rx-stillgennari-olefination-name",
+      "front": "Which reaction? A trifluoroethyl phosphonate makes the HWE reaction Z-selective.",
+      "back": "Still–Gennari olefination",
+      "why": "Conditions: KHMDS, 18-crown-6, THF, −78 °C. Ando's diaryl phosphonates do the same job.",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · PhD · Carbonyl and enolate chemistry"
+    },
+    {
+      "id": "rx-takai-olefination-cond",
+      "front": "Reagents and conditions for the Takai olefination?",
+      "back": "CHI₃, CrCl₂, THF",
+      "why": "A gem-dichromium species turns an aldehyde into an E-vinyl iodide.",
+      "from": "Named Reactions Notebook · PhD · Carbonyl and enolate chemistry"
+    },
+    {
+      "id": "rx-takai-olefination-name",
+      "front": "Which reaction? A gem-dichromium species turns an aldehyde into an E-vinyl iodide.",
+      "back": "Takai olefination",
+      "why": "Conditions: CHI₃, CrCl₂, THF. The vinyl iodide is ready for Suzuki, Stille, or NHK coupling.",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · PhD · Carbonyl and enolate chemistry"
+    },
+    {
+      "id": "rx-tebbe-and-petasis-methylenation-cond",
+      "front": "Reagents and conditions for the Tebbe and Petasis methylenation?",
+      "back": "Cp₂TiMe₂ (Petasis), toluene, 65 °C",
+      "why": "A titanium methylidene converts esters, lactones, and amides to enol ethers and enamines.",
+      "from": "Named Reactions Notebook · PhD · Carbonyl and enolate chemistry"
+    },
+    {
+      "id": "rx-tebbe-and-petasis-methylenation-name",
+      "front": "Which reaction? A titanium methylidene converts esters, lactones, and amides to enol ethers and enamines.",
+      "back": "Tebbe and Petasis methylenation",
+      "why": "Conditions: Cp₂TiMe₂ (Petasis), toluene, 65 °C. Reaches carbonyls that Wittig reagents cannot, and is non-basic, so it does not epimerize α-centers.",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · PhD · Carbonyl and enolate chemistry"
+    },
+    {
+      "id": "rx-ohirabestmann-homologation-cond",
+      "front": "Reagents and conditions for the Ohira–Bestmann homologation?",
+      "back": "dimethyl (1-diazo-2-oxopropyl)phosphonate, K₂CO₃, MeOH",
+      "why": "One-pot conversion of an aldehyde to a terminal alkyne under mild base.",
+      "from": "Named Reactions Notebook · PhD · Carbonyl and enolate chemistry"
+    },
+    {
+      "id": "rx-ohirabestmann-homologation-name",
+      "front": "Which reaction? One-pot conversion of an aldehyde to a terminal alkyne under mild base.",
+      "back": "Ohira–Bestmann homologation",
+      "why": "Conditions: dimethyl (1-diazo-2-oxopropyl)phosphonate, K₂CO₃, MeOH. Compatible with epimerizable aldehydes, unlike Corey–Fuchs.",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · PhD · Carbonyl and enolate chemistry"
+    },
+    {
+      "id": "rx-proline-catalyzed-aldol-listbarbas-hajosparrish-cond",
+      "front": "Reagents and conditions for the Proline-catalyzed aldol (List–Barbas, Hajos–Parrish)?",
+      "back": "L-proline (30 mol %), DMSO",
+      "why": "An amino acid catalyzes a direct asymmetric aldol through an enamine, as class I aldolases do.",
+      "from": "Named Reactions Notebook · PhD · Carbonyl and enolate chemistry"
+    },
+    {
+      "id": "rx-proline-catalyzed-aldol-listbarbas-hajosparrish-name",
+      "front": "Which reaction? An amino acid catalyzes a direct asymmetric aldol through an enamine, as class I aldolases do.",
+      "back": "Proline-catalyzed aldol (List–Barbas, Hajos–Parrish)",
+      "why": "Conditions: L-proline (30 mol %), DMSO. Founding reaction of enamine organocatalysis. MacMillan's imidazolidinones work the other way, through iminium activation of enals. Nobel Prize 2021.",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · PhD · Carbonyl and enolate chemistry"
+    },
+    {
+      "id": "rx-stetter-reaction-cond",
+      "front": "Reagents and conditions for the Stetter reaction?",
+      "back": "thiazolium salt (cat.), Et₃N",
+      "why": "An N-heterocyclic carbene makes an aldehyde nucleophilic for conjugate addition, giving a 1,4-dicarbonyl.",
+      "from": "Named Reactions Notebook · PhD · Carbonyl and enolate chemistry"
+    },
+    {
+      "id": "rx-stetter-reaction-name",
+      "front": "Which reaction? An N-heterocyclic carbene makes an aldehyde nucleophilic for conjugate addition, giving a 1,4-dicarbonyl.",
+      "back": "Stetter reaction",
+      "why": "Conditions: thiazolium salt (cat.), Et₃N. Umpolung by catalysis. Chiral triazolium salts (Rovis) make it enantioselective.",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · PhD · Carbonyl and enolate chemistry"
+    },
+    {
+      "id": "rx-ellman-sulfinamide-addition-cond",
+      "front": "Reagents and conditions for the Ellman sulfinamide addition?",
+      "back": "CH₂Cl₂, −48 °C; then HCl, MeOH",
+      "why": "tert-Butanesulfinyl imines take nucleophiles diastereoselectively; acid removes the auxiliary to give a chiral amine.",
+      "from": "Named Reactions Notebook · PhD · Carbonyl and enolate chemistry"
+    },
+    {
+      "id": "rx-ellman-sulfinamide-addition-name",
+      "front": "Which reaction? tert-Butanesulfinyl imines take nucleophiles diastereoselectively; acid removes the auxiliary to give a chiral amine.",
+      "back": "Ellman sulfinamide addition",
+      "why": "Conditions: CH₂Cl₂, −48 °C; then HCl, MeOH. Both auxiliary enantiomers are cheap. The standard industrial route to α-chiral amines.",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · PhD · Carbonyl and enolate chemistry"
+    },
+    {
+      "id": "rx-ugi-four-component-reaction-name",
+      "front": "Which reaction? Aldehyde, amine, acid, and isocyanide combine in one pot to an α-acylamino amide.",
+      "back": "Ugi four-component reaction",
+      "why": "Conditions: MeOH, rt. Passerini is the three-component version without the amine. A workhorse of diversity-oriented synthesis.",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · PhD · Carbonyl and enolate chemistry"
+    },
+    {
+      "id": "rx-irelandclaisen-rearrangement-cond",
+      "front": "Reagents and conditions for the Ireland–Claisen rearrangement?",
+      "back": "LDA, TMSCl, THF, −78 °C to rt; then H₃O⁺",
+      "why": "An allyl ester rearranges through its silyl ketene acetal, far below normal Claisen temperatures.",
+      "from": "Named Reactions Notebook · PhD · Pericyclic reactions"
+    },
+    {
+      "id": "rx-irelandclaisen-rearrangement-name",
+      "front": "Which reaction? An allyl ester rearranges through its silyl ketene acetal, far below normal Claisen temperatures.",
+      "back": "Ireland–Claisen rearrangement",
+      "why": "Conditions: LDA, TMSCl, THF, −78 °C to rt; then H₃O⁺. Enolate geometry controls relative stereochemistry: THF gives E, THF/HMPA gives Z.",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · PhD · Pericyclic reactions"
+    },
+    {
+      "id": "rx-overman-rearrangement-cond",
+      "front": "Reagents and conditions for the Overman rearrangement?",
+      "back": "xylene, 140 °C, or PdCl₂(MeCN)₂ (cat.)",
+      "why": "[3,3]-Sigmatropic shift of an allylic trichloroacetimidate: a 1,3-transposition of OH to NH₂.",
+      "from": "Named Reactions Notebook · PhD · Pericyclic reactions"
+    },
+    {
+      "id": "rx-overman-rearrangement-name",
+      "front": "Which reaction? [3,3]-Sigmatropic shift of an allylic trichloroacetimidate: a 1,3-transposition of OH to NH₂.",
+      "back": "Overman rearrangement",
+      "why": "Conditions: xylene, 140 °C, or PdCl₂(MeCN)₂ (cat.). Pd(II) catalysis is a cyclization-induced rearrangement; chiral COP catalysts make it asymmetric.",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · PhD · Pericyclic reactions"
+    },
+    {
+      "id": "rx-2-3-wittig-rearrangement-cond",
+      "front": "Reagents and conditions for the [2,3]-Wittig rearrangement?",
+      "back": "n-BuLi, THF, −78 °C",
+      "why": "An α-metalated allyl ether rearranges to a homoallylic alcohol through a five-membered transition state.",
+      "from": "Named Reactions Notebook · PhD · Pericyclic reactions"
+    },
+    {
+      "id": "rx-2-3-wittig-rearrangement-name",
+      "front": "Which reaction? An α-metalated allyl ether rearranges to a homoallylic alcohol through a five-membered transition state.",
+      "back": "[2,3]-Wittig rearrangement",
+      "why": "Conditions: n-BuLi, THF, −78 °C. Keep it cold: the [1,2]-Wittig (radical pair) competes on warming. Mislow–Evans is the sulfoxide/sulfenate analogue.",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · PhD · Pericyclic reactions"
+    },
+    {
+      "id": "rx-nazarov-cyclization-cond",
+      "front": "Reagents and conditions for the Nazarov cyclization?",
+      "back": "BF₃·OEt₂ or FeCl₃, CH₂Cl₂",
+      "why": "A divinyl ketone closes to a cyclopentenone by a 4π conrotatory electrocyclization.",
+      "from": "Named Reactions Notebook · PhD · Pericyclic reactions"
+    },
+    {
+      "id": "rx-nazarov-cyclization-name",
+      "front": "Which reaction? A divinyl ketone closes to a cyclopentenone by a 4π conrotatory electrocyclization.",
+      "back": "Nazarov cyclization",
+      "why": "Conditions: BF₃·OEt₂ or FeCl₃, CH₂Cl₂. A β-silyl group directs where the alkene ends up (Denmark). Catalytic asymmetric versions exist.",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · PhD · Pericyclic reactions"
+    },
+    {
+      "id": "rx-paternobuchi-reaction-cond",
+      "front": "Reagents and conditions for the Paternò–Büchi reaction?",
+      "back": "hν (about 300 nm)",
+      "why": "Photochemical [2+2] of an excited carbonyl with an alkene to give an oxetane.",
+      "from": "Named Reactions Notebook · PhD · Pericyclic reactions"
+    },
+    {
+      "id": "rx-paternobuchi-reaction-name",
+      "front": "Which reaction? Photochemical [2+2] of an excited carbonyl with an alkene to give an oxetane.",
+      "back": "Paternò–Büchi reaction",
+      "why": "Conditions: hν (about 300 nm). Regiochemistry follows biradical stability. Enone–alkene [2+2] (cyclobutanes) follows similar logic.",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · PhD · Pericyclic reactions"
+    },
+    {
+      "id": "rx-bergman-cyclization-cond",
+      "front": "Reagents and conditions for the Bergman cyclization?",
+      "back": "200 °C, 1,4-cyclohexadiene",
+      "why": "An enediyne cycloaromatizes to a 1,4-benzene diradical, which abstracts hydrogen atoms.",
+      "from": "Named Reactions Notebook · PhD · Pericyclic reactions"
+    },
+    {
+      "id": "rx-bergman-cyclization-name",
+      "front": "Which reaction? An enediyne cycloaromatizes to a 1,4-benzene diradical, which abstracts hydrogen atoms.",
+      "back": "Bergman cyclization",
+      "why": "Conditions: 200 °C, 1,4-cyclohexadiene. How calicheamicin and esperamicin cut DNA. The rate depends on the distance between alkyne termini (critical range about 3.2–3.3 Å).",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · PhD · Pericyclic reactions"
+    },
+    {
+      "id": "rx-hetero-dielsalder-with-danishefsky-s-diene-cond",
+      "front": "Reagents and conditions for the Hetero-Diels–Alder with Danishefsky's diene?",
+      "back": "ZnCl₂ or Eu(fod)₃; then TFA",
+      "why": "An electron-rich siloxydiene adds to an aldehyde to give a dihydropyranone.",
+      "from": "Named Reactions Notebook · PhD · Pericyclic reactions"
+    },
+    {
+      "id": "rx-hetero-dielsalder-with-danishefsky-s-diene-name",
+      "front": "Which reaction? An electron-rich siloxydiene adds to an aldehyde to give a dihydropyranone.",
+      "back": "Hetero-Diels–Alder with Danishefsky's diene",
+      "why": "Conditions: ZnCl₂ or Eu(fod)₃; then TFA. Rawal's diene is more reactive still. Chiral Cr(III)–salen (Jacobsen) makes it asymmetric.",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · PhD · Pericyclic reactions"
+    },
+    {
+      "id": "rx-pummerer-rearrangement-cond",
+      "front": "Reagents and conditions for the Pummerer rearrangement?",
+      "back": "Ac₂O, heat",
+      "why": "A sulfoxide is converted to an α-acyloxy sulfide through a thionium ion.",
+      "from": "Named Reactions Notebook · PhD · Rearrangements"
+    },
+    {
+      "id": "rx-pummerer-rearrangement-name",
+      "front": "Which reaction? A sulfoxide is converted to an α-acyloxy sulfide through a thionium ion.",
+      "back": "Pummerer rearrangement",
+      "why": "Conditions: Ac₂O, heat. Hydrolysis gives an aldehyde, so sulfur ends up oxidizing its own α-carbon. Interrupted Pummerer chemistry traps the thionium with other nucleophiles.",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · PhD · Rearrangements"
+    },
+    {
+      "id": "rx-brook-rearrangement-cond",
+      "front": "Reagents and conditions for the Brook rearrangement?",
+      "back": "NaH (cat.), THF",
+      "why": "Silicon migrates from carbon to an oxyanion, uncovering a carbanion.",
+      "from": "Named Reactions Notebook · PhD · Rearrangements"
+    },
+    {
+      "id": "rx-brook-rearrangement-name",
+      "front": "Which reaction? Silicon migrates from carbon to an oxyanion, uncovering a carbanion.",
+      "back": "Brook rearrangement",
+      "why": "Conditions: NaH (cat.), THF. Driven by Si–O (about 110 kcal/mol) over Si–C. Basis of anion relay chemistry (Smith). Retention at Si, inversion at C.",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · PhD · Rearrangements"
+    },
+    {
+      "id": "rx-achmatowicz-rearrangement-cond",
+      "front": "Reagents and conditions for the Achmatowicz rearrangement?",
+      "back": "NBS, NaHCO₃, THF/H₂O, or mCPBA",
+      "why": "Oxidative ring expansion of a furfuryl alcohol to a dihydropyranone.",
+      "from": "Named Reactions Notebook · PhD · Rearrangements"
+    },
+    {
+      "id": "rx-achmatowicz-rearrangement-name",
+      "front": "Which reaction? Oxidative ring expansion of a furfuryl alcohol to a dihydropyranone.",
+      "back": "Achmatowicz rearrangement",
+      "why": "Conditions: NBS, NaHCO₃, THF/H₂O, or mCPBA. A direct entry to pyranose sugars and polyketide tetrahydropyrans (O'Doherty).",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · PhD · Rearrangements"
+    },
+    {
+      "id": "rx-coreybakshishibata-reduction-cond",
+      "front": "Reagents and conditions for the Corey–Bakshi–Shibata reduction?",
+      "back": "(S)-Me-CBS (10 mol %), BH₃·THF",
+      "why": "A chiral oxazaborolidine directs borane to one face of a ketone.",
+      "from": "Named Reactions Notebook · PhD · Oxidation and reduction"
+    },
+    {
+      "id": "rx-coreybakshishibata-reduction-name",
+      "front": "Which reaction? A chiral oxazaborolidine directs borane to one face of a ketone.",
+      "back": "Corey–Bakshi–Shibata reduction",
+      "why": "Conditions: (S)-Me-CBS (10 mol %), BH₃·THF. (S)-CBS with acetophenone gives the (R)-alcohol. Selectivity depends on the size difference between the two ketone substituents.",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · PhD · Oxidation and reduction"
+    },
+    {
+      "id": "rx-noyori-asymmetric-hydrogenation-cond",
+      "front": "Reagents and conditions for the Noyori asymmetric hydrogenation?",
+      "back": "RuCl₂[(R)-BINAP] (cat.), H₂ (100 atm), MeOH",
+      "why": "A ruthenium–BINAP complex hydrogenates functionalized ketones with very high enantioselectivity.",
+      "from": "Named Reactions Notebook · PhD · Oxidation and reduction"
+    },
+    {
+      "id": "rx-noyori-asymmetric-hydrogenation-name",
+      "front": "Which reaction? A ruthenium–BINAP complex hydrogenates functionalized ketones with very high enantioselectivity.",
+      "back": "Noyori asymmetric hydrogenation",
+      "why": "Conditions: RuCl₂[(R)-BINAP] (cat.), H₂ (100 atm), MeOH. Ru/BINAP/diamine catalysts reduce simple ketones by an outer-sphere, metal–ligand bifunctional mechanism. Nobel Prize 2001.",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · PhD · Oxidation and reduction"
+    },
+    {
+      "id": "rx-saegusaito-oxidation-cond",
+      "front": "Reagents and conditions for the Saegusa–Ito oxidation?",
+      "back": "Pd(OAc)₂, MeCN (or cat. Pd with O₂ or benzoquinone)",
+      "why": "Palladium(II) dehydrogenates a silyl enol ether to the enone.",
+      "from": "Named Reactions Notebook · PhD · Oxidation and reduction"
+    },
+    {
+      "id": "rx-saegusaito-oxidation-name",
+      "front": "Which reaction? Palladium(II) dehydrogenates a silyl enol ether to the enone.",
+      "back": "Saegusa–Ito oxidation",
+      "why": "Conditions: Pd(OAc)₂, MeCN (or cat. Pd with O₂ or benzoquinone). Regiochemistry is set when the enol ether is made. Stahl's Pd/DMSO/O₂ and Nicolaou's IBX do it directly from ketones.",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · PhD · Oxidation and reduction"
+    },
+    {
+      "id": "rx-rubottom-oxidation-cond",
+      "front": "Reagents and conditions for the Rubottom oxidation?",
+      "back": "1. mCPBA, CH₂Cl₂; 2. TBAF or H₃O⁺",
+      "why": "Epoxidation of a silyl enol ether, then silyl migration, gives an α-hydroxy ketone.",
+      "from": "Named Reactions Notebook · PhD · Oxidation and reduction"
+    },
+    {
+      "id": "rx-rubottom-oxidation-name",
+      "front": "Which reaction? Epoxidation of a silyl enol ether, then silyl migration, gives an α-hydroxy ketone.",
+      "back": "Rubottom oxidation",
+      "why": "Conditions: 1. mCPBA, CH₂Cl₂; 2. TBAF or H₃O⁺. Davis oxaziridines hydroxylate enolates directly and can be made asymmetric.",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · PhD · Oxidation and reduction"
+    },
+    {
+      "id": "rx-flemingtamao-oxidation-cond",
+      "front": "Reagents and conditions for the Fleming–Tamao oxidation?",
+      "back": "1. HBF₄ or Hg(OAc)₂; 2. H₂O₂ or AcOOH, KF",
+      "why": "A C–Si bond is oxidized to C–OH with retention, so silicon serves as a masked hydroxyl.",
+      "from": "Named Reactions Notebook · PhD · Oxidation and reduction"
+    },
+    {
+      "id": "rx-flemingtamao-oxidation-name",
+      "front": "Which reaction? A C–Si bond is oxidized to C–OH with retention, so silicon serves as a masked hydroxyl.",
+      "back": "Fleming–Tamao oxidation",
+      "why": "Conditions: 1. HBF₄ or Hg(OAc)₂; 2. H₂O₂ or AcOOH, KF. Tamao version uses alkoxy- or fluorosilanes directly. The silyl group survives conditions a free OH would not.",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · PhD · Oxidation and reduction"
+    },
+    {
+      "id": "rx-nozakihiyamakishi-reaction-cond",
+      "front": "Reagents and conditions for the Nozaki–Hiyama–Kishi reaction?",
+      "back": "CrCl₂, NiCl₂ (cat.), DMF",
+      "why": "A vinyl or allyl chromium(III) reagent adds to aldehydes with outstanding chemoselectivity.",
+      "from": "Named Reactions Notebook · PhD · Cross-coupling and organometallics"
+    },
+    {
+      "id": "rx-nozakihiyamakishi-reaction-name",
+      "front": "Which reaction? A vinyl or allyl chromium(III) reagent adds to aldehydes with outstanding chemoselectivity.",
+      "back": "Nozaki–Hiyama–Kishi reaction",
+      "why": "Conditions: CrCl₂, NiCl₂ (cat.), DMF. Tolerates ketones, esters, and amides. Used for fragment couplings in palytoxin and halichondrin. Fürstner's Mn/TMSCl makes chromium catalytic.",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · PhD · Cross-coupling and organometallics"
+    },
+    {
+      "id": "rx-chanlam-coupling-cond",
+      "front": "Reagents and conditions for the Chan–Lam coupling?",
+      "back": "Cu(OAc)₂, pyridine, air, CH₂Cl₂, rt",
+      "why": "Copper couples aryl boronic acids with N–H and O–H nucleophiles in open air.",
+      "from": "Named Reactions Notebook · PhD · Cross-coupling and organometallics"
+    },
+    {
+      "id": "rx-chanlam-coupling-name",
+      "front": "Which reaction? Copper couples aryl boronic acids with N–H and O–H nucleophiles in open air.",
+      "back": "Chan–Lam coupling",
+      "why": "Conditions: Cu(OAc)₂, pyridine, air, CH₂Cl₂, rt. The oxidative counterpart of Buchwald–Hartwig: two nucleophiles plus an oxidant, at room temperature.",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · PhD · Cross-coupling and organometallics"
+    },
+    {
+      "id": "rx-miyaura-borylation-cond",
+      "front": "Reagents and conditions for the Miyaura borylation?",
+      "back": "PdCl₂(dppf) (cat.), KOAc, dioxane, 80 °C",
+      "why": "Palladium converts an aryl halide to a pinacol boronic ester with B₂pin₂.",
+      "from": "Named Reactions Notebook · PhD · Cross-coupling and organometallics"
+    },
+    {
+      "id": "rx-miyaura-borylation-name",
+      "front": "Which reaction? Palladium converts an aryl halide to a pinacol boronic ester with B₂pin₂.",
+      "back": "Miyaura borylation",
+      "why": "Conditions: PdCl₂(dppf) (cat.), KOAc, dioxane, 80 °C. KOAc is weak enough that the product does not go on to Suzuki-couple with remaining ArBr.",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · PhD · Cross-coupling and organometallics"
+    },
+    {
+      "id": "rx-iridium-ch-borylation-hartwigmiyaura-cond",
+      "front": "Reagents and conditions for the Iridium C–H borylation (Hartwig–Miyaura)?",
+      "back": "[Ir(cod)OMe]₂, dtbpy (cat.), B₂pin₂, hexane",
+      "why": "An iridium tris(boryl) complex borylates arene C–H bonds, with sterics choosing the site.",
+      "from": "Named Reactions Notebook · PhD · Cross-coupling and organometallics"
+    },
+    {
+      "id": "rx-iridium-ch-borylation-hartwigmiyaura-name",
+      "front": "Which reaction? An iridium tris(boryl) complex borylates arene C–H bonds, with sterics choosing the site.",
+      "back": "Iridium C–H borylation (Hartwig–Miyaura)",
+      "why": "Conditions: [Ir(cod)OMe]₂, dtbpy (cat.), B₂pin₂, hexane. Goes to the least hindered C–H: meta to substituents in 1,3-disubstituted arenes. No directing group or halide needed.",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · PhD · Cross-coupling and organometallics"
+    },
+    {
+      "id": "rx-metallaphotoredox-decarboxylative-arylation-cond",
+      "front": "Reagents and conditions for the Metallaphotoredox decarboxylative arylation?",
+      "back": "Ir[dF(CF₃)ppy]₂(dtbbpy)PF₆, NiCl₂·glyme, dtbbpy, Cs₂CO₃, blue LED",
+      "why": "A photocatalyst turns a carboxylate into an alkyl radical, and nickel couples it with an aryl halide (MacMillan–Doyle).",
+      "from": "Named Reactions Notebook · PhD · Cross-coupling and organometallics"
+    },
+    {
+      "id": "rx-metallaphotoredox-decarboxylative-arylation-name",
+      "front": "Which reaction? A photocatalyst turns a carboxylate into an alkyl radical, and nickel couples it with an aryl halide (MacMillan–Doyle).",
+      "back": "Metallaphotoredox decarboxylative arylation",
+      "why": "Conditions: Ir[dF(CF₃)ppy]₂(dtbbpy)PF₆, NiCl₂·glyme, dtbbpy, Cs₂CO₃, blue LED. Carboxylic acids as traceless sp³ coupling partners. Two catalytic cycles linked by single-electron transfer.",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · PhD · Cross-coupling and organometallics"
+    },
+    {
+      "id": "rx-pausonkhand-reaction-cond",
+      "front": "Reagents and conditions for the Pauson–Khand reaction?",
+      "back": "Co₂(CO)₈; then NMO or heat",
+      "why": "A formal [2+2+1] of an alkyne, an alkene, and CO gives a cyclopentenone.",
+      "from": "Named Reactions Notebook · PhD · Cross-coupling and organometallics"
+    },
+    {
+      "id": "rx-pausonkhand-reaction-name",
+      "front": "Which reaction? A formal [2+2+1] of an alkyne, an alkene, and CO gives a cyclopentenone.",
+      "back": "Pauson–Khand reaction",
+      "why": "Conditions: Co₂(CO)₈; then NMO or heat. Intramolecular versions are most reliable. Rh, Ir, and Ti catalysts run it under 1 atm CO.",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · PhD · Cross-coupling and organometallics"
+    },
+    {
+      "id": "rx-minisci-reaction-cond",
+      "front": "Reagents and conditions for the Minisci reaction?",
+      "back": "AgNO₃ (cat.), (NH₄)₂S₂O₈, H₂SO₄, H₂O, heat",
+      "why": "A nucleophilic alkyl radical adds to a protonated, electron-poor heteroarene.",
+      "from": "Named Reactions Notebook · PhD · Aromatic and heterocycle chemistry"
+    },
+    {
+      "id": "rx-minisci-reaction-name",
+      "front": "Which reaction? A nucleophilic alkyl radical adds to a protonated, electron-poor heteroarene.",
+      "back": "Minisci reaction",
+      "why": "Conditions: AgNO₃ (cat.), (NH₄)₂S₂O₈, H₂SO₄, H₂O, heat. Polarity is opposite to Friedel–Crafts. Modern radical sources: sulfinates, redox-active esters, photoredox.",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · PhD · Aromatic and heterocycle chemistry"
+    },
+    {
+      "id": "rx-larock-indole-synthesis-cond",
+      "front": "Reagents and conditions for the Larock indole synthesis?",
+      "back": "Pd(OAc)₂ (cat.), K₂CO₃, LiCl, DMF, 100 °C",
+      "why": "Palladium annulates an o-iodoaniline with an internal alkyne to a 2,3-disubstituted indole.",
+      "from": "Named Reactions Notebook · PhD · Aromatic and heterocycle chemistry"
+    },
+    {
+      "id": "rx-larock-indole-synthesis-name",
+      "front": "Which reaction? Palladium annulates an o-iodoaniline with an internal alkyne to a 2,3-disubstituted indole.",
+      "back": "Larock indole synthesis",
+      "why": "Conditions: Pd(OAc)₂ (cat.), K₂CO₃, LiCl, DMF, 100 °C. With unsymmetrical alkynes the larger group ends up at C2, next to nitrogen.",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · PhD · Aromatic and heterocycle chemistry"
+    },
+    {
+      "id": "rx-bartoli-indole-synthesis-name",
+      "front": "Which reaction? An ortho-substituted nitroarene and three equivalents of vinyl Grignard give a 7-substituted indole.",
+      "back": "Bartoli indole synthesis",
+      "why": "Conditions: 3 equiv, THF, −40 °C; then NH₄Cl. The ortho group is required. One of the few direct routes to 7-substituted indoles.",
+      "pool": "reaction",
+      "from": "Named Reactions Notebook · PhD · Aromatic and heterocycle chemistry"
+    }
+  ]
+}

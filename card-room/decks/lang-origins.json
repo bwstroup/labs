@@ -1,0 +1,1624 @@
+{
+  "id": "lang-origins",
+  "tile": "language",
+  "name": "Word origins",
+  "blurb": "Where English words came from: borrowed words, words named after people and places, and odd spellings.",
+  "sources": [
+    "Word Lab"
+  ],
+  "cards": [
+    {
+      "id": "src-shares",
+      "front": "Roughly what share of English words come from Latin, French and Germanic?",
+      "back": "About 29% Latin, 29% French and 26% Germanic.",
+      "why": "Full estimate: Latin 29%; French 29%; Germanic (Old English, Old Norse, Dutch) 26%; Greek 6%; Other languages 6%; Names of people and places 4%. These are estimates from a famous 1973 study of about 80,000 English words. The everyday words you use most, like the, water, and house, come mostly from Old English.",
+      "from": "Word Lab · Word origins"
+    },
+    {
+      "id": "lang-sky",
+      "front": "Which language gave English the word <b>sky</b>?",
+      "back": "Old Norse",
+      "why": "Old Norse sky meant \"cloud.\"",
+      "pool": "origin-lang",
+      "from": "Word Lab · Word origins · Old Norse"
+    },
+    {
+      "id": "lang-egg",
+      "front": "Which language gave English the word <b>egg</b>?",
+      "back": "Old Norse",
+      "why": "It pushed out the Old English word ey.",
+      "pool": "origin-lang",
+      "from": "Word Lab · Word origins · Old Norse"
+    },
+    {
+      "id": "lang-knife",
+      "front": "Which language gave English the word <b>knife</b>?",
+      "back": "Old Norse",
+      "why": "From Old Norse knifr.",
+      "pool": "origin-lang",
+      "from": "Word Lab · Word origins · Old Norse"
+    },
+    {
+      "id": "lang-window",
+      "front": "Which language gave English the word <b>window</b>?",
+      "back": "Old Norse",
+      "why": "It means \"wind eye\": a hole that lets in wind.",
+      "pool": "origin-lang",
+      "from": "Word Lab · Word origins · Old Norse"
+    },
+    {
+      "id": "lang-they",
+      "front": "Which language gave English the word <b>they</b>?",
+      "back": "Old Norse",
+      "why": "Even this little word came from the Vikings!",
+      "pool": "origin-lang",
+      "from": "Word Lab · Word origins · Old Norse"
+    },
+    {
+      "id": "lang-ugly",
+      "front": "Which language gave English the word <b>ugly</b>?",
+      "back": "Old Norse",
+      "why": "From Old Norse uggligr, \"scary\"",
+      "pool": "origin-lang",
+      "from": "Word Lab · Word origins · Old Norse"
+    },
+    {
+      "id": "lang-beef",
+      "front": "Which language gave English the word <b>beef</b>?",
+      "back": "French",
+      "why": "From French boeuf.",
+      "pool": "origin-lang",
+      "from": "Word Lab · Word origins · French"
+    },
+    {
+      "id": "lang-ballet",
+      "front": "Which language gave English the word <b>ballet</b>?",
+      "back": "French",
+      "why": "A French dance word from Italian.",
+      "pool": "origin-lang",
+      "from": "Word Lab · Word origins · French"
+    },
+    {
+      "id": "lang-chef",
+      "front": "Which language gave English the word <b>chef</b>?",
+      "back": "French",
+      "why": "It means \"chief\": the boss of the kitchen.",
+      "pool": "origin-lang",
+      "from": "Word Lab · Word origins · French"
+    },
+    {
+      "id": "lang-restaurant",
+      "front": "Which language gave English the word <b>restaurant</b>?",
+      "back": "French",
+      "why": "It means \"something that restores you.\"",
+      "pool": "origin-lang",
+      "from": "Word Lab · Word origins · French"
+    },
+    {
+      "id": "lang-beige",
+      "front": "Which language gave English the word <b>beige</b>?",
+      "back": "French",
+      "why": "The French word for natural wool color.",
+      "pool": "origin-lang",
+      "from": "Word Lab · Word origins · French"
+    },
+    {
+      "id": "lang-menu",
+      "front": "Which language gave English the word <b>menu</b>?",
+      "back": "French",
+      "why": "It means \"small,\" a small list.",
+      "pool": "origin-lang",
+      "from": "Word Lab · Word origins · French"
+    },
+    {
+      "id": "lang-video",
+      "front": "Which language gave English the word <b>video</b>?",
+      "back": "Latin",
+      "why": "Latin for \"I see\"",
+      "pool": "origin-lang",
+      "from": "Word Lab · Word origins · Latin"
+    },
+    {
+      "id": "lang-audio",
+      "front": "Which language gave English the word <b>audio</b>?",
+      "back": "Latin",
+      "why": "Latin for \"I hear\"",
+      "pool": "origin-lang",
+      "from": "Word Lab · Word origins · Latin"
+    },
+    {
+      "id": "lang-exit",
+      "front": "Which language gave English the word <b>exit</b>?",
+      "back": "Latin",
+      "why": "Latin for \"he goes out\"",
+      "pool": "origin-lang",
+      "from": "Word Lab · Word origins · Latin"
+    },
+    {
+      "id": "lang-bonus",
+      "front": "Which language gave English the word <b>bonus</b>?",
+      "back": "Latin",
+      "why": "Latin for \"good\"",
+      "pool": "origin-lang",
+      "from": "Word Lab · Word origins · Latin"
+    },
+    {
+      "id": "lang-circus",
+      "front": "Which language gave English the word <b>circus</b>?",
+      "back": "Latin",
+      "why": "Latin for \"circle\"",
+      "pool": "origin-lang",
+      "from": "Word Lab · Word origins · Latin"
+    },
+    {
+      "id": "lang-animal",
+      "front": "Which language gave English the word <b>animal</b>?",
+      "back": "Latin",
+      "why": "From Latin anima, \"breath\" or \"life\"",
+      "pool": "origin-lang",
+      "from": "Word Lab · Word origins · Latin"
+    },
+    {
+      "id": "lang-alphabet",
+      "front": "Which language gave English the word <b>alphabet</b>?",
+      "back": "Greek",
+      "why": "From alpha and beta, the first two Greek letters.",
+      "pool": "origin-lang",
+      "from": "Word Lab · Word origins · Greek"
+    },
+    {
+      "id": "lang-dinosaur",
+      "front": "Which language gave English the word <b>dinosaur</b>?",
+      "back": "Greek",
+      "why": "It means \"terrible lizard\". Meaning: a reptile that lived millions of years ago. It means \"terrible lizard.\" Richard Owen made it up in 1842.",
+      "pool": "origin-lang",
+      "from": "Word Lab · Word origins · Greek"
+    },
+    {
+      "id": "lang-hippopotamus",
+      "front": "Which language gave English the word <b>hippopotamus</b>?",
+      "back": "Greek",
+      "why": "It means \"river horse\".",
+      "pool": "origin-lang",
+      "from": "Word Lab · Word origins · Greek"
+    },
+    {
+      "id": "lang-rhinoceros",
+      "front": "Which language gave English the word <b>rhinoceros</b>?",
+      "back": "Greek",
+      "why": "It means \"nose horn\".",
+      "pool": "origin-lang",
+      "from": "Word Lab · Word origins · Greek"
+    },
+    {
+      "id": "lang-octopus",
+      "front": "Which language gave English the word <b>octopus</b>?",
+      "back": "Greek",
+      "why": "It means \"eight feet\".",
+      "pool": "origin-lang",
+      "from": "Word Lab · Word origins · Greek"
+    },
+    {
+      "id": "lang-telephone",
+      "front": "Which language gave English the word <b>telephone</b>?",
+      "back": "Greek",
+      "why": "It means \"far sound\".",
+      "pool": "origin-lang",
+      "from": "Word Lab · Word origins · Greek"
+    },
+    {
+      "id": "lang-piano",
+      "front": "Which language gave English the word <b>piano</b>?",
+      "back": "Italian",
+      "why": "Short for pianoforte, \"soft-loud\"",
+      "pool": "origin-lang",
+      "from": "Word Lab · Word origins · Italian"
+    },
+    {
+      "id": "lang-spaghetti",
+      "front": "Which language gave English the word <b>spaghetti</b>?",
+      "back": "Italian",
+      "why": "It means \"little strings\".",
+      "pool": "origin-lang",
+      "from": "Word Lab · Word origins · Italian"
+    },
+    {
+      "id": "lang-umbrella",
+      "front": "Which language gave English the word <b>umbrella</b>?",
+      "back": "Italian",
+      "why": "It means \"little shade\".",
+      "pool": "origin-lang",
+      "from": "Word Lab · Word origins · Italian"
+    },
+    {
+      "id": "lang-volcano",
+      "front": "Which language gave English the word <b>volcano</b>?",
+      "back": "Italian",
+      "why": "Named for Vulcan, the Roman god of fire.",
+      "pool": "origin-lang",
+      "from": "Word Lab · Word origins · Italian"
+    },
+    {
+      "id": "lang-balcony",
+      "front": "Which language gave English the word <b>balcony</b>?",
+      "back": "Italian",
+      "why": "From Italian balcone.",
+      "pool": "origin-lang",
+      "from": "Word Lab · Word origins · Italian"
+    },
+    {
+      "id": "lang-broccoli",
+      "front": "Which language gave English the word <b>broccoli</b>?",
+      "back": "Italian",
+      "why": "It means \"little sprouts\".",
+      "pool": "origin-lang",
+      "from": "Word Lab · Word origins · Italian"
+    },
+    {
+      "id": "lang-mosquito",
+      "front": "Which language gave English the word <b>mosquito</b>?",
+      "back": "Spanish",
+      "why": "It means \"little fly\".",
+      "pool": "origin-lang",
+      "from": "Word Lab · Word origins · Spanish"
+    },
+    {
+      "id": "lang-alligator",
+      "front": "Which language gave English the word <b>alligator</b>?",
+      "back": "Spanish",
+      "why": "From el lagarto, \"the lizard\"",
+      "pool": "origin-lang",
+      "from": "Word Lab · Word origins · Spanish"
+    },
+    {
+      "id": "lang-canyon",
+      "front": "Which language gave English the word <b>canyon</b>?",
+      "back": "Spanish",
+      "why": "From cañón, \"tube\"",
+      "pool": "origin-lang",
+      "from": "Word Lab · Word origins · Spanish"
+    },
+    {
+      "id": "lang-patio",
+      "front": "Which language gave English the word <b>patio</b>?",
+      "back": "Spanish",
+      "why": "Spanish for \"courtyard\"",
+      "pool": "origin-lang",
+      "from": "Word Lab · Word origins · Spanish"
+    },
+    {
+      "id": "lang-tornado",
+      "front": "Which language gave English the word <b>tornado</b>?",
+      "back": "Spanish",
+      "why": "From tronada, \"thunderstorm\"",
+      "pool": "origin-lang",
+      "from": "Word Lab · Word origins · Spanish"
+    },
+    {
+      "id": "lang-rodeo",
+      "front": "Which language gave English the word <b>rodeo</b>?",
+      "back": "Spanish",
+      "why": "From rodear, \"to go around\"",
+      "pool": "origin-lang",
+      "from": "Word Lab · Word origins · Spanish"
+    },
+    {
+      "id": "lang-cookie",
+      "front": "Which language gave English the word <b>cookie</b>?",
+      "back": "Dutch",
+      "why": "From koekje, \"little cake\"",
+      "pool": "origin-lang",
+      "from": "Word Lab · Word origins · Dutch"
+    },
+    {
+      "id": "lang-boss",
+      "front": "Which language gave English the word <b>boss</b>?",
+      "back": "Dutch",
+      "why": "From baas, \"master\"",
+      "pool": "origin-lang",
+      "from": "Word Lab · Word origins · Dutch"
+    },
+    {
+      "id": "lang-yacht",
+      "front": "Which language gave English the word <b>yacht</b>?",
+      "back": "Dutch",
+      "why": "From jacht, \"hunting ship\"",
+      "pool": "origin-lang",
+      "from": "Word Lab · Word origins · Dutch"
+    },
+    {
+      "id": "lang-wagon",
+      "front": "Which language gave English the word <b>wagon</b>?",
+      "back": "Dutch",
+      "why": "From wagen.",
+      "pool": "origin-lang",
+      "from": "Word Lab · Word origins · Dutch"
+    },
+    {
+      "id": "lang-landscape",
+      "front": "Which language gave English the word <b>landscape</b>?",
+      "back": "Dutch",
+      "why": "From landschap.",
+      "pool": "origin-lang",
+      "from": "Word Lab · Word origins · Dutch"
+    },
+    {
+      "id": "lang-santa-claus",
+      "front": "Which language gave English the word <b>Santa Claus</b>?",
+      "back": "Dutch",
+      "why": "From Sinterklaas.",
+      "pool": "origin-lang",
+      "from": "Word Lab · Word origins · Dutch"
+    },
+    {
+      "id": "lang-kindergarten",
+      "front": "Which language gave English the word <b>kindergarten</b>?",
+      "back": "German",
+      "why": "It means \"children's garden\".",
+      "pool": "origin-lang",
+      "from": "Word Lab · Word origins · German"
+    },
+    {
+      "id": "lang-pretzel",
+      "front": "Which language gave English the word <b>pretzel</b>?",
+      "back": "German",
+      "why": "From Brezel.",
+      "pool": "origin-lang",
+      "from": "Word Lab · Word origins · German"
+    },
+    {
+      "id": "lang-hamster",
+      "front": "Which language gave English the word <b>hamster</b>?",
+      "back": "German",
+      "why": "From German Hamster.",
+      "pool": "origin-lang",
+      "from": "Word Lab · Word origins · German"
+    },
+    {
+      "id": "lang-noodle",
+      "front": "Which language gave English the word <b>noodle</b>?",
+      "back": "German",
+      "why": "From Nudel.",
+      "pool": "origin-lang",
+      "from": "Word Lab · Word origins · German"
+    },
+    {
+      "id": "lang-dachshund",
+      "front": "Which language gave English the word <b>dachshund</b>?",
+      "back": "German",
+      "why": "It means \"badger dog\": they were bred to hunt badgers.",
+      "pool": "origin-lang",
+      "from": "Word Lab · Word origins · German"
+    },
+    {
+      "id": "lang-wanderlust",
+      "front": "Which language gave English the word <b>wanderlust</b>?",
+      "back": "German",
+      "why": "It means \"wish to wander\".",
+      "pool": "origin-lang",
+      "from": "Word Lab · Word origins · German"
+    },
+    {
+      "id": "lang-robot",
+      "front": "Which language gave English the word <b>robot</b>?",
+      "back": "Czech",
+      "why": "From robota, \"forced work.\" It was first used in a 1920 play. Meaning: a machine that does work by itself. It comes from the Czech word robota, meaning \"forced work.\" It was first used in a play in 1920.",
+      "pool": "origin-lang",
+      "from": "Word Lab · Word origins · Czech"
+    },
+    {
+      "id": "lang-pistol",
+      "front": "Which language gave English the word <b>pistol</b>?",
+      "back": "Czech",
+      "why": "From píšťala, a kind of pipe.",
+      "pool": "origin-lang",
+      "from": "Word Lab · Word origins · Czech"
+    },
+    {
+      "id": "lang-polka",
+      "front": "Which language gave English the word <b>polka</b>?",
+      "back": "Czech",
+      "why": "A Czech dance.",
+      "pool": "origin-lang",
+      "from": "Word Lab · Word origins · Czech"
+    },
+    {
+      "id": "lang-mammoth",
+      "front": "Which language gave English the word <b>mammoth</b>?",
+      "back": "Russian",
+      "why": "From Russian mamont.",
+      "pool": "origin-lang",
+      "from": "Word Lab · Word origins · Russian"
+    },
+    {
+      "id": "lang-sputnik",
+      "front": "Which language gave English the word <b>sputnik</b>?",
+      "back": "Russian",
+      "why": "It means \"traveling companion,\" the first satellite.",
+      "pool": "origin-lang",
+      "from": "Word Lab · Word origins · Russian"
+    },
+    {
+      "id": "lang-tundra",
+      "front": "Which language gave English the word <b>tundra</b>?",
+      "back": "Russian",
+      "why": "Borrowed through Russian from the Sami people.",
+      "pool": "origin-lang",
+      "from": "Word Lab · Word origins · Russian"
+    },
+    {
+      "id": "lang-slogan",
+      "front": "Which language gave English the word <b>slogan</b>?",
+      "back": "Irish and Scottish Gaelic",
+      "why": "From sluagh-ghairm, \"army shout\"",
+      "pool": "origin-lang",
+      "from": "Word Lab · Word origins · Irish and Scottish Gaelic"
+    },
+    {
+      "id": "lang-galore",
+      "front": "Which language gave English the word <b>galore</b>?",
+      "back": "Irish and Scottish Gaelic",
+      "why": "From go leór, \"enough\"",
+      "pool": "origin-lang",
+      "from": "Word Lab · Word origins · Irish and Scottish Gaelic"
+    },
+    {
+      "id": "lang-bog",
+      "front": "Which language gave English the word <b>bog</b>?",
+      "back": "Irish and Scottish Gaelic",
+      "why": "Gaelic for \"soft\"",
+      "pool": "origin-lang",
+      "from": "Word Lab · Word origins · Irish and Scottish Gaelic"
+    },
+    {
+      "id": "lang-smithereens",
+      "front": "Which language gave English the word <b>smithereens</b>?",
+      "back": "Irish and Scottish Gaelic",
+      "why": "From Irish smidirín, \"tiny pieces\"",
+      "pool": "origin-lang",
+      "from": "Word Lab · Word origins · Irish and Scottish Gaelic"
+    },
+    {
+      "id": "lang-algebra",
+      "front": "Which language gave English the word <b>algebra</b>?",
+      "back": "Arabic",
+      "why": "From al-jabr, \"putting broken parts back together\"",
+      "pool": "origin-lang",
+      "from": "Word Lab · Word origins · Arabic"
+    },
+    {
+      "id": "lang-zero",
+      "front": "Which language gave English the word <b>zero</b>?",
+      "back": "Arabic",
+      "why": "From sifr, \"empty\"",
+      "pool": "origin-lang",
+      "from": "Word Lab · Word origins · Arabic"
+    },
+    {
+      "id": "lang-giraffe",
+      "front": "Which language gave English the word <b>giraffe</b>?",
+      "back": "Arabic",
+      "why": "From zarāfa.",
+      "pool": "origin-lang",
+      "from": "Word Lab · Word origins · Arabic"
+    },
+    {
+      "id": "lang-magazine",
+      "front": "Which language gave English the word <b>magazine</b>?",
+      "back": "Arabic",
+      "why": "From makhāzin, \"storehouses\"",
+      "pool": "origin-lang",
+      "from": "Word Lab · Word origins · Arabic"
+    },
+    {
+      "id": "lang-coffee",
+      "front": "Which language gave English the word <b>coffee</b>?",
+      "back": "Arabic",
+      "why": "From qahwa, through Turkish and Italian.",
+      "pool": "origin-lang",
+      "from": "Word Lab · Word origins · Arabic"
+    },
+    {
+      "id": "lang-sugar",
+      "front": "Which language gave English the word <b>sugar</b>?",
+      "back": "Arabic",
+      "why": "From sukkar.",
+      "pool": "origin-lang",
+      "from": "Word Lab · Word origins · Arabic"
+    },
+    {
+      "id": "lang-yogurt",
+      "front": "Which language gave English the word <b>yogurt</b>?",
+      "back": "Turkish",
+      "why": "From yoğurt.",
+      "pool": "origin-lang",
+      "from": "Word Lab · Word origins · Turkish"
+    },
+    {
+      "id": "lang-kiosk",
+      "front": "Which language gave English the word <b>kiosk</b>?",
+      "back": "Turkish",
+      "why": "From köşk, \"pavilion\"",
+      "pool": "origin-lang",
+      "from": "Word Lab · Word origins · Turkish"
+    },
+    {
+      "id": "lang-tulip",
+      "front": "Which language gave English the word <b>tulip</b>?",
+      "back": "Turkish",
+      "why": "From a word for turban, because of the flower's shape.",
+      "pool": "origin-lang",
+      "from": "Word Lab · Word origins · Turkish"
+    },
+    {
+      "id": "lang-paradise",
+      "front": "Which language gave English the word <b>paradise</b>?",
+      "back": "Persian",
+      "why": "It means \"walled garden\".",
+      "pool": "origin-lang",
+      "from": "Word Lab · Word origins · Persian"
+    },
+    {
+      "id": "lang-bazaar",
+      "front": "Which language gave English the word <b>bazaar</b>?",
+      "back": "Persian",
+      "why": "Persian for \"market\"",
+      "pool": "origin-lang",
+      "from": "Word Lab · Word origins · Persian"
+    },
+    {
+      "id": "lang-caravan",
+      "front": "Which language gave English the word <b>caravan</b>?",
+      "back": "Persian",
+      "why": "A group traveling together.",
+      "pool": "origin-lang",
+      "from": "Word Lab · Word origins · Persian"
+    },
+    {
+      "id": "lang-checkmate",
+      "front": "Which language gave English the word <b>checkmate</b>?",
+      "back": "Persian",
+      "why": "From shāh māt, \"the king is helpless\"",
+      "pool": "origin-lang",
+      "from": "Word Lab · Word origins · Persian"
+    },
+    {
+      "id": "lang-pistachio",
+      "front": "Which language gave English the word <b>pistachio</b>?",
+      "back": "Persian",
+      "why": "From pista.",
+      "pool": "origin-lang",
+      "from": "Word Lab · Word origins · Persian"
+    },
+    {
+      "id": "lang-shampoo",
+      "front": "Which language gave English the word <b>shampoo</b>?",
+      "back": "Hindi and Urdu",
+      "why": "From chāmpo, \"press\" or \"massage\"",
+      "pool": "origin-lang",
+      "from": "Word Lab · Word origins · Hindi and Urdu"
+    },
+    {
+      "id": "lang-pajamas",
+      "front": "Which language gave English the word <b>pajamas</b>?",
+      "back": "Hindi and Urdu",
+      "why": "It means \"leg clothing\".",
+      "pool": "origin-lang",
+      "from": "Word Lab · Word origins · Hindi and Urdu"
+    },
+    {
+      "id": "lang-jungle",
+      "front": "Which language gave English the word <b>jungle</b>?",
+      "back": "Hindi and Urdu",
+      "why": "From jangal, \"wild land\"",
+      "pool": "origin-lang",
+      "from": "Word Lab · Word origins · Hindi and Urdu"
+    },
+    {
+      "id": "lang-bungalow",
+      "front": "Which language gave English the word <b>bungalow</b>?",
+      "back": "Hindi and Urdu",
+      "why": "It means \"in the style of Bengal\".",
+      "pool": "origin-lang",
+      "from": "Word Lab · Word origins · Hindi and Urdu"
+    },
+    {
+      "id": "lang-cot",
+      "front": "Which language gave English the word <b>cot</b>?",
+      "back": "Hindi and Urdu",
+      "why": "From khāṭ, \"bed\"",
+      "pool": "origin-lang",
+      "from": "Word Lab · Word origins · Hindi and Urdu"
+    },
+    {
+      "id": "lang-loot",
+      "front": "Which language gave English the word <b>loot</b>?",
+      "back": "Hindi and Urdu",
+      "why": "From lūṭ.",
+      "pool": "origin-lang",
+      "from": "Word Lab · Word origins · Hindi and Urdu"
+    },
+    {
+      "id": "lang-curry",
+      "front": "Which language gave English the word <b>curry</b>?",
+      "back": "Tamil",
+      "why": "From kari, \"sauce\"",
+      "pool": "origin-lang",
+      "from": "Word Lab · Word origins · Tamil"
+    },
+    {
+      "id": "lang-catamaran",
+      "front": "Which language gave English the word <b>catamaran</b>?",
+      "back": "Tamil",
+      "why": "It means \"tied logs\".",
+      "pool": "origin-lang",
+      "from": "Word Lab · Word origins · Tamil"
+    },
+    {
+      "id": "lang-mango",
+      "front": "Which language gave English the word <b>mango</b>?",
+      "back": "Tamil",
+      "why": "Through Portuguese, from a Tamil or Malayalam word.",
+      "pool": "origin-lang",
+      "from": "Word Lab · Word origins · Tamil"
+    },
+    {
+      "id": "lang-orangutan",
+      "front": "Which language gave English the word <b>orangutan</b>?",
+      "back": "Malay",
+      "why": "It means \"person of the forest\".",
+      "pool": "origin-lang",
+      "from": "Word Lab · Word origins · Malay"
+    },
+    {
+      "id": "lang-amok",
+      "front": "Which language gave English the word <b>amok</b>?",
+      "back": "Malay",
+      "why": "From amuk, \"in a wild rage\"",
+      "pool": "origin-lang",
+      "from": "Word Lab · Word origins · Malay"
+    },
+    {
+      "id": "lang-gong",
+      "front": "Which language gave English the word <b>gong</b>?",
+      "back": "Malay",
+      "why": "From Malay and Javanese.",
+      "pool": "origin-lang",
+      "from": "Word Lab · Word origins · Malay"
+    },
+    {
+      "id": "lang-ketchup",
+      "front": "Which language gave English the word <b>ketchup</b>?",
+      "back": "Chinese",
+      "why": "Probably from kê-tsiap, a fish sauce in the Hokkien language. Meaning: a red tomato sauce. It probably comes from a Chinese word for a fish sauce. There were no tomatoes in it at first!",
+      "pool": "origin-lang",
+      "from": "Word Lab · Word origins · Chinese"
+    },
+    {
+      "id": "lang-tea",
+      "front": "Which language gave English the word <b>tea</b>?",
+      "back": "Chinese",
+      "why": "From Hokkien tê.",
+      "pool": "origin-lang",
+      "from": "Word Lab · Word origins · Chinese"
+    },
+    {
+      "id": "lang-wok",
+      "front": "Which language gave English the word <b>wok</b>?",
+      "back": "Chinese",
+      "why": "From Cantonese.",
+      "pool": "origin-lang",
+      "from": "Word Lab · Word origins · Chinese"
+    },
+    {
+      "id": "lang-kumquat",
+      "front": "Which language gave English the word <b>kumquat</b>?",
+      "back": "Chinese",
+      "why": "Cantonese for \"golden orange\"",
+      "pool": "origin-lang",
+      "from": "Word Lab · Word origins · Chinese"
+    },
+    {
+      "id": "lang-tsunami",
+      "front": "Which language gave English the word <b>tsunami</b>?",
+      "back": "Japanese",
+      "why": "It means \"harbor wave\".",
+      "pool": "origin-lang",
+      "from": "Word Lab · Word origins · Japanese"
+    },
+    {
+      "id": "lang-emoji",
+      "front": "Which language gave English the word <b>emoji</b>?",
+      "back": "Japanese",
+      "why": "It means \"picture character\".",
+      "pool": "origin-lang",
+      "from": "Word Lab · Word origins · Japanese"
+    },
+    {
+      "id": "lang-karaoke",
+      "front": "Which language gave English the word <b>karaoke</b>?",
+      "back": "Japanese",
+      "why": "It means \"empty orchestra\".",
+      "pool": "origin-lang",
+      "from": "Word Lab · Word origins · Japanese"
+    },
+    {
+      "id": "lang-tycoon",
+      "front": "Which language gave English the word <b>tycoon</b>?",
+      "back": "Japanese",
+      "why": "From taikun, \"great lord\"",
+      "pool": "origin-lang",
+      "from": "Word Lab · Word origins · Japanese"
+    },
+    {
+      "id": "lang-origami",
+      "front": "Which language gave English the word <b>origami</b>?",
+      "back": "Japanese",
+      "why": "It means \"folding paper\".",
+      "pool": "origin-lang",
+      "from": "Word Lab · Word origins · Japanese"
+    },
+    {
+      "id": "lang-ukulele",
+      "front": "Which language gave English the word <b>ukulele</b>?",
+      "back": "Hawaiian",
+      "why": "It means \"jumping flea\".",
+      "pool": "origin-lang",
+      "from": "Word Lab · Word origins · Hawaiian"
+    },
+    {
+      "id": "lang-wiki",
+      "front": "Which language gave English the word <b>wiki</b>?",
+      "back": "Hawaiian",
+      "why": "It means \"quick\".",
+      "pool": "origin-lang",
+      "from": "Word Lab · Word origins · Hawaiian"
+    },
+    {
+      "id": "lang-aloha",
+      "front": "Which language gave English the word <b>aloha</b>?",
+      "back": "Hawaiian",
+      "why": "Hello, goodbye, and love.",
+      "pool": "origin-lang",
+      "from": "Word Lab · Word origins · Hawaiian"
+    },
+    {
+      "id": "lang-kangaroo",
+      "front": "Which language gave English the word <b>kangaroo</b>?",
+      "back": "Australian Aboriginal languages",
+      "why": "From gangurru in the Guugu Yimithirr language.",
+      "pool": "origin-lang",
+      "from": "Word Lab · Word origins · Australian Aboriginal languages"
+    },
+    {
+      "id": "lang-koala",
+      "front": "Which language gave English the word <b>koala</b>?",
+      "back": "Australian Aboriginal languages",
+      "why": "From the Dharug language.",
+      "pool": "origin-lang",
+      "from": "Word Lab · Word origins · Australian Aboriginal languages"
+    },
+    {
+      "id": "lang-boomerang",
+      "front": "Which language gave English the word <b>boomerang</b>?",
+      "back": "Australian Aboriginal languages",
+      "why": "From an Aboriginal language spoken near Sydney.",
+      "pool": "origin-lang",
+      "from": "Word Lab · Word origins · Australian Aboriginal languages"
+    },
+    {
+      "id": "lang-kookaburra",
+      "front": "Which language gave English the word <b>kookaburra</b>?",
+      "back": "Australian Aboriginal languages",
+      "why": "From the Wiradjuri language.",
+      "pool": "origin-lang",
+      "from": "Word Lab · Word origins · Australian Aboriginal languages"
+    },
+    {
+      "id": "lang-chocolate",
+      "front": "Which language gave English the word <b>chocolate</b>?",
+      "back": "Nahuatl",
+      "why": "From Nahuatl, possibly xocolatl.",
+      "pool": "origin-lang",
+      "from": "Word Lab · Word origins · Nahuatl"
+    },
+    {
+      "id": "lang-tomato",
+      "front": "Which language gave English the word <b>tomato</b>?",
+      "back": "Nahuatl",
+      "why": "From tomatl.",
+      "pool": "origin-lang",
+      "from": "Word Lab · Word origins · Nahuatl"
+    },
+    {
+      "id": "lang-avocado",
+      "front": "Which language gave English the word <b>avocado</b>?",
+      "back": "Nahuatl",
+      "why": "From ahuacatl. Meaning: a green fruit with a big pit. It comes from ahuacatl, a word in Nahuatl, the language of the Aztecs.",
+      "pool": "origin-lang",
+      "from": "Word Lab · Word origins · Nahuatl"
+    },
+    {
+      "id": "lang-coyote",
+      "front": "Which language gave English the word <b>coyote</b>?",
+      "back": "Nahuatl",
+      "why": "From coyotl.",
+      "pool": "origin-lang",
+      "from": "Word Lab · Word origins · Nahuatl"
+    },
+    {
+      "id": "lang-chili",
+      "front": "Which language gave English the word <b>chili</b>?",
+      "back": "Nahuatl",
+      "why": "From chīlli.",
+      "pool": "origin-lang",
+      "from": "Word Lab · Word origins · Nahuatl"
+    },
+    {
+      "id": "lang-llama",
+      "front": "Which language gave English the word <b>llama</b>?",
+      "back": "Quechua",
+      "why": "Quechua name for the animal.",
+      "pool": "origin-lang",
+      "from": "Word Lab · Word origins · Quechua"
+    },
+    {
+      "id": "lang-condor",
+      "front": "Which language gave English the word <b>condor</b>?",
+      "back": "Quechua",
+      "why": "From kuntur.",
+      "pool": "origin-lang",
+      "from": "Word Lab · Word origins · Quechua"
+    },
+    {
+      "id": "lang-puma",
+      "front": "Which language gave English the word <b>puma</b>?",
+      "back": "Quechua",
+      "why": "Quechua name for the cat.",
+      "pool": "origin-lang",
+      "from": "Word Lab · Word origins · Quechua"
+    },
+    {
+      "id": "lang-jerky",
+      "front": "Which language gave English the word <b>jerky</b>?",
+      "back": "Quechua",
+      "why": "From charqui, dried meat.",
+      "pool": "origin-lang",
+      "from": "Word Lab · Word origins · Quechua"
+    },
+    {
+      "id": "lang-moose",
+      "front": "Which language gave English the word <b>moose</b>?",
+      "back": "Algonquian languages",
+      "why": "From moos.",
+      "pool": "origin-lang",
+      "from": "Word Lab · Word origins · Algonquian languages"
+    },
+    {
+      "id": "lang-raccoon",
+      "front": "Which language gave English the word <b>raccoon</b>?",
+      "back": "Algonquian languages",
+      "why": "From a Powhatan word.",
+      "pool": "origin-lang",
+      "from": "Word Lab · Word origins · Algonquian languages"
+    },
+    {
+      "id": "lang-skunk",
+      "front": "Which language gave English the word <b>skunk</b>?",
+      "back": "Algonquian languages",
+      "why": "From an Algonquian word.",
+      "pool": "origin-lang",
+      "from": "Word Lab · Word origins · Algonquian languages"
+    },
+    {
+      "id": "lang-chipmunk",
+      "front": "Which language gave English the word <b>chipmunk</b>?",
+      "back": "Algonquian languages",
+      "why": "From an Ojibwe word.",
+      "pool": "origin-lang",
+      "from": "Word Lab · Word origins · Algonquian languages"
+    },
+    {
+      "id": "lang-moccasin",
+      "front": "Which language gave English the word <b>moccasin</b>?",
+      "back": "Algonquian languages",
+      "why": "A soft shoe.",
+      "pool": "origin-lang",
+      "from": "Word Lab · Word origins · Algonquian languages"
+    },
+    {
+      "id": "lang-squash",
+      "front": "Which language gave English the word <b>squash</b>?",
+      "back": "Algonquian languages",
+      "why": "From askutasquash.",
+      "pool": "origin-lang",
+      "from": "Word Lab · Word origins · Algonquian languages"
+    },
+    {
+      "id": "lang-kayak",
+      "front": "Which language gave English the word <b>kayak</b>?",
+      "back": "Inuit languages",
+      "why": "From qajaq. Meaning: a small, narrow boat you paddle. It's a palindrome, and it comes from the Inuit word qajaq.",
+      "pool": "origin-lang",
+      "from": "Word Lab · Word origins · Inuit languages"
+    },
+    {
+      "id": "lang-igloo",
+      "front": "Which language gave English the word <b>igloo</b>?",
+      "back": "Inuit languages",
+      "why": "From iglu, \"house\"",
+      "pool": "origin-lang",
+      "from": "Word Lab · Word origins · Inuit languages"
+    },
+    {
+      "id": "lang-anorak",
+      "front": "Which language gave English the word <b>anorak</b>?",
+      "back": "Inuit languages",
+      "why": "From annoraaq.",
+      "pool": "origin-lang",
+      "from": "Word Lab · Word origins · Inuit languages"
+    },
+    {
+      "id": "lang-zombie",
+      "front": "Which language gave English the word <b>zombie</b>?",
+      "back": "Bantu languages",
+      "why": "Probably from nzambi, a Kongo word for a spirit.",
+      "pool": "origin-lang",
+      "from": "Word Lab · Word origins · Bantu languages"
+    },
+    {
+      "id": "lang-gumbo",
+      "front": "Which language gave English the word <b>gumbo</b>?",
+      "back": "Bantu languages",
+      "why": "From a word for okra.",
+      "pool": "origin-lang",
+      "from": "Word Lab · Word origins · Bantu languages"
+    },
+    {
+      "id": "lang-chimpanzee",
+      "front": "Which language gave English the word <b>chimpanzee</b>?",
+      "back": "Bantu languages",
+      "why": "From a language of the Congo region.",
+      "pool": "origin-lang",
+      "from": "Word Lab · Word origins · Bantu languages"
+    },
+    {
+      "id": "lang-safari",
+      "front": "Which language gave English the word <b>safari</b>?",
+      "back": "Swahili",
+      "why": "Swahili for \"journey,\" from an Arabic word.",
+      "pool": "origin-lang",
+      "from": "Word Lab · Word origins · Swahili"
+    },
+    {
+      "id": "lang-bagel",
+      "front": "Which language gave English the word <b>bagel</b>?",
+      "back": "Yiddish",
+      "why": "From beygl.",
+      "pool": "origin-lang",
+      "from": "Word Lab · Word origins · Yiddish"
+    },
+    {
+      "id": "lang-klutz",
+      "front": "Which language gave English the word <b>klutz</b>?",
+      "back": "Yiddish",
+      "why": "From klots, \"block of wood\"",
+      "pool": "origin-lang",
+      "from": "Word Lab · Word origins · Yiddish"
+    },
+    {
+      "id": "lang-glitch",
+      "front": "Which language gave English the word <b>glitch</b>?",
+      "back": "Yiddish",
+      "why": "Probably from glitsh, \"slip\"",
+      "pool": "origin-lang",
+      "from": "Word Lab · Word origins · Yiddish"
+    },
+    {
+      "id": "epo-sandwich",
+      "front": "Eponym: who is <b>sandwich</b> named after?",
+      "back": "John Montagu, the Earl of Sandwich",
+      "why": "A story says he ate meat between bread so he could keep playing cards. Nobody knows if it's true. Meaning: food between two slices of bread. It's named after the Earl of Sandwich, who lived in the 1700s.",
+      "from": "Word Lab · Named after people"
+    },
+    {
+      "id": "epo-saxophone",
+      "front": "Eponym: who is <b>saxophone</b> named after?",
+      "back": "Adolphe Sax",
+      "why": "A Belgian instrument maker who invented it in the 1840s.",
+      "from": "Word Lab · Named after people"
+    },
+    {
+      "id": "epo-braille",
+      "front": "Eponym: who is <b>braille</b> named after?",
+      "back": "Louis Braille",
+      "why": "He lost his sight as a small child and invented his reading system at 15.",
+      "from": "Word Lab · Named after people"
+    },
+    {
+      "id": "epo-teddy-bear",
+      "front": "Eponym: who is <b>teddy bear</b> named after?",
+      "back": "President Theodore \"Teddy\" Roosevelt",
+      "why": "On a 1902 hunting trip, he refused to shoot a bear that had been tied up. A toy maker named a bear after him.",
+      "from": "Word Lab · Named after people"
+    },
+    {
+      "id": "epo-ferris-wheel",
+      "front": "Eponym: who is <b>Ferris wheel</b> named after?",
+      "back": "George Ferris",
+      "why": "He built a giant one for the 1893 World's Fair in Chicago.",
+      "from": "Word Lab · Named after people"
+    },
+    {
+      "id": "epo-diesel",
+      "front": "Eponym: who is <b>diesel</b> named after?",
+      "back": "Rudolf Diesel",
+      "why": "A German engineer who invented the diesel engine.",
+      "from": "Word Lab · Named after people"
+    },
+    {
+      "id": "epo-leotard",
+      "front": "Eponym: who is <b>leotard</b> named after?",
+      "back": "Jules Léotard",
+      "why": "A French acrobat who wore one.",
+      "from": "Word Lab · Named after people"
+    },
+    {
+      "id": "epo-cardigan",
+      "front": "Eponym: who is <b>cardigan</b> named after?",
+      "back": "the Earl of Cardigan",
+      "why": "A British army officer who wore the knitted jacket.",
+      "from": "Word Lab · Named after people"
+    },
+    {
+      "id": "epo-fahrenheit",
+      "front": "Eponym: who is <b>Fahrenheit</b> named after?",
+      "back": "Daniel Gabriel Fahrenheit",
+      "why": "A scientist who made the temperature scale.",
+      "from": "Word Lab · Named after people"
+    },
+    {
+      "id": "epo-celsius",
+      "front": "Eponym: who is <b>Celsius</b> named after?",
+      "back": "Anders Celsius",
+      "why": "A Swedish astronomer who made the other temperature scale.",
+      "from": "Word Lab · Named after people"
+    },
+    {
+      "id": "epo-watt",
+      "front": "Eponym: who is <b>watt</b> named after?",
+      "back": "James Watt",
+      "why": "A Scottish inventor who improved steam engines.",
+      "from": "Word Lab · Named after people"
+    },
+    {
+      "id": "epo-volt",
+      "front": "Eponym: who is <b>volt</b> named after?",
+      "back": "Alessandro Volta",
+      "why": "An Italian scientist who invented the first battery.",
+      "from": "Word Lab · Named after people"
+    },
+    {
+      "id": "epo-boycott",
+      "front": "Eponym: who is <b>boycott</b> named after?",
+      "back": "Charles Boycott",
+      "why": "In 1880, his Irish neighbors refused to work for him or sell to him.",
+      "from": "Word Lab · Named after people"
+    },
+    {
+      "id": "epo-poinsettia",
+      "front": "Eponym: who is <b>poinsettia</b> named after?",
+      "back": "Joel Poinsett",
+      "why": "The first U.S. minister to Mexico, who brought the plant to America.",
+      "from": "Word Lab · Named after people"
+    },
+    {
+      "id": "epo-silhouette",
+      "front": "Eponym: who is <b>silhouette</b> named after?",
+      "back": "Étienne de Silhouette",
+      "why": "A French official in 1759. The name may have stuck because he was famous for being cheap, and shadow pictures were cheap art.",
+      "from": "Word Lab · Named after people"
+    },
+    {
+      "id": "epo-graham-cracker",
+      "front": "Eponym: who is <b>graham cracker</b> named after?",
+      "back": "Sylvester Graham",
+      "why": "A minister who wanted people to eat plain, healthy food.",
+      "from": "Word Lab · Named after people"
+    },
+    {
+      "id": "topo-hamburger",
+      "front": "Toponym: what place is <b>hamburger</b> named after?",
+      "back": "Hamburg, Germany",
+      "from": "Word Lab · Named after places"
+    },
+    {
+      "id": "topo-frankfurter",
+      "front": "Toponym: what place is <b>frankfurter</b> named after?",
+      "back": "Frankfurt, Germany",
+      "from": "Word Lab · Named after places"
+    },
+    {
+      "id": "topo-jeans",
+      "front": "Toponym: what place is <b>jeans</b> named after?",
+      "back": "Genoa, Italy",
+      "why": "Sailors there wore tough cotton pants.",
+      "from": "Word Lab · Named after places"
+    },
+    {
+      "id": "topo-denim",
+      "front": "Toponym: what place is <b>denim</b> named after?",
+      "back": "Nîmes, France",
+      "why": "Serge de Nîmes was a fabric \"from Nîmes.\"",
+      "from": "Word Lab · Named after places"
+    },
+    {
+      "id": "topo-marathon",
+      "front": "Toponym: what place is <b>marathon</b> named after?",
+      "back": "Marathon, Greece",
+      "why": "A legend says a runner ran from Marathon to Athens to announce a victory.",
+      "from": "Word Lab · Named after places"
+    },
+    {
+      "id": "topo-cheddar",
+      "front": "Toponym: what place is <b>cheddar</b> named after?",
+      "back": "Cheddar, England",
+      "from": "Word Lab · Named after places"
+    },
+    {
+      "id": "topo-tuxedo",
+      "front": "Toponym: what place is <b>tuxedo</b> named after?",
+      "back": "Tuxedo Park, New York",
+      "from": "Word Lab · Named after places"
+    },
+    {
+      "id": "topo-canary",
+      "front": "Toponym: what place is <b>canary</b> named after?",
+      "back": "the Canary Islands",
+      "why": "The islands were named after dogs! In Latin they were the Canariae Insulae, the \"islands of dogs.\"",
+      "from": "Word Lab · Named after places"
+    },
+    {
+      "id": "topo-turkey",
+      "front": "Toponym: what place is <b>turkey</b> named after?",
+      "back": "the country Turkey",
+      "why": "People mixed up the American bird with an African bird that was sold through Turkey.",
+      "from": "Word Lab · Named after places"
+    },
+    {
+      "id": "topo-peach",
+      "front": "Toponym: what place is <b>peach</b> named after?",
+      "back": "Persia",
+      "why": "Romans called it the \"Persian apple.\"",
+      "from": "Word Lab · Named after places"
+    },
+    {
+      "id": "topo-cantaloupe",
+      "front": "Toponym: what place is <b>cantaloupe</b> named after?",
+      "back": "Cantalupo, Italy",
+      "why": "a town near Rome",
+      "from": "Word Lab · Named after places"
+    },
+    {
+      "id": "topo-magnet",
+      "front": "Toponym: what place is <b>magnet</b> named after?",
+      "back": "Magnesia, Greece",
+      "why": "a region where natural magnet stones were found",
+      "from": "Word Lab · Named after places"
+    },
+    {
+      "id": "topo-rugby",
+      "front": "Toponym: what place is <b>rugby</b> named after?",
+      "back": "Rugby School, England",
+      "from": "Word Lab · Named after places"
+    },
+    {
+      "id": "topo-badminton",
+      "front": "Toponym: what place is <b>badminton</b> named after?",
+      "back": "Badminton House, England",
+      "from": "Word Lab · Named after places"
+    },
+    {
+      "id": "topo-spa",
+      "front": "Toponym: what place is <b>spa</b> named after?",
+      "back": "Spa, Belgium",
+      "why": "a town famous for its healing springs",
+      "from": "Word Lab · Named after places"
+    },
+    {
+      "id": "farm-why",
+      "front": "Why does English have one word for a farm animal and another for its meat (cow / beef)?",
+      "back": "After the Normans conquered England in 1066, English farmers raised the animals and French-speaking nobles ate the meat.",
+      "why": "That's the famous version. The novelist Walter Scott made it popular in 1819, and the real history is a bit messier, but the word pairs are real.",
+      "from": "Word Lab · Farm words vs. castle words"
+    },
+    {
+      "id": "farm-cow",
+      "front": "Farm word <b>cow</b>: what is its meat called, and from which French word?",
+      "back": "beef, from French boeuf",
+      "from": "Word Lab · Farm words vs. castle words"
+    },
+    {
+      "id": "farm-pig",
+      "front": "Farm word <b>pig</b>: what is its meat called, and from which French word?",
+      "back": "pork, from French porc",
+      "from": "Word Lab · Farm words vs. castle words"
+    },
+    {
+      "id": "farm-sheep",
+      "front": "Farm word <b>sheep</b>: what is its meat called, and from which French word?",
+      "back": "mutton, from French mouton",
+      "from": "Word Lab · Farm words vs. castle words"
+    },
+    {
+      "id": "farm-calf",
+      "front": "Farm word <b>calf</b>: what is its meat called, and from which French word?",
+      "back": "veal, from French veau",
+      "from": "Word Lab · Farm words vs. castle words"
+    },
+    {
+      "id": "farm-deer",
+      "front": "Farm word <b>deer</b>: what is its meat called, and from which French word?",
+      "back": "venison, from French venaison",
+      "from": "Word Lab · Farm words vs. castle words"
+    },
+    {
+      "id": "farm-chicken",
+      "front": "Farm word <b>chicken</b>: what is its meat called, and from which French word?",
+      "back": "poultry, from French poulet",
+      "from": "Word Lab · Farm words vs. castle words"
+    },
+    {
+      "id": "trip-kingly",
+      "front": "English often has a plain Old English word, a French one and a Latin one for one idea. Old English <b>kingly</b>: the French and Latin words?",
+      "back": "royal (French), regal (Latin)",
+      "from": "Word Lab · Farm words vs. castle words"
+    },
+    {
+      "id": "trip-ask",
+      "front": "English often has a plain Old English word, a French one and a Latin one for one idea. Old English <b>ask</b>: the French and Latin words?",
+      "back": "question (French), interrogate (Latin)",
+      "from": "Word Lab · Farm words vs. castle words"
+    },
+    {
+      "id": "trip-rise",
+      "front": "English often has a plain Old English word, a French one and a Latin one for one idea. Old English <b>rise</b>: the French and Latin words?",
+      "back": "mount (French), ascend (Latin)",
+      "from": "Word Lab · Farm words vs. castle words"
+    },
+    {
+      "id": "trip-fear",
+      "front": "English often has a plain Old English word, a French one and a Latin one for one idea. Old English <b>fear</b>: the French and Latin words?",
+      "back": "terror (French), trepidation (Latin)",
+      "from": "Word Lab · Farm words vs. castle words"
+    },
+    {
+      "id": "trip-goodness",
+      "front": "English often has a plain Old English word, a French one and a Latin one for one idea. Old English <b>goodness</b>: the French and Latin words?",
+      "back": "virtue (French), probity (Latin)",
+      "from": "Word Lab · Farm words vs. castle words"
+    },
+    {
+      "id": "trip-fast",
+      "front": "English often has a plain Old English word, a French one and a Latin one for one idea. Old English <b>fast</b>: the French and Latin words?",
+      "back": "firm (French), secure (Latin)",
+      "from": "Word Lab · Farm words vs. castle words"
+    },
+    {
+      "id": "cousins-why",
+      "front": "Why do night, Nacht, noche, nuit and nox look alike?",
+      "back": "They all grew from one ancient language, Proto-Indo-European, spoken more than 5,000 years ago.",
+      "why": "Linguists rebuilt it by comparing its descendants.",
+      "from": "Word Lab · Cousin words"
+    },
+    {
+      "id": "latin-night",
+      "front": "Cousin words: what is the Latin word for <b>night</b>?",
+      "back": "nox",
+      "why": "German Nacht, Spanish noche, French nuit.",
+      "pool": "latin-cousin",
+      "from": "Word Lab · Cousin words"
+    },
+    {
+      "id": "latin-mother",
+      "front": "Cousin words: what is the Latin word for <b>mother</b>?",
+      "back": "māter",
+      "why": "German Mutter, Spanish madre, French mère.",
+      "pool": "latin-cousin",
+      "from": "Word Lab · Cousin words"
+    },
+    {
+      "id": "latin-three",
+      "front": "Cousin words: what is the Latin word for <b>three</b>?",
+      "back": "trēs",
+      "why": "German drei, Spanish tres, French trois.",
+      "pool": "latin-cousin",
+      "from": "Word Lab · Cousin words"
+    },
+    {
+      "id": "latin-new",
+      "front": "Cousin words: what is the Latin word for <b>new</b>?",
+      "back": "novus",
+      "why": "German neu, Spanish nuevo, French nouveau.",
+      "pool": "latin-cousin",
+      "from": "Word Lab · Cousin words"
+    },
+    {
+      "id": "latin-nose",
+      "front": "Cousin words: what is the Latin word for <b>nose</b>?",
+      "back": "nāsus",
+      "why": "German Nase, Spanish nariz, French nez.",
+      "pool": "latin-cousin",
+      "from": "Word Lab · Cousin words"
+    },
+    {
+      "id": "latin-two",
+      "front": "Cousin words: what is the Latin word for <b>two</b>?",
+      "back": "duo",
+      "why": "German zwei, Spanish dos, French deux.",
+      "pool": "latin-cousin",
+      "from": "Word Lab · Cousin words"
+    },
+    {
+      "id": "latin-heart",
+      "front": "Cousin words: what is the Latin word for <b>heart</b>?",
+      "back": "cor",
+      "why": "German Herz, Spanish corazón, French cœur.",
+      "pool": "latin-cousin",
+      "from": "Word Lab · Cousin words"
+    },
+    {
+      "id": "hist-printing-froze-the-spellings",
+      "front": "Who set up England’s first printing press, when, and what did it do to spelling?",
+      "back": "William Caxton, 1476. Printed books spread fixed spellings while speech kept changing.",
+      "from": "Word Lab · Spelling history"
+    },
+    {
+      "id": "hist-the-great-vowel-shift",
+      "front": "What was the Great Vowel Shift?",
+      "back": "A slow change in English long vowels between about 1400 and 1700. The sounds moved; the spellings stayed put.",
+      "why": "Bite used to sound like “beet,” and house sounded like “hoose.”",
+      "from": "Word Lab · Spelling history"
+    },
+    {
+      "id": "hist-words-from-everywhere",
+      "front": "Why do chef, choir and yacht follow different spelling rules?",
+      "back": "English borrows words from hundreds of languages and often keeps their spelling.",
+      "from": "Word Lab · Spelling history"
+    },
+    {
+      "id": "weird-knight",
+      "front": "Spelling story: why is <b>knight</b> spelled that way when it is said “NITE”?",
+      "back": "The K and the GH were once spoken. Around 1400, knight sounded a bit like \"k-nikht.\"",
+      "from": "Word Lab · Spelling history"
+    },
+    {
+      "id": "weird-colonel",
+      "front": "Spelling story: why is <b>colonel</b> spelled that way when it is said “KUR-nul”?",
+      "back": "English borrowed the spelling from Italian colonnello but the sound from French coronel.",
+      "from": "Word Lab · Spelling history",
+      "why": "Meaning: an officer in the army. It has no R, but we say it like kernel."
+    },
+    {
+      "id": "weird-wednesday",
+      "front": "Spelling story: why is <b>Wednesday</b> spelled that way when it is said “WENZ-day”?",
+      "back": "It was Woden's day in Old English. People stopped saying the D, but the spelling kept it.",
+      "from": "Word Lab · Spelling history",
+      "why": "Meaning: the middle day of the week. It's \"Woden's day,\" and it has a silent D."
+    },
+    {
+      "id": "weird-island",
+      "front": "Spelling story: why is <b>island</b> spelled that way when it is said “EYE-lund”?",
+      "back": "It used to be spelled iland. In the 1500s, people added an S because they wrongly thought it came from the French word isle.",
+      "from": "Word Lab · Spelling history"
+    },
+    {
+      "id": "weird-debt",
+      "front": "Spelling story: why is <b>debt</b> spelled that way when it is said “DET”?",
+      "back": "Scholars in the 1500s added the B so it would look like the Latin word debitum. Nobody ever said it.",
+      "from": "Word Lab · Spelling history"
+    },
+    {
+      "id": "weird-receipt",
+      "front": "Spelling story: why is <b>receipt</b> spelled that way when it is said “rih-SEET”?",
+      "back": "The P was added to match the Latin word recepta. It was never spoken in English.",
+      "from": "Word Lab · Spelling history"
+    },
+    {
+      "id": "weird-ghost",
+      "front": "Spelling story: why is <b>ghost</b> spelled that way when it is said “GOHST”?",
+      "back": "It used to be spelled gost. Printers who came from Flanders, now part of Belgium, probably added the H in the 1400s, because their word was gheest.",
+      "from": "Word Lab · Spelling history"
+    },
+    {
+      "id": "weird-women",
+      "front": "Spelling story: why is <b>women</b> spelled that way when it is said “WIM-in”?",
+      "back": "The O says a short I. The word used to be wifmen, and its sounds shifted over hundreds of years while the spelling stayed close to the old one.",
+      "from": "Word Lab · Spelling history"
+    },
+    {
+      "id": "weird-one",
+      "front": "Spelling story: why is <b>one</b> spelled that way when it is said “WUN”?",
+      "back": "The W sound crept in during the 1400s in some parts of England and spread everywhere. The spelling never got a W.",
+      "from": "Word Lab · Spelling history"
+    },
+    {
+      "id": "weird-choir",
+      "front": "Spelling story: why is <b>choir</b> spelled that way when it is said “KWIRE”?",
+      "back": "It used to be spelled quire! In the 1600s it was respelled to look more like the Latin word chorus.",
+      "from": "Word Lab · Spelling history"
+    },
+    {
+      "id": "weird-business",
+      "front": "Spelling story: why is <b>business</b> spelled that way when it is said “BIZ-ness”?",
+      "back": "It's busy plus ness, but the I is silent and the U says a short I.",
+      "from": "Word Lab · Spelling history"
+    },
+    {
+      "id": "weird-arkansas",
+      "front": "Spelling story: why is <b>Arkansas</b> spelled that way when it is said “AR-kun-saw”?",
+      "back": "French explorers wrote down a Native name in French spelling. In 1881, the state made AR-kun-saw the official way to say it.",
+      "from": "Word Lab · Spelling history"
+    },
+    {
+      "id": "weird-worcestershire",
+      "front": "Spelling story: why is <b>Worcestershire</b> spelled that way when it is said “WUSS-ter-sher”?",
+      "back": "Named after the English county of Worcestershire. Most of its letters are skipped when you say it!",
+      "from": "Word Lab · Spelling history"
+    },
+    {
+      "id": "weird-queue",
+      "front": "Spelling story: why is <b>queue</b> spelled that way when it is said “KYOO”?",
+      "back": "It's French for \"tail.\" A line of people is like a long tail.",
+      "from": "Word Lab · Spelling history",
+      "why": "Meaning: a line of people waiting. Say the Q, and the other four letters are silent."
+    },
+    {
+      "id": "wotd-onomatopoeia",
+      "front": "Word of the day: what does <b>onomatopoeia</b> mean?",
+      "back": "A word that sounds like what it means, like buzz<br>Say: on-uh-mat-uh-PEE-uh",
+      "why": "It has four vowels in a row: O, E, I, A.",
+      "from": "Word Lab · Word of the day"
+    },
+    {
+      "id": "wotd-rhythm",
+      "front": "Word of the day: what does <b>rhythm</b> mean?",
+      "back": "A steady beat<br>Say: RITH-um",
+      "why": "It has no A, E, I, O, or U. The Y does the vowel's job.",
+      "from": "Word Lab · Word of the day"
+    },
+    {
+      "id": "wotd-strengths",
+      "front": "Word of the day: what does <b>strengths</b> mean?",
+      "back": "The things you're good at<br>Say: STRENGKTHS",
+      "why": "It's nine letters long with only one vowel, and it's one of the longest one-syllable words in English.",
+      "from": "Word Lab · Word of the day"
+    },
+    {
+      "id": "wotd-facetious",
+      "front": "Word of the day: what does <b>facetious</b> mean?",
+      "back": "Joking when you're supposed to be serious<br>Say: fuh-SEE-shus",
+      "why": "It has all five vowels in order: A, E, I, O, U.",
+      "from": "Word Lab · Word of the day"
+    },
+    {
+      "id": "wotd-tsundoku",
+      "front": "Word of the day: what does <b>tsundoku</b> mean?",
+      "back": "Buying books and letting them pile up unread<br>Say: tsoon-DOH-koo",
+      "why": "It's Japanese. English has no single word for this.",
+      "from": "Word Lab · Word of the day"
+    },
+    {
+      "id": "wotd-serendipity",
+      "front": "Word of the day: what does <b>serendipity</b> mean?",
+      "back": "A lucky, happy surprise<br>Say: sair-un-DIP-uh-tee",
+      "why": "The writer Horace Walpole invented it in 1754, from a fairy tale called The Three Princes of Serendip.",
+      "from": "Word Lab · Word of the day"
+    },
+    {
+      "id": "wotd-defenestrate",
+      "front": "Word of the day: what does <b>defenestrate</b> mean?",
+      "back": "To throw something out of a window<br>Say: dee-FEN-uh-strayt",
+      "why": "It comes from fenestra, the Latin word for window.",
+      "from": "Word Lab · Word of the day"
+    },
+    {
+      "id": "wotd-petrichor",
+      "front": "Word of the day: what does <b>petrichor</b> mean?",
+      "back": "The smell of rain on dry ground<br>Say: PET-rih-kor",
+      "why": "Two Australian scientists named it in 1964, from Greek words for \"stone\" and the \"blood of the gods.\"",
+      "from": "Word Lab · Word of the day"
+    },
+    {
+      "id": "wotd-bamboozle",
+      "front": "Word of the day: what does <b>bamboozle</b> mean?",
+      "back": "To trick someone<br>Say: bam-BOO-zul",
+      "why": "Nobody knows where it came from. It first showed up around 1700.",
+      "from": "Word Lab · Word of the day"
+    },
+    {
+      "id": "wotd-kerfuffle",
+      "front": "Word of the day: what does <b>kerfuffle</b> mean?",
+      "back": "A fuss or commotion<br>Say: ker-FUFF-ul",
+      "why": "It probably comes from Scotland.",
+      "from": "Word Lab · Word of the day"
+    },
+    {
+      "id": "wotd-palindrome",
+      "front": "Word of the day: what does <b>palindrome</b> mean?",
+      "back": "A word that reads the same backward and forward<br>Say: PAL-in-drohm",
+      "why": "It comes from Greek for \"running back again.\"",
+      "from": "Word Lab · Word of the day"
+    },
+    {
+      "id": "wotd-bookkeeper",
+      "front": "Word of the day: what does <b>bookkeeper</b> mean?",
+      "back": "Someone who keeps track of money<br>Say: BOOK-kee-per",
+      "why": "It has three double letters in a row: OO, KK, EE.",
+      "from": "Word Lab · Word of the day"
+    },
+    {
+      "id": "wotd-uncopyrightable",
+      "front": "Word of the day: what does <b>uncopyrightable</b> mean?",
+      "back": "Not able to be copyrighted<br>Say: un-kop-ee-RY-tuh-bul",
+      "why": "It's 15 letters long, and no letter repeats.",
+      "from": "Word Lab · Word of the day"
+    },
+    {
+      "id": "wotd-typewriter",
+      "front": "Word of the day: what does <b>typewriter</b> mean?",
+      "back": "A machine that types on paper<br>Say: TYPE-ry-ter",
+      "why": "You can type it using only the top row of letters on a keyboard.",
+      "from": "Word Lab · Word of the day"
+    },
+    {
+      "id": "wotd-schwa",
+      "front": "Word of the day: what does <b>schwa</b> mean?",
+      "back": "The lazy \"uh\" vowel sound<br>Say: SHWAH",
+      "why": "It's the most common vowel sound in English, and the word comes from Hebrew.",
+      "from": "Word Lab · Word of the day"
+    },
+    {
+      "id": "wotd-sesquipedalian",
+      "front": "Word of the day: what does <b>sesquipedalian</b> mean?",
+      "back": "Using really long words<br>Say: ses-kwih-pih-DAY-lee-un",
+      "why": "It comes from Latin for \"a foot and a half long.\" It's a long word about long words!",
+      "from": "Word Lab · Word of the day"
+    },
+    {
+      "id": "wotd-gargantuan",
+      "front": "Word of the day: what does <b>gargantuan</b> mean?",
+      "back": "Enormous<br>Say: gar-GAN-choo-un",
+      "why": "It comes from Gargantua, a giant in a French story from the 1500s.",
+      "from": "Word Lab · Word of the day"
+    },
+    {
+      "id": "wotd-mnemonic",
+      "front": "Word of the day: what does <b>mnemonic</b> mean?",
+      "back": "A trick to help you remember<br>Say: nih-MON-ik",
+      "why": "The first M is silent. It comes from the Greek word for memory.",
+      "from": "Word Lab · Word of the day"
+    },
+    {
+      "id": "wotd-nice",
+      "front": "Word of the day: what does <b>nice</b> mean?",
+      "back": "Kind and pleasant<br>Say: NYSE",
+      "why": "Hundreds of years ago, nice meant \"foolish.\"",
+      "from": "Word Lab · Word of the day"
+    },
+    {
+      "id": "wotd-clue",
+      "front": "Word of the day: what does <b>clue</b> mean?",
+      "back": "A hint that helps solve a mystery<br>Say: KLOO",
+      "why": "It comes from clew, a ball of thread. In a Greek myth, a hero follows a thread to find his way out of a maze.",
+      "from": "Word Lab · Word of the day"
+    },
+    {
+      "id": "wotd-muscle",
+      "front": "Word of the day: what does <b>muscle</b> mean?",
+      "back": "Body tissue that makes you move<br>Say: MUSS-ul",
+      "why": "It comes from the Latin for \"little mouse.\"",
+      "from": "Word Lab · Word of the day"
+    }
+  ]
+}

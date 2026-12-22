@@ -1,0 +1,479 @@
+{
+  "id": "arts-eras",
+  "tile": "arts",
+  "name": "Art and music eras",
+  "blurb": "Fifteen eras from Roman Egypt to Rothko: their years, anchor works, what changed, and the music that pairs with each.",
+  "sources": [
+    "Art Room"
+  ],
+  "cards": [
+    {
+      "id": "era1-change",
+      "front": "Which era of the art timeline: Lifelike faces in hot wax, painted for burial?",
+      "back": "Roman Egypt",
+      "why": "Era 1, c. 100–300. Encaustic on a wood panel, made to be bound into a mummy wrapping. A lifelike face and no setting at all.",
+      "pool": "era",
+      "from": "Art Room · F2 Timeline Survey"
+    },
+    {
+      "id": "era1-years",
+      "front": "What years does the Roman Egypt era cover on the art timeline?",
+      "back": "c. 100–300",
+      "from": "Art Room · F2 Timeline Survey"
+    },
+    {
+      "id": "era1-anchor",
+      "front": "Anchor work of the Roman Egypt era?",
+      "back": "Fayum mummy portrait (Portrait of a Young Woman in Red)",
+      "why": "Encaustic on a wood panel, made to be bound into a mummy wrapping. A lifelike face and no setting at all.",
+      "from": "Art Room · F2 Timeline Survey"
+    },
+    {
+      "id": "era1-music",
+      "front": "What music pairs with the Roman Egypt era?",
+      "back": "Seikilos epitaph (1st century), the oldest complete song",
+      "from": "Art Room · F2 Timeline Survey"
+    },
+    {
+      "id": "era2-change",
+      "front": "Which era of the art timeline: Bodies with weight and grief, replacing flat icons?",
+      "back": "Gothic",
+      "why": "Era 2, 1300–1400. Fresco, gold halos, and figures with real weight and grief. The space is a shallow stage, not yet a measured perspective.",
+      "pool": "era",
+      "from": "Art Room · F2 Timeline Survey"
+    },
+    {
+      "id": "era2-years",
+      "front": "What years does the Gothic era cover on the art timeline?",
+      "back": "1300–1400",
+      "from": "Art Room · F2 Timeline Survey"
+    },
+    {
+      "id": "era2-anchor",
+      "front": "Anchor work of the Gothic era?",
+      "back": "Giotto, <i>Lamentation</i>, c. 1305",
+      "why": "Fresco, gold halos, and figures with real weight and grief. The space is a shallow stage, not yet a measured perspective.",
+      "from": "Art Room · F2 Timeline Survey"
+    },
+    {
+      "id": "era2-music",
+      "front": "What music pairs with the Gothic era?",
+      "back": "Machaut, <i>Messe de Nostre Dame</i>, c. 1365",
+      "from": "Art Room · F2 Timeline Survey"
+    },
+    {
+      "id": "era3-change",
+      "front": "Which era of the art timeline: Oil glazes and optical detail?",
+      "back": "Northern Renaissance",
+      "why": "Era 3, 1430s. Oil glazes, every surface texture rendered, light from a real window. Space is convincing but built by eye, not by vanishing point.",
+      "pool": "era",
+      "from": "Art Room · F2 Timeline Survey"
+    },
+    {
+      "id": "era3-years",
+      "front": "What years does the Northern Renaissance era cover on the art timeline?",
+      "back": "1430s",
+      "from": "Art Room · F2 Timeline Survey"
+    },
+    {
+      "id": "era3-anchor",
+      "front": "Anchor work of the Northern Renaissance era?",
+      "back": "Van Eyck, <i>Arnolfini Portrait</i>, 1434",
+      "why": "Oil glazes, every surface texture rendered, light from a real window. Space is convincing but built by eye, not by vanishing point.",
+      "from": "Art Room · F2 Timeline Survey"
+    },
+    {
+      "id": "era3-music",
+      "front": "What music pairs with the Northern Renaissance era?",
+      "back": "Dufay, <i>Nuper rosarum flores</i>, 1436",
+      "from": "Art Room · F2 Timeline Survey"
+    },
+    {
+      "id": "era4-change",
+      "front": "Which era of the art timeline: Classical myth for private humanist patrons?",
+      "back": "Medici Florence",
+      "why": "Era 4, 1480s. Egg tempera, pagan gods painted for a private humanist patron, figures in a decorative row.",
+      "pool": "era",
+      "from": "Art Room · F2 Timeline Survey"
+    },
+    {
+      "id": "era4-years",
+      "front": "What years does the Medici Florence era cover on the art timeline?",
+      "back": "1480s",
+      "from": "Art Room · F2 Timeline Survey"
+    },
+    {
+      "id": "era4-anchor",
+      "front": "Anchor work of the Medici Florence era?",
+      "back": "Botticelli, <i>Primavera</i>, c. 1480",
+      "why": "Egg tempera, pagan gods painted for a private humanist patron, figures in a decorative row.",
+      "from": "Art Room · F2 Timeline Survey"
+    },
+    {
+      "id": "era4-music",
+      "front": "What music pairs with the Medici Florence era?",
+      "back": "Isaac, <i>Quis dabit capiti meo</i> (1492), his lament for Lorenzo de' Medici",
+      "from": "Art Room · F2 Timeline Survey"
+    },
+    {
+      "id": "era5-change",
+      "front": "Which era of the art timeline: Sfumato, anatomy, the artist as genius?",
+      "back": "High Renaissance",
+      "why": "Era 5, 1500–1520. Sfumato: edges dissolved in smoke-thin oil glazes, an atmospheric landscape, a pyramid-shaped figure. See also Michelangelo in F4.",
+      "pool": "era",
+      "from": "Art Room · F2 Timeline Survey"
+    },
+    {
+      "id": "era5-years",
+      "front": "What years does the High Renaissance era cover on the art timeline?",
+      "back": "1500–1520",
+      "from": "Art Room · F2 Timeline Survey"
+    },
+    {
+      "id": "era5-anchor",
+      "front": "Anchor work of the High Renaissance era?",
+      "back": "Leonardo, <i>Mona Lisa</i> (with Michelangelo in F4)",
+      "why": "Sfumato: edges dissolved in smoke-thin oil glazes, an atmospheric landscape, a pyramid-shaped figure. See also Michelangelo in F4.",
+      "from": "Art Room · F2 Timeline Survey"
+    },
+    {
+      "id": "era5-music",
+      "front": "What music pairs with the High Renaissance era?",
+      "back": "Josquin, <i>Missa Pange lingua</i>, c. 1515",
+      "from": "Art Room · F2 Timeline Survey"
+    },
+    {
+      "id": "era6-change",
+      "front": "Which era of the art timeline: An open market: middle-class buyers, no church patron?",
+      "back": "Dutch Golden Age",
+      "why": "Era 6, 1640–1670. A painter in his studio, light from the left, a map on the wall: everyday life for a market of middle-class buyers. Compare Rembrandt's 1659 self-portrait in F1.",
+      "pool": "era",
+      "from": "Art Room · F2 Timeline Survey"
+    },
+    {
+      "id": "era6-years",
+      "front": "What years does the Dutch Golden Age era cover on the art timeline?",
+      "back": "1640–1670",
+      "from": "Art Room · F2 Timeline Survey"
+    },
+    {
+      "id": "era6-anchor",
+      "front": "Anchor work of the Dutch Golden Age era?",
+      "back": "Vermeer, <i>The Art of Painting</i> (with Rembrandt's 1659 Self-Portrait)",
+      "why": "A painter in his studio, light from the left, a map on the wall: everyday life for a market of middle-class buyers. Compare Rembrandt's 1659 self-portrait in F1.",
+      "from": "Art Room · F2 Timeline Survey"
+    },
+    {
+      "id": "era6-music",
+      "front": "What music pairs with the Dutch Golden Age era?",
+      "back": "Buxtehude, organ preludes",
+      "from": "Art Room · F2 Timeline Survey"
+    },
+    {
+      "id": "era7-change",
+      "front": "Which era of the art timeline: Bright, light designs for royal tapestries?",
+      "back": "Enlightenment Madrid",
+      "why": "Era 7, 1777. A full-size design for a royal tapestry: bright pastel light, a fashionable couple, no story to decode. Goya at 31, before illness changed everything.",
+      "pool": "era",
+      "from": "Art Room · F2 Timeline Survey"
+    },
+    {
+      "id": "era7-years",
+      "front": "What years does the Enlightenment Madrid era cover on the art timeline?",
+      "back": "1777",
+      "from": "Art Room · F2 Timeline Survey"
+    },
+    {
+      "id": "era7-anchor",
+      "front": "Anchor work of the Enlightenment Madrid era?",
+      "back": "Goya, <i>The Parasol</i>",
+      "why": "A full-size design for a royal tapestry: bright pastel light, a fashionable couple, no story to decode. Goya at 31, before illness changed everything.",
+      "from": "Art Room · F2 Timeline Survey"
+    },
+    {
+      "id": "era7-music",
+      "front": "What music pairs with the Enlightenment Madrid era?",
+      "back": "Haydn's symphonies of the 1770s; Boccherini, <i>Night Music of the Streets of Madrid</i>, c. 1780",
+      "why": "Score Room links this era to its H1 Haydn module.",
+      "from": "Art Room · F2 Timeline Survey"
+    },
+    {
+      "id": "era8-change",
+      "front": "Which era of the art timeline: Private, unsold work painted only for himself?",
+      "back": "Romanticism",
+      "why": "Era 8, 1819–1823. A tiny dog's head low in a vast field of ochre. Painted on the wall of his own house for no buyer at all. Same hand as Era 7, forty years and a lifetime later.",
+      "pool": "era",
+      "from": "Art Room · F2 Timeline Survey"
+    },
+    {
+      "id": "era8-years",
+      "front": "What years does the Romanticism era cover on the art timeline?",
+      "back": "1819–1823",
+      "from": "Art Room · F2 Timeline Survey"
+    },
+    {
+      "id": "era8-anchor",
+      "front": "Anchor work of the Romanticism era?",
+      "back": "Goya, <i>The Dog</i> (one of the Black Paintings)",
+      "why": "A tiny dog's head low in a vast field of ochre. Painted on the wall of his own house for no buyer at all. Same hand as Era 7, forty years and a lifetime later.",
+      "from": "Art Room · F2 Timeline Survey"
+    },
+    {
+      "id": "era8-music",
+      "front": "What music pairs with the Romanticism era?",
+      "back": "Beethoven, Ninth Symphony, 1824",
+      "why": "Score Room links this era to its B1 Beethoven module.",
+      "from": "Art Room · F2 Timeline Survey"
+    },
+    {
+      "id": "era9-change",
+      "front": "Which era of the art timeline: Imported Prussian blue and cheap mass-printed images?",
+      "back": "Edo Japan",
+      "why": "Era 9, 1830–1832. Woodblock print with imported Prussian blue, sold cheaply in thousands. These prints reached Paris in the 1850s–60s and changed Western painting (see Era 10–11).",
+      "pool": "era",
+      "from": "Art Room · F2 Timeline Survey"
+    },
+    {
+      "id": "era9-years",
+      "front": "What years does the Edo Japan era cover on the art timeline?",
+      "back": "1830–1832",
+      "from": "Art Room · F2 Timeline Survey"
+    },
+    {
+      "id": "era9-anchor",
+      "front": "Anchor work of the Edo Japan era?",
+      "back": "Hokusai, <i>The Great Wave</i>",
+      "why": "Woodblock print with imported Prussian blue, sold cheaply in thousands. These prints reached Paris in the 1850s–60s and changed Western painting (see Era 10–11).",
+      "from": "Art Room · F2 Timeline Survey"
+    },
+    {
+      "id": "era9-music",
+      "front": "What music pairs with the Edo Japan era?",
+      "back": "Shakuhachi <i>honkyoku</i> (Zen solo flute pieces)",
+      "from": "Art Room · F2 Timeline Survey"
+    },
+    {
+      "id": "era10-change",
+      "front": "Which era of the art timeline: Painting in series to capture light changing over time?",
+      "back": "Impressionism",
+      "why": "Era 10, 1890s. One subject painted again and again to catch changing light: a series, not a single picture. Broken touches, no black shadows.",
+      "pool": "era",
+      "from": "Art Room · F2 Timeline Survey"
+    },
+    {
+      "id": "era10-years",
+      "front": "What years does the Impressionism era cover on the art timeline?",
+      "back": "1890s",
+      "from": "Art Room · F2 Timeline Survey"
+    },
+    {
+      "id": "era10-anchor",
+      "front": "Anchor work of the Impressionism era?",
+      "back": "Monet, the Rouen Cathedral pair",
+      "why": "One subject painted again and again to catch changing light: a series, not a single picture. Broken touches, no black shadows.",
+      "from": "Art Room · F2 Timeline Survey"
+    },
+    {
+      "id": "era10-music",
+      "front": "What music pairs with the Impressionism era?",
+      "back": "Debussy, <i>Prélude à l'après-midi d'un faune</i>, 1894",
+      "from": "Art Room · F2 Timeline Survey"
+    },
+    {
+      "id": "era11-change",
+      "front": "Which era of the art timeline: Colour as structure and feeling, not just record?",
+      "back": "Post-Impressionism",
+      "why": "Era 11, 1888–1906. Color and brushstroke carry feeling and structure, not just what the eye saw. See also Gauguin (F1) and Cézanne (F3).",
+      "pool": "era",
+      "from": "Art Room · F2 Timeline Survey"
+    },
+    {
+      "id": "era11-years",
+      "front": "What years does the Post-Impressionism era cover on the art timeline?",
+      "back": "1888–1906",
+      "from": "Art Room · F2 Timeline Survey"
+    },
+    {
+      "id": "era11-anchor",
+      "front": "Anchor work of the Post-Impressionism era?",
+      "back": "Van Gogh, <i>Wheat Field with Cypresses</i> (with Gauguin and Cézanne)",
+      "why": "Color and brushstroke carry feeling and structure, not just what the eye saw. See also Gauguin (F1) and Cézanne (F3).",
+      "from": "Art Room · F2 Timeline Survey"
+    },
+    {
+      "id": "era11-music",
+      "front": "What music pairs with the Post-Impressionism era?",
+      "back": "Satie, <i>Gymnopédies</i>, 1888",
+      "from": "Art Room · F2 Timeline Survey"
+    },
+    {
+      "id": "era12-change",
+      "front": "Which era of the art timeline: The Secession: gold, pattern and the total artwork?",
+      "back": "Vienna 1900",
+      "why": "Era 12, 1897–1908. Gold leaf, flat pattern and a square canvas: the Secession's total artwork. See also Mucha (F3) and the Klimt module.",
+      "pool": "era",
+      "from": "Art Room · F2 Timeline Survey"
+    },
+    {
+      "id": "era12-years",
+      "front": "What years does the Vienna 1900 era cover on the art timeline?",
+      "back": "1897–1908",
+      "from": "Art Room · F2 Timeline Survey"
+    },
+    {
+      "id": "era12-anchor",
+      "front": "Anchor work of the Vienna 1900 era?",
+      "back": "Klimt, <i>The Kiss</i> (with Mucha)",
+      "why": "Gold leaf, flat pattern and a square canvas: the Secession's total artwork. See also Mucha (F3) and the Klimt module.",
+      "from": "Art Room · F2 Timeline Survey"
+    },
+    {
+      "id": "era12-music",
+      "front": "What music pairs with the Vienna 1900 era?",
+      "back": "Mahler, Symphony No. 5, 1902",
+      "why": "Score Room links this era to its M1 Mahler module.",
+      "from": "Art Room · F2 Timeline Survey"
+    },
+    {
+      "id": "era13-change",
+      "front": "Which era of the art timeline: Colour and form with no subject?",
+      "back": "Abstraction",
+      "why": "Era 13, 1910–1930. Color and form with no subject at all. Compare Klee's Ancient Sound (KE1), 1925.",
+      "pool": "era",
+      "from": "Art Room · F2 Timeline Survey"
+    },
+    {
+      "id": "era13-years",
+      "front": "What years does the Abstraction era cover on the art timeline?",
+      "back": "1910–1930",
+      "from": "Art Room · F2 Timeline Survey"
+    },
+    {
+      "id": "era13-anchor",
+      "front": "Anchor work of the Abstraction era?",
+      "back": "Kandinsky, <i>Composition VIII</i> (with Klee's <i>Ancient Sound</i>)",
+      "why": "Color and form with no subject at all. Compare Klee's Ancient Sound (KE1), 1925.",
+      "from": "Art Room · F2 Timeline Survey"
+    },
+    {
+      "id": "era13-music",
+      "front": "What music pairs with the Abstraction era?",
+      "back": "Schoenberg, String Quartet No. 2, 1908",
+      "from": "Art Room · F2 Timeline Survey"
+    },
+    {
+      "id": "era14-change",
+      "front": "Which era of the art timeline: American realism, light and solitude?",
+      "back": "America",
+      "why": "Era 14, 1930s–40s. American realism: hard electric light, an empty street, people together and alone. Still in copyright, so this one is a museum link.",
+      "pool": "era",
+      "from": "Art Room · F2 Timeline Survey"
+    },
+    {
+      "id": "era14-years",
+      "front": "What years does the America era cover on the art timeline?",
+      "back": "1930s–40s",
+      "from": "Art Room · F2 Timeline Survey"
+    },
+    {
+      "id": "era14-anchor",
+      "front": "Anchor work of the America era?",
+      "back": "Hopper, <i>Nighthawks</i>, 1942",
+      "why": "American realism: hard electric light, an empty street, people together and alone. Still in copyright, so this one is a museum link.",
+      "from": "Art Room · F2 Timeline Survey"
+    },
+    {
+      "id": "era14-music",
+      "front": "What music pairs with the America era?",
+      "back": "Copland, <i>Appalachian Spring</i>, 1944",
+      "from": "Art Room · F2 Timeline Survey"
+    },
+    {
+      "id": "era15-change",
+      "front": "Which era of the art timeline: Colour as a field you stand inside?",
+      "back": "Colour field",
+      "why": "Era 15, 1950s–1971. Color as a field you stand inside. Compare Klimt's On Lake Attersee (KL1), painted fifty years earlier.",
+      "pool": "era",
+      "from": "Art Room · F2 Timeline Survey"
+    },
+    {
+      "id": "era15-years",
+      "front": "What years does the Colour field era cover on the art timeline?",
+      "back": "1950s–1971",
+      "from": "Art Room · F2 Timeline Survey"
+    },
+    {
+      "id": "era15-anchor",
+      "front": "Anchor work of the Colour field era?",
+      "back": "Rothko",
+      "why": "Color as a field you stand inside. Compare Klimt's On Lake Attersee (KL1), painted fifty years earlier.",
+      "from": "Art Room · F2 Timeline Survey"
+    },
+    {
+      "id": "era15-music",
+      "front": "What music pairs with the Colour field era?",
+      "back": "Feldman, <i>Rothko Chapel</i>, 1971",
+      "from": "Art Room · F2 Timeline Survey"
+    },
+    {
+      "id": "score-room-links",
+      "front": "Which three eras of the art timeline link straight into a Score Room composer module?",
+      "back": "Enlightenment Madrid (Haydn), Romanticism (Beethoven), Vienna 1900 (Mahler)",
+      "from": "Art Room · F2 Timeline Survey"
+    },
+    {
+      "id": "crowded-stretch",
+      "front": "Why is dating a painting from the 1880s–1910s harder than dating one from the Renaissance?",
+      "back": "Four eras overlap in those decades, so you need finer clues.",
+      "why": "Impressionism, Post-Impressionism, Vienna 1900 and Abstraction crowd the right end of the timeline.",
+      "from": "Art Room · F2 Timeline Survey"
+    },
+    {
+      "id": "tie-mahler-1902",
+      "front": "What music tie links Vienna 1900 to Klimt's Beethoven Frieze?",
+      "back": "Mahler conducted his own arrangement of part of Beethoven's Ninth at the 1902 Secession exhibition.",
+      "why": "Commonly cited; listed as an open item to confirm.",
+      "from": "Art Room · F2 Timeline Survey"
+    },
+    {
+      "id": "tie-kandinsky-schoenberg",
+      "front": "What links Kandinsky and Schoenberg?",
+      "back": "Kandinsky wrote to Schoenberg after hearing his music in January 1911, and they became friends.",
+      "why": "Commonly cited; listed as an open item to confirm.",
+      "from": "Art Room · F2 Timeline Survey"
+    },
+    {
+      "id": "black-paintings-wall",
+      "front": "Where did Goya paint the Black Paintings?",
+      "back": "Straight onto the plaster walls of his house, the Quinta del Sordo.",
+      "why": "They were moved onto canvas in 1874–78, so a dog painted there must be earlier than 1874.",
+      "from": "Art Room · F2 Timeline Survey (worked example)"
+    },
+    {
+      "id": "black-paintings-bracket",
+      "front": "How does the F2 worked example bracket <i>The Dog</i> to 1819–1823?",
+      "back": "Goya bought the house in 1819 and left for France in 1824.",
+      "from": "Art Room · F2 Timeline Survey (worked example)"
+    },
+    {
+      "id": "goya-beethoven-deaf",
+      "front": "What did Goya and Beethoven share by 1824?",
+      "back": "Both were deaf: Goya from an illness in 1792–93, Beethoven gradually from about 1798.",
+      "why": "Beethoven's Ninth premiered in Vienna on 7 May 1824.",
+      "from": "Art Room · F2 Timeline Survey (worked example)"
+    },
+    {
+      "id": "goya-same-hand",
+      "front": "How far apart are Goya's <i>The Parasol</i> and <i>The Dog</i>?",
+      "back": "About forty years: 1777 against 1819–1823.",
+      "why": "Bright, careful tapestry design against broad, loose, scraped paint for no buyer.",
+      "from": "Art Room · F2 Timeline Survey"
+    },
+    {
+      "id": "edo-prints-paris",
+      "front": "When did Edo woodblock prints reach Paris and start changing Western painting?",
+      "back": "In the 1850s–60s.",
+      "from": "Art Room · F2 Timeline Survey"
+    }
+  ]
+}

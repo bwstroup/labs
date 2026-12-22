@@ -1,0 +1,892 @@
+{
+  "id": "lang-katakana",
+  "tile": "language",
+  "name": "Katakana",
+  "blurb": "Read each katakana character, including voiced sounds, combinations and loanword sounds, as romaji.",
+  "sources": [
+    "Kana & Kanji Study"
+  ],
+  "cards": [
+    {
+      "id": "k-a",
+      "front": "ア",
+      "back": "a",
+      "pool": "romaji-k",
+      "from": "Kana & Kanji Study · Katakana"
+    },
+    {
+      "id": "k-i",
+      "front": "イ",
+      "back": "i",
+      "pool": "romaji-k",
+      "from": "Kana & Kanji Study · Katakana"
+    },
+    {
+      "id": "k-u",
+      "front": "ウ",
+      "back": "u",
+      "pool": "romaji-k",
+      "from": "Kana & Kanji Study · Katakana"
+    },
+    {
+      "id": "k-e",
+      "front": "エ",
+      "back": "e",
+      "pool": "romaji-k",
+      "from": "Kana & Kanji Study · Katakana"
+    },
+    {
+      "id": "k-o",
+      "front": "オ",
+      "back": "o",
+      "pool": "romaji-k",
+      "from": "Kana & Kanji Study · Katakana"
+    },
+    {
+      "id": "k-ka",
+      "front": "カ",
+      "back": "ka",
+      "pool": "romaji-k",
+      "from": "Kana & Kanji Study · Katakana"
+    },
+    {
+      "id": "k-ki",
+      "front": "キ",
+      "back": "ki",
+      "pool": "romaji-k",
+      "from": "Kana & Kanji Study · Katakana"
+    },
+    {
+      "id": "k-ku",
+      "front": "ク",
+      "back": "ku",
+      "pool": "romaji-k",
+      "from": "Kana & Kanji Study · Katakana"
+    },
+    {
+      "id": "k-ke",
+      "front": "ケ",
+      "back": "ke",
+      "pool": "romaji-k",
+      "from": "Kana & Kanji Study · Katakana"
+    },
+    {
+      "id": "k-ko",
+      "front": "コ",
+      "back": "ko",
+      "pool": "romaji-k",
+      "from": "Kana & Kanji Study · Katakana"
+    },
+    {
+      "id": "k-sa",
+      "front": "サ",
+      "back": "sa",
+      "pool": "romaji-k",
+      "from": "Kana & Kanji Study · Katakana"
+    },
+    {
+      "id": "k-shi",
+      "front": "シ",
+      "back": "shi",
+      "why": "Look-alike: シ shi vs ツ tsu. The shi strokes rise from lower-left; tsu falls from the top.",
+      "pool": "romaji-k",
+      "from": "Kana & Kanji Study · Katakana"
+    },
+    {
+      "id": "k-su",
+      "front": "ス",
+      "back": "su",
+      "pool": "romaji-k",
+      "from": "Kana & Kanji Study · Katakana"
+    },
+    {
+      "id": "k-se",
+      "front": "セ",
+      "back": "se",
+      "pool": "romaji-k",
+      "from": "Kana & Kanji Study · Katakana"
+    },
+    {
+      "id": "k-so",
+      "front": "ソ",
+      "back": "so",
+      "why": "Look-alike: ソ so vs ン n. The so stroke falls from the top; n rises from lower-left.",
+      "pool": "romaji-k",
+      "from": "Kana & Kanji Study · Katakana"
+    },
+    {
+      "id": "k-ta",
+      "front": "タ",
+      "back": "ta",
+      "pool": "romaji-k",
+      "from": "Kana & Kanji Study · Katakana"
+    },
+    {
+      "id": "k-chi",
+      "front": "チ",
+      "back": "chi",
+      "pool": "romaji-k",
+      "from": "Kana & Kanji Study · Katakana"
+    },
+    {
+      "id": "k-tsu",
+      "front": "ツ",
+      "back": "tsu",
+      "why": "Look-alike: ツ tsu vs シ shi. The tsu strokes fall from the top; shi rises from lower-left.",
+      "pool": "romaji-k",
+      "from": "Kana & Kanji Study · Katakana"
+    },
+    {
+      "id": "k-te",
+      "front": "テ",
+      "back": "te",
+      "pool": "romaji-k",
+      "from": "Kana & Kanji Study · Katakana"
+    },
+    {
+      "id": "k-to",
+      "front": "ト",
+      "back": "to",
+      "pool": "romaji-k",
+      "from": "Kana & Kanji Study · Katakana"
+    },
+    {
+      "id": "k-na",
+      "front": "ナ",
+      "back": "na",
+      "pool": "romaji-k",
+      "from": "Kana & Kanji Study · Katakana"
+    },
+    {
+      "id": "k-ni",
+      "front": "ニ",
+      "back": "ni",
+      "pool": "romaji-k",
+      "from": "Kana & Kanji Study · Katakana"
+    },
+    {
+      "id": "k-nu",
+      "front": "ヌ",
+      "back": "nu",
+      "pool": "romaji-k",
+      "from": "Kana & Kanji Study · Katakana"
+    },
+    {
+      "id": "k-ne",
+      "front": "ネ",
+      "back": "ne",
+      "pool": "romaji-k",
+      "from": "Kana & Kanji Study · Katakana"
+    },
+    {
+      "id": "k-no",
+      "front": "ノ",
+      "back": "no",
+      "pool": "romaji-k",
+      "from": "Kana & Kanji Study · Katakana"
+    },
+    {
+      "id": "k-ha",
+      "front": "ハ",
+      "back": "ha",
+      "pool": "romaji-k",
+      "from": "Kana & Kanji Study · Katakana"
+    },
+    {
+      "id": "k-hi",
+      "front": "ヒ",
+      "back": "hi",
+      "pool": "romaji-k",
+      "from": "Kana & Kanji Study · Katakana"
+    },
+    {
+      "id": "k-fu",
+      "front": "フ",
+      "back": "fu",
+      "pool": "romaji-k",
+      "from": "Kana & Kanji Study · Katakana"
+    },
+    {
+      "id": "k-he",
+      "front": "ヘ",
+      "back": "he",
+      "pool": "romaji-k",
+      "from": "Kana & Kanji Study · Katakana"
+    },
+    {
+      "id": "k-ho",
+      "front": "ホ",
+      "back": "ho",
+      "pool": "romaji-k",
+      "from": "Kana & Kanji Study · Katakana"
+    },
+    {
+      "id": "k-ma",
+      "front": "マ",
+      "back": "ma",
+      "pool": "romaji-k",
+      "from": "Kana & Kanji Study · Katakana"
+    },
+    {
+      "id": "k-mi",
+      "front": "ミ",
+      "back": "mi",
+      "pool": "romaji-k",
+      "from": "Kana & Kanji Study · Katakana"
+    },
+    {
+      "id": "k-mu",
+      "front": "ム",
+      "back": "mu",
+      "pool": "romaji-k",
+      "from": "Kana & Kanji Study · Katakana"
+    },
+    {
+      "id": "k-me",
+      "front": "メ",
+      "back": "me",
+      "pool": "romaji-k",
+      "from": "Kana & Kanji Study · Katakana"
+    },
+    {
+      "id": "k-mo",
+      "front": "モ",
+      "back": "mo",
+      "pool": "romaji-k",
+      "from": "Kana & Kanji Study · Katakana"
+    },
+    {
+      "id": "k-ya",
+      "front": "ヤ",
+      "back": "ya",
+      "pool": "romaji-k",
+      "from": "Kana & Kanji Study · Katakana"
+    },
+    {
+      "id": "k-yu",
+      "front": "ユ",
+      "back": "yu",
+      "pool": "romaji-k",
+      "from": "Kana & Kanji Study · Katakana"
+    },
+    {
+      "id": "k-yo",
+      "front": "ヨ",
+      "back": "yo",
+      "pool": "romaji-k",
+      "from": "Kana & Kanji Study · Katakana"
+    },
+    {
+      "id": "k-ra",
+      "front": "ラ",
+      "back": "ra",
+      "pool": "romaji-k",
+      "from": "Kana & Kanji Study · Katakana"
+    },
+    {
+      "id": "k-ri",
+      "front": "リ",
+      "back": "ri",
+      "pool": "romaji-k",
+      "from": "Kana & Kanji Study · Katakana"
+    },
+    {
+      "id": "k-ru",
+      "front": "ル",
+      "back": "ru",
+      "pool": "romaji-k",
+      "from": "Kana & Kanji Study · Katakana"
+    },
+    {
+      "id": "k-re",
+      "front": "レ",
+      "back": "re",
+      "pool": "romaji-k",
+      "from": "Kana & Kanji Study · Katakana"
+    },
+    {
+      "id": "k-ro",
+      "front": "ロ",
+      "back": "ro",
+      "pool": "romaji-k",
+      "from": "Kana & Kanji Study · Katakana"
+    },
+    {
+      "id": "k-wa",
+      "front": "ワ",
+      "back": "wa",
+      "pool": "romaji-k",
+      "from": "Kana & Kanji Study · Katakana"
+    },
+    {
+      "id": "k-wo-o",
+      "front": "ヲ",
+      "back": "wo (o)",
+      "pool": "romaji-k",
+      "from": "Kana & Kanji Study · Katakana"
+    },
+    {
+      "id": "k-n",
+      "front": "ン",
+      "back": "n",
+      "why": "Look-alike: ン n vs ソ so. The n stroke rises from lower-left; so falls from the top.",
+      "pool": "romaji-k",
+      "from": "Kana & Kanji Study · Katakana"
+    },
+    {
+      "id": "k-ga",
+      "front": "ガ",
+      "back": "ga",
+      "pool": "romaji-k",
+      "from": "Kana & Kanji Study · Katakana"
+    },
+    {
+      "id": "k-gi",
+      "front": "ギ",
+      "back": "gi",
+      "pool": "romaji-k",
+      "from": "Kana & Kanji Study · Katakana"
+    },
+    {
+      "id": "k-gu",
+      "front": "グ",
+      "back": "gu",
+      "pool": "romaji-k",
+      "from": "Kana & Kanji Study · Katakana"
+    },
+    {
+      "id": "k-ge",
+      "front": "ゲ",
+      "back": "ge",
+      "pool": "romaji-k",
+      "from": "Kana & Kanji Study · Katakana"
+    },
+    {
+      "id": "k-go",
+      "front": "ゴ",
+      "back": "go",
+      "pool": "romaji-k",
+      "from": "Kana & Kanji Study · Katakana"
+    },
+    {
+      "id": "k-za",
+      "front": "ザ",
+      "back": "za",
+      "pool": "romaji-k",
+      "from": "Kana & Kanji Study · Katakana"
+    },
+    {
+      "id": "k-ji",
+      "front": "ジ",
+      "back": "ji",
+      "pool": "romaji-k",
+      "from": "Kana & Kanji Study · Katakana"
+    },
+    {
+      "id": "k-zu",
+      "front": "ズ",
+      "back": "zu",
+      "pool": "romaji-k",
+      "from": "Kana & Kanji Study · Katakana"
+    },
+    {
+      "id": "k-ze",
+      "front": "ゼ",
+      "back": "ze",
+      "pool": "romaji-k",
+      "from": "Kana & Kanji Study · Katakana"
+    },
+    {
+      "id": "k-zo",
+      "front": "ゾ",
+      "back": "zo",
+      "pool": "romaji-k",
+      "from": "Kana & Kanji Study · Katakana"
+    },
+    {
+      "id": "k-da",
+      "front": "ダ",
+      "back": "da",
+      "pool": "romaji-k",
+      "from": "Kana & Kanji Study · Katakana"
+    },
+    {
+      "id": "k-ji-dji",
+      "front": "ヂ",
+      "back": "ji (dji)",
+      "pool": "romaji-k",
+      "from": "Kana & Kanji Study · Katakana"
+    },
+    {
+      "id": "k-zu-dzu",
+      "front": "ヅ",
+      "back": "zu (dzu)",
+      "pool": "romaji-k",
+      "from": "Kana & Kanji Study · Katakana"
+    },
+    {
+      "id": "k-de",
+      "front": "デ",
+      "back": "de",
+      "pool": "romaji-k",
+      "from": "Kana & Kanji Study · Katakana"
+    },
+    {
+      "id": "k-do",
+      "front": "ド",
+      "back": "do",
+      "pool": "romaji-k",
+      "from": "Kana & Kanji Study · Katakana"
+    },
+    {
+      "id": "k-ba",
+      "front": "バ",
+      "back": "ba",
+      "pool": "romaji-k",
+      "from": "Kana & Kanji Study · Katakana"
+    },
+    {
+      "id": "k-bi",
+      "front": "ビ",
+      "back": "bi",
+      "pool": "romaji-k",
+      "from": "Kana & Kanji Study · Katakana"
+    },
+    {
+      "id": "k-bu",
+      "front": "ブ",
+      "back": "bu",
+      "pool": "romaji-k",
+      "from": "Kana & Kanji Study · Katakana"
+    },
+    {
+      "id": "k-be",
+      "front": "ベ",
+      "back": "be",
+      "pool": "romaji-k",
+      "from": "Kana & Kanji Study · Katakana"
+    },
+    {
+      "id": "k-bo",
+      "front": "ボ",
+      "back": "bo",
+      "pool": "romaji-k",
+      "from": "Kana & Kanji Study · Katakana"
+    },
+    {
+      "id": "k-pa",
+      "front": "パ",
+      "back": "pa",
+      "pool": "romaji-k",
+      "from": "Kana & Kanji Study · Katakana"
+    },
+    {
+      "id": "k-pi",
+      "front": "ピ",
+      "back": "pi",
+      "pool": "romaji-k",
+      "from": "Kana & Kanji Study · Katakana"
+    },
+    {
+      "id": "k-pu",
+      "front": "プ",
+      "back": "pu",
+      "pool": "romaji-k",
+      "from": "Kana & Kanji Study · Katakana"
+    },
+    {
+      "id": "k-pe",
+      "front": "ペ",
+      "back": "pe",
+      "pool": "romaji-k",
+      "from": "Kana & Kanji Study · Katakana"
+    },
+    {
+      "id": "k-po",
+      "front": "ポ",
+      "back": "po",
+      "pool": "romaji-k",
+      "from": "Kana & Kanji Study · Katakana"
+    },
+    {
+      "id": "k-kya",
+      "front": "キャ",
+      "back": "kya",
+      "pool": "romaji-k",
+      "from": "Kana & Kanji Study · Katakana"
+    },
+    {
+      "id": "k-kyu",
+      "front": "キュ",
+      "back": "kyu",
+      "pool": "romaji-k",
+      "from": "Kana & Kanji Study · Katakana"
+    },
+    {
+      "id": "k-kyo",
+      "front": "キョ",
+      "back": "kyo",
+      "pool": "romaji-k",
+      "from": "Kana & Kanji Study · Katakana"
+    },
+    {
+      "id": "k-sha",
+      "front": "シャ",
+      "back": "sha",
+      "pool": "romaji-k",
+      "from": "Kana & Kanji Study · Katakana"
+    },
+    {
+      "id": "k-shu",
+      "front": "シュ",
+      "back": "shu",
+      "pool": "romaji-k",
+      "from": "Kana & Kanji Study · Katakana"
+    },
+    {
+      "id": "k-sho",
+      "front": "ショ",
+      "back": "sho",
+      "pool": "romaji-k",
+      "from": "Kana & Kanji Study · Katakana"
+    },
+    {
+      "id": "k-cha",
+      "front": "チャ",
+      "back": "cha",
+      "pool": "romaji-k",
+      "from": "Kana & Kanji Study · Katakana"
+    },
+    {
+      "id": "k-chu",
+      "front": "チュ",
+      "back": "chu",
+      "pool": "romaji-k",
+      "from": "Kana & Kanji Study · Katakana"
+    },
+    {
+      "id": "k-cho",
+      "front": "チョ",
+      "back": "cho",
+      "pool": "romaji-k",
+      "from": "Kana & Kanji Study · Katakana"
+    },
+    {
+      "id": "k-nya",
+      "front": "ニャ",
+      "back": "nya",
+      "pool": "romaji-k",
+      "from": "Kana & Kanji Study · Katakana"
+    },
+    {
+      "id": "k-nyu",
+      "front": "ニュ",
+      "back": "nyu",
+      "pool": "romaji-k",
+      "from": "Kana & Kanji Study · Katakana"
+    },
+    {
+      "id": "k-nyo",
+      "front": "ニョ",
+      "back": "nyo",
+      "pool": "romaji-k",
+      "from": "Kana & Kanji Study · Katakana"
+    },
+    {
+      "id": "k-hya",
+      "front": "ヒャ",
+      "back": "hya",
+      "pool": "romaji-k",
+      "from": "Kana & Kanji Study · Katakana"
+    },
+    {
+      "id": "k-hyu",
+      "front": "ヒュ",
+      "back": "hyu",
+      "pool": "romaji-k",
+      "from": "Kana & Kanji Study · Katakana"
+    },
+    {
+      "id": "k-hyo",
+      "front": "ヒョ",
+      "back": "hyo",
+      "pool": "romaji-k",
+      "from": "Kana & Kanji Study · Katakana"
+    },
+    {
+      "id": "k-mya",
+      "front": "ミャ",
+      "back": "mya",
+      "pool": "romaji-k",
+      "from": "Kana & Kanji Study · Katakana"
+    },
+    {
+      "id": "k-myu",
+      "front": "ミュ",
+      "back": "myu",
+      "pool": "romaji-k",
+      "from": "Kana & Kanji Study · Katakana"
+    },
+    {
+      "id": "k-myo",
+      "front": "ミョ",
+      "back": "myo",
+      "pool": "romaji-k",
+      "from": "Kana & Kanji Study · Katakana"
+    },
+    {
+      "id": "k-rya",
+      "front": "リャ",
+      "back": "rya",
+      "pool": "romaji-k",
+      "from": "Kana & Kanji Study · Katakana"
+    },
+    {
+      "id": "k-ryu",
+      "front": "リュ",
+      "back": "ryu",
+      "pool": "romaji-k",
+      "from": "Kana & Kanji Study · Katakana"
+    },
+    {
+      "id": "k-ryo",
+      "front": "リョ",
+      "back": "ryo",
+      "pool": "romaji-k",
+      "from": "Kana & Kanji Study · Katakana"
+    },
+    {
+      "id": "k-gya",
+      "front": "ギャ",
+      "back": "gya",
+      "pool": "romaji-k",
+      "from": "Kana & Kanji Study · Katakana"
+    },
+    {
+      "id": "k-gyu",
+      "front": "ギュ",
+      "back": "gyu",
+      "pool": "romaji-k",
+      "from": "Kana & Kanji Study · Katakana"
+    },
+    {
+      "id": "k-gyo",
+      "front": "ギョ",
+      "back": "gyo",
+      "pool": "romaji-k",
+      "from": "Kana & Kanji Study · Katakana"
+    },
+    {
+      "id": "k-ja",
+      "front": "ジャ",
+      "back": "ja",
+      "pool": "romaji-k",
+      "from": "Kana & Kanji Study · Katakana"
+    },
+    {
+      "id": "k-ju",
+      "front": "ジュ",
+      "back": "ju",
+      "pool": "romaji-k",
+      "from": "Kana & Kanji Study · Katakana"
+    },
+    {
+      "id": "k-jo",
+      "front": "ジョ",
+      "back": "jo",
+      "pool": "romaji-k",
+      "from": "Kana & Kanji Study · Katakana"
+    },
+    {
+      "id": "k-bya",
+      "front": "ビャ",
+      "back": "bya",
+      "pool": "romaji-k",
+      "from": "Kana & Kanji Study · Katakana"
+    },
+    {
+      "id": "k-byu",
+      "front": "ビュ",
+      "back": "byu",
+      "pool": "romaji-k",
+      "from": "Kana & Kanji Study · Katakana"
+    },
+    {
+      "id": "k-byo",
+      "front": "ビョ",
+      "back": "byo",
+      "pool": "romaji-k",
+      "from": "Kana & Kanji Study · Katakana"
+    },
+    {
+      "id": "k-pya",
+      "front": "ピャ",
+      "back": "pya",
+      "pool": "romaji-k",
+      "from": "Kana & Kanji Study · Katakana"
+    },
+    {
+      "id": "k-pyu",
+      "front": "ピュ",
+      "back": "pyu",
+      "pool": "romaji-k",
+      "from": "Kana & Kanji Study · Katakana"
+    },
+    {
+      "id": "k-pyo",
+      "front": "ピョ",
+      "back": "pyo",
+      "pool": "romaji-k",
+      "from": "Kana & Kanji Study · Katakana"
+    },
+    {
+      "id": "k-loan-fa",
+      "front": "ファ",
+      "back": "fa",
+      "why": "An extra combination katakana uses for sounds Japanese did not originally have.",
+      "pool": "romaji-k",
+      "from": "Kana & Kanji Study · Katakana · Loanword sounds"
+    },
+    {
+      "id": "k-loan-fi",
+      "front": "フィ",
+      "back": "fi",
+      "why": "An extra combination katakana uses for sounds Japanese did not originally have.",
+      "pool": "romaji-k",
+      "from": "Kana & Kanji Study · Katakana · Loanword sounds"
+    },
+    {
+      "id": "k-loan-fe",
+      "front": "フェ",
+      "back": "fe",
+      "why": "An extra combination katakana uses for sounds Japanese did not originally have.",
+      "pool": "romaji-k",
+      "from": "Kana & Kanji Study · Katakana · Loanword sounds"
+    },
+    {
+      "id": "k-loan-fo",
+      "front": "フォ",
+      "back": "fo",
+      "why": "An extra combination katakana uses for sounds Japanese did not originally have.",
+      "pool": "romaji-k",
+      "from": "Kana & Kanji Study · Katakana · Loanword sounds"
+    },
+    {
+      "id": "k-loan-ti",
+      "front": "ティ",
+      "back": "ti",
+      "why": "An extra combination katakana uses for sounds Japanese did not originally have.",
+      "pool": "romaji-k",
+      "from": "Kana & Kanji Study · Katakana · Loanword sounds"
+    },
+    {
+      "id": "k-loan-di",
+      "front": "ディ",
+      "back": "di",
+      "why": "An extra combination katakana uses for sounds Japanese did not originally have.",
+      "pool": "romaji-k",
+      "from": "Kana & Kanji Study · Katakana · Loanword sounds"
+    },
+    {
+      "id": "k-loan-tu",
+      "front": "トゥ",
+      "back": "tu",
+      "why": "An extra combination katakana uses for sounds Japanese did not originally have.",
+      "pool": "romaji-k",
+      "from": "Kana & Kanji Study · Katakana · Loanword sounds"
+    },
+    {
+      "id": "k-loan-du",
+      "front": "ドゥ",
+      "back": "du",
+      "why": "An extra combination katakana uses for sounds Japanese did not originally have.",
+      "pool": "romaji-k",
+      "from": "Kana & Kanji Study · Katakana · Loanword sounds"
+    },
+    {
+      "id": "k-loan-wi",
+      "front": "ウィ",
+      "back": "wi",
+      "why": "An extra combination katakana uses for sounds Japanese did not originally have.",
+      "pool": "romaji-k",
+      "from": "Kana & Kanji Study · Katakana · Loanword sounds"
+    },
+    {
+      "id": "k-loan-we",
+      "front": "ウェ",
+      "back": "we",
+      "why": "An extra combination katakana uses for sounds Japanese did not originally have.",
+      "pool": "romaji-k",
+      "from": "Kana & Kanji Study · Katakana · Loanword sounds"
+    },
+    {
+      "id": "k-loan-wo",
+      "front": "ウォ",
+      "back": "wo",
+      "why": "An extra combination katakana uses for sounds Japanese did not originally have.",
+      "pool": "romaji-k",
+      "from": "Kana & Kanji Study · Katakana · Loanword sounds"
+    },
+    {
+      "id": "k-loan-va",
+      "front": "ヴァ",
+      "back": "va",
+      "why": "An extra combination katakana uses for sounds Japanese did not originally have.",
+      "pool": "romaji-k",
+      "from": "Kana & Kanji Study · Katakana · Loanword sounds"
+    },
+    {
+      "id": "k-loan-vi",
+      "front": "ヴィ",
+      "back": "vi",
+      "why": "An extra combination katakana uses for sounds Japanese did not originally have.",
+      "pool": "romaji-k",
+      "from": "Kana & Kanji Study · Katakana · Loanword sounds"
+    },
+    {
+      "id": "k-loan-vu",
+      "front": "ヴ",
+      "back": "vu",
+      "why": "An extra combination katakana uses for sounds Japanese did not originally have.",
+      "pool": "romaji-k",
+      "from": "Kana & Kanji Study · Katakana · Loanword sounds"
+    },
+    {
+      "id": "k-loan-she",
+      "front": "シェ",
+      "back": "she",
+      "why": "An extra combination katakana uses for sounds Japanese did not originally have.",
+      "pool": "romaji-k",
+      "from": "Kana & Kanji Study · Katakana · Loanword sounds"
+    },
+    {
+      "id": "k-loan-je",
+      "front": "ジェ",
+      "back": "je",
+      "why": "An extra combination katakana uses for sounds Japanese did not originally have.",
+      "pool": "romaji-k",
+      "from": "Kana & Kanji Study · Katakana · Loanword sounds"
+    },
+    {
+      "id": "k-loan-che",
+      "front": "チェ",
+      "back": "che",
+      "why": "An extra combination katakana uses for sounds Japanese did not originally have.",
+      "pool": "romaji-k",
+      "from": "Kana & Kanji Study · Katakana · Loanword sounds"
+    },
+    {
+      "id": "k-long-vowel",
+      "front": "ー",
+      "back": "Long vowel mark",
+      "why": "Katakana long vowels use a dash: コーヒー (kōhī, coffee).",
+      "from": "Kana & Kanji Study · Katakana · Loanword sounds"
+    },
+    {
+      "id": "k-rule-small-tsu",
+      "front": "What does a small ッ do in a katakana word?",
+      "back": "It doubles the next consonant: ベッド (beddo, bed).",
+      "from": "Kana & Kanji Study · Katakana"
+    }
+  ]
+}

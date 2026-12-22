@@ -1,0 +1,711 @@
+{
+  "id": "lang-kanji-n3",
+  "tile": "language",
+  "name": "Kanji N3",
+  "blurb": "The first 100 N3 kanji: give the meaning.",
+  "sources": [
+    "Kana & Kanji Study"
+  ],
+  "cards": [
+    {
+      "id": "n3-19969",
+      "front": "丁",
+      "back": "town block",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N3"
+    },
+    {
+      "id": "n3-20596",
+      "front": "側",
+      "back": "side",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N3"
+    },
+    {
+      "id": "n3-21161",
+      "front": "助",
+      "back": "help",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N3"
+    },
+    {
+      "id": "n3-21508",
+      "front": "各",
+      "back": "each",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N3"
+    },
+    {
+      "id": "n3-22830",
+      "front": "央",
+      "back": "center",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N3"
+    },
+    {
+      "id": "n3-23798",
+      "front": "島",
+      "back": "island",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N3"
+    },
+    {
+      "id": "n3-25919",
+      "front": "政",
+      "back": "politics",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N3"
+    },
+    {
+      "id": "n3-25913",
+      "front": "改",
+      "back": "change, reform",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N3"
+    },
+    {
+      "id": "n3-26413",
+      "front": "札",
+      "back": "ticket, bill",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N3"
+    },
+    {
+      "id": "n3-27425",
+      "front": "次",
+      "back": "next",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N3"
+    },
+    {
+      "id": "n3-27973",
+      "front": "浅",
+      "back": "shallow",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N3"
+    },
+    {
+      "id": "n3-29577",
+      "front": "玉",
+      "back": "ball, jewel",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N3"
+    },
+    {
+      "id": "n3-31085",
+      "front": "祭",
+      "back": "festival",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N3"
+    },
+    {
+      "id": "n3-31881",
+      "front": "粉",
+      "back": "powder",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N3"
+    },
+    {
+      "id": "n3-32963",
+      "front": "胃",
+      "back": "stomach",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N3"
+    },
+    {
+      "id": "n3-35226",
+      "front": "覚",
+      "back": "remember",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N3"
+    },
+    {
+      "id": "n3-36523",
+      "front": "身",
+      "back": "body",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N3"
+    },
+    {
+      "id": "n3-37682",
+      "front": "録",
+      "back": "record",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N3"
+    },
+    {
+      "id": "n3-20572",
+      "front": "停",
+      "back": "stop",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N3"
+    },
+    {
+      "id": "n3-20581",
+      "front": "健",
+      "back": "health",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N3"
+    },
+    {
+      "id": "n3-20001",
+      "front": "両",
+      "back": "both",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N3"
+    },
+    {
+      "id": "n3-20740",
+      "front": "億",
+      "back": "hundred million",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N3"
+    },
+    {
+      "id": "n3-21162",
+      "front": "努",
+      "back": "diligence",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N3"
+    },
+    {
+      "id": "n3-21521",
+      "front": "向",
+      "back": "face toward",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N3"
+    },
+    {
+      "id": "n3-22833",
+      "front": "失",
+      "back": "lose",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N3"
+    },
+    {
+      "id": "n3-24030",
+      "front": "州",
+      "back": "state",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N3"
+    },
+    {
+      "id": "n3-38772",
+      "front": "靴",
+      "back": "shoes",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N3"
+    },
+    {
+      "id": "n3-25918",
+      "front": "放",
+      "back": "release",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N3"
+    },
+    {
+      "id": "n3-26448",
+      "front": "材",
+      "back": "material, lumber",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N3"
+    },
+    {
+      "id": "n3-27503",
+      "front": "歯",
+      "back": "tooth",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N3"
+    },
+    {
+      "id": "n3-28020",
+      "front": "浴",
+      "back": "bathe",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N3"
+    },
+    {
+      "id": "n3-29579",
+      "front": "王",
+      "back": "king",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N3"
+    },
+    {
+      "id": "n3-31119",
+      "front": "福",
+      "back": "fortune",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N3"
+    },
+    {
+      "id": "n3-31992",
+      "front": "糸",
+      "back": "thread",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N3"
+    },
+    {
+      "id": "n3-32076",
+      "front": "経",
+      "back": "pass through, undergo",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N3"
+    },
+    {
+      "id": "n3-35251",
+      "front": "観",
+      "back": "view",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N3"
+    },
+    {
+      "id": "n3-36557",
+      "front": "軍",
+      "back": "army",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N3"
+    },
+    {
+      "id": "n3-37857",
+      "front": "鏡",
+      "back": "mirror",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N3"
+    },
+    {
+      "id": "n3-21151",
+      "front": "功",
+      "back": "merit",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N3"
+    },
+    {
+      "id": "n3-21152",
+      "front": "加",
+      "back": "add",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N3"
+    },
+    {
+      "id": "n3-20024",
+      "front": "丸",
+      "back": "circle, round",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N3"
+    },
+    {
+      "id": "n3-20806",
+      "front": "兆",
+      "back": "trillion, omen",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N3"
+    },
+    {
+      "id": "n3-21172",
+      "front": "労",
+      "back": "labor",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N3"
+    },
+    {
+      "id": "n3-21531",
+      "front": "君",
+      "back": "you, lord",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N3"
+    },
+    {
+      "id": "n3-22996",
+      "front": "委",
+      "back": "entrust",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N3"
+    },
+    {
+      "id": "n3-24035",
+      "front": "巣",
+      "back": "nest",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N3"
+    },
+    {
+      "id": "n3-24471",
+      "front": "得",
+      "back": "gain",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N3"
+    },
+    {
+      "id": "n3-25937",
+      "front": "救",
+      "back": "rescue",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N3"
+    },
+    {
+      "id": "n3-26463",
+      "front": "束",
+      "back": "bundle",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N3"
+    },
+    {
+      "id": "n3-27508",
+      "front": "歴",
+      "back": "history, career",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N3"
+    },
+    {
+      "id": "n3-28040",
+      "front": "消",
+      "back": "erase, disappear",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N3"
+    },
+    {
+      "id": "n3-29699",
+      "front": "球",
+      "back": "ball, globe",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N3"
+    },
+    {
+      "id": "n3-31185",
+      "front": "科",
+      "back": "department",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N3"
+    },
+    {
+      "id": "n3-32000",
+      "front": "紀",
+      "back": "chronicle",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N3"
+    },
+    {
+      "id": "n3-33144",
+      "front": "腸",
+      "back": "intestines",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N3"
+    },
+    {
+      "id": "n3-35282",
+      "front": "角",
+      "back": "corner, angle",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N3"
+    },
+    {
+      "id": "n3-36650",
+      "front": "輪",
+      "back": "wheel, ring",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N3"
+    },
+    {
+      "id": "n3-38306",
+      "front": "関",
+      "back": "relate, barrier",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N3"
+    },
+    {
+      "id": "n3-21495",
+      "front": "号",
+      "back": "number",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N3"
+    },
+    {
+      "id": "n3-21496",
+      "front": "司",
+      "back": "administer",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N3"
+    },
+    {
+      "id": "n3-20104",
+      "front": "予",
+      "back": "beforehand",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N3"
+    },
+    {
+      "id": "n3-20816",
+      "front": "児",
+      "back": "child",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N3"
+    },
+    {
+      "id": "n3-21191",
+      "front": "勇",
+      "back": "courage",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N3"
+    },
+    {
+      "id": "n3-21578",
+      "front": "告",
+      "back": "announce",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N3"
+    },
+    {
+      "id": "n3-23395",
+      "front": "季",
+      "back": "season",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N3"
+    },
+    {
+      "id": "n3-24046",
+      "front": "差",
+      "back": "difference",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N3"
+    },
+    {
+      "id": "n3-24517",
+      "front": "必",
+      "back": "certain",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N3"
+    },
+    {
+      "id": "n3-25943",
+      "front": "敗",
+      "back": "defeat",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N3"
+    },
+    {
+      "id": "n3-26494",
+      "front": "松",
+      "back": "pine tree",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N3"
+    },
+    {
+      "id": "n3-27531",
+      "front": "残",
+      "back": "remain",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N3"
+    },
+    {
+      "id": "n3-28145",
+      "front": "深",
+      "back": "deep",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N3"
+    },
+    {
+      "id": "n3-30001",
+      "front": "由",
+      "back": "reason",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N3"
+    },
+    {
+      "id": "n3-31186",
+      "front": "秒",
+      "back": "second",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N3"
+    },
+    {
+      "id": "n3-32004",
+      "front": "約",
+      "back": "promise, approx.",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N3"
+    },
+    {
+      "id": "n3-33251",
+      "front": "臣",
+      "back": "retainer",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N3"
+    },
+    {
+      "id": "n3-35347",
+      "front": "訓",
+      "back": "instruction",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N3"
+    },
+    {
+      "id": "n3-36766",
+      "front": "辞",
+      "back": "resign, word",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N3"
+    },
+    {
+      "id": "n3-38520",
+      "front": "陸",
+      "back": "land",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N3"
+    },
+    {
+      "id": "n3-22793",
+      "front": "変",
+      "back": "change, strange",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N3"
+    },
+    {
+      "id": "n3-22827",
+      "front": "夫",
+      "back": "husband",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N3"
+    },
+    {
+      "id": "n3-20105",
+      "front": "争",
+      "back": "dispute",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N3"
+    },
+    {
+      "id": "n3-20840",
+      "front": "全",
+      "back": "whole",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N3"
+    },
+    {
+      "id": "n3-21213",
+      "front": "勝",
+      "back": "win",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N3"
+    },
+    {
+      "id": "n3-21608",
+      "front": "周",
+      "back": "around",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N3"
+    },
+    {
+      "id": "n3-23403",
+      "front": "孫",
+      "back": "grandchild",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N3"
+    },
+    {
+      "id": "n3-24076",
+      "front": "希",
+      "back": "hope",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N3"
+    },
+    {
+      "id": "n3-24565",
+      "front": "念",
+      "back": "thought, wish",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N3"
+    },
+    {
+      "id": "n3-25955",
+      "front": "散",
+      "back": "scatter",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N3"
+    },
+    {
+      "id": "n3-26495",
+      "front": "板",
+      "back": "board",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N3"
+    },
+    {
+      "id": "n3-27578",
+      "front": "殺",
+      "back": "kill",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N3"
+    },
+    {
+      "id": "n3-28165",
+      "front": "清",
+      "back": "pure",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N3"
+    },
+    {
+      "id": "n3-30003",
+      "front": "申",
+      "back": "say (humble)",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N3"
+    },
+    {
+      "id": "n3-31278",
+      "front": "種",
+      "back": "kind, seed",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N3"
+    },
+    {
+      "id": "n3-32026",
+      "front": "級",
+      "back": "rank, class",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N3"
+    },
+    {
+      "id": "n3-33322",
+      "front": "航",
+      "back": "navigate",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N3"
+    },
+    {
+      "id": "n3-35352",
+      "front": "記",
+      "back": "record, write down",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N3"
+    },
+    {
+      "id": "n3-36786",
+      "front": "農",
+      "back": "agriculture",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N3"
+    },
+    {
+      "id": "n3-38525",
+      "front": "陽",
+      "back": "sunshine",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N3"
+    },
+    {
+      "id": "n3-23721",
+      "front": "岩",
+      "back": "rock, boulder",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N3"
+    },
+    {
+      "id": "n3-23736",
+      "front": "岸",
+      "back": "shore",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N3"
+    }
+  ]
+}

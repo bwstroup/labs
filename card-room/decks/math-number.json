@@ -1,0 +1,463 @@
+{
+  "id": "math-number",
+  "tile": "math",
+  "name": "Fractions and number sense",
+  "blurb": "Place value, fractions, negatives, exponents, decimals, primes and divisibility, clock arithmetic, complex numbers and the ladder of number systems.",
+  "sources": [
+    "Math Lab",
+    "Number Lab",
+    "Engineering Lab"
+  ],
+  "cards": [
+    {
+      "id": "n1-505",
+      "front": "In the number 505, do the two 5s mean the same amount?",
+      "back": "No: one means five hundred, the other five",
+      "why": "The left 5 sits in the hundreds column and means 500; the right one means 5. Same symbol, different worth: that is place value. The 0 in the middle holds the tens column open so the digits stay in their places.",
+      "choices": [
+        "Yes, both mean five",
+        "No: one means five hundred, the other five",
+        "Only if you read right to left"
+      ],
+      "answer": 1,
+      "from": "Math Lab · Place value: where a digit sits"
+    },
+    {
+      "id": "n1-digit-worth",
+      "front": "In base b, what is a digit worth?",
+      "back": "The digit times b raised to its column number (columns counted from 0 on the right).",
+      "why": "A numeral is a sum of digits times powers of the base: \\(d_k\\cdots d_1d_0=\\sum d_i\\,b^{\\,i}\\), with \\(0\\le d_i<b\\).",
+      "from": "Math Lab · Place value: where a digit sits"
+    },
+    {
+      "id": "n1-100-base",
+      "front": "In any base b, what does the numeral 100 equal?",
+      "back": "\\(b^2\\)",
+      "why": "\\(100_b=1\\cdot b^2+0\\cdot b+0=b^2\\). In base 10 that is 100; in base 2 it is 4.",
+      "from": "Math Lab · Place value: where a digit sits"
+    },
+    {
+      "id": "n1-zero-job",
+      "front": "What job does the digit 0 do in place-value notation?",
+      "back": "It holds an empty column open, so the other digits stay in their places.",
+      "from": "Math Lab · Place value: where a digit sits"
+    },
+    {
+      "id": "pl-num-base2",
+      "front": "In base 2, the numeral 101 means:",
+      "back": "5",
+      "why": "4 + 0 + 1 = 5.",
+      "choices": [
+        "5",
+        "101",
+        "3"
+      ],
+      "answer": 0,
+      "from": "Math Lab · Find my level: Number and operations"
+    },
+    {
+      "id": "gate-decimal-two",
+      "front": "Can one real number have two different decimal expansions?",
+      "back": "Yes: for example 0.4999… = 0.5.",
+      "why": "Cantor's diagonal argument has to dodge this.",
+      "from": "Number Lab · Glossary: decimal expansions"
+    },
+    {
+      "id": "n2-distributive",
+      "front": "Why does \\(23\\times17\\) equal \\(20\\times17+3\\times17\\)?",
+      "back": "A rectangle 23 wide can be cut into one 20 wide and one 3 wide",
+      "why": "Cut the 23-by-17 rectangle into a 20-wide part and a 3-wide part. The area does not change when you cut it. That is the distributive law, and long multiplication is nothing else.",
+      "choices": [
+        "A trick that happens to work",
+        "A rectangle 23 wide can be cut into one 20 wide and one 3 wide",
+        "Only because 17 is prime"
+      ],
+      "answer": 1,
+      "from": "Math Lab · The four operations as one picture"
+    },
+    {
+      "id": "n2-distributive-law",
+      "front": "Picture a product as the area of a rectangle. Which law of arithmetic is \"cut the rectangle in two\"?",
+      "back": "The distributive law: \\(a(b+c)=ab+ac\\).",
+      "why": "It is the bridge between adding and multiplying.",
+      "from": "Math Lab · The four operations as one picture"
+    },
+    {
+      "id": "n2-remainder",
+      "front": "Division with remainder: how is n written in terms of a divisor d?",
+      "back": "\\(n=qd+r\\), with \\(0\\le r\\lt d\\).",
+      "why": "q is the quotient and r the remainder, always smaller than d.",
+      "from": "Math Lab · The four operations as one picture"
+    },
+    {
+      "id": "n2-div-zero",
+      "front": "Why is division by zero undefined?",
+      "back": "Because a/0 has no answer when a ≠ 0, and 0/0 has every answer.",
+      "why": "\\(a/b\\) means \"the x with \\(b\\cdot x=a\\)\". With b = 0, \\(0\\cdot x=a\\) has no solution if a ≠ 0 and every x is a solution if a = 0.",
+      "from": "Math Lab · The four operations as one picture"
+    },
+    {
+      "id": "n3-half-third",
+      "front": "What is \\(\\tfrac12+\\tfrac13\\)?",
+      "back": "\\(\\tfrac56\\)",
+      "why": "Halves and thirds are different sizes. Cut both into sixths: \\(\\tfrac36+\\tfrac26=\\tfrac56\\). Adding tops and bottoms, \\(\\tfrac25\\), gives less than \\(\\tfrac12\\) alone, which cannot be right.",
+      "choices": [
+        "\\(\\tfrac25\\)",
+        "\\(\\tfrac56\\)",
+        "\\(\\tfrac23\\)"
+      ],
+      "answer": 1,
+      "from": "Math Lab · Fractions: cutting the same whole"
+    },
+    {
+      "id": "n3-top-bottom",
+      "front": "In a fraction, what do the bottom and the top tell you?",
+      "back": "The bottom names the piece size; the top counts the pieces.",
+      "from": "Math Lab · Fractions: cutting the same whole"
+    },
+    {
+      "id": "n3-add-rule",
+      "front": "What is the general rule for \\(\\frac ab+\\frac cd\\)?",
+      "back": "\\(\\frac ab+\\frac cd=\\frac{ad+bc}{bd}\\)",
+      "why": "Multiply tops and bottoms only when multiplying: \\(\\frac ab\\cdot\\frac cd=\\frac{ac}{bd}\\).",
+      "from": "Math Lab · Fractions: cutting the same whole"
+    },
+    {
+      "id": "n3-equal",
+      "front": "How can you tell whether \\(\\frac ab=\\frac cd\\) without dividing?",
+      "back": "Check whether \\(ad=bc\\).",
+      "from": "Math Lab · Fractions: cutting the same whole"
+    },
+    {
+      "id": "pl-num-frac",
+      "front": "\\(\\tfrac23+\\tfrac14\\) equals:",
+      "back": "\\(\\tfrac{11}{12}\\)",
+      "why": "\\(\\tfrac8{12}+\\tfrac3{12}\\).",
+      "choices": [
+        "\\(\\tfrac34\\)",
+        "\\(\\tfrac{11}{12}\\)",
+        "\\(\\tfrac37\\)"
+      ],
+      "answer": 1,
+      "from": "Math Lab · Find my level: Number and operations"
+    },
+    {
+      "id": "n4-minus-minus",
+      "front": "Why is \\((-1)\\times(-1)=1\\)?",
+      "back": "Anything else would break the distributive law",
+      "why": "If \\((-1)(-1)\\) were anything but 1, the distributive law would fail: \\(0=(-1)\\cdot0=(-1)(1+(-1))=(-1)+(-1)(-1)\\), so \\((-1)(-1)=1\\).",
+      "choices": [
+        "It is a rule that was agreed on",
+        "Anything else would break the distributive law",
+        "Because two wrongs make a right"
+      ],
+      "answer": 1,
+      "from": "Math Lab · Negatives: why minus times minus is plus"
+    },
+    {
+      "id": "n4-flip",
+      "front": "What does multiplying by a negative number do to the number line?",
+      "back": "It flips the line over, about 0.",
+      "from": "Math Lab · Negatives: why minus times minus is plus"
+    },
+    {
+      "id": "n4-inequality",
+      "front": "What happens to an inequality when you multiply both sides by a negative number?",
+      "back": "It reverses: \"less than\" becomes \"greater than\".",
+      "from": "Math Lab · Negatives: why minus times minus is plus"
+    },
+    {
+      "id": "pl-num-neg",
+      "front": "\\((-3)(-4)-15\\) equals:",
+      "back": "\\(-3\\)",
+      "why": "12 − 15.",
+      "choices": [
+        "\\(-3\\)",
+        "27",
+        "\\(-27\\)"
+      ],
+      "answer": 0,
+      "from": "Math Lab · Find my level: Number and operations"
+    },
+    {
+      "id": "n5-two-zero",
+      "front": "What must \\(2^0\\) be, if \\(2^a\\cdot2^b=2^{a+b}\\) is to keep working?",
+      "back": "1",
+      "why": "\\(2^0\\cdot2^3=2^{0+3}=2^3\\), so multiplying by \\(2^0\\) changes nothing: \\(2^0=1\\). Not a convention; the rule decides it.",
+      "choices": [
+        "0",
+        "1",
+        "2"
+      ],
+      "answer": 1,
+      "from": "Math Lab · Exponents: repeated multiplying, then beyond"
+    },
+    {
+      "id": "n5-master-rule",
+      "front": "Which one exponent rule decides what zero, negative and fractional powers must mean?",
+      "back": "\\(a^ma^n=a^{m+n}\\)",
+      "from": "Math Lab · Exponents: repeated multiplying, then beyond"
+    },
+    {
+      "id": "n5-neg-frac",
+      "front": "What do \\(a^{-n}\\) and \\(a^{1/n}\\) mean?",
+      "back": "\\(a^{-n}=1/a^n\\) and \\(a^{1/n}=\\sqrt[n]{a}\\).",
+      "why": "Together: \\(a^{m/n}=(\\sqrt[n]{a})^m\\). All of it is forced by \\(a^ma^n=a^{m+n}\\).",
+      "from": "Math Lab · Exponents: repeated multiplying, then beyond"
+    },
+    {
+      "id": "n5-positive-base",
+      "front": "For fractional powers such as \\(a^{1/2}\\), what should be true of the base?",
+      "back": "Keep it positive.",
+      "from": "Math Lab · Exponents: repeated multiplying, then beyond"
+    },
+    {
+      "id": "pl-num-exp",
+      "front": "\\(16^{-1/2}\\) equals:",
+      "back": "\\(\\tfrac14\\)",
+      "why": "One over the square root of 16.",
+      "choices": [
+        "\\(-4\\)",
+        "8",
+        "\\(\\tfrac14\\)"
+      ],
+      "answer": 2,
+      "from": "Math Lab · Find my level: Number and operations"
+    },
+    {
+      "id": "n6-decimals-repeat",
+      "front": "The decimal of \\(\\tfrac17\\) is 0.142857142857... Must every fraction's decimal end or repeat?",
+      "back": "Yes, always",
+      "why": "In long division by 7 the remainder is always 0 to 6. After at most 7 steps a remainder comes back, and from then on the digits repeat. The same holds for any bottom.",
+      "choices": [
+        "Yes, always",
+        "No, some go on forever without a pattern",
+        "Only when the bottom is prime"
+      ],
+      "answer": 0,
+      "from": "Math Lab · Rational and irrational: decimals that repeat"
+    },
+    {
+      "id": "n6-period",
+      "front": "The decimal of p/q repeats. At most how long is the repeating block?",
+      "back": "q − 1 digits.",
+      "why": "In long division the remainders can only be 1 to q − 1, so one must come back within q − 1 steps.",
+      "from": "Math Lab · Rational and irrational: decimals that repeat"
+    },
+    {
+      "id": "n6-repeat-to-fraction",
+      "front": "How do you turn a repeating decimal into a fraction?",
+      "back": "Multiply by \\(10^k\\) (k = length of the repeating block) and subtract the original.",
+      "why": "Example: \\(0.\\overline{27}\\): 100x − x = 27, so x = 27/99 = 3/11.",
+      "from": "Math Lab · Rational and irrational: decimals that repeat"
+    },
+    {
+      "id": "pl-num-repeat",
+      "front": "\\(0.\\overline{27}\\) as a fraction in lowest terms is:",
+      "back": "\\(\\tfrac3{11}\\)",
+      "why": "27/99 = 3/11.",
+      "choices": [
+        "\\(\\tfrac3{11}\\)",
+        "\\(\\tfrac{27}{100}\\)",
+        "\\(\\tfrac{27}{90}\\)"
+      ],
+      "answer": 0,
+      "from": "Math Lab · Find my level: Number and operations"
+    },
+    {
+      "id": "n6-sqrt2-method",
+      "front": "Which kind of proof shows that √2 is irrational?",
+      "back": "Proof by contradiction.",
+      "why": "Assume √2 = p/q in lowest terms and derive something impossible.",
+      "from": "Math Lab · Rational and irrational: decimals that repeat"
+    },
+    {
+      "id": "gate-irrational",
+      "front": "What is an irrational number?",
+      "back": "A real number that is not a ratio of two integers.",
+      "why": "Its decimal never ends and never repeats.",
+      "from": "Number Lab · Glossary: irrational numbers"
+    },
+    {
+      "id": "n7-quarter-turn",
+      "front": "Multiplying by \\(-1\\) turns the number line half way round. What does a number \\(i\\) with \\(i^2=-1\\) do?",
+      "back": "A quarter turn, off the line",
+      "why": "Two of whatever \\(i\\) does must make a half turn. Half of a half turn is a quarter turn, which leaves the line for the plane. That is where \\(i\\) lives.",
+      "choices": [
+        "Nothing; no such number exists",
+        "A quarter turn, off the line",
+        "A half turn, the same as \\(-1\\)"
+      ],
+      "answer": 1,
+      "from": "Math Lab · Complex numbers: the quarter turn"
+    },
+    {
+      "id": "n7-multiply",
+      "front": "When you multiply two complex numbers, what happens to their lengths and angles?",
+      "back": "Lengths multiply, angles add.",
+      "why": "\\(r_1e^{i\\theta_1}\\cdot r_2e^{i\\theta_2}=r_1r_2\\,e^{i(\\theta_1+\\theta_2)}\\)",
+      "from": "Math Lab · Complex numbers: the quarter turn"
+    },
+    {
+      "id": "n7-parts",
+      "front": "Multiply out \\((a+bi)(c+di)\\).",
+      "back": "\\((ac-bd)+(ad+bc)\\,i\\)",
+      "from": "Math Lab · Complex numbers: the quarter turn"
+    },
+    {
+      "id": "n7-no-order",
+      "front": "What do the complex numbers give up compared with the real numbers?",
+      "back": "Order: there is no consistent \"less than\" for them.",
+      "from": "Math Lab · Complex numbers: the quarter turn"
+    },
+    {
+      "id": "pl-num-complex",
+      "front": "\\((2+i)(2-i)\\) equals:",
+      "back": "5",
+      "why": "4 − i squared = 5.",
+      "choices": [
+        "4 − i",
+        "5",
+        "3"
+      ],
+      "answer": 1,
+      "from": "Math Lab · Find my level: Number and operations"
+    },
+    {
+      "id": "m4-two-forms",
+      "front": "What are the two ways of describing the same complex number?",
+      "back": "Rectangular, a + bi, and polar, r∠θ (a length and an angle).",
+      "from": "Engineering Lab · Complex numbers and phasors"
+    },
+    {
+      "id": "m4-phasor",
+      "front": "What is a phasor?",
+      "back": "A snapshot of a spinning arrow: its length is the amplitude, its angle the phase.",
+      "from": "Engineering Lab · Complex numbers and phasors"
+    },
+    {
+      "id": "n8-clock",
+      "front": "It is 9 o'clock. What time will it be in 50 hours?",
+      "back": "11 o'clock",
+      "why": "Only the remainder matters on a clock: \\(50=4\\times12+2\\), so 50 hours is 4 full laps and 2 hours more. \\(9+2=11\\).",
+      "choices": [
+        "11 o'clock",
+        "7 o'clock",
+        "59 o'clock"
+      ],
+      "answer": 0,
+      "from": "Math Lab · Modular arithmetic: numbers on a clock"
+    },
+    {
+      "id": "n8-congruence",
+      "front": "What does \\(a\\equiv b\\pmod n\\) mean?",
+      "back": "n divides a − b.",
+      "why": "Arithmetic with remainders: numbers on a clock with n hours.",
+      "from": "Math Lab · Modular arithmetic: numbers on a clock"
+    },
+    {
+      "id": "n8-partner",
+      "front": "When does a have a multiplicative partner (inverse) modulo n?",
+      "back": "Exactly when \\(\\gcd(a,n)=1\\).",
+      "from": "Math Lab · Modular arithmetic: numbers on a clock"
+    },
+    {
+      "id": "pl-num-mod12",
+      "front": "Which number has a partner (multiplicative inverse) modulo 12?",
+      "back": "5",
+      "why": "5 shares no factor with 12; 5 × 5 = 25 = 1 mod 12.",
+      "choices": [
+        "5",
+        "4",
+        "6"
+      ],
+      "answer": 0,
+      "from": "Math Lab · Find my level: Number and operations"
+    },
+    {
+      "id": "n8-prime-clock",
+      "front": "On a prime clock (arithmetic mod p), which numbers can you divide by?",
+      "back": "Every nonzero number.",
+      "from": "Math Lab · Modular arithmetic: numbers on a clock"
+    },
+    {
+      "id": "n8-fermat",
+      "front": "State Fermat's little theorem.",
+      "back": "\\(a^{p-1}\\equiv1\\pmod p\\) for p prime and p not dividing a.",
+      "from": "Math Lab · Modular arithmetic: numbers on a clock"
+    },
+    {
+      "id": "gate-fta",
+      "front": "What does the fundamental theorem of arithmetic say?",
+      "back": "Every integer above 1 factors into primes in exactly one way, apart from order.",
+      "why": "So, for example, the number of 2s in a factorization is well defined.",
+      "from": "Number Lab · Glossary: fundamental theorem of arithmetic"
+    },
+    {
+      "id": "f5-divisor-count",
+      "front": "How many divisors does \\(n=2^a3^b5^c\\) have?",
+      "back": "\\((a+1)(b+1)(c+1)\\)",
+      "why": "Each prime can appear 0 to a times, 0 to b times, 0 to c times, independently.",
+      "from": "Math Lab · Orders: before, after, and incomparable"
+    },
+    {
+      "id": "pl-sets-divisors36",
+      "front": "How many divisors does 36 = 2² × 3² have?",
+      "back": "9",
+      "why": "(2 + 1)(2 + 1) = 9.",
+      "choices": [
+        "4",
+        "9",
+        "6"
+      ],
+      "answer": 1,
+      "from": "Math Lab · Find my level: Sets and foundations"
+    },
+    {
+      "id": "n9-fractions-forced",
+      "front": "Which equation forced the invention of fractions?",
+      "back": "\\(3x=2\\)",
+      "why": "No whole number times 3 gives 2. Insisting that \\(3x=2\\) has an answer gives \\(\\tfrac23\\). Negatives answer the first equation; the reals answer the third.",
+      "choices": [
+        "\\(x+5=2\\)",
+        "\\(3x=2\\)",
+        "\\(x^2=2\\)"
+      ],
+      "answer": 1,
+      "from": "Math Lab · The ladder: from counting to the complex numbers"
+    },
+    {
+      "id": "n9-ladder",
+      "front": "Name the ladder of number systems, from counting numbers to the complex numbers.",
+      "back": "\\(\\mathbb N\\subset\\mathbb Z\\subset\\mathbb Q\\subset\\mathbb R\\subset\\mathbb C\\)",
+      "why": "Naturals, integers, rationals, reals, complex numbers.",
+      "from": "Math Lab · The ladder: from counting to the complex numbers"
+    },
+    {
+      "id": "n9-equations",
+      "front": "Which equation does each step up the number ladder make solvable?",
+      "back": "\\(x+5=2\\) (integers), \\(3x=2\\) (rationals), \\(x^2=2\\) (reals), \\(x^2=-1\\) (complex).",
+      "from": "Math Lab · The ladder: from counting to the complex numbers"
+    },
+    {
+      "id": "pl-num-ladder",
+      "front": "Which step up the ladder cannot be made by pairing numbers from the step below?",
+      "back": "Rationals to reals",
+      "why": "The reals need Dedekind cuts (or limits of sequences).",
+      "choices": [
+        "Rationals to reals",
+        "Naturals to integers",
+        "Reals to complex"
+      ],
+      "answer": 0,
+      "from": "Math Lab · Find my level: Number and operations"
+    },
+    {
+      "id": "n9-costs",
+      "front": "Each step up ℕ → ℤ → ℚ → ℝ → ℂ costs something. What, in order?",
+      "back": "A smallest element, next-ness, countability, then order.",
+      "why": "The integers have no smallest member; between two rationals there is no \"next\" one; the reals cannot be listed; the complex numbers cannot be ordered.",
+      "from": "Math Lab · The ladder: from counting to the complex numbers"
+    }
+  ]
+}

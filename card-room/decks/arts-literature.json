@@ -1,0 +1,791 @@
+{
+  "id": "arts-literature",
+  "tile": "arts",
+  "name": "Literature: authors, works, eras",
+  "blurb": "Nine literary eras with their anchor works and authors, plus the thirteen parameters for reading a book.",
+  "sources": [
+    "Literature Lab"
+  ],
+  "cards": [
+    {
+      "id": "era-ancient-years",
+      "front": "What years does Literature Lab give the Ancient era?",
+      "back": "800 BCE–400 CE",
+      "from": "Literature Lab · Eras"
+    },
+    {
+      "id": "era-ancient-traits",
+      "front": "Which literary era? <b>High:</b> theme stated, fate as conflict, dramatic irony. <b>Low:</b> interior point of view. Chorus and narrator stay outside characters' minds.",
+      "back": "Ancient",
+      "pool": "era",
+      "from": "Literature Lab · Eras"
+    },
+    {
+      "id": "author-the-iliad-and-the-odyssey",
+      "front": "Who wrote <i>The Iliad</i> and <i>The Odyssey</i>?",
+      "back": "Homer",
+      "why": "Ancient era (800 BCE–400 CE).",
+      "pool": "author",
+      "from": "Literature Lab · Eras"
+    },
+    {
+      "id": "era-of-the-iliad-and-the-odyssey",
+      "front": "Which literary era does Homer's <i>The Iliad</i> and <i>The Odyssey</i> anchor?",
+      "back": "Ancient",
+      "pool": "era",
+      "from": "Literature Lab · Eras"
+    },
+    {
+      "id": "author-oedipus-rex",
+      "front": "Who wrote <i>Oedipus Rex</i>?",
+      "back": "Sophocles",
+      "why": "Ancient era (800 BCE–400 CE).",
+      "pool": "author",
+      "from": "Literature Lab · Eras"
+    },
+    {
+      "id": "era-of-oedipus-rex",
+      "front": "Which literary era does Sophocles's <i>Oedipus Rex</i> anchor?",
+      "back": "Ancient",
+      "pool": "era",
+      "from": "Literature Lab · Eras"
+    },
+    {
+      "id": "author-the-aeneid",
+      "front": "Who wrote <i>The Aeneid</i>?",
+      "back": "Virgil",
+      "why": "Ancient era (800 BCE–400 CE).",
+      "pool": "author",
+      "from": "Literature Lab · Eras"
+    },
+    {
+      "id": "era-of-the-aeneid",
+      "front": "Which literary era does Virgil's <i>The Aeneid</i> anchor?",
+      "back": "Ancient",
+      "pool": "era",
+      "from": "Literature Lab · Eras"
+    },
+    {
+      "id": "era-medieval-years",
+      "front": "What years does Literature Lab give the Medieval era?",
+      "back": "500–1450",
+      "from": "Literature Lab · Eras"
+    },
+    {
+      "id": "era-medieval-traits",
+      "front": "Which literary era? <b>High:</b> symbol, since allegory peaks here; allusion to scripture. <b>Structure:</b> journeys and frame stories.",
+      "back": "Medieval",
+      "pool": "era",
+      "from": "Literature Lab · Eras"
+    },
+    {
+      "id": "author-the-tale-of-genji",
+      "front": "Who wrote <i>The Tale of Genji</i>?",
+      "back": "Murasaki Shikibu",
+      "why": "c. 1010. Medieval era (500–1450).",
+      "pool": "author",
+      "from": "Literature Lab · Eras"
+    },
+    {
+      "id": "era-of-the-tale-of-genji",
+      "front": "Which literary era does Murasaki Shikibu's <i>The Tale of Genji</i> anchor?",
+      "back": "Medieval",
+      "pool": "era",
+      "from": "Literature Lab · Eras"
+    },
+    {
+      "id": "author-the-divine-comedy",
+      "front": "Who wrote <i>The Divine Comedy</i>?",
+      "back": "Dante",
+      "why": "Medieval era (500–1450).",
+      "pool": "author",
+      "from": "Literature Lab · Eras"
+    },
+    {
+      "id": "era-of-the-divine-comedy",
+      "front": "Which literary era does Dante's <i>The Divine Comedy</i> anchor?",
+      "back": "Medieval",
+      "pool": "era",
+      "from": "Literature Lab · Eras"
+    },
+    {
+      "id": "author-the-canterbury-tales",
+      "front": "Who wrote <i>The Canterbury Tales</i>?",
+      "back": "Chaucer",
+      "why": "Medieval era (500–1450).",
+      "pool": "author",
+      "from": "Literature Lab · Eras"
+    },
+    {
+      "id": "era-of-the-canterbury-tales",
+      "front": "Which literary era does Chaucer's <i>The Canterbury Tales</i> anchor?",
+      "back": "Medieval",
+      "pool": "era",
+      "from": "Literature Lab · Eras"
+    },
+    {
+      "id": "era-renaissance-years",
+      "front": "What years does Literature Lab give the Renaissance era?",
+      "back": "1450–1650",
+      "from": "Literature Lab · Eras"
+    },
+    {
+      "id": "era-renaissance-traits",
+      "front": "Which literary era? <b>Rising:</b> interiority through the soliloquy; a wider tonal range mixing comic and tragic. Cervantes invents the modern novel.",
+      "back": "Renaissance",
+      "pool": "era",
+      "from": "Literature Lab · Eras"
+    },
+    {
+      "id": "author-romeo-and-juliet-and-hamlet",
+      "front": "Who wrote <i>Romeo and Juliet</i> and <i>Hamlet</i>?",
+      "back": "Shakespeare",
+      "why": "Renaissance era (1450–1650).",
+      "pool": "author",
+      "from": "Literature Lab · Eras"
+    },
+    {
+      "id": "era-of-romeo-and-juliet-and-hamlet",
+      "front": "Which literary era does Shakespeare's <i>Romeo and Juliet</i> and <i>Hamlet</i> anchor?",
+      "back": "Renaissance",
+      "pool": "era",
+      "from": "Literature Lab · Eras"
+    },
+    {
+      "id": "author-don-quixote",
+      "front": "Who wrote <i>Don Quixote</i>?",
+      "back": "Cervantes",
+      "why": "1605–15. Renaissance era (1450–1650).",
+      "pool": "author",
+      "from": "Literature Lab · Eras"
+    },
+    {
+      "id": "era-of-don-quixote",
+      "front": "Which literary era does Cervantes's <i>Don Quixote</i> anchor?",
+      "back": "Renaissance",
+      "pool": "era",
+      "from": "Literature Lab · Eras"
+    },
+    {
+      "id": "era-rise-of-the-novel-years",
+      "front": "What years does Literature Lab give the Rise of the novel era?",
+      "back": "1650–1800",
+      "from": "Literature Lab · Eras"
+    },
+    {
+      "id": "era-rise-of-the-novel-traits",
+      "front": "Which literary era? <b>New:</b> ordinary people as subjects, realism, satire. Sterne already plays with time and narration.",
+      "back": "Rise of the novel",
+      "pool": "era",
+      "from": "Literature Lab · Eras"
+    },
+    {
+      "id": "author-robinson-crusoe",
+      "front": "Who wrote <i>Robinson Crusoe</i>?",
+      "back": "Defoe",
+      "why": "Rise of the novel era (1650–1800).",
+      "pool": "author",
+      "from": "Literature Lab · Eras"
+    },
+    {
+      "id": "era-of-robinson-crusoe",
+      "front": "Which literary era does Defoe's <i>Robinson Crusoe</i> anchor?",
+      "back": "Rise of the novel",
+      "pool": "era",
+      "from": "Literature Lab · Eras"
+    },
+    {
+      "id": "author-gulliver-s-travels",
+      "front": "Who wrote <i>Gulliver's Travels</i>?",
+      "back": "Swift",
+      "why": "Rise of the novel era (1650–1800).",
+      "pool": "author",
+      "from": "Literature Lab · Eras"
+    },
+    {
+      "id": "era-of-gulliver-s-travels",
+      "front": "Which literary era does Swift's <i>Gulliver's Travels</i> anchor?",
+      "back": "Rise of the novel",
+      "pool": "era",
+      "from": "Literature Lab · Eras"
+    },
+    {
+      "id": "author-tom-jones",
+      "front": "Who wrote <i>Tom Jones</i>?",
+      "back": "Fielding",
+      "why": "Rise of the novel era (1650–1800).",
+      "pool": "author",
+      "from": "Literature Lab · Eras"
+    },
+    {
+      "id": "era-of-tom-jones",
+      "front": "Which literary era does Fielding's <i>Tom Jones</i> anchor?",
+      "back": "Rise of the novel",
+      "pool": "era",
+      "from": "Literature Lab · Eras"
+    },
+    {
+      "id": "author-tristram-shandy",
+      "front": "Who wrote <i>Tristram Shandy</i>?",
+      "back": "Sterne",
+      "why": "Rise of the novel era (1650–1800).",
+      "pool": "author",
+      "from": "Literature Lab · Eras"
+    },
+    {
+      "id": "era-of-tristram-shandy",
+      "front": "Which literary era does Sterne's <i>Tristram Shandy</i> anchor?",
+      "back": "Rise of the novel",
+      "pool": "era",
+      "from": "Literature Lab · Eras"
+    },
+    {
+      "id": "era-romantic-years",
+      "front": "What years does Literature Lab give the Romantic era?",
+      "back": "1790–1850",
+      "from": "Literature Lab · Eras"
+    },
+    {
+      "id": "era-romantic-traits",
+      "front": "Which literary era? <b>High:</b> setting as force (moors, nature), emotion. Austen refines free indirect style, slipping into a character's thoughts without quotation.",
+      "back": "Romantic",
+      "pool": "era",
+      "from": "Literature Lab · Eras"
+    },
+    {
+      "id": "author-pride-and-prejudice",
+      "front": "Who wrote <i>Pride and Prejudice</i>?",
+      "back": "Austen",
+      "why": "Romantic era (1790–1850).",
+      "pool": "author",
+      "from": "Literature Lab · Eras"
+    },
+    {
+      "id": "era-of-pride-and-prejudice",
+      "front": "Which literary era does Austen's <i>Pride and Prejudice</i> anchor?",
+      "back": "Romantic",
+      "pool": "era",
+      "from": "Literature Lab · Eras"
+    },
+    {
+      "id": "author-frankenstein",
+      "front": "Who wrote <i>Frankenstein</i>?",
+      "back": "Mary Shelley",
+      "why": "Romantic era (1790–1850).",
+      "pool": "author",
+      "from": "Literature Lab · Eras"
+    },
+    {
+      "id": "era-of-frankenstein",
+      "front": "Which literary era does Mary Shelley's <i>Frankenstein</i> anchor?",
+      "back": "Romantic",
+      "pool": "era",
+      "from": "Literature Lab · Eras"
+    },
+    {
+      "id": "author-wuthering-heights",
+      "front": "Who wrote <i>Wuthering Heights</i>?",
+      "back": "Emily Brontë",
+      "why": "Romantic era (1790–1850).",
+      "pool": "author",
+      "from": "Literature Lab · Eras"
+    },
+    {
+      "id": "era-of-wuthering-heights",
+      "front": "Which literary era does Emily Brontë's <i>Wuthering Heights</i> anchor?",
+      "back": "Romantic",
+      "pool": "era",
+      "from": "Literature Lab · Eras"
+    },
+    {
+      "id": "era-realism-naturalism-years",
+      "front": "What years does Literature Lab give the Realism & Naturalism era?",
+      "back": "1830–1900",
+      "from": "Literature Lab · Eras"
+    },
+    {
+      "id": "era-realism-naturalism-traits",
+      "front": "Which literary era? <b>High:</b> character network, omniscient narration, setting as social and economic force. Determinism replaces the gods as fate.",
+      "back": "Realism & Naturalism",
+      "pool": "era",
+      "from": "Literature Lab · Eras"
+    },
+    {
+      "id": "author-madame-bovary",
+      "front": "Who wrote <i>Madame Bovary</i>?",
+      "back": "Flaubert",
+      "why": "Realism & Naturalism era (1830–1900).",
+      "pool": "author",
+      "from": "Literature Lab · Eras"
+    },
+    {
+      "id": "era-of-madame-bovary",
+      "front": "Which literary era does Flaubert's <i>Madame Bovary</i> anchor?",
+      "back": "Realism & Naturalism",
+      "pool": "era",
+      "from": "Literature Lab · Eras"
+    },
+    {
+      "id": "author-anna-karenina",
+      "front": "Who wrote <i>Anna Karenina</i>?",
+      "back": "Tolstoy",
+      "why": "Realism & Naturalism era (1830–1900).",
+      "pool": "author",
+      "from": "Literature Lab · Eras"
+    },
+    {
+      "id": "era-of-anna-karenina",
+      "front": "Which literary era does Tolstoy's <i>Anna Karenina</i> anchor?",
+      "back": "Realism & Naturalism",
+      "pool": "era",
+      "from": "Literature Lab · Eras"
+    },
+    {
+      "id": "author-crime-and-punishment",
+      "front": "Who wrote <i>Crime and Punishment</i>?",
+      "back": "Dostoevsky",
+      "why": "Realism & Naturalism era (1830–1900).",
+      "pool": "author",
+      "from": "Literature Lab · Eras"
+    },
+    {
+      "id": "era-of-crime-and-punishment",
+      "front": "Which literary era does Dostoevsky's <i>Crime and Punishment</i> anchor?",
+      "back": "Realism & Naturalism",
+      "pool": "era",
+      "from": "Literature Lab · Eras"
+    },
+    {
+      "id": "author-middlemarch",
+      "front": "Who wrote <i>Middlemarch</i>?",
+      "back": "George Eliot",
+      "why": "Realism & Naturalism era (1830–1900).",
+      "pool": "author",
+      "from": "Literature Lab · Eras"
+    },
+    {
+      "id": "era-of-middlemarch",
+      "front": "Which literary era does George Eliot's <i>Middlemarch</i> anchor?",
+      "back": "Realism & Naturalism",
+      "pool": "era",
+      "from": "Literature Lab · Eras"
+    },
+    {
+      "id": "author-the-mayor-of-casterbridge",
+      "front": "Who wrote <i>The Mayor of Casterbridge</i>?",
+      "back": "Hardy",
+      "why": "Realism & Naturalism era (1830–1900).",
+      "pool": "author",
+      "from": "Literature Lab · Eras"
+    },
+    {
+      "id": "era-of-the-mayor-of-casterbridge",
+      "front": "Which literary era does Hardy's <i>The Mayor of Casterbridge</i> anchor?",
+      "back": "Realism & Naturalism",
+      "pool": "era",
+      "from": "Literature Lab · Eras"
+    },
+    {
+      "id": "era-modernism-years",
+      "front": "What years does Literature Lab give the Modernism era?",
+      "back": "1900–1945",
+      "from": "Literature Lab · Eras"
+    },
+    {
+      "id": "era-modernism-traits",
+      "front": "Which literary era? <b>High:</b> fractured time, deep and unreliable point of view, stream of consciousness, dense allusion. <b>Low:</b> tight plot.",
+      "back": "Modernism",
+      "pool": "era",
+      "from": "Literature Lab · Eras"
+    },
+    {
+      "id": "author-ulysses",
+      "front": "Who wrote <i>Ulysses</i>?",
+      "back": "Joyce",
+      "why": "Modernism era (1900–1945).",
+      "pool": "author",
+      "from": "Literature Lab · Eras"
+    },
+    {
+      "id": "era-of-ulysses",
+      "front": "Which literary era does Joyce's <i>Ulysses</i> anchor?",
+      "back": "Modernism",
+      "pool": "era",
+      "from": "Literature Lab · Eras"
+    },
+    {
+      "id": "author-mrs-dalloway",
+      "front": "Who wrote <i>Mrs Dalloway</i>?",
+      "back": "Woolf",
+      "why": "Modernism era (1900–1945).",
+      "pool": "author",
+      "from": "Literature Lab · Eras"
+    },
+    {
+      "id": "era-of-mrs-dalloway",
+      "front": "Which literary era does Woolf's <i>Mrs Dalloway</i> anchor?",
+      "back": "Modernism",
+      "pool": "era",
+      "from": "Literature Lab · Eras"
+    },
+    {
+      "id": "author-the-trial",
+      "front": "Who wrote <i>The Trial</i>?",
+      "back": "Kafka",
+      "why": "Modernism era (1900–1945).",
+      "pool": "author",
+      "from": "Literature Lab · Eras"
+    },
+    {
+      "id": "era-of-the-trial",
+      "front": "Which literary era does Kafka's <i>The Trial</i> anchor?",
+      "back": "Modernism",
+      "pool": "era",
+      "from": "Literature Lab · Eras"
+    },
+    {
+      "id": "author-the-sound-and-the-fury",
+      "front": "Who wrote <i>The Sound and the Fury</i>?",
+      "back": "Faulkner",
+      "why": "Modernism era (1900–1945).",
+      "pool": "author",
+      "from": "Literature Lab · Eras"
+    },
+    {
+      "id": "era-of-the-sound-and-the-fury",
+      "front": "Which literary era does Faulkner's <i>The Sound and the Fury</i> anchor?",
+      "back": "Modernism",
+      "pool": "era",
+      "from": "Literature Lab · Eras"
+    },
+    {
+      "id": "era-postwar-postmodern-years",
+      "front": "What years does Literature Lab give the Postwar & Postmodern era?",
+      "back": "1945–1990",
+      "from": "Literature Lab · Eras"
+    },
+    {
+      "id": "era-postwar-postmodern-traits",
+      "front": "Which literary era? <b>New:</b> magical realism, metafiction, postcolonial voices answering the European canon, so allusion turns into argument.",
+      "back": "Postwar & Postmodern",
+      "pool": "era",
+      "from": "Literature Lab · Eras"
+    },
+    {
+      "id": "author-nineteen-eighty-four",
+      "front": "Who wrote <i>Nineteen Eighty-Four</i>?",
+      "back": "Orwell",
+      "why": "Postwar & Postmodern era (1945–1990).",
+      "pool": "author",
+      "from": "Literature Lab · Eras"
+    },
+    {
+      "id": "era-of-nineteen-eighty-four",
+      "front": "Which literary era does Orwell's <i>Nineteen Eighty-Four</i> anchor?",
+      "back": "Postwar & Postmodern",
+      "pool": "era",
+      "from": "Literature Lab · Eras"
+    },
+    {
+      "id": "author-things-fall-apart",
+      "front": "Who wrote <i>Things Fall Apart</i>?",
+      "back": "Achebe",
+      "why": "Postwar & Postmodern era (1945–1990).",
+      "pool": "author",
+      "from": "Literature Lab · Eras"
+    },
+    {
+      "id": "era-of-things-fall-apart",
+      "front": "Which literary era does Achebe's <i>Things Fall Apart</i> anchor?",
+      "back": "Postwar & Postmodern",
+      "pool": "era",
+      "from": "Literature Lab · Eras"
+    },
+    {
+      "id": "author-one-hundred-years-of-solitude",
+      "front": "Who wrote <i>One Hundred Years of Solitude</i>?",
+      "back": "García Márquez",
+      "why": "Postwar & Postmodern era (1945–1990).",
+      "pool": "author",
+      "from": "Literature Lab · Eras"
+    },
+    {
+      "id": "era-of-one-hundred-years-of-solitude",
+      "front": "Which literary era does García Márquez's <i>One Hundred Years of Solitude</i> anchor?",
+      "back": "Postwar & Postmodern",
+      "pool": "era",
+      "from": "Literature Lab · Eras"
+    },
+    {
+      "id": "author-beloved",
+      "front": "Who wrote <i>Beloved</i>?",
+      "back": "Morrison",
+      "why": "Postwar & Postmodern era (1945–1990).",
+      "pool": "author",
+      "from": "Literature Lab · Eras"
+    },
+    {
+      "id": "era-of-beloved",
+      "front": "Which literary era does Morrison's <i>Beloved</i> anchor?",
+      "back": "Postwar & Postmodern",
+      "pool": "era",
+      "from": "Literature Lab · Eras"
+    },
+    {
+      "id": "era-contemporary-years",
+      "front": "What years does Literature Lab give the Contemporary era?",
+      "back": "1990–now",
+      "from": "Literature Lab · Eras"
+    },
+    {
+      "id": "era-contemporary-traits",
+      "front": "Which literary era? <b>Mixed:</b> a return to strong plot, with Modernist tools such as unreliable narrators and present tense now used as everyday technique.",
+      "back": "Contemporary",
+      "pool": "era",
+      "from": "Literature Lab · Eras"
+    },
+    {
+      "id": "author-never-let-me-go",
+      "front": "Who wrote <i>Never Let Me Go</i>?",
+      "back": "Ishiguro",
+      "why": "Contemporary era (1990–now).",
+      "pool": "author",
+      "from": "Literature Lab · Eras"
+    },
+    {
+      "id": "era-of-never-let-me-go",
+      "front": "Which literary era does Ishiguro's <i>Never Let Me Go</i> anchor?",
+      "back": "Contemporary",
+      "pool": "era",
+      "from": "Literature Lab · Eras"
+    },
+    {
+      "id": "author-the-road",
+      "front": "Who wrote <i>The Road</i>?",
+      "back": "McCarthy",
+      "why": "Contemporary era (1990–now).",
+      "pool": "author",
+      "from": "Literature Lab · Eras"
+    },
+    {
+      "id": "era-of-the-road",
+      "front": "Which literary era does McCarthy's <i>The Road</i> anchor?",
+      "back": "Contemporary",
+      "pool": "era",
+      "from": "Literature Lab · Eras"
+    },
+    {
+      "id": "author-wolf-hall",
+      "front": "Who wrote <i>Wolf Hall</i>?",
+      "back": "Mantel",
+      "why": "Contemporary era (1990–now).",
+      "pool": "author",
+      "from": "Literature Lab · Eras"
+    },
+    {
+      "id": "era-of-wolf-hall",
+      "front": "Which literary era does Mantel's <i>Wolf Hall</i> anchor?",
+      "back": "Contemporary",
+      "pool": "era",
+      "from": "Literature Lab · Eras"
+    },
+    {
+      "id": "author-my-brilliant-friend",
+      "front": "Who wrote <i>My Brilliant Friend</i>?",
+      "back": "Ferrante",
+      "why": "Contemporary era (1990–now).",
+      "pool": "author",
+      "from": "Literature Lab · Eras"
+    },
+    {
+      "id": "era-of-my-brilliant-friend",
+      "front": "Which literary era does Ferrante's <i>My Brilliant Friend</i> anchor?",
+      "back": "Contemporary",
+      "pool": "era",
+      "from": "Literature Lab · Eras"
+    },
+    {
+      "id": "param-motif",
+      "front": "Which reading parameter asks: What image, object, or word keeps coming back, and does its meaning change?",
+      "back": "Symbol & motif",
+      "why": "Meaning group. Record: Motif log: tally of occurrences by chapter or scene; first literal use; first figurative use. 1 = Incidental imagery, nothing recurs with purpose; 5 = A motif carries the work's meaning from start to end.",
+      "pool": "parameter",
+      "from": "Literature Lab · Parameters"
+    },
+    {
+      "id": "param-theme",
+      "front": "Which reading parameter asks: What question is the work asking? Phrase it as a question, not an answer.",
+      "back": "Theme",
+      "why": "Meaning group. Record: One-sentence central question; where in the text it is stated or dramatized. 1 = Implicit; the reader must infer it; 5 = Stated outright by a character, chorus, or narrator.",
+      "pool": "parameter",
+      "from": "Literature Lab · Parameters"
+    },
+    {
+      "id": "param-irony",
+      "front": "Which reading parameter asks: Where does the reader know more than the characters, or where do outcomes invert expectations?",
+      "back": "Irony",
+      "why": "Meaning group. Record: Type (dramatic, situational, verbal) and the scenes where it peaks. 1 = Little or no irony; events mean what they seem; 5 = Pervasive; the gap between knowledge and ignorance drives the work.",
+      "pool": "parameter",
+      "from": "Literature Lab · Parameters"
+    },
+    {
+      "id": "param-allusion",
+      "front": "Which reading parameter asks: What older works is this one talking back to?",
+      "back": "Allusion & intertext",
+      "why": "Meaning group. Record: List of sources echoed (myth, scripture, earlier authors) and how each is used. 1 = Self-contained; 5 = A dense dialogue with earlier works.",
+      "pool": "parameter",
+      "from": "Literature Lab · Parameters"
+    },
+    {
+      "id": "param-network",
+      "front": "Which reading parameter asks: How many characters matter, and how tightly are they connected?",
+      "back": "Character network",
+      "why": "People group. Record: Node and edge map with typed edges; who is central; who is a foil. 1 = One protagonist with few ties; 5 = Dense web where many characters drive the plot.",
+      "pool": "parameter",
+      "from": "Literature Lab · Parameters"
+    },
+    {
+      "id": "param-arc",
+      "front": "Which reading parameter asks: How far does the protagonist travel, in fortune or in self-knowledge?",
+      "back": "Character arc",
+      "why": "People group. Record: Start state, end state, and the turning point (reversal or recognition). 1 = Flat; the character ends as they began; 5 = Total transformation or complete fall.",
+      "pool": "parameter",
+      "from": "Literature Lab · Parameters"
+    },
+    {
+      "id": "param-conflict",
+      "front": "Which reading parameter asks: What forces are opposed: another person, self, society, nature, fate?",
+      "back": "Conflict",
+      "why": "People group. Record: Each conflict layer and which one the climax resolves. 1 = A single, simple conflict; 5 = Many layered conflicts resolved together.",
+      "pool": "parameter",
+      "from": "Literature Lab · Parameters"
+    },
+    {
+      "id": "param-plot",
+      "front": "Which reading parameter asks: Does each event cause the next, or are episodes loosely strung together?",
+      "back": "Plot shape",
+      "why": "Structure group. Record: Arc type (rise, fall, rise-fall, fall-rise) and the main causal chain. 1 = Episodic; scenes could be reordered; 5 = Tight causal chain; nothing could be removed.",
+      "pool": "parameter",
+      "from": "Literature Lab · Parameters"
+    },
+    {
+      "id": "param-time",
+      "front": "Which reading parameter asks: How does the order of telling differ from the order of events?",
+      "back": "Time handling",
+      "why": "Structure group. Record: Story time vs. telling time; flashbacks; where the narrative starts. 1 = Straight chronological telling; 5 = Fractured, looping, or multiple timelines.",
+      "pool": "parameter",
+      "from": "Literature Lab · Parameters"
+    },
+    {
+      "id": "param-setting",
+      "front": "Which reading parameter asks: Is the place a backdrop, or does it act on the characters?",
+      "back": "Setting as force",
+      "why": "Structure group. Record: Ways the setting (weather, economy, landscape, city) changes events. 1 = Interchangeable backdrop; 5 = The setting behaves like a character.",
+      "pool": "parameter",
+      "from": "Literature Lab · Parameters"
+    },
+    {
+      "id": "param-pov",
+      "front": "Which reading parameter asks: Who tells the story, how much do they know, and can we trust them?",
+      "back": "Point of view",
+      "why": "Voice group. Record: Person (1st/3rd), knowledge range, reliability, distance from characters' minds. 1 = External and objective; we see only actions; 5 = Deep inside a mind, possibly unreliable.",
+      "pool": "parameter",
+      "from": "Literature Lab · Parameters"
+    },
+    {
+      "id": "param-style",
+      "front": "Which reading parameter asks: What would let you recognize this author from one paragraph?",
+      "back": "Style signature",
+      "why": "Voice group. Record: Typical sentence length, word register, figurative density, dialogue share, rhythm. 1 = Spare and plain (Hemingway end); 5 = Ornate and elaborate (Faulkner, Hardy end).",
+      "pool": "parameter",
+      "from": "Literature Lab · Parameters"
+    },
+    {
+      "id": "param-tone",
+      "front": "Which reading parameter asks: What is the author's attitude, and how does the reader feel?",
+      "back": "Tone & mood",
+      "why": "Voice group. Record: Dominant tone; where it shifts; the reader's feeling at the end. 1 = One steady tone throughout; 5 = Wide swings between comic, tragic, and lyrical.",
+      "pool": "parameter",
+      "from": "Literature Lab · Parameters"
+    },
+    {
+      "id": "param-groups",
+      "front": "The four groups of Literature Lab's thirteen parameters?",
+      "back": "Meaning, People, Structure, Voice",
+      "from": "Literature Lab · Parameters"
+    },
+    {
+      "id": "style-anchors",
+      "front": "Which authors anchor the two ends of the style-signature scale?",
+      "back": "Hemingway (spare and plain) and Faulkner or Hardy (ornate and elaborate)",
+      "from": "Literature Lab · Parameters"
+    },
+    {
+      "id": "irony-types",
+      "front": "Three types of irony to record?",
+      "back": "Dramatic, situational, verbal",
+      "from": "Literature Lab · Parameters"
+    },
+    {
+      "id": "free-indirect",
+      "front": "Which technique did Austen refine: slipping into a character's thoughts without quotation?",
+      "back": "Free indirect style",
+      "from": "Literature Lab · Eras"
+    },
+    {
+      "id": "modern-novel",
+      "front": "Who does Literature Lab credit with inventing the modern novel?",
+      "back": "Cervantes",
+      "why": "<i>Don Quixote</i> (1605–15).",
+      "from": "Literature Lab · Eras"
+    },
+    {
+      "id": "sight-insight",
+      "front": "The likely unifying idea of the 'eyes' semester (Oedipus Rex, Romeo and Juliet, Equus, The Mayor of Casterbridge)?",
+      "back": "Sight versus insight: seeing with the eyes against understanding the truth.",
+      "from": "Literature Lab · Case file"
+    },
+    {
+      "id": "tiresias",
+      "front": "In <i>Oedipus Rex</i>, who sees the truth while the sighted king does not?",
+      "back": "Tiresias, the blind prophet",
+      "from": "Literature Lab · Case file"
+    },
+    {
+      "id": "equus",
+      "front": "In <i>Equus</i>, why does Alan blind the horses?",
+      "back": "He feels watched and judged by them.",
+      "from": "Literature Lab · Case file"
+    },
+    {
+      "id": "oedipus-irony",
+      "front": "Why is <i>Oedipus Rex</i> the textbook case of dramatic irony?",
+      "back": "The audience knows from the start the hidden relationships that Oedipus does not.",
+      "from": "Literature Lab · Character map"
+    },
+    {
+      "id": "canon-bokklubben",
+      "front": "Which work did the 2002 Bokklubben World Library vote name the best?",
+      "back": "<i>Don Quixote</i>",
+      "from": "Literature Lab · Canon"
+    },
+    {
+      "id": "canon-modernlib",
+      "front": "Which novel tops the Modern Library board's 100 Best Novels list (1998)?",
+      "back": "<i>Ulysses</i>",
+      "from": "Literature Lab · Canon"
+    },
+    {
+      "id": "canon-lemonde",
+      "front": "Which book came first in Le Monde's 100 Books of the Century (1999)?",
+      "back": "Camus, <i>The Stranger</i>",
+      "from": "Literature Lab · Canon"
+    },
+    {
+      "id": "canon-bloom",
+      "front": "Who sits at the center of Harold Bloom's <i>The Western Canon</i> (1994)?",
+      "back": "Shakespeare",
+      "from": "Literature Lab · Canon"
+    }
+  ]
+}
