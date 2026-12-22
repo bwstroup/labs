@@ -1,0 +1,503 @@
+{
+  "id": "lang-sounds",
+  "tile": "language",
+  "name": "World speech sounds",
+  "blurb": "Signature sounds of seven languages (with English as the control), and how their grammars and scripts compare.",
+  "sources": [
+    "Sound Atlas"
+  ],
+  "cards": [
+    {
+      "id": "snd-en-voiceless-dental-fricative",
+      "front": "Sound Atlas symbol <b>θ</b>: what sound is it, and which language uses it?",
+      "back": "Voiceless dental fricative (English)<br>think θɪŋk · bath bæθ",
+      "why": "Tongue tip lightly between the teeth, air hissing past. Rare worldwide; French, Mandarin, Hindi and Czech speakers often swap in t, s or f.",
+      "from": "Sound Atlas · Signature sounds"
+    },
+    {
+      "id": "snd-en-voiced-dental-fricative",
+      "front": "Sound Atlas symbol <b>ð</b>: what sound is it, and which language uses it?",
+      "back": "Voiced dental fricative (English)<br>this ðɪs · mother ˈmʌðɚ",
+      "why": "The same tongue position as θ with the voice on.",
+      "from": "Sound Atlas · Signature sounds"
+    },
+    {
+      "id": "snd-en-approximant-r",
+      "front": "Sound Atlas symbol <b>ɹ</b>: what sound is it, and which language uses it?",
+      "back": "Approximant r (English)<br>red ɹɛd · very ˈvɛɹi",
+      "why": "English r never touches the roof of the mouth. Most languages trill, tap or use the throat instead.",
+      "from": "Sound Atlas · Signature sounds"
+    },
+    {
+      "id": "snd-zh-four-tones",
+      "front": "Sound Atlas symbol <b>˥ ˧˥ ˨˩˦ ˥˩</b>: what sound is it, and which language uses it?",
+      "back": "Four tones (Mandarin)<br>妈 mā (mother) · 麻 má (hemp) · 马 mǎ (horse) · 骂 mà (scold)",
+      "why": "Pitch shape is part of the word. The same syllable ma means mother, hemp, horse or scold.",
+      "from": "Sound Atlas · Signature sounds"
+    },
+    {
+      "id": "snd-zh-retroflex-sibilant",
+      "front": "Sound Atlas symbol <b>ʂ</b>: what sound is it, and which language uses it?",
+      "back": "Retroflex sibilant (Mandarin)<br>是 shì (to be) · 四 sì (four) · 戏 xì (play, opera)",
+      "why": "Spelled sh in pinyin. The tongue tip curls back toward the roof of the mouth, giving a darker sound than English sh.",
+      "from": "Sound Atlas · Signature sounds"
+    },
+    {
+      "id": "snd-y",
+      "front": "Sound Atlas symbol <b>y</b>: what sound is it, and which languages use it?",
+      "back": "Close front rounded vowel (Mandarin ü, French u)<br>绿 lǜ (green) · 鱼 yú (fish) · tu ty (you) · tout tu (all)",
+      "why": "Spelled ü. Say ee, then round your lips without moving your tongue. French tu and Finnish y use the same vowel. Tongue in ee position, lips rounded. Same vowel as Mandarin ü.",
+      "from": "Sound Atlas · Signature sounds"
+    },
+    {
+      "id": "snd-hi-retroflex-d",
+      "front": "Sound Atlas symbol <b>ɖ</b>: what sound is it, and which language uses it?",
+      "back": "Retroflex d (Hindi)<br>दाल dāl (lentils) · डाल ḍāl (branch)",
+      "why": "Tongue tip curled back behind the ridge. Hindi contrasts it with a dental d made against the teeth.",
+      "from": "Sound Atlas · Signature sounds"
+    },
+    {
+      "id": "snd-hi-aspirated-k",
+      "front": "Sound Atlas symbol <b>kʰ</b>: what sound is it, and which language uses it?",
+      "back": "Aspirated k (Hindi)<br>काल kāl (time) · खाल khāl (skin)",
+      "why": "A puff of air after the consonant. English does this by accident; Hindi uses it to tell words apart.",
+      "from": "Sound Atlas · Signature sounds"
+    },
+    {
+      "id": "snd-hi-breathy-voiced-b",
+      "front": "Sound Atlas symbol <b>bʱ</b>: what sound is it, and which language uses it?",
+      "back": "Breathy-voiced b (Hindi)<br>बाल bāl (hair) · भाल bhāl (forehead)",
+      "why": "Voice and breath together, a murmured release. Very rare outside South Asia.",
+      "from": "Sound Atlas · Signature sounds"
+    },
+    {
+      "id": "snd-ar-voiced-pharyngeal",
+      "front": "Sound Atlas symbol <b>ʕ</b>: what sound is it, and which language uses it?",
+      "back": "Voiced pharyngeal (Arabic)<br>عَيْن ʿayn (eye) · أَيْنَ ʾayna (where)",
+      "why": "The letter ʿayn. Squeeze the throat as if starting to gag, with voice on.",
+      "from": "Sound Atlas · Signature sounds"
+    },
+    {
+      "id": "snd-ar-voiceless-pharyngeal",
+      "front": "Sound Atlas symbol <b>ħ</b>: what sound is it, and which language uses it?",
+      "back": "Voiceless pharyngeal (Arabic)<br>حُبّ ḥubb (love) · حَال ḥāl (condition)",
+      "why": "The letter ḥāʾ. A tight, breathy h from deep in the throat, like fogging a mirror hard.",
+      "from": "Sound Atlas · Signature sounds"
+    },
+    {
+      "id": "snd-ar-uvular-stop",
+      "front": "Sound Atlas symbol <b>q</b>: what sound is it, and which language uses it?",
+      "back": "Uvular stop (Arabic)<br>كَلْب kalb (dog) · قَلْب qalb (heart)",
+      "why": "Made further back than k, with the back of the tongue against the uvula.",
+      "from": "Sound Atlas · Signature sounds"
+    },
+    {
+      "id": "snd-ar-emphatic-s",
+      "front": "Sound Atlas symbol <b>sˤ</b>: what sound is it, and which language uses it?",
+      "back": "Emphatic s (Arabic)<br>سَيْف sayf (sword) · صَيْف ṣayf (summer)",
+      "why": "An s with the root of the tongue pulled back. It darkens the vowels around it.",
+      "from": "Sound Atlas · Signature sounds"
+    },
+    {
+      "id": "snd-fr-nasal-vowels",
+      "front": "Sound Atlas symbol <b>ɑ̃ ɛ̃ ɔ̃</b>: what sound is it, and which language uses it?",
+      "back": "Nasal vowels (French)<br>vent vɑ̃ (wind) · vin vɛ̃ (wine) · vont vɔ̃ (they go)",
+      "why": "Air flows through the nose during the vowel, and the n is not pronounced. Three nasal vowels separate three words.",
+      "from": "Sound Atlas · Signature sounds"
+    },
+    {
+      "id": "snd-fr-uvular-r",
+      "front": "Sound Atlas symbol <b>ʁ</b>: what sound is it, and which language uses it?",
+      "back": "Uvular r (French)<br>rouge ʁuʒ (red) · Paris paʁi",
+      "why": "French r is made at the back of the mouth, a soft gargle.",
+      "from": "Sound Atlas · Signature sounds"
+    },
+    {
+      "id": "snd-zu-dental-click",
+      "front": "Sound Atlas symbol <b>ǀ</b>: what sound is it, and which language uses it?",
+      "back": "Dental click (Zulu, spelled c)<br>cela ǀɛ́la (ask)",
+      "why": "Tongue tip on the back of the upper teeth, then pull away. The English “tsk-tsk” of disapproval.",
+      "from": "Sound Atlas · Signature sounds"
+    },
+    {
+      "id": "snd-zu-alveolar-click",
+      "front": "Sound Atlas symbol <b>ǃ</b>: what sound is it, and which language uses it?",
+      "back": "Alveolar click (Zulu, spelled q)<br>qala ǃáːla (begin)",
+      "why": "Tongue tip on the ridge behind the teeth, then a sharp pop downward, like pulling a cork.",
+      "from": "Sound Atlas · Signature sounds"
+    },
+    {
+      "id": "snd-zu-lateral-click",
+      "front": "Sound Atlas symbol <b>ǁ</b>: what sound is it, and which language uses it?",
+      "back": "Lateral click (Zulu, spelled x)<br>xoxa ǁɔ́ǁa (chat)",
+      "why": "Release air off the side of the tongue. The sound used to urge on a horse.",
+      "from": "Sound Atlas · Signature sounds"
+    },
+    {
+      "id": "snd-zu-lateral-fricative",
+      "front": "Sound Atlas symbol <b>ɬ</b>: what sound is it, and which language uses it?",
+      "back": "Lateral fricative (Zulu, spelled hl)<br>hlala ɬaːla (sit, stay)",
+      "why": "Hold an l and blow. Welsh ll is the same sound.",
+      "from": "Sound Atlas · Signature sounds"
+    },
+    {
+      "id": "snd-cs-raised-trill",
+      "front": "Sound Atlas symbol <b>r̝</b>: what sound is it, and which language uses it?",
+      "back": "Raised trill (Czech, spelled ř)<br>rád raːt (glad) · řád r̝aːt (order)",
+      "why": "A trilled r and a zh at the same moment. Few languages have it, and Czech children often learn it last.",
+      "from": "Sound Atlas · Signature sounds"
+    },
+    {
+      "id": "snd-cs-syllabic-r",
+      "front": "Sound Atlas symbol <b>r̩</b>: what sound is it, and which language uses it?",
+      "back": "Syllabic r (Czech)<br>krk kr̩k (neck) · vlk vl̩k (wolf)",
+      "why": "r and l can carry a syllable with no vowel at all.",
+      "from": "Sound Atlas · Signature sounds"
+    },
+    {
+      "id": "snd-cs-vowel-length",
+      "front": "Sound Atlas symbol <b>aː</b>: what sound is it, and which language uses it?",
+      "back": "Vowel length (Czech)<br>dal dal (gave) · dál daːl (further)",
+      "why": "The acute accent (čárka) marks a long vowel, and length changes meaning.",
+      "from": "Sound Atlas · Signature sounds"
+    },
+    {
+      "id": "snd-fi-sound-length",
+      "front": "Sound Atlas symbol <b>uː</b>: what sound is it, and which language uses it?",
+      "back": "Sound length (Finnish)<br>tuli tuli (fire) · tuuli tuːli (wind) · tulli tulːi (customs)",
+      "why": "Vowels and consonants can be short or long, and length alone changes the word.",
+      "from": "Sound Atlas · Signature sounds"
+    },
+    {
+      "id": "snd-fi-a-vowel",
+      "front": "Sound Atlas symbol <b>æ</b>: what sound is it, and which language uses it?",
+      "back": "Ä vowel (Finnish)<br>päivä ˈpæi̯ʋæ (day)",
+      "why": "Close to the a in English cat. Finnish treats ä as its own letter.",
+      "from": "Sound Atlas · Signature sounds"
+    },
+    {
+      "id": "snd-fi-vowel-harmony",
+      "front": "Sound Atlas symbol <b>ä/a</b>: what sound is it, and which language uses it?",
+      "back": "Vowel harmony (Finnish)<br>talossa ˈtɑlosːɑ (in the house) · kylässä ˈkylæsːæ (in the village)",
+      "why": "Endings change their vowels to match the word: front vowels with front, back with back.",
+      "from": "Sound Atlas · Signature sounds"
+    },
+    {
+      "id": "feat-clicks",
+      "front": "Which of Sound Atlas’s seven languages uses clicks?",
+      "back": "Zulu",
+      "why": "Zulu’s signature sounds: ǀ ǃ ǁ clicks, ɬ.",
+      "from": "Sound Atlas · Language features"
+    },
+    {
+      "id": "feat-tone",
+      "front": "Which two of the Sound Atlas languages are tonal?",
+      "back": "Mandarin (4 + neutral tones) and Zulu",
+      "from": "Sound Atlas · Language features"
+    },
+    {
+      "id": "feat-sov",
+      "front": "Which Sound Atlas language puts the verb last (SOV)?",
+      "back": "Hindi",
+      "why": "Word order: Hindi SOV; most of the others are SVO.",
+      "from": "Sound Atlas · Language features"
+    },
+    {
+      "id": "feat-vso",
+      "front": "Which Sound Atlas language puts the verb first (VSO) in formal style?",
+      "back": "Arabic",
+      "why": "Arabic word order: VSO formal, SVO common.",
+      "from": "Sound Atlas · Language features"
+    },
+    {
+      "id": "feat-root",
+      "front": "Which Sound Atlas language builds words by root and pattern?",
+      "back": "Arabic",
+      "why": "Example: the root ʾ-k-l (eating) gives أَكَلَ akala, ate, and أُكْل ʾukl, food.",
+      "from": "Sound Atlas · Language features"
+    },
+    {
+      "id": "feat-agglut",
+      "front": "Which two Sound Atlas languages are agglutinative?",
+      "back": "Zulu and Finnish",
+      "from": "Sound Atlas · Language features"
+    },
+    {
+      "id": "feat-isolating",
+      "front": "Which Sound Atlas language is isolating?",
+      "back": "Mandarin",
+      "from": "Sound Atlas · Language features"
+    },
+    {
+      "id": "feat-fusional",
+      "front": "Which three Sound Atlas languages are fusional?",
+      "back": "Hindi, French and Czech",
+      "why": "Hindi: Fusional + postpositions. English is mostly analytic.",
+      "from": "Sound Atlas · Language features"
+    },
+    {
+      "id": "feat-cases-cs",
+      "front": "How many grammatical cases does Czech have?",
+      "back": "7",
+      "from": "Sound Atlas · Language features"
+    },
+    {
+      "id": "feat-cases-fi",
+      "front": "How many grammatical cases does Finnish have?",
+      "back": "About 15",
+      "from": "Sound Atlas · Language features"
+    },
+    {
+      "id": "feat-cases-hi",
+      "front": "How many grammatical cases does Hindi have?",
+      "back": "3 + postpositions",
+      "from": "Sound Atlas · Language features"
+    },
+    {
+      "id": "feat-cases-ar",
+      "front": "How many grammatical cases does Arabic have?",
+      "back": "3 (formal)",
+      "from": "Sound Atlas · Language features"
+    },
+    {
+      "id": "feat-cases-en",
+      "front": "Where do grammatical cases survive in English and French?",
+      "back": "Only in pronouns",
+      "from": "Sound Atlas · Language features"
+    },
+    {
+      "id": "feat-class-zu",
+      "front": "How many noun classes does Zulu have?",
+      "back": "About 15 classes",
+      "why": "Zulu sorts nouns into classes instead of using cases.",
+      "from": "Sound Atlas · Language features"
+    },
+    {
+      "id": "feat-gender-cs",
+      "front": "How many grammatical genders does Czech have?",
+      "back": "3 + animacy",
+      "from": "Sound Atlas · Language features"
+    },
+    {
+      "id": "feat-gender-fi",
+      "front": "Which Sound Atlas language has no grammatical gender, not even separate words for he and she?",
+      "back": "Finnish",
+      "from": "Sound Atlas · Language features"
+    },
+    {
+      "id": "feat-gender-2",
+      "front": "How many genders do Hindi, Arabic and French each have?",
+      "back": "Two",
+      "from": "Sound Atlas · Language features"
+    },
+    {
+      "id": "feat-script-zh",
+      "front": "What kind of script does Mandarin use?",
+      "back": "Logographic",
+      "pool": "sa-script",
+      "from": "Sound Atlas · Language features"
+    },
+    {
+      "id": "feat-script-hi",
+      "front": "What kind of script does Hindi use?",
+      "back": "Devanagari abugida",
+      "pool": "sa-script",
+      "from": "Sound Atlas · Language features"
+    },
+    {
+      "id": "feat-script-ar",
+      "front": "What kind of script does Arabic use?",
+      "back": "Abjad, right to left",
+      "pool": "sa-script",
+      "from": "Sound Atlas · Language features"
+    },
+    {
+      "id": "feat-script-cs",
+      "front": "What kind of script does Czech use?",
+      "back": "Latin + háček",
+      "pool": "sa-script",
+      "from": "Sound Atlas · Language features"
+    },
+    {
+      "id": "feat-script-fi",
+      "front": "What kind of script does Finnish use?",
+      "back": "Latin + ä ö",
+      "pool": "sa-script",
+      "from": "Sound Atlas · Language features"
+    },
+    {
+      "id": "fam-en",
+      "front": "Which language family does English belong to?",
+      "back": "Indo-European · Germanic",
+      "pool": "sa-family",
+      "from": "Sound Atlas · Language families"
+    },
+    {
+      "id": "fam-zh",
+      "front": "Which language family does Mandarin belong to?",
+      "back": "Sino-Tibetan · Sinitic",
+      "pool": "sa-family",
+      "from": "Sound Atlas · Language families"
+    },
+    {
+      "id": "fam-hi",
+      "front": "Which language family does Hindi belong to?",
+      "back": "Indo-European · Indo-Aryan",
+      "pool": "sa-family",
+      "from": "Sound Atlas · Language families"
+    },
+    {
+      "id": "fam-ar",
+      "front": "Which language family does Arabic belong to?",
+      "back": "Afroasiatic · Semitic",
+      "pool": "sa-family",
+      "from": "Sound Atlas · Language families"
+    },
+    {
+      "id": "fam-fr",
+      "front": "Which language family does French belong to?",
+      "back": "Indo-European · Romance",
+      "pool": "sa-family",
+      "from": "Sound Atlas · Language families"
+    },
+    {
+      "id": "fam-zu",
+      "front": "Which language family does Zulu belong to?",
+      "back": "Niger-Congo · Bantu",
+      "pool": "sa-family",
+      "from": "Sound Atlas · Language families"
+    },
+    {
+      "id": "fam-cs",
+      "front": "Which language family does Czech belong to?",
+      "back": "Indo-European · Slavic",
+      "pool": "sa-family",
+      "from": "Sound Atlas · Language families"
+    },
+    {
+      "id": "fam-fi",
+      "front": "Which language family does Finnish belong to?",
+      "back": "Uralic · Finnic",
+      "pool": "sa-family",
+      "from": "Sound Atlas · Language families"
+    },
+    {
+      "id": "fam-most",
+      "front": "Which language family has more individual languages than any other?",
+      "back": "Niger-Congo",
+      "why": "More individual languages than any other family, spread across most of sub-Saharan Africa. Examples: Swahili, Yoruba, Igbo, Zulu.",
+      "from": "Sound Atlas · Language families"
+    },
+    {
+      "id": "fam-widest",
+      "front": "Which language family stretches from Madagascar to Easter Island?",
+      "back": "Austronesian",
+      "why": "From Madagascar to Easter Island. The widest spread of any family before 1500. Examples: Malay, Tagalog, Malagasy, Hawaiian.",
+      "from": "Sound Atlas · Language families"
+    },
+    {
+      "id": "fam-tng",
+      "front": "Which language family has hundreds of languages on one island, many with only a few thousand speakers?",
+      "back": "Trans-New Guinea",
+      "why": "Examples: Enga, Melpa.",
+      "from": "Sound Atlas · Language families"
+    },
+    {
+      "id": "fam-first",
+      "front": "Which language family is first by number of speakers?",
+      "back": "Indo-European",
+      "why": "Examples: English, Hindi, Spanish, Russian, Persian. Sino-Tibetan is second.",
+      "from": "Sound Atlas · Language families"
+    },
+    {
+      "id": "fam-st",
+      "front": "Which language family is mostly tonal and isolating, and second by number of speakers?",
+      "back": "Sino-Tibetan",
+      "why": "Examples: Mandarin, Cantonese, Tibetan, Burmese.",
+      "from": "Sound Atlas · Language families"
+    },
+    {
+      "id": "fam-afro",
+      "front": "Which language family spans North Africa and the Middle East and is known for consonant roots?",
+      "back": "Afroasiatic",
+      "why": "Examples: Arabic, Hebrew, Amharic, Hausa.",
+      "from": "Sound Atlas · Language families"
+    },
+    {
+      "id": "fam-uralic",
+      "front": "Which small family inside Europe is unrelated to its neighbors?",
+      "back": "Uralic",
+      "why": "Examples: Finnish, Estonian, Hungarian, Sámi.",
+      "from": "Sound Atlas · Language families"
+    },
+    {
+      "id": "fam-japanese",
+      "front": "Which language family does Japanese belong to?",
+      "back": "Japonic",
+      "from": "Sound Atlas · Language families"
+    },
+    {
+      "id": "u1-order",
+      "front": "Which Sound Atlas languages show who did what to whom by word order alone?",
+      "back": "English, Mandarin and French",
+      "why": "Swap the nouns and the meaning flips: The fish ate the boy.",
+      "from": "Sound Atlas · Unit 1 · Who did what to whom"
+    },
+    {
+      "id": "u1-case",
+      "front": "Which Sound Atlas languages mark who did what to whom with case endings?",
+      "back": "Arabic, Czech and Finnish",
+      "why": "Czech: ryba (fish) becomes rybu as the object. Finnish: kala becomes kalan.",
+      "from": "Sound Atlas · Unit 1 · Who did what to whom"
+    },
+    {
+      "id": "u1-marker",
+      "front": "Which Sound Atlas language marks the doer with a small word that follows it?",
+      "back": "Hindi (ने ne)",
+      "why": "ने marks the doer of a completed action (ergative): लड़के ने मछली खाई, the boy ate the fish.",
+      "from": "Sound Atlas · Unit 1 · Who did what to whom"
+    },
+    {
+      "id": "u1-agree",
+      "front": "Which Sound Atlas language shows the subject by a verb prefix that agrees with its noun class?",
+      "back": "Zulu",
+      "why": "Umfana udle inhlanzi: um- puts boy in class 1, and the verb starts with u- to agree.",
+      "from": "Sound Atlas · Unit 1 · Who did what to whom"
+    },
+    {
+      "id": "u1-hindi-agree",
+      "front": "In a Hindi sentence with ने, what does the verb agree with?",
+      "back": "The object, not the doer",
+      "why": "In लड़के ने मछली खाई, the verb agrees with the feminine fish, not the boy.",
+      "from": "Sound Atlas · Unit 1 · Who did what to whom"
+    },
+    {
+      "id": "u1-finnish",
+      "front": "Finnish: what is the difference between Poika söi kalan and Poika söi kalaa?",
+      "back": "Kalan: he ate the whole fish. Kalaa: he was eating fish, or ate some.",
+      "why": "The object’s case says whether the action finished.",
+      "from": "Sound Atlas · Unit 1 · Who did what to whom"
+    },
+    {
+      "id": "u1-czech",
+      "front": "Czech: what is the difference between snědl and jedl?",
+      "back": "Snědl: ate it up. Jedl: was eating.",
+      "why": "Every Czech verb comes as a pair, so speakers choose a view of time each time they speak.",
+      "from": "Sound Atlas · Unit 1 · Who did what to whom"
+    },
+    {
+      "id": "u1-mandarin",
+      "front": "What does Mandarin 了 (le) mark?",
+      "back": "Completion, not past tense",
+      "why": "Mandarin has no tense; time comes from context or words like 昨天 (yesterday).",
+      "from": "Sound Atlas · Unit 1 · Who did what to whom"
+    },
+    {
+      "id": "u1-jakobson",
+      "front": "Roman Jakobson’s point about how languages differ?",
+      "back": "They differ in what they must express, not in what they can.",
+      "why": "Each grammar forces its speakers to notice different things.",
+      "from": "Sound Atlas · Unit 1 · Who did what to whom"
+    }
+  ]
+}

@@ -1,0 +1,925 @@
+{
+  "id": "arts-terms",
+  "tile": "arts",
+  "name": "Music terms and markings",
+  "blurb": "Score markings, playing techniques, forms and genres by period, and the listening anchors from the Theory Lab course.",
+  "sources": [
+    "Theory Lab"
+  ],
+  "cards": [
+    {
+      "id": "mark-grave-largo-lento",
+      "front": "Tempo marking: very slow, broad?",
+      "back": "Grave, Largo, Lento",
+      "pool": "term",
+      "from": "Theory Lab · Reference: score markings"
+    },
+    {
+      "id": "mark-adagio",
+      "front": "Tempo marking: slow?",
+      "back": "Adagio",
+      "pool": "term",
+      "from": "Theory Lab · Reference: score markings"
+    },
+    {
+      "id": "mark-andante",
+      "front": "Tempo marking: walking pace?",
+      "back": "Andante",
+      "pool": "term",
+      "from": "Theory Lab · Reference: score markings"
+    },
+    {
+      "id": "mark-moderato",
+      "front": "Tempo marking: moderate?",
+      "back": "Moderato",
+      "pool": "term",
+      "from": "Theory Lab · Reference: score markings"
+    },
+    {
+      "id": "mark-allegretto",
+      "front": "Tempo marking: moderately fast?",
+      "back": "Allegretto",
+      "pool": "term",
+      "from": "Theory Lab · Reference: score markings"
+    },
+    {
+      "id": "mark-allegro-vivace-presto-prestissimo",
+      "front": "Tempo marking: fast to as fast as possible (four markings)?",
+      "back": "Allegro, Vivace, Presto, Prestissimo",
+      "pool": "term",
+      "from": "Theory Lab · Reference: score markings"
+    },
+    {
+      "id": "mark-accelerando",
+      "front": "Tempo change marking: speed up?",
+      "back": "Accelerando",
+      "pool": "term",
+      "from": "Theory Lab · Reference: score markings"
+    },
+    {
+      "id": "mark-ritardando",
+      "front": "Tempo change marking: slow down?",
+      "back": "Ritardando",
+      "pool": "term",
+      "from": "Theory Lab · Reference: score markings"
+    },
+    {
+      "id": "mark-rallentando",
+      "front": "Tempo change marking: slow down gradually?",
+      "back": "Rallentando",
+      "pool": "term",
+      "from": "Theory Lab · Reference: score markings"
+    },
+    {
+      "id": "mark-a-tempo",
+      "front": "Tempo change marking: back to tempo?",
+      "back": "A tempo",
+      "pool": "term",
+      "from": "Theory Lab · Reference: score markings"
+    },
+    {
+      "id": "mark-tempo-primo",
+      "front": "Tempo change marking: original tempo?",
+      "back": "Tempo primo",
+      "pool": "term",
+      "from": "Theory Lab · Reference: score markings"
+    },
+    {
+      "id": "mark-rubato",
+      "front": "Tempo change marking: flexible time?",
+      "back": "Rubato",
+      "pool": "term",
+      "from": "Theory Lab · Reference: score markings"
+    },
+    {
+      "id": "mark-fermata",
+      "front": "Tempo change marking: hold?",
+      "back": "Fermata",
+      "pool": "term",
+      "from": "Theory Lab · Reference: score markings"
+    },
+    {
+      "id": "mark-ppp",
+      "front": "Dynamics marking: very very soft?",
+      "back": "ppp",
+      "pool": "term",
+      "from": "Theory Lab · Reference: score markings"
+    },
+    {
+      "id": "mark-fff",
+      "front": "Dynamics marking: very very loud?",
+      "back": "fff",
+      "pool": "term",
+      "from": "Theory Lab · Reference: score markings"
+    },
+    {
+      "id": "mark-crescendo",
+      "front": "Dynamics marking: get louder?",
+      "back": "Crescendo",
+      "pool": "term",
+      "from": "Theory Lab · Reference: score markings"
+    },
+    {
+      "id": "mark-decrescendo-diminuendo",
+      "front": "Dynamics marking: get softer?",
+      "back": "Decrescendo / diminuendo",
+      "pool": "term",
+      "from": "Theory Lab · Reference: score markings"
+    },
+    {
+      "id": "mark-sforzando-sfz",
+      "front": "Dynamics marking: sudden accent?",
+      "back": "Sforzando (sfz)",
+      "pool": "term",
+      "from": "Theory Lab · Reference: score markings"
+    },
+    {
+      "id": "mark-fortepiano-fp",
+      "front": "Dynamics marking: loud then soft?",
+      "back": "Fortepiano (fp)",
+      "pool": "term",
+      "from": "Theory Lab · Reference: score markings"
+    },
+    {
+      "id": "mark-subito",
+      "front": "Dynamics marking: suddenly?",
+      "back": "Subito",
+      "pool": "term",
+      "from": "Theory Lab · Reference: score markings"
+    },
+    {
+      "id": "mark-staccato",
+      "front": "Articulation marking: short?",
+      "back": "Staccato",
+      "pool": "term",
+      "from": "Theory Lab · Reference: score markings"
+    },
+    {
+      "id": "mark-staccatissimo",
+      "front": "Articulation marking: very short?",
+      "back": "Staccatissimo",
+      "pool": "term",
+      "from": "Theory Lab · Reference: score markings"
+    },
+    {
+      "id": "mark-tenuto",
+      "front": "Articulation marking: held full value?",
+      "back": "Tenuto",
+      "pool": "term",
+      "from": "Theory Lab · Reference: score markings"
+    },
+    {
+      "id": "mark-legato",
+      "front": "Articulation marking: smooth?",
+      "back": "Legato",
+      "pool": "term",
+      "from": "Theory Lab · Reference: score markings"
+    },
+    {
+      "id": "mark-slur",
+      "front": "Articulation marking: connected notes?",
+      "back": "Slur",
+      "pool": "term",
+      "from": "Theory Lab · Reference: score markings"
+    },
+    {
+      "id": "mark-accent",
+      "front": "Articulation marking: stressed?",
+      "back": "Accent",
+      "pool": "term",
+      "from": "Theory Lab · Reference: score markings"
+    },
+    {
+      "id": "mark-marcato",
+      "front": "Articulation marking: strongly stressed?",
+      "back": "Marcato",
+      "pool": "term",
+      "from": "Theory Lab · Reference: score markings"
+    },
+    {
+      "id": "mark-dolce",
+      "front": "Expression marking: sweetly?",
+      "back": "Dolce",
+      "pool": "term",
+      "from": "Theory Lab · Reference: score markings"
+    },
+    {
+      "id": "mark-cantabile",
+      "front": "Expression marking: singing?",
+      "back": "Cantabile",
+      "pool": "term",
+      "from": "Theory Lab · Reference: score markings"
+    },
+    {
+      "id": "mark-espressivo",
+      "front": "Expression marking: expressively?",
+      "back": "Espressivo",
+      "pool": "term",
+      "from": "Theory Lab · Reference: score markings"
+    },
+    {
+      "id": "mark-agitato",
+      "front": "Expression marking: agitated?",
+      "back": "Agitato",
+      "pool": "term",
+      "from": "Theory Lab · Reference: score markings"
+    },
+    {
+      "id": "mark-maestoso",
+      "front": "Expression marking: majestic?",
+      "back": "Maestoso",
+      "pool": "term",
+      "from": "Theory Lab · Reference: score markings"
+    },
+    {
+      "id": "mark-con-brio",
+      "front": "Expression marking: with vigour?",
+      "back": "Con brio",
+      "pool": "term",
+      "from": "Theory Lab · Reference: score markings"
+    },
+    {
+      "id": "mark-sostenuto",
+      "front": "Expression marking: sustained?",
+      "back": "Sostenuto",
+      "pool": "term",
+      "from": "Theory Lab · Reference: score markings"
+    },
+    {
+      "id": "mark-sehr-langsam",
+      "front": "Expression (German) marking: very slow?",
+      "back": "Sehr langsam",
+      "pool": "term",
+      "from": "Theory Lab · Reference: score markings"
+    },
+    {
+      "id": "mark-ma-ig",
+      "front": "Expression (German) marking: moderate?",
+      "back": "Mäßig",
+      "pool": "term",
+      "from": "Theory Lab · Reference: score markings"
+    },
+    {
+      "id": "mark-cede",
+      "front": "Expression (French) marking: slowing?",
+      "back": "Cédé",
+      "pool": "term",
+      "from": "Theory Lab · Reference: score markings"
+    },
+    {
+      "id": "mark-en-dehors",
+      "front": "Expression (French) marking: brought out?",
+      "back": "En dehors",
+      "pool": "term",
+      "from": "Theory Lab · Reference: score markings"
+    },
+    {
+      "id": "mark-trill",
+      "front": "Ornament marking: rapid alternation?",
+      "back": "Trill",
+      "pool": "term",
+      "from": "Theory Lab · Reference: score markings"
+    },
+    {
+      "id": "mark-mordent",
+      "front": "Ornament marking: quick neighbour flick?",
+      "back": "Mordent",
+      "pool": "term",
+      "from": "Theory Lab · Reference: score markings"
+    },
+    {
+      "id": "mark-turn",
+      "front": "Ornament marking: four-note turn around the note?",
+      "back": "Turn",
+      "pool": "term",
+      "from": "Theory Lab · Reference: score markings"
+    },
+    {
+      "id": "mark-appoggiatura",
+      "front": "Ornament marking: leaning note on the beat?",
+      "back": "Appoggiatura",
+      "pool": "term",
+      "from": "Theory Lab · Reference: score markings"
+    },
+    {
+      "id": "mark-acciaccatura",
+      "front": "Ornament marking: crushed grace note?",
+      "back": "Acciaccatura",
+      "pool": "term",
+      "from": "Theory Lab · Reference: score markings"
+    },
+    {
+      "id": "mark-1st-and-2nd-endings",
+      "front": "Navigation marking: alternate endings?",
+      "back": "1st and 2nd endings",
+      "pool": "term",
+      "from": "Theory Lab · Reference: score markings"
+    },
+    {
+      "id": "mark-repeat-signs",
+      "front": "Navigation marking: play again?",
+      "back": "Repeat signs",
+      "pool": "term",
+      "from": "Theory Lab · Reference: score markings"
+    },
+    {
+      "id": "mark-d-c-da-capo",
+      "front": "Navigation marking: from the start?",
+      "back": "D.C. (da capo)",
+      "pool": "term",
+      "from": "Theory Lab · Reference: score markings"
+    },
+    {
+      "id": "mark-d-s-dal-segno",
+      "front": "Navigation marking: from the sign?",
+      "back": "D.S. (dal segno)",
+      "pool": "term",
+      "from": "Theory Lab · Reference: score markings"
+    },
+    {
+      "id": "mark-al-fine",
+      "front": "Navigation marking: to the end?",
+      "back": "al Fine",
+      "pool": "term",
+      "from": "Theory Lab · Reference: score markings"
+    },
+    {
+      "id": "mark-al-coda",
+      "front": "Navigation marking: to the coda?",
+      "back": "al Coda",
+      "pool": "term",
+      "from": "Theory Lab · Reference: score markings"
+    },
+    {
+      "id": "mark-ped",
+      "front": "Pedal marking: sustain pedal?",
+      "back": "Ped.",
+      "pool": "term",
+      "from": "Theory Lab · Reference: score markings"
+    },
+    {
+      "id": "mark-una-corda",
+      "front": "Pedal marking: soft pedal on?",
+      "back": "Una corda",
+      "pool": "term",
+      "from": "Theory Lab · Reference: score markings"
+    },
+    {
+      "id": "mark-tre-corde",
+      "front": "Pedal marking: soft pedal off?",
+      "back": "Tre corde",
+      "pool": "term",
+      "from": "Theory Lab · Reference: score markings"
+    },
+    {
+      "id": "tech-arco",
+      "front": "Strings technique: with the bow?",
+      "back": "Arco",
+      "pool": "term",
+      "from": "Theory Lab · Unit 7 Playing techniques"
+    },
+    {
+      "id": "tech-pizzicato",
+      "front": "Strings technique: plucked?",
+      "back": "Pizzicato",
+      "pool": "term",
+      "from": "Theory Lab · Unit 7 Playing techniques"
+    },
+    {
+      "id": "tech-col-legno",
+      "front": "Strings technique: strike or draw with the wood of the bow?",
+      "back": "Col legno",
+      "pool": "term",
+      "from": "Theory Lab · Unit 7 Playing techniques"
+    },
+    {
+      "id": "tech-sul-ponticello",
+      "front": "Strings technique: bow near the bridge, for a glassy sound?",
+      "back": "Sul ponticello",
+      "pool": "term",
+      "from": "Theory Lab · Unit 7 Playing techniques"
+    },
+    {
+      "id": "tech-sul-tasto",
+      "front": "Strings technique: bow over the fingerboard, for a soft sound?",
+      "back": "Sul tasto",
+      "pool": "term",
+      "from": "Theory Lab · Unit 7 Playing techniques"
+    },
+    {
+      "id": "tech-tremolo",
+      "front": "Strings technique: rapid repeated bow strokes?",
+      "back": "Tremolo",
+      "pool": "term",
+      "from": "Theory Lab · Unit 7 Playing techniques"
+    },
+    {
+      "id": "tech-harmonics",
+      "front": "Strings technique: light finger touch for a flute-like overtone?",
+      "back": "Harmonics",
+      "pool": "term",
+      "from": "Theory Lab · Unit 7 Playing techniques"
+    },
+    {
+      "id": "tech-con-sordino",
+      "front": "Strings technique: with a mute?",
+      "back": "Con sordino",
+      "pool": "term",
+      "from": "Theory Lab · Unit 7 Playing techniques"
+    },
+    {
+      "id": "tech-divisi",
+      "front": "Strings technique: a section splits into separate parts?",
+      "back": "Divisi",
+      "pool": "term",
+      "from": "Theory Lab · Unit 7 Playing techniques"
+    },
+    {
+      "id": "tech-double-stop",
+      "front": "Strings technique: two strings at once?",
+      "back": "Double stop",
+      "pool": "term",
+      "from": "Theory Lab · Unit 7 Playing techniques"
+    },
+    {
+      "id": "tech-detache",
+      "front": "Strings technique: separate bow strokes?",
+      "back": "Détaché",
+      "pool": "term",
+      "from": "Theory Lab · Unit 7 Playing techniques"
+    },
+    {
+      "id": "tech-martele",
+      "front": "Strings technique: hammered bow strokes?",
+      "back": "Martelé",
+      "pool": "term",
+      "from": "Theory Lab · Unit 7 Playing techniques"
+    },
+    {
+      "id": "tech-spiccato",
+      "front": "Strings technique: bounced bow strokes?",
+      "back": "Spiccato",
+      "pool": "term",
+      "from": "Theory Lab · Unit 7 Playing techniques"
+    },
+    {
+      "id": "tech-single-double-and-triple-tonguing",
+      "front": "Woodwinds technique: articulation patterns for speed?",
+      "back": "Single, double and triple tonguing",
+      "pool": "term",
+      "from": "Theory Lab · Unit 7 Playing techniques"
+    },
+    {
+      "id": "tech-flutter-tonguing",
+      "front": "Woodwinds technique: a rolled R into the instrument?",
+      "back": "Flutter-tonguing",
+      "pool": "term",
+      "from": "Theory Lab · Unit 7 Playing techniques"
+    },
+    {
+      "id": "tech-multiphonics",
+      "front": "Woodwinds technique: several pitches from one fingering?",
+      "back": "Multiphonics",
+      "pool": "term",
+      "from": "Theory Lab · Unit 7 Playing techniques"
+    },
+    {
+      "id": "tech-stopped-horn",
+      "front": "Brass technique: hand in the bell (horn)?",
+      "back": "Stopped horn",
+      "pool": "term",
+      "from": "Theory Lab · Unit 7 Playing techniques"
+    },
+    {
+      "id": "tech-cuivre",
+      "front": "Brass technique: forced brassy tone?",
+      "back": "Cuivré",
+      "pool": "term",
+      "from": "Theory Lab · Unit 7 Playing techniques"
+    },
+    {
+      "id": "tech-mutes",
+      "front": "Brass technique: straight, cup and harmon devices that change colour and volume?",
+      "back": "Mutes",
+      "pool": "term",
+      "from": "Theory Lab · Unit 7 Playing techniques"
+    },
+    {
+      "id": "tech-glissando",
+      "front": "Brass or harp technique: a slide or sweep between pitches?",
+      "back": "Glissando",
+      "pool": "term",
+      "from": "Theory Lab · Unit 7 Playing techniques"
+    },
+    {
+      "id": "tech-roll",
+      "front": "Percussion technique: rapid strokes for a sustained sound?",
+      "back": "Roll",
+      "pool": "term",
+      "from": "Theory Lab · Unit 7 Playing techniques"
+    },
+    {
+      "id": "tech-pres-de-la-table",
+      "front": "Harp technique: plucked near the soundboard?",
+      "back": "Près de la table",
+      "pool": "term",
+      "from": "Theory Lab · Unit 7 Playing techniques"
+    },
+    {
+      "id": "textures",
+      "front": "Name the four musical textures in Unit 7.",
+      "back": "Monophony, homophony, polyphony, heterophony",
+      "from": "Theory Lab · Unit 7"
+    },
+    {
+      "id": "period-forms-medieval",
+      "front": "Which period's typical forms are strophic chant, organum, isorhythm?",
+      "back": "Medieval",
+      "why": "Rough dates c. 500–1400.",
+      "pool": "period",
+      "from": "Theory Lab · Unit 6 Forms and genres by period"
+    },
+    {
+      "id": "period-genres-medieval",
+      "front": "Which period's typical genres are plainchant, motet, Mass Ordinary?",
+      "back": "Medieval",
+      "why": "Rough dates c. 500–1400.",
+      "pool": "period",
+      "from": "Theory Lab · Unit 6 Forms and genres by period"
+    },
+    {
+      "id": "period-dates-medieval",
+      "front": "Rough dates of the Medieval period in music?",
+      "back": "c. 500–1400",
+      "from": "Theory Lab · Unit 6 Forms and genres by period"
+    },
+    {
+      "id": "period-forms-renaissance",
+      "front": "Which period's typical forms are imitative polyphony, cantus firmus?",
+      "back": "Renaissance",
+      "why": "Rough dates c. 1400–1600.",
+      "pool": "period",
+      "from": "Theory Lab · Unit 6 Forms and genres by period"
+    },
+    {
+      "id": "period-genres-renaissance",
+      "front": "Which period's typical genres are Mass, motet, madrigal, chanson?",
+      "back": "Renaissance",
+      "why": "Rough dates c. 1400–1600.",
+      "pool": "period",
+      "from": "Theory Lab · Unit 6 Forms and genres by period"
+    },
+    {
+      "id": "period-dates-renaissance",
+      "front": "Rough dates of the Renaissance period in music?",
+      "back": "c. 1400–1600",
+      "from": "Theory Lab · Unit 6 Forms and genres by period"
+    },
+    {
+      "id": "period-forms-baroque",
+      "front": "Which period's typical forms are binary, ritornello, fugue, da capo aria?",
+      "back": "Baroque",
+      "why": "Rough dates c. 1600–1750.",
+      "pool": "period",
+      "from": "Theory Lab · Unit 6 Forms and genres by period"
+    },
+    {
+      "id": "period-genres-baroque",
+      "front": "Which period's typical genres are suite, concerto grosso, solo concerto, opera, oratorio, cantata?",
+      "back": "Baroque",
+      "why": "Rough dates c. 1600–1750.",
+      "pool": "period",
+      "from": "Theory Lab · Unit 6 Forms and genres by period"
+    },
+    {
+      "id": "period-dates-baroque",
+      "front": "Rough dates of the Baroque period in music?",
+      "back": "c. 1600–1750",
+      "from": "Theory Lab · Unit 6 Forms and genres by period"
+    },
+    {
+      "id": "period-forms-classical",
+      "front": "Which period's typical forms are sonata form, rondo, minuet and trio, variations?",
+      "back": "Classical",
+      "why": "Rough dates c. 1750–1820.",
+      "pool": "period",
+      "from": "Theory Lab · Unit 6 Forms and genres by period"
+    },
+    {
+      "id": "period-genres-classical",
+      "front": "Which period's typical genres are symphony, string quartet, piano sonata, solo concerto, opera buffa?",
+      "back": "Classical",
+      "why": "Rough dates c. 1750–1820.",
+      "pool": "period",
+      "from": "Theory Lab · Unit 6 Forms and genres by period"
+    },
+    {
+      "id": "period-dates-classical",
+      "front": "Rough dates of the Classical period in music?",
+      "back": "c. 1750–1820",
+      "from": "Theory Lab · Unit 6 Forms and genres by period"
+    },
+    {
+      "id": "period-forms-romantic",
+      "front": "Which period's typical forms are expanded sonata form, cyclic form, through-composed song?",
+      "back": "Romantic",
+      "why": "Rough dates c. 1820–1900.",
+      "pool": "period",
+      "from": "Theory Lab · Unit 6 Forms and genres by period"
+    },
+    {
+      "id": "period-genres-romantic",
+      "front": "Which period's typical genres are Lied, character piece, tone poem, music drama, programme symphony?",
+      "back": "Romantic",
+      "why": "Rough dates c. 1820–1900.",
+      "pool": "period",
+      "from": "Theory Lab · Unit 6 Forms and genres by period"
+    },
+    {
+      "id": "period-dates-romantic",
+      "front": "Rough dates of the Romantic period in music?",
+      "back": "c. 1820–1900",
+      "from": "Theory Lab · Unit 6 Forms and genres by period"
+    },
+    {
+      "id": "period-forms-20th-century-to-now",
+      "front": "Which period's typical forms are serial, minimalist process, moment form, open form?",
+      "back": "20th century to now",
+      "why": "Rough dates c. 1900–.",
+      "pool": "period",
+      "from": "Theory Lab · Unit 6 Forms and genres by period"
+    },
+    {
+      "id": "period-genres-20th-century-to-now",
+      "front": "Which period's typical genres are ballet score, film score, chamber symphony, electronic works?",
+      "back": "20th century to now",
+      "why": "Rough dates c. 1900–.",
+      "pool": "period",
+      "from": "Theory Lab · Unit 6 Forms and genres by period"
+    },
+    {
+      "id": "period-dates-20th-century-to-now",
+      "front": "Rough dates of the 20th century to now period in music?",
+      "back": "c. 1900–",
+      "from": "Theory Lab · Unit 6 Forms and genres by period"
+    },
+    {
+      "id": "fugue-process",
+      "front": "In Theory Lab, is fugue a form?",
+      "back": "No: a process, not a form.",
+      "from": "Theory Lab · Unit 6"
+    },
+    {
+      "id": "sonata-form-parts",
+      "front": "Name the sections of sonata form.",
+      "back": "Exposition, development, recapitulation, coda",
+      "from": "Theory Lab · Unit 6"
+    },
+    {
+      "id": "fugue-parts",
+      "front": "Name the parts of a fugue in Unit 5.",
+      "back": "Subject, answer, countersubject, episode, stretto",
+      "from": "Theory Lab · Unit 5"
+    },
+    {
+      "id": "species-fux",
+      "front": "Species counterpoint, first to fifth species, follows which teacher?",
+      "back": "Fux",
+      "from": "Theory Lab · Unit 5"
+    },
+    {
+      "id": "a440",
+      "front": "Standard tuning pitch for A?",
+      "back": "A = 440 Hz",
+      "from": "Theory Lab · Unit 1"
+    },
+    {
+      "id": "octave-ratio",
+      "front": "Frequency ratio of an octave?",
+      "back": "2:1",
+      "from": "Theory Lab · Unit 1"
+    },
+    {
+      "id": "middle-c",
+      "front": "Octave name of middle C?",
+      "back": "C4",
+      "from": "Theory Lab · Unit 1"
+    },
+    {
+      "id": "four-clefs",
+      "front": "Name the four clefs in Unit 1.",
+      "back": "Treble, bass, alto, tenor",
+      "from": "Theory Lab · Unit 1"
+    },
+    {
+      "id": "major-scale",
+      "front": "Step pattern of the major scale?",
+      "back": "W W H W W W H",
+      "from": "Theory Lab · Unit 2"
+    },
+    {
+      "id": "interval-qualities",
+      "front": "The five interval qualities?",
+      "back": "Perfect, major, minor, augmented, diminished",
+      "from": "Theory Lab · Unit 2"
+    },
+    {
+      "id": "minor-three",
+      "front": "The three forms of the minor scale?",
+      "back": "Natural, harmonic, melodic",
+      "from": "Theory Lab · Unit 2"
+    },
+    {
+      "id": "intervals-count",
+      "front": "How many intervals within an octave does the Unit 2 interval table hold?",
+      "back": "13",
+      "from": "Theory Lab · Unit 2"
+    },
+    {
+      "id": "triad-types",
+      "front": "The four triad types?",
+      "back": "Major, minor, diminished, augmented",
+      "from": "Theory Lab · Unit 4"
+    },
+    {
+      "id": "functions",
+      "front": "The three harmonic functions?",
+      "back": "Tonic, predominant, dominant",
+      "from": "Theory Lab · Unit 4"
+    },
+    {
+      "id": "cadences",
+      "front": "The four cadences in Unit 4?",
+      "back": "Authentic, half, plagal, deceptive",
+      "from": "Theory Lab · Unit 4"
+    },
+    {
+      "id": "non-chord",
+      "front": "Four non-chord tones named in Unit 4?",
+      "back": "Passing, neighbour, suspension, appoggiatura",
+      "from": "Theory Lab · Unit 4"
+    },
+    {
+      "id": "chromatic-harmony",
+      "front": "Three kinds of chromatic harmony in Unit 4?",
+      "back": "Modal mixture, Neapolitan, augmented sixths",
+      "from": "Theory Lab · Unit 4"
+    },
+    {
+      "id": "jazz-harmony",
+      "front": "Three jazz-harmony tools in Unit 4?",
+      "back": "ii–V–I, extensions, tritone substitution",
+      "from": "Theory Lab · Unit 4"
+    },
+    {
+      "id": "adi-tala",
+      "front": "What is Adi tala?",
+      "back": "The Carnatic counting cycle, kept with hand claps and waves.",
+      "from": "Theory Lab · Unit 3"
+    },
+    {
+      "id": "ewe-bell",
+      "front": "Which West African timeline does Unit 3 use for cross-rhythm?",
+      "back": "The 12/8 bell pattern (Ewe Agbekor drumming, Ghana).",
+      "from": "Theory Lab · Unit 3"
+    },
+    {
+      "id": "counting",
+      "front": "Two systems for counting subdivisions in Unit 3?",
+      "back": "1-e-&-a and Takadimi syllables",
+      "from": "Theory Lab · Unit 3"
+    },
+    {
+      "id": "listen-dorian-mode",
+      "front": "What does Theory Lab ask you to listen for in Miles Davis, “So What”?",
+      "back": "Dorian mode",
+      "from": "Theory Lab · Listen for it"
+    },
+    {
+      "id": "listen-whole-tone-scale",
+      "front": "What does Theory Lab ask you to listen for in Debussy, <i>Voiles</i> (Préludes, Book 1)?",
+      "back": "Whole-tone scale",
+      "from": "Theory Lab · Listen for it"
+    },
+    {
+      "id": "listen-pentatonic-melody",
+      "front": "What does Theory Lab ask you to listen for in Dvořák, Symphony No. 9, Largo?",
+      "back": "Pentatonic melody",
+      "from": "Theory Lab · Listen for it"
+    },
+    {
+      "id": "listen-octatonic-colour",
+      "front": "What does Theory Lab ask you to listen for in Stravinsky, <i>Petrushka</i>, second tableau?",
+      "back": "Octatonic colour",
+      "from": "Theory Lab · Listen for it"
+    },
+    {
+      "id": "listen-5-4-meter",
+      "front": "What does Theory Lab ask you to listen for in Dave Brubeck Quartet, “Take Five”?",
+      "back": "5/4 meter",
+      "from": "Theory Lab · Listen for it"
+    },
+    {
+      "id": "listen-2-2-2-3-additive-meter",
+      "front": "What does Theory Lab ask you to listen for in Dave Brubeck Quartet, “Blue Rondo à la Turk”?",
+      "back": "2+2+2+3 additive meter",
+      "from": "Theory Lab · Listen for it"
+    },
+    {
+      "id": "listen-hemiola",
+      "front": "What does Theory Lab ask you to listen for in Brahms, Symphony No. 3, opening?",
+      "back": "Hemiola",
+      "from": "Theory Lab · Listen for it"
+    },
+    {
+      "id": "listen-a-rhythm-as-the-theme",
+      "front": "What does Theory Lab ask you to listen for in Beethoven, Symphony No. 7, II?",
+      "back": "A rhythm as the theme",
+      "from": "Theory Lab · Listen for it"
+    },
+    {
+      "id": "listen-shifting-meters",
+      "front": "What does Theory Lab ask you to listen for in Stravinsky, <i>The Rite of Spring</i>, “Sacrificial Dance”?",
+      "back": "Shifting meters",
+      "from": "Theory Lab · Listen for it"
+    },
+    {
+      "id": "listen-one-pattern-against-itself",
+      "front": "What does Theory Lab ask you to listen for in Steve Reich, <i>Clapping Music</i>?",
+      "back": "One pattern against itself",
+      "from": "Theory Lab · Listen for it"
+    },
+    {
+      "id": "listen-one-progression-repeated",
+      "front": "What does Theory Lab ask you to listen for in Pachelbel, Canon in D?",
+      "back": "One progression, repeated",
+      "from": "Theory Lab · Listen for it"
+    },
+    {
+      "id": "listen-the-tristan-chord-and-delayed-resolution",
+      "front": "What does Theory Lab ask you to listen for in Wagner, <i>Tristan und Isolde</i>, Prelude?",
+      "back": "The Tristan chord and delayed resolution",
+      "from": "Theory Lab · Listen for it"
+    },
+    {
+      "id": "listen-rapid-key-changes",
+      "front": "What does Theory Lab ask you to listen for in John Coltrane, “Giant Steps”?",
+      "back": "Rapid key changes",
+      "from": "Theory Lab · Listen for it"
+    },
+    {
+      "id": "listen-five-themes-combined-at-once",
+      "front": "What does Theory Lab ask you to listen for in Mozart, Symphony No. 41 “Jupiter”, finale?",
+      "back": "Five themes combined at once",
+      "from": "Theory Lab · Listen for it"
+    },
+    {
+      "id": "listen-smooth-renaissance-voice-leading",
+      "front": "What does Theory Lab ask you to listen for in Palestrina, <i>Missa Papae Marcelli</i>?",
+      "back": "Smooth Renaissance voice leading",
+      "from": "Theory Lab · Listen for it"
+    },
+    {
+      "id": "listen-theme-and-variations",
+      "front": "What does Theory Lab ask you to listen for in Mozart, Piano Sonata K. 331, I?",
+      "back": "Theme and variations",
+      "from": "Theory Lab · Listen for it"
+    },
+    {
+      "id": "listen-rondo",
+      "front": "What does Theory Lab ask you to listen for in Beethoven, “Pathétique” Sonata, III?",
+      "back": "Rondo",
+      "from": "Theory Lab · Listen for it"
+    },
+    {
+      "id": "listen-sonata-form",
+      "front": "What does Theory Lab ask you to listen for in Haydn, Symphony No. 104 “London”, I?",
+      "back": "Sonata form",
+      "from": "Theory Lab · Listen for it"
+    },
+    {
+      "id": "listen-tone-poem",
+      "front": "What does Theory Lab ask you to listen for in Liszt, <i>Les préludes</i>?",
+      "back": "Tone poem",
+      "from": "Theory Lab · Listen for it"
+    },
+    {
+      "id": "listen-string-harmonics-over-an-a",
+      "front": "What does Theory Lab ask you to listen for in Mahler, Symphony No. 1, opening?",
+      "back": "String harmonics over an A",
+      "from": "Theory Lab · Listen for it"
+    },
+    {
+      "id": "listen-col-legno-bells-and-e-clarinet",
+      "front": "What does Theory Lab ask you to listen for in Berlioz, <i>Symphonie fantastique</i>, V?",
+      "back": "Col legno, bells and E♭ clarinet",
+      "from": "Theory Lab · Listen for it"
+    },
+    {
+      "id": "listen-one-melody-passed-through-many-timbres",
+      "front": "What does Theory Lab ask you to listen for in Ravel, <i>Boléro</i>?",
+      "back": "One melody passed through many timbres",
+      "from": "Theory Lab · Listen for it"
+    }
+  ]
+}

@@ -1,0 +1,951 @@
+{
+  "id": "arts-looking",
+  "tile": "arts",
+  "name": "Ways of looking and techniques",
+  "blurb": "Art Room's lenses, painting techniques, other media, pigments and color contrasts: term and meaning.",
+  "sources": [
+    "Art Room"
+  ],
+  "cards": [
+    {
+      "id": "lens-line",
+      "front": "Which of the nine looking lenses does Katsushika Hokusai's <i>Under the Wave off Kanagawa</i> anchor?",
+      "back": "Line",
+      "why": "The wave's claws repeat the small wave in front and Mount Fuji's outline. Contour lines carry all the movement; there is almost no shading.",
+      "pool": "lens",
+      "from": "Art Room · F1 Ways of Looking"
+    },
+    {
+      "id": "lens-shape",
+      "front": "Which of the nine looking lenses does Paul Gauguin's <i>Vision after the Sermon</i> anchor?",
+      "back": "Shape",
+      "why": "A flat red field with no horizon. The tree trunk cuts the picture in two, and the bonnets read as white shapes before they read as hats.",
+      "pool": "lens",
+      "from": "Art Room · F1 Ways of Looking"
+    },
+    {
+      "id": "lens-value",
+      "front": "Which of the nine looking lenses does Rembrandt van Rijn's <i>Self-Portrait</i> anchor?",
+      "back": "Value",
+      "why": "The face is the only bright island; everything else sinks into brown dark.",
+      "pool": "lens",
+      "from": "Art Room · F1 Ways of Looking"
+    },
+    {
+      "id": "lens-color",
+      "front": "Which of the nine looking lenses does Claude Monet's <i>Rouen Cathedral</i> anchor?",
+      "back": "Color",
+      "why": "The same stone wall in two lights. Cool shadow against warm light, and the stone is never one color.",
+      "pool": "lens",
+      "from": "Art Room · F1 Ways of Looking"
+    },
+    {
+      "id": "lens-space",
+      "front": "Which of the nine looking lenses does Johannes Vermeer's <i>The Art of Painting</i> anchor?",
+      "back": "Space",
+      "why": "Floor tiles converge on one vanishing point, the curtain in front pushes the room back, and light fades with distance. Small pinholes found at the vanishing points of many Vermeers suggest he used a pin and a chalked string.",
+      "pool": "lens",
+      "from": "Art Room · F1 Ways of Looking"
+    },
+    {
+      "id": "lens-texture",
+      "front": "Which of the nine looking lenses does Vincent van Gogh's <i>Wheat Field with Cypresses</i> anchor?",
+      "back": "Texture",
+      "why": "Thick paint (impasto) in short, curling strokes. Each stroke runs in the direction of the form it describes.",
+      "pool": "lens",
+      "from": "Art Room · F1 Ways of Looking"
+    },
+    {
+      "id": "lens-composition",
+      "front": "Which of the nine looking lenses does Wassily Kandinsky's <i>Composition VIII</i> anchor?",
+      "back": "Composition",
+      "why": "No subject at all, so structure is all that is left: circles, triangles and lines placed like instruments in a score.",
+      "pool": "lens",
+      "from": "Art Room · F1 Ways of Looking"
+    },
+    {
+      "id": "lens-pattern",
+      "front": "Which of the nine looking lenses does Gustav Klimt's <i>The Kiss</i> anchor?",
+      "back": "Pattern",
+      "why": "Two patterns tell two people apart: his robe is black and white rectangles, hers is circles and flowers. Only faces and hands are left unpatterned.",
+      "pool": "lens",
+      "from": "Art Room · F1 Ways of Looking"
+    },
+    {
+      "id": "lens-balance-and-weight",
+      "front": "Which of the nine looking lenses does Paul Klee's <i>Tightrope Walker</i> anchor?",
+      "back": "Balance and weight",
+      "why": "A figure on a rope with a balancing pole, held up by a fragile scaffold of lines. For Klee the tightrope walker stood for balance, a key idea in his Pedagogical Sketchbook (1925).",
+      "pool": "lens",
+      "from": "Art Room · F1 Ways of Looking"
+    },
+    {
+      "id": "f1-question",
+      "front": "What is the first question of the Ways of Looking module?",
+      "back": "Before you know what it shows, what is it made of?",
+      "from": "Art Room · F1 Ways of Looking"
+    },
+    {
+      "id": "tech-encaustic",
+      "front": "Which painting technique? Pigment stirred into melted beeswax, laid on hot with brush or spatula, then fused.",
+      "back": "Encaustic",
+      "why": "Art Room example: Roman Egypt (Fayum portrait), <i>Portrait of a Young Woman in Red</i>, 90–120 CE.",
+      "pool": "technique",
+      "from": "Art Room · F3 Painting Techniques"
+    },
+    {
+      "id": "tech-fresco",
+      "front": "Which painting technique? Pigment in water on fresh lime plaster laid one day's patch at a time; it binds as the lime cures.",
+      "back": "Fresco",
+      "why": "Art Room example: Giotto, <i>Lamentation (The Mourning of Christ)</i>, c. 1305.",
+      "pool": "technique",
+      "from": "Art Room · F3 Painting Techniques"
+    },
+    {
+      "id": "tech-egg-tempera",
+      "front": "Which painting technique? Pigment bound in egg yolk, laid in fine hatched strokes over white gesso; it dries in seconds.",
+      "back": "Egg tempera",
+      "why": "Art Room example: Sandro Botticelli, <i>Primavera</i>, c. 1480.",
+      "pool": "technique",
+      "from": "Art Room · F3 Painting Techniques"
+    },
+    {
+      "id": "tech-ink-wash",
+      "front": "Which painting technique? Dark ink dropped onto still-wet light washes, so shapes form from soft bleeding tones with no outlines.",
+      "back": "Ink wash",
+      "why": "Art Room example: Sesshū Tōyō, <i>Splashed-Ink Landscape (Haboku sansui)</i>, 1495.",
+      "pool": "technique",
+      "from": "Art Room · F3 Painting Techniques"
+    },
+    {
+      "id": "tech-oil-glazes",
+      "front": "Which painting technique? A white chalk ground, a drawing, then thin transparent oil layers stacked so light passes through and bounces back off the white.",
+      "back": "Oil glazes",
+      "why": "Art Room example: Jan van Eyck, <i>Arnolfini Portrait</i>, 1434.",
+      "pool": "technique",
+      "from": "Art Room · F3 Painting Techniques"
+    },
+    {
+      "id": "tech-sfumato",
+      "front": "Which painting technique? Many very thin, slightly dark glazes soften every edge until form melts into shadow.",
+      "back": "Sfumato",
+      "why": "Art Room example: Leonardo da Vinci, <i>Mona Lisa</i>, c. 1503–19.",
+      "pool": "technique",
+      "from": "Art Room · F3 Painting Techniques"
+    },
+    {
+      "id": "tech-impasto",
+      "front": "Which painting technique? Thick paint laid with brush and palette knife so it stands up off the canvas and catches real light.",
+      "back": "Impasto",
+      "why": "Art Room example: Rembrandt van Rijn, <i>The Jewish Bride</i>, c. 1665–69.",
+      "pool": "technique",
+      "from": "Art Room · F3 Painting Techniques"
+    },
+    {
+      "id": "tech-pastel",
+      "front": "Which painting technique? Dry sticks of nearly pure pigment with almost no binder, so the color sits on the surface.",
+      "back": "Pastel",
+      "why": "Art Room example: Edgar Degas, <i>The Star (Ballet)</i>, c. 1876–77.",
+      "pool": "technique",
+      "from": "Art Room · F3 Painting Techniques"
+    },
+    {
+      "id": "tech-pointillism",
+      "front": "Which painting technique? Small dabs of pure color side by side, so the eye mixes them at a distance.",
+      "back": "Pointillism",
+      "why": "Art Room example: Georges Seurat, <i>A Sunday on La Grande Jatte</i>, 1884–86.",
+      "pool": "technique",
+      "from": "Art Room · F3 Painting Techniques"
+    },
+    {
+      "id": "tech-watercolor",
+      "front": "Which painting technique? Transparent washes on white paper, where the paper itself is the white.",
+      "back": "Watercolor",
+      "why": "Art Room example: Paul Cézanne, <i>Mont Sainte-Victoire</i>, 1902–06.",
+      "pool": "technique",
+      "from": "Art Room · F3 Painting Techniques"
+    },
+    {
+      "id": "tech-color-lithograph",
+      "front": "Which painting technique? One drawn stone per color, printed in register: flat color areas held by a strong outline.",
+      "back": "Color lithograph",
+      "why": "Art Room example: Alphonse Mucha, <i>Zodiac</i>, 1896.",
+      "pool": "technique",
+      "from": "Art Room · F3 Painting Techniques"
+    },
+    {
+      "id": "tech-gold-and-silver-leaf",
+      "front": "Which painting technique? Leaf metal laid on sized areas, some raised in gesso relief, beside an oil-painted face.",
+      "back": "Gold and silver leaf",
+      "why": "Art Room example: Gustav Klimt, <i>Portrait of Adele Bloch-Bauer I</i>, 1907.",
+      "pool": "technique",
+      "from": "Art Room · F3 Painting Techniques"
+    },
+    {
+      "id": "tech-oil-transfer",
+      "front": "Which painting technique? A sheet coated in dried oil paint goes face down on paper; a drawing traced on its back with a needle prints through soft and smudged.",
+      "back": "Oil transfer",
+      "why": "Art Room example: Paul Klee, <i>Twittering Machine</i>, 1922.",
+      "pool": "technique",
+      "from": "Art Room · F3 Painting Techniques"
+    },
+    {
+      "id": "tech-glaze-and-varnish-glow",
+      "front": "Which painting technique? A blue-and-white underpainting, then many thin glazes of pure unmixed color, each sealed with varnish.",
+      "back": "Glaze and varnish glow",
+      "why": "Art Room example: Maxfield Parrish, <i>Daybreak</i>, 1922.",
+      "pool": "technique",
+      "from": "Art Room · F3 Painting Techniques"
+    },
+    {
+      "id": "tech-thin-stained-layers",
+      "front": "Which painting technique? Thinned paint brushed in many soft-edged veils, so color seems to hover and breathe.",
+      "back": "Thin stained layers",
+      "why": "Art Room example: Mark Rothko, <i>A classic color-field painting</i>, 1950s.",
+      "pool": "technique",
+      "from": "Art Room · F3 Painting Techniques"
+    },
+    {
+      "id": "giornata",
+      "front": "In fresco, what is a giornata?",
+      "back": "One day's patch of fresh lime plaster.",
+      "why": "A mistake means chipping the plaster off.",
+      "from": "Art Room · F3 Painting Techniques"
+    },
+    {
+      "id": "media-metalpoint",
+      "front": "Which medium leaves this evidence? Even line width, parallel diagonal hatching, no smudging, a coloured ground.",
+      "back": "Metalpoint",
+      "why": "Art Room example: Leonardo da Vinci, <i>Study for the angel's head, Virgin of the Rocks</i>, c. 1483–85.",
+      "pool": "medium",
+      "from": "Art Room · F4 Other Media"
+    },
+    {
+      "id": "media-red-chalk",
+      "front": "Which medium leaves this evidence? Warm red-brown line, soft rubbed half-tones, repeated studies of one detail around the main figure.",
+      "back": "Red chalk",
+      "why": "Art Room example: Michelangelo Buonarroti, <i>Studies for the Libyan Sibyl</i>, c. 1510–11.",
+      "pool": "medium",
+      "from": "Art Room · F4 Other Media"
+    },
+    {
+      "id": "media-brush-and-ink-wash",
+      "front": "Which medium leaves this evidence? Broad single strokes, wet-into-wet blooms, no outline under the wash.",
+      "back": "Brush and ink wash",
+      "why": "Art Room example: Rembrandt van Rijn, <i>A Young Woman Sleeping</i>, c. 1654.",
+      "pool": "medium",
+      "from": "Art Room · F4 Other Media"
+    },
+    {
+      "id": "media-woodblock-relief",
+      "front": "Which medium leaves this evidence? Flat colors with crisp edges, wood grain in large flat areas, slight overlaps where blocks meet.",
+      "back": "Woodblock (relief)",
+      "why": "Art Room example: Katsushika Hokusai, <i>Fine Wind, Clear Morning (Red Fuji)</i>, c. 1830–32.",
+      "pool": "medium",
+      "from": "Art Room · F4 Other Media"
+    },
+    {
+      "id": "media-etching-intaglio-line",
+      "front": "Which medium leaves this evidence? A plate mark, lines of different darkness, soft furry drypoint lines.",
+      "back": "Etching (intaglio line)",
+      "why": "Art Room example: Rembrandt van Rijn, <i>The Three Trees</i>, 1643.",
+      "pool": "medium",
+      "from": "Art Room · F4 Other Media"
+    },
+    {
+      "id": "media-aquatint-intaglio-tone",
+      "front": "Which medium leaves this evidence? Granular speckled grey in large flat areas, plus a plate mark.",
+      "back": "Aquatint (intaglio tone)",
+      "why": "Art Room example: Francisco Goya, <i>The Sleep of Reason Produces Monsters (Los Caprichos, plate 43)</i>, 1799.",
+      "pool": "medium",
+      "from": "Art Room · F4 Other Media"
+    },
+    {
+      "id": "media-marble-finished",
+      "front": "Which medium leaves this evidence? Polished skin against rougher hair and base, deep drilled undercuts, no visible tool marks.",
+      "back": "Marble, finished",
+      "why": "Art Room example: Michelangelo Buonarroti, <i>Pietà</i>, 1498–99.",
+      "pool": "medium",
+      "from": "Art Room · F4 Other Media"
+    },
+    {
+      "id": "media-marble-unfinished",
+      "front": "Which medium leaves this evidence? All three tool marks visible on one figure.",
+      "back": "Marble, unfinished",
+      "why": "Art Room example: Michelangelo Buonarroti, <i>Awakening Slave (one of the Prisoners), detail</i>, c. 1520–23.",
+      "pool": "medium",
+      "from": "Art Room · F4 Other Media"
+    },
+    {
+      "id": "media-lost-wax-bronze",
+      "front": "Which medium leaves this evidence? Chased seams, an even patina, edition numbers or a foundry stamp on the base.",
+      "back": "Lost-wax bronze",
+      "why": "Art Room example: Edgar Degas, <i>The Little Fourteen-Year-Old Dancer</i>, 1878–81 (wax); cast from 1922.",
+      "pool": "medium",
+      "from": "Art Room · F4 Other Media"
+    },
+    {
+      "id": "media-mosaic",
+      "front": "Which medium leaves this evidence? Visible cubes and grout lines, rows that follow the contours, uneven shimmer across the gold.",
+      "back": "Mosaic",
+      "why": "Art Room example: Byzantine workshop, <i>Emperor Justinian and his attendants</i>, c. 547.",
+      "pool": "medium",
+      "from": "Art Room · F4 Other Media"
+    },
+    {
+      "id": "media-stained-glass",
+      "front": "Which medium leaves this evidence? Black lead lines around every color, brushy dark grisaille on faces, colour that changes with daylight.",
+      "back": "Stained glass",
+      "why": "Art Room example: Chartres workshop, <i>Notre-Dame de la Belle Verrière</i>, c. 1180 (center).",
+      "pool": "medium",
+      "from": "Art Room · F4 Other Media"
+    },
+    {
+      "id": "media-water-gilding-and-punchwork",
+      "front": "Which medium leaves this evidence? Red bole showing through worn gold, mirror and matte gold side by side, punched dot patterns.",
+      "back": "Water gilding and punchwork",
+      "why": "Art Room example: Simone Martini and Lippo Memmi, <i>Annunciation with Saint Margaret and Saint Ansanus</i>, 1333.",
+      "pool": "medium",
+      "from": "Art Room · F4 Other Media"
+    },
+    {
+      "id": "relief-vs-intaglio-relief",
+      "front": "In printmaking, what is relief?",
+      "back": "Ink sits on the raised surface of the block.",
+      "from": "Art Room · F4 Other Media"
+    },
+    {
+      "id": "relief-vs-intaglio-intaglio",
+      "front": "In printmaking, what is intaglio?",
+      "back": "Ink sits in the grooves; the surface is wiped clean and printed under heavy pressure.",
+      "from": "Art Room · F4 Other Media"
+    },
+    {
+      "id": "sculpture-two-ways",
+      "front": "What are the two ways of making sculpture in F4?",
+      "back": "Subtractive (carve away, never put back) or additive then cast (model, mould, pour).",
+      "from": "Art Room · F4 Other Media"
+    },
+    {
+      "id": "drawing-parameters",
+      "front": "What three parameters describe a drawing medium?",
+      "back": "Hardness of the material, tooth of the support, and whether it erases.",
+      "from": "Art Room · F4 Other Media"
+    },
+    {
+      "id": "marble-tools",
+      "front": "Which marks do the point, claw and flat chisel leave in marble?",
+      "back": "Point: deep pocks. Claw: parallel grooves. Flat: smooth planes.",
+      "why": "Michelangelo's unfinished Awakening Slave shows all three on one figure.",
+      "from": "Art Room · F4 Other Media"
+    },
+    {
+      "id": "aquatint-how",
+      "front": "How does aquatint make tone?",
+      "back": "Rosin dust fused on the plate lets acid bite a field of tiny pits that hold ink.",
+      "why": "Fine dust gives a smooth grey, coarse dust a sandy one.",
+      "from": "Art Room · F4 Other Media"
+    },
+    {
+      "id": "drypoint-burr",
+      "front": "Why do drypoint lines print soft and velvety?",
+      "back": "The raised burr scratched up from the copper catches ink.",
+      "why": "The burr wears quickly, so later impressions are weaker.",
+      "from": "Art Room · F4 Other Media"
+    },
+    {
+      "id": "kento",
+      "front": "In Japanese woodblock printing, what is the kentō?",
+      "back": "An L-shaped notch and a straight notch cut in every block so the paper drops into the same place each time.",
+      "from": "Art Room · F4 Other Media"
+    },
+    {
+      "id": "baren",
+      "front": "What is a baren?",
+      "back": "A flat pad rubbed on the back of the paper to print a woodblock.",
+      "from": "Art Room · F4 Other Media"
+    },
+    {
+      "id": "silverpoint-brown",
+      "front": "Why do old silverpoint drawings look warm brown?",
+      "back": "The silver tarnishes to silver sulfide over years.",
+      "why": "Ag + H₂S forms Ag₂S. The grey you see is not the grey the artist drew.",
+      "from": "Art Room · F4 Other Media"
+    },
+    {
+      "id": "chartres-blue",
+      "front": "Where does the Chartres stained-glass blue come from?",
+      "back": "Cobalt oxide melted into the glass.",
+      "why": "The color is in the glass, not on it. Red is so dark it is flashed: a thin red layer on clear glass.",
+      "from": "Art Room · F4 Other Media"
+    },
+    {
+      "id": "grisaille",
+      "front": "In stained glass, what is grisaille?",
+      "back": "An iron-oxide glass paint for details such as faces and folds, fired so it fuses.",
+      "from": "Art Room · F4 Other Media"
+    },
+    {
+      "id": "came",
+      "front": "In stained glass, what are cames?",
+      "back": "H-section lead strips that join the pieces of glass.",
+      "from": "Art Room · F4 Other Media"
+    },
+    {
+      "id": "tesserae",
+      "front": "In mosaic, what are tesserae?",
+      "back": "Small cubes cut from cakes of colored glass (smalti), pressed into a wet lime mortar bed.",
+      "from": "Art Room · F4 Other Media"
+    },
+    {
+      "id": "gold-tesserae",
+      "front": "How is a gold mosaic tessera made?",
+      "back": "Gold leaf laid on glass and sealed under a thin glass cap.",
+      "from": "Art Room · F4 Other Media"
+    },
+    {
+      "id": "bole",
+      "front": "In water gilding, what is bole?",
+      "back": "A fine red, iron-rich clay in glue that warms the gold and cushions the burnisher.",
+      "from": "Art Room · F4 Other Media"
+    },
+    {
+      "id": "pastiglia",
+      "front": "In gilding, what is pastiglia?",
+      "back": "Raised designs or words built up in extra gesso.",
+      "from": "Art Room · F4 Other Media"
+    },
+    {
+      "id": "lost-wax-degas",
+      "front": "Why is Degas's wax, not the bronze, the object he made of the Little Dancer?",
+      "back": "The bronzes were cast after his death.",
+      "from": "Art Room · F4 Other Media"
+    },
+    {
+      "id": "stumping",
+      "front": "In red chalk drawing, what is stumping?",
+      "back": "Rubbing with a paper stump or finger to blend the half-tones.",
+      "from": "Art Room · F4 Other Media"
+    },
+    {
+      "id": "bronze-alloy",
+      "front": "What is bronze, as cast in F4?",
+      "back": "Copper with roughly 10% tin, poured at about 1,100–1,200 °C.",
+      "from": "Art Room · F4 Other Media"
+    },
+    {
+      "id": "binder-beeswax",
+      "front": "What binder holds the paint in encaustic?",
+      "back": "Beeswax",
+      "why": "Wax sets by cooling. It is a physical change, not a chemical one, so it does not yellow or embrittle the way oil does.",
+      "pool": "binder",
+      "from": "Art Room · F5 Pigments and Chemistry"
+    },
+    {
+      "id": "binder-lime-fresco",
+      "front": "What binder holds the paint in fresco?",
+      "back": "Lime (fresco)",
+      "why": "Wet lime plaster takes CO2 from the air and turns to calcium carbonate, trapping pigment grains in the new crystal.",
+      "pool": "binder",
+      "from": "Art Room · F5 Pigments and Chemistry"
+    },
+    {
+      "id": "binder-egg-yolk",
+      "front": "What binder holds the paint in egg tempera?",
+      "back": "Egg yolk",
+      "why": "Water evaporates in seconds; proteins denature and lipids slowly oxidize into a tough film that no longer dissolves in water.",
+      "pool": "binder",
+      "from": "Art Room · F5 Pigments and Chemistry"
+    },
+    {
+      "id": "binder-drying-oil",
+      "front": "What binder holds the paint in oil?",
+      "back": "Drying oil",
+      "why": "Autoxidation: initiation (H taken from the bis-allylic CH2) → O2 adds → ROO• → ROOH → metal drier splits ROOH into RO• + •OH → radicals join as C–C, C–O–C and C–O–O–C cross-links → solid film. By-product: hexanal, the smell of drying paint.",
+      "pool": "binder",
+      "from": "Art Room · F5 Pigments and Chemistry"
+    },
+    {
+      "id": "binder-gum-arabic",
+      "front": "What binder holds the paint in watercolor?",
+      "back": "Gum arabic",
+      "why": "It dries by evaporation only. Nothing cross-links, so water dissolves it again.",
+      "pool": "binder",
+      "from": "Art Room · F5 Pigments and Chemistry"
+    },
+    {
+      "id": "pigment-yellow-and-red-ochre-formula",
+      "front": "Chemical formula of yellow and red ochre?",
+      "back": "α-FeO(OH) and α-Fe<sub>2</sub>O<sub>3</sub>",
+      "from": "Art Room · F5 Pigments and Chemistry"
+    },
+    {
+      "id": "pigment-yellow-and-red-ochre-why",
+      "front": "What gives yellow and red ochre its color (yellow and red earth)?",
+      "back": "Charge transfer",
+      "why": "Charge transfer from O<sup>2−</sup> to Fe<sup>3+</sup>, plus weak Fe<sup>3+</sup> d–d bands; hematite's tighter lattice shifts absorption longer, so it is red",
+      "pool": "mechanism",
+      "from": "Art Room · F5 Pigments and Chemistry"
+    },
+    {
+      "id": "pigment-yellow-and-red-ochre-use",
+      "front": "Which pigment (antiquity): the flesh, robe and background earths of the Fayum portrait?",
+      "back": "Yellow and red ochre",
+      "why": "Charge transfer from O<sup>2−</sup> to Fe<sup>3+</sup>, plus weak Fe<sup>3+</sup> d–d bands. Hematite's tighter lattice shifts absorption to longer wavelengths, so it looks red.",
+      "pool": "pigment",
+      "from": "Art Room · F5 Pigments and Chemistry"
+    },
+    {
+      "id": "pigment-carbon-and-bone-black-formula",
+      "front": "Chemical formula of carbon and bone black?",
+      "back": "C (amorphous), sometimes with Ca<sub>5</sub>(PO<sub>4</sub>)<sub>3</sub>(OH)",
+      "from": "Art Room · F5 Pigments and Chemistry"
+    },
+    {
+      "id": "pigment-carbon-and-bone-black-why",
+      "front": "What gives carbon and bone black its color (black)?",
+      "back": "Broad absorption",
+      "why": "Absorbs across the whole visible range; bone black runs slightly warm, lamp black slightly cool",
+      "pool": "mechanism",
+      "from": "Art Room · F5 Pigments and Chemistry"
+    },
+    {
+      "id": "pigment-carbon-and-bone-black-use",
+      "front": "Which pigment (antiquity): the deep brown-black ground of Rembrandt's 1659 Self-Portrait?",
+      "back": "Carbon and bone black",
+      "why": "It absorbs across the whole visible range, so it looks black. Bone black is slightly warm; lamp black is slightly cool.",
+      "pool": "pigment",
+      "from": "Art Room · F5 Pigments and Chemistry"
+    },
+    {
+      "id": "pigment-lead-white-formula",
+      "front": "Chemical formula of lead white?",
+      "back": "2PbCO<sub>3</sub>·Pb(OH)<sub>2</sub>",
+      "from": "Art Room · F5 Pigments and Chemistry"
+    },
+    {
+      "id": "pigment-lead-white-why",
+      "front": "What gives lead white its color (white)?",
+      "back": "Scattering",
+      "why": "Absorbs almost nothing visible; high refractive index (about 2.0) scatters strongly",
+      "pool": "mechanism",
+      "from": "Art Room · F5 Pigments and Chemistry"
+    },
+    {
+      "id": "pigment-lead-white-use",
+      "front": "Which pigment (antiquity to 1900s): the thick light passages and the classic white ground under oil paintings?",
+      "back": "Lead white",
+      "why": "It absorbs almost nothing visible, and its high refractive index (about 2.0) scatters light strongly. Lead also speeds the drying of oil.",
+      "pool": "pigment",
+      "from": "Art Room · F5 Pigments and Chemistry"
+    },
+    {
+      "id": "pigment-titanium-white-formula",
+      "front": "Chemical formula of titanium white?",
+      "back": "TiO<sub>2</sub> (rutile), Eg ≈ 3.0 eV",
+      "from": "Art Room · F5 Pigments and Chemistry"
+    },
+    {
+      "id": "pigment-titanium-white-why",
+      "front": "What gives titanium white its color (white)?",
+      "back": "Band gap",
+      "why": "Band gap about 3.0 eV: cutoff 413 nm, so it absorbs only violet and UV; refractive index about 2.7 scatters strongly",
+      "pool": "mechanism",
+      "from": "Art Room · F5 Pigments and Chemistry"
+    },
+    {
+      "id": "pigment-azurite-formula",
+      "front": "Chemical formula of azurite?",
+      "back": "Cu<sub>3</sub>(CO<sub>3</sub>)<sub>2</sub>(OH)<sub>2</sub>",
+      "from": "Art Room · F5 Pigments and Chemistry"
+    },
+    {
+      "id": "pigment-azurite-why",
+      "front": "What gives azurite its color (blue)?",
+      "back": "Ligand field (d–d)",
+      "why": "d–d transition of Cu<sup>2+</sup> in a distorted octahedral site absorbs orange-red, so it looks blue; finer grinding makes it paler",
+      "pool": "mechanism",
+      "from": "Art Room · F5 Pigments and Chemistry"
+    },
+    {
+      "id": "pigment-azurite-use",
+      "front": "Which pigment (medieval): Giotto's sky, painted dry on top of the fresco?",
+      "back": "Azurite",
+      "why": "d–d transition of Cu<sup>2+</sup> in its distorted octahedral site absorbs orange-red, so it looks blue. Grinding finer makes it paler.",
+      "pool": "pigment",
+      "from": "Art Room · F5 Pigments and Chemistry"
+    },
+    {
+      "id": "pigment-natural-ultramarine-formula",
+      "front": "Chemical formula of natural ultramarine?",
+      "back": "Na<sub>7</sub>Al<sub>6</sub>Si<sub>6</sub>O<sub>24</sub>S<sub>3</sub>",
+      "from": "Art Room · F5 Pigments and Chemistry"
+    },
+    {
+      "id": "pigment-natural-ultramarine-why",
+      "front": "What gives natural ultramarine its color (deep blue)?",
+      "back": "Trapped radical anion",
+      "why": "The S<sub>3</sub><sup>−</sup> radical anion caged in the aluminosilicate absorbs around 600 nm (orange), so it looks deep blue",
+      "pool": "mechanism",
+      "from": "Art Room · F5 Pigments and Chemistry"
+    },
+    {
+      "id": "pigment-natural-ultramarine-use",
+      "front": "Which pigment (Renaissance to 1820s): Vermeer's blues, ground from lapis lazuli and once dearer than gold?",
+      "back": "Natural ultramarine",
+      "why": "The S<sub>3</sub><sup>−</sup> radical anion, trapped in an aluminosilicate (sodalite) cage, absorbs around 600 nm (orange), so it looks deep blue.",
+      "pool": "pigment",
+      "from": "Art Room · F5 Pigments and Chemistry"
+    },
+    {
+      "id": "pigment-prussian-blue-formula",
+      "front": "Chemical formula of Prussian blue?",
+      "back": "Fe<sub>4</sub>[Fe(CN)<sub>6</sub>]<sub>3</sub>",
+      "from": "Art Room · F5 Pigments and Chemistry"
+    },
+    {
+      "id": "pigment-prussian-blue-why",
+      "front": "What gives Prussian blue its color (blue)?",
+      "back": "Intervalence charge transfer",
+      "why": "An electron jumps Fe<sup>2+</sup> → Fe<sup>3+</sup> through the cyanide bridge, absorbing red (about 680 nm), so it looks blue",
+      "pool": "mechanism",
+      "from": "Art Room · F5 Pigments and Chemistry"
+    },
+    {
+      "id": "pigment-prussian-blue-use",
+      "front": "Which pigment (from 1704): the imported 'Berlin blue' of Hokusai's wave?",
+      "back": "Prussian blue",
+      "why": "Intervalence charge transfer: an electron jumps from Fe<sup>2+</sup> to Fe<sup>3+</sup> through the cyanide bridge, absorbing red (about 680 nm), so it looks blue.",
+      "pool": "pigment",
+      "from": "Art Room · F5 Pigments and Chemistry"
+    },
+    {
+      "id": "pigment-cobalt-blue-formula",
+      "front": "Chemical formula of cobalt blue?",
+      "back": "CoAl<sub>2</sub>O<sub>4</sub> (spinel)",
+      "from": "Art Room · F5 Pigments and Chemistry"
+    },
+    {
+      "id": "pigment-cobalt-blue-why",
+      "front": "What gives cobalt blue its color (clean blue)?",
+      "back": "Ligand field (d–d)",
+      "why": "d–d transitions of Co<sup>2+</sup> in tetrahedral sites absorb yellow-orange strongly",
+      "pool": "mechanism",
+      "from": "Art Room · F5 Pigments and Chemistry"
+    },
+    {
+      "id": "pigment-cobalt-blue-use",
+      "front": "Which pigment (from 1802): Parrish's blue base under his glazes?",
+      "back": "Cobalt blue",
+      "why": "d–d transitions of Co<sup>2+</sup> in tetrahedral sites absorb strongly in the yellow-orange, giving a clean, stable blue.",
+      "pool": "pigment",
+      "from": "Art Room · F5 Pigments and Chemistry"
+    },
+    {
+      "id": "pigment-vermilion-formula",
+      "front": "Chemical formula of vermilion?",
+      "back": "HgS, Eg ≈ 2.0 eV",
+      "from": "Art Room · F5 Pigments and Chemistry"
+    },
+    {
+      "id": "pigment-vermilion-why",
+      "front": "What gives vermilion its color (orange-red to red)?",
+      "back": "Band gap",
+      "why": "Band gap about 2.0 eV: cutoff 620 nm, so it absorbs everything shorter and reflects orange-red and red",
+      "pool": "mechanism",
+      "from": "Art Room · F5 Pigments and Chemistry"
+    },
+    {
+      "id": "pigment-vermilion-use",
+      "front": "Which pigment (antiquity): a staple red of Renaissance panels?",
+      "back": "Vermilion",
+      "why": "A semiconductor: the cutoff is 1240 ÷ 2.0 = 620 nm, so it absorbs everything shorter and reflects only orange-red to red.",
+      "pool": "pigment",
+      "from": "Art Room · F5 Pigments and Chemistry"
+    },
+    {
+      "id": "pigment-red-lake-formula",
+      "front": "Chemical formula of red lake?",
+      "back": "Al<sup>3+</sup> complex of 1,2-dihydroxyanthraquinone (or carminic acid)",
+      "from": "Art Room · F5 Pigments and Chemistry"
+    },
+    {
+      "id": "pigment-red-lake-why",
+      "front": "What gives red lake its color (transparent red)?",
+      "back": "π → π*",
+      "why": "π → π* transitions in the conjugated anthraquinone; binding to Al<sup>3+</sup> shifts the band and fixes the dye as a transparent pigment",
+      "pool": "mechanism",
+      "from": "Art Room · F5 Pigments and Chemistry"
+    },
+    {
+      "id": "pigment-red-lake-use",
+      "front": "Which pigment (medieval to 1800s): the deep transparent red glazes of the Arnolfini bed curtains?",
+      "back": "Red lake",
+      "why": "π → π* transitions in the conjugated anthraquinone. Binding to aluminum shifts the band and fixes the dye as a transparent pigment, ideal for glazes.",
+      "pool": "pigment",
+      "from": "Art Room · F5 Pigments and Chemistry"
+    },
+    {
+      "id": "pigment-lead-tin-yellow-formula",
+      "front": "Chemical formula of lead-tin yellow?",
+      "back": "Pb<sub>2</sub>SnO<sub>4</sub> (type I)",
+      "from": "Art Room · F5 Pigments and Chemistry"
+    },
+    {
+      "id": "pigment-lead-tin-yellow-why",
+      "front": "What gives lead-tin yellow its color (opaque yellow)?",
+      "back": "Band edge",
+      "why": "Its band edge absorbs the blue end and it reflects yellow",
+      "pool": "mechanism",
+      "from": "Art Room · F5 Pigments and Chemistry"
+    },
+    {
+      "id": "pigment-lead-tin-yellow-use",
+      "front": "Which pigment (1300s to 1750): Vermeer's yellows; it vanished from use around 1750?",
+      "back": "Lead-tin yellow",
+      "why": "It absorbs the blue end through its band edge and reflects yellow; it is opaque and stable in oil.",
+      "pool": "pigment",
+      "from": "Art Room · F5 Pigments and Chemistry"
+    },
+    {
+      "id": "pigment-chrome-yellow-formula",
+      "front": "Chemical formula of chrome yellow?",
+      "back": "PbCrO<sub>4</sub> (often with PbSO<sub>4</sub>)",
+      "from": "Art Room · F5 Pigments and Chemistry"
+    },
+    {
+      "id": "pigment-chrome-yellow-why",
+      "front": "What gives chrome yellow its color (brilliant yellow)?",
+      "back": "Charge transfer",
+      "why": "Charge transfer from O<sup>2−</sup> to Cr<sup>6+</sup> absorbs blue and violet strongly",
+      "pool": "mechanism",
+      "from": "Art Room · F5 Pigments and Chemistry"
+    },
+    {
+      "id": "pigment-chrome-yellow-use",
+      "front": "Which pigment (from about 1815): Van Gogh's yellows, some of which have browned?",
+      "back": "Chrome yellow",
+      "why": "Charge transfer from O<sup>2−</sup> to Cr<sup>6+</sup> absorbs blue and violet strongly, giving a brilliant yellow.",
+      "pool": "pigment",
+      "from": "Art Room · F5 Pigments and Chemistry"
+    },
+    {
+      "id": "pigment-cadmium-yellow-formula",
+      "front": "Chemical formula of cadmium yellow?",
+      "back": "CdS, Eg ≈ 2.42 eV",
+      "from": "Art Room · F5 Pigments and Chemistry"
+    },
+    {
+      "id": "pigment-cadmium-yellow-why",
+      "front": "What gives cadmium yellow its color (yellow)?",
+      "back": "Band gap",
+      "why": "Band gap about 2.42 eV: cutoff about 512 nm, so it absorbs violet, blue and blue-green and reflects the rest",
+      "pool": "mechanism",
+      "from": "Art Room · F5 Pigments and Chemistry"
+    },
+    {
+      "id": "pigment-cadmium-yellow-use",
+      "front": "Which pigment (from the 1840s): Impressionist yellows, as in Monet's sunlit stone?",
+      "back": "Cadmium yellow",
+      "why": "A semiconductor with a cutoff of about 512 nm: it absorbs violet, blue and blue-green and reflects the rest, so it looks yellow.",
+      "pool": "pigment",
+      "from": "Art Room · F5 Pigments and Chemistry"
+    },
+    {
+      "id": "pigment-verdigris-formula",
+      "front": "Chemical formula of verdigris?",
+      "back": "Cu(CH<sub>3</sub>COO)<sub>2</sub> with Cu(OH)<sub>2</sub>",
+      "from": "Art Room · F5 Pigments and Chemistry"
+    },
+    {
+      "id": "pigment-verdigris-why",
+      "front": "What gives verdigris its color (blue-green)?",
+      "back": "Ligand field (d–d)",
+      "why": "d–d transitions of Cu<sup>2+</sup> absorb red, so it looks blue-green",
+      "pool": "mechanism",
+      "from": "Art Room · F5 Pigments and Chemistry"
+    },
+    {
+      "id": "pigment-verdigris-use",
+      "front": "Which pigment (antiquity to 1800s): the green dress in the Arnolfini Portrait?",
+      "back": "Verdigris",
+      "why": "d–d transitions of Cu<sup>2+</sup> absorb red, so it looks blue-green. In oil it forms copper carboxylates, which can brown (see the FMEA).",
+      "pool": "pigment",
+      "from": "Art Room · F5 Pigments and Chemistry"
+    },
+    {
+      "id": "bandgap-rule",
+      "front": "How do you get a semiconductor pigment's cutoff wavelength from its band gap?",
+      "back": "Cutoff (nm) = 1240 ÷ band gap (eV).",
+      "why": "Vermilion: 1240 ÷ 2.0 = 620 nm, so it reflects only orange-red and red.",
+      "from": "Art Room · F5 Pigments and Chemistry"
+    },
+    {
+      "id": "oil-weak-point",
+      "front": "Where does linseed oil start to dry?",
+      "back": "At the bis-allylic C–H, about 75 kcal/mol (an ordinary CH<sub>2</sub> is about 98).",
+      "why": "Autoxidation takes that hydrogen first, then O<sub>2</sub> adds and radicals cross-link into a solid film.",
+      "from": "Art Room · F5 Pigments and Chemistry"
+    },
+    {
+      "id": "hexanal",
+      "front": "What gives drying oil paint its smell?",
+      "back": "Hexanal, a by-product of autoxidation.",
+      "from": "Art Room · F5 Pigments and Chemistry"
+    },
+    {
+      "id": "fresco-chemistry",
+      "front": "What reaction sets fresco?",
+      "back": "Ca(OH)<sub>2</sub> + CO<sub>2</sub> → CaCO<sub>3</sub> + H<sub>2</sub>O",
+      "why": "Wet lime takes CO<sub>2</sub> from the air and turns to calcium carbonate, trapping the pigment grains.",
+      "from": "Art Room · F5 Pigments and Chemistry"
+    },
+    {
+      "id": "a-secco",
+      "front": "What does a secco mean?",
+      "back": "Painted dry on top of the finished fresco.",
+      "why": "Giotto's azurite sky was painted a secco, and much of it has flaked.",
+      "from": "Art Room · F5 Pigments and Chemistry"
+    },
+    {
+      "id": "lake-pigment",
+      "front": "What is a lake pigment, such as red lake?",
+      "back": "A dye fixed as a pigment by binding it to aluminum and precipitating it on alumina.",
+      "why": "It gives a transparent color, ideal for glazes.",
+      "from": "Art Room · F5 Pigments and Chemistry"
+    },
+    {
+      "id": "lead-tin-rediscovered",
+      "front": "When was lead-tin yellow rediscovered after falling out of use around 1750?",
+      "back": "In the 1940s, by analysis.",
+      "from": "Art Room · F5 Pigments and Chemistry"
+    },
+    {
+      "id": "ct-contrast-of-hue",
+      "front": "Which of Itten's seven contrasts? Pure hues side by side, such as red, orange, violet and white blocks: the loudest contrast.",
+      "back": "Contrast of hue",
+      "why": "Art Room example: Paul Klee, <i>Red and White Domes</i>.",
+      "pool": "contrast",
+      "from": "Art Room · CT Color Theory"
+    },
+    {
+      "id": "ct-contrast-of-light-and-dark",
+      "front": "Which of Itten's seven contrasts? Value alone carries the picture; in gray almost nothing is lost.",
+      "back": "Contrast of light and dark",
+      "why": "Art Room example: Rembrandt van Rijn, <i>Self-Portrait</i>.",
+      "pool": "contrast",
+      "from": "Art Room · CT Color Theory"
+    },
+    {
+      "id": "ct-contrast-of-cold-and-warm",
+      "front": "Which of Itten's seven contrasts? Cool colors recede and warm ones come forward.",
+      "back": "Contrast of cold and warm",
+      "why": "Art Room example: Claude Monet, <i>Rouen Cathedral</i>.",
+      "pool": "contrast",
+      "from": "Art Room · CT Color Theory"
+    },
+    {
+      "id": "ct-complementary-contrast",
+      "front": "Which of Itten's seven contrasts? Opposites on the color wheel make each other brighter, and mixed together they go gray.",
+      "back": "Complementary contrast",
+      "why": "Art Room example: Vincent van Gogh, <i>Wheat Field with Cypresses</i>.",
+      "pool": "contrast",
+      "from": "Art Room · CT Color Theory"
+    },
+    {
+      "id": "ct-simultaneous-contrast",
+      "front": "Which of Itten's seven contrasts? The eye invents the missing complement around a color, so one color shifts with each neighbor.",
+      "back": "Simultaneous contrast",
+      "why": "Art Room example: Paul Klee, <i>Ancient Sound</i>.",
+      "pool": "contrast",
+      "from": "Art Room · CT Color Theory"
+    },
+    {
+      "id": "ct-contrast-of-saturation",
+      "front": "Which of Itten's seven contrasts? Pure color set against dulled versions of itself.",
+      "back": "Contrast of saturation",
+      "why": "Art Room example: Paul Gauguin, <i>Vision after the Sermon</i>.",
+      "pool": "contrast",
+      "from": "Art Room · CT Color Theory"
+    },
+    {
+      "id": "ct-contrast-of-extension",
+      "front": "Which of Itten's seven contrasts? Area balanced against brightness: a small bright patch can hold a large dark field.",
+      "back": "Contrast of extension",
+      "why": "Art Room example: Paul Klee, <i>The Goldfish</i>.",
+      "pool": "contrast",
+      "from": "Art Room · CT Color Theory"
+    },
+    {
+      "id": "albers-a",
+      "front": "Which Albers exercise makes one color look like two by changing its grounds?",
+      "back": "One color as two",
+      "pool": "albers",
+      "from": "Art Room · CT Color Theory"
+    },
+    {
+      "id": "albers-b",
+      "front": "Which Albers exercise asks you to make two different colors look the same?",
+      "back": "Two colors as one",
+      "pool": "albers",
+      "from": "Art Room · CT Color Theory"
+    },
+    {
+      "id": "albers-c",
+      "front": "Which Albers exercise has you choose the overlap color that makes two squares look like transparent films?",
+      "back": "The middle mixture",
+      "pool": "albers",
+      "from": "Art Room · CT Color Theory"
+    },
+    {
+      "id": "delta-e",
+      "front": "How is the color difference ΔE worked out in CIE Lab?",
+      "back": "ΔE = √((L₂ − L₁)² + (a₂ − a₁)² + (b₂ − b₁)²)",
+      "why": "L* is lightness 0–100, a* runs green (−) to red (+), b* blue (−) to yellow (+).",
+      "from": "Art Room · CT Color Theory"
+    },
+    {
+      "id": "jnd",
+      "front": "What ΔE is about the just-noticeable difference?",
+      "back": "About 2.3.",
+      "why": "Below 1 nobody sees it; above 5 nearly everyone does.",
+      "from": "Art Room · CT Color Theory"
+    },
+    {
+      "id": "goethe-light-values",
+      "front": "What are Goethe's light values for the six hues?",
+      "back": "Yellow 9, orange 8, red 6, green 6, blue 4, violet 3.",
+      "why": "Contrast of extension: area A ÷ area B = light value B ÷ light value A. A bright color needs less area to balance a dark one.",
+      "from": "Art Room · CT Color Theory"
+    },
+    {
+      "id": "klee-color-circle",
+      "front": "What is Klee's color circle, his 'color totality'?",
+      "back": "A circle crossed by three diameters joining complements, with white and black as the poles.",
+      "why": "Red–green, yellow–violet, blue–orange. From his Bauhaus lectures of 1922–23, published in <i>The Nature of Nature</i>.",
+      "from": "Art Room · CT Color Theory"
+    },
+    {
+      "id": "tpq",
+      "front": "What is the terminus post quem?",
+      "back": "The earliest possible date.",
+      "pool": "glossary",
+      "from": "Art Room · F2 Timeline Survey (glossary)"
+    },
+    {
+      "id": "taq",
+      "front": "What is the terminus ante quem?",
+      "back": "The latest possible date.",
+      "pool": "glossary",
+      "from": "Art Room · F2 Timeline Survey (glossary)"
+    },
+    {
+      "id": "gesamtkunstwerk",
+      "front": "What does Gesamtkunstwerk mean?",
+      "back": "Total artwork.",
+      "why": "The Vienna Secession's ideal: every surface designed, as in the Secession Building.",
+      "pool": "glossary",
+      "from": "Art Room · F2 Timeline Survey (glossary)"
+    }
+  ]
+}

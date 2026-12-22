@@ -1,0 +1,768 @@
+{
+  "id": "lang-hiragana",
+  "tile": "language",
+  "name": "Hiragana",
+  "blurb": "Read each hiragana character, from the basic 46 through voiced sounds and combinations, as romaji.",
+  "sources": [
+    "Kana & Kanji Study"
+  ],
+  "cards": [
+    {
+      "id": "h-a",
+      "front": "あ",
+      "back": "a",
+      "pool": "romaji-h",
+      "from": "Kana & Kanji Study · Hiragana"
+    },
+    {
+      "id": "h-i",
+      "front": "い",
+      "back": "i",
+      "pool": "romaji-h",
+      "from": "Kana & Kanji Study · Hiragana"
+    },
+    {
+      "id": "h-u",
+      "front": "う",
+      "back": "u",
+      "pool": "romaji-h",
+      "from": "Kana & Kanji Study · Hiragana"
+    },
+    {
+      "id": "h-e",
+      "front": "え",
+      "back": "e",
+      "pool": "romaji-h",
+      "from": "Kana & Kanji Study · Hiragana"
+    },
+    {
+      "id": "h-o",
+      "front": "お",
+      "back": "o",
+      "pool": "romaji-h",
+      "from": "Kana & Kanji Study · Hiragana"
+    },
+    {
+      "id": "h-ka",
+      "front": "か",
+      "back": "ka",
+      "pool": "romaji-h",
+      "from": "Kana & Kanji Study · Hiragana"
+    },
+    {
+      "id": "h-ki",
+      "front": "き",
+      "back": "ki",
+      "pool": "romaji-h",
+      "from": "Kana & Kanji Study · Hiragana"
+    },
+    {
+      "id": "h-ku",
+      "front": "く",
+      "back": "ku",
+      "pool": "romaji-h",
+      "from": "Kana & Kanji Study · Hiragana"
+    },
+    {
+      "id": "h-ke",
+      "front": "け",
+      "back": "ke",
+      "pool": "romaji-h",
+      "from": "Kana & Kanji Study · Hiragana"
+    },
+    {
+      "id": "h-ko",
+      "front": "こ",
+      "back": "ko",
+      "pool": "romaji-h",
+      "from": "Kana & Kanji Study · Hiragana"
+    },
+    {
+      "id": "h-sa",
+      "front": "さ",
+      "back": "sa",
+      "pool": "romaji-h",
+      "from": "Kana & Kanji Study · Hiragana"
+    },
+    {
+      "id": "h-shi",
+      "front": "し",
+      "back": "shi",
+      "pool": "romaji-h",
+      "from": "Kana & Kanji Study · Hiragana"
+    },
+    {
+      "id": "h-su",
+      "front": "す",
+      "back": "su",
+      "pool": "romaji-h",
+      "from": "Kana & Kanji Study · Hiragana"
+    },
+    {
+      "id": "h-se",
+      "front": "せ",
+      "back": "se",
+      "pool": "romaji-h",
+      "from": "Kana & Kanji Study · Hiragana"
+    },
+    {
+      "id": "h-so",
+      "front": "そ",
+      "back": "so",
+      "pool": "romaji-h",
+      "from": "Kana & Kanji Study · Hiragana"
+    },
+    {
+      "id": "h-ta",
+      "front": "た",
+      "back": "ta",
+      "pool": "romaji-h",
+      "from": "Kana & Kanji Study · Hiragana"
+    },
+    {
+      "id": "h-chi",
+      "front": "ち",
+      "back": "chi",
+      "pool": "romaji-h",
+      "from": "Kana & Kanji Study · Hiragana"
+    },
+    {
+      "id": "h-tsu",
+      "front": "つ",
+      "back": "tsu",
+      "pool": "romaji-h",
+      "from": "Kana & Kanji Study · Hiragana"
+    },
+    {
+      "id": "h-te",
+      "front": "て",
+      "back": "te",
+      "pool": "romaji-h",
+      "from": "Kana & Kanji Study · Hiragana"
+    },
+    {
+      "id": "h-to",
+      "front": "と",
+      "back": "to",
+      "pool": "romaji-h",
+      "from": "Kana & Kanji Study · Hiragana"
+    },
+    {
+      "id": "h-na",
+      "front": "な",
+      "back": "na",
+      "pool": "romaji-h",
+      "from": "Kana & Kanji Study · Hiragana"
+    },
+    {
+      "id": "h-ni",
+      "front": "に",
+      "back": "ni",
+      "pool": "romaji-h",
+      "from": "Kana & Kanji Study · Hiragana"
+    },
+    {
+      "id": "h-nu",
+      "front": "ぬ",
+      "back": "nu",
+      "pool": "romaji-h",
+      "from": "Kana & Kanji Study · Hiragana"
+    },
+    {
+      "id": "h-ne",
+      "front": "ね",
+      "back": "ne",
+      "pool": "romaji-h",
+      "from": "Kana & Kanji Study · Hiragana"
+    },
+    {
+      "id": "h-no",
+      "front": "の",
+      "back": "no",
+      "pool": "romaji-h",
+      "from": "Kana & Kanji Study · Hiragana"
+    },
+    {
+      "id": "h-ha",
+      "front": "は",
+      "back": "ha",
+      "why": "As the grammar particle (これは), は is read “wa.”",
+      "pool": "romaji-h",
+      "from": "Kana & Kanji Study · Hiragana"
+    },
+    {
+      "id": "h-hi",
+      "front": "ひ",
+      "back": "hi",
+      "pool": "romaji-h",
+      "from": "Kana & Kanji Study · Hiragana"
+    },
+    {
+      "id": "h-fu",
+      "front": "ふ",
+      "back": "fu",
+      "pool": "romaji-h",
+      "from": "Kana & Kanji Study · Hiragana"
+    },
+    {
+      "id": "h-he",
+      "front": "へ",
+      "back": "he",
+      "why": "As the grammar particle (東京へ), へ is read “e.”",
+      "pool": "romaji-h",
+      "from": "Kana & Kanji Study · Hiragana"
+    },
+    {
+      "id": "h-ho",
+      "front": "ほ",
+      "back": "ho",
+      "pool": "romaji-h",
+      "from": "Kana & Kanji Study · Hiragana"
+    },
+    {
+      "id": "h-ma",
+      "front": "ま",
+      "back": "ma",
+      "pool": "romaji-h",
+      "from": "Kana & Kanji Study · Hiragana"
+    },
+    {
+      "id": "h-mi",
+      "front": "み",
+      "back": "mi",
+      "pool": "romaji-h",
+      "from": "Kana & Kanji Study · Hiragana"
+    },
+    {
+      "id": "h-mu",
+      "front": "む",
+      "back": "mu",
+      "pool": "romaji-h",
+      "from": "Kana & Kanji Study · Hiragana"
+    },
+    {
+      "id": "h-me",
+      "front": "め",
+      "back": "me",
+      "pool": "romaji-h",
+      "from": "Kana & Kanji Study · Hiragana"
+    },
+    {
+      "id": "h-mo",
+      "front": "も",
+      "back": "mo",
+      "pool": "romaji-h",
+      "from": "Kana & Kanji Study · Hiragana"
+    },
+    {
+      "id": "h-ya",
+      "front": "や",
+      "back": "ya",
+      "pool": "romaji-h",
+      "from": "Kana & Kanji Study · Hiragana"
+    },
+    {
+      "id": "h-yu",
+      "front": "ゆ",
+      "back": "yu",
+      "pool": "romaji-h",
+      "from": "Kana & Kanji Study · Hiragana"
+    },
+    {
+      "id": "h-yo",
+      "front": "よ",
+      "back": "yo",
+      "pool": "romaji-h",
+      "from": "Kana & Kanji Study · Hiragana"
+    },
+    {
+      "id": "h-ra",
+      "front": "ら",
+      "back": "ra",
+      "pool": "romaji-h",
+      "from": "Kana & Kanji Study · Hiragana"
+    },
+    {
+      "id": "h-ri",
+      "front": "り",
+      "back": "ri",
+      "pool": "romaji-h",
+      "from": "Kana & Kanji Study · Hiragana"
+    },
+    {
+      "id": "h-ru",
+      "front": "る",
+      "back": "ru",
+      "pool": "romaji-h",
+      "from": "Kana & Kanji Study · Hiragana"
+    },
+    {
+      "id": "h-re",
+      "front": "れ",
+      "back": "re",
+      "pool": "romaji-h",
+      "from": "Kana & Kanji Study · Hiragana"
+    },
+    {
+      "id": "h-ro",
+      "front": "ろ",
+      "back": "ro",
+      "pool": "romaji-h",
+      "from": "Kana & Kanji Study · Hiragana"
+    },
+    {
+      "id": "h-wa",
+      "front": "わ",
+      "back": "wa",
+      "pool": "romaji-h",
+      "from": "Kana & Kanji Study · Hiragana"
+    },
+    {
+      "id": "h-wo-o",
+      "front": "を",
+      "back": "wo (o)",
+      "why": "As the grammar particle (本を), を is read “o.”",
+      "pool": "romaji-h",
+      "from": "Kana & Kanji Study · Hiragana"
+    },
+    {
+      "id": "h-n",
+      "front": "ん",
+      "back": "n",
+      "pool": "romaji-h",
+      "from": "Kana & Kanji Study · Hiragana"
+    },
+    {
+      "id": "h-ga",
+      "front": "が",
+      "back": "ga",
+      "pool": "romaji-h",
+      "from": "Kana & Kanji Study · Hiragana"
+    },
+    {
+      "id": "h-gi",
+      "front": "ぎ",
+      "back": "gi",
+      "pool": "romaji-h",
+      "from": "Kana & Kanji Study · Hiragana"
+    },
+    {
+      "id": "h-gu",
+      "front": "ぐ",
+      "back": "gu",
+      "pool": "romaji-h",
+      "from": "Kana & Kanji Study · Hiragana"
+    },
+    {
+      "id": "h-ge",
+      "front": "げ",
+      "back": "ge",
+      "pool": "romaji-h",
+      "from": "Kana & Kanji Study · Hiragana"
+    },
+    {
+      "id": "h-go",
+      "front": "ご",
+      "back": "go",
+      "pool": "romaji-h",
+      "from": "Kana & Kanji Study · Hiragana"
+    },
+    {
+      "id": "h-za",
+      "front": "ざ",
+      "back": "za",
+      "pool": "romaji-h",
+      "from": "Kana & Kanji Study · Hiragana"
+    },
+    {
+      "id": "h-ji",
+      "front": "じ",
+      "back": "ji",
+      "pool": "romaji-h",
+      "from": "Kana & Kanji Study · Hiragana"
+    },
+    {
+      "id": "h-zu",
+      "front": "ず",
+      "back": "zu",
+      "pool": "romaji-h",
+      "from": "Kana & Kanji Study · Hiragana"
+    },
+    {
+      "id": "h-ze",
+      "front": "ぜ",
+      "back": "ze",
+      "pool": "romaji-h",
+      "from": "Kana & Kanji Study · Hiragana"
+    },
+    {
+      "id": "h-zo",
+      "front": "ぞ",
+      "back": "zo",
+      "pool": "romaji-h",
+      "from": "Kana & Kanji Study · Hiragana"
+    },
+    {
+      "id": "h-da",
+      "front": "だ",
+      "back": "da",
+      "pool": "romaji-h",
+      "from": "Kana & Kanji Study · Hiragana"
+    },
+    {
+      "id": "h-ji-dji",
+      "front": "ぢ",
+      "back": "ji (dji)",
+      "pool": "romaji-h",
+      "from": "Kana & Kanji Study · Hiragana"
+    },
+    {
+      "id": "h-zu-dzu",
+      "front": "づ",
+      "back": "zu (dzu)",
+      "pool": "romaji-h",
+      "from": "Kana & Kanji Study · Hiragana"
+    },
+    {
+      "id": "h-de",
+      "front": "で",
+      "back": "de",
+      "pool": "romaji-h",
+      "from": "Kana & Kanji Study · Hiragana"
+    },
+    {
+      "id": "h-do",
+      "front": "ど",
+      "back": "do",
+      "pool": "romaji-h",
+      "from": "Kana & Kanji Study · Hiragana"
+    },
+    {
+      "id": "h-ba",
+      "front": "ば",
+      "back": "ba",
+      "pool": "romaji-h",
+      "from": "Kana & Kanji Study · Hiragana"
+    },
+    {
+      "id": "h-bi",
+      "front": "び",
+      "back": "bi",
+      "pool": "romaji-h",
+      "from": "Kana & Kanji Study · Hiragana"
+    },
+    {
+      "id": "h-bu",
+      "front": "ぶ",
+      "back": "bu",
+      "pool": "romaji-h",
+      "from": "Kana & Kanji Study · Hiragana"
+    },
+    {
+      "id": "h-be",
+      "front": "べ",
+      "back": "be",
+      "pool": "romaji-h",
+      "from": "Kana & Kanji Study · Hiragana"
+    },
+    {
+      "id": "h-bo",
+      "front": "ぼ",
+      "back": "bo",
+      "pool": "romaji-h",
+      "from": "Kana & Kanji Study · Hiragana"
+    },
+    {
+      "id": "h-pa",
+      "front": "ぱ",
+      "back": "pa",
+      "pool": "romaji-h",
+      "from": "Kana & Kanji Study · Hiragana"
+    },
+    {
+      "id": "h-pi",
+      "front": "ぴ",
+      "back": "pi",
+      "pool": "romaji-h",
+      "from": "Kana & Kanji Study · Hiragana"
+    },
+    {
+      "id": "h-pu",
+      "front": "ぷ",
+      "back": "pu",
+      "pool": "romaji-h",
+      "from": "Kana & Kanji Study · Hiragana"
+    },
+    {
+      "id": "h-pe",
+      "front": "ぺ",
+      "back": "pe",
+      "pool": "romaji-h",
+      "from": "Kana & Kanji Study · Hiragana"
+    },
+    {
+      "id": "h-po",
+      "front": "ぽ",
+      "back": "po",
+      "pool": "romaji-h",
+      "from": "Kana & Kanji Study · Hiragana"
+    },
+    {
+      "id": "h-kya",
+      "front": "きゃ",
+      "back": "kya",
+      "pool": "romaji-h",
+      "from": "Kana & Kanji Study · Hiragana"
+    },
+    {
+      "id": "h-kyu",
+      "front": "きゅ",
+      "back": "kyu",
+      "pool": "romaji-h",
+      "from": "Kana & Kanji Study · Hiragana"
+    },
+    {
+      "id": "h-kyo",
+      "front": "きょ",
+      "back": "kyo",
+      "pool": "romaji-h",
+      "from": "Kana & Kanji Study · Hiragana"
+    },
+    {
+      "id": "h-sha",
+      "front": "しゃ",
+      "back": "sha",
+      "pool": "romaji-h",
+      "from": "Kana & Kanji Study · Hiragana"
+    },
+    {
+      "id": "h-shu",
+      "front": "しゅ",
+      "back": "shu",
+      "pool": "romaji-h",
+      "from": "Kana & Kanji Study · Hiragana"
+    },
+    {
+      "id": "h-sho",
+      "front": "しょ",
+      "back": "sho",
+      "pool": "romaji-h",
+      "from": "Kana & Kanji Study · Hiragana"
+    },
+    {
+      "id": "h-cha",
+      "front": "ちゃ",
+      "back": "cha",
+      "pool": "romaji-h",
+      "from": "Kana & Kanji Study · Hiragana"
+    },
+    {
+      "id": "h-chu",
+      "front": "ちゅ",
+      "back": "chu",
+      "pool": "romaji-h",
+      "from": "Kana & Kanji Study · Hiragana"
+    },
+    {
+      "id": "h-cho",
+      "front": "ちょ",
+      "back": "cho",
+      "pool": "romaji-h",
+      "from": "Kana & Kanji Study · Hiragana"
+    },
+    {
+      "id": "h-nya",
+      "front": "にゃ",
+      "back": "nya",
+      "pool": "romaji-h",
+      "from": "Kana & Kanji Study · Hiragana"
+    },
+    {
+      "id": "h-nyu",
+      "front": "にゅ",
+      "back": "nyu",
+      "pool": "romaji-h",
+      "from": "Kana & Kanji Study · Hiragana"
+    },
+    {
+      "id": "h-nyo",
+      "front": "にょ",
+      "back": "nyo",
+      "pool": "romaji-h",
+      "from": "Kana & Kanji Study · Hiragana"
+    },
+    {
+      "id": "h-hya",
+      "front": "ひゃ",
+      "back": "hya",
+      "pool": "romaji-h",
+      "from": "Kana & Kanji Study · Hiragana"
+    },
+    {
+      "id": "h-hyu",
+      "front": "ひゅ",
+      "back": "hyu",
+      "pool": "romaji-h",
+      "from": "Kana & Kanji Study · Hiragana"
+    },
+    {
+      "id": "h-hyo",
+      "front": "ひょ",
+      "back": "hyo",
+      "pool": "romaji-h",
+      "from": "Kana & Kanji Study · Hiragana"
+    },
+    {
+      "id": "h-mya",
+      "front": "みゃ",
+      "back": "mya",
+      "pool": "romaji-h",
+      "from": "Kana & Kanji Study · Hiragana"
+    },
+    {
+      "id": "h-myu",
+      "front": "みゅ",
+      "back": "myu",
+      "pool": "romaji-h",
+      "from": "Kana & Kanji Study · Hiragana"
+    },
+    {
+      "id": "h-myo",
+      "front": "みょ",
+      "back": "myo",
+      "pool": "romaji-h",
+      "from": "Kana & Kanji Study · Hiragana"
+    },
+    {
+      "id": "h-rya",
+      "front": "りゃ",
+      "back": "rya",
+      "pool": "romaji-h",
+      "from": "Kana & Kanji Study · Hiragana"
+    },
+    {
+      "id": "h-ryu",
+      "front": "りゅ",
+      "back": "ryu",
+      "pool": "romaji-h",
+      "from": "Kana & Kanji Study · Hiragana"
+    },
+    {
+      "id": "h-ryo",
+      "front": "りょ",
+      "back": "ryo",
+      "pool": "romaji-h",
+      "from": "Kana & Kanji Study · Hiragana"
+    },
+    {
+      "id": "h-gya",
+      "front": "ぎゃ",
+      "back": "gya",
+      "pool": "romaji-h",
+      "from": "Kana & Kanji Study · Hiragana"
+    },
+    {
+      "id": "h-gyu",
+      "front": "ぎゅ",
+      "back": "gyu",
+      "pool": "romaji-h",
+      "from": "Kana & Kanji Study · Hiragana"
+    },
+    {
+      "id": "h-gyo",
+      "front": "ぎょ",
+      "back": "gyo",
+      "pool": "romaji-h",
+      "from": "Kana & Kanji Study · Hiragana"
+    },
+    {
+      "id": "h-ja",
+      "front": "じゃ",
+      "back": "ja",
+      "pool": "romaji-h",
+      "from": "Kana & Kanji Study · Hiragana"
+    },
+    {
+      "id": "h-ju",
+      "front": "じゅ",
+      "back": "ju",
+      "pool": "romaji-h",
+      "from": "Kana & Kanji Study · Hiragana"
+    },
+    {
+      "id": "h-jo",
+      "front": "じょ",
+      "back": "jo",
+      "pool": "romaji-h",
+      "from": "Kana & Kanji Study · Hiragana"
+    },
+    {
+      "id": "h-bya",
+      "front": "びゃ",
+      "back": "bya",
+      "pool": "romaji-h",
+      "from": "Kana & Kanji Study · Hiragana"
+    },
+    {
+      "id": "h-byu",
+      "front": "びゅ",
+      "back": "byu",
+      "pool": "romaji-h",
+      "from": "Kana & Kanji Study · Hiragana"
+    },
+    {
+      "id": "h-byo",
+      "front": "びょ",
+      "back": "byo",
+      "pool": "romaji-h",
+      "from": "Kana & Kanji Study · Hiragana"
+    },
+    {
+      "id": "h-pya",
+      "front": "ぴゃ",
+      "back": "pya",
+      "pool": "romaji-h",
+      "from": "Kana & Kanji Study · Hiragana"
+    },
+    {
+      "id": "h-pyu",
+      "front": "ぴゅ",
+      "back": "pyu",
+      "pool": "romaji-h",
+      "from": "Kana & Kanji Study · Hiragana"
+    },
+    {
+      "id": "h-pyo",
+      "front": "ぴょ",
+      "back": "pyo",
+      "pool": "romaji-h",
+      "from": "Kana & Kanji Study · Hiragana"
+    },
+    {
+      "id": "h-rule-dakuten",
+      "front": "What do the two small marks ゛ (dakuten) do to a kana?",
+      "back": "They voice the sound: k→g, s→z, t→d, h→b.",
+      "why": "Example: か ka → が ga.",
+      "from": "Kana & Kanji Study · Hiragana"
+    },
+    {
+      "id": "h-rule-handakuten",
+      "front": "What does the small circle ゜ (handakuten) do?",
+      "back": "It turns h into p.",
+      "why": "Example: は ha → ぱ pa.",
+      "from": "Kana & Kanji Study · Hiragana"
+    },
+    {
+      "id": "h-rule-small-tsu",
+      "front": "What does a small っ do in a hiragana word?",
+      "back": "It doubles the next consonant: きって (kitte, stamp).",
+      "from": "Kana & Kanji Study · Hiragana"
+    },
+    {
+      "id": "h-rule-yoon",
+      "front": "How do combinations like きゃ work?",
+      "back": "An i-sound kana plus a small ゃ, ゅ or ょ blends into one beat: き + ゃ = kya.",
+      "from": "Kana & Kanji Study · Hiragana"
+    }
+  ]
+}

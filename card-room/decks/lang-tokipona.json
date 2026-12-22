@@ -1,0 +1,1106 @@
+{
+  "id": "lang-tokipona",
+  "tile": "language",
+  "name": "Toki Pona words",
+  "blurb": "All 137 essential Toki Pona words, plus a few phrases and facts about the language.",
+  "sources": [
+    "Sound Atlas"
+  ],
+  "cards": [
+    {
+      "id": "tp-a",
+      "front": "a",
+      "back": "ah! oh! emotion or emphasis",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-akesi",
+      "front": "akesi",
+      "back": "reptile, amphibian",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-ala",
+      "front": "ala",
+      "back": "no, not, none; zero",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-alasa",
+      "front": "alasa",
+      "back": "to hunt, gather; to search, try",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-ale",
+      "front": "ale",
+      "back": "all, everything, universe; 100 in the long system (also spelled ali)",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-anpa",
+      "front": "anpa",
+      "back": "down, below; humble; to defeat",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-ante",
+      "front": "ante",
+      "back": "different, changed; to change",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-anu",
+      "front": "anu",
+      "back": "or",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-awen",
+      "front": "awen",
+      "back": "to stay, wait, keep; to keep doing (before a verb)",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-e",
+      "front": "e",
+      "back": "marks the direct object: what the action is done to",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-en",
+      "front": "en",
+      "back": "and, joining subjects only",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-epiku",
+      "front": "epiku",
+      "back": "epic, awesome (slang)",
+      "why": "One of the extra words in Toki Pona Dictionary (ku, 2021).",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-esun",
+      "front": "esun",
+      "back": "market, shop, trade",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-ijo",
+      "front": "ijo",
+      "back": "thing, something, object",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-ike",
+      "front": "ike",
+      "back": "bad, complex, wrong",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-ilo",
+      "front": "ilo",
+      "back": "tool, machine, device",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-insa",
+      "front": "insa",
+      "back": "inside, center, stomach",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-jaki",
+      "front": "jaki",
+      "back": "dirty, gross, toxic",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-jan",
+      "front": "jan",
+      "back": "person, people, someone",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-jasima",
+      "front": "jasima",
+      "back": "mirror, reflection; opposite",
+      "why": "One of the extra words in Toki Pona Dictionary (ku, 2021).",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-jelo",
+      "front": "jelo",
+      "back": "yellow",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-jo",
+      "front": "jo",
+      "back": "to have, hold, carry",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-kala",
+      "front": "kala",
+      "back": "fish, sea creature",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-kalama",
+      "front": "kalama",
+      "back": "sound, noise; to make a sound, play music",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-kama",
+      "front": "kama",
+      "back": "to come, arrive; to become (before a verb)",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-kasi",
+      "front": "kasi",
+      "back": "plant, leaf, herb",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-ken",
+      "front": "ken",
+      "back": "can, may, possible; chance",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-kepeken",
+      "front": "kepeken",
+      "back": "using, with (a tool)",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-kijetesantakalu",
+      "front": "kijetesantakalu",
+      "back": "raccoon and its relatives (a joke word)",
+      "why": "One of the extra words in Toki Pona Dictionary (ku, 2021).",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-kili",
+      "front": "kili",
+      "back": "fruit, vegetable",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-kin",
+      "front": "kin",
+      "back": "too, also, indeed (later split from a)",
+      "why": "One of the 3 synonyms listed in the official book (pu, 2014).",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-kipisi",
+      "front": "kipisi",
+      "back": "to cut, split, divide",
+      "why": "One of the extra words in Toki Pona Dictionary (ku, 2021).",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-kiwen",
+      "front": "kiwen",
+      "back": "stone, metal, hard thing",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-ko",
+      "front": "ko",
+      "back": "clay, paste, powder, goo",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-kokosila",
+      "front": "kokosila",
+      "back": "to speak another language where Toki Pona would fit (borrowed from Esperanto slang)",
+      "why": "One of the extra words in Toki Pona Dictionary (ku, 2021).",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-kon",
+      "front": "kon",
+      "back": "air, breath, spirit, essence",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-ku",
+      "front": "ku",
+      "back": "the Toki Pona Dictionary (2021); as in that book",
+      "why": "One of the extra words in Toki Pona Dictionary (ku, 2021).",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-kule",
+      "front": "kule",
+      "back": "color; colorful",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-kulupu",
+      "front": "kulupu",
+      "back": "group, community, society",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-kute",
+      "front": "kute",
+      "back": "ear; to hear, listen, obey",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-la",
+      "front": "la",
+      "back": "sets context: the part before la is the when, if or where of the sentence",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-lanpan",
+      "front": "lanpan",
+      "back": "to take, grab, steal",
+      "why": "One of the extra words in Toki Pona Dictionary (ku, 2021).",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-lape",
+      "front": "lape",
+      "back": "sleep, rest",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-laso",
+      "front": "laso",
+      "back": "blue or green (one word covers both)",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-lawa",
+      "front": "lawa",
+      "back": "head, mind; to lead or control",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-leko",
+      "front": "leko",
+      "back": "block, square, stairs",
+      "why": "One of the extra words in Toki Pona Dictionary (ku, 2021).",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-len",
+      "front": "len",
+      "back": "cloth, clothing; privacy",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-lete",
+      "front": "lete",
+      "back": "cold, raw",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-li",
+      "front": "li",
+      "back": "marks the predicate: separates who from what they do or are (dropped after mi or sina alone)",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-lili",
+      "front": "lili",
+      "back": "small, young, a little",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-linja",
+      "front": "linja",
+      "back": "long flexible thing: string, rope, hair",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-lipu",
+      "front": "lipu",
+      "back": "flat thing, paper, book, page, website",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-loje",
+      "front": "loje",
+      "back": "red",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-lon",
+      "front": "lon",
+      "back": "in, at, on; to exist, be real, be true",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-luka",
+      "front": "luka",
+      "back": "hand, arm; five",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-lukin",
+      "front": "lukin",
+      "back": "eye; to see, look, read; to try (before a verb)",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-lupa",
+      "front": "lupa",
+      "back": "hole, door, window",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-ma",
+      "front": "ma",
+      "back": "land, earth, country, outdoors",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-mama",
+      "front": "mama",
+      "back": "parent, ancestor, creator, caretaker",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-mani",
+      "front": "mani",
+      "back": "money; large farm animal",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-meli",
+      "front": "meli",
+      "back": "woman, female",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-meso",
+      "front": "meso",
+      "back": "middle, average, so-so",
+      "why": "One of the extra words in Toki Pona Dictionary (ku, 2021).",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-mi",
+      "front": "mi",
+      "back": "I, me, we; my, our",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-mije",
+      "front": "mije",
+      "back": "man, male",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-misikeke",
+      "front": "misikeke",
+      "back": "medicine; to heal",
+      "why": "One of the extra words in Toki Pona Dictionary (ku, 2021).",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-moku",
+      "front": "moku",
+      "back": "food; to eat or drink",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-moli",
+      "front": "moli",
+      "back": "death; dead; to kill",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-monsi",
+      "front": "monsi",
+      "back": "back, rear, behind",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-monsuta",
+      "front": "monsuta",
+      "back": "fear, monster; scary",
+      "why": "One of the extra words in Toki Pona Dictionary (ku, 2021).",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-mu",
+      "front": "mu",
+      "back": "any animal noise",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-mun",
+      "front": "mun",
+      "back": "moon, star, night-sky object",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-musi",
+      "front": "musi",
+      "back": "fun, game, art; to play",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-mute",
+      "front": "mute",
+      "back": "many, very, much; three or more",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-n",
+      "front": "n",
+      "back": "um, hmm: thinking aloud",
+      "why": "One of the extra words in Toki Pona Dictionary (ku, 2021).",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-namako",
+      "front": "namako",
+      "back": "extra, spice; to add flavor (later split from sin)",
+      "why": "One of the 3 synonyms listed in the official book (pu, 2014).",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-nanpa",
+      "front": "nanpa",
+      "back": "number; -th (nanpa wan, first)",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-nasa",
+      "front": "nasa",
+      "back": "strange, silly, crazy, drunk",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-nasin",
+      "front": "nasin",
+      "back": "road, path, way, method, custom",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-nena",
+      "front": "nena",
+      "back": "bump, hill, nose, button",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-ni",
+      "front": "ni",
+      "back": "this, that",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-nimi",
+      "front": "nimi",
+      "back": "word, name",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-noka",
+      "front": "noka",
+      "back": "foot, leg, bottom part",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-o",
+      "front": "o",
+      "back": "commands and calling: o moku! eat! jan Ana o, Ana!",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-oko",
+      "front": "oko",
+      "back": "eye (some speakers keep it apart from lukin)",
+      "why": "One of the 3 synonyms listed in the official book (pu, 2014).",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-olin",
+      "front": "olin",
+      "back": "love, respect; to love",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-ona",
+      "front": "ona",
+      "back": "he, she, they, it; theirs",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-open",
+      "front": "open",
+      "back": "to open, start, turn on",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-pakala",
+      "front": "pakala",
+      "back": "broken, damaged; to break; damn!",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-pali",
+      "front": "pali",
+      "back": "work, activity; to do, make",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-palisa",
+      "front": "palisa",
+      "back": "long hard thing: stick, rod",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-pan",
+      "front": "pan",
+      "back": "grain, bread, rice",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-pana",
+      "front": "pana",
+      "back": "to give, send, release",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-pi",
+      "front": "pi",
+      "back": "of: groups the words after it into one modifier (tomo pi telo nasa, house of crazy water: a bar)",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-pilin",
+      "front": "pilin",
+      "back": "feeling, heart, touch; to feel, think",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-pimeja",
+      "front": "pimeja",
+      "back": "black, dark; shadow",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-pini",
+      "front": "pini",
+      "back": "to finish, close, end; past",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-pipi",
+      "front": "pipi",
+      "back": "insect, bug",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-poka",
+      "front": "poka",
+      "back": "side, nearby; next to",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-poki",
+      "front": "poki",
+      "back": "container: box, cup, bowl",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-pona",
+      "front": "pona",
+      "back": "good, simple, fixed; to fix",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-pu",
+      "front": "pu",
+      "back": "the official Toki Pona book (2014); as in that book",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-sama",
+      "front": "sama",
+      "back": "same, similar; like, as; sibling",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-seli",
+      "front": "seli",
+      "back": "fire, heat, warmth; to cook",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-selo",
+      "front": "selo",
+      "back": "skin, shell, outer layer, boundary",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-seme",
+      "front": "seme",
+      "back": "what? which? Put it where the answer goes",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-sewi",
+      "front": "sewi",
+      "back": "up, above, sky, divine",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-sijelo",
+      "front": "sijelo",
+      "back": "body, physical state",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-sike",
+      "front": "sike",
+      "back": "circle, ball, cycle; year (with tenpo)",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-sin",
+      "front": "sin",
+      "back": "new, fresh, again, extra",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-sina",
+      "front": "sina",
+      "back": "you; your",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-sinpin",
+      "front": "sinpin",
+      "back": "face, front, wall",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-sitelen",
+      "front": "sitelen",
+      "back": "picture, symbol, writing; to draw or write",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-soko",
+      "front": "soko",
+      "back": "mushroom, fungus",
+      "why": "One of the extra words in Toki Pona Dictionary (ku, 2021).",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-sona",
+      "front": "sona",
+      "back": "knowledge; to know; to know how to (before a verb)",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-soweli",
+      "front": "soweli",
+      "back": "land mammal, animal",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-suli",
+      "front": "suli",
+      "back": "big, important, long, adult",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-suno",
+      "front": "suno",
+      "back": "sun, light; to shine",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-supa",
+      "front": "supa",
+      "back": "flat surface: table, bed, floor",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-suwi",
+      "front": "suwi",
+      "back": "sweet, cute, fragrant",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-tan",
+      "front": "tan",
+      "back": "from, because of; cause, origin",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-taso",
+      "front": "taso",
+      "back": "but (at the start); only (after a word)",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-tawa",
+      "front": "tawa",
+      "back": "to move, go; to, toward, for (as a preposition)",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-telo",
+      "front": "telo",
+      "back": "water, any liquid; to wash",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-tenpo",
+      "front": "tenpo",
+      "back": "time, moment, occasion",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-toki",
+      "front": "toki",
+      "back": "language, talk; to speak; hello!",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-tomo",
+      "front": "tomo",
+      "back": "house, building, room",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-tonsi",
+      "front": "tonsi",
+      "back": "non-binary or trans person",
+      "why": "One of the extra words in Toki Pona Dictionary (ku, 2021).",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-tu",
+      "front": "tu",
+      "back": "two; to split",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-unpa",
+      "front": "unpa",
+      "back": "sex; sexual",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-uta",
+      "front": "uta",
+      "back": "mouth, lips",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-utala",
+      "front": "utala",
+      "back": "fight, battle, challenge",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-walo",
+      "front": "walo",
+      "back": "white, light-colored",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-wan",
+      "front": "wan",
+      "back": "one; part; united",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-waso",
+      "front": "waso",
+      "back": "bird, flying creature",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-wawa",
+      "front": "wawa",
+      "back": "strong, powerful, energetic",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-weka",
+      "front": "weka",
+      "back": "away, absent; to remove",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tp-wile",
+      "front": "wile",
+      "back": "want, need, must; to want to (before a verb)",
+      "pool": "tp",
+      "from": "Sound Atlas · Toki Pona · Words"
+    },
+    {
+      "id": "tpp-jan-pona",
+      "front": "jan pona",
+      "back": "good person: friend",
+      "why": "Modifiers come after the main word, and each one narrows it down.",
+      "from": "Sound Atlas · Toki Pona · Modifiers"
+    },
+    {
+      "id": "tpp-tomo-tawa",
+      "front": "tomo tawa",
+      "back": "moving building: car",
+      "why": "Modifiers come after the main word, and each one narrows it down.",
+      "from": "Sound Atlas · Toki Pona · Modifiers"
+    },
+    {
+      "id": "tpp-telo-nasa",
+      "front": "telo nasa",
+      "back": "crazy water: alcohol",
+      "why": "Modifiers come after the main word, and each one narrows it down.",
+      "from": "Sound Atlas · Toki Pona · Modifiers"
+    },
+    {
+      "id": "tpp-tomo-pi-telo-nasa",
+      "front": "tomo pi telo nasa",
+      "back": "a building of crazy water: a bar",
+      "why": "pi bundles the words after it into one modifier.",
+      "from": "Sound Atlas · Toki Pona · pi"
+    },
+    {
+      "id": "tpp-toki",
+      "front": "toki!",
+      "back": "Hello! (literally: language!)",
+      "from": "Sound Atlas · Toki Pona · Everyday phrases"
+    },
+    {
+      "id": "tpp-mi-pona",
+      "front": "mi pona.",
+      "back": "I'm good.",
+      "from": "Sound Atlas · Toki Pona · Everyday phrases"
+    },
+    {
+      "id": "tpp-pona",
+      "front": "pona!",
+      "back": "Thanks! Good!",
+      "from": "Sound Atlas · Toki Pona · Everyday phrases"
+    },
+    {
+      "id": "tpp-o-tawa-pona",
+      "front": "o tawa pona.",
+      "back": "Goodbye (to someone leaving): go well.",
+      "from": "Sound Atlas · Toki Pona · Everyday phrases"
+    },
+    {
+      "id": "tpp-o-awen-pona",
+      "front": "o awen pona.",
+      "back": "Goodbye (to someone staying): stay well.",
+      "from": "Sound Atlas · Toki Pona · Everyday phrases"
+    },
+    {
+      "id": "tpp-mi-sona-ala",
+      "front": "mi sona ala.",
+      "back": "I don't know.",
+      "from": "Sound Atlas · Toki Pona · Everyday phrases"
+    },
+    {
+      "id": "tpf-creator",
+      "front": "Who created Toki Pona, and when was it first shared?",
+      "back": "Sonja Lang, a Canadian linguist; first shared online in 2001",
+      "why": "Its idea: say a lot with very little, and simplify thought along the way.",
+      "from": "Sound Atlas · Toki Pona"
+    },
+    {
+      "id": "tpf-name",
+      "front": "What does “toki pona” mean?",
+      "back": "Good language",
+      "from": "Sound Atlas · Toki Pona"
+    },
+    {
+      "id": "tpf-pu",
+      "front": "How many words are in pu, the official Toki Pona book (2014)?",
+      "back": "120 words plus 3 synonyms",
+      "why": "Toki Pona Dictionary (ku, 2021) lists 137 essential words, based on how speakers actually use it.",
+      "from": "Sound Atlas · Toki Pona"
+    },
+    {
+      "id": "tpf-letters",
+      "front": "How many letters does Toki Pona use?",
+      "back": "14: a e i o u · j k l m n p s t w",
+      "why": "Vowels as in Spanish or Italian; j sounds like English y. Every word is lowercase, and stress falls on the first syllable.",
+      "from": "Sound Atlas · Toki Pona"
+    },
+    {
+      "id": "tpf-syllables",
+      "front": "Which four syllables does Toki Pona never use?",
+      "back": "ji, ti, wo and wu",
+      "why": "They are hard to tell apart from other syllables.",
+      "from": "Sound Atlas · Toki Pona"
+    },
+    {
+      "id": "tpf-tense",
+      "front": "Toki Pona has no tenses. How do you say “I slept”?",
+      "back": "tenpo pini la mi lape.",
+      "why": "Whatever comes before la is the setting: “in the past time, I sleep.”",
+      "from": "Sound Atlas · Toki Pona"
+    },
+    {
+      "id": "tpf-question",
+      "front": "Toki Pona: how do you ask “Are you eating?” without seme?",
+      "back": "sina moku ala moku?",
+      "why": "Repeat the verb with ala between. Answer moku (yes) or moku ala (no).",
+      "from": "Sound Atlas · Toki Pona"
+    },
+    {
+      "id": "tpf-script",
+      "front": "What is sitelen pona?",
+      "back": "A Toki Pona script that gives every word one picture",
+      "why": "A circle for sike, a little house for tomo. Names go inside a box called a cartouche.",
+      "from": "Sound Atlas · Toki Pona"
+    }
+  ]
+}

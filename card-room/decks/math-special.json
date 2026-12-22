@@ -1,0 +1,440 @@
+{
+  "id": "math-special",
+  "tile": "math",
+  "name": "Special numbers",
+  "blurb": "Zero and infinity, π, e, i, φ, √2, γ, 1729, giant numbers, and the constants that define the SI units.",
+  "sources": [
+    "Number Lab"
+  ],
+  "cards": [
+    {
+      "id": "zero-times",
+      "front": "Why must a · 0 = 0 in any ring?",
+      "back": "Distributivity forces it: \\(a\\cdot0=a\\cdot(0+0)=a\\cdot0+a\\cdot0\\), so \\(a\\cdot0=0\\).",
+      "why": "Nothing about \"nothingness\" is needed.",
+      "from": "Number Lab · Zero"
+    },
+    {
+      "id": "zero-div",
+      "front": "Why do 1/0 and 0/0 fail in different ways?",
+      "back": "1/0 has no candidate answer; 0/0 has too many.",
+      "why": "a/b means \"the x with b·x = a\". \\(0\\cdot x=1\\) has no solution; \\(0\\cdot x=0\\) is solved by every x. Neither is \"infinity\".",
+      "from": "Number Lab · Zero"
+    },
+    {
+      "id": "zero-zero-zero",
+      "front": "What value is \\(0^0\\) usually given, and why?",
+      "back": "1, by convention.",
+      "why": "As a limit it is indeterminate, but \\(0^0=1\\) makes the binomial theorem and power series at x = 0 (such as \\(e^x=\\sum x^n/n!\\)) come out right.",
+      "from": "Number Lab · Zero"
+    },
+    {
+      "id": "zero-brahmagupta",
+      "front": "Who first treated zero as a number with rules, and when?",
+      "back": "Brahmagupta, in India, in 628 CE.",
+      "why": "His rules included a + 0 = a, a − a = 0 and a · 0 = 0. Earlier, Babylon used zero only as a placeholder.",
+      "from": "Number Lab · Zero"
+    },
+    {
+      "id": "hilbert-idea",
+      "front": "What fact about infinite sets does Hilbert's hotel illustrate?",
+      "back": "An infinite set can be matched one-to-one with a proper part of itself.",
+      "why": "Dedekind made that the definition of infinite.",
+      "from": "Number Lab · Hilbert's hotel"
+    },
+    {
+      "id": "hilbert-rationals",
+      "front": "Hilbert's hotel is full. Infinitely many new guests arrive, one for each rational number. Can they all be housed?",
+      "back": "Yes: the rationals are countable.",
+      "why": "List fractions p/q in lowest terms by increasing p + q, move current guests to room 2n, and the new guests fill the odd rooms.",
+      "from": "Number Lab · Hilbert's hotel"
+    },
+    {
+      "id": "cantor-sizes",
+      "front": "Which is bigger, the set of whole numbers or the set of real numbers?",
+      "back": "The reals: \\(|\\mathbb R|=2^{\\aleph_0}>\\aleph_0=|\\mathbb N|\\).",
+      "why": "The reals are uncountable; ℕ, ℤ and ℚ are all countable.",
+      "from": "Number Lab · Infinity and Cantor"
+    },
+    {
+      "id": "cantor-diagonal",
+      "front": "How does the diagonal argument show no list contains every infinite binary sequence?",
+      "back": "Build a new sequence that differs from the nth listed sequence in its nth place; it is not on the list.",
+      "why": "\\(t(n)=1-s_n(n)\\). The same move proves the halting problem and Russell's paradox.",
+      "from": "Number Lab · Infinity and Cantor"
+    },
+    {
+      "id": "ordinals-1-omega",
+      "front": "Are the ordinals 1 + ω and ω + 1 the same?",
+      "back": "No: 1 + ω = ω, but ω + 1 comes after ω.",
+      "why": "A point put in front of ω is swallowed by it; a point added after ω is not.",
+      "from": "Number Lab · Ordinal numbers"
+    },
+    {
+      "id": "ordinals-vs-cardinals",
+      "front": "What do cardinals measure, and what do ordinals measure?",
+      "back": "Cardinals measure size; ordinals measure order.",
+      "why": "ω and ω·2 are the same size but different shapes.",
+      "from": "Number Lab · Ordinal numbers"
+    },
+    {
+      "id": "aleph-ch",
+      "front": "What does the continuum hypothesis say?",
+      "back": "\\(2^{\\aleph_0}=\\aleph_1\\): no size of infinity lies strictly between ℕ and ℝ.",
+      "from": "Number Lab · Aleph numbers and the continuum hypothesis"
+    },
+    {
+      "id": "aleph-independent",
+      "front": "What is the status of the continuum hypothesis?",
+      "back": "Independent of ZFC: neither provable nor refutable.",
+      "why": "Settled by Gödel (1940) and Cohen (1963). Cohen's method, forcing, became the standard tool of set theory.",
+      "from": "Number Lab · Aleph numbers and the continuum hypothesis"
+    },
+    {
+      "id": "surreal-rule",
+      "front": "What is Conway's one rule for building the surreal numbers?",
+      "back": "\\(x=\\{L\\mid R\\}\\), where every member of L is less than every member of R.",
+      "why": "From nothing it builds 0, ½, ω, 1/ω and every real.",
+      "from": "Number Lab · Surreal numbers"
+    },
+    {
+      "id": "pi-def",
+      "front": "Define π, and give it to 10 decimals.",
+      "back": "The ratio of a circle's circumference to its diameter: 3.14159 26535…",
+      "from": "Number Lab · Pi"
+    },
+    {
+      "id": "pi-355",
+      "front": "How good an approximation of π is 355/113, and who found it?",
+      "back": "Correct to six decimals; Zu Chongzhi, 5th century CE.",
+      "why": "It is a convergent of π's continued fraction [3; 7, 15, 1, 292, …]; the large next term 292 makes it unusually good.",
+      "from": "Number Lab · Pi"
+    },
+    {
+      "id": "pi-symbol",
+      "front": "Who introduced the symbol π, and who made it popular?",
+      "back": "William Jones in 1706; Euler popularized it.",
+      "from": "Number Lab · Pi"
+    },
+    {
+      "id": "pi-circle-squaring",
+      "front": "Why is \"squaring the circle\" with compass and straightedge impossible?",
+      "back": "Because π is transcendental (Lindemann, 1882).",
+      "from": "Number Lab · Transcendental numbers"
+    },
+    {
+      "id": "sqrt2-def",
+      "front": "What is √2 geometrically, and its value to 5 decimals?",
+      "back": "The diagonal of a unit square; 1.41421…",
+      "why": "The first number proved not to be a fraction.",
+      "from": "Number Lab · Square root of 2"
+    },
+    {
+      "id": "sqrt2-plus-sqrt3",
+      "front": "Is √2 + √3 rational?",
+      "back": "No, it is irrational (but algebraic).",
+      "why": "If it equalled r, then \\(r^2=5+2\\sqrt6\\) would make √6 rational. It is a root of \\(x^4-10x^2+1\\).",
+      "from": "Number Lab · Square root of 2"
+    },
+    {
+      "id": "phi-def",
+      "front": "What equation defines the golden ratio φ, and what is its value?",
+      "back": "\\(\\varphi^2=\\varphi+1\\); \\(\\varphi=\\frac{1+\\sqrt5}{2}=1.618034\\ldots\\)",
+      "why": "It is one more than its own reciprocal.",
+      "from": "Number Lab · Golden ratio"
+    },
+    {
+      "id": "phi-powers",
+      "front": "Write \\(\\varphi^5\\) as \\(a+b\\varphi\\) with whole numbers a and b.",
+      "back": "\\(5\\varphi+3\\)",
+      "why": "Replace \\(\\varphi^2\\) by \\(\\varphi+1\\) each time. In general \\(\\varphi^n=F_n\\varphi+F_{n-1}\\), with Fibonacci numbers.",
+      "from": "Number Lab · Golden ratio"
+    },
+    {
+      "id": "phi-hardest",
+      "front": "In what sense is φ an extreme number?",
+      "back": "It is the hardest number to approximate by fractions.",
+      "from": "Number Lab · Golden ratio"
+    },
+    {
+      "id": "e-defs",
+      "front": "Give two definitions of e and its value.",
+      "back": "\\(e=\\lim_{n\\to\\infty}(1+\\frac1n)^n=\\sum_{k\\ge0}\\frac1{k!}=2.71828\\,18284\\ldots\\)",
+      "from": "Number Lab · e"
+    },
+    {
+      "id": "e-special",
+      "front": "What makes e the natural base for exponentials?",
+      "back": "\\(e^x\\) is the only exponential that is its own derivative: growth rate equals size.",
+      "from": "Number Lab · e"
+    },
+    {
+      "id": "e-drug",
+      "front": "A drug has a half-life of 6 hours. What fraction remains after 24 hours?",
+      "back": "1/16, about 6.25%.",
+      "why": "24 hours is four half-lives. Rate constant \\(k=\\ln2/6\\ \\text{h}=0.1155\\ \\text{h}^{-1}\\).",
+      "from": "Number Lab · e"
+    },
+    {
+      "id": "e-hermite",
+      "front": "Who first proved e transcendental, and when?",
+      "back": "Hermite, in 1873.",
+      "why": "It was the first \"natural\" constant proved transcendental.",
+      "from": "Number Lab · e"
+    },
+    {
+      "id": "i-to-i",
+      "front": "What is \\(i^i\\)?",
+      "back": "A real number: \\(e^{-\\pi/2}\\approx0.2079\\) (principal value).",
+      "why": "\\(i=e^{i\\pi/2}\\), so \\(i^i=e^{i\\cdot i\\pi/2}=e^{-\\pi/2}\\).",
+      "from": "Number Lab · i"
+    },
+    {
+      "id": "i-imaginary",
+      "front": "Who coined the word \"imaginary\" for numbers like i, and how was it meant?",
+      "back": "Descartes, in 1637, as a put-down.",
+      "from": "Number Lab · i"
+    },
+    {
+      "id": "euler-identity",
+      "front": "State Euler's identity.",
+      "back": "\\(e^{i\\pi}+1=0\\)",
+      "why": "Five constants, three operations, one equation.",
+      "from": "Number Lab · Euler's identity"
+    },
+    {
+      "id": "euler-formula",
+      "front": "State Euler's formula.",
+      "back": "\\(e^{i\\theta}=\\cos\\theta+i\\sin\\theta\\)",
+      "why": "Exponentials of imaginary numbers are rotations; it turns trigonometry into algebra.",
+      "from": "Number Lab · Euler's identity"
+    },
+    {
+      "id": "trans-def",
+      "front": "What is a transcendental number?",
+      "back": "One that is not a root of any nonzero polynomial with integer coefficients.",
+      "from": "Number Lab · Transcendental numbers"
+    },
+    {
+      "id": "trans-most",
+      "front": "Are most real numbers algebraic or transcendental?",
+      "back": "Transcendental: almost all of them.",
+      "why": "The algebraic numbers (every rational, √2, φ, i, …) form a countable set; Cantor showed this in 1874.",
+      "from": "Number Lab · Transcendental numbers"
+    },
+    {
+      "id": "trans-ln2",
+      "front": "Is ln 2 transcendental?",
+      "back": "Yes.",
+      "why": "By Lindemann–Weierstrass, if ln 2 were algebraic then e^(ln 2) = 2 would be transcendental, which it is not.",
+      "from": "Number Lab · Transcendental numbers"
+    },
+    {
+      "id": "trans-e-plus-pi",
+      "front": "Is e + π known to be irrational?",
+      "back": "No: nobody has proved it.",
+      "from": "Number Lab · Transcendental numbers"
+    },
+    {
+      "id": "gamma-def",
+      "front": "Define the Euler–Mascheroni constant γ.",
+      "back": "\\(\\gamma=\\lim_{n\\to\\infty}\\Big(\\sum_{k=1}^n\\frac1k-\\ln n\\Big)=0.57721\\ldots\\)",
+      "why": "The gap between the harmonic series and the logarithm.",
+      "from": "Number Lab · Euler-Mascheroni γ"
+    },
+    {
+      "id": "gamma-h1000",
+      "front": "Estimate \\(H_{1000}=1+\\frac12+\\cdots+\\frac1{1000}\\) without adding.",
+      "back": "\\(\\ln1000+\\gamma+\\frac1{2000}\\approx7.4855\\)",
+      "why": "The true value is 7.48547.",
+      "from": "Number Lab · Euler-Mascheroni γ"
+    },
+    {
+      "id": "feigenbaum-delta",
+      "front": "What is Feigenbaum's constant δ?",
+      "back": "About 4.6692: the ratio by which successive period-doubling intervals shrink on the way to chaos.",
+      "why": "It is universal: dripping faucets, convection and circuits all show it.",
+      "from": "Number Lab · Feigenbaum constants"
+    },
+    {
+      "id": "feigenbaum-logistic",
+      "front": "For the logistic map x → rx(1 − x), at what r does the fixed point lose stability?",
+      "back": "r = 3.",
+      "why": "The fixed point is \\(x^*=1-1/r\\) with slope \\(2-r\\); at r = 3 the slope reaches −1 and a 2-cycle is born.",
+      "from": "Number Lab · Feigenbaum constants"
+    },
+    {
+      "id": "taxicab-1729",
+      "front": "Why is 1729 famous?",
+      "back": "It is the smallest number that is a sum of two cubes in two ways: \\(1^3+12^3=9^3+10^3\\).",
+      "why": "Hardy called his taxi's number dull; Ramanujan replied that it was very interesting.",
+      "from": "Number Lab · 1729 and taxicab numbers"
+    },
+    {
+      "id": "taxicab-carmichael",
+      "front": "1729 = 7 · 13 · 19 is what special kind of number?",
+      "back": "A Carmichael number.",
+      "why": "It is squarefree and 6, 12 and 18 all divide 1728 (Korselt's criterion).",
+      "from": "Number Lab · 1729 and taxicab numbers"
+    },
+    {
+      "id": "minus12",
+      "front": "In what sense does 1 + 2 + 3 + ⋯ \"equal\" −1/12?",
+      "back": "The zeta function, analytically continued, gives \\(\\zeta(-1)=-\\frac1{12}\\).",
+      "why": "The series itself diverges; −1/12 is the finite information the continuation extracts.",
+      "from": "Number Lab · −1/12"
+    },
+    {
+      "id": "minus12-zeta0",
+      "front": "By the same zeta method, what is the \"sum\" 1 + 1 + 1 + ⋯?",
+      "back": "\\(\\zeta(0)=-\\frac12\\)",
+      "from": "Number Lab · −1/12"
+    },
+    {
+      "id": "knuth-tower",
+      "front": "What is \\(3\\uparrow\\uparrow3\\) in Knuth's arrows?",
+      "back": "\\(3^{3^3}=3^{27}\\approx7.6\\times10^{12}\\)",
+      "why": "Towers are evaluated from the top down, so it is not \\((3^3)^3=3^9=19\\,683\\).",
+      "from": "Number Lab · Graham's number and TREE(3)"
+    },
+    {
+      "id": "knuth-compare",
+      "front": "Which is bigger: \\(2\\uparrow\\uparrow4\\) or \\(4\\uparrow\\uparrow2\\)?",
+      "back": "\\(2\\uparrow\\uparrow4=2^{16}=65\\,536\\), far bigger than \\(4\\uparrow\\uparrow2=256\\).",
+      "from": "Number Lab · Graham's number and TREE(3)"
+    },
+    {
+      "id": "graham-def",
+      "front": "How is Graham's number G defined?",
+      "back": "\\(g_1=3\\uparrow\\uparrow\\uparrow\\uparrow3\\), \\(g_{n+1}=3\\uparrow^{g_n}3\\), and \\(G=g_{64}\\).",
+      "from": "Number Lab · Graham's number and TREE(3)"
+    },
+    {
+      "id": "bb-def",
+      "front": "What is the busy beaver number BB(n)?",
+      "back": "The most steps an n-state, 2-symbol Turing machine can run and still halt.",
+      "from": "Number Lab · Busy beaver"
+    },
+    {
+      "id": "bb-values",
+      "front": "Give the known busy beaver values BB(1) to BB(5).",
+      "back": "1, 6, 21, 107 and 47,176,870.",
+      "why": "BB(5) was confirmed in 2024 by the bbchallenge online collaboration.",
+      "from": "Number Lab · Busy beaver"
+    },
+    {
+      "id": "bb-uncomputable",
+      "front": "Why can no program compute BB(n)?",
+      "back": "Knowing BB(n) would decide halting for every n-state machine.",
+      "why": "No program can decide halting in general (Turing, 1936).",
+      "from": "Number Lab · Busy beaver"
+    },
+    {
+      "id": "gate-ramsey",
+      "front": "Ramsey theory: among any 6 people, what must be true?",
+      "back": "Some 3 are mutual friends or some 3 are mutual strangers.",
+      "why": "Complete disorder is impossible.",
+      "from": "Number Lab · Glossary: Ramsey theory"
+    },
+    {
+      "id": "c-light",
+      "front": "What is the speed of light c, and why is it exact?",
+      "back": "299 792 458 m/s, exact since 1983.",
+      "why": "It now defines the metre.",
+      "from": "Number Lab · Speed of light c"
+    },
+    {
+      "id": "c-sunlight",
+      "front": "How long does sunlight take to reach Earth?",
+      "back": "About 499 s: 8 minutes 19 seconds.",
+      "why": "1 au = 149 597 870 700 m divided by c.",
+      "from": "Number Lab · Speed of light c"
+    },
+    {
+      "id": "si-2019",
+      "front": "Which seven constants were fixed exactly in the 2019 SI?",
+      "back": "Δν_Cs, c, h, e, k, N_A and K_cd.",
+      "why": "Since then every base unit is tied to a constant of nature; the kilogram is no longer a lump of metal.",
+      "from": "Number Lab · The 2019 SI redefinition"
+    },
+    {
+      "id": "planck-h",
+      "front": "Value of the Planck constant h?",
+      "back": "6.626 070 15 × 10⁻³⁴ J s, exact since 2019.",
+      "why": "ħ = h/2π ≈ 1.054 571 817 × 10⁻³⁴ J s. h now defines the kilogram.",
+      "from": "Number Lab · Planck constant h and ħ"
+    },
+    {
+      "id": "photon-rule",
+      "front": "Quick rule for a photon's energy in eV from its wavelength in nm?",
+      "back": "E ≈ 1240 / λ",
+      "why": "Green light at 500 nm: about 2.48 eV. Visible photons carry 1.6 to 3.3 eV.",
+      "from": "Number Lab · Planck constant h and ħ"
+    },
+    {
+      "id": "charge-e",
+      "front": "Value of the elementary charge e?",
+      "back": "1.602 176 634 × 10⁻¹⁹ C, exact since 2019.",
+      "why": "Every free charge is a whole multiple of e.",
+      "from": "Number Lab · Elementary charge e"
+    },
+    {
+      "id": "boltzmann-k",
+      "front": "Value of the Boltzmann constant k, and what is kT at body temperature?",
+      "back": "1.380 649 × 10⁻²³ J/K; kT ≈ 26.7 meV at 310 K.",
+      "why": "k is the exchange rate between temperature and energy.",
+      "from": "Number Lab · Boltzmann constant k"
+    },
+    {
+      "id": "avogadro",
+      "front": "Value of the Avogadro constant?",
+      "back": "6.022 140 76 × 10²³ per mole, exact since 2019.",
+      "from": "Number Lab · Avogadro constant"
+    },
+    {
+      "id": "big-g",
+      "front": "Value of the gravitational constant G, and what is notable about it?",
+      "back": "6.674 30 × 10⁻¹¹ m³ kg⁻¹ s⁻²; it is the least precisely known fundamental constant.",
+      "from": "Number Lab · Gravitational constant G"
+    },
+    {
+      "id": "alpha",
+      "front": "What is the fine-structure constant α?",
+      "back": "About 1/137.036: the dimensionless strength of electromagnetism.",
+      "why": "\\(\\alpha=\\frac{e^2}{4\\pi\\varepsilon_0\\hbar c}\\). The electron in hydrogen's ground state moves at αc, about 0.73% of c.",
+      "from": "Number Lab · Fine-structure constant α"
+    },
+    {
+      "id": "mu-ratio",
+      "front": "About how many times heavier is a proton than an electron?",
+      "back": "About 1836.",
+      "why": "The reason atoms have tiny heavy nuclei and chemistry is about electrons.",
+      "from": "Number Lab · Proton to electron mass ratio"
+    },
+    {
+      "id": "eps-mu-c",
+      "front": "How are ε₀, μ₀ and the speed of light related?",
+      "back": "\\(\\varepsilon_0\\mu_0c^2=1\\), so \\(c=1/\\sqrt{\\mu_0\\varepsilon_0}\\).",
+      "from": "Number Lab · Vacuum permittivity and permeability"
+    },
+    {
+      "id": "gas-r",
+      "front": "What is the gas constant R, in terms of other constants, and its value?",
+      "back": "\\(R=N_Ak\\approx8.314\\ \\text{J mol}^{-1}\\text{K}^{-1}\\)",
+      "from": "Number Lab · Gas constant R"
+    },
+    {
+      "id": "faraday",
+      "front": "What is the Faraday constant F?",
+      "back": "The charge on a mole of electrons: \\(F=N_Ae\\approx96\\,485\\ \\text{C/mol}\\).",
+      "from": "Number Lab · Faraday constant F"
+    },
+    {
+      "id": "planck-length",
+      "front": "What is the Planck length?",
+      "back": "\\(\\ell_P=\\sqrt{\\hbar G/c^3}\\approx1.616\\times10^{-35}\\) m",
+      "why": "The scale where gravity and quantum mechanics both matter.",
+      "from": "Number Lab · Planck units"
+    }
+  ]
+}

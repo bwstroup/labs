@@ -1,0 +1,1142 @@
+{
+  "id": "sci-earth",
+  "tile": "science",
+  "name": "Earth science",
+  "blurb": "Water, carbon and nitrogen cycles, weather and climate, and soil, from the kids’ Earth Lab.",
+  "sources": [
+    "Earth Lab"
+  ],
+  "cards": [
+    {
+      "id": "earth-cycles-what-makes-water-evaporate-from-the",
+      "front": "What makes water evaporate from the ocean?",
+      "back": "The sun’s heat",
+      "why": "The sun’s energy warms water and turns some of it into vapor.",
+      "choices": [
+        "The wind’s sound",
+        "The moon’s light",
+        "The sun’s heat"
+      ],
+      "answer": 2,
+      "from": "Earth Lab · Cycles"
+    },
+    {
+      "id": "earth-cycles-a-cloud-is-made-of",
+      "front": "A cloud is made of…",
+      "back": "Tiny drops of water or ice",
+      "why": "Water vapor cools and condenses into tiny drops or ice crystals.",
+      "choices": [
+        "Smoke",
+        "Cotton",
+        "Tiny drops of water or ice"
+      ],
+      "answer": 2,
+      "from": "Earth Lab · Cycles"
+    },
+    {
+      "id": "earth-cycles-rain-snow-sleet-and-hail-are",
+      "front": "Rain, snow, sleet and hail are all called…",
+      "back": "Precipitation",
+      "why": "Precipitation is any water falling from clouds.",
+      "choices": [
+        "Evaporation",
+        "Pollination",
+        "Precipitation"
+      ],
+      "answer": 2,
+      "from": "Earth Lab · Cycles"
+    },
+    {
+      "id": "earth-cycles-where-do-rivers-carry-rainwater",
+      "front": "Where do rivers carry rainwater?",
+      "back": "To lakes and the ocean",
+      "why": "Rivers flow downhill to lakes and oceans.",
+      "choices": [
+        "Up into the clouds",
+        "Into the sun",
+        "To lakes and the ocean"
+      ],
+      "answer": 2,
+      "from": "Earth Lab · Cycles"
+    },
+    {
+      "id": "earth-cycles-what-gas-do-leaves-take-in",
+      "front": "What gas do leaves take in to make food?",
+      "back": "Carbon dioxide",
+      "why": "Plants use carbon dioxide, water and sunlight to make sugar.",
+      "choices": [
+        "Carbon dioxide",
+        "Helium",
+        "Steam"
+      ],
+      "answer": 0,
+      "from": "Earth Lab · Cycles"
+    },
+    {
+      "id": "earth-cycles-when-you-breathe-out-you-give",
+      "front": "When you breathe out, you give off…",
+      "back": "Carbon dioxide",
+      "why": "Your body uses food for energy and breathes out carbon dioxide.",
+      "choices": [
+        "Nitrogen fertilizer",
+        "Rain",
+        "Carbon dioxide"
+      ],
+      "answer": 2,
+      "from": "Earth Lab · Cycles"
+    },
+    {
+      "id": "earth-cycles-what-lives-inside-the-bumps-on",
+      "front": "What lives inside the bumps on bean roots?",
+      "back": "Tiny bacteria",
+      "why": "The bacteria turn nitrogen from the air into plant food.",
+      "choices": [
+        "Ants",
+        "Tiny bacteria",
+        "Seeds"
+      ],
+      "answer": 1,
+      "from": "Earth Lab · Cycles"
+    },
+    {
+      "id": "earth-cycles-most-of-the-air-is-made",
+      "front": "Most of the air is made of…",
+      "back": "Nitrogen",
+      "why": "About 78% of the air is nitrogen gas.",
+      "choices": [
+        "Nitrogen",
+        "Oxygen",
+        "Carbon dioxide"
+      ],
+      "answer": 0,
+      "from": "Earth Lab · Cycles"
+    },
+    {
+      "id": "earth-cycles-water-vapor-coming-out-of-plant",
+      "front": "Water vapor coming out of plant leaves is called…",
+      "back": "Transpiration",
+      "why": "Plants pull water up from the roots and release it from tiny holes in their leaves.",
+      "choices": [
+        "Precipitation",
+        "Erosion",
+        "Transpiration"
+      ],
+      "answer": 2,
+      "from": "Earth Lab · Cycles"
+    },
+    {
+      "id": "earth-cycles-when-ocean-water-evaporates-what-stays",
+      "front": "When ocean water evaporates, what stays behind?",
+      "back": "The salt",
+      "why": "Only the water evaporates, so rain is fresh water.",
+      "choices": [
+        "The fish",
+        "The salt",
+        "The waves"
+      ],
+      "answer": 1,
+      "from": "Earth Lab · Cycles"
+    },
+    {
+      "id": "earth-cycles-water-that-sinks-deep-into-the",
+      "front": "Water that sinks deep into the ground and fills the spaces between sand and rock is…",
+      "back": "Groundwater",
+      "why": "Wells and springs get their water from groundwater.",
+      "choices": [
+        "A cloud",
+        "Runoff",
+        "Groundwater"
+      ],
+      "answer": 2,
+      "from": "Earth Lab · Cycles"
+    },
+    {
+      "id": "earth-cycles-which-plants-grow-root-bumps-with",
+      "front": "Which plants grow root bumps with nitrogen bacteria?",
+      "back": "Beans, peas and clover",
+      "why": "These plants are legumes, which partner with these bacteria.",
+      "choices": [
+        "Pine trees and ferns",
+        "Beans, peas and clover",
+        "Mushrooms and moss"
+      ],
+      "answer": 1,
+      "from": "Earth Lab · Cycles"
+    },
+    {
+      "id": "earth-cycles-what-does-a-bean-plant-give",
+      "front": "What does a bean plant give its root bacteria?",
+      "back": "Sugar",
+      "why": "It’s a trade: sugar for the bacteria, nitrogen for the plant.",
+      "choices": [
+        "Sugar",
+        "Salt",
+        "Sand"
+      ],
+      "answer": 0,
+      "from": "Earth Lab · Cycles"
+    },
+    {
+      "id": "earth-cycles-who-breaks-down-fallen-leaves-and",
+      "front": "Who breaks down fallen leaves and puts carbon and nitrogen back to work?",
+      "back": "Fungi and bacteria",
+      "why": "Decomposers are nature’s recyclers.",
+      "choices": [
+        "Fungi and bacteria",
+        "Clouds",
+        "Rocks"
+      ],
+      "answer": 0,
+      "from": "Earth Lab · Cycles"
+    },
+    {
+      "id": "earth-cycles-photosynthesis-gives-off-which-gas",
+      "front": "Photosynthesis gives off which gas?",
+      "back": "Oxygen",
+      "why": "Plants release oxygen when they make sugar.",
+      "choices": [
+        "Oxygen",
+        "Carbon dioxide",
+        "Nitrogen"
+      ],
+      "answer": 0,
+      "from": "Earth Lab · Cycles"
+    },
+    {
+      "id": "earth-cycles-a-plant-that-doesn-t-get",
+      "front": "A plant that doesn’t get enough nitrogen often has…",
+      "back": "Pale yellow leaves",
+      "why": "Plants need nitrogen to make the green stuff in leaves.",
+      "choices": [
+        "Purple flowers",
+        "Extra-tall stems",
+        "Pale yellow leaves"
+      ],
+      "answer": 2,
+      "from": "Earth Lab · Cycles"
+    },
+    {
+      "id": "earth-cycles-water-vapor-needs-something-to-condense",
+      "front": "Water vapor needs something to condense on. What?",
+      "back": "Tiny specks of dust, salt or smoke",
+      "why": "These specks give vapor a surface to form droplets on.",
+      "choices": [
+        "Birds",
+        "Tiny specks of dust, salt or smoke",
+        "Sunbeams"
+      ],
+      "answer": 1,
+      "from": "Earth Lab · Cycles"
+    },
+    {
+      "id": "earth-cycles-about-how-many-cloud-droplets-make",
+      "front": "About how many cloud droplets make one raindrop?",
+      "back": "About a million",
+      "why": "Cloud droplets are tiny, so it takes about a million joining together.",
+      "choices": [
+        "About ten",
+        "About a hundred",
+        "About a million"
+      ],
+      "answer": 2,
+      "from": "Earth Lab · Cycles"
+    },
+    {
+      "id": "earth-cycles-the-ohio-river-flows-into-which",
+      "front": "The Ohio River flows into which river?",
+      "back": "The Mississippi",
+      "why": "They meet at Cairo, Illinois.",
+      "choices": [
+        "The Mississippi",
+        "The Colorado",
+        "The Hudson"
+      ],
+      "answer": 0,
+      "from": "Earth Lab · Cycles"
+    },
+    {
+      "id": "earth-cycles-coal-formed-mostly-from",
+      "front": "Coal formed mostly from…",
+      "back": "Plants buried millions of years ago",
+      "why": "Heat and pressure turned buried swamp plants into coal.",
+      "choices": [
+        "Plants buried millions of years ago",
+        "Melted rocks from volcanoes",
+        "Old rainwater"
+      ],
+      "answer": 0,
+      "from": "Earth Lab · Cycles"
+    },
+    {
+      "id": "earth-cycles-before-factories-air-had-about-280",
+      "front": "Before factories, air had about 280 parts per million of carbon dioxide. Today it has…",
+      "back": "More than 420",
+      "why": "Burning fossil fuels has added carbon dioxide faster than nature removes it.",
+      "choices": [
+        "About 100",
+        "About 280, the same",
+        "More than 420"
+      ],
+      "answer": 2,
+      "from": "Earth Lab · Cycles"
+    },
+    {
+      "id": "earth-cycles-about-what-share-of-the-extra",
+      "front": "About what share of the extra carbon dioxide from people does the ocean soak up?",
+      "back": "More than a quarter",
+      "why": "The ocean takes more than a quarter and land plants about a fifth. Together that’s about half.",
+      "choices": [
+        "All of it",
+        "None of it",
+        "More than a quarter"
+      ],
+      "answer": 2,
+      "from": "Earth Lab · Cycles"
+    },
+    {
+      "id": "earth-cycles-the-bacteria-in-bean-root-bumps",
+      "front": "The bacteria in bean-root bumps turn nitrogen gas into…",
+      "back": "Ammonia, a kind of plant food",
+      "why": "Ammonia is a form of nitrogen plants can use.",
+      "choices": [
+        "Ammonia, a kind of plant food",
+        "Oxygen",
+        "Sugar"
+      ],
+      "answer": 0,
+      "from": "Earth Lab · Cycles"
+    },
+    {
+      "id": "earth-cycles-how-do-farmers-use-the-nitrogen",
+      "front": "How do farmers use the nitrogen cycle when they switch a field from soybeans to corn?",
+      "back": "The corn usually needs less fertilizer",
+      "why": "Soybeans are legumes, and field tests show the next corn crop usually needs less nitrogen fertilizer.",
+      "choices": [
+        "The corn grows without sunlight",
+        "The soybeans turn into corn",
+        "The corn usually needs less fertilizer"
+      ],
+      "answer": 2,
+      "from": "Earth Lab · Cycles"
+    },
+    {
+      "id": "earth-weather-is-the-greenhouse-effect-bad",
+      "front": "Is the greenhouse effect bad?",
+      "back": "No, we need it, but too much makes Earth too warm",
+      "why": "Without it Earth would be about 0°F. The problem is making the blanket thicker.",
+      "choices": [
+        "No, we need it, but too much makes Earth too warm",
+        "Yes, we should get rid of all of it",
+        "It doesn’t do anything"
+      ],
+      "answer": 0,
+      "from": "Earth Lab · Weather and Climate"
+    },
+    {
+      "id": "earth-weather-about-how-much-carbon-dioxide-was",
+      "front": "About how much carbon dioxide was in the air in 1959, in parts per million?",
+      "back": "About 316",
+      "why": "In 1959 it was about 316 parts per million. That means 316 out of every million bits of air.",
+      "choices": [
+        "About 316",
+        "About 427",
+        "About 100"
+      ],
+      "answer": 0,
+      "from": "Earth Lab · Weather and Climate"
+    },
+    {
+      "id": "earth-weather-since-1959-how-has-the-yearly",
+      "front": "Since 1959, how has the yearly amount of carbon dioxide in the air changed?",
+      "back": "Up, every year",
+      "why": "Every year since 1959, there has been more carbon dioxide than the year before.",
+      "choices": [
+        "Down",
+        "Up, every year",
+        "Up and down, ending the same"
+      ],
+      "answer": 1,
+      "from": "Earth Lab · Weather and Climate"
+    },
+    {
+      "id": "earth-weather-in-which-year-did-the-yearly",
+      "front": "In which year did the yearly average of carbon dioxide in the air first go over 400 parts per million?",
+      "back": "2015",
+      "why": "The yearly average reached about 401 in 2015.",
+      "choices": [
+        "2015",
+        "1990",
+        "2025"
+      ],
+      "answer": 0,
+      "from": "Earth Lab · Weather and Climate"
+    },
+    {
+      "id": "earth-weather-about-how-much-did-carbon-dioxide",
+      "front": "About how much did carbon dioxide in the air rise from 1959 to 2025, in parts per million?",
+      "back": "About 111",
+      "why": "427 minus 316 is about 111 parts per million.",
+      "choices": [
+        "About 111",
+        "About 11",
+        "About 400"
+      ],
+      "answer": 0,
+      "from": "Earth Lab · Weather and Climate"
+    },
+    {
+      "id": "earth-weather-why-does-the-amount-of-carbon",
+      "front": "Why does the amount of carbon dioxide in the air keep going up?",
+      "back": "People add carbon dioxide faster than nature removes it",
+      "why": "Burning fossil fuels adds more each year than oceans and plants can take back.",
+      "choices": [
+        "Volcanoes in Hawaii are erupting more",
+        "The thermometer is broken",
+        "People add carbon dioxide faster than nature removes it"
+      ],
+      "answer": 2,
+      "from": "Earth Lab · Weather and Climate"
+    },
+    {
+      "id": "earth-weather-in-cincinnati-s-temperature-record-since",
+      "front": "In Cincinnati’s temperature record since the 1950s, which decades were coolest?",
+      "back": "1960s and 1970s",
+      "why": "Both averaged about 53°F.",
+      "choices": [
+        "1960s and 1970s",
+        "2000s and 2010s",
+        "1990s and 2000s"
+      ],
+      "answer": 0,
+      "from": "Earth Lab · Weather and Climate"
+    },
+    {
+      "id": "earth-weather-on-a-climate-stripes-chart-what",
+      "front": "On a climate-stripes chart, what do the red stripes mean?",
+      "back": "Warmer decades",
+      "why": "Blue is cooler than the 70-year average and red is warmer. Darker means farther from average.",
+      "choices": [
+        "Rainier decades",
+        "Windier decades",
+        "Warmer decades"
+      ],
+      "answer": 2,
+      "from": "Earth Lab · Weather and Climate"
+    },
+    {
+      "id": "earth-weather-cincinnati-s-2010s-averaged-about-2",
+      "front": "Cincinnati’s 2010s averaged about 2°F warmer than its 1960s. Why does a small number matter?",
+      "back": "Small changes in the average add up to fewer freezing nights",
+      "why": "A small change in a 10-year average adds up to fewer freezing nights and more warm days.",
+      "choices": [
+        "It doesn’t matter",
+        "Small changes in the average add up to fewer freezing nights",
+        "It means every day was 2°F warmer"
+      ],
+      "answer": 1,
+      "from": "Earth Lab · Weather and Climate"
+    },
+    {
+      "id": "earth-weather-why-use-a-10-year-average",
+      "front": "Why use a 10-year average of temperatures instead of one year?",
+      "back": "One year can be odd; ten years shows the climate",
+      "why": "One cold or hot year is weather. Long averages show the climate.",
+      "choices": [
+        "One year has no weather",
+        "One year can be odd; ten years shows the climate",
+        "Ten years is easier to measure"
+      ],
+      "answer": 1,
+      "from": "Earth Lab · Weather and Climate"
+    },
+    {
+      "id": "earth-weather-weather-is",
+      "front": "Weather is…",
+      "back": "What the sky is doing now",
+      "why": "Weather is today: sun, rain, wind and temperature.",
+      "choices": [
+        "What the sky usually does",
+        "Only rain",
+        "What the sky is doing now"
+      ],
+      "answer": 2,
+      "from": "Earth Lab · Weather and Climate"
+    },
+    {
+      "id": "earth-weather-climate-is",
+      "front": "Climate is…",
+      "back": "The usual weather over many years",
+      "why": "Climate is the long average.",
+      "choices": [
+        "The usual weather over many years",
+        "Today’s weather",
+        "A kind of cloud"
+      ],
+      "answer": 0,
+      "from": "Earth Lab · Weather and Climate"
+    },
+    {
+      "id": "earth-weather-which-is-a-greenhouse-gas",
+      "front": "Which is a greenhouse gas?",
+      "back": "Carbon dioxide",
+      "why": "Carbon dioxide helps trap heat.",
+      "choices": [
+        "Oxygen",
+        "Carbon dioxide",
+        "Helium"
+      ],
+      "answer": 1,
+      "from": "Earth Lab · Weather and Climate"
+    },
+    {
+      "id": "earth-weather-without-any-greenhouse-gases-earth-would",
+      "front": "Without any greenhouse gases, Earth would be…",
+      "back": "Much colder",
+      "why": "Earth would average about 0°F.",
+      "choices": [
+        "Much colder",
+        "Much hotter",
+        "Just the same"
+      ],
+      "answer": 0,
+      "from": "Earth Lab · Weather and Climate"
+    },
+    {
+      "id": "earth-weather-what-makes-the-greenhouse-blanket-thicker",
+      "front": "What makes the greenhouse blanket thicker?",
+      "back": "Burning coal, oil and gas",
+      "why": "Burning fossil fuels adds carbon dioxide.",
+      "choices": [
+        "Burning coal, oil and gas",
+        "Planting trees",
+        "Riding bikes"
+      ],
+      "answer": 0,
+      "from": "Earth Lab · Weather and Climate"
+    },
+    {
+      "id": "earth-weather-a-rain-gauge-measures",
+      "front": "A rain gauge measures…",
+      "back": "How much rain fell",
+      "why": "You read the depth of water with a ruler.",
+      "choices": [
+        "How hot it is",
+        "How much rain fell",
+        "How fast the wind blows"
+      ],
+      "answer": 1,
+      "from": "Earth Lab · Weather and Climate"
+    },
+    {
+      "id": "earth-weather-which-is-a-way-to-help",
+      "front": "Which is a way to help?",
+      "back": "Use wind and solar power",
+      "why": "Wind and solar make electricity without burning anything.",
+      "choices": [
+        "Use wind and solar power",
+        "Leave the lights on",
+        "Drive everywhere"
+      ],
+      "answer": 0,
+      "from": "Earth Lab · Weather and Climate"
+    },
+    {
+      "id": "earth-weather-in-cincinnati-s-temperature-record-since-2",
+      "front": "In Cincinnati’s temperature record since the 1950s, the warmest decade was…",
+      "back": "The 2010s",
+      "why": "The 2010s averaged about 55°F.",
+      "choices": [
+        "The 1960s",
+        "The 1970s",
+        "The 2010s"
+      ],
+      "answer": 2,
+      "from": "Earth Lab · Weather and Climate"
+    },
+    {
+      "id": "earth-weather-what-do-greenhouse-gases-catch",
+      "front": "What do greenhouse gases catch?",
+      "back": "Heat given off by the ground",
+      "why": "Sunlight warms the ground, the ground gives off heat, and the gases catch some of it.",
+      "choices": [
+        "Heat given off by the ground",
+        "Raindrops",
+        "Moonlight"
+      ],
+      "answer": 0,
+      "from": "Earth Lab · Weather and Climate"
+    },
+    {
+      "id": "earth-weather-weather-scientists-average-how-many-years",
+      "front": "Weather scientists average how many years to make a “normal”?",
+      "back": "30",
+      "why": "Climate normals are 30-year averages.",
+      "choices": [
+        "1",
+        "3",
+        "30"
+      ],
+      "answer": 2,
+      "from": "Earth Lab · Weather and Climate"
+    },
+    {
+      "id": "earth-weather-where-is-the-famous-carbon-dioxide",
+      "front": "Where is the famous carbon dioxide record measured?",
+      "back": "Mauna Loa, Hawaii",
+      "why": "Measurements began there in 1958.",
+      "choices": [
+        "Mount Everest",
+        "The North Pole",
+        "Mauna Loa, Hawaii"
+      ],
+      "answer": 2,
+      "from": "Earth Lab · Weather and Climate"
+    },
+    {
+      "id": "earth-weather-carbon-dioxide-in-2025-was-about",
+      "front": "Carbon dioxide in 2025 was about…",
+      "back": "427 parts per million",
+      "why": "It was about 316 when the record started in 1959.",
+      "choices": [
+        "280 parts per million",
+        "427 parts per million",
+        "1,000 parts per million"
+      ],
+      "answer": 1,
+      "from": "Earth Lab · Weather and Climate"
+    },
+    {
+      "id": "earth-weather-which-warmed-more-in-cincinnati-since",
+      "front": "Which warmed more in Cincinnati since the 1960s?",
+      "back": "Nighttime lows",
+      "why": "Lows rose about 3°F; highs about 1.5°F.",
+      "choices": [
+        "Nighttime lows",
+        "Daytime highs",
+        "Neither"
+      ],
+      "answer": 0,
+      "from": "Earth Lab · Weather and Climate"
+    },
+    {
+      "id": "earth-weather-water-vapor-is",
+      "front": "Water vapor is…",
+      "back": "A greenhouse gas too",
+      "why": "Warmer air can hold more water vapor, which traps more heat.",
+      "choices": [
+        "A greenhouse gas too",
+        "Not a gas",
+        "Bad for clouds"
+      ],
+      "answer": 0,
+      "from": "Earth Lab · Weather and Climate"
+    },
+    {
+      "id": "earth-weather-earth-today-is-about-how-much",
+      "front": "Earth today is about how much warmer than in the 1800s?",
+      "back": "A little more than 2°F",
+      "why": "A couple of degrees across the whole planet is a big change.",
+      "choices": [
+        "About 20°F",
+        "About the same",
+        "A little more than 2°F"
+      ],
+      "answer": 2,
+      "from": "Earth Lab · Weather and Climate"
+    },
+    {
+      "id": "earth-weather-one-cold-winter-means",
+      "front": "One cold winter means…",
+      "back": "Nothing about climate on its own",
+      "why": "One season is weather. Climate is the long pattern.",
+      "choices": [
+        "Nothing about climate on its own",
+        "Climate change is over",
+        "The greenhouse effect stopped"
+      ],
+      "answer": 0,
+      "from": "Earth Lab · Weather and Climate"
+    },
+    {
+      "id": "earth-weather-before-factories-carbon-dioxide-was-about",
+      "front": "Before factories, carbon dioxide was about 280 ppm. 2025 was about 427. That’s about…",
+      "back": "Half again as much",
+      "why": "427 is about 1½ times 280.",
+      "choices": [
+        "Twice as much",
+        "The same",
+        "Half again as much"
+      ],
+      "answer": 2,
+      "from": "Earth Lab · Weather and Climate"
+    },
+    {
+      "id": "earth-weather-how-fast-has-carbon-dioxide-risen",
+      "front": "How fast has carbon dioxide risen over the last ten years?",
+      "back": "About 2½ ppm a year",
+      "why": "Faster than in the 1960s, when it rose less than 1 a year.",
+      "choices": [
+        "About 2½ ppm a year",
+        "Less than 1 ppm a year",
+        "It stopped rising"
+      ],
+      "answer": 0,
+      "from": "Earth Lab · Weather and Climate"
+    },
+    {
+      "id": "earth-weather-why-measure-carbon-dioxide-on-a",
+      "front": "Why measure carbon dioxide on a mountain in the middle of the ocean?",
+      "back": "The air there is far from cities and well mixed",
+      "why": "Scientists remove volcano and local effects to measure the background air.",
+      "choices": [
+        "The air there is far from cities and well mixed",
+        "It’s the closest place to space",
+        "The volcano makes carbon dioxide to measure"
+      ],
+      "answer": 0,
+      "from": "Earth Lab · Weather and Climate"
+    },
+    {
+      "id": "earth-weather-without-greenhouse-gases-earth-s-average",
+      "front": "Without greenhouse gases, Earth’s average would be about…",
+      "back": "0°F",
+      "why": "About −18°C. The natural greenhouse effect keeps Earth livable.",
+      "choices": [
+        "57°F",
+        "100°F",
+        "0°F"
+      ],
+      "answer": 2,
+      "from": "Earth Lab · Weather and Climate"
+    },
+    {
+      "id": "earth-weather-in-cincinnati-freezing-nights-went-from",
+      "front": "In Cincinnati, freezing nights went from 112 a year (1960s) to…",
+      "back": "99 a year (2010s)",
+      "why": "About 13 fewer freezing nights a year.",
+      "choices": [
+        "99 a year (2010s)",
+        "150 a year",
+        "0 a year"
+      ],
+      "answer": 0,
+      "from": "Earth Lab · Weather and Climate"
+    },
+    {
+      "id": "earth-weather-the-1950s-were-nearly-as-warm",
+      "front": "The 1950s were nearly as warm as the 2000s in Cincinnati. A good scientist says…",
+      "back": "Look at the whole long record, not one decade",
+      "why": "Natural wiggles are real. Trends show up over long records and many places.",
+      "choices": [
+        "So nothing is changing",
+        "Look at the whole long record, not one decade",
+        "Throw out the 1950s"
+      ],
+      "answer": 1,
+      "from": "Earth Lab · Weather and Climate"
+    },
+    {
+      "id": "earth-weather-which-gas-is-the-biggest-human",
+      "front": "Which gas is the biggest human-made cause of extra warming?",
+      "back": "Carbon dioxide",
+      "why": "Most of it comes from burning fossil fuels.",
+      "choices": [
+        "Oxygen",
+        "Nitrogen",
+        "Carbon dioxide"
+      ],
+      "answer": 2,
+      "from": "Earth Lab · Weather and Climate"
+    },
+    {
+      "id": "earth-weather-what-could-slow-the-rise-in",
+      "front": "What could slow the rise in the curve?",
+      "back": "Burning less coal, oil and gas",
+      "why": "Less burning means less carbon dioxide added each year.",
+      "choices": [
+        "Measuring less often",
+        "Burning less coal, oil and gas",
+        "Building more highways"
+      ],
+      "answer": 1,
+      "from": "Earth Lab · Weather and Climate"
+    },
+    {
+      "id": "earth-soil-why-is-topsoil-darker-than-subsoil",
+      "front": "Why is topsoil darker than subsoil?",
+      "back": "It’s mixed with humus from rotted plants",
+      "why": "Humus is dark, crumbly, rotted plant material.",
+      "choices": [
+        "It’s mixed with humus from rotted plants",
+        "It’s wetter from rain",
+        "It’s made of different rock"
+      ],
+      "answer": 0,
+      "from": "Earth Lab · Soil"
+    },
+    {
+      "id": "earth-soil-why-does-subsoil-have-more-clay",
+      "front": "Why does subsoil have more clay?",
+      "back": "Rain carries clay down from above",
+      "why": "Over many years, water moves tiny clay bits downward.",
+      "choices": [
+        "Worms bring it from the bedrock",
+        "Rain carries clay down from above",
+        "Clay falls from the sky"
+      ],
+      "answer": 1,
+      "from": "Earth Lab · Soil"
+    },
+    {
+      "id": "earth-soil-when-ground-is-bare-which-soil",
+      "front": "When ground is bare, which soil layer do wind and water carry away first?",
+      "back": "Topsoil",
+      "why": "Topsoil is on top, so it goes first, and it takes hundreds of years to build back.",
+      "choices": [
+        "Bedrock",
+        "Topsoil",
+        "The C layer"
+      ],
+      "answer": 1,
+      "from": "Earth Lab · Soil"
+    },
+    {
+      "id": "earth-soil-about-how-long-can-it-take",
+      "front": "About how long can it take to build an inch of topsoil?",
+      "back": "Hundreds of years or more",
+      "why": "Soil forms very slowly, so it’s worth protecting.",
+      "choices": [
+        "About a week",
+        "Hundreds of years or more",
+        "About a year"
+      ],
+      "answer": 1,
+      "from": "Earth Lab · Soil"
+    },
+    {
+      "id": "earth-soil-what-helped-cause-the-dust-bowl",
+      "front": "What helped cause the Dust Bowl in the 1930s?",
+      "back": "Dry, plowed fields with no plants holding the soil",
+      "why": "With no cover, wind blew the topsoil away.",
+      "choices": [
+        "Dry, plowed fields with no plants holding the soil",
+        "Too many trees",
+        "Too much snow"
+      ],
+      "answer": 0,
+      "from": "Earth Lab · Soil"
+    },
+    {
+      "id": "earth-soil-soil-is-made-from-tiny-bits",
+      "front": "Soil is made from tiny bits of…",
+      "back": "Rock",
+      "why": "Plus rotted plants, air, water and living things.",
+      "choices": [
+        "Glass",
+        "Rock",
+        "Paper"
+      ],
+      "answer": 1,
+      "from": "Earth Lab · Soil"
+    },
+    {
+      "id": "earth-soil-which-layer-is-dark-and-best",
+      "front": "Which layer is dark and best for growing food?",
+      "back": "Topsoil",
+      "why": "Topsoil is full of humus and life.",
+      "choices": [
+        "Bedrock",
+        "Subsoil",
+        "Topsoil"
+      ],
+      "answer": 2,
+      "from": "Earth Lab · Soil"
+    },
+    {
+      "id": "earth-soil-which-grains-are-the-biggest",
+      "front": "Which grains are the biggest?",
+      "back": "Sand",
+      "why": "Sand is gritty and big enough to see.",
+      "choices": [
+        "Clay",
+        "Sand",
+        "Silt"
+      ],
+      "answer": 1,
+      "from": "Earth Lab · Soil"
+    },
+    {
+      "id": "earth-soil-which-is-sticky-when-wet",
+      "front": "Which is sticky when wet?",
+      "back": "Clay",
+      "why": "Clay can be rolled and shaped.",
+      "choices": [
+        "Clay",
+        "Sand",
+        "Air"
+      ],
+      "answer": 0,
+      "from": "Earth Lab · Soil"
+    },
+    {
+      "id": "earth-soil-what-do-earthworm-tunnels-do",
+      "front": "What do earthworm tunnels do?",
+      "back": "Let air and water into the soil",
+      "why": "Tunnels help roots breathe and drink.",
+      "choices": [
+        "Make soil hotter",
+        "Turn soil into rock",
+        "Let air and water into the soil"
+      ],
+      "answer": 2,
+      "from": "Earth Lab · Soil"
+    },
+    {
+      "id": "earth-soil-about-how-many-bacteria-can-live",
+      "front": "About how many bacteria can live in one teaspoon of healthy soil?",
+      "back": "Up to a billion",
+      "why": "Hundreds of millions, up to a billion, in one teaspoon!",
+      "choices": [
+        "About ten",
+        "Up to a billion",
+        "About a hundred"
+      ],
+      "answer": 1,
+      "from": "Earth Lab · Soil"
+    },
+    {
+      "id": "earth-soil-dark-crumbly-rotted-leaves-in-soil",
+      "front": "Dark, crumbly rotted leaves in soil are called…",
+      "back": "Humus",
+      "why": "Humus (not the dip!) feeds soil and holds water.",
+      "choices": [
+        "Hummus",
+        "Hail",
+        "Humus"
+      ],
+      "answer": 2,
+      "from": "Earth Lab · Soil"
+    },
+    {
+      "id": "earth-soil-what-holds-soil-in-place-in",
+      "front": "What holds soil in place in a storm?",
+      "back": "Plant roots",
+      "why": "Roots grip the soil.",
+      "choices": [
+        "Plant roots",
+        "Bare ground",
+        "Puddles"
+      ],
+      "answer": 0,
+      "from": "Earth Lab · Soil"
+    },
+    {
+      "id": "earth-soil-why-is-subsoil-often-orange-or",
+      "front": "Why is subsoil often orange or red?",
+      "back": "Iron and clay collect there",
+      "why": "Rain carries minerals down; iron gives orange colors.",
+      "choices": [
+        "It’s burnt",
+        "Iron and clay collect there",
+        "Paint washed in"
+      ],
+      "answer": 1,
+      "from": "Earth Lab · Soil"
+    },
+    {
+      "id": "earth-soil-good-soil-is-about-how-much",
+      "front": "Good soil is about how much air?",
+      "back": "About a quarter",
+      "why": "Roots need air spaces.",
+      "choices": [
+        "None",
+        "All of it",
+        "About a quarter"
+      ],
+      "answer": 2,
+      "from": "Earth Lab · Soil"
+    },
+    {
+      "id": "earth-soil-which-drains-water-fastest",
+      "front": "Which drains water fastest?",
+      "back": "Sand",
+      "why": "Big grains leave big spaces.",
+      "choices": [
+        "Clay",
+        "Bedrock",
+        "Sand"
+      ],
+      "answer": 2,
+      "from": "Earth Lab · Soil"
+    },
+    {
+      "id": "earth-soil-shake-soil-and-water-in-a",
+      "front": "Shake soil and water in a jar and let it settle. Which settles first?",
+      "back": "Sand",
+      "why": "Heavy grains sink fastest.",
+      "choices": [
+        "Sand",
+        "Clay",
+        "Silt"
+      ],
+      "answer": 0,
+      "from": "Earth Lab · Soil"
+    },
+    {
+      "id": "earth-soil-fungi-threads-help-plants-by",
+      "front": "Fungi threads help plants by…",
+      "back": "Bringing them water and minerals",
+      "why": "The plant pays them in sugar.",
+      "choices": [
+        "Blocking sunlight",
+        "Bringing them water and minerals",
+        "Eating their leaves"
+      ],
+      "answer": 1,
+      "from": "Earth Lab · Soil"
+    },
+    {
+      "id": "earth-soil-earthworm-droppings-are-called",
+      "front": "Earthworm droppings are called…",
+      "back": "Castings",
+      "why": "Castings are rich in plant food.",
+      "choices": [
+        "Pebbles",
+        "Crystals",
+        "Castings"
+      ],
+      "answer": 2,
+      "from": "Earth Lab · Soil"
+    },
+    {
+      "id": "earth-soil-how-does-ice-break-rock",
+      "front": "How does ice break rock?",
+      "back": "Water freezes in cracks and pushes them apart",
+      "why": "Water expands as it freezes.",
+      "choices": [
+        "Water freezes in cracks and pushes them apart",
+        "It dissolves rock",
+        "It glues rock together"
+      ],
+      "answer": 0,
+      "from": "Earth Lab · Soil"
+    },
+    {
+      "id": "earth-soil-cover-crops-are-planted-to",
+      "front": "Cover crops are planted to…",
+      "back": "Keep soil covered when fields would be bare",
+      "why": "Their roots hold soil all winter.",
+      "choices": [
+        "Keep soil covered when fields would be bare",
+        "Hide fields from birds",
+        "Make soil wash away"
+      ],
+      "answer": 0,
+      "from": "Earth Lab · Soil"
+    },
+    {
+      "id": "earth-soil-healthy-soil-is-roughly-45-minerals",
+      "front": "Healthy soil is roughly 45% minerals, 25% air, 25% water and…",
+      "back": "5% organic matter",
+      "why": "A small share that does a lot of work.",
+      "choices": [
+        "50% organic matter",
+        "0% organic matter",
+        "5% organic matter"
+      ],
+      "answer": 2,
+      "from": "Earth Lab · Soil"
+    },
+    {
+      "id": "earth-soil-which-grain-size-is-smaller-than",
+      "front": "Which grain size is smaller than 0.002 millimeters?",
+      "back": "Clay",
+      "why": "Clay is the tiniest.",
+      "choices": [
+        "Sand",
+        "Silt",
+        "Clay"
+      ],
+      "answer": 2,
+      "from": "Earth Lab · Soil"
+    },
+    {
+      "id": "earth-soil-soil-scientists-call-topsoil-the",
+      "front": "Soil scientists call topsoil the…",
+      "back": "A layer",
+      "why": "O, A, B, C, R from top to bottom.",
+      "choices": [
+        "A layer",
+        "R layer",
+        "C layer"
+      ],
+      "answer": 0,
+      "from": "Earth Lab · Soil"
+    },
+    {
+      "id": "earth-soil-the-bedrock-under-cincinnati-formed",
+      "front": "The bedrock under Cincinnati formed…",
+      "back": "In a shallow sea about 450 million years ago",
+      "why": "It’s limestone and shale full of fossil shells.",
+      "choices": [
+        "In a shallow sea about 450 million years ago",
+        "In a volcano 100 years ago",
+        "Under a glacier last century"
+      ],
+      "answer": 0,
+      "from": "Earth Lab · Soil"
+    },
+    {
+      "id": "earth-soil-across-clermont-county-glaciers-left",
+      "front": "Across Clermont County, glaciers left…",
+      "back": "A dense mix of clay, sand and pebbles called till",
+      "why": "Local soils formed in wind-blown silt on top of it, with slow-draining clay subsoil.",
+      "choices": [
+        "Pure white sand",
+        "Nothing at all",
+        "A dense mix of clay, sand and pebbles called till"
+      ],
+      "answer": 2,
+      "from": "Earth Lab · Soil"
+    },
+    {
+      "id": "earth-soil-wind-blown-silt-that-piles-into",
+      "front": "Wind-blown silt that piles into deep soil is…",
+      "back": "Loess",
+      "why": "Loess makes very fertile farmland.",
+      "choices": [
+        "Loess",
+        "Lava",
+        "Limestone"
+      ],
+      "answer": 0,
+      "from": "Earth Lab · Soil"
+    },
+    {
+      "id": "earth-soil-no-till-farming-means",
+      "front": "No-till farming means…",
+      "back": "Planting without plowing the soil",
+      "why": "Leaving soil undisturbed keeps it covered and alive.",
+      "choices": [
+        "Planting without plowing the soil",
+        "Never planting anything",
+        "Plowing twice"
+      ],
+      "answer": 0,
+      "from": "Earth Lab · Soil"
+    },
+    {
+      "id": "earth-soil-who-wrote-a-whole-book-about",
+      "front": "Who wrote a whole book about earthworms?",
+      "back": "Charles Darwin",
+      "why": "Darwin studied worms for decades.",
+      "choices": [
+        "Charles Darwin",
+        "Isaac Newton",
+        "Albert Einstein"
+      ],
+      "answer": 0,
+      "from": "Earth Lab · Soil"
+    }
+  ]
+}

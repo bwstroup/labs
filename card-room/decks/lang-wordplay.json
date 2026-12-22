@@ -1,0 +1,1509 @@
+{
+  "id": "lang-wordplay",
+  "tile": "language",
+  "name": "English wordplay",
+  "blurb": "Homophones, contronyms, semordnilaps and other English word twins and tricks.",
+  "sources": [
+    "Word Lab"
+  ],
+  "cards": [
+    {
+      "id": "def-homophone",
+      "front": "What are homophones?",
+      "back": "Words that sound the same but are spelled differently and mean different things.",
+      "why": "knight / night · flour / flower · there / their / they’re",
+      "from": "Word Lab · Word Twins"
+    },
+    {
+      "id": "def-homonym",
+      "front": "What are homonyms (as Word Lab uses the term)?",
+      "back": "Words with the same spelling and the same sound but different meanings.",
+      "why": "bark (a dog’s sound) / bark (a tree’s skin). People use “homonym” in different ways; some use it for any word twins.",
+      "from": "Word Lab · Word Twins"
+    },
+    {
+      "id": "def-heteronym",
+      "front": "What are heteronyms?",
+      "back": "Words spelled the same but said differently, with different meanings.",
+      "why": "You have to read the sentence to know how to say them: a tear in my eye / tear the paper.",
+      "from": "Word Lab · Word Twins"
+    },
+    {
+      "id": "def-capitonym",
+      "front": "What is a capitonym?",
+      "back": "A word whose meaning changes with a capital letter.",
+      "why": "Polish means from Poland; polish means make shiny. Sometimes the sound changes too.",
+      "from": "Word Lab · Word Twins"
+    },
+    {
+      "id": "def-contronym",
+      "front": "What is a contronym, and what is its other name?",
+      "back": "A word that means its own opposite; also called a Janus word.",
+      "why": "Named after the Roman god Janus, whose two faces look opposite ways. Example: dust (add dust, or wipe it away).",
+      "from": "Word Lab · Contronyms"
+    },
+    {
+      "id": "def-oronym",
+      "front": "What is an oronym?",
+      "back": "Whole phrases that sound alike, like ice cream and I scream.",
+      "why": "They are homophones made of more than one word. Some only work in certain accents.",
+      "from": "Word Lab · Oronyms"
+    },
+    {
+      "id": "def-semordnilap",
+      "front": "What is a semordnilap, and where does the name come from?",
+      "back": "A word that spells a different word backward. The name is “palindromes” spelled backward.",
+      "from": "Word Lab · Semordnilaps"
+    },
+    {
+      "id": "def-palindrome",
+      "front": "What is a palindrome, and what does the word mean in Greek?",
+      "back": "A word or phrase that reads the same backward and forward; Greek for “running back again.”",
+      "from": "Word Lab · Palindromes"
+    },
+    {
+      "id": "def-anagram",
+      "front": "What is an anagram?",
+      "back": "Same letters, new word.",
+      "why": "Example: listen → silent.",
+      "from": "Word Lab · Anagrams"
+    },
+    {
+      "id": "def-pangram",
+      "front": "What is a pangram?",
+      "back": "A sentence that uses every letter from A to Z.",
+      "why": "The shorter, the harder.",
+      "from": "Word Lab · Pangrams"
+    },
+    {
+      "id": "hph-knight",
+      "front": "Homophone twin of <b>knight</b> (a soldier in armor who served a king)?",
+      "back": "night: the dark time after sunset",
+      "why": "The K and the GH in knight are both silent.",
+      "from": "Word Lab · Homophones"
+    },
+    {
+      "id": "hph-there",
+      "front": "Homophone twins of <b>there</b> (in that place)?",
+      "back": "their: belonging to them<br>they're: short for \"they are\"",
+      "from": "Word Lab · Homophones"
+    },
+    {
+      "id": "hph-to",
+      "front": "Homophone twins of <b>to</b> (toward)?",
+      "back": "too: also, or more than enough<br>two: the number 2",
+      "why": "The W in two used to be said. Its cousins twin and twice still say it.",
+      "from": "Word Lab · Homophones"
+    },
+    {
+      "id": "hph-flour",
+      "front": "Homophone twin of <b>flour</b> (powder made from grain, used for baking)?",
+      "back": "flower: the colorful part of a plant",
+      "why": "These were once the same word! Flour was the \"flower,\" or best part, of the grain.",
+      "from": "Word Lab · Homophones"
+    },
+    {
+      "id": "hph-bear",
+      "front": "Homophone twin of <b>bear</b> (a big furry animal)?",
+      "back": "bare: with nothing covering it",
+      "from": "Word Lab · Homophones"
+    },
+    {
+      "id": "hph-hare",
+      "front": "Homophone twin of <b>hare</b> (an animal like a big, fast rabbit)?",
+      "back": "hair: what grows on your head",
+      "from": "Word Lab · Homophones"
+    },
+    {
+      "id": "hph-pair",
+      "front": "Homophone twins of <b>pair</b> (two things that go together)?",
+      "back": "pear: a sweet fruit, wide at the bottom<br>pare: to peel or trim off the outside",
+      "from": "Word Lab · Homophones"
+    },
+    {
+      "id": "hph-sea",
+      "front": "Homophone twin of <b>sea</b> (a big body of salty water)?",
+      "back": "see: to look with your eyes",
+      "from": "Word Lab · Homophones"
+    },
+    {
+      "id": "hph-son",
+      "front": "Homophone twin of <b>son</b> (a boy, to his parents)?",
+      "back": "sun: the star that Earth travels around",
+      "from": "Word Lab · Homophones"
+    },
+    {
+      "id": "hph-write",
+      "front": "Homophone twins of <b>write</b> (to put words on paper)?",
+      "back": "right: correct, or the opposite of left<br>rite: a special ceremony",
+      "from": "Word Lab · Homophones"
+    },
+    {
+      "id": "hph-knows",
+      "front": "Homophone twin of <b>knows</b> (has learned something)?",
+      "back": "nose: the part of your face you smell with",
+      "from": "Word Lab · Homophones"
+    },
+    {
+      "id": "hph-sole",
+      "front": "Homophone twin of <b>sole</b> (the bottom of a foot or shoe, or a flat fish)?",
+      "back": "soul: the spirit or deep feelings of a person",
+      "from": "Word Lab · Homophones"
+    },
+    {
+      "id": "hph-mail",
+      "front": "Homophone twin of <b>mail</b> (letters and packages)?",
+      "back": "male: a boy or man, or a father animal",
+      "from": "Word Lab · Homophones"
+    },
+    {
+      "id": "hph-tail",
+      "front": "Homophone twin of <b>tail</b> (the part at the back of an animal)?",
+      "back": "tale: a story",
+      "from": "Word Lab · Homophones"
+    },
+    {
+      "id": "hph-weight",
+      "front": "Homophone twin of <b>weight</b> (how heavy something is)?",
+      "back": "wait: to stay until something happens",
+      "from": "Word Lab · Homophones"
+    },
+    {
+      "id": "hph-week",
+      "front": "Homophone twin of <b>week</b> (seven days)?",
+      "back": "weak: not strong",
+      "from": "Word Lab · Homophones"
+    },
+    {
+      "id": "hph-which",
+      "front": "Homophone twin of <b>which</b> (what one)?",
+      "back": "witch: a person who does magic in stories",
+      "why": "Some people say which with a breathy \"hw\" sound, so in their accent these aren't twins.",
+      "from": "Word Lab · Homophones"
+    },
+    {
+      "id": "hph-ate",
+      "front": "Homophone twin of <b>ate</b> (had food)?",
+      "back": "eight: the number 8",
+      "from": "Word Lab · Homophones"
+    },
+    {
+      "id": "hph-hole",
+      "front": "Homophone twin of <b>hole</b> (an opening, or a dug-out space)?",
+      "back": "whole: all of it",
+      "from": "Word Lab · Homophones"
+    },
+    {
+      "id": "hph-dear",
+      "front": "Homophone twin of <b>dear</b> (loved, or how you start a letter)?",
+      "back": "deer: a forest animal",
+      "from": "Word Lab · Homophones"
+    },
+    {
+      "id": "hph-bored",
+      "front": "Homophone twin of <b>bored</b> (tired of having nothing to do)?",
+      "back": "board: a flat piece of wood, or the surface for a game",
+      "from": "Word Lab · Homophones"
+    },
+    {
+      "id": "hph-knot",
+      "front": "Homophone twin of <b>knot</b> (a tie in a rope or string)?",
+      "back": "not: the opposite of yes",
+      "from": "Word Lab · Homophones"
+    },
+    {
+      "id": "hph-new",
+      "front": "Homophone twins of <b>new</b> (just made, or never used)?",
+      "back": "knew: had learned or understood<br>gnu: an African antelope, also called a wildebeest",
+      "why": "Three spellings, and two of them have silent letters: the K in knew and the G in gnu.",
+      "from": "Word Lab · Homophones"
+    },
+    {
+      "id": "hph-read",
+      "front": "Homophone twin of <b>read</b> (to look at words and understand them)?",
+      "back": "reed: a tall grass that grows in water",
+      "why": "Read is also a heteronym. Yesterday I read (said \"red\") a book.",
+      "from": "Word Lab · Homophones"
+    },
+    {
+      "id": "hph-flew",
+      "front": "Homophone twins of <b>flew</b> (moved through the air)?",
+      "back": "flu: an illness with fever and aches<br>flue: the pipe that carries smoke up a chimney",
+      "from": "Word Lab · Homophones"
+    },
+    {
+      "id": "hph-plain",
+      "front": "Homophone twin of <b>plain</b> (simple, or a big flat land)?",
+      "back": "plane: an airplane",
+      "from": "Word Lab · Homophones"
+    },
+    {
+      "id": "hph-steal",
+      "front": "Homophone twin of <b>steal</b> (to take something that isn't yours)?",
+      "back": "steel: a strong metal",
+      "from": "Word Lab · Homophones"
+    },
+    {
+      "id": "hph-cereal",
+      "front": "Homophone twin of <b>cereal</b> (breakfast grains)?",
+      "back": "serial: coming one after another, in a series",
+      "why": "Cereal comes from Ceres, the Roman goddess of grain.",
+      "from": "Word Lab · Homophones"
+    },
+    {
+      "id": "hph-aloud",
+      "front": "Homophone twin of <b>aloud</b> (out loud, so others can hear)?",
+      "back": "allowed: given permission",
+      "from": "Word Lab · Homophones"
+    },
+    {
+      "id": "hph-principal",
+      "front": "Homophone twin of <b>principal</b> (the head of a school)?",
+      "back": "principle: a rule or belief",
+      "from": "Word Lab · Homophones"
+    },
+    {
+      "id": "hph-idle",
+      "front": "Homophone twin of <b>idle</b> (not moving or working)?",
+      "back": "idol: someone people admire a lot",
+      "from": "Word Lab · Homophones"
+    },
+    {
+      "id": "hph-ewe",
+      "front": "Homophone twins of <b>ewe</b> (a female sheep)?",
+      "back": "you: the person I'm talking to<br>yew: an evergreen tree",
+      "from": "Word Lab · Homophones"
+    },
+    {
+      "id": "hph-eye",
+      "front": "Homophone twins of <b>eye</b> (what you see with)?",
+      "back": "I: me, myself<br>aye: yes, said by sailors and pirates",
+      "why": "I is the only word in English that's a single capital letter all the time.",
+      "from": "Word Lab · Homophones"
+    },
+    {
+      "id": "hph-carrot",
+      "front": "Homophone twins of <b>carrot</b> (an orange vegetable)?",
+      "back": "carat: a unit for weighing jewels<br>caret: the ^ mark that shows where to add words<br>karat: a measure of how pure gold is",
+      "why": "A rare set of four!",
+      "from": "Word Lab · Homophones"
+    },
+    {
+      "id": "hph-rain",
+      "front": "Homophone twins of <b>rain</b> (water falling from clouds)?",
+      "back": "reign: the time a king or queen rules<br>rein: a strap used to steer a horse",
+      "why": "Reign has a silent G. Its cousin regal says the G.",
+      "from": "Word Lab · Homophones"
+    },
+    {
+      "id": "hph-sent",
+      "front": "Homophone twins of <b>sent</b> (mailed, or made to go)?",
+      "back": "cent: a penny, one hundredth of a dollar<br>scent: a smell",
+      "from": "Word Lab · Homophones"
+    },
+    {
+      "id": "hph-way",
+      "front": "Homophone twins of <b>way</b> (a path, or how to do something)?",
+      "back": "weigh: to find out how heavy something is<br>whey: the watery part of milk left after making cheese",
+      "from": "Word Lab · Homophones"
+    },
+    {
+      "id": "hph-buy",
+      "front": "Homophone twins of <b>buy</b> (to pay money for something)?",
+      "back": "by: next to, or done by someone<br>bye: short for goodbye",
+      "from": "Word Lab · Homophones"
+    },
+    {
+      "id": "hph-knead",
+      "front": "Homophone twins of <b>knead</b> (to press and fold dough)?",
+      "back": "need: to have to have something<br>kneed: hit with a knee",
+      "from": "Word Lab · Homophones"
+    },
+    {
+      "id": "hph-for",
+      "front": "Homophone twins of <b>for</b> (meant to be given to)?",
+      "back": "four: the number 4<br>fore: what golfers shout to warn people",
+      "from": "Word Lab · Homophones"
+    },
+    {
+      "id": "hph-so",
+      "front": "Homophone twins of <b>so</b> (very, or that's why)?",
+      "back": "sew: to stitch with a needle and thread<br>sow: to plant seeds",
+      "why": "Sow is also a heteronym: a mother pig is a sow, said to rhyme with cow.",
+      "from": "Word Lab · Homophones"
+    },
+    {
+      "id": "hph-peace",
+      "front": "Homophone twin of <b>peace</b> (calm, with no fighting)?",
+      "back": "piece: a part of something",
+      "why": "A trick to remember: a PIEce of PIE.",
+      "from": "Word Lab · Homophones"
+    },
+    {
+      "id": "hph-moose",
+      "front": "Homophone twin of <b>moose</b> (a huge deer with wide antlers)?",
+      "back": "mousse: a fluffy dessert, or hair foam",
+      "from": "Word Lab · Homophones"
+    },
+    {
+      "id": "hph-berry",
+      "front": "Homophone twin of <b>berry</b> (a small juicy fruit)?",
+      "back": "bury: to put in the ground and cover up",
+      "why": "Bury is spelled with a U but said like berry. That's a weird spelling!",
+      "from": "Word Lab · Homophones"
+    },
+    {
+      "id": "hph-genes",
+      "front": "Homophone twin of <b>genes</b> (tiny instructions inside your cells that help make you, you)?",
+      "back": "jeans: pants made of denim",
+      "from": "Word Lab · Homophones"
+    },
+    {
+      "id": "hph-mussel",
+      "front": "Homophone twin of <b>mussel</b> (a shellfish with a dark blue shell)?",
+      "back": "muscle: body tissue that makes you move",
+      "why": "Muscle comes from the Latin for \"little mouse.\" A flexing muscle looked like a mouse moving under the skin.",
+      "from": "Word Lab · Homophones"
+    },
+    {
+      "id": "hph-colonel",
+      "front": "Homophone twin of <b>colonel</b> (an officer in the army)?",
+      "back": "kernel: a seed of corn, or the inside of a nut",
+      "why": "Colonel has no R, yet we say it like kernel! English borrowed two versions of the word: the spelling from Italian colonnello, and the sound from French coronel.",
+      "from": "Word Lab · Homophones"
+    },
+    {
+      "id": "hph-wood",
+      "front": "Homophone twin of <b>wood</b> (what trees are made of)?",
+      "back": "would: a word for what might happen",
+      "from": "Word Lab · Homophones"
+    },
+    {
+      "id": "hph-bee",
+      "front": "Homophone twin of <b>bee</b> (a buzzing insect that makes honey)?",
+      "back": "be: to exist, or to become",
+      "from": "Word Lab · Homophones"
+    },
+    {
+      "id": "hph-sail",
+      "front": "Homophone twin of <b>sail</b> (cloth that catches wind on a boat)?",
+      "back": "sale: when things are sold, often for less",
+      "from": "Word Lab · Homophones"
+    },
+    {
+      "id": "hph-meat",
+      "front": "Homophone twin of <b>meat</b> (food from animals)?",
+      "back": "meet: to come together with someone",
+      "from": "Word Lab · Homophones"
+    },
+    {
+      "id": "hph-horse",
+      "front": "Homophone twin of <b>horse</b> (a big animal people ride)?",
+      "back": "hoarse: rough and scratchy, for a voice",
+      "from": "Word Lab · Homophones"
+    },
+    {
+      "id": "hph-dough",
+      "front": "Homophone twin of <b>dough</b> (a soft mix of flour and water)?",
+      "back": "doe: a female deer",
+      "from": "Word Lab · Homophones"
+    },
+    {
+      "id": "hph-great",
+      "front": "Homophone twin of <b>great</b> (very good, or very big)?",
+      "back": "grate: to shred into tiny pieces",
+      "from": "Word Lab · Homophones"
+    },
+    {
+      "id": "hnm-bark",
+      "front": "Homonym: give two meanings of <b>bark</b>.",
+      "back": "The sound a dog makes; the rough outside of a tree",
+      "from": "Word Lab · Homonyms"
+    },
+    {
+      "id": "hnm-bat",
+      "front": "Homonym: give two meanings of <b>bat</b>.",
+      "back": "A flying animal; a stick for hitting a ball",
+      "from": "Word Lab · Homonyms"
+    },
+    {
+      "id": "hnm-bank",
+      "front": "Homonym: give two meanings of <b>bank</b>.",
+      "back": "A place that keeps money safe; the land along the side of a river",
+      "from": "Word Lab · Homonyms"
+    },
+    {
+      "id": "hnm-crane",
+      "front": "Homonym: give two meanings of <b>crane</b>.",
+      "back": "A tall bird with long legs; a machine that lifts heavy things",
+      "from": "Word Lab · Homonyms"
+    },
+    {
+      "id": "hnm-mole",
+      "front": "Homonym: give three meanings of <b>mole</b>.",
+      "back": "A small animal that digs tunnels; a small dark spot on the skin; a unit chemists use to count atoms",
+      "from": "Word Lab · Homonyms"
+    },
+    {
+      "id": "hnm-pupil",
+      "front": "Homonym: give two meanings of <b>pupil</b>.",
+      "back": "A student; the black circle in the middle of your eye",
+      "from": "Word Lab · Homonyms"
+    },
+    {
+      "id": "hnm-palm",
+      "front": "Homonym: give two meanings of <b>palm</b>.",
+      "back": "The inside of your hand; a tropical tree",
+      "from": "Word Lab · Homonyms"
+    },
+    {
+      "id": "hnm-seal",
+      "front": "Homonym: give two meanings of <b>seal</b>.",
+      "back": "A sea animal; something that closes tightly",
+      "from": "Word Lab · Homonyms"
+    },
+    {
+      "id": "hnm-spring",
+      "front": "Homonym: give three meanings of <b>spring</b>.",
+      "back": "The season after winter; a coil that bounces back; a place where water comes out of the ground",
+      "from": "Word Lab · Homonyms"
+    },
+    {
+      "id": "hnm-trunk",
+      "front": "Homonym: give four meanings of <b>trunk</b>.",
+      "back": "An elephant's long nose; a tree's main stem; the storage space in a car; a big box for storing things",
+      "from": "Word Lab · Homonyms"
+    },
+    {
+      "id": "hnm-letter",
+      "front": "Homonym: give two meanings of <b>letter</b>.",
+      "back": "A symbol like A or B; a written message you mail",
+      "from": "Word Lab · Homonyms"
+    },
+    {
+      "id": "hnm-fly",
+      "front": "Homonym: give two meanings of <b>fly</b>.",
+      "back": "A buzzing insect; to move through the air",
+      "from": "Word Lab · Homonyms"
+    },
+    {
+      "id": "hnm-watch",
+      "front": "Homonym: give two meanings of <b>watch</b>.",
+      "back": "A clock you wear; to look at something",
+      "from": "Word Lab · Homonyms"
+    },
+    {
+      "id": "hnm-ring",
+      "front": "Homonym: give two meanings of <b>ring</b>.",
+      "back": "Jewelry for your finger; the sound a bell makes",
+      "from": "Word Lab · Homonyms"
+    },
+    {
+      "id": "hnm-rock",
+      "front": "Homonym: give three meanings of <b>rock</b>.",
+      "back": "A stone; to move gently back and forth; a kind of music",
+      "from": "Word Lab · Homonyms"
+    },
+    {
+      "id": "hnm-calf",
+      "front": "Homonym: give two meanings of <b>calf</b>.",
+      "back": "A baby cow; the back of your leg below the knee",
+      "from": "Word Lab · Homonyms"
+    },
+    {
+      "id": "hnm-date",
+      "front": "Homonym: give two meanings of <b>date</b>.",
+      "back": "A day on the calendar; a sweet brown fruit",
+      "from": "Word Lab · Homonyms"
+    },
+    {
+      "id": "hnm-duck",
+      "front": "Homonym: give two meanings of <b>duck</b>.",
+      "back": "A bird that swims; to bend down quickly to dodge something",
+      "from": "Word Lab · Homonyms"
+    },
+    {
+      "id": "hnm-key",
+      "front": "Homonym: give three meanings of <b>key</b>.",
+      "back": "Something that opens a lock; a button on a keyboard or piano; the guide that explains a map's symbols",
+      "from": "Word Lab · Homonyms"
+    },
+    {
+      "id": "hnm-mouse",
+      "front": "Homonym: give two meanings of <b>mouse</b>.",
+      "back": "A small furry animal; the thing that moves a computer pointer",
+      "from": "Word Lab · Homonyms"
+    },
+    {
+      "id": "hnm-pitcher",
+      "front": "Homonym: give two meanings of <b>pitcher</b>.",
+      "back": "A jug for pouring; the baseball player who throws the ball",
+      "from": "Word Lab · Homonyms"
+    },
+    {
+      "id": "hnm-fair",
+      "front": "Homonym: give two meanings of <b>fair</b>.",
+      "back": "A festival with rides and games; treating everyone the same way",
+      "from": "Word Lab · Homonyms"
+    },
+    {
+      "id": "hnm-match",
+      "front": "Homonym: give three meanings of <b>match</b>.",
+      "back": "A little stick that makes fire; a game between two players or teams; two things that go together",
+      "from": "Word Lab · Homonyms"
+    },
+    {
+      "id": "hnm-light",
+      "front": "Homonym: give two meanings of <b>light</b>.",
+      "back": "Not heavy; brightness from the sun or a lamp",
+      "from": "Word Lab · Homonyms"
+    },
+    {
+      "id": "hnm-nail",
+      "front": "Homonym: give two meanings of <b>nail</b>.",
+      "back": "The hard part at the tip of your finger; a metal spike you hammer",
+      "from": "Word Lab · Homonyms"
+    },
+    {
+      "id": "hnm-foot",
+      "front": "Homonym: give two meanings of <b>foot</b>.",
+      "back": "The part of your body you stand on; a length of 12 inches",
+      "from": "Word Lab · Homonyms"
+    },
+    {
+      "id": "hnm-kid",
+      "front": "Homonym: give three meanings of <b>kid</b>.",
+      "back": "A child; a baby goat; to joke",
+      "from": "Word Lab · Homonyms"
+    },
+    {
+      "id": "hnm-tire",
+      "front": "Homonym: give two meanings of <b>tire</b>.",
+      "back": "A rubber wheel; to get worn out",
+      "from": "Word Lab · Homonyms"
+    },
+    {
+      "id": "htn-lead",
+      "front": "Heteronym: how can you say <b>lead</b>, and what does each mean?",
+      "back": "LEED: to go first and show the way<br>LED: a heavy gray metal",
+      "why": "Can you lead the parade? Old pipes were made of lead.",
+      "from": "Word Lab · Heteronyms"
+    },
+    {
+      "id": "htn-read",
+      "front": "Heteronym: how can you say <b>read</b>, and what does each mean?",
+      "back": "REED: to read now<br>RED: read in the past",
+      "why": "I read every night. Yesterday I read a whole book.",
+      "from": "Word Lab · Heteronyms"
+    },
+    {
+      "id": "htn-tear",
+      "front": "Heteronym: how can you say <b>tear</b>, and what does each mean?",
+      "back": "TEER: a drop of water from your eye<br>TAIR: to rip",
+      "why": "A tear rolled down her cheek. Don't tear the page!",
+      "from": "Word Lab · Heteronyms"
+    },
+    {
+      "id": "htn-wind",
+      "front": "Heteronym: how can you say <b>wind</b>, and what does each mean?",
+      "back": "WIND: moving air<br>WYND: to wrap around and around",
+      "why": "The wind blew my hat away. Wind the string around your finger.",
+      "from": "Word Lab · Heteronyms"
+    },
+    {
+      "id": "htn-bow",
+      "front": "Heteronym: how can you say <b>bow</b>, and what does each mean?",
+      "back": "BOH: a knot with loops, or what shoots arrows<br>BOW (rhymes with cow): to bend forward to say thank you",
+      "why": "She tied a bow in her hair. The actors bow at the end of the play.",
+      "from": "Word Lab · Heteronyms"
+    },
+    {
+      "id": "htn-desert",
+      "front": "Heteronym: how can you say <b>desert</b>, and what does each mean?",
+      "back": "DEZ-ert: a dry, sandy place<br>dih-ZURT: to leave someone alone when they need you",
+      "why": "Camels can walk across the desert. A good friend will not desert you. The verb sounds exactly like dessert, the sweet treat!",
+      "from": "Word Lab · Heteronyms"
+    },
+    {
+      "id": "htn-minute",
+      "front": "Heteronym: how can you say <b>minute</b>, and what does each mean?",
+      "back": "MIN-it: 60 seconds<br>my-NOOT: extremely tiny",
+      "why": "Wait a minute! An ant is minute next to an elephant.",
+      "from": "Word Lab · Heteronyms"
+    },
+    {
+      "id": "htn-number",
+      "front": "Heteronym: how can you say <b>number</b>, and what does each mean?",
+      "back": "NUM-ber: a symbol for counting, like 7<br>NUM-er: more numb",
+      "why": "Pick a number from 1 to 10. My fingers got number and number in the snow. The B is silent in the second one, just like in numb.",
+      "from": "Word Lab · Heteronyms"
+    },
+    {
+      "id": "htn-does",
+      "front": "Heteronym: how can you say <b>does</b>, and what does each mean?",
+      "back": "DUZ: a form of do<br>DOHZ: more than one female deer",
+      "why": "Does your dog like to swim? Two does stood in the meadow.",
+      "from": "Word Lab · Heteronyms"
+    },
+    {
+      "id": "htn-sewer",
+      "front": "Heteronym: how can you say <b>sewer</b>, and what does each mean?",
+      "back": "SOO-er: an underground pipe for dirty water<br>SOH-er: a person who sews",
+      "why": "Rainwater drains into the sewer. The sewer stitched a quilt.",
+      "from": "Word Lab · Heteronyms"
+    },
+    {
+      "id": "htn-entrance",
+      "front": "Heteronym: how can you say <b>entrance</b>, and what does each mean?",
+      "back": "EN-trunce: the way in<br>en-TRANCE: to fill with wonder",
+      "why": "Meet me at the front entrance. The magic show will entrance the crowd.",
+      "from": "Word Lab · Heteronyms"
+    },
+    {
+      "id": "htn-live",
+      "front": "Heteronym: how can you say <b>live</b>, and what does each mean?",
+      "back": "LIV: to be alive, or to have a home somewhere<br>LYVE: alive, or happening right now",
+      "why": "Fish live in water. We saw a live band.",
+      "from": "Word Lab · Heteronyms"
+    },
+    {
+      "id": "cap-polish",
+      "front": "Capitonym: what do <b>Polish</b> and <b>polish</b> each mean?",
+      "back": "Polish: from Poland (said POH-lish)<br>polish: to rub something until it shines (said PAH-lish)",
+      "why": "These also sound different, so they're heteronyms too.",
+      "from": "Word Lab · Capitonyms"
+    },
+    {
+      "id": "cap-march",
+      "front": "Capitonym: what do <b>March</b> and <b>march</b> each mean?",
+      "back": "March: the third month<br>march: to walk in step, like a band",
+      "from": "Word Lab · Capitonyms"
+    },
+    {
+      "id": "cap-may",
+      "front": "Capitonym: what do <b>May</b> and <b>may</b> each mean?",
+      "back": "May: the fifth month<br>may: allowed to, or might",
+      "from": "Word Lab · Capitonyms"
+    },
+    {
+      "id": "cap-august",
+      "front": "Capitonym: what do <b>August</b> and <b>august</b> each mean?",
+      "back": "August: the eighth month (said AW-gust)<br>august: grand and important (said aw-GUST)",
+      "why": "The stress moves to a different syllable!",
+      "from": "Word Lab · Capitonyms"
+    },
+    {
+      "id": "cap-turkey",
+      "front": "Capitonym: what do <b>Turkey</b> and <b>turkey</b> each mean?",
+      "back": "Turkey: a country<br>turkey: a big bird",
+      "from": "Word Lab · Capitonyms"
+    },
+    {
+      "id": "cap-china",
+      "front": "Capitonym: what do <b>China</b> and <b>china</b> each mean?",
+      "back": "China: a country<br>china: fancy plates and cups",
+      "why": "Fine dishes were first made in China, so English named them after the country.",
+      "from": "Word Lab · Capitonyms"
+    },
+    {
+      "id": "cap-mercury",
+      "front": "Capitonym: what do <b>Mercury</b> and <b>mercury</b> each mean?",
+      "back": "Mercury: the planet closest to the Sun<br>mercury: a silvery metal that's liquid at room temperature",
+      "from": "Word Lab · Capitonyms"
+    },
+    {
+      "id": "cap-nice",
+      "front": "Capitonym: what do <b>Nice</b> and <b>nice</b> each mean?",
+      "back": "Nice: a city in France (said NEESE)<br>nice: kind",
+      "from": "Word Lab · Capitonyms"
+    },
+    {
+      "id": "cap-reading",
+      "front": "Capitonym: what do <b>Reading</b> and <b>reading</b> each mean?",
+      "back": "Reading: a town in England (said RED-ing)<br>reading: looking at words and understanding them",
+      "from": "Word Lab · Capitonyms"
+    },
+    {
+      "id": "cap-job",
+      "front": "Capitonym: what do <b>Job</b> and <b>job</b> each mean?",
+      "back": "Job: a man in a story from the Bible (said JOHB)<br>job: work you do",
+      "from": "Word Lab · Capitonyms"
+    },
+    {
+      "id": "cap-earth",
+      "front": "Capitonym: what do <b>Earth</b> and <b>earth</b> each mean?",
+      "back": "Earth: our planet<br>earth: dirt or soil",
+      "from": "Word Lab · Capitonyms"
+    },
+    {
+      "id": "cap-bill",
+      "front": "Capitonym: what do <b>Bill</b> and <b>bill</b> each mean?",
+      "back": "Bill: a name, short for William<br>bill: a bird's beak, or a paper showing what you owe",
+      "from": "Word Lab · Capitonyms"
+    },
+    {
+      "id": "ctr-dust",
+      "front": "Contronym: give both opposite meanings of <b>dust</b>.",
+      "back": "To add tiny bits; to remove tiny bits",
+      "why": "Dust the cake with sugar. / Dust the shelves.",
+      "from": "Word Lab · Contronyms"
+    },
+    {
+      "id": "ctr-left",
+      "front": "Contronym: give both opposite meanings of <b>left</b>.",
+      "back": "Gone away; still remaining",
+      "why": "Everyone left the party. / There is one cookie left.",
+      "from": "Word Lab · Contronyms"
+    },
+    {
+      "id": "ctr-fast",
+      "front": "Contronym: give both opposite meanings of <b>fast</b>.",
+      "back": "Moving quickly; stuck and not moving",
+      "why": "She runs fast. / The boat was held fast by the rope.",
+      "from": "Word Lab · Contronyms"
+    },
+    {
+      "id": "ctr-off",
+      "front": "Contronym: give both opposite meanings of <b>off</b>.",
+      "back": "Not working; suddenly working",
+      "why": "The lights are off. / The alarm went off.",
+      "from": "Word Lab · Contronyms"
+    },
+    {
+      "id": "ctr-bolt",
+      "front": "Contronym: give both opposite meanings of <b>bolt</b>.",
+      "back": "To lock tight; to run away suddenly",
+      "why": "Bolt the door. / The horse bolted out of the barn.",
+      "from": "Word Lab · Contronyms"
+    },
+    {
+      "id": "ctr-seed",
+      "front": "Contronym: give both opposite meanings of <b>seed</b>.",
+      "back": "To put seeds in; to take seeds out",
+      "why": "Seed the garden in spring. / Seed the watermelon before you serve it.",
+      "from": "Word Lab · Contronyms"
+    },
+    {
+      "id": "ctr-trim",
+      "front": "Contronym: give both opposite meanings of <b>trim</b>.",
+      "back": "To cut things off; to add decorations",
+      "why": "Trim the edges of the paper. / Let's trim the tree.",
+      "from": "Word Lab · Contronyms"
+    },
+    {
+      "id": "ctr-screen",
+      "front": "Contronym: give both opposite meanings of <b>screen</b>.",
+      "back": "To show; to hide",
+      "why": "The theater will screen the movie. / The trees screen the house from the road.",
+      "from": "Word Lab · Contronyms"
+    },
+    {
+      "id": "ctr-oversight",
+      "front": "Contronym: give both opposite meanings of <b>oversight</b>.",
+      "back": "Watching over something; a mistake from not noticing",
+      "why": "The coach has oversight of the team. / Forgetting the tickets was an oversight.",
+      "from": "Word Lab · Contronyms"
+    },
+    {
+      "id": "ctr-buckle",
+      "front": "Contronym: give both opposite meanings of <b>buckle</b>.",
+      "back": "To fasten; to bend and collapse",
+      "why": "Buckle your seat belt. / The old shelf buckled under the books.",
+      "from": "Word Lab · Contronyms"
+    },
+    {
+      "id": "ctr-sanction",
+      "front": "Contronym: give both opposite meanings of <b>sanction</b>.",
+      "back": "To allow; to punish",
+      "why": "The league sanctioned the game. / The team was sanctioned for cheating.",
+      "from": "Word Lab · Contronyms"
+    },
+    {
+      "id": "ctr-cleave",
+      "front": "Contronym: give both opposite meanings of <b>cleave</b>.",
+      "back": "To split apart; to stick tightly",
+      "why": "He cleaved the log in two. / The baby koala cleaves to its mother.",
+      "from": "Word Lab · Contronyms"
+    },
+    {
+      "id": "orn-ice-cream",
+      "front": "Oronym: what phrase sounds just like “ice cream”?",
+      "back": "I scream",
+      "from": "Word Lab · Oronyms"
+    },
+    {
+      "id": "orn-some-others",
+      "front": "Oronym: what phrase sounds just like “some others”?",
+      "back": "some mothers",
+      "from": "Word Lab · Oronyms"
+    },
+    {
+      "id": "orn-a-nice-man",
+      "front": "Oronym: what phrase sounds just like “a nice man”?",
+      "back": "an iceman",
+      "from": "Word Lab · Oronyms"
+    },
+    {
+      "id": "orn-a-nice-cube",
+      "front": "Oronym: what phrase sounds just like “a nice cube”?",
+      "back": "an ice cube",
+      "from": "Word Lab · Oronyms"
+    },
+    {
+      "id": "orn-gray-day",
+      "front": "Oronym: what phrase sounds just like “gray day”?",
+      "back": "grade A",
+      "from": "Word Lab · Oronyms"
+    },
+    {
+      "id": "orn-stuffy-nose",
+      "front": "Oronym: what phrase sounds just like “stuffy nose”?",
+      "back": "stuff he knows",
+      "from": "Word Lab · Oronyms"
+    },
+    {
+      "id": "orn-that-s-tough",
+      "front": "Oronym: what phrase sounds just like “that's tough”?",
+      "back": "that stuff",
+      "from": "Word Lab · Oronyms"
+    },
+    {
+      "id": "orn-four-candles",
+      "front": "Oronym: what phrase sounds just like “four candles”?",
+      "back": "fork handles",
+      "from": "Word Lab · Oronyms"
+    },
+    {
+      "id": "orn-the-sky",
+      "front": "Oronym: what phrase sounds just like “the sky”?",
+      "back": "this guy",
+      "from": "Word Lab · Oronyms"
+    },
+    {
+      "id": "pal-tattarrattat",
+      "front": "Which palindrome did James Joyce make up in 1922 for the sound of a knock on a door?",
+      "back": "tattarrattat",
+      "why": "It is one of the longest palindromes in English.",
+      "from": "Word Lab · Palindromes"
+    },
+    {
+      "id": "pal-was-it-a",
+      "front": "Finish the palindrome: “Was it a car …”",
+      "back": "or a cat I saw?",
+      "why": "Whole sentence: Was it a car or a cat I saw?",
+      "from": "Word Lab · Palindromes"
+    },
+    {
+      "id": "pal-never-odd-or",
+      "front": "Finish the palindrome: “Never odd …”",
+      "back": "or even.",
+      "why": "Whole sentence: Never odd or even.",
+      "from": "Word Lab · Palindromes"
+    },
+    {
+      "id": "pal-step-on-no",
+      "front": "Finish the palindrome: “Step on …”",
+      "back": "no pets.",
+      "why": "Whole sentence: Step on no pets.",
+      "from": "Word Lab · Palindromes"
+    },
+    {
+      "id": "pal-no-lemon-no",
+      "front": "Finish the palindrome: “No lemon, …”",
+      "back": "no melon.",
+      "why": "Whole sentence: No lemon, no melon.",
+      "from": "Word Lab · Palindromes"
+    },
+    {
+      "id": "pal-too-hot-to",
+      "front": "Finish the palindrome: “Too hot …”",
+      "back": "to hoot.",
+      "why": "Whole sentence: Too hot to hoot.",
+      "from": "Word Lab · Palindromes"
+    },
+    {
+      "id": "pal-mr-owl-ate",
+      "front": "Finish the palindrome: “Mr. Owl ate …”",
+      "back": "my metal worm.",
+      "why": "Whole sentence: Mr. Owl ate my metal worm.",
+      "from": "Word Lab · Palindromes"
+    },
+    {
+      "id": "pal-a-man-a",
+      "front": "Finish the palindrome: “A man, a …”",
+      "back": "plan, a canal: Panama!",
+      "why": "Whole sentence: A man, a plan, a canal: Panama!",
+      "from": "Word Lab · Palindromes"
+    },
+    {
+      "id": "pal-go-hang-a",
+      "front": "Finish the palindrome: “Go hang a salami, …”",
+      "back": "I'm a lasagna hog!",
+      "why": "Whole sentence: Go hang a salami, I'm a lasagna hog!",
+      "from": "Word Lab · Palindromes"
+    },
+    {
+      "id": "smd-stressed",
+      "front": "Semordnilap: what word is <b>stressed</b> spelled backward?",
+      "back": "desserts",
+      "pool": "wordplay-word",
+      "from": "Word Lab · Semordnilaps"
+    },
+    {
+      "id": "smd-drawer",
+      "front": "Semordnilap: what word is <b>drawer</b> spelled backward?",
+      "back": "reward",
+      "pool": "wordplay-word",
+      "from": "Word Lab · Semordnilaps"
+    },
+    {
+      "id": "smd-star",
+      "front": "Semordnilap: what word is <b>star</b> spelled backward?",
+      "back": "rats",
+      "pool": "wordplay-word",
+      "from": "Word Lab · Semordnilaps"
+    },
+    {
+      "id": "smd-live",
+      "front": "Semordnilap: what word is <b>live</b> spelled backward?",
+      "back": "evil",
+      "pool": "wordplay-word",
+      "from": "Word Lab · Semordnilaps"
+    },
+    {
+      "id": "smd-stop",
+      "front": "Semordnilap: what word is <b>stop</b> spelled backward?",
+      "back": "pots",
+      "pool": "wordplay-word",
+      "from": "Word Lab · Semordnilaps"
+    },
+    {
+      "id": "smd-diaper",
+      "front": "Semordnilap: what word is <b>diaper</b> spelled backward?",
+      "back": "repaid",
+      "pool": "wordplay-word",
+      "from": "Word Lab · Semordnilaps"
+    },
+    {
+      "id": "smd-straw",
+      "front": "Semordnilap: what word is <b>straw</b> spelled backward?",
+      "back": "warts",
+      "pool": "wordplay-word",
+      "from": "Word Lab · Semordnilaps"
+    },
+    {
+      "id": "smd-spoons",
+      "front": "Semordnilap: what word is <b>spoons</b> spelled backward?",
+      "back": "snoops",
+      "pool": "wordplay-word",
+      "from": "Word Lab · Semordnilaps"
+    },
+    {
+      "id": "smd-devil",
+      "front": "Semordnilap: what word is <b>devil</b> spelled backward?",
+      "back": "lived",
+      "pool": "wordplay-word",
+      "from": "Word Lab · Semordnilaps"
+    },
+    {
+      "id": "smd-parts",
+      "front": "Semordnilap: what word is <b>parts</b> spelled backward?",
+      "back": "strap",
+      "pool": "wordplay-word",
+      "from": "Word Lab · Semordnilaps"
+    },
+    {
+      "id": "smd-keep",
+      "front": "Semordnilap: what word is <b>keep</b> spelled backward?",
+      "back": "peek",
+      "pool": "wordplay-word",
+      "from": "Word Lab · Semordnilaps"
+    },
+    {
+      "id": "smd-time",
+      "front": "Semordnilap: what word is <b>time</b> spelled backward?",
+      "back": "emit",
+      "pool": "wordplay-word",
+      "from": "Word Lab · Semordnilaps"
+    },
+    {
+      "id": "smd-war",
+      "front": "Semordnilap: what word is <b>war</b> spelled backward?",
+      "back": "raw",
+      "pool": "wordplay-word",
+      "from": "Word Lab · Semordnilaps"
+    },
+    {
+      "id": "smd-net",
+      "front": "Semordnilap: what word is <b>net</b> spelled backward?",
+      "back": "ten",
+      "pool": "wordplay-word",
+      "from": "Word Lab · Semordnilaps"
+    },
+    {
+      "id": "smd-gnat",
+      "front": "Semordnilap: what word is <b>gnat</b> spelled backward?",
+      "back": "tang",
+      "pool": "wordplay-word",
+      "from": "Word Lab · Semordnilaps"
+    },
+    {
+      "id": "smd-gulp",
+      "front": "Semordnilap: what word is <b>gulp</b> spelled backward?",
+      "back": "plug",
+      "pool": "wordplay-word",
+      "from": "Word Lab · Semordnilaps"
+    },
+    {
+      "id": "smd-pals",
+      "front": "Semordnilap: what word is <b>pals</b> spelled backward?",
+      "back": "slap",
+      "pool": "wordplay-word",
+      "from": "Word Lab · Semordnilaps"
+    },
+    {
+      "id": "smd-flow",
+      "front": "Semordnilap: what word is <b>flow</b> spelled backward?",
+      "back": "wolf",
+      "pool": "wordplay-word",
+      "from": "Word Lab · Semordnilaps"
+    },
+    {
+      "id": "smd-tops",
+      "front": "Semordnilap: what word is <b>tops</b> spelled backward?",
+      "back": "spot",
+      "pool": "wordplay-word",
+      "from": "Word Lab · Semordnilaps"
+    },
+    {
+      "id": "smd-gateman",
+      "front": "Semordnilap: what word is <b>gateman</b> spelled backward?",
+      "back": "nametag",
+      "pool": "wordplay-word",
+      "from": "Word Lab · Semordnilaps"
+    },
+    {
+      "id": "smd-denim",
+      "front": "Semordnilap: what word is <b>denim</b> spelled backward?",
+      "back": "mined",
+      "pool": "wordplay-word",
+      "from": "Word Lab · Semordnilaps"
+    },
+    {
+      "id": "smd-loop",
+      "front": "Semordnilap: what word is <b>loop</b> spelled backward?",
+      "back": "pool",
+      "pool": "wordplay-word",
+      "from": "Word Lab · Semordnilaps"
+    },
+    {
+      "id": "smd-smart",
+      "front": "Semordnilap: what word is <b>smart</b> spelled backward?",
+      "back": "trams",
+      "pool": "wordplay-word",
+      "from": "Word Lab · Semordnilaps"
+    },
+    {
+      "id": "smd-reed",
+      "front": "Semordnilap: what word is <b>reed</b> spelled backward?",
+      "back": "deer",
+      "pool": "wordplay-word",
+      "from": "Word Lab · Semordnilaps"
+    },
+    {
+      "id": "smd-room",
+      "front": "Semordnilap: what word is <b>room</b> spelled backward?",
+      "back": "moor",
+      "pool": "wordplay-word",
+      "from": "Word Lab · Semordnilaps"
+    },
+    {
+      "id": "smd-but",
+      "front": "Semordnilap: what word is <b>but</b> spelled backward?",
+      "back": "tub",
+      "pool": "wordplay-word",
+      "from": "Word Lab · Semordnilaps"
+    },
+    {
+      "id": "smd-bat",
+      "front": "Semordnilap: what word is <b>bat</b> spelled backward?",
+      "back": "tab",
+      "pool": "wordplay-word",
+      "from": "Word Lab · Semordnilaps"
+    },
+    {
+      "id": "smd-rail",
+      "front": "Semordnilap: what word is <b>rail</b> spelled backward?",
+      "back": "liar",
+      "pool": "wordplay-word",
+      "from": "Word Lab · Semordnilaps"
+    },
+    {
+      "id": "smd-ward",
+      "front": "Semordnilap: what word is <b>ward</b> spelled backward?",
+      "back": "draw",
+      "pool": "wordplay-word",
+      "from": "Word Lab · Semordnilaps"
+    },
+    {
+      "id": "smd-trap",
+      "front": "Semordnilap: what word is <b>trap</b> spelled backward?",
+      "back": "part",
+      "pool": "wordplay-word",
+      "from": "Word Lab · Semordnilaps"
+    },
+    {
+      "id": "smd-yam",
+      "front": "Semordnilap: what word is <b>yam</b> spelled backward?",
+      "back": "may",
+      "pool": "wordplay-word",
+      "from": "Word Lab · Semordnilaps"
+    },
+    {
+      "id": "smd-dial",
+      "front": "Semordnilap: what word is <b>dial</b> spelled backward?",
+      "back": "laid",
+      "pool": "wordplay-word",
+      "from": "Word Lab · Semordnilaps"
+    },
+    {
+      "id": "smd-now",
+      "front": "Semordnilap: what word is <b>now</b> spelled backward?",
+      "back": "won",
+      "pool": "wordplay-word",
+      "from": "Word Lab · Semordnilaps"
+    },
+    {
+      "id": "smd-nap",
+      "front": "Semordnilap: what word is <b>nap</b> spelled backward?",
+      "back": "pan",
+      "pool": "wordplay-word",
+      "from": "Word Lab · Semordnilaps"
+    },
+    {
+      "id": "smd-pin",
+      "front": "Semordnilap: what word is <b>pin</b> spelled backward?",
+      "back": "nip",
+      "pool": "wordplay-word",
+      "from": "Word Lab · Semordnilaps"
+    },
+    {
+      "id": "smd-tip",
+      "front": "Semordnilap: what word is <b>tip</b> spelled backward?",
+      "back": "pit",
+      "pool": "wordplay-word",
+      "from": "Word Lab · Semordnilaps"
+    },
+    {
+      "id": "smd-step",
+      "front": "Semordnilap: what word is <b>step</b> spelled backward?",
+      "back": "pets",
+      "pool": "wordplay-word",
+      "from": "Word Lab · Semordnilaps"
+    },
+    {
+      "id": "smd-bus",
+      "front": "Semordnilap: what word is <b>bus</b> spelled backward?",
+      "back": "sub",
+      "pool": "wordplay-word",
+      "from": "Word Lab · Semordnilaps"
+    },
+    {
+      "id": "smd-gum",
+      "front": "Semordnilap: what word is <b>gum</b> spelled backward?",
+      "back": "mug",
+      "pool": "wordplay-word",
+      "from": "Word Lab · Semordnilaps"
+    },
+    {
+      "id": "smd-tide",
+      "front": "Semordnilap: what word is <b>tide</b> spelled backward?",
+      "back": "edit",
+      "pool": "wordplay-word",
+      "from": "Word Lab · Semordnilaps"
+    },
+    {
+      "id": "smd-sleek",
+      "front": "Semordnilap: what word is <b>sleek</b> spelled backward?",
+      "back": "keels",
+      "pool": "wordplay-word",
+      "from": "Word Lab · Semordnilaps"
+    },
+    {
+      "id": "smd-deliver",
+      "front": "Semordnilap: what word is <b>deliver</b> spelled backward?",
+      "back": "reviled",
+      "pool": "wordplay-word",
+      "from": "Word Lab · Semordnilaps"
+    },
+    {
+      "id": "smd-stinker",
+      "front": "Semordnilap: what word is <b>stinker</b> spelled backward?",
+      "back": "reknits",
+      "pool": "wordplay-word",
+      "from": "Word Lab · Semordnilaps"
+    },
+    {
+      "id": "ana-listen",
+      "front": "Anagram: rearrange the letters of <b>listen</b> into a new word.",
+      "back": "silent",
+      "from": "Word Lab · Anagrams"
+    },
+    {
+      "id": "ana-earth",
+      "front": "Anagram: rearrange the letters of <b>earth</b> into a new word.",
+      "back": "heart",
+      "from": "Word Lab · Anagrams"
+    },
+    {
+      "id": "ana-night",
+      "front": "Anagram: rearrange the letters of <b>night</b> into a new word.",
+      "back": "thing",
+      "from": "Word Lab · Anagrams"
+    },
+    {
+      "id": "ana-dusty",
+      "front": "Anagram: rearrange the letters of <b>dusty</b> into a new word.",
+      "back": "study",
+      "from": "Word Lab · Anagrams"
+    },
+    {
+      "id": "ana-elbow",
+      "front": "Anagram: rearrange the letters of <b>elbow</b> into a new word.",
+      "back": "below",
+      "from": "Word Lab · Anagrams"
+    },
+    {
+      "id": "ana-state",
+      "front": "Anagram: rearrange the letters of <b>state</b> into a new word.",
+      "back": "taste",
+      "from": "Word Lab · Anagrams"
+    },
+    {
+      "id": "ana-angel",
+      "front": "Anagram: rearrange the letters of <b>angel</b> into a new word.",
+      "back": "angle",
+      "from": "Word Lab · Anagrams"
+    },
+    {
+      "id": "ana-the-eyes",
+      "front": "Anagram: rearrange the letters of <b>the eyes</b> into a new phrase.",
+      "back": "they see",
+      "from": "Word Lab · Anagrams"
+    },
+    {
+      "id": "ana-dormitory",
+      "front": "Anagram: rearrange the letters of <b>dormitory</b> into a new phrase.",
+      "back": "dirty room",
+      "from": "Word Lab · Anagrams"
+    },
+    {
+      "id": "ana-astronomer",
+      "front": "Anagram: rearrange the letters of <b>astronomer</b> into a new phrase.",
+      "back": "moon starer",
+      "from": "Word Lab · Anagrams"
+    },
+    {
+      "id": "ana-schoolmaster",
+      "front": "Anagram: rearrange the letters of <b>schoolmaster</b> into a new phrase.",
+      "back": "the classroom",
+      "from": "Word Lab · Anagrams"
+    },
+    {
+      "id": "ana-a-gentleman",
+      "front": "Anagram: rearrange the letters of <b>a gentleman</b> into a new phrase.",
+      "back": "elegant man",
+      "from": "Word Lab · Anagrams"
+    },
+    {
+      "id": "ana-conversation",
+      "front": "Anagram: rearrange the letters of <b>conversation</b> into a new phrase.",
+      "back": "voices rant on",
+      "from": "Word Lab · Anagrams"
+    },
+    {
+      "id": "ana-eleven-plus-two",
+      "front": "Anagram: rearrange the letters of <b>eleven plus two</b> into a new phrase.",
+      "back": "twelve plus one",
+      "from": "Word Lab · Anagrams"
+    },
+    {
+      "id": "pg-fox",
+      "front": "Finish the pangram: “The quick brown fox …”",
+      "back": "jumps over the lazy dog.",
+      "from": "Word Lab · Pangrams"
+    },
+    {
+      "id": "pg-sphinx",
+      "front": "Finish the pangram: “Sphinx of black quartz, …”",
+      "back": "judge my vow.",
+      "from": "Word Lab · Pangrams"
+    },
+    {
+      "id": "ud-mom",
+      "front": "Turn the capital letters MOM upside down. What do they read?",
+      "back": "WOW",
+      "why": "Capitals and small letters flip differently: lowercase pod stays pod.",
+      "from": "Word Lab · Upside-down words"
+    },
+    {
+      "id": "sil-k",
+      "front": "Silent letters: which letter is silent in knee, knock, knife, know, knuckle, knot, knit and knight?",
+      "back": "K",
+      "why": "Hundreds of years ago, people really said the K. Knight sounded a bit like \"k-nikht.\"",
+      "from": "Word Lab · Silent letters"
+    },
+    {
+      "id": "sil-w",
+      "front": "Silent letters: which letter is silent in write, wrong, wrist, wrap, wreck, answer, sword and two?",
+      "back": "W",
+      "why": "The W in two was once said. Its cousins twin and twice still say it.",
+      "from": "Word Lab · Silent letters"
+    },
+    {
+      "id": "sil-g",
+      "front": "Silent letters: which letter is silent in gnome, gnat, gnaw, gnu, sign, design and foreign?",
+      "back": "G",
+      "why": "Sign has a silent G, but signal and signature say it!",
+      "from": "Word Lab · Silent letters"
+    },
+    {
+      "id": "sil-b",
+      "front": "Silent letters: which letter is silent in lamb, thumb, comb, climb, crumb, debt, doubt and plumber?",
+      "back": "B",
+      "why": "Debt and doubt had no B until the 1500s. Writers added it so they'd look like the Latin words debitum and dubitare.",
+      "from": "Word Lab · Silent letters"
+    },
+    {
+      "id": "sil-l",
+      "front": "Silent letters: which letter is silent in talk, walk, chalk, half, salmon, could, would and should?",
+      "back": "L",
+      "why": "Could never had an L. Writers added one to match would and should, which used to say theirs.",
+      "from": "Word Lab · Silent letters"
+    },
+    {
+      "id": "sil-h",
+      "front": "Silent letters: which letter is silent in hour, honest, honor, heir, ghost, rhyme and rhino?",
+      "back": "H",
+      "why": "Hour, honest, and honor came from French, where the H is silent too.",
+      "from": "Word Lab · Silent letters"
+    },
+    {
+      "id": "sil-t",
+      "front": "Silent letters: which letter is silent in listen, castle, whistle, fasten, soften, ballet and Christmas?",
+      "back": "T",
+      "why": "Ballet is French. French often leaves the last letter silent.",
+      "from": "Word Lab · Silent letters"
+    },
+    {
+      "id": "sil-p",
+      "front": "Silent letters: which letter is silent in psychology, pneumonia, psalm, receipt, raspberry and cupboard?",
+      "back": "P",
+      "why": "Words starting with PS and PN come from Greek, where both letters were said.",
+      "from": "Word Lab · Silent letters"
+    },
+    {
+      "id": "sil-s",
+      "front": "Silent letters: which letter is silent in island, aisle, isle, debris and Illinois?",
+      "back": "S",
+      "why": "Island got its S by mistake! It used to be spelled \"iland.\" In the 1500s people added an S because they thought it came from the French word isle. It didn't.",
+      "from": "Word Lab · Silent letters"
+    },
+    {
+      "id": "sil-n",
+      "front": "Silent letters: which letter is silent in autumn, column, hymn, solemn and condemn?",
+      "back": "N",
+      "why": "The N wakes up in longer words: autumnal, columnist.",
+      "from": "Word Lab · Silent letters"
+    },
+    {
+      "id": "sil-c",
+      "front": "Silent letters: which letter is silent in scissors, muscle, scene, science and scent?",
+      "back": "C",
+      "why": "Muscle hides its C, but muscular says it.",
+      "from": "Word Lab · Silent letters"
+    },
+    {
+      "id": "sil-u",
+      "front": "Silent letters: which letter is silent in guess, guest, guitar, build, biscuit and tongue?",
+      "back": "U",
+      "why": "After a G, the U often just keeps the G hard, so guest doesn't look like \"gest.\"",
+      "from": "Word Lab · Silent letters"
+    },
+    {
+      "id": "sil-d",
+      "front": "Silent letters: which letter is silent in Wednesday, handsome, sandwich and handkerchief?",
+      "back": "D",
+      "why": "Wednesday was \"Woden's day,\" named after an old Germanic god.",
+      "from": "Word Lab · Silent letters"
+    },
+    {
+      "id": "sil-gh",
+      "front": "Silent letters: which letters are silent in night, daughter, though, high, weigh and light?",
+      "back": "GH",
+      "why": "GH once made a scratchy sound in the throat, like the CH in the Scottish word loch.",
+      "from": "Word Lab · Silent letters"
+    },
+    {
+      "id": "schwa-what",
+      "front": "What is the schwa, and what is its symbol?",
+      "back": "The lazy “uh” vowel sound, written ə (an upside-down e).",
+      "why": "It is the most common vowel sound in English and only shows up in syllables that don’t get the beat. Say banana fast: the first and last A’s sound like “uh.”",
+      "from": "Word Lab · The schwa"
+    },
+    {
+      "id": "schwa-letters",
+      "front": "Which vowel letters can make the schwa sound?",
+      "back": "All five: A in about, E in taken, I in pencil, O in lemon, U in supply.",
+      "from": "Word Lab · The schwa"
+    },
+    {
+      "id": "ough",
+      "front": "How many sounds can the spelling OUGH make?",
+      "back": "At least eight.",
+      "why": "though (OH); through (OO); rough (UFF); cough (AWF); bough (OW); thought (AW); hiccough (UP); thorough (UH or OH). Hiccough is an old spelling of hiccup.",
+      "from": "Word Lab · Spelling sounds"
+    },
+    {
+      "id": "rhy-perfect-rhymes",
+      "front": "What is a perfect rhyme?",
+      "back": "Words whose ending sounds match exactly.",
+      "why": "Examples: cat / hat, light / kite, bear / chair / where.",
+      "from": "Word Lab · Rhymes"
+    },
+    {
+      "id": "rhy-near-rhymes",
+      "front": "What is a near rhyme?",
+      "back": "Words whose endings are close but not exact.",
+      "why": "Poets and songwriters use these a lot. Examples: orange / door hinge, home / bone, shape / break.",
+      "from": "Word Lab · Rhymes"
+    },
+    {
+      "id": "rhy-eye-rhymes",
+      "front": "What is an eye rhyme?",
+      "back": "Words that look like they rhyme but don’t sound alike.",
+      "why": "Examples: love / move / cove, cough / bough / though, great / treat.",
+      "from": "Word Lab · Rhymes"
+    },
+    {
+      "id": "rhy-none",
+      "front": "Which four common English words have almost no perfect rhymes?",
+      "back": "Orange, silver, purple and month.",
+      "from": "Word Lab · Rhymes"
+    },
+    {
+      "id": "ghoti",
+      "front": "How can “ghoti” be read as fish?",
+      "back": "gh as in enough, o as in women, ti as in nation.",
+      "why": "It doesn't really work. GH never says F at the start of a word, and TI only says SH before an ending like -tion. Still, it shows how strange English spelling can be. People often say George Bernard Shaw invented it, but it was already around in 1855, before Shaw was born.",
+      "from": "Word Lab · Spelling · ghoti"
+    },
+    {
+      "id": "ghoti-potato",
+      "front": "Which everyday word can “ghoughpteighbteau” spell, by the same trick as ghoti?",
+      "back": "potato",
+      "why": "gh as in hiccough, ough as in though, pt as in pterodactyl, eigh as in neigh, bt as in debt, eau as in beau.",
+      "from": "Word Lab · Spelling · ghoti"
+    }
+  ]
+}

@@ -1,0 +1,302 @@
+{
+  "id": "math-trig",
+  "tile": "math",
+  "name": "Trig functions",
+  "blurb": "Radians, right-triangle ratios, the unit circle, waves, identities and the sine series.",
+  "sources": [
+    "Math Lab",
+    "Engineering Lab",
+    "Matter and Motion",
+    "Number Lab"
+  ],
+  "cards": [
+    {
+      "id": "t1-rolling-wheel",
+      "front": "A wheel of radius 1 metre rolls through exactly one full turn. How far does it travel?",
+      "back": "About 6.28 metres",
+      "why": "One turn rolls out the whole rim, the circumference \\(2\\pi r\\). With \\(r=1\\) that is \\(2\\pi\\approx 6.28\\) metres. Measured in radius-lengths, a full turn is \\(2\\pi\\). That count is the radian.",
+      "choices": [
+        "1 metre",
+        "About 6.28 metres",
+        "360 metres"
+      ],
+      "answer": 1,
+      "from": "Math Lab · Turns, degrees and radians"
+    },
+    {
+      "id": "t1-radian",
+      "front": "What is a radian, and how many make a full turn?",
+      "back": "The angle whose arc equals the radius (arc ÷ radius); a full turn is \\(2\\pi\\).",
+      "from": "Math Lab · Turns, degrees and radians"
+    },
+    {
+      "id": "t1-arc-length",
+      "front": "Arc length on a circle of radius r through angle θ?",
+      "back": "\\(s=r\\theta\\), with θ in radians.",
+      "from": "Math Lab · Turns, degrees and radians"
+    },
+    {
+      "id": "t1-deg-to-rad",
+      "front": "How do you convert degrees to radians?",
+      "back": "Multiply by \\(\\pi/180\\).",
+      "from": "Math Lab · Turns, degrees and radians"
+    },
+    {
+      "id": "pl-trig-quarter",
+      "front": "A quarter of a full turn is how many degrees?",
+      "back": "90",
+      "why": "90.",
+      "choices": [
+        "180",
+        "45",
+        "90"
+      ],
+      "answer": 2,
+      "from": "Math Lab · Find my level: Trigonometry"
+    },
+    {
+      "id": "pl-trig-180",
+      "front": "180 degrees in radians is:",
+      "back": "\\(\\pi\\)",
+      "why": "\\(\\pi\\).",
+      "choices": [
+        "\\(\\pi\\)",
+        "\\(2\\pi\\)",
+        "\\(\\pi/2\\)"
+      ],
+      "answer": 0,
+      "from": "Math Lab · Find my level: Trigonometry"
+    },
+    {
+      "id": "t2-ladder",
+      "front": "A 10 m ladder leans against a wall at 60 degrees to the ground. How high up the wall does it reach?",
+      "back": "About 8.66 m",
+      "why": "The upright share of the ladder is \\(\\sin 60^\\circ\\approx0.866\\), so it reaches \\(10\\times0.866\\approx8.66\\) m. The flat share, \\(\\cos60^\\circ=0.5\\), puts its foot 5 m from the wall.",
+      "choices": [
+        "5 m",
+        "About 8.66 m",
+        "10 m"
+      ],
+      "answer": 1,
+      "from": "Math Lab · Right triangles as shadows"
+    },
+    {
+      "id": "t2-sohcahtoa",
+      "front": "Define sin, cos and tan in a right triangle.",
+      "back": "\\(\\sin\\theta=\\frac{\\text{opp}}{\\text{hyp}}\\), \\(\\cos\\theta=\\frac{\\text{adj}}{\\text{hyp}}\\), \\(\\tan\\theta=\\frac{\\text{opp}}{\\text{adj}}\\)",
+      "why": "Sine is the upright share, cosine the flat share, tangent upright over flat.",
+      "from": "Math Lab · Right triangles as shadows"
+    },
+    {
+      "id": "t2-similar",
+      "front": "Why do the trig ratios depend only on the angle, not on the size of the triangle?",
+      "back": "Triangles with the same angles are similar, so they share the same side ratios.",
+      "from": "Math Lab · Right triangles as shadows"
+    },
+    {
+      "id": "t2-pythag-identity",
+      "front": "Where does \\(\\sin^2\\theta+\\cos^2\\theta=1\\) come from?",
+      "back": "Pythagoras, \\(a^2+b^2=c^2\\), divided by \\(c^2\\).",
+      "from": "Math Lab · Right triangles as shadows"
+    },
+    {
+      "id": "pl-trig-345",
+      "front": "In a 3-4-5 right triangle, what is the sine of the angle opposite the side of length 3?",
+      "back": "0.6",
+      "why": "Opposite over hypotenuse: 3/5 = 0.6.",
+      "choices": [
+        "0.75",
+        "0.8",
+        "0.6"
+      ],
+      "answer": 2,
+      "from": "Math Lab · Find my level: Trigonometry"
+    },
+    {
+      "id": "m2-components",
+      "front": "A force F acts at angle θ to the horizontal. What are its horizontal and vertical components?",
+      "back": "F cos θ across and F sin θ up.",
+      "why": "cos goes with the side next to the angle, sin with the side across from it.",
+      "from": "Engineering Lab · Trigonometry and the unit circle"
+    },
+    {
+      "id": "t3-three-quarters",
+      "front": "A point rides a wheel of radius 1, starting at three o'clock and turning counterclockwise. After three quarters of a turn, what is its height?",
+      "back": "−1",
+      "why": "Three quarters of a turn puts the point at six o'clock, one radius below the center. Its height is \\(-1\\), so \\(\\sin 270^\\circ=-1\\). The triangle picture had no answer for this; the wheel does.",
+      "choices": [
+        "1",
+        "0",
+        "−1"
+      ],
+      "answer": 2,
+      "from": "Math Lab · The wheel: sine as a height"
+    },
+    {
+      "id": "t3-wheel-def",
+      "front": "A point rides a wheel of radius 1, turned through angle θ from three o'clock. Where is it?",
+      "back": "At \\((\\cos\\theta,\\sin\\theta)\\): cosine across, sine up.",
+      "why": "Plot its height against the angle and you draw the sine curve.",
+      "from": "Math Lab · The wheel: sine as a height"
+    },
+    {
+      "id": "t3-signs",
+      "front": "In which quarters of the circle are sine and cosine positive?",
+      "back": "Sine in I and II; cosine in I and IV.",
+      "from": "Math Lab · The wheel: sine as a height"
+    },
+    {
+      "id": "t3-arcsine",
+      "front": "Why does arcsine have to choose one answer?",
+      "back": "Every height is reached twice per turn.",
+      "from": "Math Lab · The wheel: sine as a height"
+    },
+    {
+      "id": "pl-trig-sin30",
+      "front": "\\(\\sin(\\pi/6)\\) equals:",
+      "back": "\\(\\tfrac12\\)",
+      "why": "\\(\\tfrac12\\) (30 degrees).",
+      "choices": [
+        "\\(\\tfrac{\\sqrt3}{2}\\)",
+        "\\(\\tfrac{\\sqrt2}{2}\\)",
+        "\\(\\tfrac12\\)"
+      ],
+      "answer": 2,
+      "from": "Math Lab · Find my level: Trigonometry"
+    },
+    {
+      "id": "mm-wheel-peak",
+      "front": "After a quarter turn on the radius-1 wheel, what is the point's height, and is it changing at that moment?",
+      "back": "Height 1, and for that instant it is not changing.",
+      "why": "The point is moving straight sideways there; the sine curve is flat at its peak.",
+      "from": "Matter and Motion · The turning-wheel sine"
+    },
+    {
+      "id": "t3-period-2pi",
+      "front": "Why does \\(\\sin(\\theta+2\\pi)=\\sin\\theta\\)?",
+      "back": "One more full turn brings the point back to the same place.",
+      "from": "Math Lab · The wheel: sine as a height"
+    },
+    {
+      "id": "t4-period-sin2x",
+      "front": "How long does \\(y=\\sin(2x)\\) take to repeat?",
+      "back": "\\(\\pi\\)",
+      "why": "The 2 makes the wheel turn twice as fast, so one full turn takes half as long: \\(2\\pi/2=\\pi\\).",
+      "choices": [
+        "\\(2\\pi\\)",
+        "\\(\\pi\\)",
+        "\\(4\\pi\\)"
+      ],
+      "answer": 1,
+      "from": "Math Lab · Unrolling the wheel: waves"
+    },
+    {
+      "id": "t4-dials",
+      "front": "In \\(y=A\\sin(Bx+C)\\), what do A, B and C control?",
+      "back": "A the size (amplitude), B the rate, C the starting point.",
+      "from": "Math Lab · Unrolling the wheel: waves"
+    },
+    {
+      "id": "t4-period-shift",
+      "front": "Period and shift of \\(y=A\\sin(Bx+C)\\)?",
+      "back": "Period \\(2\\pi/B\\); shift \\(-C/B\\).",
+      "from": "Math Lab · Unrolling the wheel: waves"
+    },
+    {
+      "id": "t4-cos-sine",
+      "front": "How is the cosine wave related to the sine wave?",
+      "back": "Cosine is sine started a quarter turn early.",
+      "from": "Math Lab · Unrolling the wheel: waves"
+    },
+    {
+      "id": "gate-wave-speed",
+      "front": "For any wave, how are speed, frequency and wavelength related?",
+      "back": "speed = frequency × wavelength, \\(c=\\nu\\lambda\\); angular frequency \\(\\omega=2\\pi\\nu\\).",
+      "from": "Number Lab · Glossary: waves and frequency"
+    },
+    {
+      "id": "t5-not-linear",
+      "front": "Is \\(\\sin(a+b)=\\sin a+\\sin b\\)?",
+      "back": "Only for special angles, for example when a or b is 0",
+      "why": "Try \\(a=b=90^\\circ\\): the left side is \\(\\sin180^\\circ=0\\), the right side is 2. It holds only in special cases, such as one angle being 0. Sine is not linear.",
+      "choices": [
+        "Always",
+        "Never",
+        "Only for special angles, for example when a or b is 0"
+      ],
+      "answer": 2,
+      "from": "Math Lab · Identities: turning twice"
+    },
+    {
+      "id": "t5-sin-sum",
+      "front": "Expand \\(\\sin(a+b)\\).",
+      "back": "\\(\\sin a\\cos b+\\cos a\\sin b\\)",
+      "from": "Math Lab · Identities: turning twice"
+    },
+    {
+      "id": "pl-trig-cos-sum",
+      "front": "\\(\\cos(a+b)\\) equals:",
+      "back": "\\(\\cos a\\cos b-\\sin a\\sin b\\)",
+      "why": "\\(\\cos a\\cos b-\\sin a\\sin b\\).",
+      "choices": [
+        "\\(\\cos a+\\cos b\\)",
+        "\\(\\cos a\\cos b+\\sin a\\sin b\\)",
+        "\\(\\cos a\\cos b-\\sin a\\sin b\\)"
+      ],
+      "answer": 2,
+      "from": "Math Lab · Find my level: Trigonometry"
+    },
+    {
+      "id": "t5-double",
+      "front": "Double-angle formulas for \\(\\sin2a\\) and \\(\\cos2a\\)?",
+      "back": "\\(\\sin2a=2\\sin a\\cos a\\), \\(\\cos2a=\\cos^2a-\\sin^2a\\).",
+      "why": "Set b = a in the angle-addition formulas.",
+      "from": "Math Lab · Identities: turning twice"
+    },
+    {
+      "id": "nl-triple-cos",
+      "front": "Use Euler's formula to find \\(\\cos3\\theta\\) in terms of \\(\\cos\\theta\\).",
+      "back": "\\(\\cos3\\theta=4\\cos^3\\theta-3\\cos\\theta\\)",
+      "why": "\\(\\cos3\\theta+i\\sin3\\theta=(\\cos\\theta+i\\sin\\theta)^3\\); keep the real part and use \\(\\sin^2=1-\\cos^2\\).",
+      "from": "Number Lab · Euler's identity"
+    },
+    {
+      "id": "t6-small-angle",
+      "front": "For a very small angle \\(x\\) in radians, \\(\\sin x\\) is about:",
+      "back": "\\(x\\)",
+      "why": "Near 0 the arc and the height are almost the same length, so \\(\\sin x\\approx x\\). This only works with x in radians; in degrees it fails.",
+      "choices": [
+        "0",
+        "\\(x\\)",
+        "1"
+      ],
+      "answer": 1,
+      "from": "Math Lab · Crossings and the sine series"
+    },
+    {
+      "id": "t6-sine-series",
+      "front": "Write sin x as a power series.",
+      "back": "\\(\\sin x=x-\\frac{x^3}{3!}+\\frac{x^5}{5!}-\\frac{x^7}{7!}+\\cdots\\), x in radians.",
+      "from": "Math Lab · Crossings and the sine series"
+    },
+    {
+      "id": "t6-cos-series",
+      "front": "Write cos x as a power series.",
+      "back": "\\(\\cos x=1-\\frac{x^2}{2!}+\\frac{x^4}{4!}-\\cdots\\)",
+      "from": "Math Lab · Crossings and the sine series"
+    },
+    {
+      "id": "t6-zeros",
+      "front": "Where is sin x equal to zero?",
+      "back": "At \\(x=n\\pi\\), for every whole number n.",
+      "from": "Math Lab · Crossings and the sine series"
+    },
+    {
+      "id": "t6-sinc-series",
+      "front": "Write \\(\\frac{\\sin x}{x}\\) as a series. Where are its zeros?",
+      "back": "\\(1-\\frac{x^2}{6}+\\frac{x^4}{120}-\\cdots\\); zeros at \\(\\pm\\pi,\\pm2\\pi,\\dots\\)",
+      "why": "Euler matched this against a product over its zeros to solve the Basel problem.",
+      "from": "Math Lab · Crossings and the sine series"
+    }
+  ]
+}

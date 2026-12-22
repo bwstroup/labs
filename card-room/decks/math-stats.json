@@ -1,0 +1,333 @@
+{
+  "id": "math-stats",
+  "tile": "math",
+  "name": "Probability and statistics",
+  "blurb": "Averages and spread, chance and dice, the normal curve, standard error, process capability, fair samples, cause versus coincidence and misleading graphs.",
+  "sources": [
+    "Data Lab",
+    "Engineering Lab",
+    "Number Lab"
+  ],
+  "cards": [
+    {
+      "id": "dl-mean",
+      "front": "What is the mean of a set of numbers?",
+      "back": "Add them all, then divide by how many there are.",
+      "why": "Picture it as levelling towers of blocks until all are the same height: the fair share.",
+      "from": "Data Lab · Crunch It"
+    },
+    {
+      "id": "dl-median",
+      "front": "What is the median, and how do you find it?",
+      "back": "The middle value: put the numbers in order and take the middle one.",
+      "why": "With an even count, take the average of the two middle values.",
+      "from": "Data Lab · Crunch It"
+    },
+    {
+      "id": "dl-mode",
+      "front": "What is the mode?",
+      "back": "The most common value.",
+      "from": "Data Lab · Crunch It"
+    },
+    {
+      "id": "dl-range",
+      "front": "What is the range?",
+      "back": "Biggest minus smallest.",
+      "from": "Data Lab · Crunch It"
+    },
+    {
+      "id": "dl-outlier",
+      "front": "One value in a data set is far from all the others. Remove it. Which changes more?",
+      "back": "The mean",
+      "why": "One far-off number pulls the mean, but the middle barely moves.",
+      "choices": [
+        "The mean",
+        "The median",
+        "Neither changes"
+      ],
+      "answer": 0,
+      "from": "Data Lab · Crunch It"
+    },
+    {
+      "id": "el-mean-sd",
+      "front": "Formulas for the mean and the sample standard deviation of n readings?",
+      "back": "\\(\\bar x=\\frac1n\\sum x_i\\), \\(s=\\sqrt{\\frac{\\sum(x_i-\\bar x)^2}{n-1}}\\)",
+      "from": "Engineering Lab · Probability and statistics for engineers"
+    },
+    {
+      "id": "dl-gamblers",
+      "front": "A fair coin has come up heads 4 times in a row. What is the next flip most likely to be?",
+      "back": "Heads and tails are still equally likely",
+      "why": "A coin has no memory. Every flip is a fresh 50-50.",
+      "choices": [
+        "Heads and tails are still equally likely",
+        "Tails, because it's due",
+        "Heads, because it's on a streak"
+      ],
+      "answer": 0,
+      "from": "Data Lab · Chance Lab"
+    },
+    {
+      "id": "dl-100-flips",
+      "front": "Flip a fair coin 100 times. How many heads?",
+      "back": "About 50",
+      "why": "About half, but rarely exactly 50. Chance wiggles a little.",
+      "choices": [
+        "About 50",
+        "Exactly 50",
+        "About 10",
+        "About 90"
+      ],
+      "answer": 0,
+      "from": "Data Lab · Chance Lab"
+    },
+    {
+      "id": "dl-60-rolls",
+      "front": "Roll a die 60 times. About how many 6s?",
+      "back": "About 10",
+      "why": "Each face comes up about 1 time in 6: 60 ÷ 6 = 10.",
+      "choices": [
+        "About 10",
+        "About 30",
+        "About 60",
+        "About 1"
+      ],
+      "answer": 0,
+      "from": "Data Lab · Chance Lab"
+    },
+    {
+      "id": "dl-more-rolls",
+      "front": "Which is more likely to look even across the six faces: 6 rolls of a die or 600?",
+      "back": "600 rolls",
+      "why": "The more you roll, the closer each number's share gets to 1 out of 6.",
+      "choices": [
+        "600 rolls",
+        "6 rolls",
+        "They're the same"
+      ],
+      "answer": 0,
+      "from": "Data Lab · Chance Lab"
+    },
+    {
+      "id": "dl-two-dice",
+      "front": "Roll two dice and add them. Which total comes up most often?",
+      "back": "7",
+      "why": "There are 6 ways to make 7 (1+6, 2+5, 3+4, 4+3, 5+2, 6+1) but only 1 way each to make 2 or 12.",
+      "choices": [
+        "7",
+        "2",
+        "12",
+        "They're all the same"
+      ],
+      "answer": 0,
+      "from": "Data Lab · Chance Lab"
+    },
+    {
+      "id": "el-68-95",
+      "front": "In a normal distribution, what share of values lie within 1, 2 and 3 standard deviations of the mean?",
+      "back": "About 68%, 95% and 99.7%.",
+      "from": "Engineering Lab · Probability and statistics for engineers"
+    },
+    {
+      "id": "el-fill-spec",
+      "front": "A filling process is normally distributed with mean 100 and standard deviation 2. The spec is 94 to 106. Roughly what fraction falls outside?",
+      "back": "About 0.3%",
+      "why": "The limits sit exactly 3 standard deviations either side of the mean, and 99.73% of a normal distribution lies within ±3σ. That leaves 0.27%, or 2700 parts per million.",
+      "choices": [
+        "About 5%",
+        "About 0.3%",
+        "About 32%"
+      ],
+      "answer": 1,
+      "from": "Engineering Lab · Probability and statistics for engineers"
+    },
+    {
+      "id": "el-why-normal",
+      "front": "When does data tend to follow the normal (bell) distribution?",
+      "back": "When many small independent effects add up.",
+      "from": "Engineering Lab · Probability and statistics for engineers"
+    },
+    {
+      "id": "el-z",
+      "front": "What is a z-score?",
+      "back": "The distance from the mean in standard deviations: \\(z=\\frac{x-\\mu}{\\sigma}\\).",
+      "from": "Engineering Lab · Probability and statistics for engineers"
+    },
+    {
+      "id": "el-se",
+      "front": "How does the uncertainty of an average shrink as you take more readings?",
+      "back": "As \\(1/\\sqrt n\\): standard error \\(\\sigma_{\\bar x}=\\sigma/\\sqrt n\\).",
+      "why": "Four times the data halves the uncertainty.",
+      "from": "Engineering Lab · Probability and statistics for engineers"
+    },
+    {
+      "id": "el-95-interval",
+      "front": "Approximate 95% interval for a true mean, from a sample mean and its standard error SE?",
+      "back": "Sample mean ± 1.96 SE.",
+      "why": "About 95% of a normal distribution lies within 1.96 standard deviations. Example: σ = 2.0 mg, n = 25 gives SE 0.40 mg and 250.6 ± 0.8 mg.",
+      "from": "Engineering Lab · Probability and statistics for engineers"
+    },
+    {
+      "id": "el-cp-cpk",
+      "front": "Define the capability indices Cp and Cpk.",
+      "back": "\\(C_p=\\frac{\\text{USL}-\\text{LSL}}{6\\sigma}\\), \\(C_{pk}=\\frac{\\min(\\text{USL}-\\mu,\\ \\mu-\\text{LSL})}{3\\sigma}\\)",
+      "why": "Cp asks whether the process could fit the spec; Cpk asks whether it does, given where it is centred.",
+      "from": "Engineering Lab · Probability and statistics for engineers"
+    },
+    {
+      "id": "el-cpk-target",
+      "front": "What Cpk is a common target for a capable process, and what does Cpk reward?",
+      "back": "Cpk ≥ 1.33; it rewards both small spread and good centring.",
+      "from": "Engineering Lab · Probability and statistics for engineers"
+    },
+    {
+      "id": "gate-uncertainty-notation",
+      "front": "What does a result written 6.674 30(15) mean?",
+      "back": "6.674 30 with a standard uncertainty of ±0.000 15.",
+      "why": "Relative uncertainty = uncertainty ÷ value.",
+      "from": "Number Lab · Glossary: measurement uncertainty"
+    },
+    {
+      "id": "gate-systematic",
+      "front": "Two careful measurements disagree by more than their stated uncertainties. What does that signal?",
+      "back": "An unknown systematic error.",
+      "from": "Number Lab · Glossary: measurement uncertainty"
+    },
+    {
+      "id": "dl-icecream",
+      "front": "When ice cream sales go up, so do sunburns. Does ice cream cause sunburns?",
+      "back": "No, something else causes both",
+      "why": "Hot, sunny days cause both.",
+      "choices": [
+        "Yes, one really causes the other",
+        "No, it's just a coincidence",
+        "No, something else causes both"
+      ],
+      "answer": 2,
+      "from": "Data Lab · Cause or Coincidence?"
+    },
+    {
+      "id": "dl-firetrucks",
+      "front": "Towns with more fire trucks have more fires. Do fire trucks cause fires?",
+      "back": "No, something else causes both",
+      "why": "Bigger towns have more buildings, so they have more fires and need more fire trucks.",
+      "choices": [
+        "Yes, one really causes the other",
+        "No, it's just a coincidence",
+        "No, something else causes both"
+      ],
+      "answer": 2,
+      "from": "Data Lab · Cause or Coincidence?"
+    },
+    {
+      "id": "dl-feet",
+      "front": "Kids with bigger feet can read harder books. Do big feet make better readers?",
+      "back": "No, something else causes both",
+      "why": "Age causes both: older kids have bigger feet and have practised reading longer.",
+      "choices": [
+        "Yes, one really causes the other",
+        "No, it's just a coincidence",
+        "No, something else causes both"
+      ],
+      "answer": 2,
+      "from": "Data Lab · Cause or Coincidence?"
+    },
+    {
+      "id": "dl-lucky",
+      "front": "Every time a player wears a lucky charm, the team wins. Does the charm make them win?",
+      "back": "No, it's just a coincidence",
+      "why": "That is just chance. You would need many games with and without the charm to really test it.",
+      "choices": [
+        "Yes, one really causes the other",
+        "No, it's just a coincidence",
+        "No, something else causes both"
+      ],
+      "answer": 1,
+      "from": "Data Lab · Cause or Coincidence?"
+    },
+    {
+      "id": "dl-fair-test",
+      "front": "In a fair test, plants given fertilizer grew taller than the same kind of plants without it. Did the fertilizer help?",
+      "back": "Yes, one really causes the other",
+      "why": "A fair test changes only one thing, so the fertilizer is the best explanation.",
+      "choices": [
+        "Yes, one really causes the other",
+        "No, it's just a coincidence",
+        "No, something else causes both"
+      ],
+      "answer": 0,
+      "from": "Data Lab · Cause or Coincidence?"
+    },
+    {
+      "id": "dl-truncated",
+      "front": "A bar graph's vertical axis does not start at 0. What is the trick?",
+      "back": "Small differences look huge.",
+      "from": "Data Lab · Tricky Graphs"
+    },
+    {
+      "id": "dl-uneven",
+      "front": "A graph's axis numbers jump by different amounts. What goes wrong?",
+      "back": "The bars end up the wrong size.",
+      "from": "Data Lab · Tricky Graphs"
+    },
+    {
+      "id": "dl-bigpics",
+      "front": "A picture graph draws \"twice as many\" as a picture twice as tall and wide. What is the trick?",
+      "back": "The pictures grow too fast: twice as many looks much more than twice as big.",
+      "from": "Data Lab · Tricky Graphs"
+    },
+    {
+      "id": "dl-library",
+      "front": "You ask people at a library how many books they read each month. Why might the answer be too high?",
+      "back": "People at a library probably read more than most people",
+      "why": "Where you ask matters. Library visitors are readers, so they are not like everyone else.",
+      "choices": [
+        "People at a library probably read more than most people",
+        "Libraries are quiet",
+        "The question is too long"
+      ],
+      "answer": 0,
+      "from": "Data Lab · Ask It"
+    },
+    {
+      "id": "dl-sample-size",
+      "front": "Which survey is more trustworthy for finding a class's favourite colour?",
+      "back": "Asking all 24 kids",
+      "why": "More people, picked fairly, means the answer is less likely to be a fluke.",
+      "choices": [
+        "Asking all 24 kids",
+        "Asking 2 kids",
+        "Asking only the kids wearing blue"
+      ],
+      "answer": 0,
+      "from": "Data Lab · Ask It"
+    },
+    {
+      "id": "dl-company",
+      "front": "A cereal company asks 10 of its own workers whether its cereal tastes good. All say yes. What is the problem?",
+      "back": "The workers might not want to say no to their own company",
+      "why": "People who work for the company have a reason to say yes, so the answer leans one way.",
+      "choices": [
+        "The workers might not want to say no to their own company",
+        "Ten is too many people",
+        "Nothing is wrong"
+      ],
+      "answer": 0,
+      "from": "Data Lab · Ask It"
+    },
+    {
+      "id": "dl-leading",
+      "front": "\"Don't you agree that summer is the best season?\" What is wrong with this survey question?",
+      "back": "It is leading (tilted): it pushes people toward yes.",
+      "why": "A fair version: \"What is your favourite season?\"",
+      "from": "Data Lab · Ask It"
+    },
+    {
+      "id": "dl-overlap",
+      "front": "Survey choices \"5 to 8, 8 to 10, 10 to 12\" for age: what is wrong?",
+      "back": "They overlap: an 8-year-old fits in two boxes.",
+      "why": "Choices should not overlap: try 5 to 7, 8 to 9, 10 to 12.",
+      "from": "Data Lab · Ask It"
+    }
+  ]
+}
