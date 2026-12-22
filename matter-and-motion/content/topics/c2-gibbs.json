@@ -1,0 +1,94 @@
+{
+ "id": "c2-gibbs",
+ "module": "C2",
+ "title": "Free energy: heat against spreading",
+ "level": "L3",
+ "prereqs": [
+  {
+   "id": "c2-enthalpy",
+   "label": "Enthalpy: bonds broken, bonds made"
+  },
+  {
+   "id": "p2-entropy",
+   "label": "Entropy counts the ways"
+  }
+ ],
+ "interactive": {
+  "tool": "graph",
+  "model": "gibbs-line",
+  "rx": "lime",
+  "T": 800,
+  "caption": "Fig. 1 · Free energy change (kJ) against temperature. Below zero it goes on its own. Drag the dot.",
+  "eqCaption": "Free energy change at the chosen temperature."
+ },
+ "idea": [
+  "A reaction goes on its own when it raises the total entropy of the world, the system and its surroundings.",
+  "Heat given off spreads into the surroundings; that counts as entropy too. The Gibbs free energy keeps both books at once: when it falls, the reaction can go."
+ ],
+ "mechanism": {
+  "text": [
+   "Heat given off at temperature T raises the surroundings' entropy by that heat over T. Add the system's own entropy change: if the total rises, the reaction can go."
+  ],
+  "equation": {
+   "tex": "\\begin{gathered}\\Delta G = \\Delta H - T\\Delta S\\\\ = -T\\,\\Delta S_{\\text{total}}\\end{gathered}",
+   "caption": "Free energy falls exactly when the world's entropy rises."
+  },
+  "figure": {
+   "tool": "graph",
+   "model": "gibbs-line",
+   "rx": "nh3",
+   "T": 300,
+   "caption": "Ammonia formation gives off heat but loses entropy: it goes on its own only below 464 K.",
+   "alt": "A rising line crossing zero at 464 K"
+  }
+ },
+ "try": {
+  "q": "Ice melting takes in 6.01 kJ/mol and gains 22.0 J/K per mole. Find the temperature where melting and freezing balance. Which wins at −10 °C?",
+  "a": [
+   "The balance is where the free energy change is zero: 6010 over 22.0 is 273 K, 0 °C.",
+   "At 263 K: 6.01 − 263 × 0.0220 = +0.22 kJ. Positive, so melting does not go; water freezes."
+  ]
+ },
+ "mission": {
+  "task": "Limestone (CaCO₃) splits into lime and carbon dioxide, taking in 178.3 kJ/mol and gaining 160.6 J/K per mole. Find the lowest temperature for a lime kiln, and explain why a kiln works at all when the reaction takes in heat.",
+  "solution": [
+   {
+    "eq": {
+     "tex": "\\begin{gathered}T = \\frac{\\Delta H}{\\Delta S} = \\frac{178\\,300}{160.6}\\\\ = 1110\\ \\text{K} \\approx 837\\,^\\circ\\text{C}\\end{gathered}",
+     "caption": "Above this the free energy change is negative."
+    }
+   },
+   {
+    "t": "The reaction makes a gas from a solid, so its entropy rises a lot. At high temperature the T times entropy term outweighs the heat it takes in. Kilns run near 900 °C and carry the carbon dioxide away, which pushes it further."
+   }
+  ]
+ },
+ "threads": [
+  {
+   "id": "c2-equilibrium",
+   "label": "Equilibrium: the bottom of the free-energy valley"
+  },
+  {
+   "id": "p2-engines",
+   "label": "Heat engines and the Carnot limit"
+  }
+ ],
+ "reading": [
+  {
+   "cite": "Peter Atkins, Four Laws That Drive the Universe (Oxford, 2007).",
+   "note": "Short and plain; the chapters on enthalpy and free energy fit this module."
+  },
+  {
+   "cite": "Richard Feynman, The Feynman Lectures on Physics, Volume I, chapter 44: The Laws of Thermodynamics.",
+   "url": "https://www.feynmanlectures.caltech.edu/I_44.html",
+   "note": "Free to read online."
+  }
+ ],
+ "extend": {
+  "text": [
+   "Josiah Willard Gibbs published the idea in 1875 to 1878 in a Connecticut journal few chemists read; Wilhelm Ostwald translated it into German in 1892 and it spread from there.",
+   "The free energy change is also the most useful work a reaction can do at constant temperature and pressure, other than pushing back the air. A fuel cell can turn it into electricity; a flame wastes it as heat.",
+   "Spontaneous says nothing about speed. Diamond turning to graphite has a negative free energy change at room temperature and takes longer than the age of the universe."
+  ]
+ }
+}

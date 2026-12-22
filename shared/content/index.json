@@ -306,6 +306,42 @@
    "level": "L1",
    "app": "Life Lab"
   },
+  "matter-and-motion/C2/c2-catalysts": {
+   "file": "matter-and-motion/content/topics/c2-catalysts.json",
+   "title": "Barriers and catalysts",
+   "level": "L3",
+   "app": "Matter and Motion"
+  },
+  "matter-and-motion/C2/c2-enthalpy": {
+   "file": "matter-and-motion/content/topics/c2-enthalpy.json",
+   "title": "Enthalpy: bonds broken, bonds made",
+   "level": "L2",
+   "app": "Matter and Motion"
+  },
+  "matter-and-motion/C2/c2-equilibrium": {
+   "file": "matter-and-motion/content/topics/c2-equilibrium.json",
+   "title": "Equilibrium: the bottom of the free-energy valley",
+   "level": "L3",
+   "app": "Matter and Motion"
+  },
+  "matter-and-motion/C2/c2-gibbs": {
+   "file": "matter-and-motion/content/topics/c2-gibbs.json",
+   "title": "Free energy: heat against spreading",
+   "level": "L3",
+   "app": "Matter and Motion"
+  },
+  "matter-and-motion/C2/c2-le-chatelier": {
+   "file": "matter-and-motion/content/topics/c2-le-chatelier.json",
+   "title": "Le Chatelier and the Haber process",
+   "level": "L3",
+   "app": "Matter and Motion"
+  },
+  "matter-and-motion/C2/c2-rates": {
+   "file": "matter-and-motion/content/topics/c2-rates.json",
+   "title": "Rate laws and half-lives",
+   "level": "L2",
+   "app": "Matter and Motion"
+  },
   "matter-and-motion/M2/m2-derivative": {
    "file": "matter-and-motion/content/topics/m2-derivative.json",
    "title": "The derivative as slope",
