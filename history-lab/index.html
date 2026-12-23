@@ -313,7 +313,7 @@
 .gkey { width: 26px; height: 26px; border: 2px solid #9C7A3B; background: #F6EEDB; }
 .gkey.on { background: #B5532A; border-color: #7A3518; }
 .gnum { align-items: center; gap: 10px; }
-.gnum input { font: inherit; font-size: 20px; width: 8ch; min-height: 48px; padding: 4px 10px; border: 2px solid var(--rule); border-radius: 10px; background: #FFFBF0; color: var(--ink); }
+.gnum input { font: inherit; font-size: 20px; width: 15ch; min-height: 48px; padding: 4px 10px; border: 2px solid var(--rule); border-radius: 10px; background: #FFFBF0; color: var(--ink); }
 .clues { margin: 10px 0 4px; padding-left: 26px; display: flex; flex-direction: column; gap: 4px; font-size: 18px; }
 .gh { margin-top: 14px; font-size: 19px; }
 .lgrid { border-collapse: collapse; margin-top: 6px; }
@@ -381,6 +381,33 @@
   .spell { display: flex; gap: 6px; margin: 12px 0 8px; } .spell .slot { width: 46px; height: 52px; border-bottom: 3px solid var(--brass); display: grid; place-items: center; font: 800 28px var(--f-display); color: var(--lamp); }
   .chip.tile { min-width: 52px; justify-content: center; font: 800 22px var(--f-display); }
   .wcase .wl { display: flex; flex-direction: column; font-size: 14px; color: var(--mist-2); } .wcase .wl b { color: var(--lamp); font-size: 16px; font-family: var(--f-display); }
+  /* fact cards and record lists sit on paper-colored plaques, so their text is dark (was pale on pale) */
+  .plaque .facts div { background: #FFFBF0; border: 1px solid var(--rule); } .plaque .facts dt { color: var(--ink-2); }
+  .plaque .reclink { background: #FFFBF0; border-color: var(--rule); color: var(--ink); } .plaque .reclink b { color: var(--ink); } .plaque .reclink span { color: var(--ink-2); font-size: 16px; } .plaque .reclink::before { color: var(--brass-dk); }
+  .plaque .tabs button { color: var(--ink); background: #FFFBF0; border-color: var(--brass); } .plaque .tabs button[aria-pressed="true"] { background: var(--brass); color: var(--night); }
+  /* ---------- Fossil Hall (Stage 7) ---------- */
+  .fthumb { object-fit: cover; border-radius: 4px; }
+  .fphoto { margin: 0; background: #FFFBF0; border: 1px solid var(--ink); padding: 10px 10px 0; min-width: 0; }
+  .fphoto img { display: block; width: 100%; max-height: 62vh; object-fit: contain; margin: 0 auto; }
+  .fphoto figcaption { font-size: 14px; color: var(--ink-2); padding: 7px 2px 9px; overflow-wrap: anywhere; }
+  .fbig { width: 140px; height: 140px; object-fit: cover; border: 1px solid var(--ink); }
+  .feature > img.fbig { width: 140px; height: 140px; }
+  .fgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 12px; margin-top: 12px; }
+  .fcase { border: 1px solid var(--rule); background: #FFFBF0; color: var(--ink); padding: 8px; text-align: left; display: flex; flex-direction: column; gap: 6px; border-radius: 4px; min-width: 0; }
+  .fcase img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; background: #1B1A17; }
+  .fcase b { font-family: var(--f-display); font-size: 18px; line-height: 1.2; }
+  .fcase span { font-size: 16px; color: var(--ink-2); line-height: 1.3; }
+  .fcase .sealtag, .fcase .stretchtag { align-self: flex-start; }
+  .fcase.picked { outline: 3px solid var(--brass); }
+  .fopts { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; }
+  .fopts .ochoice { background: #FFFBF0; color: var(--ink); border-color: var(--rule); min-width: 0; align-items: stretch; justify-content: flex-start; text-align: left; padding: 8px; }
+  .fopts .ochoice img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: #1B1A17; border-radius: 4px; }
+  .fopts .ochoice ul { margin: 0; padding: 0; list-style: none; font-size: 16px; line-height: 1.35; font-weight: 400; color: var(--ink-2); }
+  .reclink img.frec { width: 44px; height: 44px; object-fit: cover; border-radius: 4px; }
+  .older.slim .ochoice { min-height: 64px; justify-content: center; }
+  .chip img { width: 34px; height: 34px; object-fit: cover; border-radius: 4px; margin-left: -6px; }
+  .lorder img { width: 34px; height: 34px; object-fit: cover; border-radius: 4px; vertical-align: middle; margin-right: 8px; }
+  @media (max-width: 600px) { .fgrid, .fopts { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); } }
 </style>
 </head>
 <body>
@@ -392,6 +419,7 @@
 </header>
 <main id="app"></main>
 <div id="layer"></div>
+<script src="fossils/fossils.js"></script>
 <script id="case-engine">
 /* History Lab case engine (Stage 2 and 3, Dec 2026). Builds a daily case from a case code.
    A code is a number from 1000 to 9999 and one difficulty rung (1 to 5) per lock type: 4127-335 means
@@ -420,7 +448,8 @@
   const SIZES = [3, 5, 8];
   const clampRung = n => Math.max(1, Math.min(5, Math.round(n) || 1));
   // Which lock types a case uses, in order. A 3-lock case is the Stage 2 case (logic, route, layers) and its order comes from make().
-  function typesOf(num, size) {
+  function typesOf(num, size, fossil) {
+    if (fossil) return fossilTypes(num, size);
     if (!size || size === 3) return TYPES3.slice();
     const r = rng(Math.floor(num) * 31337 + size * 7), left = TYPES.slice(), out = [];
     while (out.length < size) { const tot = left.reduce((n, t) => n + WEIGHT[t], 0); let x = r() * tot, i = 0; while (x >= WEIGHT[left[i]]) { x -= WEIGHT[left[i]]; i++; } out.push(left.splice(i, 1)[0]); }
@@ -428,13 +457,15 @@
   }
   // A code is the case number, a dash, and one level digit per lock: 3 digits (logic, route, layers) for a quick case,
   // 5 or 8 digits (in lock order) for a standard or Grand Case.
-  const codeOf = (num, R, size) => `${num}-${typesOf(num, size || 3).map(t => R[t]).join('')}`;
+  const codeOf = (num, R, size, fossil) => `${fossil ? 'F' : ''}${num}-${typesOf(num, size || 3, fossil).map(t => R[t]).join('')}`;
   function parseCode(s) {
-    const m = String(s == null ? '' : s).trim().match(/^#?\s*(\d{4})(?:\s*-\s*([1-5]{3}|[1-5]{5}|[1-5]{8}))?$/);
-    if (!m || +m[1] < 1000) return null;
-    if (!m[2]) return { num: +m[1], rungs: null, size: null };
-    const size = m[2].length, T = typesOf(+m[1], size);
-    return { num: +m[1], size, rungs: Object.fromEntries(T.map((t, i) => [t, +m[2][i]])) };
+    const m = String(s == null ? '' : s).trim().match(/^#?\s*(f?)\s*(\d{4})(?:\s*-\s*([1-5]{3}|[1-5]{5}|[1-5]{8}))?$/i);
+    if (!m || +m[2] < 1000) return null;
+    const num = +m[2], fossil = !!m[1];                                    // a leading F means a fossil case (Stage 7)
+    if (!m[3]) return { num, rungs: null, size: null, fossil };
+    const size = m[3].length; if (fossil && size === 8) return null;
+    const T = typesOf(num, size, fossil);
+    return { num, size, fossil, rungs: Object.fromEntries(T.map((t, i) => [t, +m[3][i]])) };
   }
   const plain = s => { s = String(s).replace(/^(A|An|The) /, ''); return s.charAt(0).toLowerCase() + s.slice(1); };
 
@@ -453,8 +484,8 @@
   const SYMS = ['▲', '●', '■', '◆', '★', '▼', '◐', '✚', '✱', '◎', '♣', '♠', '☾', '⬟', '⬢', '◇', '△', '○', '□', '✦'];
   const ABC = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
   const shiftL = (c, k) => ABC[(ABC.indexOf(c) + k + 26) % 26];
-  function cipher(r, rung) {
-    const len = [0, 3, 4, 4, 5, 6][rung], word = pick(r, CWORDS[len]), letters = [...new Set(word)];
+  function cipher(r, rung, words) {
+    const len = [0, 3, 4, 4, 5, 6][rung], word = pick(r, (words || CWORDS)[len]), letters = [...new Set(word)];
     const extra = n => shuf(r, ABC.split('').filter(c => !word.includes(c))).slice(0, n);
     if (rung <= 2) {
       const syms = shuf(r, SYMS), keyL = shuf(r, letters.concat(extra(rung === 1 ? 2 : 3)));
@@ -542,6 +573,9 @@
   // Proof that a choice lock has one right answer: options are all different and the answer points at one of them.
   function check(L) {
     if (['logic', 'route', 'layers'].includes(L.type)) return true;
+    if (L.type === 'strata') { const O = strataOrders(L); return O.length === 1 && O[0].join() === L.answer.join(); }
+    if (L.type === 'bones' && L.clues && L.opts.filter((o, i) => L.clues.every(c => c.fits.includes(i))).length !== 1) return false;
+    if (L.type === 'bones' && L.clues && !L.clues.every(c => c.fits.includes(L.answer))) return false;
     if (L.type === 'cipher') {
       const cnt = (s, c) => s.split(c).length - 1, tl = L.tiles.join('');
       if (!L.word.split('').every(c => cnt(tl, c) >= cnt(L.word, c))) return false;
@@ -594,9 +628,9 @@
   }
   // Logic grid rungs: 1 = 3 people and 3 finds; 2 = the same with fewer giveaway clues; 3 = adds 3 trenches;
   // 4 = 4 people and 4 finds; 5 = 4 people, 4 finds and 4 trenches.
-  function logic(r, obj, rung) {
+  function logic(r, obj, rung, label) {
     const n = rung >= 4 ? 4 : 3, three = rung === 3 || rung === 5;
-    const finds = ['mystery object'].concat(shuf(r, obj.find.clues.map(plain))).slice(0, n);
+    const finds = [label || 'mystery object'].concat(shuf(r, obj.find.clues.map(plain))).slice(0, n);
     const L = { type: 'logic', three, people: shuf(r, CREW).slice(0, n), finds: shuf(r, finds), trenches: TRENCH.slice(0, n) };
     const idx = [...Array(n).keys()], fp = shuf(r, idx), tp = three ? shuf(r, idx) : idx.slice();
     L.sol = { f: fp, t: tp };
@@ -689,6 +723,131 @@
     return Y;
   }
 
+  // ====================== FOSSIL CASES (Stage 7, Dec 2026) ======================
+  // A fossil case has a code that starts with F (F4127-335). It is about one real fossil and has its own three locks:
+  // rock layers, deep time and fossil match. A 5-lock fossil case adds two of logic grid, best route and secret code.
+  // Fossil facts and photos live in history-lab/fossils/fossils.js. F.ma is an age in millions of years; from and to are its limits.
+  // Two fossils are only ever put in an order when their age limits do not touch, so "older" is always true.
+  const FTYPES = ['strata', 'deep', 'bones'];
+  const FEXTRA = ['logic', 'route', 'cipher'];
+  function fossilTypes(num, size) {
+    if (size !== 5) return FTYPES.slice();
+    const r = rng(Math.floor(num) * 48271 + 5);
+    return shuf(r, FTYPES.concat(shuf(r, FEXTRA).slice(0, 2)));
+  }
+  const FWORDS = { 3: ['JAW', 'RIB', 'EGG', 'FIN', 'DIG', 'BUG', 'ICE', 'MUD'], 4: ['BONE', 'CLAW', 'TUSK', 'FERN', 'TAIL', 'HORN', 'ROCK', 'FISH'],
+    5: ['AMBER', 'TOOTH', 'SKULL', 'SHELL', 'SPINE', 'PLATE', 'SHARK', 'STONE'], 6: ['FOSSIL', 'INSECT', 'HAMMER', 'CHISEL', 'SPIRAL', 'MUSEUM'] };
+  const FSTORIES = [
+    'A fossil turned up in the storeroom with no label. Open the locks to learn what it is.',
+    'A crate from an old dig was opened tonight. The fossil inside has no tag.',
+    'A visitor left a strange rock at the front desk. Nefertiti is sure it is more than a rock.',
+    'Two trays in the fossil drawers got swapped, and one label is missing.',
+    'A dig team mailed a heavy box and forgot the paperwork.',
+    'The night guard found a fossil sitting in the gift shop. It belongs in a gallery.'
+  ];
+  const olderThan = (a, b) => a.to > b.from;                                  // all of a's time is before all of b's
+  // Lock: rock layers. Lower layers are older. The same fossil in two cliffs means the layers are the same age.
+  // Levels: 1 = 3 layers; 2 = 4 layers; 3 = 4 layers and a band of melted rock that cuts them; 4 = two cliffs, 5 fossils; 5 = three cliffs, 6 fossils.
+  const MELT = 'melted rock';
+  function strataOrders(L) {                                                   // every order (oldest first) that fits all the cliffs
+    const ok = L.pairs, out = [], n = L.answer.length, items = L.answer.slice().sort();
+    const walk = (left, seq) => { if (out.length > 1) return; if (seq.length === n) { out.push(seq.slice()); return; }
+      for (const x of left) if (!ok.some(([a, b]) => b === x && !seq.includes(a))) walk(left.filter(y => y !== x), seq.concat([x])); };
+    walk(items, []); return out;
+  }
+  const cliffPairs = cliffs => cliffs.flatMap(c => c.slice(1).map((x, i) => [c[i], x]));   // c is oldest first
+  function pickAges(r, F, n) {                                                 // n fossils whose times never touch, oldest first
+    for (let k = 0; k < 400; k++) {
+      const S = []; for (const f of shuf(r, F)) { if (S.every(g => olderThan(f, g) || olderThan(g, f))) S.push(f); if (S.length === n) break; }
+      if (S.length === n) return S.sort((a, b) => b.ma - a.ma);
+    }
+    throw new Error('fossils: not enough different ages');
+  }
+  function strata(r, rung, F) {
+    const n = [0, 3, 4, 4, 5, 6][rung], T = pickAges(r, F, n).map(f => f.id), L = { type: 'strata', melt: null };
+    if (rung <= 3) {
+      L.cliffs = [T.slice()]; L.pairs = cliffPairs(L.cliffs); L.answer = T.slice();
+      if (rung === 3) { const k = int(r, 2, 3); L.melt = k; L.pairs = L.pairs.concat([[T[k - 1], MELT], [MELT, T[k]]]); L.answer.splice(k, 0, MELT); }  // cuts the k oldest layers
+      return L;
+    }
+    for (let tries = 0; tries < 3000; tries++) {
+      const m = rung === 4 ? 2 : 3, cliffs = Array.from({ length: m }, () => T.filter(() => r() < (rung === 4 ? 0.65 : 0.5)));
+      if (cliffs.some(c => c.length < 2 || c.length > (rung === 4 ? 4 : 4))) continue;
+      const X = { answer: T, pairs: cliffPairs(cliffs) };
+      if (new Set(cliffs.flat()).size !== n || strataOrders(X).length !== 1) continue;
+      if (cliffs.some((c, i) => strataOrders({ answer: T, pairs: cliffPairs(cliffs.filter((_, j) => j !== i)) }).length === 1)) continue;   // every cliff is needed
+      L.cliffs = cliffs; L.pairs = X.pairs; L.answer = T.slice(); return L;
+    }
+    // Always works: neighbors share one fossil.
+    L.cliffs = rung === 4 ? [T.slice(0, 3), T.slice(2)] : [T.slice(0, 3), T.slice(2, 5), T.slice(4)]; L.pairs = cliffPairs(L.cliffs); L.answer = T.slice(); return L;
+  }
+  // Lock: deep time. Levels: 1 = which is oldest; 2 = millions of years apart; 3 = which period; 4 = steps back on a road; 5 = closest in time.
+  const PERIODS = [['Ediacaran', 635, 539], ['Cambrian', 539, 487], ['Ordovician', 487, 443], ['Silurian', 443, 420], ['Devonian', 420, 359], ['Carboniferous', 359, 299], ['Permian', 299, 252],
+    ['Triassic', 252, 201], ['Jurassic', 201, 143], ['Cretaceous', 143, 66], ['Paleogene', 66, 23], ['Neogene', 23, 2.6], ['Quaternary', 2.6, 0]];
+  const periodOf = f => PERIODS.findIndex(p => f.from <= p[1] + 0.5 && f.to >= p[2] - 0.5);
+  function deep(r, rung, F) {
+    const M = F.filter(f => f.num), my = n => `${n} million years ago`;        // M: fossils with one good round age for number work
+    if (rung === 1) { const T = shuf(r, pickAges(r, F, 3)), old = T.reduce((m, f, i) => f.ma > T[m].ma ? i : m, 0);
+      return { type: 'deep', ask: 'oldest', q: 'Which of these fossils is the oldest?', marks: T.map(f => f.id), opts: T.map(f => ({ t: `${f.name}, ${f.when}`, id: f.id })), answer: old }; }
+    if (rung === 2) { const [a, b] = pickAges(r, M, 2), ans = a.ma - b.ma;
+      return Object.assign({ type: 'deep', ask: 'gap', q: `${a.Ref} lived about ${my(a.ma)}. ${b.Ref} lived about ${my(b.ma)}. About how many million years apart is that?`, marks: [a.id, b.id] },
+        fillOpts(r, ans, [ans + 10, a.ma + b.ma, ans - 10, ans + 100], 4)); }
+    if (rung === 3) { const f = pick(r, M.filter(x => periodOf(x) >= 0)), k = periodOf(f), near = [k - 1, k + 1, k - 2, k + 2, k + 3, k - 3].filter(i => i >= 0 && i < PERIODS.length).slice(0, 3);
+      const I = shuf(r, [k].concat(near));
+      return { type: 'deep', ask: 'period', q: `${f.Ref} lived about ${my(f.ma)}. Which period of time was that?`, marks: [f.id], opts: I.map(i => ({ t: `${PERIODS[i][0]}: ${PERIODS[i][1]} to ${PERIODS[i][2] || 'now'}${PERIODS[i][2] ? '' : ''} million years ago`.replace('to now million years ago', 'million years ago to now') })), answer: I.indexOf(k) }; }
+    if (rung === 4) { const f = pick(r, M), ans = Math.round(f.ma / 10);
+      return Object.assign({ type: 'deep', ask: 'steps', q: `Pretend every step you take goes back 10 million years. ${f.Ref} lived about ${my(f.ma)}. About how many steps back is that?`, marks: [f.id] },
+        fillOpts(r, ans, [f.ma, ans + 5, Math.max(1, ans - 3), ans + 10], 4)); }
+    for (let k = 0; k < 800; k++) {
+      const T = shuf(r, M).slice(0, 3), x = T[0], C = shuf(r, [{ id: 'you', name: 'You, today', ma: 0 }, T[1], T[2]]), d = C.map(c => Math.abs(c.ma - x.ma)), best = Math.min(...d);
+      if (d.filter(v => v <= best + 8).length !== 1 || x.ma < 30) continue;
+      return { type: 'deep', ask: 'closest', q: `${x.Ref} lived about ${my(x.ma)}. Which of these is closest to it in time?`, marks: [x.id].concat(C.map(c => c.id)), opts: C.map(c => ({ t: c.id === 'you' ? c.name : `${c.name}, about ${my(c.ma)}`, id: c.id })), answer: d.indexOf(best), ages: [x.ma].concat(C.map(c => c.ma)) };
+    }
+    throw new Error('deep: no closest question');
+  }
+  // Lock: fossil match. Levels: 1 = name the fossil in the photo; 2 = pick the photo a note describes; 3 to 5 = work out which one fits every clue
+  // from the fact lines under 4, 5 or 6 photos. At level 5 no clue says straight out what it is.
+  function clueBank(O) {                                                       // every clue that is known for all the options, with the options it fits
+    const known = k => O.every(f => f[k] !== undefined && f[k] !== null), out = [];
+    const add = (t, neg, test) => { const fits = O.map((f, i) => test(f) ? i : -1).filter(i => i >= 0); if (fits.length && fits.length < O.length) out.push({ t, neg, fits }); };
+    if (known('sea')) { add('It lived in the sea.', false, f => f.sea); add('It did not live in the sea.', true, f => !f.sea); }
+    if (known('plant')) { add('It was a plant.', false, f => f.plant); add('It was not a plant.', true, f => !f.plant); }
+    if (known('bones')) { add('It had bones.', false, f => f.bones); add('It had no bones at all.', true, f => !f.bones); }
+    if (known('ate')) { add('It ate other animals.', false, f => f.ate === 'animals'); add('It did not eat other animals.', true, f => f.ate !== 'animals'); }
+    if (known('ohio')) { add('This one was found in Ohio.', false, f => f.ohio); add('This one was not found in Ohio.', true, f => !f.ohio); }
+    for (const y of [50, 100, 200, 300, 400]) if (O.every(f => f.to > y || f.from < y)) { add(`It is more than ${y} million years old.`, false, f => f.to > y); add(`It is not even ${y} million years old.`, true, f => f.from < y); }
+    for (const g of O) if (O.every(f => f === g || olderThan(f, g) || olderThan(g, f))) { add(`It is older than ${g.ref}.`, true, f => f !== g && olderThan(f, g)); add(`It is younger than ${g.ref}.`, true, f => f !== g && olderThan(g, f)); }
+    return out;
+  }
+  function bones(r, rung, F) {
+    if (rung === 1) { const T = shuf(r, F).slice(0, 3), a = pick(r, T); return { type: 'bones', ask: 'name', show: a.id, opts: T.map(f => ({ t: f.name })), answer: T.indexOf(a), look: a.look }; }
+    if (rung === 2) { const T = shuf(r, F).slice(0, 3), a = pick(r, T); return { type: 'bones', ask: 'note', note: a.look, opts: T.map(f => ({ t: f.name, id: f.id })), answer: T.indexOf(a) }; }
+    const n = rung + 1, need = rung === 3 ? 2 : 3;
+    for (let k = 0; k < 4000; k++) {
+      const O = shuf(r, F).slice(0, n), ans = int(r, 0, n - 1), pool = shuf(r, clueBank(O).filter(c => c.fits.includes(ans) && (rung < 5 || c.neg)));
+      const left = C => O.map((_, i) => i).filter(i => C.every(c => c.fits.includes(i))).length;
+      let C = []; for (const c of pool) { if (left(C.concat([c])) < (C.length ? left(C) : n)) C.push(c); if (C.length && left(C) === 1) break; }
+      if (!C.length || left(C) !== 1) continue;
+      for (const c of C.slice()) { const less = C.filter(x => x !== c); if (less.length && left(less) === 1) C = less; }
+      if (C.length < need || C.length > 4 || (rung === 4 && !C.some(c => c.neg))) continue;
+      return { type: 'bones', ask: 'clues', clues: C, opts: O.map(f => ({ t: f.name, id: f.id })), answer: ans };
+    }
+    throw new Error('bones: no clue set');
+  }
+  // One fossil case. The case's own fossil is never shown inside its locks, so the ending stays a surprise.
+  function makeFossil(num, spec, fossils, forceId, size) {
+    num = Math.floor(num);
+    const rungs = Object.fromEntries(FTYPES.concat(FEXTRA).map(t => [t, clampRung((spec || {})[t])]));
+    const r0 = rng(num * 6151 + 7), drawn = fossils[Math.floor(r0() * fossils.length)], obj = (forceId && fossils.find(o => o.id === forceId)) || drawn;
+    const story = pick(r0, FSTORIES), F = fossils.filter(f => f.id !== obj.id);
+    size = size === 5 ? 5 : 3;
+    const types = size === 3 ? shuf(r0, FTYPES) : fossilTypes(num, 5);
+    const B = { strata: (r, g) => strata(r, g, F), deep: (r, g) => deep(r, g, F), bones: (r, g) => bones(r, g, F), logic: (r, g) => logic(r, obj, g, 'mystery fossil'), route: (r, g) => route(r, g), cipher: (r, g) => cipher(r, g, FWORDS) };
+    const locks = types.map((t, i) => { const L = B[t](rng(num * 92821 + i * 1013 + rungs[t] * 17 + size * 200003), rungs[t]); L.rung = rungs[t]; return L; });
+    return { num, level: null, size, fossil: true, rungs, code: codeOf(num, rungs, size, true), obj, story, locks };
+  }
+  function fossilFor(num, fossils) { const r0 = rng(Math.floor(num) * 6151 + 7); return fossils[Math.floor(r0() * fossils.length)]; }
+
   // spec is a rungs object { logic, route, layers }, or an old level name (sieve, trowel, brush) for saved Stage 2 cases.
   function make(num, spec, objects, forceId, size) {
     num = Math.floor(num);
@@ -711,7 +870,8 @@
   // Which object a number picks, without building the locks (used to find a rematch number for one object).
   function objectFor(num, objects) { const r0 = rng(Math.floor(num) * 7919 + 1); return objects[Math.floor(r0() * objects.length)]; }
 
-  const API = { rng, make, dayNumber, logicSolutions, routePaths, clueHolds, STORIES, TYPES, TYPES3, WEIGHT, SIZES, typesOf, check, gapYears, LEVEL_RUNGS, codeOf, parseCode, objectFor, clampRung };
+  const API = { rng, make, dayNumber, logicSolutions, routePaths, clueHolds, STORIES, TYPES, TYPES3, WEIGHT, SIZES, typesOf, check, gapYears, LEVEL_RUNGS, codeOf, parseCode, objectFor, clampRung,
+    FTYPES, ALLTYPES: TYPES.concat(FTYPES), PERIODS, periodOf, makeFossil, fossilFor, strataOrders, clueBank, olderThan, MELT };
   root.CaseEngine = API;
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
 })(typeof window !== 'undefined' ? window : globalThis);
@@ -750,6 +910,11 @@ const DATA = {"content":{"version":2,"built":"2026-11-01","setting":"The Museum 
     setTimeout(() => toast(r, c), 250);
     return true;
   }
+
+  // ---------- fossils (data and photos in fossils/) ----------
+  const FD = window.FOSSIL_DATA || { fossils: [], note: '', sources: [] }, FOSSILS = FD.fossils, FOSSIL_NOTE = FD.note, FOSSIL_SOURCES = FD.sources;
+  const fossilById = id => FOSSILS.find(f => f.id === id);
+  const gotFossils = () => FOSSILS.filter(f => S.fossils && S.fossils[f.id]);
 
   // ---------- portraits ----------
   const face = (n, m) => (P[n] || {})[m] || (P[n] || {}).rest;
@@ -807,26 +972,28 @@ const DATA = {"content":{"version":2,"built":"2026-11-01","setting":"The Museum 
   document.getElementById('homeBtn').onclick = () => go('home');
 
   // ---------- routing ----------
-  const VIEWS = ['home', 'notebook', 'grownups', 'cases', 'wing', 'globe', ...ROOMKEYS];
+  const VIEWS = ['home', 'notebook', 'grownups', 'cases', 'wing', 'globe', 'fossils', ...ROOMKEYS];
   let tab = 'explore', quiz = null;
   function go(v) { if (location.hash === '#' + v || (v === 'home' && !location.hash)) { render(); window.scrollTo(0, 0); } else location.hash = v; }
   window.addEventListener('hashchange', () => { quiz = null; tab = 'explore'; layer.innerHTML = ''; render(); window.scrollTo(0, 0); });
   function view() { const h = location.hash.slice(1); return VIEWS.includes(h) ? h : 'home'; }
   function render() {
     const v = view();
-    document.getElementById('title').textContent = v === 'home' ? 'History Lab' : v === 'notebook' ? 'Curator’s Notebook' : v === 'grownups' ? 'Grown-ups' : v === 'cases' ? 'Night Cases' : v === 'wing' ? 'My Wing' : v === 'globe' ? 'Globetrotter Map' : ROOMS[v].name;
+    document.getElementById('title').textContent = v === 'home' ? 'History Lab' : v === 'notebook' ? 'Curator’s Notebook' : v === 'grownups' ? 'Grown-ups' : v === 'cases' ? 'Night Cases' : v === 'wing' ? 'My Wing' : v === 'globe' ? 'Globetrotter Map' : v === 'fossils' ? 'Fossil Hall' : ROOMS[v].name;
     if (v === 'home') return home();
     if (v === 'notebook') return notebook();
     if (v === 'grownups') return grownups();
     if (v === 'cases') return casesView();
     if (v === 'wing') return wingView();
     if (v === 'globe') return globeView();
+    if (v === 'fossils') return fossilHall();
     return room(v);
   }
 
   // ---------- home: the museum floor plan ----------
   const TIPS = [
     'Mrrow! Welcome to the night shift, curator. Tonight’s case is waiting at the top.',
+    'Fossil Hall is open, with real photos of real finds. I did not chew on any of them.',
     'Solve a Night Case and the object moves into your own wing of the museum.',
     'Rooms glow brighter as you collect stamps. Can you light them all?',
     'Pick Sieve, Trowel or Brush up top. Brush is the trickiest.',
@@ -853,8 +1020,12 @@ const DATA = {"content":{"version":2,"built":"2026-11-01","setting":"The Museum 
         <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="url(#tiles)"/>`;
     };
     // great hall
-    { const [x, y, w, h] = PLAN.hall; s += `<g>${roomRect('hall', x, y, w, h, false, 0)}<text x="${x + w / 2}" y="${y + h / 2 - 6}" text-anchor="middle" font-family="Fraunces, serif" font-size="26" fill="#AEB3CF">Great Hall</text>
-      <text x="${x + w / 2}" y="${y + h / 2 + 22}" text-anchor="middle" font-family="Atkinson Hyperlegible, sans-serif" font-size="16" fill="#AEB3CF">Nefertiti's night post</text></g>`; }
+    { const [x, y, w, h] = PLAN.hall, fh = FOSSILS.length ? 110 : 0, gh = h - fh, nf = gotFossils().length; s += `<g>${roomRect('hall', x, y, w, gh, false, 0)}<text x="${x + w / 2}" y="${y + gh / 2 - 6}" text-anchor="middle" font-family="Fraunces, serif" font-size="26" fill="#AEB3CF">Great Hall</text>
+      <text x="${x + w / 2}" y="${y + gh / 2 + 22}" text-anchor="middle" font-family="Atkinson Hyperlegible, sans-serif" font-size="16" fill="#AEB3CF">Nefertiti's night post</text></g>`;
+      if (fh) s += `<g class="room" tabindex="0" role="button" data-r="fossils" aria-label="Fossil Hall, ${nf} of ${FOSSILS.length} fossils in your wing">${roomRect('fossils', x, y + gh, w, fh, true, nf / FOSSILS.length)}
+        <image href="${FOSSILS[0].thumb}" x="${x + 12}" y="${y + gh + 14}" width="82" height="82" preserveAspectRatio="xMidYMid slice"/>
+        <text x="${x + 108}" y="${y + gh + 44}" font-family="Fraunces, serif" font-weight="700" font-size="25" fill="#221C12">Fossil Hall</text>
+        <text x="${x + 108}" y="${y + gh + 72}" font-family="Atkinson Hyperlegible, sans-serif" font-weight="700" font-size="17" fill="#4A3F2C">Deep time · ${nf}/${FOSSILS.length}</text></g>`; }
     for (const k of ROOMKEYS) {
       const [x, y, w, h] = PLAN[k], R = ROOMS[k], n = roomCount(k), tot = READY[k].length, sm = w < 300, fs = sm ? 20 : 25, lh = sm ? 23 : 28, tx = sm ? 100 : 108, dsp = sm ? 17 : 22;
       s += `<g class="room" tabindex="0" role="button" data-r="${k}" aria-label="${esc(R.name)}, ${n} of ${tot} stamps">${roomRect(k, x, y, w, h, true, n / tot)}
@@ -882,6 +1053,8 @@ const DATA = {"content":{"version":2,"built":"2026-11-01","setting":"The Museum 
         <span class="sub">Host: ${esc(PEOPLE[R.host].name)}</span><br><span class="dots">${READY[k].map(c => `<i class="${has(k, c) ? 'on' : ''}" style="--c:${civColor(c)}"></i>`).join('')}</span>
         <span class="sub"> ${n}/${READY[k].length}</span></span></button>`; }).join('')
       + DATA.later.map(L => `<div class="roomcard soon" aria-disabled="true">${img(L.host, 'rest', '')}<span><span class="cat" style="color:var(--mist-2)">Opening soon</span><h3>${esc(L.name)}</h3><span class="sub">Host: ${esc(PEOPLE[L.host].name)}</span></span></div>`).join('');
+    const fcard = FOSSILS.length ? `<button class="roomcard" data-r="fossils"><img class="fthumb" src="${FOSSILS[0].thumb}" alt=""><span><span class="cat">New room</span><h3>Fossil Hall</h3>
+      <span class="sub">Host: ${esc(PEOPLE.amina.name)}</span><br><span class="sub">${gotFossils().length}/${FOSSILS.length} fossils in your wing</span></span></button>` : '';
     app.innerHTML = `
       <div class="hello"><button id="scoutBtn" aria-label="Nefertiti the museum cat: next tip">${img('scout', 'happy', 'Nefertiti the museum cat')}</button>
         <p class="bubble" aria-live="polite"><b>Nefertiti:</b> <span id="tip">${esc(TIPS[tipI])}</span></p></div>
@@ -890,7 +1063,7 @@ const DATA = {"content":{"version":2,"built":"2026-11-01","setting":"The Museum 
       <div class="row"><button class="btn" id="nbBtn"><span class="wide-only">Curator’s&nbsp;</span>Notebook · ${totalStamps()}/${NREADY} stamps · ${S.stars}&nbsp;★</button>
         <button class="btn alt" id="grownBtn" style="color:var(--mist)">Grown-ups</button></div>
       <h2 style="color:var(--lamp);font-size:26px">Galleries</h2>
-      <div class="rooms">${cards}</div>`;
+      <div class="rooms">${fcard}${cards}</div>`;
     app.querySelectorAll('[data-r]').forEach(b => {
       b.addEventListener('click', () => { sfx.tap(); go(b.dataset.r); });
       b.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && b.tagName !== 'BUTTON') { e.preventDefault(); go(b.dataset.r); } });
@@ -1176,13 +1349,14 @@ const DATA = {"content":{"version":2,"built":"2026-11-01","setting":"The Museum 
       <h2 style="font-size:28px">${n ? 'Tonight’s case: a mystery object!' : 'Every Night Case is solved!'}</h2>
       <p>${n ? esc(n.tease) : 'A new daily case is waiting every day, and you can ask for more any time.'}</p>
       <div class="row">${n ? '' : `<button class="btn" id="ncDaily">${todaySize() === 8 ? 'Today’s Grand Case' : 'Today’s case'} #${todayNum()}${gdone(todayNum()) ? ' · solved' : ''}</button>`}<button class="btn${n ? '' : ' alt'}" id="ncGo">${n ? (cprog(n.id).step ? 'Keep solving' : 'Open the case file') : 'See all cases'}</button>
-        <button class="btn alt" id="ncWing">My Wing · ${gotObjs().length} object${gotObjs().length === 1 ? '' : 's'}</button><button class="btn alt" id="ncGlobe">Globetrotter map</button></div></div></div></section>`;
+        <button class="btn alt" id="ncWing">My Wing · ${gotObjs().length} object${gotObjs().length === 1 ? '' : 's'}</button><button class="btn alt" id="ncGlobe">Globetrotter map</button>${FOSSILS.length ? '<button class="btn alt" id="ncFossils">Fossil Hall</button>' : ''}</div></div></div></section>`;
   }
   function bindBanner() {
     const g = document.getElementById('ncGo'); if (g) g.onclick = () => { const n = nextCase(); cur = n ? n.id : null; cst = null; gcur = null; sfx.tap(); go('cases'); };
     const dl = document.getElementById('ncDaily'); if (dl) dl.onclick = () => openGen(todayNum());
     const w = document.getElementById('ncWing'); if (w) w.onclick = () => { sfx.tap(); go('wing'); };
     const gl = document.getElementById('ncGlobe'); if (gl) gl.onclick = () => { sfx.tap(); go('globe'); };
+    const fo = document.getElementById('ncFossils'); if (fo) fo.onclick = () => { sfx.tap(); go('fossils'); };
   }
 
   // ---------- the case board ----------
@@ -1498,7 +1672,7 @@ const DATA = {"content":{"version":2,"built":"2026-11-01","setting":"The Museum 
   // ====================== DAILY CASES (Stage 2, Dec 2026) ======================
   // A case number (1000 to 9999) builds a whole case with the case engine: one real object, a story and three locks.
   // The same number on the same level always builds the same case. Today's number is the same for everyone on that date.
-  const GEN_NAME = { logic: 'Logic grid', route: 'Best route', layers: 'Layer order', cipher: 'Secret code', trade: 'Market trade', numbers: 'Old numbers', fake: 'Spot the fake', pattern: 'Pattern lock', calendar: 'Time Road' };
+  const GEN_NAME = { logic: 'Logic grid', route: 'Best route', layers: 'Layer order', cipher: 'Secret code', trade: 'Market trade', numbers: 'Old numbers', fake: 'Spot the fake', pattern: 'Pattern lock', calendar: 'Time Road', strata: 'Rock layers', deep: 'Deep time', bones: 'Fossil match' };
   const gSize = G => G.size || 3;
   // Weekdays bring a standard case of 5 locks; Saturday and Sunday bring the Grand Case of 8.
   const todaySize = () => [0, 6].includes(new Date().getDay()) ? 8 : 5;
@@ -1518,17 +1692,20 @@ const DATA = {"content":{"version":2,"built":"2026-11-01","setting":"The Museum 
     numbers: ['', 'Egyptian numbers', 'Roman numerals', 'Maya numbers, two floors', 'Babylonian numbers, two groups', 'Biggest of three systems'],
     fake: ['', 'A modern material', 'Something invented later', 'A date nobody could write then', 'A layer that breaks the rules', 'A food or animal in the wrong place'],
     pattern: ['', 'Repeats every 2', 'Repeats every 3', 'Shape and color repeat apart', 'Color and turning', 'Mirror pattern with a gap'],
-    calendar: ['', 'Which is oldest', 'Years between two CE dates', 'Years between two BCE dates', 'Across BCE and CE (no year 0)', 'How old today'] };
-  function ladder() { S.ladder = S.ladder || {}; CaseEngine.TYPES.forEach(k => { if (!S.ladder[k]) S.ladder[k] = { rung: LADDER_START, ok: 0, bad: 0 }; }); return S.ladder; }
+    calendar: ['', 'Which is oldest', 'Years between two CE dates', 'Years between two BCE dates', 'Across BCE and CE (no year 0)', 'How old today'],
+    strata: ['', '3 rock layers', '4 rock layers', '4 layers cut by melted rock', 'Two cliffs that share a fossil', 'Three cliffs, 6 fossils'],
+    deep: ['', 'Which is oldest', 'Millions of years apart', 'Name the period of time', 'Steps on a deep-time road', 'Closest in time'],
+    bones: ['', 'Name the fossil in a photo', 'Match a note to a photo', '4 fossils, 2 or more clues', '5 fossils, 3 or more clues', '6 fossils, only roundabout clues'] };
+  function ladder() { S.ladder = S.ladder || {}; CaseEngine.ALLTYPES.forEach(k => { if (!S.ladder[k]) S.ladder[k] = { rung: LADDER_START, ok: 0, bad: 0 }; }); return S.ladder; }
   function doorRungs(G, door) {
     const L = ladder(), R = {};
-    CaseEngine.TYPES.forEach(k => { R[k] = CaseEngine.clampRung(L[k].rung + (door === 'sieve' ? -1 : door === 'brush' ? 1 : 0)); });
+    CaseEngine.ALLTYPES.forEach(k => { R[k] = CaseEngine.clampRung(L[k].rung + (door === 'sieve' ? -1 : door === 'brush' ? 1 : 0)); });
     G.stretch = null;
-    if (door === 'trowel') { const up = CaseEngine.typesOf(G.num, gSize(G)).filter(k => R[k] < 5); if (up.length) { G.stretch = up[G.num % up.length]; R[G.stretch]++; } }
+    if (door === 'trowel') { const up = CaseEngine.typesOf(G.num, gSize(G), G.fossil).filter(k => R[k] < 5); if (up.length) { G.stretch = up[G.num % up.length]; R[G.stretch]++; } }
     return R;
   }
   const gLabel = G => G.lvl === 'code' ? 'Challenge' : DOOR[G.lvl];
-  const gCode = G => G.rungs ? CaseEngine.codeOf(G.num, G.rungs, gSize(G)) : String(G.num);
+  const gCode = G => G.rungs ? CaseEngine.codeOf(G.num, G.rungs, gSize(G), G.fossil) : (G.fossil ? 'F' : '') + G.num;
   function numFor(id) { for (let i = 0; i < 500; i++) { const n = 1000 + Math.floor(Math.random() * 9000); if (CaseEngine.objectFor(n, ALLOBJ).id === id && !gdone(n)) return n; } return randomNum(); }
   // Spaced revisits: a new case is the one of 30 random numbers whose locks he has gone longest without playing.
   function freshNum(size) { const seen = S.seen || {}, now = Date.now(); let best = null, score = -1;
@@ -1537,33 +1714,34 @@ const DATA = {"content":{"version":2,"built":"2026-11-01","setting":"The Museum 
   function gMiss(b, el, text) { gst.miss = (gst.miss || 0) + 1; miss(b, el, text); }
   const gCount = () => Object.keys(S.gdone || {}).length;
   // A case started before v5 has no G.obj: it keeps the object it was started with (picked from the 10 Night Case objects).
-  const gCase = G => CaseEngine.make(G.num, G.rungs || G.lvl || 'sieve', ALLOBJ, G.obj || CaseEngine.objectFor(G.num, CASES).id, gSize(G));
+  const gCase = G => G.fossil ? CaseEngine.makeFossil(G.num, G.rungs, FOSSILS, G.obj, gSize(G)) : CaseEngine.make(G.num, G.rungs || G.lvl || 'sieve', ALLOBJ, G.obj || CaseEngine.objectFor(G.num, CASES).id, gSize(G));
   function randomNum() { for (let i = 0; i < 60; i++) { const n = 1000 + Math.floor(Math.random() * 9000); if (!gdone(n) && n !== todayNum()) return n; } return 1000 + Math.floor(Math.random() * 9000); }
   function openGen(input, want) {
-    const PC = CaseEngine.parseCode(input); if (!PC) return false;
-    const num = PC.num, R = PC.rungs, size = PC.size || want || (num === todayNum() ? todaySize() : 5);
-    const same = S.gen && S.gen.num === num && S.gen.lock < gSize(S.gen) && gSize(S.gen) === size && (!R || (S.gen.rungs && gCode(S.gen) === CaseEngine.codeOf(num, R, size)));
-    if (!same) { S.gen = { num, size, lvl: R ? 'code' : null, rungs: R || null, lock: 0, hinted: false, stretch: null, obj: CaseEngine.objectFor(num, ALLOBJ).id }; save(); }
+    const PC = CaseEngine.parseCode(input); if (!PC || (PC.fossil && !FOSSILS.length)) return false;
+    const fossil = !!PC.fossil, num = PC.num, R = PC.rungs, size = PC.size || want || (num === todayNum() && !fossil ? todaySize() : 5);
+    const same = S.gen && S.gen.num === num && !!S.gen.fossil === fossil && S.gen.lock < gSize(S.gen) && gSize(S.gen) === size && (!R || (S.gen.rungs && gCode(S.gen) === CaseEngine.codeOf(num, R, size, fossil)));
+    if (!same) { S.gen = { num, size, lvl: R ? 'code' : null, rungs: R || null, lock: 0, hinted: false, stretch: null, obj: (fossil ? CaseEngine.fossilFor(num, FOSSILS) : CaseEngine.objectFor(num, ALLOBJ)).id }; if (fossil) S.gen.fossil = true; save(); }
     gcur = num; gst = null; cur = null; cst = null; sfx.tap();
     go('cases'); window.scrollTo(0, 0); return true;
   }
   function dailyPanel() {
-    const t = todayNum(), G = S.gen, open = G && G.lvl && G.lock > 0 && G.lock < gSize(G) && G.num !== t, big = todaySize() === 8;
+    const t = todayNum(), G = S.gen, open = G && G.lvl && G.lock > 0 && G.lock < gSize(G) && (G.fossil || G.num !== t), big = todaySize() === 8;
     return `<section class="plaque daily"><div class="ph"><h3>Daily cases</h3><span class="cat">5 locks on weekdays · Grand Case of 8 on weekends · ${gCount()} solved</span></div>
       <p style="margin-top:6px">Every case has a code. The same code always makes the same case, so you can challenge someone to solve yours.</p>
       <p class="muted">Your levels: ${CaseEngine.TYPES.map(k => `${GEN_NAME[k]} ${ladder()[k].rung} of 5`).join(' · ')}</p>
       <div class="row" style="margin-top:10px"><button class="btn" id="gToday">${big ? 'Today’s Grand Case' : 'Today’s case'} #${t}${gdone(t) ? ' · solved' : ''}</button>
-        ${open ? `<button class="btn alt" id="gResume">Keep solving #${G.num}</button>` : ''}<button class="btn alt" id="gNew">A new case · 5 locks</button><button class="btn alt" id="gQuick">A quick case · 3 locks</button></div>
-      <div class="row gnum" style="margin-top:10px"><label for="gNum">Case code</label><input id="gNum" type="text" inputmode="numeric" maxlength="13" placeholder="like 4127 or 4127-33524" autocomplete="off"><button class="btn alt" id="gOpen">Open</button></div>
+        ${open ? `<button class="btn alt" id="gResume">Keep solving #${G.fossil ? 'F' : ''}${G.num}</button>` : ''}${FOSSILS.length ? `<button class="btn alt" id="gFossil">Today’s fossil case #${todayF()}${gdone(todayF()) ? ' · solved' : ''}</button>` : ''}<button class="btn alt" id="gNew">A new case · 5 locks</button><button class="btn alt" id="gQuick">A quick case · 3 locks</button></div>
+      <div class="row gnum" style="margin-top:10px"><label for="gNum">Case code</label><input id="gNum" type="text" inputmode="numeric" maxlength="14" placeholder="like 4127-335" autocomplete="off"><button class="btn alt" id="gOpen">Open</button></div>
       <p class="note muted" id="gNumNote" aria-live="polite"></p></section>`;
   }
   function bindDaily() {
     const $ = id => document.getElementById(id);
     if ($('gToday')) $('gToday').onclick = () => openGen(todayNum());
-    if ($('gResume')) $('gResume').onclick = () => openGen(S.gen.rungs ? gCode(S.gen) : S.gen.num, gSize(S.gen));
+    if ($('gResume')) $('gResume').onclick = () => openGen(gCode(S.gen), gSize(S.gen));
+    if ($('gFossil')) $('gFossil').onclick = () => openGen(todayF(), 5);
     if ($('gNew')) $('gNew').onclick = () => openGen(freshNum(5), 5);
     if ($('gQuick')) $('gQuick').onclick = () => openGen(randomNum(), 3);
-    if ($('gOpen')) $('gOpen').onclick = () => { if (!openGen($('gNum').value)) $('gNumNote').textContent = 'A case code is 4 digits, like 4127, or 4 digits, a dash and 3, 5 or 8 levels from 1 to 5, like 4127-33524.'; };
+    if ($('gOpen')) $('gOpen').onclick = () => { if (!openGen($('gNum').value)) $('gNumNote').textContent = 'A case code is 4 digits, like 4127, or 4 digits, a dash and 3, 5 or 8 levels from 1 to 5, like 4127-33524. A fossil case starts with F, like F4127.'; };
   }
 
   function genView() {
@@ -1572,8 +1750,8 @@ const DATA = {"content":{"version":2,"built":"2026-11-01","setting":"The Museum 
     const K = gCase(G), N = K.locks.length, done = G.lock >= N;
     const keys = K.locks.map((_, i) => `<span class="gkey${i < G.lock ? ' on' : ''}" title="Key piece ${i + 1}"></span>`).join('');
     const trail = K.locks.map((L, i) => `<li class="${i < G.lock ? 'ok' : i === G.lock && G.lvl ? 'now' : ''}"><span>${i < G.lock ? '✓' : i + 1}</span>${GEN_NAME[L.type]}${G.rungs ? ` · level ${L.rung}` : ''}${G.stretch === L.type ? ' <span class="stretchtag">stretch</span>' : ''}</li>`).join('');
-    app.innerHTML = `<section class="plaque"><div class="ph"><h3>${done ? esc(K.obj.name) : 'Mystery object'}</h3><span class="cat">${SIZE_NAME[N] || 'Case'} #${gCode(G)}${G.lvl ? ' · ' + gLabel(G) : ''}</span></div>
-        <div class="feature" style="margin-top:8px">${done ? objSVG(K.obj.obj, 120) : '<span class="qbox">?</span>'}<div style="min-width:0"><p class="lead">${esc(K.story)}</p>
+    app.innerHTML = `<section class="plaque"><div class="ph"><h3>${done ? esc(K.obj.name) : G.fossil ? 'Mystery fossil' : 'Mystery object'}</h3><span class="cat">${G.fossil ? 'Fossil case' : SIZE_NAME[N] || 'Case'} #${gCode(G)}${G.lvl ? ' · ' + gLabel(G) : ''}</span></div>
+        <div class="feature" style="margin-top:8px">${done ? (G.fossil ? fimg(K.obj, 'fbig') : objSVG(K.obj.obj, 120)) : '<span class="qbox">?</span>'}<div style="min-width:0"><p class="lead">${esc(K.story)}</p>
         <div class="gkeys" role="img" aria-label="${G.lock} of ${N} key pieces found">${keys}<span class="muted">${G.lock} of ${N} key pieces</span></div><ol class="trail">${trail}</ol></div></div></section>
       <section class="plaque" id="gStep"></section>
       <div class="row"><button class="btn alt" id="gBoard" style="color:var(--mist)">All case files</button></div>`;
@@ -1583,14 +1761,14 @@ const DATA = {"content":{"version":2,"built":"2026-11-01","setting":"The Museum 
     if (done) return genClosed(G, K, el);
     if (!gst || gst.lock !== G.lock || gst.num !== G.num) gst = { lock: G.lock, num: G.num };
     const L = K.locks[G.lock];
-    ({ logic: lockLogic, route: lockRoute, layers: lockLayers, cipher: lockCipher })[L.type] ? ({ logic: lockLogic, route: lockRoute, layers: lockLayers, cipher: lockCipher })[L.type](G, K, L, el) : lockChoice(G, K, L, el);
+    (({ logic: lockLogic, route: lockRoute, layers: lockLayers, cipher: lockCipher, strata: lockStrata, deep: lockDeep, bones: lockBones })[L.type] || lockChoice)(G, K, L, el);
   }
   function genDoor(G, el) {
     const D = [['sieve', 'Easy', 'Every lock one level below yours.'], ['trowel', 'Usual', 'Your levels, plus one stretch lock a level higher. The stretch lock earns an extra star.'],
       ['brush', 'Tough', 'Every lock one level above yours.']];
     el.innerHTML = `<div class="quiz"><div class="host">${img('hao', 'happy')}</div><div style="min-width:0">
       <div class="qtop"><span>Before you start</span></div>
-      <p class="qtext">How tough should Case #${G.num} be?</p>
+      <p class="qtext">How tough should ${G.fossil ? 'Fossil Case #F' : 'Case #'}${G.num} be?</p>
       <div class="doors">${D.map(([l, name, say]) => `<button class="opt door" data-door="${l}"><b>${name}</b><span>${say}</span></button>`).join('')}</div>
       <p class="muted">Your levels go up as you solve locks without hints.</p></div></div>`;
     el.querySelectorAll('[data-door]').forEach(btn => btn.onclick = () => {
@@ -1624,14 +1802,16 @@ const DATA = {"content":{"version":2,"built":"2026-11-01","setting":"The Museum 
     const K = gCase(G), key = gCode(G), old = (S.gdone || {})[key];
     S.gdone = S.gdone || {};
     S.gdone[key] = { lvl: G.lvl, rungs: G.rungs || null, sharp: !G.hinted || !!(old && old.sharp), t: Date.now(), obj: K.obj.id };
-    S.wing = S.wing || {};
-    G.newObj = !S.wing[K.obj.id];
-    if (G.newObj) S.wing[K.obj.id] = { t: Date.now(), level: G.lvl, from: 'daily' };
+    const W = G.fossil ? (S.fossils = S.fossils || {}) : (S.wing = S.wing || {});
+    G.newObj = !W[K.obj.id];
+    if (G.newObj) W[K.obj.id] = { t: Date.now(), level: G.lvl, from: 'daily' };
+    if (G.fossil && !G.hinted) W[K.obj.id].sharp = true;
     G.gain = old ? 0 : ({ 3: 1, 5: 2, 8: 4 })[gSize(G)] + (G.stretch && G.stretchDone ? 1 : 0); G.sharpNow = !G.hinted;
     S.stars += G.gain; save();
     if (G.gain) setTimeout(() => sfx.star(), 300);
   }
   function genClosed(G, K, el) {
+    if (G.fossil) return fossilClosed(G, K, el);
     const o = K.obj, m = miles(HOME.lat, HOME.lon, o.lat, o.lon), t = todayNum();
     el.innerHTML = `<div class="feature">${img('scout', 'happy', 'Nefertiti')}<div style="min-width:0;display:flex;flex-direction:column;gap:10px">
       <span class="cat">Case #${gCode(G)} closed${G.gain ? ` · +${G.gain} ★` : ''}</span><h2 style="font-size:28px">The mystery object: ${esc(o.name)}</h2>
@@ -1689,9 +1869,17 @@ const DATA = {"content":{"version":2,"built":"2026-11-01","setting":"The Museum 
     const road = (a, b) => L.edges.find(([x, y]) => (x === a && y === b) || (x === b && y === a));
     const total = P.slice(1).reduce((s, v, i) => s + road(P[i], v)[2], 0);
     const onTrip = (a, b) => P.some((v, i) => i > 0 && ((P[i - 1] === a && v === b) || (P[i - 1] === b && v === a)));
-    const lines = L.edges.map(([a, b, w]) => { const A = L.nodes[a], B = L.nodes[b], mx = (A.x + B.x) / 2, my = (A.y + B.y) / 2, on = onTrip(a, b);
-      return `<line x1="${A.x}" y1="${A.y}" x2="${B.x}" y2="${B.y}" stroke="${on ? '#B5532A' : '#9C8F74'}" stroke-width="${on ? 8 : 4}" stroke-linecap="round"/>
-        <circle cx="${mx}" cy="${my}" r="15" fill="#FFFBF0" stroke="#9C8F74" stroke-width="2"/><text x="${mx}" y="${my + 6}" text-anchor="middle" font-size="17" font-weight="700" fill="#221C12">${w}</text>`; }).join('');
+    const near = (N, A, B) => { const dx = B.x - A.x, dy = B.y - A.y, t = Math.max(0, Math.min(1, ((N.x - A.x) * dx + (N.y - A.y) * dy) / (dx * dx + dy * dy))); return Math.hypot(N.x - A.x - t * dx, N.y - A.y - t * dy); };
+    const spots = [], roads = L.edges.map(([a, b, w]) => { const A = L.nodes[a], B = L.nodes[b], len = Math.hypot(B.x - A.x, B.y - A.y), nx = -(B.y - A.y) / len, ny = (B.x - A.x) / len;
+      const hit = L.nodes.filter((_, i) => i !== a && i !== b).sort((m, n) => near(m, A, B) - near(n, A, B))[0];
+      const bend = hit && near(hit, A, B) < 40 ? (((hit.x - A.x) * nx + (hit.y - A.y) * ny) > 0 ? -1 : 1) * 110 : 0, cx = (A.x + B.x) / 2 + nx * bend, cy = (A.y + B.y) / 2 + ny * bend;
+      return { a, b, w, A, B, cx, cy, at: t => [(1 - t) * (1 - t) * A.x + 2 * t * (1 - t) * cx + t * t * B.x, (1 - t) * (1 - t) * A.y + 2 * t * (1 - t) * cy + t * t * B.y] }; });
+    roads.forEach(R => { let best = -1;   // the spot on each road with the most room around it
+      for (const t of [0.5, 0.42, 0.58, 0.34, 0.66, 0.27, 0.73]) { const [x, y] = R.at(t), d = Math.min(...L.nodes.map(N => Math.hypot(N.x - x, N.y - y) - 26), ...L.nodes.map(N => Math.max(Math.abs(N.x - x) - 45, Math.abs(N.y + 41 - y) - 10)), ...spots.map(q => Math.hypot(q[0] - x, q[1] - y) - 15)) - Math.abs(t - 0.5) * 6;
+        if (best < 18 && (R.xy === undefined || d > best)) { best = d; R.xy = [x, y]; } }
+      spots.push(R.xy); });
+    const lines = roads.map(R => { const on = onTrip(R.a, R.b); return `<path d="M${R.A.x} ${R.A.y} Q${R.cx.toFixed(1)} ${R.cy.toFixed(1)} ${R.B.x} ${R.B.y}" fill="none" stroke="${on ? '#B5532A' : '#9C8F74'}" stroke-width="${on ? 8 : 4}" stroke-linecap="round"/>`; }).join('')
+      + roads.map(R => `<circle cx="${R.xy[0].toFixed(1)}" cy="${R.xy[1].toFixed(1)}" r="15" fill="#FFFBF0" stroke="#9C8F74" stroke-width="2"/><text x="${R.xy[0].toFixed(1)}" y="${(R.xy[1] + 6).toFixed(1)}" text-anchor="middle" font-size="17" font-weight="700" fill="#221C12">${R.w}</text>`).join('');
     const dots = L.nodes.map((N, i) => { const inP = P.includes(i), can = !inP && last !== L.end && !!road(last, i);
       const fill = inP ? '#E2A86A' : i === L.need ? '#9CC6E0' : i === L.start || i === L.end ? '#F2DFA8' : '#E6D8B4';
       return `<g class="rnode${can ? ' can' : ''}" data-node="${i}" role="button" tabindex="0" aria-label="${esc(N.name)}${inP ? ', on your trip' : can ? ', you can go here next' : ''}">
@@ -1771,8 +1959,8 @@ const DATA = {"content":{"version":2,"built":"2026-11-01","setting":"The Museum 
     babylon: 'Babylonian numbers: a tall wedge is 1 and a corner wedge is 10. The left group counts sixties and the right group counts ones.' };
   function timeRoadSVG(marks) {
     const ys = marks.map(m => m[1]), lo = Math.min(...ys), hi = Math.max(...ys), pad = Math.max(100, (hi - lo) * 0.12), MIN = lo - pad, MAX = hi + pad, X = y => 40 + (y - MIN) / (MAX - MIN) * 520;
-    return `<svg viewBox="0 0 600 ${70 + marks.length * 28}" class="ncroad" role="img" aria-label="A Time Road"><rect x="30" y="30" width="540" height="10" rx="5" fill="#3A477F"/>
-      ${MIN < 0 && MAX > 0 ? `<path d="M${X(0)} 22 V48" stroke="#E2B44A" stroke-width="3"/><text x="${X(0)}" y="16" text-anchor="middle" font-size="13" fill="#E2B44A">1 BCE | 1 CE</text>` : ''}
+    return `<svg viewBox="0 0 600 ${70 + marks.length * 28}" class="ncroad" style="min-width:0" role="img" aria-label="A Time Road"><rect x="30" y="30" width="540" height="10" rx="5" fill="#3A477F"/>
+      ${MIN < 0 && MAX > 0 ? `<path d="M${X(0)} 22 V48" stroke="#E2B44A" stroke-width="3"/><text x="${X(0)}" y="16" text-anchor="middle" font-size="14" font-weight="700" fill="#6B4C00">1 BCE | 1 CE</text>` : ''}
       ${marks.map((m, i) => `<circle cx="${X(m[1])}" cy="35" r="7" fill="#E2B44A" stroke="#fff" stroke-width="2"/><path d="M${X(m[1])} 42 V${58 + i * 28}" stroke="#AEB3CF" stroke-width="2"/>
         <text x="${X(m[1]) + (X(m[1]) > 380 ? -8 : 8)}" y="${62 + i * 28}" text-anchor="${X(m[1]) > 380 ? 'end' : 'start'}" font-size="15" font-weight="700" fill="#221C12" stroke="#F6EEDB" stroke-width="5" paint-order="stroke">${esc(m[0])} · ${m[1] < 0 ? -m[1] + ' BCE' : m[1] + ' CE'}</text>`).join('')}</svg>`;
   }
@@ -1782,11 +1970,11 @@ const DATA = {"content":{"version":2,"built":"2026-11-01","setting":"The Museum 
     'Remember: lower layers are older, and something under a floor or a wall was there first.', 'Think about where each food or animal first came from, and when it reached that place.'];
   const CAL_TIP = ['', 'BCE years count down toward year 1. The bigger the BCE number, the older it is.', 'Take the smaller year away from the bigger one.',
     'With two BCE years, take the smaller number away from the bigger one.', 'There is no year 0. Add the BCE number and the CE number, then take away 1.', 'There is no year 0. Add the BCE number to 2025.'];
-  function choiceLock(G, K, L, el, host, intro, show, tips, rightMsg) {
+  function choiceLock(G, K, L, el, host, intro, show, tips, rightMsg, optHTML) {
     gst.tried = gst.tried || [];
     const wrong = L.opts.map((o, i) => i).filter(i => i !== L.answer), out = wrong.find(i => !gst.tried.includes(i));
     el.innerHTML = genHead(G, L, host, intro) + `<div style="margin-top:10px">${show}</div>
-      <div class="row older" style="margin-top:12px">${L.opts.map((o, i) => `<button class="ochoice${L.type === 'fake' ? ' wide' : ''}" data-ch="${i}"${gst.tried.includes(i) ? ' disabled' : ''}>${L.type === 'pattern' ? tileSVG(o.tile, 64) : `<b>${esc(o.t)}</b>`}</button>`).join('')}</div>
+      <div class="row older${optHTML || L.type === 'pattern' || L.type === 'fake' ? '' : ' slim'}" style="margin-top:12px">${L.opts.map((o, i) => `<button class="ochoice${L.type === 'fake' ? ' wide' : ''}" data-ch="${i}"${gst.tried.includes(i) ? ' disabled' : ''}>${optHTML ? optHTML(o, i) : L.type === 'pattern' ? tileSVG(o.tile, 64) : `<b>${esc(o.t)}</b>`}</button>`).join('')}</div>
       <p class="note muted" data-note aria-live="polite"></p></div></div>`;
     bindHint(el, tips.concat(out != null ? [`It is not ${L.type === 'pattern' ? 'the ' + L.opts[out].tile.c + ' ' + L.opts[out].tile.s + (L.opts[out].tile.o ? ' turned ' + L.opts[out].tile.o + ' degrees' : '') : '“' + L.opts[out].t + '”'}.`] : []), gHint(G));
     el.querySelectorAll('[data-ch]').forEach(b => b.onclick = () => {
@@ -1797,9 +1985,9 @@ const DATA = {"content":{"version":2,"built":"2026-11-01","setting":"The Museum 
   }
   function lockChoice(G, K, L, el) {
     if (L.type === 'trade') {
-      const sc = L.scale ? `<svg viewBox="0 0 400 150" width="360" role="img" aria-label="A balance scale, level"><path d="M200 30 V130 M120 130 H280" stroke="#9C7A4E" stroke-width="6" stroke-linecap="round"/><path d="M60 40 H340" stroke="#9C7A4E" stroke-width="6" stroke-linecap="round"/>
-        <path d="M60 40 L30 90 H90 Z M340 40 L310 90 H370 Z" fill="none" stroke="#9C7A4E" stroke-width="3"/><text x="60" y="112" text-anchor="middle" font-size="16" font-weight="700" fill="#F6EEDB">${esc(L.scale.left.map(([n, g]) => n + ' ' + (n === 1 ? g[0] : g[1])).join(' + '))}</text>
-        <text x="340" y="112" text-anchor="middle" font-size="16" font-weight="700" fill="#F6EEDB">${L.scale.right} shells</text></svg>` : '';
+      const sc = L.scale ? `<svg viewBox="-60 0 520 150" width="468" style="max-width:100%" role="img" aria-label="A balance scale, level"><path d="M200 30 V130 M120 130 H280" stroke="#9C7A4E" stroke-width="6" stroke-linecap="round"/><path d="M60 40 H340" stroke="#9C7A4E" stroke-width="6" stroke-linecap="round"/>
+        <path d="M60 40 L30 90 H90 Z M340 40 L310 90 H370 Z" fill="none" stroke="#9C7A4E" stroke-width="3"/><text x="60" y="112" text-anchor="middle" font-size="16" font-weight="700" fill="#221C12">${esc(L.scale.left.map(([n, g]) => n + ' ' + (n === 1 ? g[0] : g[1])).join(' + '))}</text>
+        <text x="340" y="112" text-anchor="middle" font-size="16" font-weight="700" fill="#221C12">${L.scale.right} shells</text></svg>` : '';
       return choiceLock(G, K, L, el, 'itzel', 'At the market, people paid with cowrie shells. Work out the trade.', `<p class="lead">${esc(L.q)}</p>${sc}`,
         ['Read it one sentence at a time, and write down what each thing is worth.', L.rung >= 3 ? 'Work out what one of the first thing is worth in shells before you add anything.' : 'Times means groups of the same size: 3 jars at 4 shells is 4 + 4 + 4.'], 'Fair trade!');
     }
@@ -1908,8 +2096,10 @@ const DATA = {"content":{"version":2,"built":"2026-11-01","setting":"The Museum 
       ${got.length ? recordBoard(got) + olderGame(got) + `<section class="plaque"><div class="ph"><h3>My Time Road</h3><span class="cat">Chart</span></div><div class="scroll" style="margin-top:8px">${road}</div></section>
       <section class="plaque"><div class="ph"><h3>Where my objects came from</h3><span class="cat">Map</span></div><div class="scroll" style="margin-top:8px">${map}</div>
         <p class="muted" style="margin-top:6px">Farthest: ${(() => { const f = got.slice().sort(REC.far[1])[0]; return `${esc(f.name)}, ${homeMiles(f).toLocaleString()} miles`; })()}. Oldest: ${(() => { const o = got.slice().sort(REC.old[1])[0]; return `${esc(o.name)}, ${yearsAgo(o.year).toLocaleString()} years old`; })()}.</p></section>` : ''}
+      ${fossilShelf()}
       <div class="row"><button class="btn" id="wCases">${nextCase() ? 'Solve the next case' : 'All case files'}</button><button class="btn alt" id="wGlobe">Globetrotter map</button><button class="btn alt" id="wHome" style="color:var(--mist)">Back to the museum</button></div>`;
     document.getElementById('wGlobe').onclick = () => go('globe');
+    bindFossilShelf(wingView);
     app.querySelectorAll('[data-ws]').forEach(b => b.onclick = () => { wingSort = b.dataset.ws; sfx.tap(); keepY(wingView); });
     app.querySelectorAll('[data-rec]').forEach(b => b.onclick = () => { recTab = b.dataset.rec; sfx.tap(); keepY(wingView); });
     app.querySelectorAll('[data-wo]').forEach(b => b.onclick = () => { wingPick = b.dataset.wo; sfx.tap(); wingView(); const fc = document.getElementById('wFact'); if (fc && fc.scrollIntoView) fc.scrollIntoView({ block: 'start', behavior: 'smooth' }); });
@@ -2020,6 +2210,207 @@ const DATA = {"content":{"version":2,"built":"2026-11-01","setting":"The Museum 
   }
   // ====================== end GLOBETROTTER MAP ======================
 
+  // ====================== FOSSIL HALL (Stage 7, Dec 2026) ======================
+  // Real photographs only. Facts, photo files and credits are in fossils/fossils.js.
+  // Fossils live in their own shelf of My Wing (S.fossils), so the 25 objects people made keep their own records.
+  let fPick = null, fRec = 'old', fHook = null;
+  const todayF = () => { const d = new Date(); return 'F' + CaseEngine.dayNumber(d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate() + 1e8); };
+  const fimg = (f, cls) => `<img class="${cls || 'fthumb'}" src="${f.thumb}" alt="Photo: ${esc(f.name)}" draggable="false">`;
+  // A fossil case number, picked so it brings a fossil he does not have yet while there are any left.
+  function fossilNum(id) {
+    const have = S.fossils || {}, all = FOSSILS.every(f => have[f.id]); let n = 1000;
+    for (let i = 0; i < 800; i++) { n = 1000 + Math.floor(Math.random() * 9000); const f = CaseEngine.fossilFor(n, FOSSILS).id; if (gdone('F' + n) || 'F' + n === todayF()) continue; if (id ? f === id : all || !have[f]) return 'F' + n; }
+    return 'F' + n;
+  }
+  const periodName = f => { const k = CaseEngine.periodOf(f); return k < 0 ? '' : CaseEngine.PERIODS[k][0]; };
+  const fmtMa = f => f.when;
+
+  // ---------- the deep-time road ----------
+  const PCOL = ['#C98B7B', '#8FA98A', '#4F9A87', '#A9C7B4', '#C9925A', '#7FA8A0', '#D07A56', '#9A6FA8', '#6FA7C4', '#9DBF6B', '#E0A565', '#E8C95A', '#EFE3A0'];
+  function deepRoad(marks, label, W) {   // marks: [{ name, ma, thumb }], ma in millions of years ago; time runs left (long ago) to right (today)
+    W = W || 1000;
+    const MAX = Math.max(100, ...marks.map(m => m.ma)) > 500 ? 580 : Math.max(100, ...marks.map(m => m.ma)) * 1.12, X = ma => 30 + (MAX - ma) / MAX * (W - 60), rows = marks.slice().sort((a, b) => b.ma - a.ma), H = 40, top = 100;
+    const ticks = MAX > 300 ? 100 : MAX > 120 ? 50 : 20, small = W < 900;
+    let s = `<svg viewBox="0 0 ${W} ${top + rows.length * H + 8}" class="ncroad"${small ? ' style="min-width:0"' : ''} role="img" aria-label="${esc(label || 'A road through deep time')}">`;
+    CaseEngine.PERIODS.forEach(([n, a, b], i) => { if (b >= MAX) return; const x1 = X(Math.min(a, MAX)), x2 = X(b), w = x2 - x1;
+      s += `<rect x="${x1.toFixed(1)}" y="34" width="${Math.max(1, w).toFixed(1)}" height="34" fill="${PCOL[i]}" stroke="#F6EEDB" stroke-width="1"/>`;
+      if (w > n.length * 7.6 + 6) s += `<text x="${((x1 + x2) / 2).toFixed(1)}" y="56" text-anchor="middle" font-size="14" font-weight="700" fill="#221C12">${n}</text>`; });
+    for (let t = 0; t <= MAX; t += ticks) s += `<path d="M${X(t).toFixed(1)} 26 V34" stroke="#625744" stroke-width="2"/><text x="${X(t).toFixed(1)}" y="20" text-anchor="middle" font-size="15" fill="#4A3F2C">${t === 0 ? 'Today' : t}</text>`;
+    const note = `<text x="30" y="92" font-size="14" fill="#625744" stroke="#F6EEDB" stroke-width="5" paint-order="stroke">Numbers are millions of years ago.</text>`;
+    rows.forEach((m, i) => { const x = X(m.ma); s += `<path d="M${x.toFixed(1)} 68 V${top + i * H + 18}" stroke="#B89A5A" stroke-width="2"/><circle cx="${x.toFixed(1)}" cy="69" r="6" fill="#221C12" stroke="#fff" stroke-width="2"/>`; });
+    rows.forEach((m, i) => { const x = X(m.ma), y = top + i * H, R = x > W * 0.52, tx = x + (R ? -46 : 46);
+      s += (m.thumb ? `<image href="${m.thumb}" x="${(x + (R ? -40 : 4)).toFixed(1)}" y="${y + 2}" width="36" height="36" preserveAspectRatio="xMidYMid slice"/>` : '')
+        + `<text x="${tx.toFixed(1)}" y="${y + 25}" text-anchor="${R ? 'end' : 'start'}" font-size="16" font-weight="700" fill="#221C12" stroke="#F6EEDB" stroke-width="6" paint-order="stroke" stroke-linejoin="round">${esc(m.name)} · ${esc(m.say || '')}</text>`; });
+    return s + note + '</svg>';
+  }
+  const roadMark = f => ({ name: f.name, ma: f.ma, thumb: f.thumb, say: f.when.replace(' million years ago', ' million') });
+
+  // ---------- fossil fact card ----------
+  function fossilCard(f, close) {
+    const w = (S.fossils || {})[f.id], c = f.card;
+    const rows = [['What it is', c.kind], ['How old', `${cap(f.when)}${periodName(f) ? ` (${periodName(f)} Period)` : ''}`], ['Size', c.sizeSay], ['Where it lived', c.lived], ['What it ate', c.ate], ['Found', f.place], ['This one', c.specimen],
+      ['From your house', `${homeMiles(f).toLocaleString()} miles`]].filter(r => r[1]);
+    return `<section class="plaque factcard" id="fCard"><div class="ph"><h3>${esc(f.name)}</h3><span class="cat">Fossil card</span></div>
+      <figure class="fphoto" style="margin-top:10px"><img src="${f.photo}" alt="Photo: ${esc(f.alt)}"><figcaption>${esc(f.credit)}</figcaption></figure>
+      <p class="lead" style="margin-top:10px">${esc(f.fact)}</p>${w ? `<p class="sealline"><span class="sealtag">In your wing</span>${w.sharp ? ' <span class="sealtag">Sharp Eye</span>' : ''}</p>` : '<p class="muted">Solve a fossil case about it to add it to your wing.</p>'}
+      <dl class="facts">${rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+      <div class="row" style="margin-top:10px"><button class="btn" id="fCase">Open a case about it</button><button class="btn alt" id="${close}">Close the card</button></div></section>`;
+  }
+  const fossilTile = f => { const w = (S.fossils || {})[f.id], wing = view() === 'wing';
+    return `<button class="fcase${fPick === f.id ? ' picked' : ''}" data-fo="${f.id}" aria-label="${esc(f.name)}: open its fossil card">${fimg(f)}<b>${esc(f.name)}</b><span>${esc(cap(f.when))}</span>${w && !wing ? '<span class="sealtag">In your wing</span>' : ''}${w && wing && w.sharp ? '<span class="sealtag">Sharp Eye</span>' : ''}</button>`; };
+
+  // ---------- the hall ----------
+  const HOOK = { q: 'T. rex lived about 67 million years ago. Which is closer to T. rex in time?', opts: ['Stegosaurus, about 150 million years ago', 'You, today'], a: 1,
+    yes: 'You are closer! From T. rex to you is about 67 million years. From Stegosaurus to T. rex is about 83 million years. They never met.',
+    no: 'Surprise: you are closer. From Stegosaurus to T. rex is about 83 million years (150 take away 67). From T. rex to you is only about 67 million. They never met.' };
+  const WALK = { id: 'fossil-walk', title: 'Fossil walk', where: 'Outside, with a grown-up',
+    need: ['A grown-up', 'A bag or box', 'Paper and a pencil', 'Shoes that can get muddy'],
+    steps: ['Pick a place where collecting is allowed. Near Cincinnati, Trammel Fossil Park in Sharonville is made for it. Some state parks need a permit from the visitor center, so ask first.',
+      'Look at loose rocks on the ground. Shells, stems like tiny stacks of coins, and ribbed pieces are all from an Ordovician sea.',
+      'Draw your best find before you move it. Write where it was and which layer it came from.',
+      'Keep only a few. Leave the rest for the next fossil hunter.',
+      'At home, find its age on the deep-time road. Most Cincinnati fossils are about 450 million years old.'] };
+  function fossilHall() {
+    if (!FOSSILS.length) return go('home');
+    const got = gotFossils(), G = S.gen, open = G && G.fossil && G.lvl && G.lock > 0 && G.lock < gSize(G), t = todayF(), L = ladder(), pick = fPick && fossilById(fPick), wd = S.missions[WALK.id];
+    app.innerHTML = `<section class="plaque"><div class="roomhead">${img('amina', 'happy')}<div style="min-width:0"><span class="cat">Fossil Hall · ${got.length}/${FOSSILS.length} in your wing</span><h2>Fossil Hall</h2>
+        <p class="muted">Hosted by ${esc(PEOPLE.amina.name)}</p><p style="margin-top:6px">“Every fossil here is a photograph, not a drawing. Your Time Road goes back 5,000 years. This room goes back more than 550 million.”</p></div></div></section>
+      ${pick ? fossilCard(pick, 'fClose') : ''}
+      <section class="plaque" id="fHook"><div class="ph"><h3>A question to start</h3><span class="cat">Deep time</span></div><p class="qtext">${HOOK.q}</p>
+        <div class="row older slim" style="margin-top:10px">${HOOK.opts.map((o, i) => `<button class="ochoice" data-hook="${i}"${fHook != null ? ' disabled' : ''}><b>${o}</b></button>`).join('')}</div>
+        ${fHook != null ? `<div class="explain good">${fHook === HOOK.a ? HOOK.yes : HOOK.no}</div>` : ''}</section>
+      <section class="plaque daily"><div class="ph"><h3>Fossil cases</h3><span class="cat">A mystery fossil in every one</span></div>
+        <p style="margin-top:6px">Find out what the mystery fossil is. Each case has a code that starts with F, so you can challenge someone.</p>
+        <p class="muted">Your levels: ${CaseEngine.FTYPES.map(k => `${GEN_NAME[k]} ${L[k].rung} of 5`).join(' · ')}</p>
+        <div class="row" style="margin-top:10px"><button class="btn" id="fToday">Today’s fossil case #${t}${gdone(t) ? ' · solved' : ''}</button>${open ? `<button class="btn alt" id="fResume">Keep solving #F${G.num}</button>` : ''}
+          <button class="btn alt" id="fNew">A new case · 5 locks</button><button class="btn alt" id="fQuick">A quick case · 3 locks</button></div></section>
+      <section class="plaque"><div class="ph"><h3>On display</h3><span class="cat">${FOSSILS.length} fossils, oldest first</span></div><p class="muted" style="margin-top:6px">Tap a photo to look closer.</p>
+        <div class="fgrid">${FOSSILS.slice().sort((a, b) => b.ma - a.ma).map(fossilTile).join('')}</div></section>
+      <section class="plaque"><div class="ph"><h3>The deep-time road</h3><span class="cat">Chart</span></div><div class="scroll" style="margin-top:8px">${deepRoad(FOSSILS.map(roadMark), 'All the fossils on a road through deep time')}</div>
+        <p class="muted" style="margin-top:6px">People like us have been here for about 300,000 years. On this road that is thinner than one of the lines. Your whole Time Road, 5,000 years, is far too thin to see.</p></section>
+      <section class="plaque mission"><div class="feature">${img('amina', 'happy')}<div style="display:flex;flex-direction:column;gap:10px;min-width:0"><span class="cat">Mission · ${WALK.where}</span><h2>${WALK.title}</h2>
+        <h3>You need</h3><p>${WALK.need.join(' · ')}</p><h3>Steps</h3><ol>${WALK.steps.map(x => `<li>${esc(x)}</li>`).join('')}</ol>
+        <div class="row"><button class="btn${wd ? ' alt' : ''}" id="fWalk">${wd ? '★ Mission done! Tap to undo' : 'We did it!'}</button></div></div></div></section>
+      <div class="row"><button class="btn alt" id="fWing" style="color:var(--mist)">My Wing</button><button class="btn alt" id="fHome" style="color:var(--mist)">Back to the museum</button></div>`;
+    const $ = id => document.getElementById(id);
+    app.querySelectorAll('[data-hook]').forEach(b => b.onclick = () => { fHook = +b.dataset.hook; if (fHook === HOOK.a) sfx.right(); else sfx.tap(); keepY(fossilHall); });
+    app.querySelectorAll('[data-fo]').forEach(b => b.onclick = () => { fPick = b.dataset.fo; sfx.tap(); fossilHall(); const c = $('fCard'); if (c && c.scrollIntoView) c.scrollIntoView({ block: 'start', behavior: 'smooth' }); });
+    if ($('fClose')) $('fClose').onclick = () => { fPick = null; sfx.tap(); fossilHall(); };
+    if ($('fCase')) $('fCase').onclick = () => { const id = fPick; fPick = null; openGen(fossilNum(id), 5); };
+    $('fToday').onclick = () => openGen(t, 5);
+    if ($('fResume')) $('fResume').onclick = () => openGen(gCode(S.gen), gSize(S.gen));
+    $('fNew').onclick = () => openGen(fossilNum(), 5);
+    $('fQuick').onclick = () => openGen(fossilNum(), 3);
+    $('fWalk').onclick = () => { S.missions[WALK.id] = !S.missions[WALK.id]; if (S.missions[WALK.id]) { S.stars++; sfx.star(); } else S.stars = Math.max(0, S.stars - 1); save(); keepY(fossilHall); };
+    $('fWing').onclick = () => go('wing');
+    $('fHome').onclick = () => go('home');
+  }
+
+  // ---------- the fossil shelf in My Wing ----------
+  const FREC = {
+    old: ['Oldest', (a, b) => b.ma - a.ma, f => cap(f.when), () => true],
+    new: ['Youngest', (a, b) => a.ma - b.ma, f => cap(f.when), () => true],
+    big: ['Biggest', (a, b) => b.size - a.size, f => f.sizeRec, f => f.size != null],
+    small: ['Smallest', (a, b) => a.size - b.size, f => f.sizeRec, f => f.size != null],
+    far: ['Farthest', (a, b) => homeMiles(b) - homeMiles(a), f => `${homeMiles(f).toLocaleString()} miles`, () => true],
+  };
+  function fossilShelf() {
+    if (!FOSSILS.length) return '';
+    const got = gotFossils().sort((a, b) => b.ma - a.ma), pick = fPick && (S.fossils || {})[fPick] ? fossilById(fPick) : null, [, sort, say, ok] = FREC[fRec], list = got.filter(ok).sort(sort).slice(0, 5);
+    return `${pick ? fossilCard(pick, 'fClose') : ''}<section class="plaque" id="fShelf"><div class="ph"><h3>My fossils</h3><span class="cat">${got.length}/${FOSSILS.length} fossils</span></div>
+      ${got.length ? `<div class="fgrid">${got.map(fossilTile).join('')}</div>
+        <h3 style="margin-top:16px">Fossil records</h3><div class="row tabs onpaper" style="margin-top:8px">${Object.keys(FREC).map(k => `<button data-frec="${k}" aria-pressed="${fRec === k}">${FREC[k][0]}</button>`).join('')}</div>
+        <ol class="records">${list.map(f => `<li><button class="reclink" data-fo="${f.id}">${fimg(f, 'frec')}<b>${esc(f.name)}</b><span>${esc(say(f))}</span></button></li>`).join('')}</ol>
+        ${fRec === 'big' || fRec === 'small' ? '<p class="muted note">Only fossils with a size that experts agree on are on this list.</p>' : ''}`
+      : '<p style="margin-top:6px">No fossils yet. Solve a fossil case to start this shelf.</p>'}
+      <div class="row" style="margin-top:12px"><button class="btn" id="fToHall">Go to Fossil Hall</button></div></section>`;
+  }
+  function bindFossilShelf(redraw) {
+    const $ = id => document.getElementById(id);
+    if ($('fToHall')) $('fToHall').onclick = () => { fPick = null; go('fossils'); };
+    app.querySelectorAll('[data-frec]').forEach(b => b.onclick = () => { fRec = b.dataset.frec; sfx.tap(); keepY(redraw); });
+    app.querySelectorAll('[data-fo]').forEach(b => b.onclick = () => { fPick = b.dataset.fo; sfx.tap(); redraw(); const c = $('fCard'); if (c && c.scrollIntoView) c.scrollIntoView({ block: 'start', behavior: 'smooth' }); });
+    if ($('fClose')) $('fClose').onclick = () => { fPick = null; sfx.tap(); keepY(redraw); };
+    if ($('fCase')) $('fCase').onclick = () => { const id = fPick; fPick = null; openGen(fossilNum(id), 5); };
+  }
+
+  // ---------- closing a fossil case ----------
+  function fossilClosed(G, K, el) {
+    const f = K.obj, n = gotFossils().length;
+    el.innerHTML = `<div class="feature">${img('scout', 'happy', 'Nefertiti')}<div style="min-width:0;display:flex;flex-direction:column;gap:10px">
+      <span class="cat">Fossil case #${gCode(G)} closed${G.gain ? ` · +${G.gain} ★` : ''}</span><h2 style="font-size:28px">The mystery fossil: ${esc(f.name)}</h2>
+      <figure class="fphoto"><img src="${f.photo}" alt="Photo: ${esc(f.alt)}"><figcaption>${esc(f.credit)}</figcaption></figure>
+      <p><b>${esc(cap(f.when))}</b> · Found: ${esc(f.place)}</p><p>${esc(f.fact)}</p>
+      ${G.sharpNow ? '<p class="sealline"><span class="sealtag">Sharp Eye</span> Solved with no hints.</p>' : '<p class="muted">Solve a case with no hints to earn the Sharp Eye seal.</p>'}
+      ${G.newObj ? `<p>It is now on your fossil shelf. That makes ${n} of ${FOSSILS.length}.</p>` : ''}${G.stretch && G.stretchDone && G.gain ? '<p>The stretch lock earned an extra star.</p>' : ''}
+      <p class="muted">Same code, same case: challenge someone to Case #${gCode(G)}.</p>
+      <div class="row"><button class="btn" id="fAnother">A new fossil case</button><button class="btn alt" id="fHallB">Fossil Hall</button><button class="btn alt" id="fWingB">Visit my wing</button></div></div></div>`;
+    document.getElementById('fAnother').onclick = () => openGen(fossilNum(), gSize(G));
+    document.getElementById('fHallB').onclick = () => { gcur = null; fPick = null; go('fossils'); };
+    document.getElementById('fWingB').onclick = () => { gcur = null; fPick = null; go('wing'); };
+  }
+
+  // ---------- lock: rock layers ----------
+  function lockStrata(G, K, L, el) {
+    if (!gst.order) { gst.order = []; gst.btns = shuffle(L.answer.slice()); }
+    const O = gst.order, H = 64, W = 600, top = 30, n = L.cliffs.length, gap = 16, cw = (W - gap * (n - 1)) / n, deep = Math.max(...L.cliffs.map(c => c.length)), h = top + deep * H + 6;
+    const ROCK = ['#D8C39A', '#C2A878', '#A9906A', '#94805F', '#7E6B50', '#6C5A43'], MELT = CaseEngine.MELT, nm = id => id === MELT ? MELT : fossilById(id).short;
+    let s = `<svg viewBox="0 0 ${W} ${h}" class="lsec" role="img" aria-label="${n === 1 ? 'A cliff' : n + ' cliffs'} with fossils in rock layers">`;
+    L.cliffs.forEach((c, k) => { const x0 = k * (cw + gap), rows = c.slice().reverse();
+      s += `<text x="${x0 + 4}" y="21" font-size="16" font-weight="700" fill="#3A477F">${n === 1 ? 'The cliff today' : 'Cliff ' + 'ABC'[k]}</text>`;
+      rows.forEach((id, i) => { const y = top + i * H, f = fossilById(id);
+        s += `<rect x="${x0}" y="${y}" width="${cw}" height="${H}" fill="${ROCK[(i + k) % ROCK.length]}" stroke="#5A4A34" stroke-width="1.5"/><image href="${f.thumb}" x="${x0 + 7}" y="${y + 7}" width="50" height="50" preserveAspectRatio="xMidYMid slice"/>
+          <text x="${x0 + 65}" y="${y + 38}" font-size="${n === 3 ? 15 : 18}" font-weight="700" fill="#221C12">${esc(f.short)}</text>`; });
+      if (L.melt) { const y1 = top + (rows.length - L.melt) * H, y2 = top + rows.length * H;
+        s += `<path d="M420 ${y2} L432 ${y1 + 14} Q446 ${y1} 460 ${y1 + 14} L476 ${y2} Z" fill="#8E3B22" stroke="#FFF6DC" stroke-width="2"/><rect x="386" y="${y1 + 24}" width="124" height="28" rx="5" fill="#FFF6DC"/><text x="448" y="${y1 + 43}" text-anchor="middle" font-size="16" font-weight="700" fill="#221C12">${MELT}</text>`; } });
+    s += '</svg>';
+    const face2 = id => id === MELT ? '' : fimg(fossilById(id));
+    el.innerHTML = genHead(G, L, 'amina', `Put ${L.melt ? 'everything' : 'the fossils'} in order from oldest to newest. Tap the oldest one first.${L.melt ? ' Watch out: melted rock squeezed up through some of the layers, then hardened.' : n > 1 ? ' No cliff has them all. The same fossil in two cliffs means those layers are the same age.' : ''}`)
+      + `<div class="scroll" style="margin-top:10px">${s}</div>
+      <ol class="lorder">${O.map(id => `<li>${face2(id)}${esc(nm(id))}</li>`).join('')}</ol>
+      <div class="chips">${gst.btns.map(id => `<button class="chip" data-f="${esc(id)}" ${O.includes(id) ? 'disabled' : ''}>${face2(id)}${esc(nm(id))}</button>`).join('')}</div>
+      <div class="row" style="margin-top:10px"><button class="btn" id="gCheck" ${O.length === L.answer.length ? '' : 'disabled'}>Check my order</button><button class="btn alt" id="gClear" ${O.length ? '' : 'disabled'}>Start over</button></div>
+      <p class="note muted" data-note aria-live="polite"></p></div></div>`;
+    bindHint(el, ['Rock layers pile up over time, so the lowest layer was there first.',
+      L.melt ? 'Rock that cuts through a layer has to be younger than that layer. The layers above it were laid down later.' : n > 1 ? 'Example: if a fern is under a shark tooth in one cliff, and the shark tooth is under a mammoth in another, then the fern is oldest and the mammoth is youngest.' : 'Example: in a pile of newspapers, the one at the bottom was put there first.',
+      `The oldest is ${nm(L.answer[0])}, and next comes ${nm(L.answer[1])}.`], gHint(G));
+    el.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { if (!O.includes(b.dataset.f)) O.push(b.dataset.f); sfx.tap(); keepY(() => lockStrata(G, K, L, el)); });
+    document.getElementById('gClear').onclick = () => { gst.order = []; sfx.tap(); keepY(() => lockStrata(G, K, L, el)); };
+    document.getElementById('gCheck').onclick = e => {
+      const k = O.findIndex((f, i) => f !== L.answer[i]);
+      if (k < 0) return genAdvance(G, el, 'Oldest to newest, exactly right!');
+      const bad = L.pairs.find(([a, b]) => O.indexOf(b) < O.indexOf(a));
+      gMiss(e.target, el, bad && !bad.includes(MELT) ? `Not yet. Look at the cliff where ${nm(bad[0])} and ${nm(bad[1])} are both found. Which one is lower? Tap Start over to try again.` : 'Not yet. Think about when the melted rock squeezed in. Tap Start over to try again.');
+    };
+  }
+
+  // ---------- lock: deep time ----------
+  function lockDeep(G, K, L, el) {
+    const you = { name: 'You', ma: 0, say: 'today' }, marks = L.marks.map(id => id === 'you' ? you : roadMark(fossilById(id)));
+    const show = L.ask === 'oldest' ? '' : L.ask === 'steps' ? `<div class="scroll">${deepRoad(marks.concat([you]), 'A road through deep time', 640)}</div>` : `<div class="scroll">${deepRoad(marks, 'A road through deep time', 640)}</div>`;
+    const tips = { oldest: ['“Million years ago” counts back from today.', 'The bigger the number of years ago, the older the fossil. 300 million years ago is older than 200 million years ago.'],
+      gap: ['Find both fossils on the road. How far is it from one to the other?', 'Take the smaller number away from the bigger one. Example: 200 million and 150 million are 50 million apart.'],
+      period: ['Find the dot on the road, and look at the color it sits on.', 'The age has to fit between the two numbers. Example: 100 fits in “143 to 66”.'],
+      steps: ['One step is 10 million years, so 10 steps is 100 million years.', 'How many tens are in the number? Example: 250 is 25 tens, so it is 25 steps.'],
+      closest: ['Work out how far each one is from the first fossil.', 'Take the smaller number away from the bigger one for each choice. The smallest answer is the closest.'] }[L.ask];
+    choiceLock(G, K, L, el, 'aile', esc(L.q), show, tips, { oldest: 'The oldest one!', gap: 'Right across deep time!', period: 'Right period!', steps: 'That is a long walk!', closest: 'Closest in time!' }[L.ask],
+      L.ask === 'oldest' ? o => `${fimg(fossilById(o.id), 'fopt')}<b>${esc(o.t)}</b>` : null);
+    if (L.ask === 'oldest') { const row = el.querySelector('.older'); if (row) { row.classList.remove('row', 'older'); row.classList.add('fopts'); } }
+  }
+
+  // ---------- lock: fossil match ----------
+  function lockBones(G, K, L, el) {
+    const facts = f => `<ul><li>${esc(cap(f.when))}</li><li>${esc(f.lived)}</li><li>${esc(f.food)}</li><li>${f.bones ? 'Had bones' : 'No bones'}</li><li>Found: ${esc(f.found)}</li></ul>`;
+    const intro = L.ask === 'name' ? 'Look closely at this photo. Which fossil is it?' : L.ask === 'note' ? 'A field note fell off its tray. Which photo does it describe?' : 'Which fossil fits every clue? Read the lines under each photo.';
+    const show = L.ask === 'name' ? `<figure class="fphoto"><img src="${fossilById(L.show).photo}" alt="A fossil photo"></figure>` : L.ask === 'note' ? `<p class="lvl">“${esc(L.note)}”</p>` : `<ol class="clues">${L.clues.map(c => `<li>${esc(c.t)}</li>`).join('')}</ol>`;
+    const tips = L.ask === 'name' ? [`Look for this: ${L.look}`, 'Think about what each name could look like. Cross out the ones that do not fit.'] : L.ask === 'note' ? ['Read the note again, one part at a time.', 'Check each photo for the shape in the note.']
+      : ['Take one clue at a time. Cross out every fossil that does not fit it.', `Start with this clue: “${L.clues[0].t}” It fits ${L.clues[0].fits.length} of the ${L.opts.length}.`];
+    choiceLock(G, K, L, el, 'hao', intro, show, tips, L.ask === 'name' ? 'You know your fossils!' : 'That is the one!',
+      L.ask === 'name' ? null : o => { const f = fossilById(o.id); return `${fimg(f, 'fopt')}<b>${esc(f.name)}</b>${L.ask === 'clues' ? facts(f) : ''}`; });
+    if (L.ask !== 'name') { const row = el.querySelector('.older'); if (row) { row.classList.remove('row', 'older'); row.classList.add('fopts'); } }
+  }
+  // ====================== end FOSSIL HALL ======================
+
   // ---------- curator's notebook ----------
   function notebook() {
     const head = `<tr><th></th>${ORDER.map(c => `<th><span class="tag" style="--c:${civColor(c)}"><i></i>${esc(civName(c))}</span></th>`).join('')}</tr>`;
@@ -2045,7 +2436,7 @@ const DATA = {"content":{"version":2,"built":"2026-11-01","setting":"The Museum 
     const L = ladder(), done = Object.values(S.gdone || {}), sharp = done.filter(d => d.sharp).length;
     const when = k => { const s = (S.seen || {})[k]; return s ? new Date(s).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) : 'not yet'; };
     return `<div class="scroll"><table class="log"><tr><th>Lock</th><th>Level</th><th>What that level means</th><th>Last played</th></tr>
-      ${CaseEngine.TYPES.map(k => `<tr><td>${esc(GEN_NAME[k])}</td><td>${L[k].rung} of 5</td><td>${esc(RUNG_TEXT[k][L[k].rung])}</td><td>${esc(when(k))}</td></tr>`).join('')}</table></div>
+      ${CaseEngine.ALLTYPES.filter(k => FOSSILS.length || !CaseEngine.FTYPES.includes(k)).map(k => `<tr><td>${esc(GEN_NAME[k])}</td><td>${L[k].rung} of 5</td><td>${esc(RUNG_TEXT[k][L[k].rung])}</td><td>${esc(when(k))}</td></tr>`).join('')}</table></div>
       <p class="muted">Daily cases solved: ${done.length}${done.length ? `, ${sharp} with no hints` : ''}.</p>`;
   }
   function grownups() {
@@ -2056,7 +2447,12 @@ const DATA = {"content":{"version":2,"built":"2026-11-01","setting":"The Museum 
         <p>Levels: <b>Sieve</b> is the gentlest, <b>Trowel</b> adds counting and ordering, <b>Brush</b> adds measuring, dating and explaining. Every activity and question has a version for each level.</p>
         <p><b>Daily cases</b> (on the case board): a case code builds a three-lock case from one of the real objects. Each kind of lock has a ladder of 5 levels. Two clean solves in a row (no hints, at most one wrong check) move it up a level, and two hard ones (a second hint, or three wrong checks) move it down. Easy plays every lock a level lower, Tough a level higher, and Usual adds one stretch lock that earns an extra star. Solved Night Cases offer a rematch with new puzzles.</p>
         ${ladderTable()}
-        <p>Progress (stamps, stars, finds, missions, notes and the level) is saved on this iPad only. No timers, no lives, no sign-in.</p>
+        ${FOSSILS.length ? `<p><b>Fossil Hall</b> (a room on the floor plan): ${FOSSILS.length} fossils, shown only in real photographs, a deep-time road in millions of years, and fossil cases. A fossil case code starts with F. Its locks are rock layers (lower is older, and a shared fossil links two cliffs), deep time (math with millions of years) and fossil match (work out which fossil fits every clue). Solved fossils join their own shelf in My Wing.</p>
+        <details><summary style="min-height:44px;display:flex;align-items:center;font-weight:700;cursor:pointer">Fossil photo credits (${FOSSILS.length})</summary>
+          <ul style="font-size:15px;overflow-wrap:anywhere;-webkit-user-select:text;user-select:text">${FOSSILS.map(f => `<li><b>${esc(f.name)}:</b> ${esc(f.credit)}</li>`).join('')}</ul>${FOSSIL_NOTE ? `<p class="muted">${esc(FOSSIL_NOTE)}</p>` : ''}</details>
+        <details><summary style="min-height:44px;display:flex;align-items:center;font-weight:700;cursor:pointer">Fossil fact sources</summary>
+          <ul style="font-size:14px;overflow-wrap:anywhere;-webkit-user-select:text;user-select:text">${[...new Set(FOSSILS.flatMap(f => f.sources).concat(FOSSIL_SOURCES))].map(u => `<li>${esc(u)}</li>`).join('')}</ul></details>` : ''}
+        <p>Progress (stamps, stars, finds, fossils, missions, notes and the level) is saved on this iPad only. No timers, no lives, no sign-in.</p>
         <p>Every fact was checked against a source before it shipped, and every count, date and conversion is checked by a script. Practice dig sites are real places with real kinds of finds; the grid squares are made up.</p>
         <p>Hard history is named plainly and briefly, never graphic. Living peoples, like the Maya, Polynesian voyagers, Diné, Sámi and Quechua peoples, are described in the present tense. The “Who should keep it?” activity shows both sides and gives no verdict.</p>
         <div class="row"><button class="btn hold" id="resetBtn"><span class="fill"></span><span style="position:relative">Hold for 2 seconds to reset all progress</span></button></div>
@@ -3653,7 +4049,7 @@ const DATA = {"content":{"version":2,"built":"2026-11-01","setting":"The Museum 
 </script>
 <!-- app-version: start -->
 <!-- Kept in step with BATON.md. To change it, change BATON.md and run tools/sync_versions.py. -->
-<script>window.APP_VERSION={"app": "History Lab", "code": "WGT-121", "version": "v7", "date": "2026-12-23"};</script>
+<script>window.APP_VERSION={"app": "History Lab", "code": "WGT-121", "version": "v8", "date": "2026-12-23"};</script>
 <!-- app-version: end -->
 </body>
 </html>

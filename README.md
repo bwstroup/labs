@@ -81,7 +81,7 @@ Open it at https://bwstroup.github.io/labs/culture-lab/
 
 # History Lab
 
-The Museum After Dark: Felix is a junior curator with Nefertiti the museum cat and an eight-person night crew. Eight rooms (Dig Pit, Hall of Writing, Numbers and Stars, Time Road, Hall of Buildings, Map Room, Exhibit Workshop, Living Cultures wing) and ten Night Cases: find, date, read, trace and label a mystery object, then add it to his own wing with a time-road chart and a map.
+The Museum After Dark: Felix is a junior curator with Nefertiti the museum cat and an eight-person night crew. Eight rooms (Dig Pit, Hall of Writing, Numbers and Stars, Time Road, Hall of Buildings, Map Room, Exhibit Workshop, Living Cultures wing) and ten Night Cases: find, date, read, trace and label a mystery object, then add it to his own wing with a time-road chart and a map. Daily cases build a new puzzle case from any case number, the Globetrotter map follows where things came from, and Fossil Hall adds 15 real fossils (credited photos, in history-lab/fossils/) with cases of their own.
 
 Open it at https://bwstroup.github.io/labs/history-lab/
 
