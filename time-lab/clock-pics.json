@@ -38,6 +38,13 @@
     "cap": "A page from a 1315 copy of al-Jazari’s book of machines, first written in 1206. As the candle burned shorter, a weight moved a little at a time, and each hour a ball dropped out to show the time."
    }
   },
+  "incense": {
+   "how": {
+    "f": "incense-how.jpg",
+    "alt": "A long dragon-shaped tray holding a stick of incense, with bells hanging on threads",
+    "cap": "A copy of a dragon-shaped incense alarm. A stick of incense lies along the dragon’s back, with bells hung across it on threads. When the glowing end reaches a thread, the thread burns through and the bells drop: clang!"
+   }
+  },
   "suSong": {
    "ph": {
     "f": "suSong-ph.jpg",
@@ -113,6 +120,12 @@
     "f": "wrist-ph.jpg",
     "alt": "A gold watch with a black and white face, an open cover and wire loops for a strap",
     "cap": "A gold wristwatch from 1916, the kind soldiers and pilots wore in World War I. A strap went through the wire loops. It looks like a pocket watch that moved to the wrist."
+   },
+   "how": {
+    "f": "wrist-how",
+    "video": true,
+    "alt": "An animation of a rocking lever catching the teeth of a wheel",
+    "cap": "The lever escapement, the ticking part of most wind-up watches. A swinging wheel above it (not drawn here) rocks the blue lever back and forth. Each rock lets the toothed wheel move on a little. Tick, tock."
    }
   },
   "quartz": {
@@ -206,6 +219,13 @@
    "changed": "Resized."
   },
   {
+   "where": "Incense clock (how it works)",
+   "file": "IncenseAlarmClock.JPG",
+   "by": "Kowloonese (English Wikipedia)",
+   "lic": "GFDL",
+   "changed": "Resized."
+  },
+  {
    "where": "Su Song’s clock tower (photo)",
    "file": "SuSongClock1.JPG",
    "by": "Kowloonese (English Wikipedia)",
@@ -288,6 +308,13 @@
    "by": "Sergei Gutnikov",
    "lic": "Public domain",
    "changed": "Resized."
+  },
+  {
+   "where": "Wristwatch (how it works)",
+   "file": "Paletteankerhemmung.gif",
+   "by": "Mario Frasca",
+   "lic": "CC BY-SA 3.0",
+   "changed": "Resized; animation turned into a short video."
   },
   {
    "where": "Quartz clock (photo)",
