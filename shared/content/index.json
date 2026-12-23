@@ -90,6 +90,12 @@
    "level": "L1",
    "app": "Code Lab"
   },
+  "code-lab/G0/g0-housekeeping": {
+   "file": "code-lab/content/topics/g0-housekeeping.json",
+   "title": "Housekeeping: branches, repos and access",
+   "level": "L2",
+   "app": "Code Lab"
+  },
   "code-lab/G0/g0-merge-and-conflicts": {
    "file": "code-lab/content/topics/g0-merge-and-conflicts.json",
    "title": "Merge and conflicts",
@@ -201,6 +207,36 @@
   "code-lab/P2/p2-space-race": {
    "file": "code-lab/content/topics/p2-space-race.json",
    "title": "Space Race: build a game",
+   "level": "L2",
+   "app": "Code Lab"
+  },
+  "code-lab/S1/s1-codes-and-keys": {
+   "file": "code-lab/content/topics/s1-codes-and-keys.json",
+   "title": "Secret codes and keys",
+   "level": "L1",
+   "app": "Code Lab"
+  },
+  "code-lab/S1/s1-hashes-and-passwords": {
+   "file": "code-lab/content/topics/s1-hashes-and-passwords.json",
+   "title": "Fingerprints: hashes and passwords",
+   "level": "L2",
+   "app": "Code Lab"
+  },
+  "code-lab/S1/s1-public-key": {
+   "file": "code-lab/content/topics/s1-public-key.json",
+   "title": "Agreeing a secret in public",
+   "level": "L3",
+   "app": "Code Lab"
+  },
+  "code-lab/S1/s1-secrets-in-repos": {
+   "file": "code-lab/content/topics/s1-secrets-in-repos.json",
+   "title": "Keeping secrets out of git",
+   "level": "L2",
+   "app": "Code Lab"
+  },
+  "code-lab/S1/s1-xor-and-pads": {
+   "file": "code-lab/content/topics/s1-xor-and-pads.json",
+   "title": "XOR and the one-time pad",
    "level": "L2",
    "app": "Code Lab"
   },
