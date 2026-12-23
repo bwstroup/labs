@@ -372,6 +372,14 @@
   .gtpin { cursor: pointer; } .gtpin:focus { outline: none; } .gtpin:focus circle:last-child { stroke: #fff; }
   .gtkey { display: inline-flex; align-items: center; gap: 6px; margin-right: 12px; } .gtkey i { width: 12px; height: 12px; border-radius: 50%; background: var(--c); display: inline-block; }
   .gtlist { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 6px; margin-top: 8px; }
+  .numrow { gap: 12px; align-items: stretch; } .numcard { background: #F6EEDB; color: #221C12; border-radius: 10px; padding: 8px 12px; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .numcard .cat { color: #625744; } .egynum { font-size: 40px; letter-spacing: 2px; line-height: 1.2; word-break: break-all; max-width: 320px; } .romnum { font: 800 40px var(--f-display); letter-spacing: 3px; }
+  .patrow { display: flex; flex-wrap: wrap; gap: 6px; } .ochoice.wide { flex: 1 1 100%; min-height: 64px; align-items: flex-start; text-align: left; }
+  .coderow { display: flex; flex-wrap: wrap; gap: 8px; } .codech { min-width: 48px; min-height: 56px; display: grid; place-items: center; background: #F6EEDB; color: #221C12; border-radius: 8px; font: 800 30px var(--f-display); }
+  .codekey { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 10px; font-size: 19px; } .codekey b { font-size: 24px; }
+  .abc { font: 700 20px var(--f-display); letter-spacing: 1px; word-spacing: 2px; margin-top: 10px; overflow-wrap: anywhere; }
+  .spell { display: flex; gap: 6px; margin: 12px 0 8px; } .spell .slot { width: 46px; height: 52px; border-bottom: 3px solid var(--brass); display: grid; place-items: center; font: 800 28px var(--f-display); color: var(--lamp); }
+  .chip.tile { min-width: 52px; justify-content: center; font: 800 22px var(--f-display); }
   .wcase .wl { display: flex; flex-direction: column; font-size: 14px; color: var(--mist-2); } .wcase .wl b { color: var(--lamp); font-size: 16px; font-family: var(--f-display); }
 </style>
 </head>
@@ -388,7 +396,8 @@
 /* History Lab case engine (Stage 2 and 3, Dec 2026). Builds a daily case from a case code.
    A code is a number from 1000 to 9999 and one difficulty rung (1 to 5) per lock type: 4127-335 means
    logic grid rung 3, best route rung 3, layer order rung 5. The same code always builds the same case. Pure code with no page access, so tools/ tests can run it in Node.
-   A case = one real object from the Night Cases, a story setup and three locks: a logic grid, a best route and a layer order.
+   A case = one real object, a story setup and its locks. A quick case has three (a logic grid, a best route and a layer order);
+   since Stage 6 a standard case has 5 and the weekend Grand Case 8, drawn from nine lock types.
    Every lock is checked here to have exactly one answer before a child sees it. */
 (function (root) {
   'use strict';
@@ -403,15 +412,148 @@
   const LEVEL_SALT = { sieve: 11, trowel: 23, brush: 37 };
   // Cases saved before ladders (Stage 2) used one level for all three locks. These are the same sizes as rungs.
   const LEVEL_RUNGS = { sieve: { logic: 1, route: 1, layers: 1 }, trowel: { logic: 3, route: 3, layers: 2 }, brush: { logic: 5, route: 5, layers: 4 } };
-  const TYPES = ['logic', 'route', 'layers'];
+  const TYPES3 = ['logic', 'route', 'layers'];
+  // Stage 6: six more lock types. Cases of 5 locks (the standard) and 8 locks (the weekend Grand Case) draw distinct types,
+  // weighted by Felix's ratings in his December interview (logic grids and maps 5, codes and trading 4, number systems and fakes 3).
+  const TYPES = TYPES3.concat(['cipher', 'trade', 'numbers', 'fake', 'pattern', 'calendar']);
+  const WEIGHT = { logic: 5, route: 5, layers: 4, cipher: 4, trade: 4, numbers: 3, fake: 3, pattern: 4, calendar: 3 };
+  const SIZES = [3, 5, 8];
   const clampRung = n => Math.max(1, Math.min(5, Math.round(n) || 1));
-  const codeOf = (num, R) => `${num}-${TYPES.map(t => R[t]).join('')}`;
+  // Which lock types a case uses, in order. A 3-lock case is the Stage 2 case (logic, route, layers) and its order comes from make().
+  function typesOf(num, size) {
+    if (!size || size === 3) return TYPES3.slice();
+    const r = rng(Math.floor(num) * 31337 + size * 7), left = TYPES.slice(), out = [];
+    while (out.length < size) { const tot = left.reduce((n, t) => n + WEIGHT[t], 0); let x = r() * tot, i = 0; while (x >= WEIGHT[left[i]]) { x -= WEIGHT[left[i]]; i++; } out.push(left.splice(i, 1)[0]); }
+    return out;
+  }
+  // A code is the case number, a dash, and one level digit per lock: 3 digits (logic, route, layers) for a quick case,
+  // 5 or 8 digits (in lock order) for a standard or Grand Case.
+  const codeOf = (num, R, size) => `${num}-${typesOf(num, size || 3).map(t => R[t]).join('')}`;
   function parseCode(s) {
-    const m = String(s == null ? '' : s).trim().match(/^#?\s*(\d{4})(?:\s*-\s*([1-5])([1-5])([1-5]))?$/);
+    const m = String(s == null ? '' : s).trim().match(/^#?\s*(\d{4})(?:\s*-\s*([1-5]{3}|[1-5]{5}|[1-5]{8}))?$/);
     if (!m || +m[1] < 1000) return null;
-    return { num: +m[1], rungs: m[2] ? { logic: +m[2], route: +m[3], layers: +m[4] } : null };
+    if (!m[2]) return { num: +m[1], rungs: null, size: null };
+    const size = m[2].length, T = typesOf(+m[1], size);
+    return { num: +m[1], size, rungs: Object.fromEntries(T.map((t, i) => [t, +m[2][i]])) };
   }
   const plain = s => { s = String(s).replace(/^(A|An|The) /, ''); return s.charAt(0).toLowerCase() + s.slice(1); };
+
+  // ---------- Stage 6 lock types (Dec 2026) ----------
+  // Each new lock is a question with one right answer. Choice locks list options with exactly one right one,
+  // and check() below proves that for every case the tools build.
+  const yl = y => y < 0 ? `${-y} BCE` : `${y} CE`;
+  const fillOpts = (r, ans, wrongs, n) => {   // numbers: the answer plus distinct wrong ones, shuffled
+    const out = [ans]; for (const w of wrongs) if (w > 0 && !out.includes(w) && out.length < n) out.push(w);
+    for (let k = 1; out.length < n && k < 60; k++) { const w = ans + (k % 2 ? 1 : -1) * Math.ceil(k / 2) * (ans > 40 ? 10 : 1); if (w > 0 && !out.includes(w)) out.push(w); }
+    const o = shuf(r, out); return { opts: o.map(v => ({ t: v.toLocaleString('en-US'), v })), answer: o.indexOf(ans) };
+  };
+  // Secret code: decode a museum word with a picture key or a letter shift.
+  const CWORDS = { 3: ['MAP', 'JAR', 'POT', 'BOW', 'AXE', 'GEM', 'INK', 'SUN', 'OWL', 'CAT'], 4: ['MASK', 'TOMB', 'GOLD', 'SEAL', 'SHIP', 'KING', 'BONE', 'CLAY', 'DRUM', 'COIN'],
+    5: ['CROWN', 'STONE', 'MUMMY', 'QUEEN', 'BEADS', 'SWORD', 'CHART', 'FLUTE'], 6: ['SCROLL', 'HELMET', 'TEMPLE', 'BRONZE', 'SPHINX', 'CASTLE', 'ARCHER', 'ANCHOR'] };
+  const SYMS = ['▲', '●', '■', '◆', '★', '▼', '◐', '✚', '✱', '◎', '♣', '♠', '☾', '⬟', '⬢', '◇', '△', '○', '□', '✦'];
+  const ABC = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  const shiftL = (c, k) => ABC[(ABC.indexOf(c) + k + 26) % 26];
+  function cipher(r, rung) {
+    const len = [0, 3, 4, 4, 5, 6][rung], word = pick(r, CWORDS[len]), letters = [...new Set(word)];
+    const extra = n => shuf(r, ABC.split('').filter(c => !word.includes(c))).slice(0, n);
+    if (rung <= 2) {
+      const syms = shuf(r, SYMS), keyL = shuf(r, letters.concat(extra(rung === 1 ? 2 : 3)));
+      const key = keyL.map((c, i) => [syms[i], c]), toSym = Object.fromEntries(key.map(([s, c]) => [c, s]));
+      return { type: 'cipher', mode: 'key', word, coded: word.split('').map(c => toSym[c]), key, tiles: shuf(r, word.split('').concat(extra(rung - 1))) };
+    }
+    const k = int(r, 1, 3) + (rung >= 4 ? int(r, 0, 2) : 0), coded = word.split('').map(c => shiftL(c, k));
+    const clue = rung === 4 ? { at: 0, letter: word[0] } : null;
+    return { type: 'cipher', mode: 'shift', word, coded, shift: rung === 3 ? k : null, clue, tiles: shuf(r, word.split('').concat(extra(3))) };
+  }
+  // Market trade: cowrie-shell money, trades and a balance scale.
+  const GOODS = [['jar', 'jars'], ['bead', 'beads'], ['basket', 'baskets'], ['knife', 'knives'], ['cloth', 'cloths'], ['bowl', 'bowls'], ['comb', 'combs']];
+  function trade(r, rung) {
+    const [g1, g2] = shuf(r, GOODS), say = (n, g) => `${n} ${n === 1 ? g[0] : g[1]}`;
+    let q, ans, wrongs, scale = null;
+    if (rung === 1) { const a = int(r, 2, 5), b = int(r, 2, 4); q = `1 ${g1[0]} costs ${a} cowrie shells. How many shells for ${say(b, g1)}?`; ans = a * b; wrongs = [a + b, a * b + a, a * (b - 1)]; }
+    else if (rung === 2) { const a = int(r, 2, 5), c = int(r, 2, 5), b = int(r, 2, 3), d = int(r, 1, 3); q = `1 ${g1[0]} costs ${a} shells. 1 ${g2[0]} costs ${c} shells. How many shells for ${say(b, g1)} and ${say(d, g2)}?`; ans = a * b + c * d; wrongs = [a * b + c, a + c, (a + c) * (b + d)]; }
+    else if (rung === 3) { const a = int(r, 2, 4), c = int(r, 2, 5); q = `1 ${g1[0]} trades for ${say(a, g2)}. 1 ${g2[0]} trades for ${c} shells. How many shells is 1 ${g1[0]} worth?`; ans = a * c; wrongs = [a + c, a * c + c, c]; }
+    else if (rung === 4) { const a = int(r, 2, 6), b = int(r, 2, 3), c = int(r, 1, 4), T = a * b + c; scale = { left: [[b, g1], [1, g2]], right: T };
+      q = `The scale balances. One side holds ${say(b, g1)} and 1 ${g2[0]}. The other side holds ${T} shells. A ${g2[0]} is worth ${c} shells. What is 1 ${g1[0]} worth?`; ans = a; wrongs = [a + 1, Math.round(T / b), T - c]; }
+    else { const a = int(r, 2, 3), c = int(r, 2, 4), b = 2; q = `1 ${g1[0]} trades for ${say(a, g2)}. 1 ${g2[0]} costs ${c} shells. How many shells for ${say(b, g1)} and 1 ${g2[0]}?`; ans = b * a * c + c; wrongs = [a * c + c, b * a * c, b * a + c]; }
+    return Object.assign({ type: 'trade', q, scale }, fillOpts(r, ans, wrongs, 4));
+  }
+  // Old numbers: Egyptian, Roman, Maya and Babylonian numbers.
+  const roman = n => [[1000, 'M'], [900, 'CM'], [500, 'D'], [400, 'CD'], [100, 'C'], [90, 'XC'], [50, 'L'], [40, 'XL'], [10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], [1, 'I']].reduce((s, [v, l]) => { while (n >= v) { s += l; n -= v; } return s; }, '');
+  function numbers(r, rung) {
+    const mk = sys => { let n, show;
+      if (sys === 'egypt') { n = int(r, 11, rung === 5 ? 399 : 99); show = { sys, h: Math.floor(n / 100), t: Math.floor(n / 10) % 10, o: n % 10 }; }
+      else if (sys === 'roman') { n = int(r, 11, rung === 5 ? 399 : 49); show = { sys, s: roman(n) }; }
+      else if (sys === 'maya') { const a = int(r, 1, rung === 5 ? 19 : 9), b = int(r, 0, 19); n = a * 20 + b; show = { sys, places: [a, b] }; }
+      else { const a = int(r, 1, rung === 5 ? 6 : 3), b = int(r, 1, 59); n = a * 60 + b; show = { sys, places: [a, b] }; }
+      return { n, show }; };
+    if (rung < 5) { const sys = ['egypt', 'roman', 'maya', 'babylon'][rung - 1], X = mk(sys);
+      const p = X.show.places, wrongs = sys === 'maya' ? [p[0] * 10 + p[1], p[0] + p[1], (p[0] + 1) * 20 + p[1]] : sys === 'babylon' ? [p[0] * 10 + p[1], p[0] + p[1], p[0] * 100 + p[1]] : sys === 'roman' ? [X.n + 10, X.n - 2, X.n + 4] : [X.n + 10, X.n - 9, X.n + 1];
+      return Object.assign({ type: 'numbers', ask: 'read', show: [X.show] }, fillOpts(r, X.n, wrongs, 4)); }
+    let X; for (let k = 0; k < 40; k++) { X = shuf(r, ['egypt', 'roman', 'maya', 'babylon']).slice(0, 3).map(mk); const ns = X.map(x => x.n); if (new Set(ns).size === 3) break; }
+    const big = X.reduce((m, x, i) => x.n > X[m].n ? i : m, 0);
+    return { type: 'numbers', ask: 'biggest', show: X.map(x => x.show), opts: X.map((x, i) => ({ t: ['First', 'Second', 'Third'][i], v: x.n })), answer: big };
+  }
+  // Spot the fake: three true museum labels and one that can't be true. Each fake has its reason.
+  const TRUE_GENERIC = ['A Roman coin with an emperor’s face on it', 'A Greek vase painted black on orange clay', 'A Viking comb carved from antler',
+    'An Egyptian scarab made of glazed faience', 'A Maya cup painted with writing', 'An Inca khipu made of cotton cords', 'A Mesopotamian clay tablet with wedge-shaped writing', 'A Chinese bronze bell from about 500 BCE'];
+  const FAKES = [null,
+    [['A Viking helmet with a plastic visor', 'Plastic was invented less than 200 years ago.'], ['An Egyptian clay lamp with a light bulb inside', 'Electric light bulbs came in the 1800s CE.'], ['A Maya bowl with a barcode on the bottom', 'Barcodes were first used in the 1970s.'], ['A stone axe with a rubber grip and a price sticker', 'Price stickers and rubber grips are modern.']],
+    [['A Greek vase showing a man riding a bicycle', 'Bicycles were invented in the 1800s CE.'], ['A Roman coin showing a steam train', 'Steam trains came in the 1800s CE.'], ['An Egyptian wall painting of a pharaoh with a wristwatch', 'Wristwatches are only about 150 years old.'], ['A Shang oracle bone that asks about the weather on television', 'Television was invented in the 1900s CE.']],
+    [['A Roman coin stamped “made in 44 BCE”', 'Nobody counted years “BCE” back then. That way of counting came hundreds of years later.'], ['A Greek pot labeled “made 500 years before Christ”', 'People living then could not know about a time hundreds of years ahead.'], ['An Egyptian stone carved “2000 BC”', 'No one counted years “BC” until hundreds of years after this time.']],
+    [['A stone tool found under the floor of a house from 1300 CE, said to be made in 1900 CE', 'Something buried under an old floor must be older than the floor.'], ['A bead found in the bottom layer of a dig, said to be the newest thing there', 'The bottom layer is the oldest, unless a pit cut into it.'], ['A clay pot found under a wall built in 500 BCE, said to be made in 200 CE', 'Something under a wall was there before the wall was built.']],
+    [['A Hopewell carving of a horse from 100 CE', 'Horses died out in the Americas long ago and came back with Spanish ships in the 1500s CE.'], ['A Roman bowl full of corn kernels', 'Corn first grew in Mexico. It reached Europe only after 1492.'], ['A Viking stew with potatoes', 'Potatoes come from the Andes in South America. They reached Europe in the 1500s CE.'], ['A Chinese painting of chili peppers from 1000 CE', 'Chili peppers first grew in Mexico and reached Asia in the 1500s CE.']]];
+  function fake(r, rung, objects) {
+    const [ft, why] = pick(r, FAKES[rung]);
+    const real = shuf(r, objects).slice(0, rung <= 2 ? 3 : 1).map(o => `${o.name}, ${o.when}`).concat(shuf(r, TRUE_GENERIC).slice(0, rung <= 2 ? 0 : 2));
+    const cards = shuf(r, real.concat([ft]));
+    return { type: 'fake', opts: cards.map(t => ({ t })), answer: cards.indexOf(ft), why };
+  }
+  // Pattern lock: what comes next, in tiles like kente cloth and zellige.
+  const SHAPES = ['circle', 'square', 'triangle', 'diamond'], COLORS = ['gold', 'green', 'red', 'black'];
+  const tkey = t => `${t.s}-${t.c}-${t.o || 0}`;
+  function pattern(r, rung) {
+    const sh = shuf(r, SHAPES), co = shuf(r, COLORS); let seq, ans, gap = null;
+    const at = i => rung === 1 ? { s: sh[i % 2], c: co[0] } : rung === 2 ? { s: sh[[0, 0, 1][i % 3]], c: co[i % 3 === 2 ? 1 : 0] }
+      : rung === 3 ? { s: sh[i % 2], c: co[i % 3] } : { s: 'triangle', c: co[i % 2], o: (i % 4) * 90 };
+    if (rung <= 4) { const n = [0, 6, 7, 7, 7][rung]; seq = Array.from({ length: n }, (_, i) => at(i)); ans = at(n); }
+    else { const half = Array.from({ length: 4 }, () => ({ s: pick(r, sh), c: pick(r, co) })), mid = { s: pick(r, sh), c: pick(r, co) };
+      seq = half.concat([mid], half.slice().reverse()); gap = 5 + int(r, 0, 3); ans = seq[gap]; seq = seq.map((t, i) => i === gap ? null : t); }
+    const wrong = []; const all = []; for (const s of SHAPES) for (const c of COLORS) for (const o of (rung === 4 ? [0, 90, 180, 270] : [0])) all.push({ s, c, o: rung === 4 ? o : undefined });
+    const near = shuf(r, all.filter(t => tkey(t) !== tkey(ans))).sort((a, b) => ((a.s === ans.s) + (a.c === ans.c) + ((a.o || 0) === (ans.o || 0))) < ((b.s === ans.s) + (b.c === ans.c) + ((b.o || 0) === (ans.o || 0))) ? 1 : -1);
+    const opts = shuf(r, [ans].concat(near.slice(0, 3)));
+    return { type: 'pattern', seq, gap, opts: opts.map(t => ({ t: tkey(t), tile: t })), answer: opts.findIndex(t => tkey(t) === tkey(ans)) };
+  }
+  // Time Road: date math with BCE and CE. There is no year 0: 1 BCE is followed by 1 CE.
+  const gapYears = (a, b) => { const lo = Math.min(a, b), hi = Math.max(a, b); return hi - lo - (lo < 0 && hi > 0 ? 1 : 0); };
+  function calendar(r, rung, objects) {
+    const withY = objects.filter(o => o.year && o.year !== 0);
+    const two = test => { for (let k = 0; k < 80; k++) { const [a, b] = shuf(r, withY).slice(0, 2); if (a.year !== b.year && test(a.year, b.year)) return a.year < b.year ? [a, b] : [b, a]; } return null; };
+    if (rung === 1) { let T; for (let k = 0; k < 80; k++) { T = shuf(r, withY).slice(0, 3); if (new Set(T.map(o => o.year)).size === 3) break; }
+      const old = T.reduce((m, o, i) => o.year < T[m].year ? i : m, 0);
+      return { type: 'calendar', q: 'Which of these is the oldest?', marks: T.map(o => [o.name, o.year]), opts: T.map(o => ({ t: `${o.name} (${yl(o.year)})` })), answer: old }; }
+    if (rung === 5) { const o = pick(r, withY.filter(x => x.year < 0)), ans = 2025 - o.year;
+      return Object.assign({ type: 'calendar', q: `On the Time Road, how many years old is the ${o.name}, made in ${yl(o.year)}, in the year 2026?`, marks: [[o.name, o.year], ['Today', 2026]] }, fillOpts(r, ans, [ans + 1, 2026 + o.year, ans - 100], 4)); }
+    const P = rung === 2 ? two((a, b) => a > 0 && b > 0) : rung === 3 ? two((a, b) => a < 0 && b < 0) : two((a, b) => (a < 0) !== (b < 0));
+    const [a, b] = P, ans = gapYears(a.year, b.year);
+    const wrongs = rung === 4 ? [ans + 1, Math.abs(b.year + a.year), ans + 100] : [Math.abs(a.year) + Math.abs(b.year), ans + 10, ans - 10];
+    return Object.assign({ type: 'calendar', q: `On the Time Road, how many years are there from ${yl(a.year)} (${a.name}) to ${yl(b.year)} (${b.name})?`, marks: [[a.name, a.year], [b.name, b.year]] }, fillOpts(r, ans, wrongs, 4));
+  }
+  // Proof that a choice lock has one right answer: options are all different and the answer points at one of them.
+  function check(L) {
+    if (['logic', 'route', 'layers'].includes(L.type)) return true;
+    if (L.type === 'cipher') {
+      const cnt = (s, c) => s.split(c).length - 1, tl = L.tiles.join('');
+      if (!L.word.split('').every(c => cnt(tl, c) >= cnt(L.word, c))) return false;
+      if (L.mode === 'key') return L.coded.map(s => (L.key.find(k => k[0] === s) || [])[1]).join('') === L.word && new Set(L.key.map(k => k[0])).size === L.key.length && new Set(L.key.map(k => k[1])).size === L.key.length;
+      const k = (ABC.indexOf(L.coded[0]) - ABC.indexOf(L.word[0]) + 26) % 26;
+      return k > 0 && L.coded.every((c, i) => shiftL(L.word[i], k) === c) && (L.shift == null || L.shift === k);
+    }
+    const keys = L.opts.map(o => o.t);
+    if (new Set(keys).size !== keys.length || !(L.answer >= 0 && L.answer < keys.length)) return false;
+    if (L.type === 'numbers' && L.ask === 'biggest') return new Set(L.opts.map(o => o.v)).size === L.opts.length;
+    return true;
+  }
 
   // The day's case number: the same for everyone on the same date.
   function dayNumber(yyyymmdd) { const r = rng(yyyymmdd * 2654435761); r(); return 1000 + Math.floor(r() * 9000); }
@@ -548,7 +690,7 @@
   }
 
   // spec is a rungs object { logic, route, layers }, or an old level name (sieve, trowel, brush) for saved Stage 2 cases.
-  function make(num, spec, objects, forceId) {
+  function make(num, spec, objects, forceId, size) {
     num = Math.floor(num);
     const legacy = typeof spec === 'string', level = legacy && LEVEL_SALT[spec] ? spec : 'sieve';
     const rungs = legacy ? LEVEL_RUNGS[level] : Object.fromEntries(TYPES.map(t => [t, clampRung((spec || {})[t])]));
@@ -556,18 +698,20 @@
     const drawn = objects[Math.floor(r0() * objects.length)];
     const obj = (forceId && objects.find(o => o.id === forceId)) || drawn;
     const story = pick(r0, STORIES);
-    const types = shuf(r0, TYPES);
+    size = SIZES.includes(size) && !legacy ? size : 3;
+    const types = size === 3 ? shuf(r0, TYPES3) : typesOf(num, size);
+    const B = { logic: r => logic(r, obj, rungs.logic), route: r => route(r, rungs.route), layers: r => layers(r, rungs.layers), cipher: r => cipher(r, rungs.cipher),
+      trade: r => trade(r, rungs.trade), numbers: r => numbers(r, rungs.numbers), fake: r => fake(r, rungs.fake, objects), pattern: r => pattern(r, rungs.pattern), calendar: r => calendar(r, rungs.calendar, objects) };
     const locks = types.map((t, i) => {
-      const r = rng(num * 104729 + i * 1009 + (legacy ? LEVEL_SALT[level] : 101 + rungs[t] * 13));
-      const L = t === 'logic' ? logic(r, obj, rungs[t]) : t === 'route' ? route(r, rungs[t]) : layers(r, rungs[t]);
-      L.rung = rungs[t]; return L;
+      const r = rng(num * 104729 + i * 1009 + (legacy ? LEVEL_SALT[level] : 101 + rungs[t] * 13) + (size === 3 ? 0 : size * 100003));
+      const L = B[t](r); L.rung = rungs[t]; return L;
     });
-    return { num, level: legacy ? level : null, rungs, code: codeOf(num, rungs), obj, story, locks };
+    return { num, level: legacy ? level : null, size, rungs, code: codeOf(num, rungs, size), obj, story, locks };
   }
   // Which object a number picks, without building the locks (used to find a rematch number for one object).
   function objectFor(num, objects) { const r0 = rng(Math.floor(num) * 7919 + 1); return objects[Math.floor(r0() * objects.length)]; }
 
-  const API = { rng, make, dayNumber, logicSolutions, routePaths, clueHolds, STORIES, TYPES, LEVEL_RUNGS, codeOf, parseCode, objectFor, clampRung };
+  const API = { rng, make, dayNumber, logicSolutions, routePaths, clueHolds, STORIES, TYPES, TYPES3, WEIGHT, SIZES, typesOf, check, gapYears, LEVEL_RUNGS, codeOf, parseCode, objectFor, clampRung };
   root.CaseEngine = API;
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
 })(typeof window !== 'undefined' ? window : globalThis);
@@ -1031,7 +1175,7 @@ const DATA = {"content":{"version":2,"built":"2026-11-01","setting":"The Museum 
       <div style="min-width:0;display:flex;flex-direction:column;gap:8px"><span class="cat">Night Cases · ${d}/${CASES.length} solved</span>
       <h2 style="font-size:28px">${n ? 'Tonight’s case: a mystery object!' : 'Every Night Case is solved!'}</h2>
       <p>${n ? esc(n.tease) : 'A new daily case is waiting every day, and you can ask for more any time.'}</p>
-      <div class="row">${n ? '' : `<button class="btn" id="ncDaily">Today’s case #${todayNum()}${gdone(todayNum()) ? ' · solved' : ''}</button>`}<button class="btn${n ? '' : ' alt'}" id="ncGo">${n ? (cprog(n.id).step ? 'Keep solving' : 'Open the case file') : 'See all cases'}</button>
+      <div class="row">${n ? '' : `<button class="btn" id="ncDaily">${todaySize() === 8 ? 'Today’s Grand Case' : 'Today’s case'} #${todayNum()}${gdone(todayNum()) ? ' · solved' : ''}</button>`}<button class="btn${n ? '' : ' alt'}" id="ncGo">${n ? (cprog(n.id).step ? 'Keep solving' : 'Open the case file') : 'See all cases'}</button>
         <button class="btn alt" id="ncWing">My Wing · ${gotObjs().length} object${gotObjs().length === 1 ? '' : 's'}</button><button class="btn alt" id="ncGlobe">Globetrotter map</button></div></div></div></section>`;
   }
   function bindBanner() {
@@ -1354,7 +1498,11 @@ const DATA = {"content":{"version":2,"built":"2026-11-01","setting":"The Museum 
   // ====================== DAILY CASES (Stage 2, Dec 2026) ======================
   // A case number (1000 to 9999) builds a whole case with the case engine: one real object, a story and three locks.
   // The same number on the same level always builds the same case. Today's number is the same for everyone on that date.
-  const GEN_NAME = { logic: 'Logic grid', route: 'Best route', layers: 'Layer order' };
+  const GEN_NAME = { logic: 'Logic grid', route: 'Best route', layers: 'Layer order', cipher: 'Secret code', trade: 'Market trade', numbers: 'Old numbers', fake: 'Spot the fake', pattern: 'Pattern lock', calendar: 'Time Road' };
+  const gSize = G => G.size || 3;
+  // Weekdays bring a standard case of 5 locks; Saturday and Sunday bring the Grand Case of 8.
+  const todaySize = () => [0, 6].includes(new Date().getDay()) ? 8 : 5;
+  const SIZE_NAME = { 3: 'Quick case', 5: 'Case', 8: 'Grand Case' };
   const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
   function todayNum() { const d = new Date(); return CaseEngine.dayNumber(d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate()); }
   const gdone = num => !!S.gdone && Object.keys(S.gdone).some(k => k === String(num) || k.startsWith(num + '-'));
@@ -1364,58 +1512,69 @@ const DATA = {"content":{"version":2,"built":"2026-11-01","setting":"The Museum 
   const RUNG_TEXT = {
     logic: ['', '3 people and 3 finds', '3 people and 3 finds, fewer giveaway clues', '3 people, 3 finds and 3 trenches', '4 people and 4 finds', '4 people, 4 finds and 4 trenches'],
     route: ['', '5 places', '6 places', '6 places, where the fewest roads is not the answer', '7 places', '7 places and a stop at the Well'],
-    layers: ['', '3 layers', '4 layers', '5 layers', '4 layers and a pit', '5 layers and a pit'] };
+    layers: ['', '3 layers', '4 layers', '5 layers', '4 layers and a pit', '5 layers and a pit'],
+    cipher: ['', 'Picture key, 3-letter word', 'Picture key, 4-letter word, extra letters', 'Letter shift, told how far', 'Letter shift, first letter given', 'Letter shift, no clue, 6 letters'],
+    trade: ['', 'One price, times', 'Two prices, add', 'A chain of trades', 'A balance scale', 'A chain of trades, then add'],
+    numbers: ['', 'Egyptian numbers', 'Roman numerals', 'Maya numbers, two floors', 'Babylonian numbers, two groups', 'Biggest of three systems'],
+    fake: ['', 'A modern material', 'Something invented later', 'A date nobody could write then', 'A layer that breaks the rules', 'A food or animal in the wrong place'],
+    pattern: ['', 'Repeats every 2', 'Repeats every 3', 'Shape and color repeat apart', 'Color and turning', 'Mirror pattern with a gap'],
+    calendar: ['', 'Which is oldest', 'Years between two CE dates', 'Years between two BCE dates', 'Across BCE and CE (no year 0)', 'How old today'] };
   function ladder() { S.ladder = S.ladder || {}; CaseEngine.TYPES.forEach(k => { if (!S.ladder[k]) S.ladder[k] = { rung: LADDER_START, ok: 0, bad: 0 }; }); return S.ladder; }
   function doorRungs(G, door) {
     const L = ladder(), R = {};
     CaseEngine.TYPES.forEach(k => { R[k] = CaseEngine.clampRung(L[k].rung + (door === 'sieve' ? -1 : door === 'brush' ? 1 : 0)); });
     G.stretch = null;
-    if (door === 'trowel') { const up = CaseEngine.TYPES.filter(k => R[k] < 5); if (up.length) { G.stretch = up[G.num % up.length]; R[G.stretch]++; } }
+    if (door === 'trowel') { const up = CaseEngine.typesOf(G.num, gSize(G)).filter(k => R[k] < 5); if (up.length) { G.stretch = up[G.num % up.length]; R[G.stretch]++; } }
     return R;
   }
   const gLabel = G => G.lvl === 'code' ? 'Challenge' : DOOR[G.lvl];
-  const gCode = G => G.rungs ? CaseEngine.codeOf(G.num, G.rungs) : String(G.num);
+  const gCode = G => G.rungs ? CaseEngine.codeOf(G.num, G.rungs, gSize(G)) : String(G.num);
   function numFor(id) { for (let i = 0; i < 500; i++) { const n = 1000 + Math.floor(Math.random() * 9000); if (CaseEngine.objectFor(n, ALLOBJ).id === id && !gdone(n)) return n; } return randomNum(); }
+  // Spaced revisits: a new case is the one of 30 random numbers whose locks he has gone longest without playing.
+  function freshNum(size) { const seen = S.seen || {}, now = Date.now(); let best = null, score = -1;
+    for (let i = 0; i < 30; i++) { const n = randomNum(), sc = CaseEngine.typesOf(n, size).reduce((t, k) => t + Math.min(30, (now - (seen[k] || 0)) / 864e5), 0); if (sc > score) { score = sc; best = n; } }
+    return best; }
   function gMiss(b, el, text) { gst.miss = (gst.miss || 0) + 1; miss(b, el, text); }
   const gCount = () => Object.keys(S.gdone || {}).length;
   // A case started before v5 has no G.obj: it keeps the object it was started with (picked from the 10 Night Case objects).
-  const gCase = G => CaseEngine.make(G.num, G.rungs || G.lvl || 'sieve', ALLOBJ, G.obj || CaseEngine.objectFor(G.num, CASES).id);
+  const gCase = G => CaseEngine.make(G.num, G.rungs || G.lvl || 'sieve', ALLOBJ, G.obj || CaseEngine.objectFor(G.num, CASES).id, gSize(G));
   function randomNum() { for (let i = 0; i < 60; i++) { const n = 1000 + Math.floor(Math.random() * 9000); if (!gdone(n) && n !== todayNum()) return n; } return 1000 + Math.floor(Math.random() * 9000); }
-  function openGen(input) {
+  function openGen(input, want) {
     const PC = CaseEngine.parseCode(input); if (!PC) return false;
-    const num = PC.num, R = PC.rungs;
-    const same = S.gen && S.gen.num === num && S.gen.lock < 3 && (!R || (S.gen.rungs && gCode(S.gen) === CaseEngine.codeOf(num, R)));
-    if (!same) { S.gen = { num, lvl: R ? 'code' : null, rungs: R || null, lock: 0, hinted: false, stretch: null, obj: CaseEngine.objectFor(num, ALLOBJ).id }; save(); }
+    const num = PC.num, R = PC.rungs, size = PC.size || want || (num === todayNum() ? todaySize() : 5);
+    const same = S.gen && S.gen.num === num && S.gen.lock < gSize(S.gen) && gSize(S.gen) === size && (!R || (S.gen.rungs && gCode(S.gen) === CaseEngine.codeOf(num, R, size)));
+    if (!same) { S.gen = { num, size, lvl: R ? 'code' : null, rungs: R || null, lock: 0, hinted: false, stretch: null, obj: CaseEngine.objectFor(num, ALLOBJ).id }; save(); }
     gcur = num; gst = null; cur = null; cst = null; sfx.tap();
     go('cases'); window.scrollTo(0, 0); return true;
   }
   function dailyPanel() {
-    const t = todayNum(), G = S.gen, open = G && G.lvl && G.lock > 0 && G.lock < 3 && G.num !== t;
-    return `<section class="plaque daily"><div class="ph"><h3>Daily cases</h3><span class="cat">3 locks each · ${gCount()} solved</span></div>
+    const t = todayNum(), G = S.gen, open = G && G.lvl && G.lock > 0 && G.lock < gSize(G) && G.num !== t, big = todaySize() === 8;
+    return `<section class="plaque daily"><div class="ph"><h3>Daily cases</h3><span class="cat">5 locks on weekdays · Grand Case of 8 on weekends · ${gCount()} solved</span></div>
       <p style="margin-top:6px">Every case has a code. The same code always makes the same case, so you can challenge someone to solve yours.</p>
       <p class="muted">Your levels: ${CaseEngine.TYPES.map(k => `${GEN_NAME[k]} ${ladder()[k].rung} of 5`).join(' · ')}</p>
-      <div class="row" style="margin-top:10px"><button class="btn" id="gToday">Today’s case #${t}${gdone(t) ? ' · solved' : ''}</button>
-        ${open ? `<button class="btn alt" id="gResume">Keep solving #${G.num}</button>` : ''}<button class="btn alt" id="gNew">A new case</button></div>
-      <div class="row gnum" style="margin-top:10px"><label for="gNum">Case code</label><input id="gNum" type="text" inputmode="numeric" maxlength="9" placeholder="like 4127 or 4127-335" autocomplete="off"><button class="btn alt" id="gOpen">Open</button></div>
+      <div class="row" style="margin-top:10px"><button class="btn" id="gToday">${big ? 'Today’s Grand Case' : 'Today’s case'} #${t}${gdone(t) ? ' · solved' : ''}</button>
+        ${open ? `<button class="btn alt" id="gResume">Keep solving #${G.num}</button>` : ''}<button class="btn alt" id="gNew">A new case · 5 locks</button><button class="btn alt" id="gQuick">A quick case · 3 locks</button></div>
+      <div class="row gnum" style="margin-top:10px"><label for="gNum">Case code</label><input id="gNum" type="text" inputmode="numeric" maxlength="13" placeholder="like 4127 or 4127-33524" autocomplete="off"><button class="btn alt" id="gOpen">Open</button></div>
       <p class="note muted" id="gNumNote" aria-live="polite"></p></section>`;
   }
   function bindDaily() {
     const $ = id => document.getElementById(id);
     if ($('gToday')) $('gToday').onclick = () => openGen(todayNum());
-    if ($('gResume')) $('gResume').onclick = () => openGen(S.gen.num);
-    if ($('gNew')) $('gNew').onclick = () => openGen(randomNum());
-    if ($('gOpen')) $('gOpen').onclick = () => { if (!openGen($('gNum').value)) $('gNumNote').textContent = 'A case code is 4 digits, like 4127, or 4 digits, a dash and 3 levels from 1 to 5, like 4127-335.'; };
+    if ($('gResume')) $('gResume').onclick = () => openGen(S.gen.rungs ? gCode(S.gen) : S.gen.num, gSize(S.gen));
+    if ($('gNew')) $('gNew').onclick = () => openGen(freshNum(5), 5);
+    if ($('gQuick')) $('gQuick').onclick = () => openGen(randomNum(), 3);
+    if ($('gOpen')) $('gOpen').onclick = () => { if (!openGen($('gNum').value)) $('gNumNote').textContent = 'A case code is 4 digits, like 4127, or 4 digits, a dash and 3, 5 or 8 levels from 1 to 5, like 4127-33524.'; };
   }
 
   function genView() {
     const G = S.gen;
     if (!G || G.num !== gcur) { gcur = null; return casesView(); }
-    const K = gCase(G), done = G.lock >= 3;
-    const keys = [0, 1, 2].map(i => `<span class="gkey${i < G.lock ? ' on' : ''}" title="Key piece ${i + 1}"></span>`).join('');
+    const K = gCase(G), N = K.locks.length, done = G.lock >= N;
+    const keys = K.locks.map((_, i) => `<span class="gkey${i < G.lock ? ' on' : ''}" title="Key piece ${i + 1}"></span>`).join('');
     const trail = K.locks.map((L, i) => `<li class="${i < G.lock ? 'ok' : i === G.lock && G.lvl ? 'now' : ''}"><span>${i < G.lock ? '✓' : i + 1}</span>${GEN_NAME[L.type]}${G.rungs ? ` · level ${L.rung}` : ''}${G.stretch === L.type ? ' <span class="stretchtag">stretch</span>' : ''}</li>`).join('');
-    app.innerHTML = `<section class="plaque"><div class="ph"><h3>${done ? esc(K.obj.name) : 'Mystery object'}</h3><span class="cat">Daily case #${gCode(G)}${G.lvl ? ' · ' + gLabel(G) : ''}</span></div>
+    app.innerHTML = `<section class="plaque"><div class="ph"><h3>${done ? esc(K.obj.name) : 'Mystery object'}</h3><span class="cat">${SIZE_NAME[N] || 'Case'} #${gCode(G)}${G.lvl ? ' · ' + gLabel(G) : ''}</span></div>
         <div class="feature" style="margin-top:8px">${done ? objSVG(K.obj.obj, 120) : '<span class="qbox">?</span>'}<div style="min-width:0"><p class="lead">${esc(K.story)}</p>
-        <div class="gkeys" role="img" aria-label="${G.lock} of 3 key pieces found">${keys}<span class="muted">${G.lock} of 3 key pieces</span></div><ol class="trail">${trail}</ol></div></div></section>
+        <div class="gkeys" role="img" aria-label="${G.lock} of ${N} key pieces found">${keys}<span class="muted">${G.lock} of ${N} key pieces</span></div><ol class="trail">${trail}</ol></div></div></section>
       <section class="plaque" id="gStep"></section>
       <div class="row"><button class="btn alt" id="gBoard" style="color:var(--mist)">All case files</button></div>`;
     document.getElementById('gBoard').onclick = () => { gcur = null; gst = null; sfx.tap(); casesView(); window.scrollTo(0, 0); };
@@ -1424,7 +1583,7 @@ const DATA = {"content":{"version":2,"built":"2026-11-01","setting":"The Museum 
     if (done) return genClosed(G, K, el);
     if (!gst || gst.lock !== G.lock || gst.num !== G.num) gst = { lock: G.lock, num: G.num };
     const L = K.locks[G.lock];
-    ({ logic: lockLogic, route: lockRoute, layers: lockLayers })[L.type](G, K, L, el);
+    ({ logic: lockLogic, route: lockRoute, layers: lockLayers, cipher: lockCipher })[L.type] ? ({ logic: lockLogic, route: lockRoute, layers: lockLayers, cipher: lockCipher })[L.type](G, K, L, el) : lockChoice(G, K, L, el);
   }
   function genDoor(G, el) {
     const D = [['sieve', 'Easy', 'Every lock one level below yours.'], ['trowel', 'Usual', 'Your levels, plus one stretch lock a level higher. The stretch lock earns an extra star.'],
@@ -1440,7 +1599,7 @@ const DATA = {"content":{"version":2,"built":"2026-11-01","setting":"The Museum 
   }
   function genHead(G, L, host, text) {
     return `<div class="quiz"><div class="host">${img(host, 'rest')}</div><div style="min-width:0">
-      <div class="qtop"><span>Lock ${G.lock + 1} of 3 · ${GEN_NAME[L.type]}${L.rung ? ` · level ${L.rung}` : ''}${G.stretch === L.type ? ' · stretch lock' : ''}</span><span>${gLabel(G)} case</span></div>
+      <div class="qtop"><span>Lock ${G.lock + 1} of ${gSize(G)} · ${GEN_NAME[L.type]}${L.rung ? ` · level ${L.rung}` : ''}${G.stretch === L.type ? ' · stretch lock' : ''}</span><span>${gLabel(G)} case</span></div>
       <p class="qtext">${text}</p><div class="nchelp" data-help></div>`;
   }
   const gHint = G => ({ st: gst, used: () => G.hinted, mark: () => { G.hinted = true; save(); } });
@@ -1456,10 +1615,10 @@ const DATA = {"content":{"version":2,"built":"2026-11-01","setting":"The Museum 
       if (G.stretch === L.type) G.stretchDone = true;
     }
     G.lock++; save(); sfx.right();
-    el.insertAdjacentHTML('beforeend', `<div class="explain good"><b>${esc(msg)}</b>${esc(note)} You found key piece ${G.lock} of 3.<div class="row" style="margin-top:10px"><button class="btn" id="gNext">${G.lock >= 3 ? 'Open the case' : 'Next lock'}</button></div></div>`);
+    el.insertAdjacentHTML('beforeend', `<div class="explain good"><b>${esc(msg)}</b>${esc(note)} You found key piece ${G.lock} of ${gSize(G)}.<div class="row" style="margin-top:10px"><button class="btn" id="gNext">${G.lock >= gSize(G) ? 'Open the case' : 'Next lock'}</button></div></div>`);
     el.querySelectorAll('button:not(#gNext)').forEach(b => { if (!b.closest('.explain')) b.disabled = true; });
     el.querySelectorAll('[data-node]').forEach(g => { g.onclick = null; g.onkeydown = null; });
-    document.getElementById('gNext').onclick = () => { sfx.tap(); if (G.lock >= 3) genSolve(G); gst = null; genView(); document.getElementById('gStep').scrollIntoView({ block: 'start', behavior: 'smooth' }); };
+    document.getElementById('gNext').onclick = () => { sfx.tap(); if (G.lock >= gSize(G)) genSolve(G); gst = null; genView(); document.getElementById('gStep').scrollIntoView({ block: 'start', behavior: 'smooth' }); };
   }
   function genSolve(G) {
     const K = gCase(G), key = gCode(G), old = (S.gdone || {})[key];
@@ -1468,7 +1627,7 @@ const DATA = {"content":{"version":2,"built":"2026-11-01","setting":"The Museum 
     S.wing = S.wing || {};
     G.newObj = !S.wing[K.obj.id];
     if (G.newObj) S.wing[K.obj.id] = { t: Date.now(), level: G.lvl, from: 'daily' };
-    G.gain = old ? 0 : 1 + (G.stretch && G.stretchDone ? 1 : 0); G.sharpNow = !G.hinted;
+    G.gain = old ? 0 : ({ 3: 1, 5: 2, 8: 4 })[gSize(G)] + (G.stretch && G.stretchDone ? 1 : 0); G.sharpNow = !G.hinted;
     S.stars += G.gain; save();
     if (G.gain) setTimeout(() => sfx.star(), 300);
   }
@@ -1480,10 +1639,10 @@ const DATA = {"content":{"version":2,"built":"2026-11-01","setting":"The Museum 
         <p class="muted">${m.toLocaleString()} miles from home · ${yearsAgo(o.year).toLocaleString()} years old</p></div></div>
       ${G.sharpNow ? '<p class="sealline"><span class="sealtag">Sharp Eye</span> Solved with no hints.</p>' : '<p class="muted">Solve a case with no hints to earn the Sharp Eye seal.</p>'}
       ${G.newObj ? `<p>The ${esc(o.name)} is now in your wing.</p>` : ''}
-      ${G.gain > 1 ? '<p>The stretch lock earned an extra star.</p>' : ''}
+      ${G.stretch && G.stretchDone && G.gain ? '<p>The stretch lock earned an extra star.</p>' : ''}${gSize(G) === 8 && G.gain ? '<p>A Grand Case! That is worth 4 stars.</p>' : ''}
       <p class="muted">Same code, same case: challenge someone to Case #${gCode(G)}.</p>
       <div class="row"><button class="btn" id="gAnother">A new case</button>${gdone(t) ? '' : `<button class="btn alt" id="gToday2">Today’s case #${t}</button>`}<button class="btn alt" id="gWing">Visit my wing</button></div></div></div>`;
-    document.getElementById('gAnother').onclick = () => openGen(randomNum());
+    document.getElementById('gAnother').onclick = () => openGen(freshNum(5), 5);
     const td = document.getElementById('gToday2'); if (td) td.onclick = () => openGen(t);
     document.getElementById('gWing').onclick = () => { gcur = null; go('wing'); };
   }
@@ -1588,6 +1747,95 @@ const DATA = {"content":{"version":2,"built":"2026-11-01","setting":"The Museum 
       const k = O.findIndex((f, i) => f !== L.answer[i]);
       if (k >= 0) return gMiss(e.target, el, `Not yet: number ${k + 1} is not right. ${L.pit && (O[k] === L.pit.find || L.answer[k] === L.pit.find) ? 'Think about when the pit was dug.' : 'Look again at which layer is deeper.'} Tap Start over to try again.`);
       genAdvance(G, el, 'Oldest to newest, exactly right!');
+    };
+  }
+
+  // ---------- Stage 6 locks: secret code, market trade, old numbers, spot the fake, pattern, Time Road ----------
+  const TILE_COL = { gold: '#D9A232', green: '#2E7D5B', red: '#B03A3A', black: '#2A2622' };
+  function tileSVG(t, size) {
+    if (!t) return `<svg viewBox="0 0 60 60" width="${size}" height="${size}" aria-label="missing tile"><rect x="3" y="3" width="54" height="54" rx="8" fill="#141A3D" stroke="#C9A24A" stroke-width="3" stroke-dasharray="6 5"/><text x="30" y="40" text-anchor="middle" font-size="26" font-weight="800" fill="#C9A24A">?</text></svg>`;
+    const c = TILE_COL[t.c], sh = t.s === 'circle' ? `<circle cx="30" cy="30" r="17" fill="${c}"/>` : t.s === 'square' ? `<rect x="14" y="14" width="32" height="32" rx="3" fill="${c}"/>`
+      : t.s === 'diamond' ? `<path d="M30 10 L50 30 L30 50 L10 30 Z" fill="${c}"/>` : `<path d="M30 11 L49 47 H11 Z" fill="${c}" transform="rotate(${t.o || 0} 30 30)"/>`;
+    return `<svg viewBox="0 0 60 60" width="${size}" height="${size}" aria-label="${t.c} ${t.s}${t.o ? ', turned ' + t.o + ' degrees' : ''}"><rect x="3" y="3" width="54" height="54" rx="8" fill="#F6EEDB"/>${sh}</svg>`;
+  }
+  const EGY = { h: '𓍢', t: '𓎆', o: '𓏺' };
+  function numShow(x) {
+    if (x.sys === 'egypt') return `<div class="numcard"><span class="cat">Egyptian</span><span class="egynum" lang="egy">${EGY.h.repeat(x.h)}${EGY.t.repeat(x.t)}${EGY.o.repeat(x.o)}</span></div>`;
+    if (x.sys === 'roman') return `<div class="numcard"><span class="cat">Roman</span><span class="romnum">${esc(x.s)}</span></div>`;
+    if (x.sys === 'maya') return `<div class="numcard"><span class="cat">Maya</span>${mayaSVG2(x.places[0] * 20 + x.places[1])}</div>`;
+    return `<div class="numcard"><span class="cat">Babylonian</span>${cuneiSVG(x.places[0] * 60 + x.places[1], 'brush')}</div>`;
+  }
+  const NUM_TIP = { egypt: 'Egyptian numbers add up their signs: a coil of rope is 100, a heel bone (an arch) is 10 and a stroke is 1.',
+    roman: 'Roman numerals: I is 1, V is 5, X is 10, L is 50 and C is 100. A smaller letter before a bigger one is taken away, so IV is 4 and IX is 9.',
+    maya: 'Maya numbers: a dot is 1, a bar is 5 and a shell is 0. The bottom floor counts ones and the floor above counts twenties.',
+    babylon: 'Babylonian numbers: a tall wedge is 1 and a corner wedge is 10. The left group counts sixties and the right group counts ones.' };
+  function timeRoadSVG(marks) {
+    const ys = marks.map(m => m[1]), lo = Math.min(...ys), hi = Math.max(...ys), pad = Math.max(100, (hi - lo) * 0.12), MIN = lo - pad, MAX = hi + pad, X = y => 40 + (y - MIN) / (MAX - MIN) * 520;
+    return `<svg viewBox="0 0 600 ${70 + marks.length * 28}" class="ncroad" role="img" aria-label="A Time Road"><rect x="30" y="30" width="540" height="10" rx="5" fill="#3A477F"/>
+      ${MIN < 0 && MAX > 0 ? `<path d="M${X(0)} 22 V48" stroke="#E2B44A" stroke-width="3"/><text x="${X(0)}" y="16" text-anchor="middle" font-size="13" fill="#E2B44A">1 BCE | 1 CE</text>` : ''}
+      ${marks.map((m, i) => `<circle cx="${X(m[1])}" cy="35" r="7" fill="#E2B44A" stroke="#fff" stroke-width="2"/><path d="M${X(m[1])} 42 V${58 + i * 28}" stroke="#AEB3CF" stroke-width="2"/>
+        <text x="${X(m[1]) + (X(m[1]) > 380 ? -8 : 8)}" y="${62 + i * 28}" text-anchor="${X(m[1]) > 380 ? 'end' : 'start'}" font-size="15" font-weight="700" fill="#221C12" stroke="#F6EEDB" stroke-width="5" paint-order="stroke">${esc(m[0])} · ${m[1] < 0 ? -m[1] + ' BCE' : m[1] + ' CE'}</text>`).join('')}</svg>`;
+  }
+  const PAT_TIP = ['', 'The pattern repeats every 2 tiles.', 'The pattern repeats every 3 tiles.', 'Watch the shape and the color on their own. The shape repeats every 2 tiles and the color every 3.',
+    'Watch the color and which way the triangle points. It turns a quarter turn each time.', 'The row is a mirror. The right half is the left half backwards.'];
+  const FAKE_TIP = ['', 'Look for something made of a modern material.', 'Look for something that was invented much later.', 'Ask yourself: could people back then know how we count years today?',
+    'Remember: lower layers are older, and something under a floor or a wall was there first.', 'Think about where each food or animal first came from, and when it reached that place.'];
+  const CAL_TIP = ['', 'BCE years count down toward year 1. The bigger the BCE number, the older it is.', 'Take the smaller year away from the bigger one.',
+    'With two BCE years, take the smaller number away from the bigger one.', 'There is no year 0. Add the BCE number and the CE number, then take away 1.', 'There is no year 0. Add the BCE number to 2025.'];
+  function choiceLock(G, K, L, el, host, intro, show, tips, rightMsg) {
+    gst.tried = gst.tried || [];
+    const wrong = L.opts.map((o, i) => i).filter(i => i !== L.answer), out = wrong.find(i => !gst.tried.includes(i));
+    el.innerHTML = genHead(G, L, host, intro) + `<div style="margin-top:10px">${show}</div>
+      <div class="row older" style="margin-top:12px">${L.opts.map((o, i) => `<button class="ochoice${L.type === 'fake' ? ' wide' : ''}" data-ch="${i}"${gst.tried.includes(i) ? ' disabled' : ''}>${L.type === 'pattern' ? tileSVG(o.tile, 64) : `<b>${esc(o.t)}</b>`}</button>`).join('')}</div>
+      <p class="note muted" data-note aria-live="polite"></p></div></div>`;
+    bindHint(el, tips.concat(out != null ? [`It is not ${L.type === 'pattern' ? 'the ' + L.opts[out].tile.c + ' ' + L.opts[out].tile.s + (L.opts[out].tile.o ? ' turned ' + L.opts[out].tile.o + ' degrees' : '') : '“' + L.opts[out].t + '”'}.`] : []), gHint(G));
+    el.querySelectorAll('[data-ch]').forEach(b => b.onclick = () => {
+      const i = +b.dataset.ch;
+      if (i === L.answer) return genAdvance(G, el, rightMsg);
+      gst.tried.push(i); b.disabled = true; gMiss(b, el, 'Not that one. Have another look, or ask Nefertiti for a hint.');
+    });
+  }
+  function lockChoice(G, K, L, el) {
+    if (L.type === 'trade') {
+      const sc = L.scale ? `<svg viewBox="0 0 400 150" width="360" role="img" aria-label="A balance scale, level"><path d="M200 30 V130 M120 130 H280" stroke="#9C7A4E" stroke-width="6" stroke-linecap="round"/><path d="M60 40 H340" stroke="#9C7A4E" stroke-width="6" stroke-linecap="round"/>
+        <path d="M60 40 L30 90 H90 Z M340 40 L310 90 H370 Z" fill="none" stroke="#9C7A4E" stroke-width="3"/><text x="60" y="112" text-anchor="middle" font-size="16" font-weight="700" fill="#F6EEDB">${esc(L.scale.left.map(([n, g]) => n + ' ' + (n === 1 ? g[0] : g[1])).join(' + '))}</text>
+        <text x="340" y="112" text-anchor="middle" font-size="16" font-weight="700" fill="#F6EEDB">${L.scale.right} shells</text></svg>` : '';
+      return choiceLock(G, K, L, el, 'itzel', 'At the market, people paid with cowrie shells. Work out the trade.', `<p class="lead">${esc(L.q)}</p>${sc}`,
+        ['Read it one sentence at a time, and write down what each thing is worth.', L.rung >= 3 ? 'Work out what one of the first thing is worth in shells before you add anything.' : 'Times means groups of the same size: 3 jars at 4 shells is 4 + 4 + 4.'], 'Fair trade!');
+    }
+    if (L.type === 'numbers') {
+      const one = L.ask === 'read', sys = L.show.map(x => x.sys);
+      return choiceLock(G, K, L, el, 'itzel', one ? 'People everywhere counted, in different clever ways. What number is this?' : 'Three numbers, written three old ways. Which one is the biggest?',
+        `<div class="row numrow">${L.show.map(numShow).join('')}</div>`, [...new Set(sys)].map(s => NUM_TIP[s]), one ? 'You read it!' : 'Biggest found!');
+    }
+    if (L.type === 'fake') return choiceLock(G, K, L, el, 'hao', 'Three of these museum labels are true. One cannot be true. Which label is the fake?', '', ['Three labels are true, so look for the one that can’t be.', FAKE_TIP[L.rung]], 'Fake spotted! ' + L.why);
+    if (L.type === 'pattern') return choiceLock(G, K, L, el, 'rose', L.gap != null ? 'Weavers and tile makers use patterns. Which tile fills the gap?' : 'Weavers and tile makers use patterns. Which tile comes next?',
+      `<div class="patrow">${L.seq.map(t => tileSVG(t, 54)).join('')}${L.gap == null ? tileSVG(null, 54) : ''}</div>`, ['Say the pattern out loud as you go along the row.', PAT_TIP[L.rung]], 'The pattern is complete!');
+    return choiceLock(G, K, L, el, 'aile', esc(L.q), `<div class="scroll">${timeRoadSVG(L.marks)}</div>`, ['Find both marks on the Time Road above.', CAL_TIP[L.rung]], L.rung >= 4 ? 'Right, and no year 0!' : 'Right on the Time Road!');
+  }
+  function lockCipher(G, K, L, el) {
+    if (!gst.sp) gst.sp = [];
+    const SP = gst.sp, guess = SP.map(i => L.tiles[i]);
+    const coded = `<div class="coderow">${L.coded.map(c => `<span class="codech">${esc(c)}</span>`).join('')}</div>`;
+    const key = L.mode === 'key' ? `<div class="codekey">${L.key.map(([s, c]) => `<span><b>${esc(s)}</b> = ${c}</span>`).join('')}</div>`
+      : `<p class="abc" aria-label="The alphabet">${'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').join(' ')}</p>${L.shift ? `<p>Every letter was moved <b>${L.shift}</b> place${L.shift > 1 ? 's' : ''} forward along the alphabet.</p>` : L.clue ? `<p>Every letter was moved the same number of places. Clue: the first letter is <b>${L.clue.letter}</b>.</p>` : '<p>Every letter was moved the same number of places forward. It is something you might find in a museum.</p>'}`;
+    el.innerHTML = genHead(G, L, 'karim', L.mode === 'key' ? 'A coded note! Use the key to turn each picture into a letter.' : 'A coded note! Undo the letter shift to read it.')
+      + `<div style="margin-top:10px">${coded}${key}</div>
+      <div class="spell" aria-label="Your word">${L.word.split('').map((_, i) => `<span class="slot">${guess[i] || ''}</span>`).join('')}</div>
+      <div class="chips">${L.tiles.map((c, i) => `<button class="chip tile" data-t="${i}" ${SP.includes(i) ? 'disabled' : ''}>${c}</button>`).join('')}</div>
+      <div class="row" style="margin-top:10px"><button class="btn" id="gCheck" ${guess.length === L.word.length ? '' : 'disabled'}>Check my word</button><button class="btn alt" id="gClear" ${SP.length ? '' : 'disabled'}>Start over</button></div>
+      <p class="note muted" data-note aria-live="polite"></p></div></div>`;
+    const k = (('ABCDEFGHIJKLMNOPQRSTUVWXYZ'.indexOf(L.coded[0]) - 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.indexOf(L.word[0])) + 26) % 26;
+    bindHint(el, L.mode === 'key' ? ['Each picture in the key stands for one letter.', 'Find the first picture of the note in the key. Its letter is the first letter of the word.', `The word starts with ${L.word.slice(0, 2)}.`]
+      : [L.shift ? `Go back ${L.shift} place${L.shift > 1 ? 's' : ''} for every letter. Example: ${L.coded[0]} back ${L.shift} is ${L.word[0]}.` : 'Every letter was moved the same number of places. First find out how many.',
+        L.clue ? `Count along the alphabet from ${L.word[0]} to ${L.coded[0]}. That is how far each letter moved.` : `Try moving every letter back 1, then back 2, and so on, until you see a real word.`,
+        `Each letter moved ${k} place${k > 1 ? 's' : ''}, and the word starts with ${L.word.slice(0, 2)}.`], gHint(G));
+    el.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { if (SP.length < L.word.length && !SP.includes(+b.dataset.t)) SP.push(+b.dataset.t); sfx.tap(); keepY(() => lockCipher(G, K, L, el)); });
+    document.getElementById('gClear').onclick = () => { SP.length = 0; sfx.tap(); keepY(() => lockCipher(G, K, L, el)); };
+    document.getElementById('gCheck').onclick = e => {
+      const w = guess.join(''); if (w === L.word) return genAdvance(G, el, `It says ${L.word}!`);
+      const at = L.word.split('').findIndex((c, i) => c !== guess[i]);
+      gMiss(e.target, el, `Not yet: letter ${at + 1} is not right. Tap Start over to try again.`);
     };
   }
 
@@ -3405,7 +3653,7 @@ const DATA = {"content":{"version":2,"built":"2026-11-01","setting":"The Museum 
 </script>
 <!-- app-version: start -->
 <!-- Kept in step with BATON.md. To change it, change BATON.md and run tools/sync_versions.py. -->
-<script>window.APP_VERSION={"app": "History Lab", "code": "WGT-121", "version": "v6", "date": "2026-12-23"};</script>
+<script>window.APP_VERSION={"app": "History Lab", "code": "WGT-121", "version": "v7", "date": "2026-12-23"};</script>
 <!-- app-version: end -->
 </body>
 </html>

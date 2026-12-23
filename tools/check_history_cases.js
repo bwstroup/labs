@@ -3,6 +3,8 @@
    Since Stage 3 it also builds every level from 1 to 5 of each lock type.
    Since Stage 4 it builds from all objects (the 10 Night Case objects and the more objects list), and builds
    every object's case on purpose for 100 numbers, so each object's clue list is checked.
+   Since Stage 6 it builds 5-lock and 8-lock cases with the six new lock types, checks that each has one right answer,
+   and checks that 3-lock codes still read back the same way.
    Run: node tools/check_history_cases.js   (no packages needed). Exit code 1 if anything fails. */
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const html = fs.readFileSync(path.join(__dirname, '..', 'history-lab', 'index.html'), 'utf8');
@@ -18,10 +20,14 @@ const SPECS = ['sieve', 'trowel', 'brush', ...[1, 2, 3, 4, 5].map(r => ({ logic:
 const JOBS = [];
 for (let num = 1000; num < 2000; num++) for (const lv of SPECS) JOBS.push([num, lv, null]);
 for (const o of ALL) for (let num = 3000; num < 3100; num++) JOBS.push([num, SPECS[num % SPECS.length], o.id]);
-for (const [num, lv, force] of JOBS) {
-  const K = E.make(num, lv, ALL, force); n++;
+if (E.SIZES) for (let num = 1000; num < 2000; num++) for (const size of [5, 8]) for (let r = 1; r <= 5; r++) JOBS.push([num, Object.fromEntries(E.TYPES.map(t => [t, r])), null, size]);
+for (const [num, lv, force, size] of JOBS) {
+  const K = E.make(num, lv, ALL, force, size); n++;
+  if (size && (K.locks.length !== size || new Set(K.locks.map(l => l.type)).size !== size)) { fail++; console.log(`#${num} size ${size}: wrong locks`); }
+  if (size) { const P = E.parseCode(K.code); if (!P || P.size !== size || E.codeOf(num, P.rungs, size) !== K.code) { fail++; console.log(`${K.code}: code does not read back`); } }
+  if (E.check) for (const L of K.locks) if (!E.check(L)) { fail++; console.log(`#${num} ${L.type}: not exactly one right answer`); }
   if (force && K.obj.id !== force) { fail++; console.log(`#${num}: asked for ${force}, got ${K.obj.id}`); }
-  if (JSON.stringify(K) !== JSON.stringify(E.make(num, lv, ALL, force))) { fail++; console.log(`#${num} ${JSON.stringify(lv)}: not the same case twice`); }
+  if (JSON.stringify(K) !== JSON.stringify(E.make(num, lv, ALL, force, size))) { fail++; console.log(`#${num} ${JSON.stringify(lv)}: not the same case twice`); }
   for (const L of K.locks) {
     if (L.type === 'logic') { const s = E.logicSolutions(L); if (s.length !== 1) { fail++; console.log(`#${num} ${JSON.stringify(lv)}: logic grid has ${s.length} answers`); } }
     if (L.type === 'route') { const P = E.routePaths(L).sort((a, b) => a.len - b.len); if (!P.length || P[0].len !== L.len || (P[1] && P[1].len === L.len)) { fail++; console.log(`#${num} ${JSON.stringify(lv)}: route has no single best trip`); } }
