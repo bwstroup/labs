@@ -39,10 +39,11 @@
    }
   },
   "incense": {
-   "how": {
-    "f": "incense-how.jpg",
+   "ph": {
+    "f": "incense-ph.jpg",
     "alt": "A long dragon-shaped tray holding a stick of incense, with bells hanging on threads",
-    "cap": "A copy of a dragon-shaped incense alarm. A stick of incense lies along the dragon’s back, with bells hung across it on threads. When the glowing end reaches a thread, the thread burns through and the bells drop: clang!"
+    "cap": "A copy of a dragon-shaped incense alarm. A stick of incense lies along the dragon’s back, with bells hung across it on threads. When the glowing end reaches a thread, the thread burns through and the bells drop: clang!",
+    "tag": "Model"
    }
   },
   "suSong": {
@@ -88,6 +89,11 @@
     "f": "spring-ph.jpg",
     "alt": "A coiled steel spring inside an old alarm clock",
     "cap": "The mainspring inside an old alarm clock. Winding the key curls it up tight. As it slowly uncoils, it pushes the gears around."
+   },
+   "how": {
+    "f": "spring-how.jpg",
+    "alt": "A drawing of a round drum joined by a cord to a cone with a spiral groove",
+    "cap": "The mainspring sits inside the drum on the left. As it unwinds, it pulls a cord off the cone on the right, called a fusee. The cone’s shape evens out the pull, so the clock doesn’t slow down as the spring gets weak."
    }
   },
   "pendulum": {
@@ -168,6 +174,11 @@
    }
   },
   "optical": {
+   "ph": {
+    "f": "optical-ph.jpg",
+    "alt": "A lab table crowded with lenses, wires and metal tubes",
+    "cap": "An optical clock at a U.S. government lab in 2013. It uses atoms of a metal called ytterbium. No hands, no face, and it fills the whole table."
+   },
    "how": {
     "f": "optical-how.jpg",
     "alt": "Purple laser light crossing inside an atomic clock",
@@ -219,7 +230,7 @@
    "changed": "Resized."
   },
   {
-   "where": "Incense clock (how it works)",
+   "where": "Incense clock (photo)",
    "file": "IncenseAlarmClock.JPG",
    "by": "Kowloonese (English Wikipedia)",
    "lic": "GFDL",
@@ -272,6 +283,13 @@
    "file": "Alarm clock mainspring.JPG",
    "by": "Chetvorno",
    "lic": "CC0",
+   "changed": "Resized."
+  },
+  {
+   "where": "Spring-wound clock (how it works)",
+   "file": "Fusee With Cord.png",
+   "by": "Thomas Minchin Goodeve (1897)",
+   "lic": "Public domain",
    "changed": "Resized."
   },
   {
@@ -357,6 +375,13 @@
    "by": "El pak",
    "lic": "Public domain",
    "changed": "Resized and sped up; animation turned into a short video."
+  },
+  {
+   "where": "Optical clock (photo)",
+   "file": "Ytterbium Lattice Atomic Clock (10444764266).jpg",
+   "by": "National Institute of Standards and Technology (Burrus/NIST)",
+   "lic": "Public domain",
+   "changed": "Resized."
   },
   {
    "where": "Optical clock (how it works)",
