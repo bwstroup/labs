@@ -297,6 +297,18 @@
   .trail li.now { background: var(--brass); color: var(--night); } .trail li.now span { border-color: var(--night); }
   .nchelp { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
   .nchelp .btn img { width: 34px; height: 40px; margin: -4px 0; }
+.nchelp .hinttier { margin: 0; font-size: 17px; }
+.hpick { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 8px; margin-top: 12px; }
+.hcard { display: flex; flex-direction: column; align-items: center; gap: 2px; min-height: 104px; text-align: center; font-weight: 400; }
+.hcard b.f-script { font-size: 40px; line-height: 1.1; font-weight: 400; }
+.hcard .snd { font-weight: 700; font-size: 18px; }
+.cart .big span.later { opacity: .35; }
+.doors { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin-top: 10px; }
+.door { display: flex; flex-direction: column; gap: 4px; min-height: 88px; }
+.door b { font-size: 20px; }
+.door span { font-weight: 400; font-size: 16px; }
+.sealtag { display: inline-block; margin-top: 4px; padding: 1px 8px; border: 1.5px solid #9C7A3B; background: #FFF1C9; color: #5E4514; font-size: 14px; font-weight: 700; }
+.sealline { margin: 0; }
   .ncgrid { display: grid; gap: 6px; margin-top: 12px; max-width: 560px; }
   .nccell { aspect-ratio: 1; border: 0; border-radius: 10px; background: linear-gradient(160deg, var(--b), var(--a)); box-shadow: inset 0 -4px 0 rgba(0,0,0,.25);
     display: grid; place-items: center; padding: 4px; min-width: 0; color: #FFF6E0; font-weight: 700; }
@@ -542,7 +554,7 @@ const DATA = {"content":{"version":2,"built":"2026-11-01","setting":"The Museum 
       trace: 'An old city on the flat plain between two great rivers, the Tigris and the Euphrates.',
       label: { name: ['School practice tablet', 'Royal crown', 'Star map'], place: ['Ur, Iraq', 'Athens, Greece', 'Cusco, Peru'],
                fact: ['A student practiced writing cuneiform on it.', 'It was a plate for bread.', 'It was a game board.'] },
-      hint: { read: 'A tall thin wedge is 1. A sideways corner wedge is 10. Count the tens, then the ones.', trace: 'Look between two rivers in the Middle East.' } },
+      hints: { read: { look: 'Look for two kinds of wedge: tall thin ones and sideways corner ones.', show: 'A tall thin wedge is 1. A sideways corner wedge is 10. Example: 3 corner wedges and 2 thin wedges make 32. In base 60, the left group counts sixties.' }, trace: { look: 'Kai’s clue names two rivers. Which part of the world are they in?', show: 'The Tigris and the Euphrates run through the Middle East, between the Mediterranean Sea and India.' } } },
     { id: 'rosetta', civ: 'egypt', obj: 'stone', name: 'The Rosetta Stone', place: 'Rashid (Rosetta), Egypt', lat: 31.40, lon: 30.42, year: -196, when: '196 BCE',
       tease: 'A photo of a broken dark stone with three kinds of writing was left on Dr. Hao’s desk.',
       find: { theme: 'wall', title: 'Search the old fort wall', clues: ['Plain sandstone block', 'A soldier’s button', 'Old mortar'],
@@ -552,7 +564,7 @@ const DATA = {"content":{"version":2,"built":"2026-11-01","setting":"The Museum 
       trace: 'Near the place where the Nile River flows into the Mediterranean Sea.',
       label: { name: ['The Rosetta Stone', 'The Great Pyramid', 'A Maya stela'], place: ['Rashid (Rosetta), Egypt', 'Babylon, Iraq', 'Rome, Italy'],
                fact: ['It says the same thing in three scripts.', 'It is a giant calendar.', 'It was a doorstep for a temple.'] },
-      hint: { read: 'Use the key: each picture stands for a sound. The first sign is a stool.', trace: 'Find the Nile in Africa and follow it north to the sea.' } },
+      hints: { read: { look: 'Each sign is a small picture. Find the card with the same picture.', show: 'Example: the lion lying down is on a card that says L. So every lion sign sounds like L. Champollion spotted the lion in both Ptolemy’s and Cleopatra’s names.' }, trace: { look: 'Kai’s clue names a river and a sea.', show: 'The Nile is in northeast Africa. It flows north into the Mediterranean Sea.' } } },
     { id: 'oracle', civ: 'shang', obj: 'bone', name: 'Oracle bone', place: 'Anyang, China', lat: 36.10, lon: 114.35, year: -1200, when: 'c. 1200 BCE',
       tease: 'A flat bone with cracks and tiny carved marks arrived in a box with no label.',
       find: { theme: 'soil', title: 'Dig the pit near the palace', clues: ['A bronze arrowhead', 'Turtle shell pieces', 'Pottery shards'] },
@@ -561,7 +573,7 @@ const DATA = {"content":{"version":2,"built":"2026-11-01","setting":"The Museum 
       trace: 'Beside the Huan River, on the Yellow River plain of northern China, where the Shang kings ruled.',
       label: { name: ['Oracle bone', 'Fishhook', 'Clay tablet'], place: ['Anyang, China', 'Cairo, Egypt', 'Lima, Peru'],
                fact: ['It was heated until it cracked, and the cracks were read as answers.', 'It was a flute.', 'It was used to dig gardens.'] },
-      hint: { read: 'The old drawing shows drops falling from a line of sky.', trace: 'Look in East Asia, in northern China.' } },
+      hints: { read: { look: 'The question tells you what the old drawing showed. Which word matches that picture?', show: 'Example: the old sign for person was a person standing, seen from the side. Each old drawing looks like what it means.' }, trace: { look: 'Kai’s clue names two rivers and a country.', show: 'China is in East Asia. The Yellow River crosses its north.' } } },
     { id: 'stela', civ: 'maya', obj: 'stela', name: 'Maya stela', place: 'Copán, Honduras', lat: 14.84, lon: -89.14, year: 731, when: '731 CE',
       tease: 'A plaster copy of a tall carved stone came back from the workshop, but its label is missing.',
       find: { theme: 'jungle', title: 'Clear the plaza plants', clues: ['Tree roots', 'A carved step', 'A cacao pod'] },
@@ -570,7 +582,7 @@ const DATA = {"content":{"version":2,"built":"2026-11-01","setting":"The Museum 
       trace: 'A rainforest valley in Central America, near the border of Honduras and Guatemala.',
       label: { name: ['Maya stela', 'Viking runestone', 'Greek column'], place: ['Copán, Honduras', 'Oslo, Norway', 'Delhi, India'],
                fact: ['It shows a king and the date it was set up.', 'It was a boat anchor.', 'It marks a soccer goal.'] },
-      hint: { read: 'A dot is 1, a bar is 5. In a two-floor number, each dot upstairs is worth 20.', trace: 'Central America is the narrow land between Mexico and South America.' } },
+      hints: { read: { look: 'Count the bars and the dots on each floor.', show: 'A dot is 1 and a bar is 5. Example: 2 bars and 1 dot make 11. In a two-floor number, each dot upstairs is worth 20.' }, trace: { look: 'Kai’s clue names two countries side by side.', show: 'Central America is the narrow land that joins Mexico to South America.' } } },
     { id: 'khipu', civ: 'inca', obj: 'khipu', name: 'Inca khipu', place: 'Cusco, Peru', lat: -13.53, lon: -71.97, year: 1500, when: 'c. 1500 CE',
       tease: 'A tangle of colored cords with knots fell out of a drawer. Is it just string?',
       find: { theme: 'shelf', title: 'Search the storage boxes', clues: ['A wool bag', 'A llama figure', 'A clay cup'] },
@@ -579,7 +591,7 @@ const DATA = {"content":{"version":2,"built":"2026-11-01","setting":"The Museum 
       trace: 'A capital city high in the Andes Mountains of South America.',
       label: { name: ['Inca khipu', 'Fishing net', 'Necklace'], place: ['Cusco, Peru', 'Timbuktu, Mali', 'Ur, Iraq'],
                fact: ['Knots on the cords stored numbers in hundreds, tens and ones.', 'It was a toy for cats.', 'It was a rope for a boat.'] },
-      hint: { read: 'Knots near the top are hundreds, the middle are tens, the bottom are ones. No knots means zero.', trace: 'Find the long mountain chain along the west side of South America.' } },
+      hints: { read: { look: 'Count the knots on the red cord, one row at a time.', show: 'Top row is hundreds, middle row is tens, bottom row is ones. Example: 2 knots on top, none in the middle and 4 at the bottom make 204.' }, trace: { look: 'Kai’s clue names a mountain chain.', show: 'The Andes are the long mountains down the west side of South America.' } } },
     { id: 'gears', civ: 'greece', obj: 'gears', name: 'Antikythera mechanism', place: 'Antikythera, Greece', lat: 35.87, lon: 23.31, year: -100, when: 'c. 100 BCE',
       tease: 'Green, crusty bronze pieces with tiny teeth came in a tray of seawater.',
       find: { theme: 'sea', title: 'Dive the shipwreck', clues: ['A broken wine jar', 'A bronze statue arm', 'Sea sponges'],
@@ -589,7 +601,7 @@ const DATA = {"content":{"version":2,"built":"2026-11-01","setting":"The Museum 
       trace: 'Under the sea near a tiny island between Greece and Crete.',
       label: { name: ['Antikythera mechanism', 'Pocket watch', 'Ship’s wheel'], place: ['Antikythera, Greece', 'Copán, Honduras', 'Anyang, China'],
                fact: ['Its gears showed the Moon’s phases and predicted eclipses.', 'It played music.', 'It counted gold coins.'] },
-      hint: { read: 'Each time the big gear turns once, all its teeth push past. Divide the big gear’s teeth by the small gear’s teeth.', trace: 'Look in the Mediterranean Sea, south of Greece.' } },
+      hints: { read: { look: 'Compare the number of teeth on the two gears.', show: 'Divide the big gear’s teeth by the small gear’s teeth. Example: a 30-tooth gear turning once spins a 10-tooth gear 3 times. If the big gear turns more than once, multiply.' }, trace: { look: 'Kai’s clue names an island and the places beside it.', show: 'Crete is a big island south of Greece, in the Mediterranean Sea.' } } },
     { id: 'manuscript', civ: 'mali', obj: 'book', name: 'Timbuktu manuscript', place: 'Timbuktu, Mali', lat: 16.77, lon: -3.01, year: 1550, when: '1500s CE',
       tease: 'A loose page with neat writing and a star diagram was tucked inside a leather cover.',
       find: { theme: 'shelf', title: 'Open the family book trunks', clues: ['A leather cover', 'Ink pots', 'A wooden writing board'] },
@@ -600,7 +612,7 @@ const DATA = {"content":{"version":2,"built":"2026-11-01","setting":"The Museum 
       trace: 'A city of scholars at the edge of the Sahara Desert, near the Niger River.',
       label: { name: ['Timbuktu manuscript', 'Rosetta Stone', 'Oracle bone'], place: ['Timbuktu, Mali', 'Athens, Greece', 'Cusco, Peru'],
                fact: ['Books like this cover math, astronomy, law and medicine.', 'It is a menu.', 'It is a map of the moon.'] },
-      hint: { read: 'The word starts with A. It is not a picture script.', trace: 'Look in West Africa, just south of the big desert.' } },
+      hints: { read: { look: 'Read the question again: one language, written with another language’s letters.', show: 'Example: writing English words with Greek letters would borrow an alphabet. West Africa has its own name for writing its languages in Arabic letters.' }, trace: { look: 'Kai’s clue names a desert and a river.', show: 'The Sahara is the big desert across North Africa. Look along its southern edge, in the west.' } } },
     { id: 'hook', civ: 'polynesia', obj: 'hook', name: 'Bone fishhook', place: 'Ka Lae, Hawaiʻi', lat: 18.91, lon: -155.68, year: 1300, when: 'c. 1300 CE',
       tease: 'A tiny carved hook, smooth as polished stone, rolled out of a sandy bag.',
       find: { theme: 'sand', title: 'Sift the sand dune', clues: ['Shells', 'A stone sinker', 'Charcoal from a fire'] },
@@ -611,7 +623,7 @@ const DATA = {"content":{"version":2,"built":"2026-11-01","setting":"The Museum 
       trace: 'The southern tip of the biggest island of Hawaiʻi, in the middle of the Pacific Ocean.',
       label: { name: ['Bone fishhook', 'Sewing needle', 'Earring'], place: ['Ka Lae, Hawaiʻi', 'Ur, Iraq', 'Rashid, Egypt'],
                fact: ['Fishers carved hooks like this from bone.', 'It was a coin.', 'It was a key.'] },
-      hint: { read: 'Sirius is the brightest star. Hōkūleʻa rises and sets like other stars.', trace: 'Look far out in the Pacific Ocean, west of Mexico.' } },
+      hints: { read: { look: 'Think about where the star sits in the sky above Hawaiʻi.', show: 'Brightness does not tell a sailor where an island is. Think about how high the star climbs over that island.' }, trace: { look: 'Kai’s clue names an ocean.', show: 'The Pacific is the biggest ocean. Look for islands far from any continent.' } } },
     { id: 'seal', civ: 'indus', obj: 'seal', name: 'Indus seal', place: 'Mohenjo-daro, Pakistan', lat: 27.33, lon: 68.14, year: -2200, when: 'c. 2200 BCE',
       tease: 'A tiny square stone stamp with an animal and five strange signs was found in a coat pocket.',
       find: { theme: 'soil', title: 'Dig the brick street', clues: ['Baked bricks', 'A drain cover', 'Clay beads'] },
@@ -622,7 +634,7 @@ const DATA = {"content":{"version":2,"built":"2026-11-01","setting":"The Museum 
       trace: 'A planned city of baked bricks next to the Indus River.',
       label: { name: ['Indus seal', 'Chess piece', 'Coin'], place: ['Mohenjo-daro, Pakistan', 'Timbuktu, Mali', 'Ka Lae, Hawaiʻi'],
                fact: ['Traders probably pressed seals like this into clay to mark goods.', 'It was a game die.', 'It was a button.'] },
-      hint: { read: 'There is no bilingual stone for the Indus script, like the Rosetta Stone for Egypt.', trace: 'Look in South Asia, along a river that flows into the Arabian Sea.' } },
+      hints: { read: { look: 'The question says experts have tried for 100 years.', show: 'Egyptian was cracked because the Rosetta Stone had the same words in a script people could already read. Has anyone found a stone like that for the Indus script?' }, trace: { look: 'Kai’s clue names a river.', show: 'The Indus River flows south through Pakistan into the Arabian Sea, west of India.' } } },
     { id: 'pipe', civ: 'hopewell', obj: 'pipe', name: 'Hopewell frog pipe', place: 'Mound City, Chillicothe, Ohio', lat: 39.37, lon: -83.00, year: 100, when: 'c. 100 CE',
       tease: 'A smooth stone frog sitting on a little platform was on the returns cart. It is from close to home!',
       find: { theme: 'soil', title: 'Dig beside the mound', clues: ['Mica pieces', 'Copper beads', 'A flint blade'],
@@ -634,7 +646,7 @@ const DATA = {"content":{"version":2,"built":"2026-11-01","setting":"The Museum 
       trace: 'In southern Ohio, beside the Scioto River.',
       label: { name: ['Hopewell frog pipe', 'Rubber duck', 'Inca khipu'], place: ['Mound City, Chillicothe, Ohio', 'Cusco, Peru', 'Rome, Italy'],
                fact: ['Hopewell artists carved animal pipes, like frogs, birds and otters.', 'It was a toy car.', 'It was a doorknob.'] },
-      hint: { read: 'Yellowstone is in the Rocky Mountains, way out west, far from Ohio.', trace: 'It is close to home. Look in Ohio!' } },
+      hints: { read: { look: 'Picture each place on a map: Ohio, Flint Ridge and Yellowstone.', show: 'The thing that came from the farthest place traveled the farthest. Two of the three came from inside Ohio.' }, trace: { look: 'Kai’s clue names a state and a river.', show: 'Start at the You dot on the map and look nearby.' } } },
   ];
   const CASE_CIV = { shang: { name: 'Shang China', color: '#B03A3A' }, inca: { name: 'Inca', color: '#8A5A2B' }, hopewell: { name: 'Hopewell (Ohio)', color: '#4F7A3A' } };
   const ccivName = c => (CASE_CIV[c] || {}).name || civName(c);
@@ -718,16 +730,43 @@ const DATA = {"content":{"version":2,"built":"2026-11-01","setting":"The Museum 
     document.getElementById('ncBoard').onclick = () => { cur = null; cst = null; sfx.tap(); casesView(); window.scrollTo(0, 0); };
     const el = document.getElementById('ncStep');
     if (step >= 5) return closedCase(c, el);
+    if (step === 0 && !p.lvl) return pickDoor(c, el);
     ({ find: stepFind, date: stepDate, read: stepRead, trace: stepTrace, label: stepLabel })[CASE_STEPS[step]](c, el);
+  }
+  function pickDoor(c, el) {
+    const D = [['sieve', 'Easy', 'Fewer squares and signs, smaller numbers.'], ['trowel', 'Usual', 'A fair challenge.'],
+      ['brush', 'Tough', 'The hardest version. The first Tough solve earns an extra star.']];
+    el.innerHTML = `<div class="quiz"><div class="host">${img('hao', 'happy')}</div><div style="min-width:0">
+      <div class="qtop"><span>Before you start</span></div>
+      <p class="qtext">How tough should this case be?</p>
+      <div class="doors">${D.map(([l, name, say]) => `<button class="opt door" data-door="${l}"><b>${name}</b><span>${say}</span></button>`).join('')}</div>
+      <p class="muted">You pick again every time you open or replay a case.</p></div></div>`;
+    el.querySelectorAll('[data-door]').forEach(btn => btn.onclick = () => {
+      S.level = btn.dataset.door; save(); sfx.tap(); drawBar();
+      const p = cprog(c.id); p.lvl = S.level; setProg(c.id, p); cst = null; caseView(c);
+    });
   }
   function stepHead(c, k, host, text) {
     return `<div class="quiz"><div class="host">${img(host || STEP_INFO[k].host, 'rest')}</div><div style="min-width:0">
-      <div class="qtop"><span>Step ${CASE_STEPS.indexOf(k) + 1} of 5 · ${STEP_INFO[k].t}</span><span>${LVN[S.level]}</span></div>
-      <p class="qtext">${text}</p><div class="nchelp"><button class="btn small alt" data-hint>${img('scout', 'think', '')}Ask Nefertiti</button><p class="muted" data-hinttext hidden></p></div>`;
+      <div class="qtop"><span>Step ${CASE_STEPS.indexOf(k) + 1} of 5 · ${STEP_INFO[k].t}</span><span>${DOOR[S.level]} case</span></div>
+      <p class="qtext">${text}</p><div class="nchelp" data-help></div>`;
   }
-  function bindHint(el, text) {
-    const b = el.querySelector('[data-hint]'), t = el.querySelector('[data-hinttext]');
-    if (b) b.onclick = () => { t.hidden = false; t.innerHTML = `<b>Nefertiti:</b> ${esc(text)}`; sfx.tap(); };
+  // Hints come in tiers: look (where to look), show (a worked example on something else), one piece (a single part of the answer).
+  // Any hint used in a case means no Sharp Eye seal for that solve.
+  const DOOR = { sieve: 'Easy', trowel: 'Usual', brush: 'Tough' };
+  const HINT_BTN = ['Ask Nefertiti', 'Show me how', 'Give me one piece'];
+  function bindHint(el, tiers) {
+    const box = el.querySelector('[data-help]'); if (!box) return;
+    tiers = (Array.isArray(tiers) ? tiers : [tiers]).filter(Boolean);
+    const draw = () => {
+      const n = Math.min(cst.ht || 0, tiers.length);
+      box.innerHTML = tiers.slice(0, n).map((h, i) => `<p class="hinttier"><b>Nefertiti, hint ${i + 1} of ${tiers.length}:</b> ${esc(h)}</p>`).join('')
+        + (n < tiers.length ? `<button class="btn small alt" data-hint>${img('scout', 'think', '')}${HINT_BTN[n] || 'Another hint'}</button>` : '')
+        + (n === 0 && !cprog(cst.id).hinted ? '<p class="muted hintnote">Solve the whole case with no hints to earn the Sharp Eye seal.</p>' : '');
+      const b = box.querySelector('[data-hint]');
+      if (b) b.onclick = () => { cst.ht = n + 1; const p = cprog(cst.id); if (!p.hinted) { p.hinted = true; setProg(cst.id, p); } sfx.tap(); draw(); };
+    };
+    draw();
   }
   function advance(c, msg) {
     const p = cprog(c.id); p.step = Math.min(5, (p.step || 0) + 1); setProg(c.id, p);
@@ -758,7 +797,9 @@ const DATA = {"content":{"version":2,"built":"2026-11-01","setting":"The Museum 
     el.innerHTML = stepHead(c, 'find', null, `Where was it found? ${esc(c.find.title)}: tap squares to ${th[2].toLowerCase()} until you find the spot. Nefertiti can tell if you are close!`)
       + `${c.find.note ? `<p class="muted" style="margin-top:6px">${esc(c.find.note)}</p>` : ''}<p class="lvl" aria-live="polite">Scoops: <b>${G.open.length}</b> · Try to find it in ${best} or fewer. ${temp}</p>
       <div class="ncgrid" style="grid-template-columns:repeat(${n},minmax(0,1fr))">${Array.from({ length: n * n }, (_, i) => cell(i)).join('')}</div></div></div>`;
-    bindHint(el, 'Each empty square tells you warm or cold. Very close means the object is right next door, not corner to corner.');
+    bindHint(el, ['Every square you open says warm or cold. Warm means you are getting close.',
+      'Example: if a square says very close, the object is one step up, down, left or right of it. Never on a corner.',
+      `It is in row ${Math.floor(G.at / n) + 1}, counting from the top.`]);
     el.querySelectorAll('[data-cell]').forEach(b => b.onclick = () => {
       const i = +b.dataset.cell; G.open.push(i); sfx.dig();
       if (i === G.at) { G.found = true; sfx.find(); stepFind(c, el); const good = G.open.length <= best;
@@ -792,8 +833,10 @@ const DATA = {"content":{"version":2,"built":"2026-11-01","setting":"The Museum 
     const rng = el.querySelector('.ncrange');
     rng.oninput = () => { let v = +rng.value; if (v === 0) v = 1; cst.y = v; el.querySelector('#ncYear').textContent = yearLabel(v);
       el.querySelector('#ncPin').setAttribute('transform', `translate(${X(v)} 0)`); };
-    bindHint(el, lv === 'sieve' ? `Find ${c.when} on the road. BCE years count down toward 1 CE.` :
-      `${ago.toLocaleString()} years before 2026. If that is more than 2026, the answer is BCE: subtract 2025 from it.`);
+    const lo = Math.floor(c.year / 500) * 500;
+    bindHint(el, [lv === 'sieve' ? `Find ${c.when} on the road. BCE years count down toward 1 CE.` : 'The lab counts back from 2026. If the number of years is bigger than 2026, the answer is BCE.',
+      'Example: 3,000 years ago is 3,000 − 2,025 = 975 BCE. 500 years ago is 2,026 − 500 = 1526 CE.',
+      `It is between ${yearLabel(lo)} and ${yearLabel(lo + 500)}.`]);
     el.querySelector('#ncCheck').onclick = e => {
       const off = Math.abs(cst.y - c.year);
       if (off <= tol) { advance(c, `Yes! It dates to ${c.when}.${off <= tol / 3 ? ' Right on the money!' : ''}`); }
@@ -850,33 +893,41 @@ const DATA = {"content":{"version":2,"built":"2026-11-01","setting":"The Museum 
     else { q = esc(R.q); big = `<div class="big" style="font-family:var(--f-display)">${esc(R.big)}</div>`; ans = R.a; opts = R.opts; if (!cst.order) cst.order = shuffle(opts); opts = cst.order; }
     if (!cst.opts) cst.opts = opts; opts = cst.opts;
     el.innerHTML = stepHead(c, 'read', host, q) + `<div class="qbig">${big}</div>${choiceRow(opts.map(String), 'data-ans')}<p class="note muted" data-note aria-live="polite"></p></div></div>`;
-    bindHint(el, (c.hint || {}).read || 'Look closely and count.');
+    const HR = (c.hints || {}).read || {}, wrong = opts.map(String).find(o => o !== String(ans));
+    bindHint(el, [HR.look || 'Look closely and count.', HR.show, wrong != null ? `It is not “${wrong}”.` : '']);
     el.querySelectorAll('[data-ans]').forEach(b => b.onclick = () => {
       if (b.dataset.ans === String(ans)) { b.classList.add('right'); advance(c, R.type === 'choice' ? 'Exactly right.' : `Cracked it: ${ans}!`); }
       else { b.classList.add('wrong'); b.disabled = true; miss(b, el, 'Not that one. Look again, or ask Nefertiti.'); }
     });
   }
+  // Rosetta Stone (Stage 1 fix): the child matches each sign to a picture card that shows its sound,
+  // instead of looking a sound up in a key. Easy reads 3 signs, Usual 5, Tough all 8.
+  const HIERO_N = { sieve: 3, trowel: 5, brush: 8 }, HIERO_CARDS = { sieve: 6, trowel: 8, brush: 10 };
   function readHiero(c, el) {
     const RO = C.read.rosetta, P = RO.cartouches.ptolemy, SG = RO.signs;
-    const n = S.level === 'sieve' ? 4 : P.signs.length;
-    if (!cst.h) cst.h = { got: [] };
-    const H = cst.h, i = H.got.length;
-    const keySigns = [...new Set(['Q3', 'X1', 'V4', 'E23', 'G17', 'M17', 'S29', 'N29', 'G1', 'D21'])];
-    const sounds = [...new Set(keySigns.map(k => SG[k].sound))];
-    el.innerHTML = stepHead(c, 'read', 'karim', `A king’s name sits in this oval, called a cartouche. Use the key to read it sign by sign. ${i < n ? `What sound is sign ${i + 1}?` : ''}`)
-      + `<div class="cart"><span class="big">${P.signs.map((s, j) => `<span class="${j === i && i < n ? 'cur' : j < i ? 'got' : ''}">${SG[s].char}</span>`).join('')}</span></div>
-      <p class="qtext" style="letter-spacing:.2em">${P.letters.map((l, j) => j < i ? l.toUpperCase() : '_').join(' ')}</p>
-      <details class="more" open><summary>The key</summary><div class="hkey">${keySigns.map(k => `<span><b class="f-script">${SG[k].char}</b> ${esc(SG[k].picture)} = <b>${SG[k].sound}</b></span>`).join('')}</div></details>
-      ${i < n ? `<div class="opts">${sounds.map(s => `<button class="opt" data-snd="${s}">${s.toUpperCase()}</button>`).join('')}</div>` : ''}
+    const n = Math.min(P.signs.length, HIERO_N[S.level] || 3);
+    if (!cst.h) {
+      const need = [...new Set(P.signs.slice(0, n))];
+      const more = shuffle(['Q3', 'X1', 'V4', 'E23', 'G17', 'M17', 'S29', 'N29', 'G1', 'D21'].filter(k => !need.includes(k)));
+      cst.h = { got: [], cards: shuffle(need.concat(more.slice(0, Math.max(0, (HIERO_CARDS[S.level] || 6) - need.length)))) };
+    }
+    const H = cst.h, i = H.got.length, done = i >= n;
+    el.innerHTML = stepHead(c, 'read', 'karim', done ? 'You read the king’s name!' : `A king’s name sits in this oval, called a cartouche. Find the card with the same picture as sign ${i + 1}. The card tells you its sound.`)
+      + `<div class="cart"><span class="big">${P.signs.map((s, j) => `<span class="${j === i && !done ? 'cur' : j < i ? 'got' : j >= n ? 'later' : ''}">${SG[s].char}</span>`).join('')}</span></div>
+      <p class="qtext" style="letter-spacing:.2em">${P.letters.map((l, j) => j < i ? l.toUpperCase() : j < n ? '_' : '·').join(' ')}</p>
+      ${!done && n < P.signs.length ? `<p class="muted">Read the first ${n} signs. Dr. Karim reads the rest.</p>` : ''}
+      ${done ? '' : `<div class="hpick">${H.cards.map(k => `<button class="opt hcard" data-sg="${k}" aria-label="${esc(SG[k].picture)}, sound ${SG[k].sound.toUpperCase()}"><b class="f-script">${SG[k].char}</b><span>${esc(SG[k].picture)}</span><span class="snd">${SG[k].sound.toUpperCase()}</span></button>`).join('')}</div>`}
       <p class="note muted" data-note aria-live="polite"></p></div></div>`;
-    bindHint(el, (c.hint || {}).read);
-    el.querySelectorAll('[data-snd]').forEach(b => b.onclick = () => {
-      if (b.dataset.snd === P.letters[H.got.length]) { H.got.push(b.dataset.snd); sfx.tap();
+    const HR = (c.hints || {}).read || {}, cs = SG[P.signs[Math.min(i, n - 1)]];
+    bindHint(el, [HR.look, HR.show, done ? '' : `Sign ${i + 1} is the ${cs.picture}. Its sound is ${cs.sound.toUpperCase()}.`]);
+    el.querySelectorAll('[data-sg]').forEach(btn => btn.onclick = () => {
+      if (btn.dataset.sg === P.signs[H.got.length]) { H.got.push(P.letters[H.got.length]); sfx.tap();
         if (H.got.length >= n) { H.got = P.letters.slice(); readHiero(c, el); advance(c, 'P-T-O-L-M-I-I-S: Ptolemaios, the Greek way to say Ptolemy! The king’s name in the oval matches the Greek part of the stone. (We used the owl, the usual M sign. The real stone uses a different M sign.)'); }
         else readHiero(c, el); }
-      else miss(b, el, `Find sign ${H.got.length + 1} in the key. What picture is it?`);
+      else { btn.disabled = true; miss(btn, el, `Not that picture. Look at sign ${H.got.length + 1} again, then find the card that looks the same.`); }
     });
   }
+
 
   // ---------- 4. trace it: where did it come from? ----------
   function stepTrace(c, el) {
@@ -890,7 +941,8 @@ const DATA = {"content":{"version":2,"built":"2026-11-01","setting":"The Museum 
     const home = `<circle cx="${hx}" cy="${hy}" r="7" fill="#7FD1FF" stroke="#0E1330" stroke-width="2"/><text x="${hx - 12}" y="${hy + 5}" text-anchor="end" font-size="16" fill="#7FD1FF" font-weight="700">You</text>`;
     el.innerHTML = stepHead(c, 'trace', null, `Where did it come from? Kai’s clue: “${esc(c.trace)}” Tap the right pin.`)
       + `<div class="scroll" style="margin-top:10px">${worldSVG(home + pins, 'World map with mystery pins')}</div><p class="note muted" data-note aria-live="polite"></p></div></div>`;
-    bindHint(el, (c.hint || {}).trace);
+    const HT = (c.hints || {}).trace || {}, wp = cst.pins.findIndex(o => o.id !== c.id && !(cst.bad || []).includes(o.id));
+    bindHint(el, [HT.look || 'Read Kai’s clue again, one word at a time.', HT.show, wp >= 0 ? `It is not pin ${wp + 1}.` : '']);
     const pick = g => { const id = g.dataset.pin;
       if (id === c.id) { const m = miles(HOME.lat, HOME.lon, c.lat, c.lon);
         advance(c, `${c.place}! That is about ${m.toLocaleString()} miles from your house${m > 3000 ? ', a long trip for a museum object' : ''}.`); }
@@ -917,7 +969,9 @@ const DATA = {"content":{"version":2,"built":"2026-11-01","setting":"The Museum 
       + use.map(r => `<h4 style="margin-top:14px;font-size:19px">${r[1]}</h4><div class="chips">${B.order[r[0]].map(o => `<button class="chip" data-row="${r[0]}" data-v="${esc(o)}" aria-pressed="${B.pick[r[0]] === o}">${esc(o)}</button>`).join('')}</div>`).join('')
       + `<div class="label-card"><span class="cat">${esc(ccivName(c.civ))}</span><h3>${esc(B.pick.name || '…')}</h3><p>${esc(B.pick.place || '…')}${use.some(r => r[0] === 'when') ? ' · ' + esc(B.pick.when || '…') : ''}</p><p class="muted">${esc(B.pick.fact || '…')}</p></div>
       <div class="row" style="margin-top:10px"><button class="btn" id="ncHang" ${use.every(r => B.pick[r[0]]) ? '' : 'disabled'}>Hang the label</button></div><p class="note muted" data-note aria-live="polite"></p></div></div>`;
-    bindHint(el, 'Use everything you found: where you traced it, the date you checked, and what you read.');
+    bindHint(el, ['Use what you found: the place you traced, the date you checked and what you read.',
+      'A good label says what it is, where it is from, when it was made, and one fact a visitor will remember.',
+      `The first line is: ${L.name[0]}.`]);
     el.querySelectorAll('[data-row]').forEach(b => b.onclick = () => { B.pick[b.dataset.row] = b.dataset.v; sfx.tap(); keepY(() => stepLabel(c, el)); });
     el.querySelector('#ncHang').onclick = e => {
       if (allOk) advance(c, 'A perfect label. Visitors will understand it right away.');
@@ -929,12 +983,18 @@ const DATA = {"content":{"version":2,"built":"2026-11-01","setting":"The Museum 
   // ---------- case closed ----------
   function solve(c) {
     S.wing = S.wing || {};
-    if (!S.wing[c.id]) { S.wing[c.id] = { t: Date.now(), level: S.level }; S.stars++; save(); setTimeout(() => sfx.star(), 300); }
+    const p = cprog(c.id), w = S.wing[c.id], tough = (p.lvl || S.level) === 'brush', sharp = !p.hinted;
+    const gain = (w ? 0 : 1) + (tough && !(w && w.tough) ? 1 : 0);
+    S.wing[c.id] = Object.assign({ t: Date.now(), level: S.level }, w || {}, { sharp: !!((w && w.sharp) || sharp), tough: !!((w && w.tough) || tough) });
+    S.stars += gain; save();
+    if (gain) setTimeout(() => sfx.star(), 300);
+    p.gain = gain; p.sharpNow = sharp; setProg(c.id, p);
   }
   function closedCase(c, el) {
-    const m = miles(HOME.lat, HOME.lon, c.lat, c.lon), n = nextCase();
+    const m = miles(HOME.lat, HOME.lon, c.lat, c.lon), n = nextCase(), pr = cprog(c.id), wg = (S.wing || {})[c.id] || {};
     el.innerHTML = `<div class="feature">${img('scout', 'happy', 'Nefertiti')}<div style="min-width:0;display:flex;flex-direction:column;gap:10px">
-      <span class="cat">Case closed · +1 ★</span><h2 style="font-size:28px">${esc(c.name)} is in your wing!</h2>
+      <span class="cat">Case closed${pr.gain ? ` · +${pr.gain} ★` : ''}</span><h2 style="font-size:28px">${esc(c.name)} is in your wing!</h2>
+      ${pr.sharpNow ? '<p class="sealline"><span class="sealtag">Sharp Eye</span> Solved with no hints. The seal is on this object in your wing.</p>' : wg.sharp ? '<p class="sealline"><span class="sealtag">Sharp Eye</span> You earned this seal on an earlier solve.</p>' : '<p class="muted">Solve it again with no hints to earn the Sharp Eye seal.</p>'}
       <div class="label-card">${objSVG(c.obj, 90)}<div><span class="cat">${esc(ccivName(c.civ))}</span><h3>${esc(c.name)}</h3><p>${esc(c.place)} · ${esc(c.when)}</p><p class="muted">${esc(c.label.fact[0])}</p>
         <p class="muted">${m.toLocaleString()} miles from home · ${yearsAgo(c.year).toLocaleString()} years old</p></div></div>
       <details class="more"><summary>Tell me more</summary><p>${esc(c.tease)} ${esc(c.find.note || '')} ${esc(c.date)}</p></details>
@@ -962,7 +1022,7 @@ const DATA = {"content":{"version":2,"built":"2026-11-01","setting":"The Museum 
     app.innerHTML = `<section class="plaque"><div class="roomhead">${img('scout', got.length ? 'happy' : 'rest', 'Nefertiti')}<div style="min-width:0"><span class="cat">My Wing · ${got.length}/${CASES.length} objects</span>
         <h2>Felix’s Wing of Mysteries Solved</h2><p style="margin-top:6px">${got.length ? 'Every object you solve gets a lit case, a spot on your Time Road and a route on your map.' : 'Your wing is empty so far. Solve a night case to fill your first display case!'}</p></div></div></section>
       ${got.length ? `<div class="row tabs">${[['date', 'Oldest first'], ['far', 'Farthest away'], ['abc', 'A to Z']].map(([k, t]) => `<button data-ws="${k}" aria-pressed="${wingSort === k}">${t}</button>`).join('')}</div>` : ''}
-      <div class="wing">${list.map(c => `<button class="wcase" data-wc="${c.id}"><div class="glass">${objSVG(c.obj, 96)}</div><div class="wl"><b>${esc(c.name)}</b><span>${esc(c.when)} · ${esc(c.place)}</span></div></button>`).join('')}
+      <div class="wing">${list.map(c => `<button class="wcase" data-wc="${c.id}"><div class="glass">${objSVG(c.obj, 96)}</div><div class="wl"><b>${esc(c.name)}</b><span>${esc(c.when)} · ${esc(c.place)}</span>${S.wing[c.id].sharp ? '<span class="sealtag">Sharp Eye</span>' : ''}</div></button>`).join('')}
         ${CASES.filter(c => !cdone(c.id)).map(() => `<div class="wcase empty"><div class="glass"><span>?</span></div><div class="wl"><span>Empty case</span></div></div>`).join('')}</div>
       ${got.length ? `<section class="plaque"><div class="ph"><h3>My Time Road</h3><span class="cat">Chart</span></div><div class="scroll" style="margin-top:8px">${road}</div></section>
       <section class="plaque"><div class="ph"><h3>Where my objects came from</h3><span class="cat">Map</span></div><div class="scroll" style="margin-top:8px">${map}</div>
@@ -2599,7 +2659,7 @@ const DATA = {"content":{"version":2,"built":"2026-11-01","setting":"The Museum 
 </script>
 <!-- app-version: start -->
 <!-- Kept in step with BATON.md. To change it, change BATON.md and run tools/sync_versions.py. -->
-<script>window.APP_VERSION={"app": "History Lab", "code": "WGT-121", "version": "v1", "date": "2026-11-04"};</script>
+<script>window.APP_VERSION={"app": "History Lab", "code": "WGT-121", "version": "v2", "date": "2026-12-22"};</script>
 <!-- app-version: end -->
 </body>
 </html>
