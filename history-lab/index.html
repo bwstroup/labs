@@ -326,6 +326,7 @@
 .rnode { cursor: pointer; }
 .rnode.can circle { stroke-dasharray: 6 4; }
 .lorder { margin: 10px 0 6px; padding-left: 26px; font-size: 18px; min-height: 8px; }
+.stretchtag { display: inline-block; padding: 0 6px; border: 1.5px solid #B5532A; color: #7A3518; font-size: 14px; font-weight: 700; }
   .ncgrid { display: grid; gap: 6px; margin-top: 12px; max-width: 560px; }
   .nccell { aspect-ratio: 1; border: 0; border-radius: 10px; background: linear-gradient(160deg, var(--b), var(--a)); box-shadow: inset 0 -4px 0 rgba(0,0,0,.25);
     display: grid; place-items: center; padding: 4px; min-width: 0; color: #FFF6E0; font-weight: 700; }
@@ -371,8 +372,9 @@
 <main id="app"></main>
 <div id="layer"></div>
 <script id="case-engine">
-/* History Lab case engine (Stage 2, Dec 2026). Builds a daily case from a case number.
-   The same number always builds the same case. Pure code with no page access, so tools/ tests can run it in Node.
+/* History Lab case engine (Stage 2 and 3, Dec 2026). Builds a daily case from a case code.
+   A code is a number from 1000 to 9999 and one difficulty rung (1 to 5) per lock type: 4127-335 means
+   logic grid rung 3, best route rung 3, layer order rung 5. The same code always builds the same case. Pure code with no page access, so tools/ tests can run it in Node.
    A case = one real object from the Night Cases, a story setup and three locks: a logic grid, a best route and a layer order.
    Every lock is checked here to have exactly one answer before a child sees it. */
 (function (root) {
@@ -386,6 +388,16 @@
   const shuf = (r, a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const perms = a => a.length <= 1 ? [a.slice()] : a.flatMap((x, i) => perms(a.slice(0, i).concat(a.slice(i + 1))).map(p => [x].concat(p)));
   const LEVEL_SALT = { sieve: 11, trowel: 23, brush: 37 };
+  // Cases saved before ladders (Stage 2) used one level for all three locks. These are the same sizes as rungs.
+  const LEVEL_RUNGS = { sieve: { logic: 1, route: 1, layers: 1 }, trowel: { logic: 3, route: 3, layers: 2 }, brush: { logic: 5, route: 5, layers: 4 } };
+  const TYPES = ['logic', 'route', 'layers'];
+  const clampRung = n => Math.max(1, Math.min(5, Math.round(n) || 1));
+  const codeOf = (num, R) => `${num}-${TYPES.map(t => R[t]).join('')}`;
+  function parseCode(s) {
+    const m = String(s == null ? '' : s).trim().match(/^#?\s*(\d{4})(?:\s*-\s*([1-5])([1-5])([1-5]))?$/);
+    if (!m || +m[1] < 1000) return null;
+    return { num: +m[1], rungs: m[2] ? { logic: +m[2], route: +m[3], layers: +m[4] } : null };
+  }
   const plain = s => { s = String(s).replace(/^(A|An|The) /, ''); return s.charAt(0).toLowerCase() + s.slice(1); };
 
   // The day's case number: the same for everyone on the same date.
@@ -425,8 +437,10 @@
     for (const fp of P) for (const tp of T) if ((clues || L.clues).every(c => clueHolds(c, fp, tp))) out.push([fp, tp]);
     return out;
   }
-  function logic(r, obj, level) {
-    const n = level === 'brush' ? 4 : 3, three = level !== 'sieve';
+  // Logic grid rungs: 1 = 3 people and 3 finds; 2 = the same with fewer giveaway clues; 3 = adds 3 trenches;
+  // 4 = 4 people and 4 finds; 5 = 4 people, 4 finds and 4 trenches.
+  function logic(r, obj, rung) {
+    const n = rung >= 4 ? 4 : 3, three = rung === 3 || rung === 5;
     const finds = ['mystery object'].concat(shuf(r, obj.find.clues.map(plain))).slice(0, n);
     const L = { type: 'logic', three, people: shuf(r, CREW).slice(0, n), finds: shuf(r, finds), trenches: TRENCH.slice(0, n) };
     const idx = [...Array(n).keys()], fp = shuf(r, idx), tp = three ? shuf(r, idx) : idx.slice();
@@ -439,7 +453,7 @@
     }
     for (let p = 0; p < n; p++) for (let f = 0; f < n; f++) for (let f2 = f + 1; f2 < n; f2++) if (fp[p] === f || fp[p] === f2) pool.push({ k: 'por', p, f, f2 });
     // Favor "did not" and "or" clues: they make a real grid puzzle. Positive clues are rarer, and rarest on Tough.
-    const keyOf = c => r() + (c.pos ? (level === 'brush' ? 0.9 : level === 'trowel' ? 0.6 : 0.3) : 0);
+    const keyOf = c => r() + (c.pos ? [0, 0.3, 0.5, 0.6, 0.7, 0.9][rung] : 0);
     const order = pool.map(c => [keyOf(c), c]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
     let clues = [];
     for (const c of order) { clues.push(c); if (logicSolutions(L, clues).length === 1) break; }
@@ -463,8 +477,10 @@
     R.edges.forEach(([a, b, w]) => { adj[a].push([b, w]); adj[b].push([a, w]); });
     return allPaths(R.nodes.length, adj, R.start, R.end).filter(p => R.need == null || p.path.includes(R.need));
   }
-  function route(r, level) {
-    const n = { sieve: 5, trowel: 6, brush: 7 }[level];
+  // Best route rungs: 1 = 5 places; 2 = 6 places; 3 = 6 places where the fewest roads is not the answer;
+  // 4 = 7 places; 5 = 7 places and a stop at the Well.
+  function route(r, rung) {
+    const n = [0, 5, 6, 6, 7, 7][rung], minPath = rung <= 2 ? 3 : 4;
     for (let tries = 0; tries < 400; tries++) {
       const nodes = [{ x: 60, y: int(r, 120, 220), name: 'Dig site' }, { x: 540, y: int(r, 120, 220), name: 'Harbor' }];
       const names = shuf(r, STOPS);
@@ -482,16 +498,16 @@
       }
       const edges = [...E.values()].map(([a, b]) => [a, b, int(r, 2, 9)]);
       const R = { type: 'route', nodes, edges, start: 0, end: 1, need: null };
-      if (level === 'brush') { R.need = int(r, 2, n - 1); R.nodes[R.need].name = 'Well'; }
+      if (rung === 5) { R.need = int(r, 2, n - 1); R.nodes[R.need].name = 'Well'; }
       const P = routePaths(R);
       if (!P.length) continue;
       P.sort((a, b) => a.len - b.len);
       const best = P[0];
       if (P[1] && P[1].len === best.len) continue;                  // exactly one best trip
-      if (best.path.length < (level === 'sieve' ? 3 : 4)) continue;    // at least 2 roads (3 on Usual and Tough)
+      if (best.path.length < minPath) continue;                        // at least 2 roads (3 from rung 3)
       if (!P[1] || P[1].len > best.len + 4) continue;                 // a close second, so it is worth adding up
       const fewest = P.slice().sort((a, b) => a.path.length - b.path.length || a.len - b.len)[0];
-      if (level !== 'sieve' && fewest === best) continue;              // the fewest roads is not the answer
+      if (rung >= 3 && fewest === best) continue;                      // the fewest roads is not the answer
       R.best = best.path; R.len = best.len;
       return R;
     }
@@ -500,12 +516,13 @@
 
   // ---------- lock 3: layer order ----------
   const SMALL_FINDS = ['bead', 'coin', 'pot shard', 'bone needle', 'arrowhead', 'oil lamp', 'spindle whorl', 'fishhook', 'copper pin', 'button', 'stone tool', 'clay figure'];
-  function layers(r, level) {
-    const n = { sieve: 3, trowel: 4, brush: 4 }[level];
-    const finds = shuf(r, SMALL_FINDS).slice(0, n + (level === 'brush' ? 1 : 0));
+  // Layer order rungs: 1 = 3 layers; 2 = 4 layers; 3 = 5 layers; 4 = 4 layers and a pit; 5 = 5 layers and a pit.
+  function layers(r, rung) {
+    const n = [0, 3, 4, 5, 4, 5][rung], pit = rung >= 4;
+    const finds = shuf(r, SMALL_FINDS).slice(0, n + (pit ? 1 : 0));
     const Y = { type: 'layers', n, layer: finds.slice(0, n), pit: null };   // layer[0] is the top layer
     let order = finds.slice(0, n).reverse();                                // oldest first: the deepest layer
-    if (level === 'brush') {
+    if (pit) {
       const k = int(r, 1, n - 2);                                           // the pit is cut from the top of layer k+1 (counting from 1 at the top)
       Y.pit = { from: k, to: n - 1, find: finds[n] };
       order = [];
@@ -517,20 +534,26 @@
     return Y;
   }
 
-  function make(num, level, objects) {
-    num = Math.floor(num); level = LEVEL_SALT[level] ? level : 'sieve';
+  // spec is a rungs object { logic, route, layers }, or an old level name (sieve, trowel, brush) for saved Stage 2 cases.
+  function make(num, spec, objects) {
+    num = Math.floor(num);
+    const legacy = typeof spec === 'string', level = legacy && LEVEL_SALT[spec] ? spec : 'sieve';
+    const rungs = legacy ? LEVEL_RUNGS[level] : Object.fromEntries(TYPES.map(t => [t, clampRung((spec || {})[t])]));
     const r0 = rng(num * 7919 + 1);
     const obj = objects[Math.floor(r0() * objects.length)];
     const story = pick(r0, STORIES);
-    const types = shuf(r0, ['logic', 'route', 'layers']);
+    const types = shuf(r0, TYPES);
     const locks = types.map((t, i) => {
-      const r = rng(num * 104729 + i * 1009 + LEVEL_SALT[level]);
-      return t === 'logic' ? logic(r, obj, level) : t === 'route' ? route(r, level) : layers(r, level);
+      const r = rng(num * 104729 + i * 1009 + (legacy ? LEVEL_SALT[level] : 101 + rungs[t] * 13));
+      const L = t === 'logic' ? logic(r, obj, rungs[t]) : t === 'route' ? route(r, rungs[t]) : layers(r, rungs[t]);
+      L.rung = rungs[t]; return L;
     });
-    return { num, level, obj, story, locks };
+    return { num, level: legacy ? level : null, rungs, code: codeOf(num, rungs), obj, story, locks };
   }
+  // Which object a number picks, without building the locks (used to find a rematch number for one object).
+  function objectFor(num, objects) { const r0 = rng(Math.floor(num) * 7919 + 1); return objects[Math.floor(r0() * objects.length)]; }
 
-  const API = { rng, make, dayNumber, logicSolutions, routePaths, clueHolds, STORIES };
+  const API = { rng, make, dayNumber, logicSolutions, routePaths, clueHolds, STORIES, TYPES, LEVEL_RUNGS, codeOf, parseCode, objectFor, clampRung };
   root.CaseEngine = API;
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
 })(typeof window !== 'undefined' ? window : globalThis);
@@ -1189,10 +1212,11 @@ const DATA = {"content":{"version":2,"built":"2026-11-01","setting":"The Museum 
         <p class="muted">${m.toLocaleString()} miles from home · ${yearsAgo(c.year).toLocaleString()} years old</p></div></div>
       <details class="more"><summary>Tell me more</summary><p>${esc(c.tease)} ${esc(c.find.note || '')} ${esc(c.date)}</p></details>
       <div class="row">${n ? `<button class="btn" id="ncNextCase">Next case</button>` : ''}<button class="btn alt" id="ncToWing">Visit my wing</button>
-      <button class="btn alt" id="ncReplay">Solve it again</button></div></div></div>`;
+      <button class="btn alt" id="ncReplay">Solve it again</button><button class="btn alt" id="ncRematch">Rematch: new puzzles</button></div></div></div>`;
     const nx = document.getElementById('ncNextCase'); if (nx) nx.onclick = () => { cur = n.id; cst = null; sfx.tap(); casesView(); window.scrollTo(0, 0); };
     document.getElementById('ncToWing').onclick = () => go('wing');
     document.getElementById('ncReplay').onclick = () => { setProg(c.id, { step: 0 }); cst = null; sfx.tap(); casesView(); window.scrollTo(0, 0); };
+    document.getElementById('ncRematch').onclick = () => openGen(numFor(c.id));
   }
 
   // ====================== DAILY CASES (Stage 2, Dec 2026) ======================
@@ -1201,24 +1225,45 @@ const DATA = {"content":{"version":2,"built":"2026-11-01","setting":"The Museum 
   const GEN_NAME = { logic: 'Logic grid', route: 'Best route', layers: 'Layer order' };
   const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
   function todayNum() { const d = new Date(); return CaseEngine.dayNumber(d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate()); }
-  const gdone = num => !!(S.gdone && S.gdone[num]);
+  const gdone = num => !!S.gdone && Object.keys(S.gdone).some(k => k === String(num) || k.startsWith(num + '-'));
+  // A ladder of 5 levels for each lock type. Two clean solves in a row (no hints, at most one wrong check) at or above
+  // his level move it up; two hard ones (a second hint, or three wrong checks) at or below it move it down.
+  const LADDER_START = 2;
+  const RUNG_TEXT = {
+    logic: ['', '3 people and 3 finds', '3 people and 3 finds, fewer giveaway clues', '3 people, 3 finds and 3 trenches', '4 people and 4 finds', '4 people, 4 finds and 4 trenches'],
+    route: ['', '5 places', '6 places', '6 places, where the fewest roads is not the answer', '7 places', '7 places and a stop at the Well'],
+    layers: ['', '3 layers', '4 layers', '5 layers', '4 layers and a pit', '5 layers and a pit'] };
+  function ladder() { S.ladder = S.ladder || {}; CaseEngine.TYPES.forEach(k => { if (!S.ladder[k]) S.ladder[k] = { rung: LADDER_START, ok: 0, bad: 0 }; }); return S.ladder; }
+  function doorRungs(G, door) {
+    const L = ladder(), R = {};
+    CaseEngine.TYPES.forEach(k => { R[k] = CaseEngine.clampRung(L[k].rung + (door === 'sieve' ? -1 : door === 'brush' ? 1 : 0)); });
+    G.stretch = null;
+    if (door === 'trowel') { const up = CaseEngine.TYPES.filter(k => R[k] < 5); if (up.length) { G.stretch = up[G.num % up.length]; R[G.stretch]++; } }
+    return R;
+  }
+  const gLabel = G => G.lvl === 'code' ? 'Challenge' : DOOR[G.lvl];
+  const gCode = G => G.rungs ? CaseEngine.codeOf(G.num, G.rungs) : String(G.num);
+  function numFor(id) { for (let i = 0; i < 500; i++) { const n = 1000 + Math.floor(Math.random() * 9000); if (CaseEngine.objectFor(n, CASES).id === id && !gdone(n)) return n; } return randomNum(); }
+  function gMiss(b, el, text) { gst.miss = (gst.miss || 0) + 1; miss(b, el, text); }
   const gCount = () => Object.keys(S.gdone || {}).length;
-  const gCase = G => CaseEngine.make(G.num, G.lvl || 'sieve', CASES);
+  const gCase = G => CaseEngine.make(G.num, G.rungs || G.lvl || 'sieve', CASES);
   function randomNum() { for (let i = 0; i < 60; i++) { const n = 1000 + Math.floor(Math.random() * 9000); if (!gdone(n) && n !== todayNum()) return n; } return 1000 + Math.floor(Math.random() * 9000); }
-  function openGen(num) {
-    num = Math.floor(Number(String(num).trim()));
-    if (!(num >= 1000 && num <= 9999)) return false;
-    if (!S.gen || S.gen.num !== num || S.gen.lock >= 3) { S.gen = { num, lvl: null, lock: 0, hinted: false }; save(); }
+  function openGen(input) {
+    const PC = CaseEngine.parseCode(input); if (!PC) return false;
+    const num = PC.num, R = PC.rungs;
+    const same = S.gen && S.gen.num === num && S.gen.lock < 3 && (!R || (S.gen.rungs && gCode(S.gen) === CaseEngine.codeOf(num, R)));
+    if (!same) { S.gen = { num, lvl: R ? 'code' : null, rungs: R || null, lock: 0, hinted: false, stretch: null }; save(); }
     gcur = num; gst = null; cur = null; cst = null; sfx.tap();
     go('cases'); window.scrollTo(0, 0); return true;
   }
   function dailyPanel() {
     const t = todayNum(), G = S.gen, open = G && G.lvl && G.lock > 0 && G.lock < 3 && G.num !== t;
     return `<section class="plaque daily"><div class="ph"><h3>Daily cases</h3><span class="cat">3 locks each · ${gCount()} solved</span></div>
-      <p style="margin-top:6px">Every case has a number. The same number always makes the same case, so you can challenge someone to solve yours.</p>
+      <p style="margin-top:6px">Every case has a code. The same code always makes the same case, so you can challenge someone to solve yours.</p>
+      <p class="muted">Your levels: ${CaseEngine.TYPES.map(k => `${GEN_NAME[k]} ${ladder()[k].rung} of 5`).join(' · ')}</p>
       <div class="row" style="margin-top:10px"><button class="btn" id="gToday">Today’s case #${t}${gdone(t) ? ' · solved' : ''}</button>
         ${open ? `<button class="btn alt" id="gResume">Keep solving #${G.num}</button>` : ''}<button class="btn alt" id="gNew">A new case</button></div>
-      <div class="row gnum" style="margin-top:10px"><label for="gNum">Case number</label><input id="gNum" type="text" inputmode="numeric" maxlength="4" placeholder="1000 to 9999" autocomplete="off"><button class="btn alt" id="gOpen">Open</button></div>
+      <div class="row gnum" style="margin-top:10px"><label for="gNum">Case code</label><input id="gNum" type="text" inputmode="numeric" maxlength="9" placeholder="like 4127 or 4127-335" autocomplete="off"><button class="btn alt" id="gOpen">Open</button></div>
       <p class="note muted" id="gNumNote" aria-live="polite"></p></section>`;
   }
   function bindDaily() {
@@ -1226,7 +1271,7 @@ const DATA = {"content":{"version":2,"built":"2026-11-01","setting":"The Museum 
     if ($('gToday')) $('gToday').onclick = () => openGen(todayNum());
     if ($('gResume')) $('gResume').onclick = () => openGen(S.gen.num);
     if ($('gNew')) $('gNew').onclick = () => openGen(randomNum());
-    if ($('gOpen')) $('gOpen').onclick = () => { if (!openGen($('gNum').value)) $('gNumNote').textContent = 'Case numbers have 4 digits, from 1000 to 9999.'; };
+    if ($('gOpen')) $('gOpen').onclick = () => { if (!openGen($('gNum').value)) $('gNumNote').textContent = 'A case code is 4 digits, like 4127, or 4 digits, a dash and 3 levels from 1 to 5, like 4127-335.'; };
   }
 
   function genView() {
@@ -1234,8 +1279,8 @@ const DATA = {"content":{"version":2,"built":"2026-11-01","setting":"The Museum 
     if (!G || G.num !== gcur) { gcur = null; return casesView(); }
     const K = gCase(G), done = G.lock >= 3;
     const keys = [0, 1, 2].map(i => `<span class="gkey${i < G.lock ? ' on' : ''}" title="Key piece ${i + 1}"></span>`).join('');
-    const trail = K.locks.map((L, i) => `<li class="${i < G.lock ? 'ok' : i === G.lock && G.lvl ? 'now' : ''}"><span>${i < G.lock ? '✓' : i + 1}</span>${GEN_NAME[L.type]}</li>`).join('');
-    app.innerHTML = `<section class="plaque"><div class="ph"><h3>${done ? esc(K.obj.name) : 'Mystery object'}</h3><span class="cat">Daily case #${G.num}${G.lvl ? ' · ' + DOOR[G.lvl] : ''}</span></div>
+    const trail = K.locks.map((L, i) => `<li class="${i < G.lock ? 'ok' : i === G.lock && G.lvl ? 'now' : ''}"><span>${i < G.lock ? '✓' : i + 1}</span>${GEN_NAME[L.type]}${G.rungs ? ` · level ${L.rung}` : ''}${G.stretch === L.type ? ' <span class="stretchtag">stretch</span>' : ''}</li>`).join('');
+    app.innerHTML = `<section class="plaque"><div class="ph"><h3>${done ? esc(K.obj.name) : 'Mystery object'}</h3><span class="cat">Daily case #${gCode(G)}${G.lvl ? ' · ' + gLabel(G) : ''}</span></div>
         <div class="feature" style="margin-top:8px">${done ? objSVG(K.obj.obj, 120) : '<span class="qbox">?</span>'}<div style="min-width:0"><p class="lead">${esc(K.story)}</p>
         <div class="gkeys" role="img" aria-label="${G.lock} of 3 key pieces found">${keys}<span class="muted">${G.lock} of 3 key pieces</span></div><ol class="trail">${trail}</ol></div></div></section>
       <section class="plaque" id="gStep"></section>
@@ -1249,50 +1294,61 @@ const DATA = {"content":{"version":2,"built":"2026-11-01","setting":"The Museum 
     ({ logic: lockLogic, route: lockRoute, layers: lockLayers })[L.type](G, K, L, el);
   }
   function genDoor(G, el) {
-    const D = [['sieve', 'Easy', 'A small grid, a short map and 3 layers.'], ['trowel', 'Usual', 'A grid with trenches, a bigger map and 4 layers.'],
-      ['brush', 'Tough', 'A 4-person grid, a map with a water stop and a pit in the layers.']];
+    const D = [['sieve', 'Easy', 'Every lock one level below yours.'], ['trowel', 'Usual', 'Your levels, plus one stretch lock a level higher. The stretch lock earns an extra star.'],
+      ['brush', 'Tough', 'Every lock one level above yours.']];
     el.innerHTML = `<div class="quiz"><div class="host">${img('hao', 'happy')}</div><div style="min-width:0">
       <div class="qtop"><span>Before you start</span></div>
       <p class="qtext">How tough should Case #${G.num} be?</p>
       <div class="doors">${D.map(([l, name, say]) => `<button class="opt door" data-door="${l}"><b>${name}</b><span>${say}</span></button>`).join('')}</div>
-      <p class="muted">Each level builds its own version of this case number.</p></div></div>`;
+      <p class="muted">Your levels go up as you solve locks without hints.</p></div></div>`;
     el.querySelectorAll('[data-door]').forEach(btn => btn.onclick = () => {
-      G.lvl = btn.dataset.door; S.level = G.lvl; save(); sfx.tap(); drawBar(); gst = null; genView();
+      G.lvl = btn.dataset.door; G.rungs = doorRungs(G, G.lvl); S.level = G.lvl; save(); sfx.tap(); drawBar(); gst = null; genView();
     });
   }
   function genHead(G, L, host, text) {
     return `<div class="quiz"><div class="host">${img(host, 'rest')}</div><div style="min-width:0">
-      <div class="qtop"><span>Lock ${G.lock + 1} of 3 · ${GEN_NAME[L.type]}</span><span>${DOOR[G.lvl]} case</span></div>
+      <div class="qtop"><span>Lock ${G.lock + 1} of 3 · ${GEN_NAME[L.type]}${L.rung ? ` · level ${L.rung}` : ''}${G.stretch === L.type ? ' · stretch lock' : ''}</span><span>${gLabel(G)} case</span></div>
       <p class="qtext">${text}</p><div class="nchelp" data-help></div>`;
   }
   const gHint = G => ({ st: gst, used: () => G.hinted, mark: () => { G.hinted = true; save(); } });
   function genAdvance(G, el, msg) {
+    const L = gCase(G).locks[G.lock], hints = gst.ht || 0, wrong = gst.miss || 0;
+    let note = '';
+    if (G.rungs) {
+      const Lt = ladder()[L.type], my = Lt.rung, clean = hints === 0 && wrong <= 1, rough = hints >= 2 || wrong >= 3;
+      if (clean && L.rung >= my) { Lt.ok++; Lt.bad = 0; if (Lt.ok >= 2 && my < 5) { Lt.rung++; Lt.ok = 0; note = ` Your ${GEN_NAME[L.type].toLowerCase()} level went up to ${Lt.rung}!`; } }
+      else if (rough && L.rung <= my) { Lt.bad++; Lt.ok = 0; if (Lt.bad >= 2 && my > 1) { Lt.rung--; Lt.bad = 0; note = ` The next ${GEN_NAME[L.type].toLowerCase()} will be a little gentler.`; } }
+      else if (!clean) Lt.ok = 0;
+      S.seen = S.seen || {}; S.seen[L.type] = Date.now();
+      if (G.stretch === L.type) G.stretchDone = true;
+    }
     G.lock++; save(); sfx.right();
-    el.insertAdjacentHTML('beforeend', `<div class="explain good"><b>${esc(msg)}</b> You found key piece ${G.lock} of 3.<div class="row" style="margin-top:10px"><button class="btn" id="gNext">${G.lock >= 3 ? 'Open the case' : 'Next lock'}</button></div></div>`);
+    el.insertAdjacentHTML('beforeend', `<div class="explain good"><b>${esc(msg)}</b>${esc(note)} You found key piece ${G.lock} of 3.<div class="row" style="margin-top:10px"><button class="btn" id="gNext">${G.lock >= 3 ? 'Open the case' : 'Next lock'}</button></div></div>`);
     el.querySelectorAll('button:not(#gNext)').forEach(b => { if (!b.closest('.explain')) b.disabled = true; });
     el.querySelectorAll('[data-node]').forEach(g => { g.onclick = null; g.onkeydown = null; });
     document.getElementById('gNext').onclick = () => { sfx.tap(); if (G.lock >= 3) genSolve(G); gst = null; genView(); document.getElementById('gStep').scrollIntoView({ block: 'start', behavior: 'smooth' }); };
   }
   function genSolve(G) {
-    const K = gCase(G), old = (S.gdone || {})[G.num];
+    const K = gCase(G), key = gCode(G), old = (S.gdone || {})[key];
     S.gdone = S.gdone || {};
-    S.gdone[G.num] = { lvl: G.lvl, sharp: !G.hinted || !!(old && old.sharp), t: Date.now(), obj: K.obj.id };
+    S.gdone[key] = { lvl: G.lvl, rungs: G.rungs || null, sharp: !G.hinted || !!(old && old.sharp), t: Date.now(), obj: K.obj.id };
     S.wing = S.wing || {};
     G.newObj = !S.wing[K.obj.id];
     if (G.newObj) S.wing[K.obj.id] = { t: Date.now(), level: G.lvl, from: 'daily' };
-    G.gain = old ? 0 : 1; G.sharpNow = !G.hinted;
+    G.gain = old ? 0 : 1 + (G.stretch && G.stretchDone ? 1 : 0); G.sharpNow = !G.hinted;
     S.stars += G.gain; save();
     if (G.gain) setTimeout(() => sfx.star(), 300);
   }
   function genClosed(G, K, el) {
     const o = K.obj, m = miles(HOME.lat, HOME.lon, o.lat, o.lon), t = todayNum();
     el.innerHTML = `<div class="feature">${img('scout', 'happy', 'Nefertiti')}<div style="min-width:0;display:flex;flex-direction:column;gap:10px">
-      <span class="cat">Case #${G.num} closed${G.gain ? ' · +1 ★' : ''}</span><h2 style="font-size:28px">The mystery object: ${esc(o.name)}</h2>
+      <span class="cat">Case #${gCode(G)} closed${G.gain ? ` · +${G.gain} ★` : ''}</span><h2 style="font-size:28px">The mystery object: ${esc(o.name)}</h2>
       <div class="label-card">${objSVG(o.obj, 90)}<div><span class="cat">${esc(ccivName(o.civ))}</span><h3>${esc(o.name)}</h3><p>${esc(o.place)} · ${esc(o.when)}</p><p class="muted">${esc(o.label.fact[0])}</p>
         <p class="muted">${m.toLocaleString()} miles from home · ${yearsAgo(o.year).toLocaleString()} years old</p></div></div>
       ${G.sharpNow ? '<p class="sealline"><span class="sealtag">Sharp Eye</span> Solved with no hints.</p>' : '<p class="muted">Solve a case with no hints to earn the Sharp Eye seal.</p>'}
       ${G.newObj ? `<p>The ${esc(o.name)} is now in your wing.</p>` : ''}
-      <p class="muted">Same number, same case: challenge someone to Case #${G.num} on ${DOOR[G.lvl]}.</p>
+      ${G.gain > 1 ? '<p>The stretch lock earned an extra star.</p>' : ''}
+      <p class="muted">Same code, same case: challenge someone to Case #${gCode(G)}.</p>
       <div class="row"><button class="btn" id="gAnother">A new case</button>${gdone(t) ? '' : `<button class="btn alt" id="gToday2">Today’s case #${t}</button>`}<button class="btn alt" id="gWing">Visit my wing</button></div></div></div>`;
     document.getElementById('gAnother').onclick = () => openGen(randomNum());
     const td = document.getElementById('gToday2'); if (td) td.onclick = () => openGen(t);
@@ -1326,10 +1382,10 @@ const DATA = {"content":{"version":2,"built":"2026-11-01","setting":"The Museum 
     document.getElementById('gCheck').onclick = e => {
       const pickRow = T => T.map(r => r.filter(v => v === 2).length === 1 ? r.indexOf(2) : -1);
       const fp = pickRow(Gd.pf), tp = L.three ? pickRow(Gd.pt) : L.people.map((_, i) => i);
-      if (fp.includes(-1) || tp.includes(-1)) return miss(e.target, el, 'Each person needs exactly one ✓ in each grid.');
-      if (new Set(fp).size < n || new Set(tp).size < n) return miss(e.target, el, 'Two people have a ✓ in the same column. Each thing was found only once.');
+      if (fp.includes(-1) || tp.includes(-1)) return gMiss(e.target, el, 'Each person needs exactly one ✓ in each grid.');
+      if (new Set(fp).size < n || new Set(tp).size < n) return gMiss(e.target, el, 'Two people have a ✓ in the same column. Each thing was found only once.');
       const bad = L.clues.findIndex(c => !CaseEngine.clueHolds(c, fp, tp));
-      if (bad >= 0) return miss(e.target, el, `Not yet. This clue does not fit your grid: “${L.text[bad]}”`);
+      if (bad >= 0) return gMiss(e.target, el, `Not yet. This clue does not fit your grid: “${L.text[bad]}”`);
       genAdvance(G, el, 'Your grid fits every clue!');
     };
   }
@@ -1365,8 +1421,8 @@ const DATA = {"content":{"version":2,"built":"2026-11-01","setting":"The Museum 
       g.onclick = tap; g.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tap(); } }; });
     document.getElementById('gUndo').onclick = () => { if (P.length > 1) P.pop(); sfx.tap(); keepY(() => lockRoute(G, K, L, el)); };
     document.getElementById('gCheck').onclick = e => {
-      if (L.need != null && !P.includes(L.need)) return miss(e.target, el, 'The camels need water, so the trip has to stop at the Well. Undo and try again.');
-      if (total > L.len) return miss(e.target, el, `Your trip is ${total} miles. There is a shorter one. Undo and try another way.`);
+      if (L.need != null && !P.includes(L.need)) return gMiss(e.target, el, 'The camels need water, so the trip has to stop at the Well. Undo and try again.');
+      if (total > L.len) return gMiss(e.target, el, `Your trip is ${total} miles. There is a shorter one. Undo and try another way.`);
       genAdvance(G, el, `The shortest trip: ${total} miles!`);
     };
   }
@@ -1397,7 +1453,7 @@ const DATA = {"content":{"version":2,"built":"2026-11-01","setting":"The Museum 
     document.getElementById('gClear').onclick = () => { O.length = 0; sfx.tap(); keepY(() => lockLayers(G, K, L, el)); };
     document.getElementById('gCheck').onclick = e => {
       const k = O.findIndex((f, i) => f !== L.answer[i]);
-      if (k >= 0) return miss(e.target, el, `Not yet: number ${k + 1} is not right. ${L.pit && (O[k] === L.pit.find || L.answer[k] === L.pit.find) ? 'Think about when the pit was dug.' : 'Look again at which layer is deeper.'} Tap Start over to try again.`);
+      if (k >= 0) return gMiss(e.target, el, `Not yet: number ${k + 1} is not right. ${L.pit && (O[k] === L.pit.find || L.answer[k] === L.pit.find) ? 'Think about when the pit was dug.' : 'Look again at which layer is deeper.'} Tap Start over to try again.`);
       genAdvance(G, el, 'Oldest to newest, exactly right!');
     };
   }
@@ -1453,12 +1509,21 @@ const DATA = {"content":{"version":2,"built":"2026-11-01","setting":"The Museum 
   }
 
   // ---------- grown-ups ----------
+  function ladderTable() {
+    const L = ladder(), done = Object.values(S.gdone || {}), sharp = done.filter(d => d.sharp).length;
+    const when = k => { const s = (S.seen || {})[k]; return s ? new Date(s).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) : 'not yet'; };
+    return `<div class="scroll"><table class="log"><tr><th>Lock</th><th>Level</th><th>What that level means</th><th>Last played</th></tr>
+      ${CaseEngine.TYPES.map(k => `<tr><td>${esc(GEN_NAME[k])}</td><td>${L[k].rung} of 5</td><td>${esc(RUNG_TEXT[k][L[k].rung])}</td><td>${esc(when(k))}</td></tr>`).join('')}</table></div>
+      <p class="muted">Daily cases solved: ${done.length}${done.length ? `, ${sharp} with no hints` : ''}.</p>`;
+  }
   function grownups() {
     app.innerHTML = `<section class="plaque"><span class="cat">For grown-ups</span><h2 style="margin-top:4px">About History Lab</h2>
       <div style="display:flex;flex-direction:column;gap:12px;margin-top:10px;max-width:68ch">
         <p>All eight rooms are open: the Dig Pit, the Hall of Writing, Numbers and Stars, the Time Road, the Hall of Buildings, the Map Room, the Exhibit Workshop and the Living Cultures wing.</p>
         <p><b>Night Cases</b> (top of the home screen): ten mystery objects, each solved in five steps (find, date, read, trace, label). Solved objects fill Felix’s own wing with a time-road chart and a map. Long fact lists in the rooms now fold behind “Tell me more”.</p>
         <p>Levels: <b>Sieve</b> is the gentlest, <b>Trowel</b> adds counting and ordering, <b>Brush</b> adds measuring, dating and explaining. Every activity and question has a version for each level.</p>
+        <p><b>Daily cases</b> (on the case board): a case code builds a three-lock case from one of the real objects. Each kind of lock has a ladder of 5 levels. Two clean solves in a row (no hints, at most one wrong check) move it up a level, and two hard ones (a second hint, or three wrong checks) move it down. Easy plays every lock a level lower, Tough a level higher, and Usual adds one stretch lock that earns an extra star. Solved Night Cases offer a rematch with new puzzles.</p>
+        ${ladderTable()}
         <p>Progress (stamps, stars, finds, missions, notes and the level) is saved on this iPad only. No timers, no lives, no sign-in.</p>
         <p>Every fact was checked against a source before it shipped, and every count, date and conversion is checked by a script. Practice dig sites are real places with real kinds of finds; the grid squares are made up.</p>
         <p>Hard history is named plainly and briefly, never graphic. Living peoples, like the Maya, Polynesian voyagers, Diné, Sámi and Quechua peoples, are described in the present tense. The “Who should keep it?” activity shows both sides and gives no verdict.</p>
@@ -3056,7 +3121,7 @@ const DATA = {"content":{"version":2,"built":"2026-11-01","setting":"The Museum 
 </script>
 <!-- app-version: start -->
 <!-- Kept in step with BATON.md. To change it, change BATON.md and run tools/sync_versions.py. -->
-<script>window.APP_VERSION={"app": "History Lab", "code": "WGT-121", "version": "v3", "date": "2026-12-23"};</script>
+<script>window.APP_VERSION={"app": "History Lab", "code": "WGT-121", "version": "v4", "date": "2026-12-23"};</script>
 <!-- app-version: end -->
 </body>
 </html>
