@@ -359,6 +359,14 @@
   .wcase .glass { aspect-ratio: 1; border-radius: 10px; display: grid; place-items: center; background: radial-gradient(circle at 50% 25%, rgba(255,213,138,.55), #1B2452 70%);
     box-shadow: inset 0 0 0 2px var(--brass), 0 0 26px rgba(255,200,110,.2); }
   .wcase.empty .glass { background: #141A3D; box-shadow: inset 0 0 0 2px var(--case-edge); color: var(--case-edge); font: 800 46px var(--f-display); }
+  .wcase.picked .glass { box-shadow: 0 0 0 4px var(--brass); }
+  .facts { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px 16px; margin-top: 12px; }
+  .facts div { background: rgba(255, 255, 255, .05); border-radius: 8px; padding: 8px 10px; } .facts dt { font-size: 14px; color: var(--mist-2); } .facts dd { margin: 2px 0 0; font-size: 17px; }
+  .records { list-style: none; counter-reset: rec; margin: 10px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+  .records li { counter-increment: rec; } .reclink { width: 100%; min-height: 56px; display: flex; align-items: center; gap: 12px; text-align: left; border: 1px solid var(--case-edge); border-radius: 10px; background: rgba(255, 255, 255, .04); color: var(--mist); padding: 6px 12px; }
+  .reclink::before { content: counter(rec); font: 800 22px var(--f-display); color: var(--brass); min-width: 22px; } .reclink b { flex: 1; color: var(--lamp); } .reclink span { color: var(--mist-2); font-size: 15px; }
+  .older { gap: 12px; } .ochoice { flex: 1 1 200px; min-height: 120px; display: flex; flex-direction: column; align-items: center; gap: 6px; border: 2px solid var(--case-edge); border-radius: 12px; background: #141A3D; color: var(--mist); padding: 10px; font-size: 17px; }
+  .ochoice span { color: var(--mist-2); font-size: 15px; }
   .wcase .wl { display: flex; flex-direction: column; font-size: 14px; color: var(--mist-2); } .wcase .wl b { color: var(--lamp); font-size: 16px; font-family: var(--f-display); }
 </style>
 </head>
@@ -535,12 +543,13 @@
   }
 
   // spec is a rungs object { logic, route, layers }, or an old level name (sieve, trowel, brush) for saved Stage 2 cases.
-  function make(num, spec, objects) {
+  function make(num, spec, objects, forceId) {
     num = Math.floor(num);
     const legacy = typeof spec === 'string', level = legacy && LEVEL_SALT[spec] ? spec : 'sieve';
     const rungs = legacy ? LEVEL_RUNGS[level] : Object.fromEntries(TYPES.map(t => [t, clampRung((spec || {})[t])]));
     const r0 = rng(num * 7919 + 1);
-    const obj = objects[Math.floor(r0() * objects.length)];
+    const drawn = objects[Math.floor(r0() * objects.length)];
+    const obj = (forceId && objects.find(o => o.id === forceId)) || drawn;
     const story = pick(r0, STORIES);
     const types = shuf(r0, TYPES);
     const locks = types.map((t, i) => {
@@ -853,7 +862,107 @@ const DATA = {"content":{"version":2,"built":"2026-11-01","setting":"The Museum 
                fact: ['Hopewell artists carved animal pipes, like frogs, birds and otters.', 'It was a toy car.', 'It was a doorknob.'] },
       hints: { read: { look: 'Picture each place on a map: Ohio, Flint Ridge and Yellowstone.', show: 'The thing that came from the farthest place traveled the farthest. Two of the three came from inside Ohio.' }, trace: { look: 'Kai’s clue names a state and a river.', show: 'Start at the You dot on the map and look nearby.' } } },
   ];
-  const CASE_CIV = { shang: { name: 'Shang China', color: '#B03A3A' }, inca: { name: 'Inca', color: '#8A5A2B' }, hopewell: { name: 'Hopewell (Ohio)', color: '#4F7A3A' } };
+  // ====================== MORE OBJECTS (Stage 4, Dec 2026) ======================
+  // Daily cases draw from all 25 objects. These 15 are daily-case objects only (no five-step Night Case).
+  // Facts were checked on Dec 23, 2026 against the page in each object's source. Egypt comes first, as Felix asked.
+  const MORE_OBJ = [
+    { id: 'tut', civ: 'egypt', obj: 'mask', name: 'Mask of Tutankhamun', place: 'Valley of the Kings, Egypt', lat: 25.74, lon: 32.60, year: -1323, when: 'c. 1323 BCE',
+      find: { clues: ['Guardian statues', 'A stone sarcophagus', 'Nested coffins'] },
+      label: { fact: ['When it was uncovered in 1925, it was seen for the first time in about 3,250 years.'] },
+      card: { material: 'Gold, with lapis lazuli, carnelian, obsidian, turquoise and colored glass', size: 54, sizeSay: '54 cm tall, and over 10 kg', usedBy: 'Pharaoh Tutankhamun', usedFor: 'Covering his mummy, showing him as Osiris, god of the afterlife', kind: 'Burial', rarity: 3, museum: 'Grand Egyptian Museum, Cairo' },
+      source: 'https://en.wikipedia.org/wiki/Mask_of_Tutankhamun' },
+    { id: 'narmer', civ: 'egypt', obj: 'palette', name: 'Narmer Palette', place: 'Hierakonpolis, Egypt', lat: 25.10, lon: 32.78, year: -3100, when: 'c. 3200–3000 BCE',
+      find: { clues: ['The Narmer Macehead', 'The Scorpion Macehead', 'A statue of King Khasekhemwy'] },
+      label: { fact: ['It is the earliest known picture of a king wearing both the White Crown and the Red Crown of Egypt.'] },
+      card: { material: 'Siltstone', size: 63, sizeSay: 'About 63 cm tall', usedBy: 'A temple in early Egypt, showing King Narmer', usedFor: 'A temple object, perhaps for grinding makeup for statues of the gods', kind: 'Art and power', rarity: 3, museum: 'Egyptian Museum, Cairo' },
+      source: 'https://en.wikipedia.org/wiki/Narmer_Palette' },
+    { id: 'cat', civ: 'egypt', obj: 'cat', name: 'Gayer-Anderson Cat', place: 'Saqqara, Egypt', lat: 29.87, lon: 31.22, year: -500, when: 'c. 664–332 BCE',
+      find: { clues: ['A cat mummy', 'Linen wrappings', 'A small bronze statue'] },
+      label: { fact: ['X-rays show a crack almost all the way around its middle. Hidden supports keep its head on.'] },
+      card: { material: 'Bronze, with gold jewelry', size: 42, sizeSay: '42 cm tall', usedBy: 'Egyptians who honored the cat goddess Bastet', usedFor: 'Showing the goddess Bastet as a cat', kind: 'Gods and beliefs', rarity: 2, museum: 'British Museum, London' },
+      source: 'https://en.wikipedia.org/wiki/Gayer-Anderson_cat' },
+    { id: 'canopic', civ: 'egypt', obj: 'canopic', name: 'Canopic jar', place: 'Thebes (Luxor), Egypt', lat: 25.70, lon: 32.64, year: -1300, when: 'c. 1300 BCE',
+      find: { clues: ['Natron salt', 'Linen wrappings', 'A painted coffin'] },
+      label: { fact: ['Each of the four jar lids showed a son of the god Horus. The heart stayed in the body.'] },
+      card: { material: 'Usually limestone or wood, sometimes alabaster or glazed faience', size: null, sizeSay: '', usedBy: 'Embalmers making a mummy', usedFor: 'Holding the lungs, liver, stomach or intestines after they were dried in salt', kind: 'Burial', rarity: 1, museum: 'Many museums' },
+      source: 'https://en.wikipedia.org/wiki/Canopic_jar' },
+    { id: 'warrior', civ: 'qin', obj: 'warrior', name: 'Terracotta warrior', place: 'Xi’an, China', lat: 34.38, lon: 109.27, year: -210, when: 'c. 210 BCE',
+      find: { clues: ['Bronze weapons', 'A bronze carriage', 'Stone armor'] },
+      label: { fact: ['There are more than 8,000 soldiers, and some sculptors signed their names in the armpits.'] },
+      card: { material: 'Terracotta (baked clay), first painted bright colors', size: 185, sizeSay: 'Life size, about 175 to 200 cm tall', usedBy: 'Qin Shi Huang, the First Emperor of China', usedFor: 'Guarding the emperor in the afterlife', kind: 'Burial', rarity: 1, museum: 'Where they were found, near Xi’an' },
+      source: 'https://en.wikipedia.org/wiki/Terracotta_Army' },
+    { id: 'lewis', civ: 'norse', obj: 'chess', name: 'Lewis chessmen', place: 'Isle of Lewis, Scotland', lat: 58.18, lon: -7.03, year: 1175, when: 'c. 1150–1200 CE',
+      find: { clues: ['Game counters', 'A whale-tooth chess piece', 'Sand from the dunes'] },
+      label: { fact: ['Four of the rooks are berserker warriors, biting their shields.'] },
+      card: { material: 'Walrus ivory, and a few whale teeth', size: 10.2, sizeSay: 'The tallest is about 10 cm', usedBy: 'Chess players of the Norse world', usedFor: 'Playing chess', kind: 'Games', rarity: 2, museum: 'British Museum, London, and National Museum of Scotland, Edinburgh' },
+      source: 'https://en.wikipedia.org/wiki/Lewis_chessmen' },
+    { id: 'helmet', civ: 'anglo', obj: 'helmet', name: 'Sutton Hoo helmet', place: 'Sutton Hoo, England', lat: 52.09, lon: 1.34, year: 625, when: 'buried c. 625 CE',
+      find: { clues: ['A great gold buckle', 'A purse of 37 gold coins', 'A stone sceptre'] },
+      label: { fact: ['Its eyebrows, nose and moustache make the shape of a flying dragon.'] },
+      card: { material: 'Iron, covered in tinned bronze, with gold, silver and garnets', size: null, sizeSay: 'About 2.5 kg', usedBy: 'Probably King Rædwald of East Anglia (nobody is sure)', usedFor: 'Protecting a head in battle, and showing power', kind: 'Armor', rarity: 3, museum: 'British Museum, London' },
+      source: 'https://en.wikipedia.org/wiki/Sutton_Hoo_helmet' },
+    { id: 'sunstone', civ: 'aztec', obj: 'sunstone', name: 'Aztec Sun Stone', place: 'Mexico City, Mexico', lat: 19.43, lon: -99.13, year: 1511, when: 'c. 1502–1521 CE',
+      find: { clues: ['Old paving stones', 'A broken stone carving', 'Canal walls'] },
+      label: { fact: ['It lay buried under the main square of Mexico City for almost 200 years, until workers found it in 1790.'] },
+      card: { material: 'Basalt', size: 360, sizeSay: '3.6 m across, and about 24,590 kg', usedBy: 'The Mexica (Aztec) people', usedFor: 'A great stone for ceremonies. Experts still debate exactly how it was used.', kind: 'Gods and beliefs', rarity: 3, museum: 'National Museum of Anthropology, Mexico City' },
+      source: 'https://en.wikipedia.org/wiki/Aztec_sun_stone' },
+    { id: 'moai', civ: 'rapanui', obj: 'moai', name: 'Hoa Hakananai’a moai', place: 'Orongo, Rapa Nui (Easter Island)', lat: -27.19, lon: -109.44, year: 1300, when: 'c. 1000–1600 CE',
+      find: { clues: ['A stone house wall', 'Birdman carvings', 'Sooty tern eggshell'] },
+      label: { fact: ['Its back shows birdmen, from a yearly race to bring back the first sooty tern egg.'] },
+      card: { material: 'Dark lava stone, usually called basalt', size: 242, sizeSay: '2.42 m tall, and about 4.2 tonnes', usedBy: 'Rapa Nui islanders', usedFor: 'An ancestor figure', kind: 'Gods and beliefs', rarity: 3, museum: 'British Museum, London' },
+      source: 'https://en.wikipedia.org/wiki/Hoa_Hakananai%27a' },
+    { id: 'zbird', civ: 'shona', obj: 'zbird', name: 'Zimbabwe Bird', place: 'Great Zimbabwe, Zimbabwe', lat: -20.27, lon: 30.93, year: 1250, when: 'c. 1100–1450 CE',
+      find: { clues: ['Glass trade beads', 'A soapstone bowl', 'Gold wire'] },
+      label: { fact: ['Nothing like these birds has been found anywhere else. One is on Zimbabwe’s flag.'] },
+      card: { material: 'Soapstone', size: 40, sizeSay: 'About 40 cm tall, on a column over 90 cm', usedBy: 'Ancestors of the Shona people', usedFor: 'Probably a sacred bird, a messenger to God and the ancestors', kind: 'Gods and beliefs', rarity: 2, museum: 'A museum at Great Zimbabwe' },
+      source: 'https://en.wikipedia.org/wiki/Zimbabwe_Bird' },
+    { id: 'dancer', civ: 'indus', obj: 'dancer', name: 'Dancing Girl', place: 'Mohenjo-daro, Pakistan', lat: 27.33, lon: 68.14, year: -2000, when: 'c. 2300–1750 BCE',
+      find: { clues: ['A copper bangle', 'Baked bricks', 'A clay toy cart'] },
+      label: { fact: ['It is over 4,000 years old, made with the lost-wax method some artists still use today.'] },
+      card: { material: 'Bronze', size: 10.5, sizeSay: '10.5 cm tall', usedBy: 'People of the Indus Valley', usedFor: 'Nobody knows for sure', kind: 'Art', rarity: 3, museum: 'National Museum, New Delhi' },
+      source: 'https://en.wikipedia.org/wiki/Dancing_Girl_(prehistoric_sculpture)' },
+    { id: 'aksum', civ: 'aksum', obj: 'obelisk', name: 'Obelisk of Aksum', place: 'Aksum, Ethiopia', lat: 14.13, lon: 38.72, year: 350, when: 'c. 300s CE',
+      find: { clues: ['A carved false door', 'A stone tomb chamber', 'Coins of the Aksum kings'] },
+      label: { fact: ['Italy took it to Rome in 1937. It flew home in 2005 as some of the heaviest air cargo ever carried.'] },
+      card: { material: 'One solid block of hard stone', size: 2400, sizeSay: '24 m tall, and 160 tonnes', usedBy: 'The Kingdom of Aksum', usedFor: 'Probably marking a royal tomb underground', kind: 'Buildings', rarity: 3, museum: 'Standing in Aksum again' },
+      source: 'https://en.wikipedia.org/wiki/Obelisk_of_Axum' },
+    { id: 'nok', civ: 'nok', obj: 'nok', name: 'Nok terracotta head', place: 'Nok, Nigeria', lat: 9.50, lon: 8.00, year: -500, when: 'between 1500 BCE and 1 CE',
+      find: { clues: ['Tin mine gravel', 'Iron slag', 'A stone grinder'] },
+      label: { fact: ['A mine clerk once used a Nok head as a scarecrow in a yam field for a year.'] },
+      card: { material: 'Terracotta (baked clay), built up from coils', size: null, sizeSay: 'Some figures are nearly life size', usedBy: 'The Nok people of West Africa', usedFor: 'Nobody knows for sure', kind: 'Art', rarity: 2, museum: 'Museums in Nigeria and around the world' },
+      source: 'https://en.wikipedia.org/wiki/Nok_culture' },
+    { id: 'gokstad', civ: 'norse', obj: 'ship', name: 'Gokstad ship', place: 'Sandefjord, Norway', lat: 59.13, lon: 10.22, year: 890, when: 'c. 890 CE',
+      find: { clues: ['Three small boats', 'A tent', 'A sledge'] },
+      label: { fact: ['The burial also held the bones of 12 horses, 6 dogs and a peacock.'] },
+      card: { material: 'Oak wood', size: 2380, sizeSay: '23.8 m long', usedBy: 'Vikings', usedFor: 'Sailing, and then a grave for a powerful man', kind: 'Travel', rarity: 3, museum: 'Viking Ship Museum, Oslo' },
+      source: 'https://en.wikipedia.org/wiki/Gokstad_ship' },
+    { id: 'olmec', civ: 'olmec', obj: 'olmec', name: 'Olmec colossal head', place: 'San Lorenzo, Mexico', lat: 17.75, lon: -94.76, year: -1200, when: 'c. 1500–1000 BCE',
+      find: { clues: ['Basalt chips', 'A stone throne', 'Clay figurines'] },
+      label: { fact: ['The stone traveled more than 150 km, with no wheels or pack animals to pull it.'] },
+      card: { material: 'Basalt', size: null, sizeSay: 'Between about 1.5 and 3.4 m tall', usedBy: 'The Olmec people', usedFor: 'Portraits of powerful rulers', kind: 'Art and power', rarity: 2, museum: 'Museums in Mexico' },
+      source: 'https://en.wikipedia.org/wiki/Olmec_colossal_heads' },
+  ];
+  // Fact cards for the ten Night Case objects. A size is given only where a source measured that object or one just like it.
+  const CARD = {
+    ur: { material: 'Clay', size: 7.6, sizeSay: 'Palm sized, like a 7.6 cm student tablet at the Met', usedBy: 'Students learning to be scribes', usedFor: 'Practicing cuneiform writing', kind: 'Writing', rarity: 1, museum: 'Museums around the world' },
+    rosetta: { material: 'Granodiorite, a dark stone', size: 112, sizeSay: '112 cm tall, and about 760 kg', usedBy: 'A council of priests at Memphis', usedFor: 'A decree honoring King Ptolemy V', kind: 'Writing', rarity: 3, museum: 'British Museum, London' },
+    oracle: { material: 'An ox shoulder blade or a turtle shell', size: null, sizeSay: '', usedBy: 'Diviners for the Shang kings', usedFor: 'Asking questions about the weather, crops and the future', kind: 'Writing', rarity: 1, museum: 'Museums in China and 14 other countries' },
+    stela: { material: 'Carved stone', size: 355, sizeSay: 'About 3.5 m tall (Stela A)', usedBy: 'King Waxaklajuun Ub’aah K’awiil of Copán', usedFor: 'Showing a king, and recording dates and events', kind: 'Writing', rarity: 2, museum: 'Copán, Honduras' },
+    khipu: { material: 'Cords of cotton, or llama and alpaca wool', size: null, sizeSay: 'From a few cords to thousands', usedBy: 'Khipu keepers (khipukamayuq)', usedFor: 'Recording numbers, like taxes and counts of people', kind: 'Counting', rarity: 2, museum: 'About 1,400 survive in museums' },
+    gears: { material: 'Bronze gears in a wooden box', size: 34, sizeSay: 'A box about 34 cm long', usedBy: 'Greek astronomers and craftspeople', usedFor: 'Predicting eclipses and where the Sun and Moon would be', kind: 'Science', rarity: 3, museum: 'National Archaeological Museum, Athens' },
+    manuscript: { material: 'Ink on paper, in a leather cover', size: null, sizeSay: '', usedBy: 'Scholars and families of Timbuktu', usedFor: 'Keeping knowledge: history, law, science and poetry', kind: 'Writing', rarity: 1, museum: 'Families and libraries in Mali' },
+    hook: { material: 'Bone', size: null, sizeSay: 'Hawaiian hooks run from under 3 cm to over 8 cm', usedBy: 'Hawaiian fishers', usedFor: 'Catching fish', kind: 'Tools', rarity: 1, museum: 'Museums in Hawaiʻi' },
+    seal: { material: 'Steatite (soapstone)', size: 3, sizeSay: 'About 3 cm across, like seals from Mohenjo-daro at the British Museum', usedBy: 'Indus merchants and officials', usedFor: 'Stamping clay to mark goods', kind: 'Writing', rarity: 1, museum: 'Museums in Pakistan, India and London' },
+    pipe: { material: 'Ohio pipestone', size: null, sizeSay: '', usedBy: 'Hopewell people', usedFor: 'Smoking tobacco in prayer and ceremonies', kind: 'Gods and beliefs', rarity: 2, museum: 'Most Mound City pipes are at the British Museum' },
+  };
+  const ALLOBJ = CASES.concat(MORE_OBJ);
+  const objById = id => ALLOBJ.find(o => o.id === id);
+  const cardOf = o => o.card || CARD[o.id] || {};
+  const RARITY = ['', 'Common', 'Rare', 'One of a kind'];
+  const CASE_CIV = { shang: { name: 'Shang China', color: '#B03A3A' }, inca: { name: 'Inca', color: '#8A5A2B' }, hopewell: { name: 'Hopewell (Ohio)', color: '#4F7A3A' },
+    qin: { name: 'Qin China', color: '#A0412F' }, norse: { name: 'Norse (Vikings)', color: '#3F6E8C' }, anglo: { name: 'Anglo-Saxon England', color: '#6B5B8E' },
+    aztec: { name: 'Mexica (Aztec)', color: '#3C8A6E' }, rapanui: { name: 'Rapa Nui', color: '#2E7590' }, shona: { name: 'Great Zimbabwe (Shona)', color: '#8E6A2E' },
+    aksum: { name: 'Kingdom of Aksum', color: '#9A5A3A' }, nok: { name: 'Nok culture', color: '#B5603A' }, olmec: { name: 'Olmec', color: '#4E7A52' } };
   const ccivName = c => (CASE_CIV[c] || {}).name || civName(c);
   const ccivColor = c => (CASE_CIV[c] || {}).color || civColor(c);
   const ccivTag = c => `<span class="tag" style="--c:${ccivColor(c)}"><i></i>${esc(ccivName(c))}</span>`;
@@ -873,6 +982,22 @@ const DATA = {"content":{"version":2,"built":"2026-11-01","setting":"The Museum 
     hook: '<path d="M60 12 V60 Q60 84 40 84 Q22 84 22 66 L22 54 L32 60 L30 66 Q30 76 40 76 Q52 76 52 60 V12 Z" fill="#EDE2CC"/><path d="M52 12 h8 v6 h-8 z" fill="#C9B48C"/><path d="M56 22 V58" stroke="#C9B48C" stroke-width="1.4"/>',
     seal: '<rect x="16" y="16" width="68" height="68" rx="6" fill="#D9C7A4"/><rect x="22" y="22" width="56" height="56" rx="4" fill="#C8B28A"/><path d="M34 70 L34 56 Q34 46 46 46 L60 46 Q68 46 70 54 L70 70 M40 70 v-8 M64 70 v-8 M70 52 Q76 48 76 40 M46 46 L40 36" stroke="#6E5530" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M28 30 h6 M38 28 v6 M44 28 l4 6 M52 30 h6 m-3 -3 v6 M64 28 v6 h4" stroke="#6E5530" stroke-width="2" fill="none"/>',
     pipe: '<path d="M10 76 Q50 70 90 76 L88 84 Q50 80 12 84 Z" fill="#8A7A62"/><ellipse cx="50" cy="60" rx="22" ry="16" fill="#6F8F5A"/><circle cx="38" cy="46" r="8" fill="#6F8F5A"/><circle cx="62" cy="46" r="8" fill="#6F8F5A"/><circle cx="38" cy="45" r="3.6" fill="#E8D9A0"/><circle cx="62" cy="45" r="3.6" fill="#E8D9A0"/><circle cx="38" cy="45" r="1.8" fill="#2A2A1A"/><circle cx="62" cy="45" r="1.8" fill="#2A2A1A"/><path d="M40 62 Q50 68 60 62" stroke="#3E5530" stroke-width="2" fill="none"/><path d="M30 70 Q24 74 28 76 M70 70 Q76 74 72 76" stroke="#5A7A48" stroke-width="5" fill="none" stroke-linecap="round"/>',
+    // Stage 4 objects (simple museum-case icons, 100 x 100)
+    mask: '<path d="M18 30 Q50 6 82 30 L84 70 Q70 74 66 88 L34 88 Q30 74 16 70 Z" fill="#2F4FA2"/>' + [36, 46, 56, 66].map(y => `<path d="M17 ${y} Q24 ${y + 2} 30 ${y + 4} M83 ${y} Q76 ${y + 2} 70 ${y + 4}" stroke="#E2B44A" stroke-width="4" fill="none"/>`).join('') + '<path d="M30 30 Q50 18 70 30 L70 64 Q50 82 30 64 Z" fill="#E2B44A"/><path d="M38 44 h9 M53 44 h9" stroke="#1B2452" stroke-width="3" stroke-linecap="round"/><path d="M50 48 V58 M44 66 Q50 70 56 66" stroke="#B07E22" stroke-width="2.4" fill="none"/><path d="M45 80 h10 v12 h-10 z" fill="#2F4FA2"/><path d="M45 84 h10 M45 88 h10" stroke="#E2B44A" stroke-width="2"/>',
+    palette: '<path d="M30 10 Q50 4 70 10 Q84 40 76 70 Q64 94 50 94 Q36 94 24 70 Q16 40 30 10 Z" fill="#5E6B5A"/><path d="M30 10 Q50 4 70 10 Q84 40 76 70 Q64 94 50 94 Q36 94 24 70 Q16 40 30 10 Z" fill="none" stroke="#3E4A3C" stroke-width="2"/><circle cx="50" cy="44" r="11" fill="none" stroke="#3E4A3C" stroke-width="3"/><path d="M36 22 h28 M40 66 l6 -10 l8 10 l6 -10 M34 78 h32" stroke="#3E4A3C" stroke-width="2.4" fill="none"/><path d="M28 20 Q22 14 26 10 M72 20 Q78 14 74 10" stroke="#3E4A3C" stroke-width="2"/>',
+    cat: '<path d="M38 92 Q30 70 36 48 Q34 30 38 16 L44 26 L56 26 L62 16 Q66 30 64 48 Q70 70 62 92 Z" fill="#2E3A3A"/><path d="M38 92 Q30 70 36 48" stroke="#4D5E5C" stroke-width="2" fill="none"/><circle cx="44" cy="36" r="2.6" fill="#E2B44A"/><circle cx="56" cy="36" r="2.6" fill="#E2B44A"/><circle cx="62" cy="31" r="3" fill="none" stroke="#E2B44A" stroke-width="2"/><path d="M42 58 Q50 62 58 58" stroke="#E2B44A" stroke-width="2" fill="none"/><path d="M62 90 Q78 86 74 72" stroke="#2E3A3A" stroke-width="5" fill="none" stroke-linecap="round"/>',
+    canopic: '<path d="M32 40 Q30 84 38 92 L62 92 Q70 84 68 40 Z" fill="#E6D8B4"/><path d="M34 52 H66 M34 62 H66 M35 72 H65" stroke="#9C8F74" stroke-width="1.6" stroke-dasharray="4 2"/><path d="M30 40 Q30 14 50 12 Q70 14 70 40 Z" fill="#C9A66B"/><circle cx="43" cy="28" r="2.2" fill="#2E2A22"/><circle cx="57" cy="28" r="2.2" fill="#2E2A22"/><path d="M46 36 Q50 38 54 36" stroke="#2E2A22" stroke-width="1.6" fill="none"/><path d="M30 40 H70" stroke="#8A6A3A" stroke-width="3"/>',
+    warrior: '<circle cx="50" cy="18" r="9" fill="#B07A55"/><path d="M44 10 Q50 4 58 10" stroke="#7A5136" stroke-width="5" fill="none"/><path d="M36 30 Q50 24 64 30 L66 60 L34 60 Z" fill="#9C6B4A"/><path d="M38 36 h24 M38 42 h24 M38 48 h24 M38 54 h24" stroke="#7A5136" stroke-width="1.8"/><path d="M36 60 L34 92 H46 L50 66 L54 92 H66 L64 60 Z" fill="#8A5E40"/><path d="M36 32 L28 56 M64 32 L70 56" stroke="#9C6B4A" stroke-width="7" stroke-linecap="round"/><rect x="26" y="90" width="48" height="6" rx="2" fill="#6E4A32"/>',
+    chess: '<path d="M34 92 h32 l-4 -10 h-24 z" fill="#E8DDC4"/><path d="M38 82 Q34 60 40 46 L60 46 Q66 60 62 82 Z" fill="#F2E9D4"/><circle cx="50" cy="34" r="12" fill="#F2E9D4"/><path d="M38 26 l4 -10 l4 8 l4 -10 l4 10 l4 -8 l4 10 Z" fill="#E8DDC4"/><circle cx="45" cy="34" r="1.8" fill="#6E5A3A"/><circle cx="55" cy="34" r="1.8" fill="#6E5A3A"/><path d="M42 54 Q50 62 58 54 M44 66 h12" stroke="#B8A57E" stroke-width="2" fill="none"/>',
+    helmet: '<path d="M18 58 Q16 18 50 12 Q84 18 82 58 L82 76 Q70 92 50 92 Q30 92 18 76 Z" fill="#7C8691"/><path d="M50 12 V40" stroke="#C9B48C" stroke-width="5"/><path d="M28 46 Q38 38 48 46 M52 46 Q62 38 72 46" stroke="#C9B48C" stroke-width="4" fill="none"/><path d="M50 44 L46 66 L54 66 Z" fill="#C9B48C"/><path d="M38 72 Q50 64 62 72" stroke="#C9B48C" stroke-width="4" fill="none"/><circle cx="38" cy="54" r="4" fill="#2A2E36"/><circle cx="62" cy="54" r="4" fill="#2A2E36"/><path d="M18 58 L10 80 M82 58 L90 80" stroke="#5E6670" stroke-width="6" stroke-linecap="round"/>',
+    sunstone: '<circle cx="50" cy="50" r="42" fill="#8E8A80"/><circle cx="50" cy="50" r="42" fill="none" stroke="#6E6A60" stroke-width="3"/><circle cx="50" cy="50" r="30" fill="none" stroke="#B5B0A3" stroke-width="2.5"/><circle cx="50" cy="50" r="18" fill="none" stroke="#B5B0A3" stroke-width="2.5"/>' + Array.from({ length: 8 }, (_, i) => { const a = i * Math.PI / 4; return `<path d="M${(50 + 18 * Math.cos(a)).toFixed(1)} ${(50 + 18 * Math.sin(a)).toFixed(1)} L${(50 + 30 * Math.cos(a)).toFixed(1)} ${(50 + 30 * Math.sin(a)).toFixed(1)}" stroke="#B5B0A3" stroke-width="2.5"/>`; }).join('') + '<circle cx="50" cy="50" r="8" fill="#B5B0A3"/>',
+    moai: '<path d="M34 92 L36 40 Q34 14 50 10 Q66 14 64 40 L66 92 Z" fill="#4A4642"/><path d="M38 34 Q50 28 62 34" stroke="#2E2B28" stroke-width="5" fill="none"/><path d="M50 36 L46 58 L54 58 Z" fill="#3A3633"/><path d="M42 68 h16" stroke="#2E2B28" stroke-width="3"/><path d="M36 44 Q30 52 34 64 M64 44 Q70 52 66 64" stroke="#3A3633" stroke-width="3" fill="none"/>',
+    zbird: '<rect x="42" y="56" width="16" height="38" fill="#9A9380"/><path d="M42 64 h16 M42 72 h16 M42 80 h16" stroke="#7E7866" stroke-width="1.5"/><path d="M34 56 Q36 30 52 22 Q62 16 66 26 L60 30 Q64 40 58 56 Z" fill="#8E8A6E"/><path d="M66 26 L76 28 L66 32 Z" fill="#6E6A52"/><circle cx="60" cy="25" r="1.8" fill="#2E2E22"/><path d="M38 52 Q32 60 30 70" stroke="#8E8A6E" stroke-width="5" fill="none" stroke-linecap="round"/>',
+    dancer: '<circle cx="50" cy="16" r="7" fill="#5B4B3A"/><path d="M48 23 L50 60 M50 30 L62 44 L56 56 M50 30 L38 40 L36 58" stroke="#5B4B3A" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M36 46 v10" stroke="#C99A4A" stroke-width="5"/><path d="M50 60 L44 92 M50 60 L56 92" stroke="#5B4B3A" stroke-width="4.5" stroke-linecap="round"/>',
+    obelisk: '<path d="M38 94 L40 18 Q50 4 60 18 L62 94 Z" fill="#8C8578"/>' + [26, 40, 54, 68, 82].map(y => `<rect x="44" y="${y}" width="12" height="8" fill="#6E685C"/>`).join('') + '<rect x="30" y="92" width="40" height="5" fill="#6E685C"/>',
+    nok: '<path d="M26 44 Q26 12 50 10 Q74 12 74 44 Q74 76 50 86 Q26 76 26 44 Z" fill="#B5703E"/><path d="M34 40 L46 36 L44 48 Z M66 40 L54 36 L56 48 Z" fill="#6E3E1E"/><path d="M50 46 V62 M44 62 h12 M42 70 Q50 76 58 70" stroke="#6E3E1E" stroke-width="2.6" fill="none"/><path d="M30 24 Q50 8 70 24" stroke="#8A5028" stroke-width="5" fill="none"/>',
+    ship: '<path d="M8 62 Q50 82 92 62 Q86 76 50 80 Q14 76 8 62 Z" fill="#8A5E36"/><path d="M8 62 Q4 46 10 40 M92 62 Q96 46 90 40" stroke="#8A5E36" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M50 16 V66" stroke="#5A3E24" stroke-width="3"/><path d="M50 18 L76 24 L74 54 L50 58 Z" fill="#C0503A"/><path d="M50 30 L75 34 M50 42 L74 44" stroke="#E8D9A0" stroke-width="3"/>' + [22, 34, 46, 58, 70].map(x => `<circle cx="${x + 4}" cy="68" r="3" fill="#E2B44A"/>`).join(''),
+    olmec: '<path d="M22 52 Q20 18 50 14 Q80 18 78 52 Q78 84 50 90 Q22 84 22 52 Z" fill="#6C6E66"/><path d="M22 40 Q50 16 78 40 L78 32 Q50 6 22 32 Z" fill="#55574F"/><path d="M34 48 Q40 44 46 48 M54 48 Q60 44 66 48" stroke="#2E302A" stroke-width="3" fill="none"/><path d="M42 58 Q50 66 58 58" fill="#55574F"/><path d="M38 72 Q50 80 62 72" stroke="#2E302A" stroke-width="3.5" fill="none"/>',
   };
   const objSVG = (o, size) => `<svg viewBox="0 0 100 100" width="${size || 90}" height="${size || 90}" aria-hidden="true">${OBJ[o] || ''}</svg>`;
 
@@ -901,7 +1026,7 @@ const DATA = {"content":{"version":2,"built":"2026-11-01","setting":"The Museum 
       <h2 style="font-size:28px">${n ? 'Tonight’s case: a mystery object!' : 'Every Night Case is solved!'}</h2>
       <p>${n ? esc(n.tease) : 'A new daily case is waiting every day, and you can ask for more any time.'}</p>
       <div class="row">${n ? '' : `<button class="btn" id="ncDaily">Today’s case #${todayNum()}${gdone(todayNum()) ? ' · solved' : ''}</button>`}<button class="btn${n ? '' : ' alt'}" id="ncGo">${n ? (cprog(n.id).step ? 'Keep solving' : 'Open the case file') : 'See all cases'}</button>
-        <button class="btn alt" id="ncWing">My Wing · ${d} object${d === 1 ? '' : 's'}</button></div></div></div></section>`;
+        <button class="btn alt" id="ncWing">My Wing · ${gotObjs().length} object${gotObjs().length === 1 ? '' : 's'}</button></div></div></div></section>`;
   }
   function bindBanner() {
     const g = document.getElementById('ncGo'); if (g) g.onclick = () => { const n = nextCase(); cur = n ? n.id : null; cst = null; gcur = null; sfx.tap(); go('cases'); };
@@ -1243,16 +1368,17 @@ const DATA = {"content":{"version":2,"built":"2026-11-01","setting":"The Museum 
   }
   const gLabel = G => G.lvl === 'code' ? 'Challenge' : DOOR[G.lvl];
   const gCode = G => G.rungs ? CaseEngine.codeOf(G.num, G.rungs) : String(G.num);
-  function numFor(id) { for (let i = 0; i < 500; i++) { const n = 1000 + Math.floor(Math.random() * 9000); if (CaseEngine.objectFor(n, CASES).id === id && !gdone(n)) return n; } return randomNum(); }
+  function numFor(id) { for (let i = 0; i < 500; i++) { const n = 1000 + Math.floor(Math.random() * 9000); if (CaseEngine.objectFor(n, ALLOBJ).id === id && !gdone(n)) return n; } return randomNum(); }
   function gMiss(b, el, text) { gst.miss = (gst.miss || 0) + 1; miss(b, el, text); }
   const gCount = () => Object.keys(S.gdone || {}).length;
-  const gCase = G => CaseEngine.make(G.num, G.rungs || G.lvl || 'sieve', CASES);
+  // A case started before v5 has no G.obj: it keeps the object it was started with (picked from the 10 Night Case objects).
+  const gCase = G => CaseEngine.make(G.num, G.rungs || G.lvl || 'sieve', ALLOBJ, G.obj || CaseEngine.objectFor(G.num, CASES).id);
   function randomNum() { for (let i = 0; i < 60; i++) { const n = 1000 + Math.floor(Math.random() * 9000); if (!gdone(n) && n !== todayNum()) return n; } return 1000 + Math.floor(Math.random() * 9000); }
   function openGen(input) {
     const PC = CaseEngine.parseCode(input); if (!PC) return false;
     const num = PC.num, R = PC.rungs;
     const same = S.gen && S.gen.num === num && S.gen.lock < 3 && (!R || (S.gen.rungs && gCode(S.gen) === CaseEngine.codeOf(num, R)));
-    if (!same) { S.gen = { num, lvl: R ? 'code' : null, rungs: R || null, lock: 0, hinted: false, stretch: null }; save(); }
+    if (!same) { S.gen = { num, lvl: R ? 'code' : null, rungs: R || null, lock: 0, hinted: false, stretch: null, obj: CaseEngine.objectFor(num, ALLOBJ).id }; save(); }
     gcur = num; gst = null; cur = null; cst = null; sfx.tap();
     go('cases'); window.scrollTo(0, 0); return true;
   }
@@ -1459,11 +1585,56 @@ const DATA = {"content":{"version":2,"built":"2026-11-01","setting":"The Museum 
   }
 
   // ---------- my wing ----------
-  let wingSort = 'date';
+  let wingSort = 'date', wingPick = null, recTab = 'old', olderQ = null, olderRun = 0;
+  const gotObjs = () => ALLOBJ.filter(o => S.wing && S.wing[o.id]);
+  const fmtSize = cm => cm == null ? '' : cm >= 100 ? `${(cm / 100).toLocaleString(undefined, { maximumFractionDigits: 2 })} m` : `${cm.toLocaleString()} cm`;
+  const homeMiles = o => miles(HOME.lat, HOME.lon, o.lat, o.lon);
+  const REC = {
+    old: ['Oldest', (a, b) => a.year - b.year, o => `${yearsAgo(o.year).toLocaleString()} years old`, () => true],
+    new: ['Newest', (a, b) => b.year - a.year, o => `${yearsAgo(o.year).toLocaleString()} years old`, () => true],
+    big: ['Biggest', (a, b) => cardOf(b).size - cardOf(a).size, o => fmtSize(cardOf(o).size), o => cardOf(o).size != null],
+    small: ['Smallest', (a, b) => cardOf(a).size - cardOf(b).size, o => fmtSize(cardOf(o).size), o => cardOf(o).size != null],
+    far: ['Farthest', (a, b) => homeMiles(b) - homeMiles(a), o => `${homeMiles(o).toLocaleString()} miles`, () => true],
+    rare: ['Rarest', (a, b) => (cardOf(b).rarity || 0) - (cardOf(a).rarity || 0) || a.year - b.year, o => RARITY[cardOf(o).rarity || 1], () => true],
+  };
+  function factCard(o) {
+    const c = cardOf(o), nc = CASES.some(x => x.id === o.id), w = S.wing[o.id] || {};
+    const rows = [['Made of', c.material], ['Size', c.sizeSay || fmtSize(c.size) || 'Not measured yet'], ['How old', `${yearsAgo(o.year).toLocaleString()} years old (${o.when})`],
+      ['Who used it', c.usedBy], ['What for', c.usedFor], ['Kind', c.kind], ['Rarity', RARITY[c.rarity || 1]], ['Where it is now', c.museum], ['From your house', `${homeMiles(o).toLocaleString()} miles`]].filter(r => r[1]);
+    return `<section class="plaque factcard" id="wFact"><div class="ph"><h3>${esc(o.name)}</h3><span class="cat">Fact card</span></div>
+      <div class="label-card">${objSVG(o.obj, 110)}<div>${ccivTag(o.civ)}<p>${esc(o.place)}</p><p class="muted">${esc(o.label.fact[0])}</p>${w.sharp ? '<span class="sealtag">Sharp Eye</span>' : ''}</div></div>
+      <dl class="facts">${rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+      <div class="row" style="margin-top:10px">${nc ? `<button class="btn" id="wOpenCase">Open its Night Case</button>` : `<button class="btn" id="wRematch">Solve a new case for it</button>`}<button class="btn alt" id="wClose">Close the card</button></div></section>`;
+  }
+  function recordBoard(got) {
+    const [label, sort, say, ok] = REC[recTab], list = got.filter(ok).sort(sort).slice(0, 5);
+    return `<section class="plaque"><div class="ph"><h3>My record lists</h3><span class="cat">Top 5</span></div>
+      <div class="row tabs" style="margin-top:8px">${Object.keys(REC).map(k => `<button data-rec="${k}" aria-pressed="${recTab === k}">${REC[k][0]}</button>`).join('')}</div>
+      ${list.length ? `<ol class="records">${list.map(o => `<li><button class="reclink" data-wo="${o.id}">${objSVG(o.obj, 44)}<b>${esc(o.name)}</b><span>${esc(say(o))}</span></button></li>`).join('')}</ol>`
+        : `<p class="muted" style="margin-top:8px">None of your objects has a size measured yet.</p>`}
+      ${recTab === 'big' || recTab === 'small' ? `<p class="muted note">Only objects with a measured size are on this list.</p>` : ''}</section>`;
+  }
+  function olderPair(got) {
+    for (let i = 0; i < 80; i++) {
+      const a = got[Math.floor(Math.random() * got.length)], b = got[Math.floor(Math.random() * got.length)];
+      if (a !== b && Math.abs(a.year - b.year) >= 300 && !(olderQ && [olderQ.a, olderQ.b].includes(a.id) && [olderQ.a, olderQ.b].includes(b.id))) return { a: a.id, b: b.id, done: false };
+    }
+    return null;
+  }
+  function olderGame(got) {
+    if (got.length < 3) return `<section class="plaque"><div class="ph"><h3>Which is older?</h3><span class="cat">Game</span></div><p class="muted" style="margin-top:6px">Collect 3 objects to play.</p></section>`;
+    if (!olderQ) olderQ = olderPair(got);
+    if (!olderQ) return '';
+    const A = objById(olderQ.a), B = objById(olderQ.b), old = A.year < B.year ? A : B, gap = Math.abs(A.year - B.year);
+    return `<section class="plaque" id="wOlder"><div class="ph"><h3>Which is older?</h3><span class="cat">Game · ${olderRun} in a row${S.olderBest ? ` · best ${S.olderBest}` : ''}</span></div>
+      <div class="row older" style="margin-top:10px">${[A, B].map(o => `<button class="ochoice" data-old="${o.id}"${olderQ.done ? ' disabled' : ''}>${objSVG(o.obj, 64)}<b>${esc(o.name)}</b>${olderQ.done ? `<span>${esc(o.when)}</span>` : ''}</button>`).join('')}</div>
+      <p class="note" data-note aria-live="polite"></p>
+      ${olderQ.done ? `<div class="explain good"><b>Yes, the ${esc(old.name)}.</b> It is about ${gap.toLocaleString()} years older.<div class="row" style="margin-top:10px"><button class="btn" id="wOlderNext">Another pair</button></div></div>` : ''}</section>`;
+  }
   function wingView() {
-    const got = CASES.filter(c => cdone(c.id));
-    const list = got.slice().sort((a, b) => wingSort === 'date' ? a.year - b.year : wingSort === 'far' ? miles(HOME.lat, HOME.lon, b.lat, b.lon) - miles(HOME.lat, HOME.lon, a.lat, a.lon) : a.name.localeCompare(b.name));
-    const MIN = -3000, MAX = 2026, X = y => 40 + (y - MIN) / (MAX - MIN) * 920;
+    const got = gotObjs();
+    const list = got.slice().sort((a, b) => wingSort === 'date' ? a.year - b.year : wingSort === 'far' ? homeMiles(b) - homeMiles(a) : a.name.localeCompare(b.name));
+    const MIN = -3500, MAX = 2026, X = y => 40 + (y - MIN) / (MAX - MIN) * 920;
     const road = `<svg viewBox="0 0 1000 ${80 + got.length * 26}" class="ncroad" aria-label="Your objects on the Time Road"><rect x="30" y="34" width="940" height="10" rx="5" fill="#3A477F"/>
       ${[-3000, -2000, -1000, 1, 1000, 2000].map(t => `<path d="M${X(t)} 30 V48" stroke="#AEB3CF" stroke-width="2"/><text x="${X(t)}" y="20" text-anchor="middle" font-size="15" fill="#625744">${t === 1 ? '1 CE' : t < 0 ? -t + ' BCE' : t}</text>`).join('')}
       ${got.slice().sort((a, b) => a.year - b.year).map((c, i) => `<path d="M${X(c.year)} 44 V${66 + i * 26}" stroke="${ccivColor(c.civ)}" stroke-width="2"/><circle cx="${X(c.year)}" cy="39" r="7" fill="${ccivColor(c.civ)}" stroke="#fff" stroke-width="2"/>
@@ -1472,17 +1643,33 @@ const DATA = {"content":{"version":2,"built":"2026-11-01","setting":"The Museum 
     const map = worldSVG(got.map(c => { const [x, y] = mproj(c.lat, c.lon), mx = (x + hx) / 2, my = Math.min(y, hy) - 60;
       return `<path d="M${hx} ${hy} Q${mx} ${my} ${x} ${y}" stroke="${ccivColor(c.civ)}" stroke-width="2.5" fill="none" stroke-dasharray="7 6"/><circle cx="${x}" cy="${y}" r="9" fill="${ccivColor(c.civ)}" stroke="#fff" stroke-width="2"/>`; }).join('')
       + `<circle cx="${hx}" cy="${hy}" r="8" fill="#7FD1FF" stroke="#0E1330" stroke-width="2"/><text x="${hx + 10}" y="${hy + 22}" font-size="16" fill="#7FD1FF" font-weight="700" stroke="#1B2A55" stroke-width="5" paint-order="stroke">Your house</text>`, 'Where your objects came from');
-    app.innerHTML = `<section class="plaque"><div class="roomhead">${img('scout', got.length ? 'happy' : 'rest', 'Nefertiti')}<div style="min-width:0"><span class="cat">My Wing · ${got.length}/${CASES.length} objects</span>
-        <h2>Felix’s Wing of Mysteries Solved</h2><p style="margin-top:6px">${got.length ? 'Every object you solve gets a lit case, a spot on your Time Road and a route on your map.' : 'Your wing is empty so far. Solve a night case to fill your first display case!'}</p>${gCount() ? `<p class="muted" style="margin-top:4px">Daily cases solved: ${gCount()}</p>` : ''}</div></div></section>
+    const pick = wingPick && S.wing[wingPick] ? objById(wingPick) : null;
+    app.innerHTML = `<section class="plaque"><div class="roomhead">${img('scout', got.length ? 'happy' : 'rest', 'Nefertiti')}<div style="min-width:0"><span class="cat">My Wing · ${got.length}/${ALLOBJ.length} objects</span>
+        <h2>Felix’s Wing of Mysteries Solved</h2><p style="margin-top:6px">${got.length ? 'Tap an object to see its fact card. Night Cases and daily cases both fill your cases.' : 'Your wing is empty so far. Solve a night case to fill your first display case!'}</p>${gCount() ? `<p class="muted" style="margin-top:4px">Daily cases solved: ${gCount()}</p>` : ''}</div></div></section>
+      ${pick ? factCard(pick) : ''}
       ${got.length ? `<div class="row tabs">${[['date', 'Oldest first'], ['far', 'Farthest away'], ['abc', 'A to Z']].map(([k, t]) => `<button data-ws="${k}" aria-pressed="${wingSort === k}">${t}</button>`).join('')}</div>` : ''}
-      <div class="wing">${list.map(c => `<button class="wcase" data-wc="${c.id}"><div class="glass">${objSVG(c.obj, 96)}</div><div class="wl"><b>${esc(c.name)}</b><span>${esc(c.when)} · ${esc(c.place)}</span>${S.wing[c.id].sharp ? '<span class="sealtag">Sharp Eye</span>' : ''}</div></button>`).join('')}
-        ${CASES.filter(c => !cdone(c.id)).map(() => `<div class="wcase empty"><div class="glass"><span>?</span></div><div class="wl"><span>Empty case</span></div></div>`).join('')}</div>
-      ${got.length ? `<section class="plaque"><div class="ph"><h3>My Time Road</h3><span class="cat">Chart</span></div><div class="scroll" style="margin-top:8px">${road}</div></section>
+      <div class="wing">${list.map(c => `<button class="wcase${wingPick === c.id ? ' picked' : ''}" data-wo="${c.id}" aria-label="${esc(c.name)}: open its fact card"><div class="glass">${objSVG(c.obj, 96)}</div><div class="wl"><b>${esc(c.name)}</b><span>${esc(c.when)} · ${esc(c.place)}</span>${S.wing[c.id].sharp ? '<span class="sealtag">Sharp Eye</span>' : ''}</div></button>`).join('')}
+        ${ALLOBJ.filter(c => !S.wing[c.id]).map(() => `<div class="wcase empty"><div class="glass"><span>?</span></div><div class="wl"><span>Empty case</span></div></div>`).join('')}</div>
+      ${got.length ? recordBoard(got) + olderGame(got) + `<section class="plaque"><div class="ph"><h3>My Time Road</h3><span class="cat">Chart</span></div><div class="scroll" style="margin-top:8px">${road}</div></section>
       <section class="plaque"><div class="ph"><h3>Where my objects came from</h3><span class="cat">Map</span></div><div class="scroll" style="margin-top:8px">${map}</div>
-        <p class="muted" style="margin-top:6px">Farthest: ${(() => { const f = got.slice().sort((a, b) => miles(HOME.lat, HOME.lon, b.lat, b.lon) - miles(HOME.lat, HOME.lon, a.lat, a.lon))[0]; return `${esc(f.name)}, ${miles(HOME.lat, HOME.lon, f.lat, f.lon).toLocaleString()} miles`; })()}. Oldest: ${(() => { const o = got.slice().sort((a, b) => a.year - b.year)[0]; return `${esc(o.name)}, ${yearsAgo(o.year).toLocaleString()} years old`; })()}.</p></section>` : ''}
+        <p class="muted" style="margin-top:6px">Farthest: ${(() => { const f = got.slice().sort(REC.far[1])[0]; return `${esc(f.name)}, ${homeMiles(f).toLocaleString()} miles`; })()}. Oldest: ${(() => { const o = got.slice().sort(REC.old[1])[0]; return `${esc(o.name)}, ${yearsAgo(o.year).toLocaleString()} years old`; })()}.</p></section>` : ''}
       <div class="row"><button class="btn" id="wCases">${nextCase() ? 'Solve the next case' : 'All case files'}</button><button class="btn alt" id="wHome" style="color:var(--mist)">Back to the museum</button></div>`;
     app.querySelectorAll('[data-ws]').forEach(b => b.onclick = () => { wingSort = b.dataset.ws; sfx.tap(); keepY(wingView); });
-    app.querySelectorAll('[data-wc]').forEach(b => b.onclick = () => { cur = b.dataset.wc; cst = null; go('cases'); });
+    app.querySelectorAll('[data-rec]').forEach(b => b.onclick = () => { recTab = b.dataset.rec; sfx.tap(); keepY(wingView); });
+    app.querySelectorAll('[data-wo]').forEach(b => b.onclick = () => { wingPick = b.dataset.wo; sfx.tap(); wingView(); const fc = document.getElementById('wFact'); if (fc && fc.scrollIntoView) fc.scrollIntoView({ block: 'start', behavior: 'smooth' }); });
+    const $ = id => document.getElementById(id);
+    if ($('wClose')) $('wClose').onclick = () => { wingPick = null; sfx.tap(); keepY(wingView); };
+    if ($('wOpenCase')) $('wOpenCase').onclick = () => { cur = pick.id; cst = null; wingPick = null; go('cases'); };
+    if ($('wRematch')) $('wRematch').onclick = () => { const id = pick.id; wingPick = null; openGen(numFor(id)); };
+    const og = $('wOlder');
+    if (og) {
+      og.querySelectorAll('[data-old]').forEach(b => b.onclick = () => {
+        const A = objById(olderQ.a), B = objById(olderQ.b), right = (A.year < B.year ? A : B).id;
+        if (b.dataset.old === right) { olderQ.done = true; olderRun++; if (olderRun > (S.olderBest || 0)) { S.olderBest = olderRun; save(); } sfx.right(); keepY(wingView); }
+        else { olderRun = 0; miss(b, og, 'Not that one. Your Time Road further down shows where each object sits. Try again.'); }
+      });
+      if ($('wOlderNext')) $('wOlderNext').onclick = () => { olderQ = olderPair(got) || null; sfx.tap(); keepY(wingView); };
+    }
     document.getElementById('wCases').onclick = () => { const n = nextCase(); cur = n ? n.id : null; cst = null; go('cases'); };
     document.getElementById('wHome').onclick = () => go('home');
   }
@@ -3121,7 +3308,7 @@ const DATA = {"content":{"version":2,"built":"2026-11-01","setting":"The Museum 
 </script>
 <!-- app-version: start -->
 <!-- Kept in step with BATON.md. To change it, change BATON.md and run tools/sync_versions.py. -->
-<script>window.APP_VERSION={"app": "History Lab", "code": "WGT-121", "version": "v4", "date": "2026-12-23"};</script>
+<script>window.APP_VERSION={"app": "History Lab", "code": "WGT-121", "version": "v5", "date": "2026-12-23"};</script>
 <!-- app-version: end -->
 </body>
 </html>
