@@ -233,18 +233,25 @@
   function hash(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
   function shuffle(a, seed) { let x = seed || 1; for (let i = a.length - 1; i > 0; i--) { x = (Math.imul(x, 1103515245) + 12345) >>> 0; const j = x % (i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 
+  // Random order, with a different picture on every card for as long as there are unused ones.
+  function spread(list) {
+    for (let i = list.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [list[i], list[j]] = [list[j], list[i]]; }
+    const used = {}, turn = new Map(list.map(x => [x, used[x.c.img] = (used[x.c.img] || 0) + 1]));
+    return list.sort((a, b) => turn.get(a) - turn.get(b));
+  }
+
   function buildRound(deckIds, size, dueOnly) {
     const t = today(), due = [], fresh = [];
     deckIds.forEach(id => {
       const d = DECKS[id]; if (!d) return;
       const f = [];
       d.cards.forEach(c => { const r = rec(id, c.id); if (r) { if (r.d <= t) due.push({ id, c, r }); } else f.push({ id, c }); });
-      fresh.push(f);
+      fresh.push(d.random ? spread(f) : f);
     });
     due.sort((p, q) => (p.r.d < q.r.d ? -1 : p.r.d > q.r.d ? 1 : p.r.b - q.r.b));
     const pick = due.slice(0, size);
     if (!dueOnly) {
-      // New cards: in each deck's own order (easiest first), taken in turn across decks.
+      // New cards: in each deck's own order (easiest first) unless the deck is marked random, taken in turn across decks.
       let k = 0;
       while (pick.length < size && fresh.some(f => f.length)) { const f = fresh[k % fresh.length]; if (f.length) pick.push(f.shift()); k++; }
     }

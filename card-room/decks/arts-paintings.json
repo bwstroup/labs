@@ -2,6 +2,7 @@
   "id": "arts-paintings",
   "tile": "arts",
   "name": "Name the painting",
+  "random": true,
   "blurb": "See a work from Art Room and name its maker, its title and, where Art Room places it, its period.",
   "sources": [
     "Art Room"
