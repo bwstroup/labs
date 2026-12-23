@@ -6,8 +6,9 @@
   const TILES = [
     { id: 'math', name: 'Math', line: 'Facts, shapes, trig, calculus and special numbers', decks:
       ['math-add', 'math-sub', 'math-mul', 'math-div', 'math-number', 'math-algebra', 'math-shapes', 'math-trig', 'math-calculus', 'math-linalg', 'math-stats', 'math-structures', 'math-special'] },
-    { id: 'language', name: 'Language', line: 'Japanese, the sounds of languages, Toki Pona and English words', decks:
-      ['lang-hiragana', 'lang-katakana', 'lang-kanji-n5', 'lang-kanji-n4', 'lang-kanji-n3', 'lang-jp-words', 'lang-sounds', 'lang-tokipona', 'lang-wordplay', 'lang-origins'] },
+    { id: 'language', name: 'Language', line: 'Japanese, the sounds of languages, Toki Pona, English words, acronyms and famous phrases', decks:
+      ['lang-hiragana', 'lang-katakana', 'lang-kanji-n5', 'lang-kanji-n4', 'lang-kanji-n3', 'lang-jp-words', 'lang-sounds', 'lang-tokipona', 'lang-wordplay', 'lang-origins',
+        'lang-acronyms', 'lang-phrases-1', 'lang-phrases-2', 'lang-phrases-3'] },
     { id: 'arts', name: 'Arts', line: 'Paintings, eras, composers, chords and music terms', decks:
       ['arts-paintings', 'arts-eras', 'arts-looking', 'arts-chords', 'arts-staff', 'arts-keys', 'arts-terms', 'arts-composers', 'arts-messiaen', 'arts-literature'] },
     { id: 'science', name: 'Science', line: 'Physics, reactions, life, plants, the Earth and engineering', decks:
@@ -188,10 +189,11 @@
     const d = DECKS[id], s = stats([id]);
     const t = TILES.find(x => x.decks.includes(id));
     const five = !!d.five;
+    const initials = /^lang-(acronyms|phrases)/.test(id);
     const canChoose = d.cards.some(c => c.pool || c.choices);
     const typed = isTyped(id);
     const sizeBtns = SIZES.map(n => `<button class="seg ${store.settings.size === n ? 'on' : ''}" data-act="size" data-n="${n}" aria-pressed="${store.settings.size === n}">${n}</button>`).join('');
-    const modeBtns = typed ? '<p class="small muted">The clock starts when you tap Start. Type each answer on the keypad, or on a keyboard.</p>' : five ? '<p class="small muted">Every card has five choices. The "?" in the picture is what you are asked for.</p>' : canChoose ? `
+    const modeBtns = typed ? '<p class="small muted">The clock starts when you tap Start. Type each answer on the keypad, or on a keyboard.</p>' : five ? '<p class="small muted">Every card has five choices. The "?" in the picture is what you are asked for.</p>' : initials ? `<p class="small muted">${id === 'lang-acronyms' ? 'Say what the letters stand for, then check.' : 'Each letter starts one word. Say the whole phrase, then check.'}</p>` : canChoose ? `
       <div class="set"><span class="set-label">Answer by</span>
         <button class="seg ${store.settings.mode === 'recall' ? 'on' : ''}" data-act="mode" data-m="recall" aria-pressed="${store.settings.mode === 'recall'}">Recall</button>
         <button class="seg ${store.settings.mode === 'choose' ? 'on' : ''}" data-act="mode" data-m="choose" aria-pressed="${store.settings.mode === 'choose'}">Choose from 4</button>
@@ -292,6 +294,7 @@
     if (c.input) return padCard(item);
     const ch = choicesFor(item);
     const big = /^lang-(hiragana|katakana|kanji|jp-words)/.test(item.id) && String(c.front).length <= 4;
+    const initials = /^lang-(acronyms|phrases)/.test(item.id);
     const pic = c.img ? `<figure class="pic"><img src="${esc(c.img)}" alt="${esc(c.imgAlt || '')}"></figure>` : c.svg ? `<div class="pic">${c.svg}</div>` : c.ask ? `<div id="scheme">${scheme(item.id, c, false)}</div>` : '';
     const progress = `<div class="progress" aria-label="Card ${s.i + 1} of ${s.queue.length}">${s.queue.map((_, k) => `<i class="${k < s.i ? 'done' : k === s.i ? 'now' : ''}"></i>`).join('')}</div>`;
     const answerArea = () => {
@@ -302,7 +305,7 @@
       screen(`
         <header class="top">${btn('End round', 'end', 'quiet')}<span class="count">${s.i + 1} of ${s.queue.length}</span></header>
         ${progress}
-        <article class="card ${big ? 'lang-big' : ''}">
+        <article class="card ${big ? 'lang-big' : initials ? 'initials' : ''}">
           ${pic}
           <div class="front">${rich(c.front)}</div>
           <div id="answer">${answerArea()}</div>

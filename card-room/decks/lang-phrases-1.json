@@ -1,0 +1,630 @@
+{
+ "id": "lang-phrases-1",
+ "tile": "language",
+ "name": "First letters: level 1",
+ "blurb": "Everyday sayings and lines that everyone knows, shown as first letters only.",
+ "recall": true,
+ "sources": [
+  "Card Room"
+ ],
+ "cards": [
+  {
+   "id": "ph-keep-calm-and-carry-on",
+   "front": "KCACO",
+   "back": "Keep calm and carry on.",
+   "why": "A British poster printed in 1939 and hardly used until it was rediscovered in 2000.",
+   "from": "Famous phrases · Level 1"
+  },
+  {
+   "id": "ph-long-time-no-see",
+   "front": "LTNS",
+   "back": "Long time no see.",
+   "from": "Famous phrases · Level 1"
+  },
+  {
+   "id": "ph-you-snooze-you-lose",
+   "front": "YSYL",
+   "back": "You snooze, you lose.",
+   "from": "Famous phrases · Level 1"
+  },
+  {
+   "id": "ph-ready-set-go",
+   "front": "RSG",
+   "back": "Ready, set, go.",
+   "from": "Famous phrases · Level 1"
+  },
+  {
+   "id": "ph-money-cant-buy-happiness",
+   "front": "MCBH",
+   "back": "Money can't buy happiness.",
+   "from": "Famous phrases · Level 1"
+  },
+  {
+   "id": "ph-kill-two-birds-with-one-stone",
+   "front": "KTBWOS",
+   "back": "Kill two birds with one stone.",
+   "from": "Famous phrases · Level 1"
+  },
+  {
+   "id": "ph-dont-judge-a-book-by-its-cover",
+   "front": "DJABBIC",
+   "back": "Don't judge a book by its cover.",
+   "from": "Famous phrases · Level 1"
+  },
+  {
+   "id": "ph-last-but-not-least",
+   "front": "LBNL",
+   "back": "Last but not least.",
+   "from": "Famous phrases · Level 1"
+  },
+  {
+   "id": "ph-the-ball-is-in-your-court",
+   "front": "TBIIYC",
+   "back": "The ball is in your court.",
+   "from": "Famous phrases · Level 1"
+  },
+  {
+   "id": "ph-raining-cats-and-dogs",
+   "front": "RCAD",
+   "back": "Raining cats and dogs.",
+   "from": "Famous phrases · Level 1"
+  },
+  {
+   "id": "ph-dont-put-all-your-eggs-in-one-basket",
+   "front": "DPAYEIOB",
+   "back": "Don't put all your eggs in one basket.",
+   "from": "Famous phrases · Level 1"
+  },
+  {
+   "id": "ph-twinkle-twinkle-little-star",
+   "front": "TTLS",
+   "back": "Twinkle, twinkle, little star.",
+   "from": "Famous phrases · Level 1"
+  },
+  {
+   "id": "ph-i-have-a-dream",
+   "front": "IHAD",
+   "back": "I have a dream.",
+   "why": "Martin Luther King Jr., 1963.",
+   "from": "Famous phrases · Level 1"
+  },
+  {
+   "id": "ph-the-more-the-merrier",
+   "front": "TMTM",
+   "back": "The more the merrier.",
+   "from": "Famous phrases · Level 1"
+  },
+  {
+   "id": "ph-under-the-weather",
+   "front": "UTW",
+   "back": "Under the weather.",
+   "from": "Famous phrases · Level 1"
+  },
+  {
+   "id": "ph-home-is-where-the-heart-is",
+   "front": "HIWTHI",
+   "back": "Home is where the heart is.",
+   "from": "Famous phrases · Level 1"
+  },
+  {
+   "id": "ph-easy-come-easy-go",
+   "front": "ECEG",
+   "back": "Easy come, easy go.",
+   "from": "Famous phrases · Level 1"
+  },
+  {
+   "id": "ph-out-of-sight-out-of-mind",
+   "front": "OOSOOM",
+   "back": "Out of sight, out of mind.",
+   "from": "Famous phrases · Level 1"
+  },
+  {
+   "id": "ph-e-t-phone-home",
+   "front": "ETPH",
+   "back": "E.T. phone home.",
+   "why": "E.T. the Extra-Terrestrial.",
+   "from": "Famous phrases · Level 1"
+  },
+  {
+   "id": "ph-houston-we-have-a-problem",
+   "front": "HWHAP",
+   "back": "Houston, we have a problem.",
+   "why": "The Apollo 13 film. The astronauts actually said, \"Houston, we've had a problem.\"",
+   "from": "Famous phrases · Level 1"
+  },
+  {
+   "id": "ph-speak-of-the-devil",
+   "front": "SOTD",
+   "back": "Speak of the devil.",
+   "from": "Famous phrases · Level 1"
+  },
+  {
+   "id": "ph-so-far-so-good",
+   "front": "SFSG",
+   "back": "So far, so good.",
+   "from": "Famous phrases · Level 1"
+  },
+  {
+   "id": "ph-two-heads-are-better-than-one",
+   "front": "THABTO",
+   "back": "Two heads are better than one.",
+   "from": "Famous phrases · Level 1"
+  },
+  {
+   "id": "ph-better-safe-than-sorry",
+   "front": "BSTS",
+   "back": "Better safe than sorry.",
+   "from": "Famous phrases · Level 1"
+  },
+  {
+   "id": "ph-once-upon-a-time",
+   "front": "OUAT",
+   "back": "Once upon a time.",
+   "from": "Famous phrases · Level 1"
+  },
+  {
+   "id": "ph-an-eye-for-an-eye",
+   "front": "AEFAE",
+   "back": "An eye for an eye.",
+   "from": "Famous phrases · Level 1"
+  },
+  {
+   "id": "ph-it-takes-two-to-tango",
+   "front": "ITTTT",
+   "back": "It takes two to tango.",
+   "from": "Famous phrases · Level 1"
+  },
+  {
+   "id": "ph-merry-christmas-and-a-happy-new-year",
+   "front": "MCAAHNY",
+   "back": "Merry Christmas and a Happy New Year.",
+   "from": "Famous phrases · Level 1"
+  },
+  {
+   "id": "ph-first-come-first-served",
+   "front": "FCFS",
+   "back": "First come, first served.",
+   "from": "Famous phrases · Level 1"
+  },
+  {
+   "id": "ph-one-small-step-for-man-one-giant-leap-for-mankind",
+   "front": "OSSFMOGLFM",
+   "back": "One small step for man, one giant leap for mankind.",
+   "why": "Neil Armstrong, 1969. Armstrong said the intended words were \"for a man\".",
+   "from": "Famous phrases · Level 1"
+  },
+  {
+   "id": "ph-time-flies-when-youre-having-fun",
+   "front": "TFWYHF",
+   "back": "Time flies when you're having fun.",
+   "from": "Famous phrases · Level 1"
+  },
+  {
+   "id": "ph-you-cant-teach-an-old-dog-new-tricks",
+   "front": "YCTAODNT",
+   "back": "You can't teach an old dog new tricks.",
+   "from": "Famous phrases · Level 1"
+  },
+  {
+   "id": "ph-look-before-you-leap",
+   "front": "LBYL",
+   "back": "Look before you leap.",
+   "from": "Famous phrases · Level 1"
+  },
+  {
+   "id": "ph-laughter-is-the-best-medicine",
+   "front": "LITBM",
+   "back": "Laughter is the best medicine.",
+   "from": "Famous phrases · Level 1"
+  },
+  {
+   "id": "ph-dont-count-your-chickens-before-they-hatch",
+   "front": "DCYCBTH",
+   "back": "Don't count your chickens before they hatch.",
+   "from": "Famous phrases · Level 1"
+  },
+  {
+   "id": "ph-let-sleeping-dogs-lie",
+   "front": "LSDL",
+   "back": "Let sleeping dogs lie.",
+   "from": "Famous phrases · Level 1"
+  },
+  {
+   "id": "ph-when-pigs-fly",
+   "front": "WPF",
+   "back": "When pigs fly.",
+   "from": "Famous phrases · Level 1"
+  },
+  {
+   "id": "ph-humpty-dumpty-sat-on-a-wall",
+   "front": "HDSOAW",
+   "back": "Humpty Dumpty sat on a wall.",
+   "from": "Famous phrases · Level 1"
+  },
+  {
+   "id": "ph-give-me-liberty-or-give-me-death",
+   "front": "GMLOGMD",
+   "back": "Give me liberty, or give me death.",
+   "why": "Attributed to Patrick Henry, 1775.",
+   "from": "Famous phrases · Level 1"
+  },
+  {
+   "id": "ph-what-goes-around-comes-around",
+   "front": "WGACA",
+   "back": "What goes around comes around.",
+   "from": "Famous phrases · Level 1"
+  },
+  {
+   "id": "ph-curiosity-killed-the-cat",
+   "front": "CKTC",
+   "back": "Curiosity killed the cat.",
+   "from": "Famous phrases · Level 1"
+  },
+  {
+   "id": "ph-an-apple-a-day-keeps-the-doctor-away",
+   "front": "AAADKTDA",
+   "back": "An apple a day keeps the doctor away.",
+   "from": "Famous phrases · Level 1"
+  },
+  {
+   "id": "ph-a-picture-is-worth-a-thousand-words",
+   "front": "APIWATW",
+   "back": "A picture is worth a thousand words.",
+   "from": "Famous phrases · Level 1"
+  },
+  {
+   "id": "ph-back-to-the-drawing-board",
+   "front": "BTTDB",
+   "back": "Back to the drawing board.",
+   "from": "Famous phrases · Level 1"
+  },
+  {
+   "id": "ph-great-minds-think-alike",
+   "front": "GMTA",
+   "back": "Great minds think alike.",
+   "from": "Famous phrases · Level 1"
+  },
+  {
+   "id": "ph-happy-birthday-to-you",
+   "front": "HBTY",
+   "back": "Happy birthday to you.",
+   "from": "Famous phrases · Level 1"
+  },
+  {
+   "id": "ph-hit-the-nail-on-the-head",
+   "front": "HTNOTH",
+   "back": "Hit the nail on the head.",
+   "from": "Famous phrases · Level 1"
+  },
+  {
+   "id": "ph-we-the-people-of-the-united-states",
+   "front": "WTPOTUS",
+   "back": "We the People of the United States.",
+   "why": "The Constitution's Preamble.",
+   "from": "Famous phrases · Level 1"
+  },
+  {
+   "id": "ph-no-pain-no-gain",
+   "front": "NPNG",
+   "back": "No pain, no gain.",
+   "from": "Famous phrases · Level 1"
+  },
+  {
+   "id": "ph-two-wrongs-dont-make-a-right",
+   "front": "TWDMAR",
+   "back": "Two wrongs don't make a right.",
+   "from": "Famous phrases · Level 1"
+  },
+  {
+   "id": "ph-the-best-of-both-worlds",
+   "front": "TBOBW",
+   "back": "The best of both worlds.",
+   "from": "Famous phrases · Level 1"
+  },
+  {
+   "id": "ph-to-be-or-not-to-be-that-is-the-question",
+   "front": "TBONTBTITQ",
+   "back": "To be or not to be, that is the question.",
+   "why": "Hamlet.",
+   "from": "Famous phrases · Level 1"
+  },
+  {
+   "id": "ph-theres-no-place-like-home",
+   "front": "TNPLH",
+   "back": "There's no place like home.",
+   "why": "Dorothy's line in The Wizard of Oz; the saying is older.",
+   "from": "Famous phrases · Level 1"
+  },
+  {
+   "id": "ph-love-thy-neighbor-as-thyself",
+   "front": "LTNAT",
+   "back": "Love thy neighbor as thyself.",
+   "from": "Famous phrases · Level 1"
+  },
+  {
+   "id": "ph-the-grass-is-always-greener-on-the-other-side-of-the-fence",
+   "front": "TGIAGOTOSOTF",
+   "back": "The grass is always greener on the other side of the fence.",
+   "from": "Famous phrases · Level 1"
+  },
+  {
+   "id": "ph-do-unto-others-as-you-would-have-them-do-unto-you",
+   "front": "DUOAYWHTDUY",
+   "back": "Do unto others as you would have them do unto you.",
+   "why": "The Golden Rule.",
+   "from": "Famous phrases · Level 1"
+  },
+  {
+   "id": "ph-when-in-rome-do-as-the-romans-do",
+   "front": "WIRDATRD",
+   "back": "When in Rome, do as the Romans do.",
+   "from": "Famous phrases · Level 1"
+  },
+  {
+   "id": "ph-rome-wasnt-built-in-a-day",
+   "front": "RWBIAD",
+   "back": "Rome wasn't built in a day.",
+   "from": "Famous phrases · Level 1"
+  },
+  {
+   "id": "ph-all-that-glitters-is-not-gold",
+   "front": "ATGING",
+   "back": "All that glitters is not gold.",
+   "why": "Shakespeare wrote \"All that glisters\", in The Merchant of Venice.",
+   "from": "Famous phrases · Level 1"
+  },
+  {
+   "id": "ph-the-early-bird-catches-the-worm",
+   "front": "TEBCTW",
+   "back": "The early bird catches the worm.",
+   "from": "Famous phrases · Level 1"
+  },
+  {
+   "id": "ph-third-times-the-charm",
+   "front": "TTTC",
+   "back": "Third time's the charm.",
+   "from": "Famous phrases · Level 1"
+  },
+  {
+   "id": "ph-love-at-first-sight",
+   "front": "LAFS",
+   "back": "Love at first sight.",
+   "from": "Famous phrases · Level 1"
+  },
+  {
+   "id": "ph-finders-keepers-losers-weepers",
+   "front": "FKLW",
+   "back": "Finders keepers, losers weepers.",
+   "from": "Famous phrases · Level 1"
+  },
+  {
+   "id": "ph-money-doesnt-grow-on-trees",
+   "front": "MDGOT",
+   "back": "Money doesn't grow on trees.",
+   "from": "Famous phrases · Level 1"
+  },
+  {
+   "id": "ph-life-liberty-and-the-pursuit-of-happiness",
+   "front": "LLATPOH",
+   "back": "Life, liberty and the pursuit of happiness.",
+   "why": "The Declaration of Independence.",
+   "from": "Famous phrases · Level 1"
+  },
+  {
+   "id": "ph-mind-your-own-business",
+   "front": "MYOB",
+   "back": "Mind your own business.",
+   "from": "Famous phrases · Level 1"
+  },
+  {
+   "id": "ph-and-they-lived-happily-ever-after",
+   "front": "ATLHEA",
+   "back": "And they lived happily ever after.",
+   "from": "Famous phrases · Level 1"
+  },
+  {
+   "id": "ph-trick-or-treat",
+   "front": "TOT",
+   "back": "Trick or treat.",
+   "from": "Famous phrases · Level 1"
+  },
+  {
+   "id": "ph-mary-had-a-little-lamb",
+   "front": "MHALL",
+   "back": "Mary had a little lamb.",
+   "from": "Famous phrases · Level 1"
+  },
+  {
+   "id": "ph-every-cloud-has-a-silver-lining",
+   "front": "ECHASL",
+   "back": "Every cloud has a silver lining.",
+   "from": "Famous phrases · Level 1"
+  },
+  {
+   "id": "ph-may-the-force-be-with-you",
+   "front": "MTFBWY",
+   "back": "May the Force be with you.",
+   "why": "Star Wars.",
+   "from": "Famous phrases · Level 1"
+  },
+  {
+   "id": "ph-break-a-leg",
+   "front": "BAL",
+   "back": "Break a leg.",
+   "from": "Famous phrases · Level 1"
+  },
+  {
+   "id": "ph-a-penny-saved-is-a-penny-earned",
+   "front": "APSIAPE",
+   "back": "A penny saved is a penny earned.",
+   "from": "Famous phrases · Level 1"
+  },
+  {
+   "id": "ph-bite-off-more-than-you-can-chew",
+   "front": "BOMTYCC",
+   "back": "Bite off more than you can chew.",
+   "from": "Famous phrases · Level 1"
+  },
+  {
+   "id": "ph-like-father-like-son",
+   "front": "LFLS",
+   "back": "Like father, like son.",
+   "from": "Famous phrases · Level 1"
+  },
+  {
+   "id": "ph-if-it-aint-broke-dont-fix-it",
+   "front": "IIABDFI",
+   "back": "If it ain't broke, don't fix it.",
+   "from": "Famous phrases · Level 1"
+  },
+  {
+   "id": "ph-life-is-like-a-box-of-chocolates",
+   "front": "LILABOC",
+   "back": "Life is like a box of chocolates.",
+   "why": "Forrest Gump. The film's line is \"Life was like a box of chocolates.\"",
+   "from": "Famous phrases · Level 1"
+  },
+  {
+   "id": "ph-ignorance-is-bliss",
+   "front": "IIB",
+   "back": "Ignorance is bliss.",
+   "why": "From Thomas Gray's Ode on a Distant Prospect of Eton College.",
+   "from": "Famous phrases · Level 1"
+  },
+  {
+   "id": "ph-liar-liar-pants-on-fire",
+   "front": "LLPOF",
+   "back": "Liar, liar, pants on fire.",
+   "from": "Famous phrases · Level 1"
+  },
+  {
+   "id": "ph-practice-makes-perfect",
+   "front": "PMP",
+   "back": "Practice makes perfect.",
+   "from": "Famous phrases · Level 1"
+  },
+  {
+   "id": "ph-birds-of-a-feather-flock-together",
+   "front": "BOAFFT",
+   "back": "Birds of a feather flock together.",
+   "from": "Famous phrases · Level 1"
+  },
+  {
+   "id": "ph-absence-makes-the-heart-grow-fonder",
+   "front": "AMTHGF",
+   "back": "Absence makes the heart grow fonder.",
+   "from": "Famous phrases · Level 1"
+  },
+  {
+   "id": "ph-piece-of-cake",
+   "front": "POC",
+   "back": "Piece of cake.",
+   "from": "Famous phrases · Level 1"
+  },
+  {
+   "id": "ph-sticks-and-stones-may-break-my-bones",
+   "front": "SASMBMB",
+   "back": "Sticks and stones may break my bones.",
+   "from": "Famous phrases · Level 1"
+  },
+  {
+   "id": "ph-row-row-row-your-boat",
+   "front": "RRRYB",
+   "back": "Row, row, row your boat.",
+   "from": "Famous phrases · Level 1"
+  },
+  {
+   "id": "ph-spill-the-beans",
+   "front": "STB",
+   "back": "Spill the beans.",
+   "from": "Famous phrases · Level 1"
+  },
+  {
+   "id": "ph-once-in-a-blue-moon",
+   "front": "OIABM",
+   "back": "Once in a blue moon.",
+   "from": "Famous phrases · Level 1"
+  },
+  {
+   "id": "ph-you-cant-have-your-cake-and-eat-it-too",
+   "front": "YCHYCAEIT",
+   "back": "You can't have your cake and eat it too.",
+   "from": "Famous phrases · Level 1"
+  },
+  {
+   "id": "ph-let-the-cat-out-of-the-bag",
+   "front": "LTCOOTB",
+   "back": "Let the cat out of the bag.",
+   "from": "Famous phrases · Level 1"
+  },
+  {
+   "id": "ph-the-pen-is-mightier-than-the-sword",
+   "front": "TPIMTTS",
+   "back": "The pen is mightier than the sword.",
+   "why": "From Edward Bulwer-Lytton's 1839 play Richelieu.",
+   "from": "Famous phrases · Level 1"
+  },
+  {
+   "id": "ph-beggars-cant-be-choosers",
+   "front": "BCBC",
+   "back": "Beggars can't be choosers.",
+   "from": "Famous phrases · Level 1"
+  },
+  {
+   "id": "ph-four-score-and-seven-years-ago",
+   "front": "FSASYA",
+   "back": "Four score and seven years ago.",
+   "why": "The Gettysburg Address, 1863.",
+   "from": "Famous phrases · Level 1"
+  },
+  {
+   "id": "ph-cost-an-arm-and-a-leg",
+   "front": "CAAAAL",
+   "back": "Cost an arm and a leg.",
+   "from": "Famous phrases · Level 1"
+  },
+  {
+   "id": "ph-in-god-we-trust",
+   "front": "IGWT",
+   "back": "In God we trust.",
+   "from": "Famous phrases · Level 1"
+  },
+  {
+   "id": "ph-honesty-is-the-best-policy",
+   "front": "HITBP",
+   "back": "Honesty is the best policy.",
+   "from": "Famous phrases · Level 1"
+  },
+  {
+   "id": "ph-slow-and-steady-wins-the-race",
+   "front": "SASWTR",
+   "back": "Slow and steady wins the race.",
+   "why": "The moral of Aesop's Tortoise and the Hare.",
+   "from": "Famous phrases · Level 1"
+  },
+  {
+   "id": "ph-actions-speak-louder-than-words",
+   "front": "ASLTW",
+   "back": "Actions speak louder than words.",
+   "from": "Famous phrases · Level 1"
+  },
+  {
+   "id": "ph-where-theres-smoke-theres-fire",
+   "front": "WTSTF",
+   "back": "Where there's smoke, there's fire.",
+   "from": "Famous phrases · Level 1"
+  },
+  {
+   "id": "ph-better-late-than-never",
+   "front": "BLTN",
+   "back": "Better late than never.",
+   "from": "Famous phrases · Level 1"
+  },
+  {
+   "id": "ph-no-news-is-good-news",
+   "front": "NNIGN",
+   "back": "No news is good news.",
+   "from": "Famous phrases · Level 1"
+  }
+ ]
+}

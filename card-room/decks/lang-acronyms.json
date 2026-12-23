@@ -1,0 +1,6345 @@
+{
+ "id": "lang-acronyms",
+ "tile": "language",
+ "name": "Famous acronyms",
+ "blurb": "1,035 famous acronyms and initials: say what the letters stand for. The best known come first.",
+ "recall": true,
+ "sources": [
+  "Card Room"
+ ],
+ "cards": [
+  {
+   "id": "acr-aka",
+   "front": "AKA",
+   "back": "Also Known As",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-lbj",
+   "front": "LBJ",
+   "back": "Lyndon Baines Johnson",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-byob",
+   "front": "BYOB",
+   "back": "Bring Your Own Bottle",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-cfo",
+   "front": "CFO",
+   "back": "Chief Financial Officer",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-nato",
+   "front": "NATO",
+   "back": "North Atlantic Treaty Organization",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-nba",
+   "front": "NBA",
+   "back": "National Basketball Association",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-fbi",
+   "front": "FBI",
+   "back": "Federal Bureau of Investigation",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-fyi",
+   "front": "FYI",
+   "back": "For Your Information",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-lol",
+   "front": "LOL",
+   "back": "Laughing Out Loud",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-pin",
+   "front": "PIN",
+   "back": "Personal Identification Number",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-ufo",
+   "front": "UFO",
+   "back": "Unidentified Flying Object",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-mph",
+   "front": "MPH",
+   "back": "Miles Per Hour",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-dna",
+   "front": "DNA",
+   "back": "Deoxyribonucleic Acid",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-html",
+   "front": "HTML",
+   "back": "HyperText Markup Language",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-btw",
+   "front": "BTW",
+   "back": "By the Way",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-asap",
+   "front": "ASAP",
+   "back": "As Soon As Possible",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-phd",
+   "front": "PhD",
+   "back": "Doctor of Philosophy",
+   "why": "From the Latin philosophiae doctor.",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-eu",
+   "front": "EU",
+   "back": "European Union",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-fcc",
+   "front": "FCC",
+   "back": "Federal Communications Commission",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-tsa",
+   "front": "TSA",
+   "back": "Transportation Security Administration",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-mba",
+   "front": "MBA",
+   "back": "Master of Business Administration",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-gi",
+   "front": "GI",
+   "back": "Government Issue<br>or Gastrointestinal",
+   "why": "As in GI Joe. It began as the Army's abbreviation for galvanized iron and was reread later.",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-mri",
+   "front": "MRI",
+   "back": "Magnetic Resonance Imaging",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-led",
+   "front": "LED",
+   "back": "Light-Emitting Diode",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-brb",
+   "front": "BRB",
+   "back": "Be Right Back",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-lapd",
+   "front": "LAPD",
+   "back": "Los Angeles Police Department",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-blt",
+   "front": "BLT",
+   "back": "Bacon, Lettuce and Tomato",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-mlb",
+   "front": "MLB",
+   "back": "Major League Baseball",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-cia",
+   "front": "CIA",
+   "back": "Central Intelligence Agency<br>or Culinary Institute of America",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-pdf",
+   "front": "PDF",
+   "back": "Portable Document Format",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-jfk",
+   "front": "JFK",
+   "back": "John Fitzgerald Kennedy",
+   "why": "Also the New York airport named after him.",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-pr",
+   "front": "PR",
+   "back": "Public Relations<br>or Personal Record<br>or Puerto Rico",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-adhd",
+   "front": "ADHD",
+   "back": "Attention-Deficit/Hyperactivity Disorder",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-dea",
+   "front": "DEA",
+   "back": "Drug Enforcement Administration",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-gop",
+   "front": "GOP",
+   "back": "Grand Old Party",
+   "why": "The Republican Party.",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-potus",
+   "front": "POTUS",
+   "back": "President of the United States",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-vhs",
+   "front": "VHS",
+   "back": "Video Home System",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-bmw",
+   "front": "BMW",
+   "back": "Bayerische Motoren Werke",
+   "why": "German, Bavarian Motor Works.",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-aaa",
+   "front": "AAA",
+   "back": "American Automobile Association",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-pow",
+   "front": "POW",
+   "back": "Prisoner of War",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-hbo",
+   "front": "HBO",
+   "back": "Home Box Office",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-cd",
+   "front": "CD",
+   "back": "Compact Disc<br>or Certificate of Deposit",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-ac",
+   "front": "AC",
+   "back": "Air Conditioning<br>or Alternating Current",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-cnn",
+   "front": "CNN",
+   "back": "Cable News Network",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-mpg",
+   "front": "MPG",
+   "back": "Miles Per Gallon",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-uae",
+   "front": "UAE",
+   "back": "United Arab Emirates",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-kkk",
+   "front": "KKK",
+   "back": "Ku Klux Klan",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-atv",
+   "front": "ATV",
+   "back": "All-Terrain Vehicle",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-er",
+   "front": "ER",
+   "back": "Emergency Room",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-cbs",
+   "front": "CBS",
+   "back": "Columbia Broadcasting System",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-po",
+   "front": "PO",
+   "back": "Post Office",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-bs",
+   "front": "BS",
+   "back": "Bachelor of Science",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-ba",
+   "front": "BA",
+   "back": "Bachelor of Arts",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-usa",
+   "front": "USA",
+   "back": "United States of America",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-emt",
+   "front": "EMT",
+   "back": "Emergency Medical Technician",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-vcr",
+   "front": "VCR",
+   "back": "Videocassette Recorder",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-ocd",
+   "front": "OCD",
+   "back": "Obsessive-Compulsive Disorder",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-awol",
+   "front": "AWOL",
+   "back": "Absent Without Leave",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-aarp",
+   "front": "AARP",
+   "back": "American Association of Retired Persons",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-gm",
+   "front": "GM",
+   "back": "General Motors<br>or General Manager",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-ncaa",
+   "front": "NCAA",
+   "back": "National Collegiate Athletic Association",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-ymca",
+   "front": "YMCA",
+   "back": "Young Men's Christian Association",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-mtv",
+   "front": "MTV",
+   "back": "Music Television",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-ps",
+   "front": "PS",
+   "back": "Postscript",
+   "why": "From the Latin post scriptum, written after.",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-naacp",
+   "front": "NAACP",
+   "back": "National Association for the Advancement of Colored People",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-mlk",
+   "front": "MLK",
+   "back": "Martin Luther King",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-epa",
+   "front": "EPA",
+   "back": "Environmental Protection Agency",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-md",
+   "front": "MD",
+   "back": "Doctor of Medicine",
+   "why": "From the Latin medicinae doctor.",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-eta",
+   "front": "ETA",
+   "back": "Estimated Time of Arrival",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-tbd",
+   "front": "TBD",
+   "back": "To Be Determined",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-aclu",
+   "front": "ACLU",
+   "back": "American Civil Liberties Union",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-sos",
+   "front": "SOS",
+   "back": "No expansion: it is just an easy Morse signal",
+   "why": "Save Our Ship and Save Our Souls were invented afterwards. ··· ––– ··· was chosen because it is unmistakable.",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-ibm",
+   "front": "IBM",
+   "back": "International Business Machines",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-pta",
+   "front": "PTA",
+   "back": "Parent-Teacher Association",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-bbc",
+   "front": "BBC",
+   "back": "British Broadcasting Corporation",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-npr",
+   "front": "NPR",
+   "back": "National Public Radio",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-rip",
+   "front": "RIP",
+   "back": "Rest in Peace",
+   "why": "From the Latin requiescat in pace.",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-faq",
+   "front": "FAQ",
+   "back": "Frequently Asked Questions",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-nra",
+   "front": "NRA",
+   "back": "National Rifle Association<br>or National Recovery Administration",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-kfc",
+   "front": "KFC",
+   "back": "Kentucky Fried Chicken",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-ceo",
+   "front": "CEO",
+   "back": "Chief Executive Officer",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-nyc",
+   "front": "NYC",
+   "back": "New York City",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-dvd",
+   "front": "DVD",
+   "back": "Digital Versatile Disc",
+   "why": "Originally Digital Video Disc; both are used.",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-swat",
+   "front": "SWAT",
+   "back": "Special Weapons and Tactics",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-url",
+   "front": "URL",
+   "back": "Uniform Resource Locator",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-irs",
+   "front": "IRS",
+   "back": "Internal Revenue Service",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-iq",
+   "front": "IQ",
+   "back": "Intelligence Quotient",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-rsvp",
+   "front": "RSVP",
+   "back": "Répondez s'il vous plaît",
+   "why": "French, please reply.",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-rpm",
+   "front": "RPM",
+   "back": "Revolutions Per Minute",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-ct",
+   "front": "CT",
+   "back": "Computed Tomography",
+   "why": "As in a CT scan.",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-uk",
+   "front": "UK",
+   "back": "United Kingdom",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-ge",
+   "front": "GE",
+   "back": "General Electric",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-nasa",
+   "front": "NASA",
+   "back": "National Aeronautics and Space Administration",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-gps",
+   "front": "GPS",
+   "back": "Global Positioning System",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-msg",
+   "front": "MSG",
+   "back": "Monosodium Glutamate<br>or Madison Square Garden",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-vp",
+   "front": "VP",
+   "back": "Vice President",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-pc",
+   "front": "PC",
+   "back": "Personal Computer<br>or Politically Correct",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-diy",
+   "front": "DIY",
+   "back": "Do It Yourself",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-tba",
+   "front": "TBA",
+   "back": "To Be Announced",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-dmv",
+   "front": "DMV",
+   "back": "Department of Motor Vehicles<br>or District of Columbia, Maryland and Virginia",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-am",
+   "front": "AM",
+   "back": "Ante Meridiem",
+   "why": "Latin, before noon. On a radio dial: Amplitude Modulation.",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-hiv",
+   "front": "HIV",
+   "back": "Human Immunodeficiency Virus",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-nhl",
+   "front": "NHL",
+   "back": "National Hockey League",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-atm",
+   "front": "ATM",
+   "back": "Automated Teller Machine",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-sat",
+   "front": "SAT",
+   "back": "Scholastic Aptitude Test",
+   "why": "The original name. The College Board now says the letters stand for nothing.",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-rna",
+   "front": "RNA",
+   "back": "Ribonucleic Acid",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-usps",
+   "front": "USPS",
+   "back": "United States Postal Service",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-cdc",
+   "front": "CDC",
+   "back": "Centers for Disease Control and Prevention",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-nbc",
+   "front": "NBC",
+   "back": "National Broadcasting Company",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-icu",
+   "front": "ICU",
+   "back": "Intensive Care Unit",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-abc",
+   "front": "ABC",
+   "back": "American Broadcasting Company",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-un",
+   "front": "UN",
+   "back": "United Nations",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-wwi",
+   "front": "WWI",
+   "back": "World War One",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-dc",
+   "front": "DC",
+   "back": "District of Columbia<br>or Direct Current<br>or Detective Comics",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-llc",
+   "front": "LLC",
+   "back": "Limited Liability Company",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-std",
+   "front": "STD",
+   "back": "Sexually Transmitted Disease",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-tnt",
+   "front": "TNT",
+   "back": "Trinitrotoluene<br>or Turner Network Television",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-bbq",
+   "front": "BBQ",
+   "back": "Barbecue",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-ihop",
+   "front": "IHOP",
+   "back": "International House of Pancakes",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-pbj",
+   "front": "PBJ",
+   "back": "Peanut Butter and Jelly",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-espn",
+   "front": "ESPN",
+   "back": "Entertainment and Sports Programming Network",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-oj",
+   "front": "OJ",
+   "back": "Orange Juice<br>or Orenthal James Simpson",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-www",
+   "front": "WWW",
+   "back": "World Wide Web",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-ups",
+   "front": "UPS",
+   "back": "United Parcel Service",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-mvp",
+   "front": "MVP",
+   "back": "Most Valuable Player<br>or Minimum Viable Product",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-fda",
+   "front": "FDA",
+   "back": "Food and Drug Administration",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-cpr",
+   "front": "CPR",
+   "back": "Cardiopulmonary Resuscitation",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-fdr",
+   "front": "FDR",
+   "back": "Franklin Delano Roosevelt",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-nypd",
+   "front": "NYPD",
+   "back": "New York City Police Department",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-hp",
+   "front": "HP",
+   "back": "Hewlett-Packard<br>or Horsepower",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-nfl",
+   "front": "NFL",
+   "back": "National Football League",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-hr",
+   "front": "HR",
+   "back": "Human Resources<br>or Home Run",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-mia",
+   "front": "MIA",
+   "back": "Missing in Action",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-ptsd",
+   "front": "PTSD",
+   "back": "Post-Traumatic Stress Disorder",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-usb",
+   "front": "USB",
+   "back": "Universal Serial Bus",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-tgif",
+   "front": "TGIF",
+   "back": "Thank God It's Friday",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-ad",
+   "front": "AD",
+   "back": "Anno Domini",
+   "why": "Latin, in the year of the Lord.",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-ussr",
+   "front": "USSR",
+   "back": "Union of Soviet Socialist Republics",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-bc",
+   "front": "BC",
+   "back": "Before Christ<br>or British Columbia",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-suv",
+   "front": "SUV",
+   "back": "Sport Utility Vehicle",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-omg",
+   "front": "OMG",
+   "back": "Oh My God",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-faa",
+   "front": "FAA",
+   "back": "Federal Aviation Administration",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-wwii",
+   "front": "WWII",
+   "back": "World War Two",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-pbs",
+   "front": "PBS",
+   "back": "Public Broadcasting Service",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-ged",
+   "front": "GED",
+   "back": "General Educational Development",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-nsa",
+   "front": "NSA",
+   "back": "National Security Agency",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-id",
+   "front": "ID",
+   "back": "Identification",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-rv",
+   "front": "RV",
+   "back": "Recreational Vehicle",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-vip",
+   "front": "VIP",
+   "back": "Very Important Person",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-dob",
+   "front": "DOB",
+   "back": "Date of Birth",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-vr",
+   "front": "VR",
+   "back": "Virtual Reality",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-ai",
+   "front": "AI",
+   "back": "Artificial Intelligence",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-bmi",
+   "front": "BMI",
+   "back": "Body Mass Index",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-fema",
+   "front": "FEMA",
+   "back": "Federal Emergency Management Agency",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-it",
+   "front": "IT",
+   "back": "Information Technology",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-ap",
+   "front": "AP",
+   "back": "Advanced Placement<br>or Associated Press",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-fifa",
+   "front": "FIFA",
+   "back": "Fédération Internationale de Football Association",
+   "why": "World soccer's governing body. The name is French.",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-esl",
+   "front": "ESL",
+   "back": "English as a Second Language",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-rn",
+   "front": "RN",
+   "back": "Registered Nurse",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-idk",
+   "front": "IDK",
+   "back": "I Don't Know",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-pm",
+   "front": "PM",
+   "back": "Post Meridiem<br>or Prime Minister",
+   "why": "Post meridiem is Latin, after noon.",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-act",
+   "front": "ACT",
+   "back": "American College Testing",
+   "why": "The original name. The letters now officially stand for nothing.",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-la",
+   "front": "LA",
+   "back": "Los Angeles",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-gpa",
+   "front": "GPA",
+   "back": "Grade Point Average",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-aids",
+   "front": "AIDS",
+   "back": "Acquired Immunodeficiency Syndrome",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-tv",
+   "front": "TV",
+   "back": "Television",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-lcd",
+   "front": "LCD",
+   "back": "Liquid Crystal Display<br>or Least Common Denominator",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-ira",
+   "front": "IRA",
+   "back": "Individual Retirement Account<br>or Irish Republican Army",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-bts",
+   "front": "BTS",
+   "back": "Bangtan Sonyeondan",
+   "why": "Korean, Bulletproof Boy Scouts.",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-sql",
+   "front": "SQL",
+   "back": "Structured Query Language",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-bios",
+   "front": "BIOS",
+   "back": "Basic Input/Output System",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-jrr-tolkien",
+   "front": "JRR Tolkien",
+   "back": "John Ronald Reuel",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-sba",
+   "front": "SBA",
+   "back": "Small Business Administration",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-cto",
+   "front": "CTO",
+   "back": "Chief Technology Officer",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-ocr",
+   "front": "OCR",
+   "back": "Optical Character Recognition",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-rko",
+   "front": "RKO",
+   "back": "Radio-Keith-Orpheum",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-ufc",
+   "front": "UFC",
+   "back": "Ultimate Fighting Championship",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-hgtv",
+   "front": "HGTV",
+   "back": "Home and Garden Television",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-sap",
+   "front": "SAP",
+   "back": "Systems, Applications and Products",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-mfa",
+   "front": "MFA",
+   "back": "Master of Fine Arts<br>or Museum of Fine Arts",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-dhl",
+   "front": "DHL",
+   "back": "Dalsey, Hillblom and Lynn",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-cobra",
+   "front": "COBRA",
+   "back": "Consolidated Omnibus Budget Reconciliation Act",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-sku",
+   "front": "SKU",
+   "back": "Stock Keeping Unit",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-dmz",
+   "front": "DMZ",
+   "back": "Demilitarized Zone",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-lsat",
+   "front": "LSAT",
+   "back": "Law School Admission Test",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-bart",
+   "front": "BART",
+   "back": "Bay Area Rapid Transit",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-lmao",
+   "front": "LMAO",
+   "back": "Laughing My Ass Off",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-mpeg",
+   "front": "MPEG",
+   "back": "Moving Picture Experts Group",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-byu",
+   "front": "BYU",
+   "back": "Brigham Young University",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-lz",
+   "front": "LZ",
+   "back": "Landing Zone",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-who",
+   "front": "WHO",
+   "back": "World Health Organization",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-fiat",
+   "front": "FIAT",
+   "back": "Fabbrica Italiana Automobili Torino",
+   "why": "Italian Automobile Factory, Turin.",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-tbs",
+   "front": "TBS",
+   "back": "Turner Broadcasting System",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-csa",
+   "front": "CSA",
+   "back": "Confederate States of America",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-gerd",
+   "front": "GERD",
+   "back": "Gastroesophageal Reflux Disease",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-r-and-b",
+   "front": "R&B",
+   "back": "Rhythm and Blues",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-apb",
+   "front": "APB",
+   "back": "All-Points Bulletin",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-era",
+   "front": "ERA",
+   "back": "Earned Run Average<br>or Equal Rights Amendment",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-j-and-j",
+   "front": "J&J",
+   "back": "Johnson and Johnson",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-unicef",
+   "front": "UNICEF",
+   "back": "United Nations International Children's Emergency Fund",
+   "why": "The original name. It is now the United Nations Children's Fund.",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-av",
+   "front": "AV",
+   "back": "Audiovisual",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-taser",
+   "front": "TASER",
+   "back": "Thomas A. Swift's Electric Rifle",
+   "why": "Named after the 1911 adventure novel Tom Swift and His Electric Rifle.",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-ioc",
+   "front": "IOC",
+   "back": "International Olympic Committee",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-uti",
+   "front": "UTI",
+   "back": "Urinary Tract Infection",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-ram",
+   "front": "RAM",
+   "back": "Random-Access Memory",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-bsa",
+   "front": "BSA",
+   "back": "Boy Scouts of America",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-csi",
+   "front": "CSI",
+   "back": "Crime Scene Investigation",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-hsn",
+   "front": "HSN",
+   "back": "Home Shopping Network",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-ts-eliot",
+   "front": "TS Eliot",
+   "back": "Thomas Stearns",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-ooo",
+   "front": "OOO",
+   "back": "Out of Office",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-js-bach",
+   "front": "JS Bach",
+   "back": "Johann Sebastian",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-apy",
+   "front": "APY",
+   "back": "Annual Percentage Yield",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-fedex",
+   "front": "FedEx",
+   "back": "Federal Express",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-psat",
+   "front": "PSAT",
+   "back": "Preliminary SAT",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-dj",
+   "front": "DJ",
+   "back": "Disc Jockey<br>or Dow Jones",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-seal",
+   "front": "SEAL",
+   "back": "Sea, Air and Land",
+   "why": "The Navy special operations force.",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-ipo",
+   "front": "IPO",
+   "back": "Initial Public Offering",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-ip",
+   "front": "IP",
+   "back": "Internet Protocol<br>or Intellectual Property",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-sec",
+   "front": "SEC",
+   "back": "Securities and Exchange Commission<br>or Southeastern Conference",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-pt-barnum",
+   "front": "PT Barnum",
+   "back": "Phineas Taylor",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-hmo",
+   "front": "HMO",
+   "back": "Health Maintenance Organization",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-doe",
+   "front": "DOE",
+   "back": "Department of Energy",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-p-and-g",
+   "front": "P&G",
+   "back": "Procter and Gamble",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-psa",
+   "front": "PSA",
+   "back": "Public Service Announcement<br>or Prostate-Specific Antigen",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-smh",
+   "front": "SMH",
+   "back": "Shaking My Head",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-fomo",
+   "front": "FOMO",
+   "back": "Fear of Missing Out",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-irl",
+   "front": "IRL",
+   "back": "In Real Life",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-cgi",
+   "front": "CGI",
+   "back": "Computer-Generated Imagery",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-jcpenney",
+   "front": "JCPenney",
+   "back": "James Cash Penney",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-qc",
+   "front": "QC",
+   "back": "Quality Control",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-got",
+   "front": "GOT",
+   "back": "Game of Thrones",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-wfh",
+   "front": "WFH",
+   "back": "Work From Home",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-va",
+   "front": "VA",
+   "back": "Veterans Affairs",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-captcha",
+   "front": "CAPTCHA",
+   "back": "Completely Automated Public Turing test to tell Computers and Humans Apart",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-lotr",
+   "front": "LOTR",
+   "back": "Lord of the Rings",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-prc",
+   "front": "PRC",
+   "back": "People's Republic of China",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-rpg",
+   "front": "RPG",
+   "back": "Role-Playing Game<br>or Rocket-Propelled Grenade",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-jv",
+   "front": "JV",
+   "back": "Junior Varsity",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-evoo",
+   "front": "EVOO",
+   "back": "Extra Virgin Olive Oil",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-laser",
+   "front": "LASER",
+   "back": "Light Amplification by Stimulated Emission of Radiation",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-npc",
+   "front": "NPC",
+   "back": "Non-Player Character",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-zip",
+   "front": "ZIP",
+   "back": "Zone Improvement Plan",
+   "why": "As in a ZIP code.",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-nt",
+   "front": "NT",
+   "back": "New Testament",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-mrsa",
+   "front": "MRSA",
+   "back": "Methicillin-Resistant Staphylococcus aureus",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-nda",
+   "front": "NDA",
+   "back": "Nondisclosure Agreement",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-eli5",
+   "front": "ELI5",
+   "back": "Explain Like I'm Five",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-np",
+   "front": "NP",
+   "back": "No Problem<br>or Nurse Practitioner",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-mp3",
+   "front": "MP3",
+   "back": "MPEG Audio Layer III",
+   "why": "Short for MPEG-1 Audio Layer III.",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-slr",
+   "front": "SLR",
+   "back": "Single-Lens Reflex",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-iv",
+   "front": "IV",
+   "back": "Intravenous",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-fm",
+   "front": "FM",
+   "back": "Frequency Modulation",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-llm",
+   "front": "LLM",
+   "back": "Large Language Model<br>or Master of Laws",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-rda",
+   "front": "RDA",
+   "back": "Recommended Dietary Allowance",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-dei",
+   "front": "DEI",
+   "back": "Diversity, Equity and Inclusion",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-vmi",
+   "front": "VMI",
+   "back": "Virginia Military Institute",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-stem",
+   "front": "STEM",
+   "back": "Science, Technology, Engineering and Mathematics",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-ins",
+   "front": "INS",
+   "back": "Immigration and Naturalization Service",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-ent",
+   "front": "ENT",
+   "back": "Ear, Nose and Throat",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-mi5",
+   "front": "MI5",
+   "back": "Military Intelligence, Section 5",
+   "why": "The Security Service.",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-cfp",
+   "front": "CFP",
+   "back": "Certified Financial Planner<br>or College Football Playoff",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-peta",
+   "front": "PETA",
+   "back": "People for the Ethical Treatment of Animals",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-aa",
+   "front": "AA",
+   "back": "Alcoholics Anonymous<br>or American Airlines<br>or Associate of Arts",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-hms",
+   "front": "HMS",
+   "back": "His Majesty's Ship",
+   "why": "Or Her Majesty's Ship, depending on the monarch.",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-lse",
+   "front": "LSE",
+   "back": "London School of Economics",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-kp",
+   "front": "KP",
+   "back": "Kitchen Patrol",
+   "why": "Also kitchen police.",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-snafu",
+   "front": "SNAFU",
+   "back": "Situation Normal: All Fouled Up",
+   "why": "The polite version of the wartime original.",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-ftc",
+   "front": "FTC",
+   "back": "Federal Trade Commission",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-b2b",
+   "front": "B2B",
+   "back": "Business to Business",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-rem",
+   "front": "REM",
+   "back": "Rapid Eye Movement",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-rms",
+   "front": "RMS",
+   "back": "Royal Mail Ship<br>or Root Mean Square",
+   "why": "As in RMS Titanic.",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-gif",
+   "front": "GIF",
+   "back": "Graphics Interchange Format",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-dui",
+   "front": "DUI",
+   "back": "Driving Under the Influence",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-pto",
+   "front": "PTO",
+   "back": "Paid Time Off",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-ti",
+   "front": "TI",
+   "back": "Texas Instruments",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-gnp",
+   "front": "GNP",
+   "back": "Gross National Product",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-upc",
+   "front": "UPC",
+   "back": "Universal Product Code",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-sids",
+   "front": "SIDS",
+   "back": "Sudden Infant Death Syndrome",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-http",
+   "front": "HTTP",
+   "back": "HyperText Transfer Protocol",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-nco",
+   "front": "NCO",
+   "back": "Noncommissioned Officer",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-mcat",
+   "front": "MCAT",
+   "back": "Medical College Admission Test",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-usda",
+   "front": "USDA",
+   "back": "United States Department of Agriculture",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-elp",
+   "front": "ELP",
+   "back": "Emerson, Lake and Palmer",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-et",
+   "front": "ET",
+   "back": "Extra-Terrestrial<br>or Eastern Time<br>or Entertainment Tonight",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-ra",
+   "front": "RA",
+   "back": "Resident Assistant<br>or Rheumatoid Arthritis",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-sop",
+   "front": "SOP",
+   "back": "Standard Operating Procedure",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-fafsa",
+   "front": "FAFSA",
+   "back": "Free Application for Federal Student Aid",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-ms",
+   "front": "MS",
+   "back": "Multiple Sclerosis<br>or Master of Science",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-dh-lawrence",
+   "front": "DH Lawrence",
+   "back": "David Herbert",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-doj",
+   "front": "DOJ",
+   "back": "Department of Justice",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-wic",
+   "front": "WIC",
+   "back": "Women, Infants and Children",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-aca",
+   "front": "ACA",
+   "back": "Affordable Care Act",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-iep",
+   "front": "IEP",
+   "back": "Individualized Education Program",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-jk-rowling",
+   "front": "JK Rowling",
+   "back": "Joanne Kathleen",
+   "why": "She has no middle name; Kathleen was her grandmother's name, added for the initials.",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-tva",
+   "front": "TVA",
+   "back": "Tennessee Valley Authority",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-r-and-d",
+   "front": "R&D",
+   "back": "Research and Development",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-vh1",
+   "front": "VH1",
+   "back": "Video Hits One",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-imho",
+   "front": "IMHO",
+   "back": "In My Humble Opinion",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-yolo",
+   "front": "YOLO",
+   "back": "You Only Live Once",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-wpa",
+   "front": "WPA",
+   "back": "Works Progress Administration",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-pe",
+   "front": "PE",
+   "back": "Physical Education",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-lan",
+   "front": "LAN",
+   "back": "Local Area Network",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-ffa",
+   "front": "FFA",
+   "back": "Future Farmers of America",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-lpga",
+   "front": "LPGA",
+   "back": "Ladies Professional Golf Association",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-nimby",
+   "front": "NIMBY",
+   "back": "Not in My Backyard",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-tcu",
+   "front": "TCU",
+   "back": "Texas Christian University",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-dot",
+   "front": "DOT",
+   "back": "Department of Transportation",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-mmorpg",
+   "front": "MMORPG",
+   "back": "Massively Multiplayer Online Role-Playing Game",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-nola",
+   "front": "NOLA",
+   "back": "New Orleans, Louisiana",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-cvs",
+   "front": "CVS",
+   "back": "Consumer Value Stores",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-omb",
+   "front": "OMB",
+   "back": "Office of Management and Budget",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-hipaa",
+   "front": "HIPAA",
+   "back": "Health Insurance Portability and Accountability Act",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-lsu",
+   "front": "LSU",
+   "back": "Louisiana State University",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-pi",
+   "front": "PI",
+   "back": "Private Investigator",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-ywca",
+   "front": "YWCA",
+   "back": "Young Women's Christian Association",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-jvc",
+   "front": "JVC",
+   "back": "Japan Victor Company",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-vsop",
+   "front": "VSOP",
+   "back": "Very Superior Old Pale",
+   "why": "A grade of cognac.",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-os",
+   "front": "OS",
+   "back": "Operating System",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-ccc",
+   "front": "CCC",
+   "back": "Civilian Conservation Corps",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-atf",
+   "front": "ATF",
+   "back": "Alcohol, Tobacco and Firearms",
+   "why": "In full, the Bureau of Alcohol, Tobacco, Firearms and Explosives.",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-gui",
+   "front": "GUI",
+   "back": "Graphical User Interface",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-mg",
+   "front": "MG",
+   "back": "Morris Garages",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-nkotb",
+   "front": "NKOTB",
+   "back": "New Kids on the Block",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-ko",
+   "front": "KO",
+   "back": "Knockout",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-sim",
+   "front": "SIM",
+   "back": "Subscriber Identity Module",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-jpl",
+   "front": "JPL",
+   "back": "Jet Propulsion Laboratory",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-cb",
+   "front": "CB",
+   "back": "Citizens Band",
+   "why": "As in a CB radio.",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-sars",
+   "front": "SARS",
+   "back": "Severe Acute Respiratory Syndrome",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-3m",
+   "front": "3M",
+   "back": "Minnesota Mining and Manufacturing",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-fdic",
+   "front": "FDIC",
+   "back": "Federal Deposit Insurance Corporation",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-kc",
+   "front": "KC",
+   "back": "Kansas City",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-basic",
+   "front": "BASIC",
+   "back": "Beginner's All-purpose Symbolic Instruction Code",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-dnc",
+   "front": "DNC",
+   "back": "Democratic National Committee",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-mp",
+   "front": "MP",
+   "back": "Military Police<br>or Member of Parliament",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-nsf",
+   "front": "NSF",
+   "back": "National Science Foundation",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-sonar",
+   "front": "SONAR",
+   "back": "Sound Navigation and Ranging",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-bb-king",
+   "front": "BB King",
+   "back": "Blues Boy",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-gmat",
+   "front": "GMAT",
+   "back": "Graduate Management Admission Test",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-ccr",
+   "front": "CCR",
+   "back": "Creedence Clearwater Revival",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-apc",
+   "front": "APC",
+   "back": "Armored Personnel Carrier",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-ttyl",
+   "front": "TTYL",
+   "back": "Talk to You Later",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-mpaa",
+   "front": "MPAA",
+   "back": "Motion Picture Association of America",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-scotus",
+   "front": "SCOTUS",
+   "back": "Supreme Court of the United States",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-bet",
+   "front": "BET",
+   "back": "Black Entertainment Television",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-afi",
+   "front": "AFI",
+   "back": "American Film Institute",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-or",
+   "front": "OR",
+   "back": "Operating Room",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-noaa",
+   "front": "NOAA",
+   "back": "National Oceanic and Atmospheric Administration",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-msrp",
+   "front": "MSRP",
+   "back": "Manufacturer's Suggested Retail Price",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-xoxo",
+   "front": "XOXO",
+   "back": "Hugs and kisses",
+   "why": "The letters are symbols, not initials.",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-mcl",
+   "front": "MCL",
+   "back": "Medial Collateral Ligament",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-ascap",
+   "front": "ASCAP",
+   "back": "American Society of Composers, Authors and Publishers",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-usmc",
+   "front": "USMC",
+   "back": "United States Marine Corps",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-fica",
+   "front": "FICA",
+   "back": "Federal Insurance Contributions Act",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-ibs",
+   "front": "IBS",
+   "back": "Irritable Bowel Syndrome",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-alf",
+   "front": "ALF",
+   "back": "Alien Life Form",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-vin",
+   "front": "VIN",
+   "back": "Vehicle Identification Number",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-dink",
+   "front": "DINK",
+   "back": "Dual Income, No Kids",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-risd",
+   "front": "RISD",
+   "back": "Rhode Island School of Design",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-ldl",
+   "front": "LDL",
+   "back": "Low-Density Lipoprotein",
+   "why": "The \"bad\" cholesterol.",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-uncle",
+   "front": "UNCLE",
+   "back": "United Network Command for Law and Enforcement",
+   "why": "From The Man from U.N.C.L.E.",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-mi6",
+   "front": "MI6",
+   "back": "Military Intelligence, Section 6",
+   "why": "The Secret Intelligence Service.",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-aflac",
+   "front": "AFLAC",
+   "back": "American Family Life Assurance Company",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-wh-auden",
+   "front": "WH Auden",
+   "back": "Wystan Hugh",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-wwe",
+   "front": "WWE",
+   "back": "World Wrestling Entertainment",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-roygbiv",
+   "front": "ROYGBIV",
+   "back": "Red, Orange, Yellow, Green, Blue, Indigo, Violet",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-nasdaq",
+   "front": "NASDAQ",
+   "back": "National Association of Securities Dealers Automated Quotations",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-bvd",
+   "front": "BVD",
+   "back": "Bradley, Voorhees and Day",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-goat",
+   "front": "GOAT",
+   "back": "Greatest of All Time",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-imax",
+   "front": "IMAX",
+   "back": "Image Maximum",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-unlv",
+   "front": "UNLV",
+   "back": "University of Nevada, Las Vegas",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-mo",
+   "front": "MO",
+   "back": "Modus Operandi",
+   "why": "Latin, way of operating.",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-nlrb",
+   "front": "NLRB",
+   "back": "National Labor Relations Board",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-d-and-d",
+   "front": "D&D",
+   "back": "Dungeons and Dragons",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-iss",
+   "front": "ISS",
+   "back": "International Space Station",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-dds",
+   "front": "DDS",
+   "back": "Doctor of Dental Surgery",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-cmo",
+   "front": "CMO",
+   "back": "Chief Marketing Officer",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-wtf",
+   "front": "WTF",
+   "back": "What the F***",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-eeoc",
+   "front": "EEOC",
+   "back": "Equal Employment Opportunity Commission",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-ep",
+   "front": "EP",
+   "back": "Extended Play",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-inri",
+   "front": "INRI",
+   "back": "Iesus Nazarenus Rex Iudaeorum",
+   "why": "Latin, Jesus of Nazareth, King of the Jews.",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-lax",
+   "front": "LAX",
+   "back": "Los Angeles International Airport",
+   "why": "The X was only added to make a three-letter code.",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-fmla",
+   "front": "FMLA",
+   "back": "Family and Medical Leave Act",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-kgb",
+   "front": "KGB",
+   "back": "Komitet Gosudarstvennoy Bezopasnosti",
+   "why": "Russian, Committee for State Security.",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-cte",
+   "front": "CTE",
+   "back": "Chronic Traumatic Encephalopathy",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-tldr",
+   "front": "TLDR",
+   "back": "Too Long, Didn't Read",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-pa",
+   "front": "PA",
+   "back": "Public Address<br>or Physician Assistant",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-ada",
+   "front": "ADA",
+   "back": "Americans with Disabilities Act",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-seo",
+   "front": "SEO",
+   "back": "Search Engine Optimization",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-fico",
+   "front": "FICO",
+   "back": "Fair, Isaac and Company",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-ama",
+   "front": "AMA",
+   "back": "American Medical Association<br>or Ask Me Anything",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-hsbc",
+   "front": "HSBC",
+   "back": "Hongkong and Shanghai Banking Corporation",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-lgbtq",
+   "front": "LGBTQ",
+   "back": "Lesbian, Gay, Bisexual, Transgender and Queer",
+   "why": "The Q can also stand for questioning.",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-amtrak",
+   "front": "AMTRAK",
+   "back": "American Track",
+   "why": "A blend of the two words.",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-jd-salinger",
+   "front": "JD Salinger",
+   "back": "Jerome David",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-ppo",
+   "front": "PPO",
+   "back": "Preferred Provider Organization",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-tribeca",
+   "front": "TRIBECA",
+   "back": "Triangle Below Canal Street",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-nafta",
+   "front": "NAFTA",
+   "back": "North American Free Trade Agreement",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-bipoc",
+   "front": "BIPOC",
+   "back": "Black, Indigenous and People of Color",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-pac",
+   "front": "PAC",
+   "back": "Political Action Committee",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-cmyk",
+   "front": "CMYK",
+   "back": "Cyan, Magenta, Yellow, Key",
+   "why": "Key is the black plate.",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-afb",
+   "front": "AFB",
+   "back": "Air Force Base",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-cobol",
+   "front": "COBOL",
+   "back": "Common Business-Oriented Language",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-mta",
+   "front": "MTA",
+   "back": "Metropolitan Transportation Authority",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-iot",
+   "front": "IoT",
+   "back": "Internet of Things",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-kjv",
+   "front": "KJV",
+   "back": "King James Version",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-roi",
+   "front": "ROI",
+   "back": "Return on Investment",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-wto",
+   "front": "WTO",
+   "back": "World Trade Organization",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-uhf",
+   "front": "UHF",
+   "back": "Ultra High Frequency",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-etf",
+   "front": "ETF",
+   "back": "Exchange-Traded Fund",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-smu",
+   "front": "SMU",
+   "back": "Southern Methodist University",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-mc",
+   "front": "MC",
+   "back": "Master of Ceremonies",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-cc",
+   "front": "CC",
+   "back": "Carbon Copy<br>or Cubic Centimeter",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-aed",
+   "front": "AED",
+   "back": "Automated External Defibrillator",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-dwi",
+   "front": "DWI",
+   "back": "Driving While Intoxicated",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-dvr",
+   "front": "DVR",
+   "back": "Digital Video Recorder",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-twa",
+   "front": "TWA",
+   "back": "Trans World Airlines",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-wnba",
+   "front": "WNBA",
+   "back": "Women's National Basketball Association",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-snap",
+   "front": "SNAP",
+   "back": "Supplemental Nutrition Assistance Program",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-jal",
+   "front": "JAL",
+   "back": "Japan Airlines",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-now",
+   "front": "NOW",
+   "back": "National Organization for Women",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-ascii",
+   "front": "ASCII",
+   "back": "American Standard Code for Information Interchange",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-esa",
+   "front": "ESA",
+   "back": "European Space Agency<br>or Endangered Species Act",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-jag",
+   "front": "JAG",
+   "back": "Judge Advocate General",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-sms",
+   "front": "SMS",
+   "back": "Short Message Service",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-mgm",
+   "front": "MGM",
+   "back": "Metro-Goldwyn-Mayer",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-hhs",
+   "front": "HHS",
+   "back": "Health and Human Services",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-gto",
+   "front": "GTO",
+   "back": "Gran Turismo Omologato",
+   "why": "Italian, grand touring homologated.",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-voip",
+   "front": "VoIP",
+   "back": "Voice over Internet Protocol",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-satb",
+   "front": "SATB",
+   "back": "Soprano, Alto, Tenor, Bass",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-cpe-bach",
+   "front": "CPE Bach",
+   "back": "Carl Philipp Emanuel",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-copd",
+   "front": "COPD",
+   "back": "Chronic Obstructive Pulmonary Disease",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-wwjd",
+   "front": "WWJD",
+   "back": "What Would Jesus Do?",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-radar",
+   "front": "RADAR",
+   "back": "Radio Detection and Ranging",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-isp",
+   "front": "ISP",
+   "back": "Internet Service Provider",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-rofl",
+   "front": "ROFL",
+   "back": "Rolling on the Floor Laughing",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-b2c",
+   "front": "B2C",
+   "back": "Business to Consumer",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-aig",
+   "front": "AIG",
+   "back": "American International Group",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-png",
+   "front": "PNG",
+   "back": "Portable Network Graphics<br>or Papua New Guinea",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-hg-wells",
+   "front": "HG Wells",
+   "back": "Herbert George",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-wasp",
+   "front": "WASP",
+   "back": "White Anglo-Saxon Protestant",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-ot",
+   "front": "OT",
+   "back": "Overtime<br>or Old Testament",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-ncis",
+   "front": "NCIS",
+   "back": "Naval Criminal Investigative Service",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-ty",
+   "front": "TY",
+   "back": "Thank You",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-p2p",
+   "front": "P2P",
+   "back": "Peer-to-Peer",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-spf",
+   "front": "SPF",
+   "back": "Sun Protection Factor",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-ied",
+   "front": "IED",
+   "back": "Improvised Explosive Device",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-mls",
+   "front": "MLS",
+   "back": "Major League Soccer<br>or Multiple Listing Service",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-idf",
+   "front": "IDF",
+   "back": "Israel Defense Forces",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-uaw",
+   "front": "UAW",
+   "back": "United Auto Workers",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-jk",
+   "front": "JK",
+   "back": "Just Kidding",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-xml",
+   "front": "XML",
+   "back": "Extensible Markup Language",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-lp",
+   "front": "LP",
+   "back": "Long Play",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-da",
+   "front": "DA",
+   "back": "District Attorney",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-od",
+   "front": "OD",
+   "back": "Overdose",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-rbi",
+   "front": "RBI",
+   "back": "Run Batted In",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-wc-fields",
+   "front": "WC Fields",
+   "back": "William Claude",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-cod",
+   "front": "COD",
+   "back": "Cash on Delivery<br>or Call of Duty",
+   "why": "Also collect on delivery.",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-api",
+   "front": "API",
+   "back": "Application Programming Interface",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-dnr",
+   "front": "DNR",
+   "back": "Do Not Resuscitate<br>or Department of Natural Resources",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-nft",
+   "front": "NFT",
+   "back": "Non-Fungible Token",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-tmi",
+   "front": "TMI",
+   "back": "Too Much Information",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-dns",
+   "front": "DNS",
+   "back": "Domain Name System",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-hov",
+   "front": "HOV",
+   "back": "High-Occupancy Vehicle",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-raf",
+   "front": "RAF",
+   "back": "Royal Air Force",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-lds",
+   "front": "LDS",
+   "back": "Latter-day Saints",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-saab",
+   "front": "SAAB",
+   "back": "Svenska Aeroplan Aktiebolaget",
+   "why": "Swedish, Swedish Aeroplane Company.",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-tr",
+   "front": "TR",
+   "back": "Theodore Roosevelt",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-moma",
+   "front": "MOMA",
+   "back": "Museum of Modern Art",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-fsa",
+   "front": "FSA",
+   "back": "Flexible Spending Account",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-itv",
+   "front": "ITV",
+   "back": "Independent Television",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-a-and-w",
+   "front": "A&W",
+   "back": "Allen and Wright",
+   "why": "Roy Allen and Frank Wright.",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-ub40",
+   "front": "UB40",
+   "back": "Unemployment Benefit, Form 40",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-opec",
+   "front": "OPEC",
+   "back": "Organization of the Petroleum Exporting Countries",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-cuny",
+   "front": "CUNY",
+   "back": "City University of New York",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-tarp",
+   "front": "TARP",
+   "back": "Troubled Asset Relief Program",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-vw",
+   "front": "VW",
+   "back": "Volkswagen",
+   "why": "German, people's car.",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-hud",
+   "front": "HUD",
+   "back": "Housing and Urban Development<br>or Head-Up Display",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-rom",
+   "front": "ROM",
+   "back": "Read-Only Memory",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-dos",
+   "front": "DOS",
+   "back": "Disk Operating System",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-mcu",
+   "front": "MCU",
+   "back": "Marvel Cinematic Universe",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-dprk",
+   "front": "DPRK",
+   "back": "Democratic People's Republic of Korea",
+   "why": "North Korea.",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-rei",
+   "front": "REI",
+   "back": "Recreational Equipment, Inc.",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-imf",
+   "front": "IMF",
+   "back": "International Monetary Fund<br>or Impossible Missions Force",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-cpi",
+   "front": "CPI",
+   "back": "Consumer Price Index",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-ac-dc",
+   "front": "AC/DC",
+   "back": "Alternating Current/Direct Current",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-cob",
+   "front": "COB",
+   "back": "Close of Business",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-aol",
+   "front": "AOL",
+   "back": "America Online",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-dod",
+   "front": "DOD",
+   "back": "Department of Defense",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-wan",
+   "front": "WAN",
+   "back": "Wide Area Network",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-ssn",
+   "front": "SSN",
+   "back": "Social Security Number",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-madd",
+   "front": "MADD",
+   "back": "Mothers Against Drunk Driving",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-qvc",
+   "front": "QVC",
+   "back": "Quality, Value, Convenience",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-imo",
+   "front": "IMO",
+   "back": "In My Opinion",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-dpi",
+   "front": "DPI",
+   "back": "Dots Per Inch",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-ag",
+   "front": "AG",
+   "back": "Attorney General",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-nfc",
+   "front": "NFC",
+   "back": "Near-Field Communication<br>or National Football Conference",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-c-span",
+   "front": "C-SPAN",
+   "back": "Cable-Satellite Public Affairs Network",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-vpn",
+   "front": "VPN",
+   "back": "Virtual Private Network",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-als",
+   "front": "ALS",
+   "back": "Amyotrophic Lateral Sclerosis",
+   "why": "Lou Gehrig's disease.",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-pbr",
+   "front": "PBR",
+   "back": "Pabst Blue Ribbon",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-edm",
+   "front": "EDM",
+   "back": "Electronic Dance Music",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-foia",
+   "front": "FOIA",
+   "back": "Freedom of Information Act",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-nyu",
+   "front": "NYU",
+   "back": "New York University",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-doa",
+   "front": "DOA",
+   "back": "Dead on Arrival",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-mers",
+   "front": "MERS",
+   "back": "Middle East Respiratory Syndrome",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-flotus",
+   "front": "FLOTUS",
+   "back": "First Lady of the United States",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-dvm",
+   "front": "DVM",
+   "back": "Doctor of Veterinary Medicine",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-inxs",
+   "front": "INXS",
+   "back": "In excess",
+   "why": "Just say the letters.",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-4wd",
+   "front": "4WD",
+   "back": "Four-Wheel Drive",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-at-and-t",
+   "front": "AT&T",
+   "back": "American Telephone and Telegraph",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-riaa",
+   "front": "RIAA",
+   "back": "Recording Industry Association of America",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-bb",
+   "front": "BB",
+   "back": "Ball bearing",
+   "why": "As in a BB gun. Strictly, it was a shot size between B and BBB.",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-sag",
+   "front": "SAG",
+   "back": "Screen Actors Guild",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-anc",
+   "front": "ANC",
+   "back": "African National Congress",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-ice",
+   "front": "ICE",
+   "back": "Immigration and Customs Enforcement<br>or Internal Combustion Engine",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-cs-lewis",
+   "front": "CS Lewis",
+   "back": "Clive Staples",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-eod",
+   "front": "EOD",
+   "back": "End of Day<br>or Explosive Ordnance Disposal",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-css",
+   "front": "CSS",
+   "back": "Cascading Style Sheets",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-m-and-m",
+   "front": "M&M",
+   "back": "Mars and Murrie",
+   "why": "Forrest Mars and Bruce Murrie.",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-gta",
+   "front": "GTA",
+   "back": "Grand Theft Auto",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-bff",
+   "front": "BFF",
+   "back": "Best Friends Forever",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-csny",
+   "front": "CSNY",
+   "back": "Crosby, Stills, Nash and Young",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-ee-cummings",
+   "front": "EE Cummings",
+   "back": "Edward Estlin",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-dhs",
+   "front": "DHS",
+   "back": "Department of Homeland Security",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-unesco",
+   "front": "UNESCO",
+   "back": "United Nations Educational, Scientific and Cultural Organization",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-pcp",
+   "front": "PCP",
+   "back": "Phencyclidine<br>or Primary Care Physician",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-snl",
+   "front": "SNL",
+   "back": "Saturday Night Live",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-nih",
+   "front": "NIH",
+   "back": "National Institutes of Health",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-suny",
+   "front": "SUNY",
+   "back": "State University of New York",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-svu",
+   "front": "SVU",
+   "back": "Special Victims Unit",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-usc",
+   "front": "USC",
+   "back": "University of Southern California",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-afl",
+   "front": "AFL",
+   "back": "American Federation of Labor<br>or American Football League<br>or Australian Football League",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-etd",
+   "front": "ETD",
+   "back": "Estimated Time of Departure",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-hdmi",
+   "front": "HDMI",
+   "back": "High-Definition Multimedia Interface",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-h-and-m",
+   "front": "H&M",
+   "back": "Hennes and Mauritz",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-scuba",
+   "front": "SCUBA",
+   "back": "Self-Contained Underwater Breathing Apparatus",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-tko",
+   "front": "TKO",
+   "back": "Technical Knockout",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-gdp",
+   "front": "GDP",
+   "back": "Gross Domestic Product",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-plo",
+   "front": "PLO",
+   "back": "Palestine Liberation Organization",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-wifi",
+   "front": "WiFi",
+   "back": "Not an acronym: a made-up brand name",
+   "why": "It was coined to be catchier than IEEE 802.11 and to echo hi-fi. Wireless Fidelity was only briefly used in a slogan.",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-eb-white",
+   "front": "EB White",
+   "back": "Elwyn Brooks",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-wwf",
+   "front": "WWF",
+   "back": "World Wide Fund for Nature<br>or World Wrestling Federation",
+   "why": "Called the World Wildlife Fund in the United States.",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-cbo",
+   "front": "CBO",
+   "back": "Congressional Budget Office",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-aoc",
+   "front": "AOC",
+   "back": "Alexandria Ocasio-Cortez",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-sadd",
+   "front": "SADD",
+   "back": "Students Against Destructive Decisions",
+   "why": "Founded as Students Against Driving Drunk.",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-tcby",
+   "front": "TCBY",
+   "back": "The Country's Best Yogurt",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-uso",
+   "front": "USO",
+   "back": "United Service Organizations",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-ftp",
+   "front": "FTP",
+   "back": "File Transfer Protocol",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-ssi",
+   "front": "SSI",
+   "back": "Supplemental Security Income",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-qa",
+   "front": "QA",
+   "back": "Quality Assurance",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-apr",
+   "front": "APR",
+   "back": "Annual Percentage Rate",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-kia",
+   "front": "KIA",
+   "back": "Killed in Action",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-ucla",
+   "front": "UCLA",
+   "back": "University of California, Los Angeles",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-gmo",
+   "front": "GMO",
+   "back": "Genetically Modified Organism",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-awd",
+   "front": "AWD",
+   "back": "All-Wheel Drive",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-lg",
+   "front": "LG",
+   "back": "Lucky-Goldstar",
+   "why": "The company later adopted the slogan Life's Good.",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-nsfw",
+   "front": "NSFW",
+   "back": "Not Safe for Work",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-cio",
+   "front": "CIO",
+   "back": "Chief Information Officer<br>or Congress of Industrial Organizations",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-dm",
+   "front": "DM",
+   "back": "Direct Message<br>or Dungeon Master",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-vfw",
+   "front": "VFW",
+   "back": "Veterans of Foreign Wars",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-mdma",
+   "front": "MDMA",
+   "back": "Methylenedioxymethamphetamine",
+   "why": "Ecstasy.",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-ekg",
+   "front": "EKG",
+   "back": "Electrocardiogram",
+   "why": "The K comes from the German Elektrokardiogramm. Also ECG.",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-bpm",
+   "front": "BPM",
+   "back": "Beats Per Minute",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-nascar",
+   "front": "NASCAR",
+   "back": "National Association for Stock Car Auto Racing",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-mash",
+   "front": "MASH",
+   "back": "Mobile Army Surgical Hospital",
+   "why": "Styled M*A*S*H.",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-coo",
+   "front": "COO",
+   "back": "Chief Operating Officer",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-wb-yeats",
+   "front": "WB Yeats",
+   "back": "William Butler",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-cctv",
+   "front": "CCTV",
+   "back": "Closed-Circuit Television",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-nes",
+   "front": "NES",
+   "back": "Nintendo Entertainment System",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-icbm",
+   "front": "ICBM",
+   "back": "Intercontinental Ballistic Missile",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-rfk",
+   "front": "RFK",
+   "back": "Robert Francis Kennedy",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-amber",
+   "front": "AMBER",
+   "back": "America's Missing: Broadcast Emergency Response",
+   "why": "As in an AMBER Alert, also named in memory of Amber Hagerman.",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-wmd",
+   "front": "WMD",
+   "back": "Weapon of Mass Destruction",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-afc",
+   "front": "AFC",
+   "back": "American Football Conference",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-irc",
+   "front": "IRC",
+   "back": "Internet Relay Chat",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-hpv",
+   "front": "HPV",
+   "back": "Human Papillomavirus",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-pms",
+   "front": "PMS",
+   "back": "Premenstrual Syndrome",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-rfp",
+   "front": "RFP",
+   "back": "Request for Proposal",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-uss",
+   "front": "USS",
+   "back": "United States Ship",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-amd",
+   "front": "AMD",
+   "back": "Advanced Micro Devices",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-tlc",
+   "front": "TLC",
+   "back": "Tender Loving Care<br>or The Learning Channel",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-jp-morgan",
+   "front": "JP Morgan",
+   "back": "John Pierpont",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-bcc",
+   "front": "BCC",
+   "back": "Blind Carbon Copy",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-gg",
+   "front": "GG",
+   "back": "Good Game",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-emi",
+   "front": "EMI",
+   "back": "Electric and Musical Industries",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-bac",
+   "front": "BAC",
+   "back": "Blood Alcohol Content",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-mre",
+   "front": "MRE",
+   "back": "Meal, Ready to Eat",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-ta",
+   "front": "TA",
+   "back": "Teaching Assistant",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-abs",
+   "front": "ABS",
+   "back": "Anti-lock Braking System",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-rca",
+   "front": "RCA",
+   "back": "Radio Corporation of America",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-fubar",
+   "front": "FUBAR",
+   "back": "Fouled Up Beyond All Recognition",
+   "why": "Polite version.",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-ob-gyn",
+   "front": "OB-GYN",
+   "back": "Obstetrician-Gynecologist",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-tcm",
+   "front": "TCM",
+   "back": "Turner Classic Movies",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-rgb",
+   "front": "RGB",
+   "back": "Red, Green, Blue",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-hp-lovecraft",
+   "front": "HP Lovecraft",
+   "back": "Howard Phillips",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-4-h",
+   "front": "4-H",
+   "back": "Head, Heart, Hands and Health",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-rotc",
+   "front": "ROTC",
+   "back": "Reserve Officers' Training Corps",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-rur",
+   "front": "RUR",
+   "back": "Rossum's Universal Robots",
+   "why": "Karel Čapek's 1920 play, which gave us the word robot.",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-thc",
+   "front": "THC",
+   "back": "Tetrahydrocannabinol",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-cpa",
+   "front": "CPA",
+   "back": "Certified Public Accountant",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-ev",
+   "front": "EV",
+   "back": "Electric Vehicle",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-xo",
+   "front": "XO",
+   "back": "Executive Officer",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-ccp",
+   "front": "CCP",
+   "back": "Chinese Communist Party",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-rsv",
+   "front": "RSV",
+   "back": "Respiratory Syncytial Virus",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-iou",
+   "front": "IOU",
+   "back": "I Owe You",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-steam",
+   "front": "STEAM",
+   "back": "Science, Technology, Engineering, Arts and Mathematics",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-qr",
+   "front": "QR",
+   "back": "Quick Response",
+   "why": "As in a QR code.",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-afk",
+   "front": "AFK",
+   "back": "Away From Keyboard",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-abba",
+   "front": "ABBA",
+   "back": "Agnetha, Björn, Benny, Anni-Frid",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-fps",
+   "front": "FPS",
+   "back": "First-Person Shooter<br>or Frames Per Second",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-ssd",
+   "front": "SSD",
+   "back": "Solid-State Drive",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-ntsb",
+   "front": "NTSB",
+   "back": "National Transportation Safety Board",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-tb",
+   "front": "TB",
+   "back": "Tuberculosis",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-ipa",
+   "front": "IPA",
+   "back": "India Pale Ale<br>or International Phonetic Alphabet",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-cbd",
+   "front": "CBD",
+   "back": "Cannabidiol",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-awacs",
+   "front": "AWACS",
+   "back": "Airborne Warning and Control System",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-l-l-bean",
+   "front": "L.L.Bean",
+   "back": "Leon Leonwood Bean",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-shield",
+   "front": "SHIELD",
+   "back": "Strategic Homeland Intervention, Enforcement and Logistics Division",
+   "why": "Marvel Studios' version; the comics began with another wording.",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-jpeg",
+   "front": "JPEG",
+   "back": "Joint Photographic Experts Group",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-xp",
+   "front": "XP",
+   "back": "Experience Points",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-soho",
+   "front": "SOHO",
+   "back": "South of Houston Street",
+   "why": "New York's SoHo. London's Soho is older and unrelated.",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-nyse",
+   "front": "NYSE",
+   "back": "New York Stock Exchange",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-cola",
+   "front": "COLA",
+   "back": "Cost-of-Living Adjustment",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-midi",
+   "front": "MIDI",
+   "back": "Musical Instrument Digital Interface",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-rss",
+   "front": "RSS",
+   "back": "Really Simple Syndication",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-hsa",
+   "front": "HSA",
+   "back": "Health Savings Account",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-s-and-p",
+   "front": "S&P",
+   "back": "Standard and Poor's",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-kpi",
+   "front": "KPI",
+   "back": "Key Performance Indicator",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-ysl",
+   "front": "YSL",
+   "back": "Yves Saint Laurent",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-mit",
+   "front": "MIT",
+   "back": "Massachusetts Institute of Technology",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-gre",
+   "front": "GRE",
+   "back": "Graduate Record Examinations",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-ar",
+   "front": "AR",
+   "back": "Augmented Reality",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-usmca",
+   "front": "USMCA",
+   "back": "United States-Mexico-Canada Agreement",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-aspca",
+   "front": "ASPCA",
+   "back": "American Society for the Prevention of Cruelty to Animals",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-dkny",
+   "front": "DKNY",
+   "back": "Donna Karan New York",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-kph",
+   "front": "KPH",
+   "back": "Kilometers Per Hour",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-usaf",
+   "front": "USAF",
+   "back": "United States Air Force",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-rok",
+   "front": "ROK",
+   "back": "Republic of Korea",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-jd",
+   "front": "JD",
+   "back": "Juris Doctor",
+   "why": "Latin, doctor of law.",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-spectre",
+   "front": "SPECTRE",
+   "back": "Special Executive for Counter-intelligence, Terrorism, Revenge and Extortion",
+   "why": "James Bond's enemy.",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-dare",
+   "front": "DARE",
+   "back": "Drug Abuse Resistance Education",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-ivf",
+   "front": "IVF",
+   "back": "In Vitro Fertilization",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-hdl",
+   "front": "HDL",
+   "back": "High-Density Lipoprotein",
+   "why": "The \"good\" cholesterol.",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-aa-milne",
+   "front": "AA Milne",
+   "back": "Alan Alexander",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-geico",
+   "front": "GEICO",
+   "back": "Government Employees Insurance Company",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-hal",
+   "front": "HAL",
+   "back": "Heuristically Programmed Algorithmic Computer",
+   "why": "The computer in 2001: A Space Odyssey.",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-ily",
+   "front": "ILY",
+   "back": "I Love You",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-r-and-r",
+   "front": "R&R",
+   "back": "Rest and Recuperation",
+   "why": "Also rest and relaxation.",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-lsd",
+   "front": "LSD",
+   "back": "Lysergic Acid Diethylamide",
+   "why": "From the German Lysergsäurediethylamid, which is where the S comes from.",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-hd",
+   "front": "HD",
+   "back": "High Definition<br>or Hard Drive",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-rbg",
+   "front": "RBG",
+   "back": "Ruth Bader Ginsburg",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-ss",
+   "front": "SS",
+   "back": "Schutzstaffel<br>or Social Security<br>or Steamship",
+   "why": "German, protection squad.",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-daca",
+   "front": "DACA",
+   "back": "Deferred Action for Childhood Arrivals",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-agi",
+   "front": "AGI",
+   "back": "Adjusted Gross Income<br>or Artificial General Intelligence",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-amc",
+   "front": "AMC",
+   "back": "American Movie Classics<br>or American Multi-Cinema<br>or American Motors Corporation",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-klm",
+   "front": "KLM",
+   "back": "Koninklijke Luchtvaart Maatschappij",
+   "why": "Dutch, Royal Airline Company.",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-saas",
+   "front": "SaaS",
+   "back": "Software as a Service",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-cbc",
+   "front": "CBC",
+   "back": "Canadian Broadcasting Corporation",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-cpu",
+   "front": "CPU",
+   "back": "Central Processing Unit",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-acl",
+   "front": "ACL",
+   "back": "Anterior Cruciate Ligament",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-rico",
+   "front": "RICO",
+   "back": "Racketeer Influenced and Corrupt Organizations",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-pga",
+   "front": "PGA",
+   "back": "Professional Golfers' Association",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-rnc",
+   "front": "RNC",
+   "back": "Republican National Committee",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-ikea",
+   "front": "IKEA",
+   "back": "Ingvar Kamprad Elmtaryd Agunnaryd",
+   "why": "The founder, the farm he grew up on and its village.",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-vhf",
+   "front": "VHF",
+   "back": "Very High Frequency",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-co",
+   "front": "CO",
+   "back": "Commanding Officer<br>or Conscientious Objector",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-tmj",
+   "front": "TMJ",
+   "back": "Temporomandibular Joint",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-usaa",
+   "front": "USAA",
+   "back": "United Services Automobile Association",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-spca",
+   "front": "SPCA",
+   "back": "Society for the Prevention of Cruelty to Animals",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-eeg",
+   "front": "EEG",
+   "back": "Electroencephalogram",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-hoa",
+   "front": "HOA",
+   "back": "Homeowners Association",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-covid",
+   "front": "COVID",
+   "back": "Coronavirus Disease",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-web-du-bois",
+   "front": "WEB Du Bois",
+   "back": "William Edward Burghardt",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-elo",
+   "front": "ELO",
+   "back": "Electric Light Orchestra",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-osha",
+   "front": "OSHA",
+   "back": "Occupational Safety and Health Administration",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-q-and-a",
+   "front": "Q&A",
+   "back": "Question and Answer",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-gpt",
+   "front": "GPT",
+   "back": "Generative Pre-trained Transformer",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-gpu",
+   "front": "GPU",
+   "back": "Graphics Processing Unit",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-hdtv",
+   "front": "HDTV",
+   "back": "High-Definition Television",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-otc",
+   "front": "OTC",
+   "back": "Over the Counter",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-ngo",
+   "front": "NGO",
+   "back": "Nongovernmental Organization",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-ssh",
+   "front": "SSH",
+   "back": "Secure Shell",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-lte",
+   "front": "LTE",
+   "back": "Long-Term Evolution",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-ferc",
+   "front": "FERC",
+   "back": "Federal Energy Regulatory Commission",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-haribo",
+   "front": "HARIBO",
+   "back": "Hans Riegel, Bonn",
+   "why": "The founder and his city.",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-cnc",
+   "front": "CNC",
+   "back": "Computer Numerical Control",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-b-and-b",
+   "front": "B&B",
+   "back": "Bed and Breakfast",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-aftra",
+   "front": "AFTRA",
+   "back": "American Federation of Television and Radio Artists",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-bmoc",
+   "front": "BMOC",
+   "back": "Big Man on Campus",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-obp",
+   "front": "OBP",
+   "back": "On-Base Percentage",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-cbt",
+   "front": "CBT",
+   "back": "Cognitive Behavioral Therapy",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-gp",
+   "front": "GP",
+   "back": "General Practitioner",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-dar",
+   "front": "DAR",
+   "back": "Daughters of the American Revolution",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-reit",
+   "front": "REIT",
+   "back": "Real Estate Investment Trust",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-asmr",
+   "front": "ASMR",
+   "back": "Autonomous Sensory Meridian Response",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-start",
+   "front": "START",
+   "back": "Strategic Arms Reduction Treaty",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-toefl",
+   "front": "TOEFL",
+   "back": "Test of English as a Foreign Language",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-vtol",
+   "front": "VTOL",
+   "back": "Vertical Takeoff and Landing",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-koa",
+   "front": "KOA",
+   "back": "Kampgrounds of America",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-krs-one",
+   "front": "KRS-One",
+   "back": "Knowledge Reigns Supreme Over Nearly Everyone",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-ieee",
+   "front": "IEEE",
+   "back": "Institute of Electrical and Electronics Engineers",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-pba",
+   "front": "PBA",
+   "back": "Professional Bowlers Association",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-tor",
+   "front": "TOR",
+   "back": "The Onion Router",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-cdo",
+   "front": "CDO",
+   "back": "Collateralized Debt Obligation",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-b-and-w",
+   "front": "B&W",
+   "back": "Black and White",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-dumbo",
+   "front": "DUMBO",
+   "back": "Down Under the Manhattan Bridge Overpass",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-til",
+   "front": "TIL",
+   "back": "Today I Learned",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-oas",
+   "front": "OAS",
+   "back": "Organization of American States",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-akc",
+   "front": "AKC",
+   "back": "American Kennel Club",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-shaef",
+   "front": "SHAEF",
+   "back": "Supreme Headquarters Allied Expeditionary Force",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-dsm",
+   "front": "DSM",
+   "back": "Diagnostic and Statistical Manual",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-ul",
+   "front": "UL",
+   "back": "Underwriters Laboratories",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-pb",
+   "front": "PB",
+   "back": "Personal Best",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-gatt",
+   "front": "GATT",
+   "back": "General Agreement on Tariffs and Trade",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-hbcu",
+   "front": "HBCU",
+   "back": "Historically Black Colleges and Universities",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-etc",
+   "front": "ETC",
+   "back": "Et cetera",
+   "why": "Latin, and the rest.",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-smart",
+   "front": "SMART",
+   "back": "Specific, Measurable, Achievable, Relevant, Time-bound",
+   "why": "As in SMART goals. The A and R vary.",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-sclc",
+   "front": "SCLC",
+   "back": "Southern Christian Leadership Conference",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-ir",
+   "front": "IR",
+   "back": "Infrared",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-rcmp",
+   "front": "RCMP",
+   "back": "Royal Canadian Mounted Police",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-rice",
+   "front": "RICE",
+   "back": "Rest, Ice, Compression, Elevation",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-nabisco",
+   "front": "NABISCO",
+   "back": "National Biscuit Company",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-swot",
+   "front": "SWOT",
+   "back": "Strengths, Weaknesses, Opportunities, Threats",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-npt",
+   "front": "NPT",
+   "back": "Nuclear Non-Proliferation Treaty",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-ll-cool-j",
+   "front": "LL Cool J",
+   "back": "Ladies Love Cool James",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-qantas",
+   "front": "QANTAS",
+   "back": "Queensland and Northern Territory Aerial Services",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-nps",
+   "front": "NPS",
+   "back": "National Park Service",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-ui",
+   "front": "UI",
+   "back": "User Interface",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-a-and-r",
+   "front": "A&R",
+   "back": "Artists and Repertoire",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-rspca",
+   "front": "RSPCA",
+   "back": "Royal Society for the Prevention of Cruelty to Animals",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-nhra",
+   "front": "NHRA",
+   "back": "National Hot Rod Association",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-qed",
+   "front": "QED",
+   "back": "Quod Erat Demonstrandum<br>or Quantum Electrodynamics",
+   "why": "Latin, which was to be demonstrated.",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-sfo",
+   "front": "SFO",
+   "back": "San Francisco International Airport",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-eec",
+   "front": "EEC",
+   "back": "European Economic Community",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-dsl",
+   "front": "DSL",
+   "back": "Digital Subscriber Line",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-nrc",
+   "front": "NRC",
+   "back": "Nuclear Regulatory Commission",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-risc",
+   "front": "RISC",
+   "back": "Reduced Instruction Set Computer",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-crt",
+   "front": "CRT",
+   "back": "Cathode-Ray Tube<br>or Critical Race Theory",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-ddt",
+   "front": "DDT",
+   "back": "Dichlorodiphenyltrichloroethane",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-fast",
+   "front": "FAST",
+   "back": "Face, Arms, Speech, Time",
+   "why": "How to spot a stroke.",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-wsj",
+   "front": "WSJ",
+   "back": "Wall Street Journal",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-fha",
+   "front": "FHA",
+   "back": "Federal Housing Administration",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-war",
+   "front": "WAR",
+   "back": "Wins Above Replacement",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-heloc",
+   "front": "HELOC",
+   "back": "Home Equity Line of Credit",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-sdg",
+   "front": "SDG",
+   "back": "Soli Deo Gloria",
+   "why": "Latin, glory to God alone. Bach signed scores with it.",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-uspto",
+   "front": "USPTO",
+   "back": "United States Patent and Trademark Office",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-cad",
+   "front": "CAD",
+   "back": "Computer-Aided Design",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-rfid",
+   "front": "RFID",
+   "back": "Radio-Frequency Identification",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-fsu",
+   "front": "FSU",
+   "back": "Florida State University",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-fnma",
+   "front": "FNMA",
+   "back": "Federal National Mortgage Association",
+   "why": "Fannie Mae.",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-kwh",
+   "front": "KWH",
+   "back": "Kilowatt-Hour",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-pei",
+   "front": "PEI",
+   "back": "Prince Edward Island",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-cpb",
+   "front": "CPB",
+   "back": "Corporation for Public Broadcasting",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-huac",
+   "front": "HUAC",
+   "back": "House Un-American Activities Committee",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-tp",
+   "front": "TP",
+   "back": "Toilet Paper",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-arpanet",
+   "front": "ARPANET",
+   "back": "Advanced Research Projects Agency Network",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-gaap",
+   "front": "GAAP",
+   "back": "Generally Accepted Accounting Principles",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-pcr",
+   "front": "PCR",
+   "back": "Polymerase Chain Reaction",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-aec",
+   "front": "AEC",
+   "back": "Atomic Energy Commission",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-iww",
+   "front": "IWW",
+   "back": "Industrial Workers of the World",
+   "why": "The Wobblies.",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-ppe",
+   "front": "PPE",
+   "back": "Personal Protective Equipment",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-wd-40",
+   "front": "WD-40",
+   "back": "Water Displacement, 40th formula",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-b-and-o",
+   "front": "B&O",
+   "back": "Baltimore and Ohio",
+   "why": "The Monopoly railroad.",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-isis",
+   "front": "ISIS",
+   "back": "Islamic State of Iraq and Syria",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-2fa",
+   "front": "2FA",
+   "back": "Two-Factor Authentication",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-oled",
+   "front": "OLED",
+   "back": "Organic Light-Emitting Diode",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-ebitda",
+   "front": "EBITDA",
+   "back": "Earnings Before Interest, Taxes, Depreciation and Amortization",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-bp",
+   "front": "BP",
+   "back": "Blood Pressure<br>or British Petroleum",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-px",
+   "front": "PX",
+   "back": "Post Exchange",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-iaea",
+   "front": "IAEA",
+   "back": "International Atomic Energy Agency",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-apa",
+   "front": "APA",
+   "back": "American Psychological Association",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-ianal",
+   "front": "IANAL",
+   "back": "I Am Not a Lawyer",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-moab",
+   "front": "MOAB",
+   "back": "Massive Ordnance Air Blast",
+   "why": "Nicknamed Mother of All Bombs.",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-wctu",
+   "front": "WCTU",
+   "back": "Woman's Christian Temperance Union",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-dh",
+   "front": "DH",
+   "back": "Designated Hitter",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-lpg",
+   "front": "LPG",
+   "back": "Liquefied Petroleum Gas",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-aim",
+   "front": "AIM",
+   "back": "American Indian Movement<br>or AOL Instant Messenger",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-gfci",
+   "front": "GFCI",
+   "back": "Ground-Fault Circuit Interrupter",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-bpd",
+   "front": "BPD",
+   "back": "Borderline Personality Disorder",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-anzac",
+   "front": "ANZAC",
+   "back": "Australian and New Zealand Army Corps",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-qb",
+   "front": "QB",
+   "back": "Quarterback",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-scsi",
+   "front": "SCSI",
+   "back": "Small Computer System Interface",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-deet",
+   "front": "DEET",
+   "back": "Diethyltoluamide",
+   "why": "The name sounds out the letters D.T.",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-homes",
+   "front": "HOMES",
+   "back": "Huron, Ontario, Michigan, Erie, Superior",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-au",
+   "front": "AU",
+   "back": "Astronomical Unit",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-sds",
+   "front": "SDS",
+   "back": "Students for a Democratic Society",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-og",
+   "front": "OG",
+   "back": "Original Gangster",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-icymi",
+   "front": "ICYMI",
+   "back": "In Case You Missed It",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-ytd",
+   "front": "YTD",
+   "back": "Year to Date",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-mad",
+   "front": "MAD",
+   "back": "Mutual Assured Destruction",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-gigo",
+   "front": "GIGO",
+   "back": "Garbage In, Garbage Out",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-lego",
+   "front": "LEGO",
+   "back": "Leg godt",
+   "why": "Danish, play well.",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-fomc",
+   "front": "FOMC",
+   "back": "Federal Open Market Committee",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-stp",
+   "front": "STP",
+   "back": "Standard Temperature and Pressure",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-fdny",
+   "front": "FDNY",
+   "back": "Fire Department of the City of New York",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-gnu",
+   "front": "GNU",
+   "back": "GNU's Not Unix",
+   "why": "The acronym contains itself.",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-iud",
+   "front": "IUD",
+   "back": "Intrauterine Device",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-sas",
+   "front": "SAS",
+   "back": "Special Air Service<br>or Scandinavian Airlines System<br>or Statistical Analysis System",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-fifo",
+   "front": "FIFO",
+   "back": "First In, First Out",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-asean",
+   "front": "ASEAN",
+   "back": "Association of Southeast Asian Nations",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-bia",
+   "front": "BIA",
+   "back": "Bureau of Indian Affairs",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-uv",
+   "front": "UV",
+   "back": "Ultraviolet",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-bce",
+   "front": "BCE",
+   "back": "Before the Common Era",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-epcot",
+   "front": "EPCOT",
+   "back": "Experimental Prototype Community of Tomorrow",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-dfw",
+   "front": "DFW",
+   "back": "Dallas/Fort Worth",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-cfpb",
+   "front": "CFPB",
+   "back": "Consumer Financial Protection Bureau",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-lbo",
+   "front": "LBO",
+   "back": "Leveraged Buyout",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-msf",
+   "front": "MSF",
+   "back": "Médecins Sans Frontières",
+   "why": "French, Doctors Without Borders.",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-wada",
+   "front": "WADA",
+   "back": "World Anti-Doping Agency",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-fc",
+   "front": "FC",
+   "back": "Football Club",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-kiss",
+   "front": "KISS",
+   "back": "Keep It Simple, Stupid",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-aef",
+   "front": "AEF",
+   "back": "American Expeditionary Forces",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-opcw",
+   "front": "OPCW",
+   "back": "Organisation for the Prohibition of Chemical Weapons",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-cbe",
+   "front": "CBE",
+   "back": "Commander of the Order of the British Empire",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-tanstaafl",
+   "front": "TANSTAAFL",
+   "back": "There Ain't No Such Thing as a Free Lunch",
+   "why": "Popularized by Robert Heinlein's The Moon Is a Harsh Mistress.",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-dvt",
+   "front": "DVT",
+   "back": "Deep Vein Thrombosis",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-cam",
+   "front": "CAM",
+   "back": "Computer-Aided Manufacturing",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-lbw",
+   "front": "LBW",
+   "back": "Leg Before Wicket",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-arco",
+   "front": "ARCO",
+   "back": "Atlantic Richfield Company",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-m-and-a",
+   "front": "M&A",
+   "back": "Mergers and Acquisitions",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-adidas",
+   "front": "ADIDAS",
+   "back": "Adi Dassler",
+   "why": "The founder. All Day I Dream About Sport is a myth.",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-larp",
+   "front": "LARP",
+   "back": "Live-Action Role-Play",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-bmx",
+   "front": "BMX",
+   "back": "Bicycle Motocross",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-nimh",
+   "front": "NIMH",
+   "back": "National Institute of Mental Health",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-apec",
+   "front": "APEC",
+   "back": "Asia-Pacific Economic Cooperation",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-sncc",
+   "front": "SNCC",
+   "back": "Student Nonviolent Coordinating Committee",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-egot",
+   "front": "EGOT",
+   "back": "Emmy, Grammy, Oscar, Tony",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-news",
+   "front": "NEWS",
+   "back": "Not an acronym: just the plural of new",
+   "why": "North, East, West, South is a popular myth.",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-adl",
+   "front": "ADL",
+   "back": "Anti-Defamation League",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-sohcahtoa",
+   "front": "SOHCAHTOA",
+   "back": "Sine = Opposite/Hypotenuse, Cosine = Adjacent/Hypotenuse, Tangent = Opposite/Adjacent",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-mla",
+   "front": "MLA",
+   "back": "Modern Language Association",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-ed",
+   "front": "ED",
+   "back": "Erectile Dysfunction",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-wac",
+   "front": "WAC",
+   "back": "Women's Army Corps",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-ansi",
+   "front": "ANSI",
+   "back": "American National Standards Institute",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-ace",
+   "front": "ACE",
+   "back": "Angiotensin-Converting Enzyme",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-vat",
+   "front": "VAT",
+   "back": "Value-Added Tax",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-btu",
+   "front": "BTU",
+   "back": "British Thermal Unit",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-tia",
+   "front": "TIA",
+   "back": "Transient Ischemic Attack",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-wga",
+   "front": "WGA",
+   "back": "Writers Guild of America",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-pg",
+   "front": "PG",
+   "back": "Parental Guidance",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-nin",
+   "front": "NIN",
+   "back": "Nine Inch Nails",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-mrna",
+   "front": "mRNA",
+   "back": "Messenger RNA",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-ilm",
+   "front": "ILM",
+   "back": "Industrial Light and Magic",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-ssri",
+   "front": "SSRI",
+   "back": "Selective Serotonin Reuptake Inhibitor",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-basf",
+   "front": "BASF",
+   "back": "Badische Anilin- und Soda-Fabrik",
+   "why": "German, Baden Aniline and Soda Factory.",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-pda",
+   "front": "PDA",
+   "back": "Public Display of Affection<br>or Personal Digital Assistant",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-est",
+   "front": "EST",
+   "back": "Eastern Standard Time",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-op",
+   "front": "OP",
+   "back": "Original Poster",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-lng",
+   "front": "LNG",
+   "back": "Liquefied Natural Gas",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-defcon",
+   "front": "DEFCON",
+   "back": "Defense Readiness Condition",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-ufw",
+   "front": "UFW",
+   "back": "United Farm Workers",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-rtfm",
+   "front": "RTFM",
+   "back": "Read the F***ing Manual",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-a-and-p",
+   "front": "A&P",
+   "back": "Great Atlantic and Pacific Tea Company<br>or Anatomy and Physiology",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-nec",
+   "front": "NEC",
+   "back": "Nippon Electric Company",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-dnf",
+   "front": "DNF",
+   "back": "Did Not Finish",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-eg",
+   "front": "EG",
+   "back": "Exempli gratia",
+   "why": "Latin, for example.",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-utc",
+   "front": "UTC",
+   "back": "Coordinated Universal Time",
+   "why": "The letter order is a compromise between English (CUT) and French (TUC).",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-seti",
+   "front": "SETI",
+   "back": "Search for Extraterrestrial Intelligence",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-ddos",
+   "front": "DDoS",
+   "back": "Distributed Denial of Service",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-iso",
+   "front": "ISO",
+   "back": "International Organization for Standardization",
+   "why": "The name was chosen from the Greek isos, equal, so it is the same in every language.",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-aft",
+   "front": "AFT",
+   "back": "American Federation of Teachers",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-spew",
+   "front": "SPEW",
+   "back": "Society for the Promotion of Elfish Welfare",
+   "why": "From Harry Potter.",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-isbn",
+   "front": "ISBN",
+   "back": "International Standard Book Number",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-doge",
+   "front": "DOGE",
+   "back": "Department of Government Efficiency",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-gchq",
+   "front": "GCHQ",
+   "back": "Government Communications Headquarters",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-ted",
+   "front": "TED",
+   "back": "Technology, Entertainment, Design",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-gmt",
+   "front": "GMT",
+   "back": "Greenwich Mean Time",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-aipac",
+   "front": "AIPAC",
+   "back": "American Israel Public Affairs Committee",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-hgh",
+   "front": "HGH",
+   "back": "Human Growth Hormone",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-usaid",
+   "front": "USAID",
+   "back": "United States Agency for International Development",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-psg",
+   "front": "PSG",
+   "back": "Paris Saint-Germain",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-pemdas",
+   "front": "PEMDAS",
+   "back": "Parentheses, Exponents, Multiplication, Division, Addition, Subtraction",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-cfl",
+   "front": "CFL",
+   "back": "Compact Fluorescent Lamp<br>or Canadian Football League",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-foil",
+   "front": "FOIL",
+   "back": "First, Outer, Inner, Last",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-abm",
+   "front": "ABM",
+   "back": "Anti-Ballistic Missile",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-univac",
+   "front": "UNIVAC",
+   "back": "Universal Automatic Computer",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-mirv",
+   "front": "MIRV",
+   "back": "Multiple Independently Targetable Reentry Vehicle",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-pt",
+   "front": "PT",
+   "back": "Patrol Torpedo<br>or Physical Therapy<br>or Physical Training",
+   "why": "As in PT-109, Kennedy's boat.",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-rino",
+   "front": "RINO",
+   "back": "Republican in Name Only",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-ssl",
+   "front": "SSL",
+   "back": "Secure Sockets Layer",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-php",
+   "front": "PHP",
+   "back": "PHP: Hypertext Preprocessor",
+   "why": "Originally Personal Home Page.",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-sj",
+   "front": "SJ",
+   "back": "Society of Jesus",
+   "why": "The Jesuits.",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-bso",
+   "front": "BSO",
+   "back": "Boston Symphony Orchestra",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-dga",
+   "front": "DGA",
+   "back": "Directors Guild of America",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-rsc",
+   "front": "RSC",
+   "back": "Royal Shakespeare Company",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-json",
+   "front": "JSON",
+   "back": "JavaScript Object Notation",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-ce",
+   "front": "CE",
+   "back": "Common Era",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-ftw",
+   "front": "FTW",
+   "back": "For the Win",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-maga",
+   "front": "MAGA",
+   "back": "Make America Great Again",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-posh",
+   "front": "POSH",
+   "back": "Not an acronym: origin unknown",
+   "why": "Port Out, Starboard Home is a popular myth.",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-oecd",
+   "front": "OECD",
+   "back": "Organisation for Economic Co-operation and Development",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-soe",
+   "front": "SOE",
+   "back": "Special Operations Executive",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-amoco",
+   "front": "AMOCO",
+   "back": "American Oil Company",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-nea",
+   "front": "NEA",
+   "back": "National Education Association<br>or National Endowment for the Arts",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-nhs",
+   "front": "NHS",
+   "back": "National Health Service<br>or National Honor Society",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-sxsw",
+   "front": "SXSW",
+   "back": "South by Southwest",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-hrt",
+   "front": "HRT",
+   "back": "Hormone Replacement Therapy",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-rada",
+   "front": "RADA",
+   "back": "Royal Academy of Dramatic Art",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-rwd",
+   "front": "RWD",
+   "back": "Rear-Wheel Drive",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-csv",
+   "front": "CSV",
+   "back": "Comma-Separated Values",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-msnbc",
+   "front": "MSNBC",
+   "back": "Microsoft and NBC",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-sam",
+   "front": "SAM",
+   "back": "Surface-to-Air Missile",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-asd",
+   "front": "ASD",
+   "back": "Autism Spectrum Disorder",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-iirc",
+   "front": "IIRC",
+   "back": "If I Recall Correctly",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-mma",
+   "front": "MMA",
+   "back": "Mixed Martial Arts",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-tardis",
+   "front": "TARDIS",
+   "back": "Time and Relative Dimension in Space",
+   "why": "From Doctor Who.",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-tcp",
+   "front": "TCP",
+   "back": "Transmission Control Protocol",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-emf",
+   "front": "EMF",
+   "back": "Electromotive Force<br>or Electromagnetic Field",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-oss",
+   "front": "OSS",
+   "back": "Office of Strategic Services",
+   "why": "The wartime forerunner of the CIA.",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-unhcr",
+   "front": "UNHCR",
+   "back": "United Nations High Commissioner for Refugees",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-nb",
+   "front": "NB",
+   "back": "Nota bene",
+   "why": "Latin, note well.",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-vc",
+   "front": "VC",
+   "back": "Venture Capital<br>or Viet Cong",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-usgs",
+   "front": "USGS",
+   "back": "United States Geological Survey",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-waves",
+   "front": "WAVES",
+   "back": "Women Accepted for Volunteer Emergency Service",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-rhcp",
+   "front": "RHCP",
+   "back": "Red Hot Chili Peppers",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-uav",
+   "front": "UAV",
+   "back": "Unmanned Aerial Vehicle",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-sro",
+   "front": "SRO",
+   "back": "Standing Room Only",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-cbgb",
+   "front": "CBGB",
+   "back": "Country, Bluegrass and Blues",
+   "why": "The punk club; the rest of the sign, OMFUG, was Other Music for Uplifting Gormandizers.",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-icc",
+   "front": "ICC",
+   "back": "Interstate Commerce Commission<br>or International Criminal Court",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-esg",
+   "front": "ESG",
+   "back": "Environmental, Social and Governance",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-atc",
+   "front": "ATC",
+   "back": "Air Traffic Control",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-sst",
+   "front": "SST",
+   "back": "Supersonic Transport",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-lifo",
+   "front": "LIFO",
+   "back": "Last In, First Out",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-brics",
+   "front": "BRICS",
+   "back": "Brazil, Russia, India, China and South Africa",
+   "why": "The original members.",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-fud",
+   "front": "FUD",
+   "back": "Fear, Uncertainty and Doubt",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-td",
+   "front": "TD",
+   "back": "Touchdown",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-fob",
+   "front": "FOB",
+   "back": "Free on Board",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-fisa",
+   "front": "FISA",
+   "back": "Foreign Intelligence Surveillance Act",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-dst",
+   "front": "DST",
+   "back": "Daylight Saving Time",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-unc",
+   "front": "UNC",
+   "back": "University of North Carolina",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-cdl",
+   "front": "CDL",
+   "back": "Commercial Driver's License",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-cern",
+   "front": "CERN",
+   "back": "Conseil Européen pour la Recherche Nucléaire",
+   "why": "French, European Council for Nuclear Research.",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-hvac",
+   "front": "HVAC",
+   "back": "Heating, Ventilation and Air Conditioning",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-gar",
+   "front": "GAR",
+   "back": "Grand Army of the Republic",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-core",
+   "front": "CORE",
+   "back": "Congress of Racial Equality",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-sti",
+   "front": "STI",
+   "back": "Sexually Transmitted Infection",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-fwiw",
+   "front": "FWIW",
+   "back": "For What It's Worth",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-pst",
+   "front": "PST",
+   "back": "Pacific Standard Time",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-smersh",
+   "front": "SMERSH",
+   "back": "Smert Shpionam",
+   "why": "Russian, death to spies.",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-nyt",
+   "front": "NYT",
+   "back": "New York Times",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-nws",
+   "front": "NWS",
+   "back": "National Weather Service",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-eula",
+   "front": "EULA",
+   "back": "End-User License Agreement",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-teotwawki",
+   "front": "TEOTWAWKI",
+   "back": "The End of the World as We Know It",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-thx",
+   "front": "THX",
+   "back": "Tomlinson Holman's experiment",
+   "why": "Named after its inventor, and a nod to George Lucas's film THX 1138.",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-so",
+   "front": "SO",
+   "back": "Significant Other",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-fortran",
+   "front": "FORTRAN",
+   "back": "Formula Translation",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-hrh",
+   "front": "HRH",
+   "back": "His Royal Highness",
+   "why": "Or Her Royal Highness.",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-clep",
+   "front": "CLEP",
+   "back": "College-Level Examination Program",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-msds",
+   "front": "MSDS",
+   "back": "Material Safety Data Sheet",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-afp",
+   "front": "AFP",
+   "back": "Agence France-Presse",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-bwv",
+   "front": "BWV",
+   "back": "Bach-Werke-Verzeichnis",
+   "why": "German, Bach Works Catalogue.",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-tbh",
+   "front": "TBH",
+   "back": "To Be Honest",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-bbb",
+   "front": "BBB",
+   "back": "Better Business Bureau",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-seiu",
+   "front": "SEIU",
+   "back": "Service Employees International Union",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-esso",
+   "front": "ESSO",
+   "back": "S.O., for Standard Oil",
+   "why": "Sound out the letters.",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-tbt",
+   "front": "TBT",
+   "back": "Throwback Thursday",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-ipcc",
+   "front": "IPCC",
+   "back": "Intergovernmental Panel on Climate Change",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-spqr",
+   "front": "SPQR",
+   "back": "Senatus Populusque Romanus",
+   "why": "Latin, the Senate and People of Rome.",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-lpo",
+   "front": "LPO",
+   "back": "London Philharmonic Orchestra",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-ttfn",
+   "front": "TTFN",
+   "back": "Ta-Ta for Now",
+   "why": "Tigger's goodbye.",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-blm",
+   "front": "BLM",
+   "back": "Bureau of Land Management<br>or Black Lives Matter",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-var",
+   "front": "VAR",
+   "back": "Video Assistant Referee",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-fwd",
+   "front": "FWD",
+   "back": "Front-Wheel Drive",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-bafta",
+   "front": "BAFTA",
+   "back": "British Academy of Film and Television Arts",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-norad",
+   "front": "NORAD",
+   "back": "North American Aerospace Defense Command",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-drm",
+   "front": "DRM",
+   "back": "Digital Rights Management",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-gcf",
+   "front": "GCF",
+   "back": "Greatest Common Factor",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-leed",
+   "front": "LEED",
+   "back": "Leadership in Energy and Environmental Design",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-jama",
+   "front": "JAMA",
+   "back": "Journal of the American Medical Association",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-foss",
+   "front": "FOSS",
+   "back": "Free and Open-Source Software",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-aws",
+   "front": "AWS",
+   "back": "Amazon Web Services",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-neh",
+   "front": "NEH",
+   "back": "National Endowment for the Humanities",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-rand",
+   "front": "RAND",
+   "back": "Research and Development",
+   "why": "The think tank.",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-usta",
+   "front": "USTA",
+   "back": "United States Tennis Association",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-ux",
+   "front": "UX",
+   "back": "User Experience",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-cpap",
+   "front": "CPAP",
+   "back": "Continuous Positive Airway Pressure",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-ut",
+   "front": "UT",
+   "back": "University of Texas",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-oed",
+   "front": "OED",
+   "back": "Oxford English Dictionary",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-sdi",
+   "front": "SDI",
+   "back": "Strategic Defense Initiative",
+   "why": "Star Wars.",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-darpa",
+   "front": "DARPA",
+   "back": "Defense Advanced Research Projects Agency",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-mbe",
+   "front": "MBE",
+   "back": "Member of the Order of the British Empire",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-a-and-e",
+   "front": "A&E",
+   "back": "Arts and Entertainment<br>or Accident and Emergency",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-gpo",
+   "front": "GPO",
+   "back": "Government Publishing Office<br>or General Post Office",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-path",
+   "front": "PATH",
+   "back": "Port Authority Trans-Hudson",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-ntsc",
+   "front": "NTSC",
+   "back": "National Television System Committee",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-tmz",
+   "front": "TMZ",
+   "back": "Thirty Mile Zone",
+   "why": "The studio zone around Los Angeles.",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-usga",
+   "front": "USGA",
+   "back": "United States Golf Association",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-swift",
+   "front": "SWIFT",
+   "back": "Society for Worldwide Interbank Financial Telecommunication",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-nsaid",
+   "front": "NSAID",
+   "back": "Nonsteroidal Anti-Inflammatory Drug",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-bpa",
+   "front": "BPA",
+   "back": "Bisphenol A",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-nicu",
+   "front": "NICU",
+   "back": "Neonatal Intensive Care Unit",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-ems",
+   "front": "EMS",
+   "back": "Emergency Medical Services",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-do",
+   "front": "DO",
+   "back": "Doctor of Osteopathic Medicine",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-pdq",
+   "front": "PDQ",
+   "back": "Pretty Damn Quick",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-crispr",
+   "front": "CRISPR",
+   "back": "Clustered Regularly Interspaced Short Palindromic Repeats",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-nejm",
+   "front": "NEJM",
+   "back": "New England Journal of Medicine",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-leo",
+   "front": "LEO",
+   "back": "Low Earth Orbit",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-pet",
+   "front": "PET",
+   "back": "Positron Emission Tomography",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-eniac",
+   "front": "ENIAC",
+   "back": "Electronic Numerical Integrator and Computer",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-amdg",
+   "front": "AMDG",
+   "back": "Ad Majorem Dei Gloriam",
+   "why": "Latin, for the greater glory of God. The Jesuit motto.",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-nit",
+   "front": "NIT",
+   "back": "National Invitation Tournament",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-bo",
+   "front": "BO",
+   "back": "Body Odor<br>or Box Office",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-uefa",
+   "front": "UEFA",
+   "back": "Union of European Football Associations",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-atp",
+   "front": "ATP",
+   "back": "Adenosine Triphosphate<br>or Association of Tennis Professionals",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-gao",
+   "front": "GAO",
+   "back": "Government Accountability Office",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-nmr",
+   "front": "NMR",
+   "back": "Nuclear Magnetic Resonance",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-cya",
+   "front": "CYA",
+   "back": "Cover Your Ass",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-wysiwyg",
+   "front": "WYSIWYG",
+   "back": "What You See Is What You Get",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-salt",
+   "front": "SALT",
+   "back": "Strategic Arms Limitation Talks",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-psi",
+   "front": "PSI",
+   "back": "Pounds per Square Inch",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-upi",
+   "front": "UPI",
+   "back": "United Press International",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-cfc",
+   "front": "CFC",
+   "back": "Chlorofluorocarbon",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-cv",
+   "front": "CV",
+   "back": "Curriculum Vitae",
+   "why": "Latin, course of life.",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-ils",
+   "front": "ILS",
+   "back": "Instrument Landing System",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-arm",
+   "front": "ARM",
+   "back": "Adjustable-Rate Mortgage",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-eps",
+   "front": "EPS",
+   "back": "Earnings Per Share",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-pcb",
+   "front": "PCB",
+   "back": "Polychlorinated Biphenyl<br>or Printed Circuit Board",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-hazmat",
+   "front": "HAZMAT",
+   "back": "Hazardous Material",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-lirr",
+   "front": "LIRR",
+   "back": "Long Island Rail Road",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-obe",
+   "front": "OBE",
+   "back": "Officer of the Order of the British Empire",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-lcm",
+   "front": "LCM",
+   "back": "Least Common Multiple",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-eva",
+   "front": "EVA",
+   "back": "Extravehicular Activity",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-ratm",
+   "front": "RATM",
+   "back": "Rage Against the Machine",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-pebkac",
+   "front": "PEBKAC",
+   "back": "Problem Exists Between Keyboard and Chair",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-kitt",
+   "front": "KITT",
+   "back": "Knight Industries Two Thousand",
+   "why": "From Knight Rider.",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-swak",
+   "front": "SWAK",
+   "back": "Sealed With a Kiss",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-cpac",
+   "front": "CPAC",
+   "back": "Conservative Political Action Conference",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-nist",
+   "front": "NIST",
+   "back": "National Institute of Standards and Technology",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-cbp",
+   "front": "CBP",
+   "back": "Customs and Border Protection",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-splc",
+   "front": "SPLC",
+   "back": "Southern Poverty Law Center",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-libor",
+   "front": "LIBOR",
+   "back": "London Inter-Bank Offered Rate",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-pov",
+   "front": "POV",
+   "back": "Point of View",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-pvc",
+   "front": "PVC",
+   "back": "Polyvinyl Chloride",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-ie",
+   "front": "IE",
+   "back": "Id est",
+   "why": "Latin, that is.",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-ligo",
+   "front": "LIGO",
+   "back": "Laser Interferometer Gravitational-Wave Observatory",
+   "from": "Famous acronyms"
+  },
+  {
+   "id": "acr-seato",
+   "front": "SEATO",
+   "back": "Southeast Asia Treaty Organization",
+   "from": "Famous acronyms"
+  }
+ ]
+}

@@ -1,0 +1,664 @@
+{
+ "id": "lang-phrases-2",
+ "tile": "language",
+ "name": "First letters: level 2",
+ "blurb": "Longer proverbs, film lines and famous quotations, shown as first letters only.",
+ "recall": true,
+ "sources": [
+  "Card Room"
+ ],
+ "cards": [
+  {
+   "id": "ph-practice-what-you-preach",
+   "front": "PWYP",
+   "back": "Practice what you preach.",
+   "from": "Famous phrases · Level 2"
+  },
+  {
+   "id": "ph-leave-no-stone-unturned",
+   "front": "LNSU",
+   "back": "Leave no stone unturned.",
+   "from": "Famous phrases · Level 2"
+  },
+  {
+   "id": "ph-where-theres-a-will-theres-a-way",
+   "front": "WTAWTAW",
+   "back": "Where there's a will, there's a way.",
+   "from": "Famous phrases · Level 2"
+  },
+  {
+   "id": "ph-the-apple-doesnt-fall-far-from-the-tree",
+   "front": "TADFFFTT",
+   "back": "The apple doesn't fall far from the tree.",
+   "from": "Famous phrases · Level 2"
+  },
+  {
+   "id": "ph-variety-is-the-spice-of-life",
+   "front": "VITSOL",
+   "back": "Variety is the spice of life.",
+   "why": "From William Cowper's The Task, 1785.",
+   "from": "Famous phrases · Level 2"
+  },
+  {
+   "id": "ph-strike-while-the-iron-is-hot",
+   "front": "SWTIIH",
+   "back": "Strike while the iron is hot.",
+   "from": "Famous phrases · Level 2"
+  },
+  {
+   "id": "ph-romeo-romeo-wherefore-art-thou-romeo",
+   "front": "RRWATR",
+   "back": "Romeo, Romeo, wherefore art thou Romeo.",
+   "why": "Romeo and Juliet. Wherefore means why, not where.",
+   "from": "Famous phrases · Level 2"
+  },
+  {
+   "id": "ph-all-work-and-no-play-makes-jack-a-dull-boy",
+   "front": "AWANPMJADB",
+   "back": "All work and no play makes Jack a dull boy.",
+   "why": "An old proverb; also Jack Torrance's manuscript in The Shining.",
+   "from": "Famous phrases · Level 2"
+  },
+  {
+   "id": "ph-good-things-come-to-those-who-wait",
+   "front": "GTCTTWW",
+   "back": "Good things come to those who wait.",
+   "from": "Famous phrases · Level 2"
+  },
+  {
+   "id": "ph-a-fool-and-his-money-are-soon-parted",
+   "front": "AFAHMASP",
+   "back": "A fool and his money are soon parted.",
+   "from": "Famous phrases · Level 2"
+  },
+  {
+   "id": "ph-let-them-eat-cake",
+   "front": "LTEC",
+   "back": "Let them eat cake.",
+   "why": "Attributed to Marie Antoinette, probably wrongly.",
+   "from": "Famous phrases · Level 2"
+  },
+  {
+   "id": "ph-dont-throw-the-baby-out-with-the-bathwater",
+   "front": "DTTBOWTB",
+   "back": "Don't throw the baby out with the bathwater.",
+   "from": "Famous phrases · Level 2"
+  },
+  {
+   "id": "ph-people-who-live-in-glass-houses-shouldnt-throw-stones",
+   "front": "PWLIGHSTS",
+   "back": "People who live in glass houses shouldn't throw stones.",
+   "from": "Famous phrases · Level 2"
+  },
+  {
+   "id": "ph-float-like-a-butterfly-sting-like-a-bee",
+   "front": "FLABSLAB",
+   "back": "Float like a butterfly, sting like a bee.",
+   "why": "Muhammad Ali.",
+   "from": "Famous phrases · Level 2"
+  },
+  {
+   "id": "ph-parting-is-such-sweet-sorrow",
+   "front": "PISSS",
+   "back": "Parting is such sweet sorrow.",
+   "why": "Romeo and Juliet.",
+   "from": "Famous phrases · Level 2"
+  },
+  {
+   "id": "ph-a-chain-is-only-as-strong-as-its-weakest-link",
+   "front": "ACIOASAIWL",
+   "back": "A chain is only as strong as its weakest link.",
+   "from": "Famous phrases · Level 2"
+  },
+  {
+   "id": "ph-imitation-is-the-sincerest-form-of-flattery",
+   "front": "IITSFOF",
+   "back": "Imitation is the sincerest form of flattery.",
+   "from": "Famous phrases · Level 2"
+  },
+  {
+   "id": "ph-the-buck-stops-here",
+   "front": "TBSH",
+   "back": "The buck stops here.",
+   "why": "The sign on Harry Truman's desk.",
+   "from": "Famous phrases · Level 2"
+  },
+  {
+   "id": "ph-the-lord-is-my-shepherd-i-shall-not-want",
+   "front": "TLIMSISNW",
+   "back": "The Lord is my shepherd; I shall not want.",
+   "why": "Psalm 23.",
+   "from": "Famous phrases · Level 2"
+  },
+  {
+   "id": "ph-keep-your-friends-close-and-your-enemies-closer",
+   "front": "KYFCAYEC",
+   "back": "Keep your friends close and your enemies closer.",
+   "why": "Popularized by The Godfather Part II.",
+   "from": "Famous phrases · Level 2"
+  },
+  {
+   "id": "ph-i-love-the-smell-of-napalm-in-the-morning",
+   "front": "ILTSONITM",
+   "back": "I love the smell of napalm in the morning.",
+   "why": "Apocalypse Now.",
+   "from": "Famous phrases · Level 2"
+  },
+  {
+   "id": "ph-haste-makes-waste",
+   "front": "HMW",
+   "back": "Haste makes waste.",
+   "from": "Famous phrases · Level 2"
+  },
+  {
+   "id": "ph-theres-more-than-one-way-to-skin-a-cat",
+   "front": "TMTOWTSAC",
+   "back": "There's more than one way to skin a cat.",
+   "from": "Famous phrases · Level 2"
+  },
+  {
+   "id": "ph-call-me-ishmael",
+   "front": "CMI",
+   "back": "Call me Ishmael.",
+   "why": "Moby-Dick.",
+   "from": "Famous phrases · Level 2"
+  },
+  {
+   "id": "ph-the-proof-of-the-pudding-is-in-the-eating",
+   "front": "TPOTPIITE",
+   "back": "The proof of the pudding is in the eating.",
+   "from": "Famous phrases · Level 2"
+  },
+  {
+   "id": "ph-barking-up-the-wrong-tree",
+   "front": "BUTWT",
+   "back": "Barking up the wrong tree.",
+   "from": "Famous phrases · Level 2"
+  },
+  {
+   "id": "ph-double-double-toil-and-trouble",
+   "front": "DDTAT",
+   "back": "Double, double, toil and trouble.",
+   "why": "Macbeth.",
+   "from": "Famous phrases · Level 2"
+  },
+  {
+   "id": "ph-quoth-the-raven-nevermore",
+   "front": "QTRN",
+   "back": "Quoth the Raven, nevermore.",
+   "why": "Edgar Allan Poe.",
+   "from": "Famous phrases · Level 2"
+  },
+  {
+   "id": "ph-you-catch-more-flies-with-honey-than-with-vinegar",
+   "front": "YCMFWHTWV",
+   "back": "You catch more flies with honey than with vinegar.",
+   "from": "Famous phrases · Level 2"
+  },
+  {
+   "id": "ph-hindsight-is-twenty-twenty",
+   "front": "HITT",
+   "back": "Hindsight is twenty twenty.",
+   "from": "Famous phrases · Level 2"
+  },
+  {
+   "id": "ph-fortune-favors-the-bold",
+   "front": "FFTB",
+   "back": "Fortune favors the bold.",
+   "from": "Famous phrases · Level 2"
+  },
+  {
+   "id": "ph-if-you-cant-stand-the-heat-get-out-of-the-kitchen",
+   "front": "IYCSTHGOOTK",
+   "back": "If you can't stand the heat, get out of the kitchen.",
+   "why": "Associated with Harry Truman.",
+   "from": "Famous phrases · Level 2"
+  },
+  {
+   "id": "ph-a-leopard-cannot-change-its-spots",
+   "front": "ALCCIS",
+   "back": "A leopard cannot change its spots.",
+   "from": "Famous phrases · Level 2"
+  },
+  {
+   "id": "ph-dont-bite-the-hand-that-feeds-you",
+   "front": "DBTHTFY",
+   "back": "Don't bite the hand that feeds you.",
+   "from": "Famous phrases · Level 2"
+  },
+  {
+   "id": "ph-you-reap-what-you-sow",
+   "front": "YRWYS",
+   "back": "You reap what you sow.",
+   "from": "Famous phrases · Level 2"
+  },
+  {
+   "id": "ph-all-the-worlds-a-stage",
+   "front": "ATWAS",
+   "back": "All the world's a stage.",
+   "why": "As You Like It.",
+   "from": "Famous phrases · Level 2"
+  },
+  {
+   "id": "ph-elementary-my-dear-watson",
+   "front": "EMDW",
+   "back": "Elementary, my dear Watson.",
+   "why": "Never said in exactly these words in Conan Doyle's stories.",
+   "from": "Famous phrases · Level 2"
+  },
+  {
+   "id": "ph-half-a-loaf-is-better-than-none",
+   "front": "HALIBTN",
+   "back": "Half a loaf is better than none.",
+   "from": "Famous phrases · Level 2"
+  },
+  {
+   "id": "ph-you-cant-handle-the-truth",
+   "front": "YCHTT",
+   "back": "You can't handle the truth.",
+   "why": "A Few Good Men.",
+   "from": "Famous phrases · Level 2"
+  },
+  {
+   "id": "ph-if-the-shoe-fits-wear-it",
+   "front": "ITSFWI",
+   "back": "If the shoe fits, wear it.",
+   "from": "Famous phrases · Level 2"
+  },
+  {
+   "id": "ph-to-infinity-and-beyond",
+   "front": "TIAB",
+   "back": "To infinity and beyond.",
+   "why": "Toy Story.",
+   "from": "Famous phrases · Level 2"
+  },
+  {
+   "id": "ph-speak-softly-and-carry-a-big-stick",
+   "front": "SSACABS",
+   "back": "Speak softly and carry a big stick.",
+   "why": "Theodore Roosevelt.",
+   "from": "Famous phrases · Level 2"
+  },
+  {
+   "id": "ph-if-you-cant-beat-them-join-them",
+   "front": "IYCBTJT",
+   "back": "If you can't beat them, join them.",
+   "from": "Famous phrases · Level 2"
+  },
+  {
+   "id": "ph-alls-well-that-ends-well",
+   "front": "AWTEW",
+   "back": "All's well that ends well.",
+   "why": "Also a Shakespeare play.",
+   "from": "Famous phrases · Level 2"
+  },
+  {
+   "id": "ph-good-fences-make-good-neighbors",
+   "front": "GFMGN",
+   "back": "Good fences make good neighbors.",
+   "why": "Quoted in Robert Frost's Mending Wall.",
+   "from": "Famous phrases · Level 2"
+  },
+  {
+   "id": "ph-the-squeaky-wheel-gets-the-grease",
+   "front": "TSWGTG",
+   "back": "The squeaky wheel gets the grease.",
+   "from": "Famous phrases · Level 2"
+  },
+  {
+   "id": "ph-let-there-be-light",
+   "front": "LTBL",
+   "back": "Let there be light.",
+   "why": "Genesis 1:3.",
+   "from": "Famous phrases · Level 2"
+  },
+  {
+   "id": "ph-the-only-thing-we-have-to-fear-is-fear-itself",
+   "front": "TOTWHTFIFI",
+   "back": "The only thing we have to fear is fear itself.",
+   "why": "Franklin D. Roosevelt, 1933.",
+   "from": "Famous phrases · Level 2"
+  },
+  {
+   "id": "ph-you-have-the-right-to-remain-silent",
+   "front": "YHTRTRS",
+   "back": "You have the right to remain silent.",
+   "why": "The Miranda warning, after Miranda v. Arizona, 1966.",
+   "from": "Famous phrases · Level 2"
+  },
+  {
+   "id": "ph-to-err-is-human-to-forgive-divine",
+   "front": "TEIHTFD",
+   "back": "To err is human, to forgive divine.",
+   "why": "From Alexander Pope's Essay on Criticism.",
+   "from": "Famous phrases · Level 2"
+  },
+  {
+   "id": "ph-i-think-therefore-i-am",
+   "front": "ITTIA",
+   "back": "I think, therefore I am.",
+   "why": "René Descartes.",
+   "from": "Famous phrases · Level 2"
+  },
+  {
+   "id": "ph-all-is-fair-in-love-and-war",
+   "front": "AIFILAW",
+   "back": "All is fair in love and war.",
+   "from": "Famous phrases · Level 2"
+  },
+  {
+   "id": "ph-its-no-use-crying-over-spilled-milk",
+   "front": "INUCOSM",
+   "back": "It's no use crying over spilled milk.",
+   "from": "Famous phrases · Level 2"
+  },
+  {
+   "id": "ph-a-rolling-stone-gathers-no-moss",
+   "front": "ARSGNM",
+   "back": "A rolling stone gathers no moss.",
+   "from": "Famous phrases · Level 2"
+  },
+  {
+   "id": "ph-it-was-the-best-of-times-it-was-the-worst-of-times",
+   "front": "IWTBOTIWTWOT",
+   "back": "It was the best of times, it was the worst of times.",
+   "why": "A Tale of Two Cities.",
+   "from": "Famous phrases · Level 2"
+  },
+  {
+   "id": "ph-absolute-power-corrupts-absolutely",
+   "front": "APCA",
+   "back": "Absolute power corrupts absolutely.",
+   "why": "Lord Acton, 1887: \"Power tends to corrupt, and absolute power corrupts absolutely.\"",
+   "from": "Famous phrases · Level 2"
+  },
+  {
+   "id": "ph-ask-not-what-your-country-can-do-for-you",
+   "front": "ANWYCCDFY",
+   "back": "Ask not what your country can do for you.",
+   "why": "John F. Kennedy, 1961.",
+   "from": "Famous phrases · Level 2"
+  },
+  {
+   "id": "ph-all-good-things-must-come-to-an-end",
+   "front": "AGTMCTAE",
+   "back": "All good things must come to an end.",
+   "from": "Famous phrases · Level 2"
+  },
+  {
+   "id": "ph-in-the-beginning-god-created-the-heaven-and-the-earth",
+   "front": "ITBGCTHATE",
+   "back": "In the beginning God created the heaven and the earth.",
+   "why": "Genesis 1:1, King James Version.",
+   "from": "Famous phrases · Level 2"
+  },
+  {
+   "id": "ph-a-date-which-will-live-in-infamy",
+   "front": "ADWWLII",
+   "back": "A date which will live in infamy.",
+   "why": "Franklin D. Roosevelt on December 7, 1941.",
+   "from": "Famous phrases · Level 2"
+  },
+  {
+   "id": "ph-i-came-i-saw-i-conquered",
+   "front": "ICISIC",
+   "back": "I came, I saw, I conquered.",
+   "why": "Julius Caesar: veni, vidi, vici.",
+   "from": "Famous phrases · Level 2"
+  },
+  {
+   "id": "ph-hell-hath-no-fury-like-a-woman-scorned",
+   "front": "HHNFLAWS",
+   "back": "Hell hath no fury like a woman scorned.",
+   "why": "Adapted from William Congreve's The Mourning Bride, 1697.",
+   "from": "Famous phrases · Level 2"
+  },
+  {
+   "id": "ph-beauty-is-in-the-eye-of-the-beholder",
+   "front": "BIITEOTB",
+   "back": "Beauty is in the eye of the beholder.",
+   "from": "Famous phrases · Level 2"
+  },
+  {
+   "id": "ph-ashes-to-ashes-dust-to-dust",
+   "front": "ATADTD",
+   "back": "Ashes to ashes, dust to dust.",
+   "why": "The burial service in the Book of Common Prayer.",
+   "from": "Famous phrases · Level 2"
+  },
+  {
+   "id": "ph-neither-a-borrower-nor-a-lender-be",
+   "front": "NABNALB",
+   "back": "Neither a borrower nor a lender be.",
+   "why": "Polonius in Hamlet.",
+   "from": "Famous phrases · Level 2"
+  },
+  {
+   "id": "ph-go-ahead-make-my-day",
+   "front": "GAMMD",
+   "back": "Go ahead, make my day.",
+   "why": "Sudden Impact.",
+   "from": "Famous phrases · Level 2"
+  },
+  {
+   "id": "ph-jack-of-all-trades-master-of-none",
+   "front": "JOATMON",
+   "back": "Jack of all trades, master of none.",
+   "from": "Famous phrases · Level 2"
+  },
+  {
+   "id": "ph-government-of-the-people-by-the-people-for-the-people",
+   "front": "GOTPBTPFTP",
+   "back": "Government of the people, by the people, for the people.",
+   "why": "The Gettysburg Address.",
+   "from": "Famous phrases · Level 2"
+  },
+  {
+   "id": "ph-mr-gorbachev-tear-down-this-wall",
+   "front": "MGTDTW",
+   "back": "Mr. Gorbachev, tear down this wall.",
+   "why": "Ronald Reagan, Berlin, 1987.",
+   "from": "Famous phrases · Level 2"
+  },
+  {
+   "id": "ph-hope-springs-eternal",
+   "front": "HSE",
+   "back": "Hope springs eternal.",
+   "why": "From Alexander Pope's Essay on Man.",
+   "from": "Famous phrases · Level 2"
+  },
+  {
+   "id": "ph-an-ounce-of-prevention-is-worth-a-pound-of-cure",
+   "front": "AOOPIWAPOC",
+   "back": "An ounce of prevention is worth a pound of cure.",
+   "why": "Benjamin Franklin.",
+   "from": "Famous phrases · Level 2"
+  },
+  {
+   "id": "ph-no-man-is-an-island",
+   "front": "NMIAI",
+   "back": "No man is an island.",
+   "why": "John Donne.",
+   "from": "Famous phrases · Level 2"
+  },
+  {
+   "id": "ph-heres-looking-at-you-kid",
+   "front": "HLAYK",
+   "back": "Here's looking at you, kid.",
+   "why": "Casablanca.",
+   "from": "Famous phrases · Level 2"
+  },
+  {
+   "id": "ph-friends-romans-countrymen-lend-me-your-ears",
+   "front": "FRCLMYE",
+   "back": "Friends, Romans, countrymen, lend me your ears.",
+   "why": "Julius Caesar.",
+   "from": "Famous phrases · Level 2"
+  },
+  {
+   "id": "ph-blood-is-thicker-than-water",
+   "front": "BITTW",
+   "back": "Blood is thicker than water.",
+   "from": "Famous phrases · Level 2"
+  },
+  {
+   "id": "ph-toto-ive-a-feeling-were-not-in-kansas-anymore",
+   "front": "TIAFWNIKA",
+   "back": "Toto, I've a feeling we're not in Kansas anymore.",
+   "why": "The Wizard of Oz.",
+   "from": "Famous phrases · Level 2"
+  },
+  {
+   "id": "ph-a-bird-in-the-hand-is-worth-two-in-the-bush",
+   "front": "ABITHIWTITB",
+   "back": "A bird in the hand is worth two in the bush.",
+   "from": "Famous phrases · Level 2"
+  },
+  {
+   "id": "ph-a-watched-pot-never-boils",
+   "front": "AWPNB",
+   "back": "A watched pot never boils.",
+   "from": "Famous phrases · Level 2"
+  },
+  {
+   "id": "ph-when-the-cats-away-the-mice-will-play",
+   "front": "WTCATMWP",
+   "back": "When the cat's away, the mice will play.",
+   "from": "Famous phrases · Level 2"
+  },
+  {
+   "id": "ph-all-roads-lead-to-rome",
+   "front": "ARLTR",
+   "back": "All roads lead to Rome.",
+   "from": "Famous phrases · Level 2"
+  },
+  {
+   "id": "ph-you-can-lead-a-horse-to-water-but-you-cant-make-it-drink",
+   "front": "YCLAHTWBYCMID",
+   "back": "You can lead a horse to water, but you can't make it drink.",
+   "from": "Famous phrases · Level 2"
+  },
+  {
+   "id": "ph-if-at-first-you-dont-succeed-try-try-again",
+   "front": "IAFYDSTTA",
+   "back": "If at first you don't succeed, try, try again.",
+   "from": "Famous phrases · Level 2"
+  },
+  {
+   "id": "ph-pride-goes-before-a-fall",
+   "front": "PGBAF",
+   "back": "Pride goes before a fall.",
+   "why": "From Proverbs 16:18.",
+   "from": "Famous phrases · Level 2"
+  },
+  {
+   "id": "ph-it-aint-over-till-its-over",
+   "front": "IAOTIO",
+   "back": "It ain't over till it's over.",
+   "why": "Yogi Berra.",
+   "from": "Famous phrases · Level 2"
+  },
+  {
+   "id": "ph-dont-look-a-gift-horse-in-the-mouth",
+   "front": "DLAGHITM",
+   "back": "Don't look a gift horse in the mouth.",
+   "from": "Famous phrases · Level 2"
+  },
+  {
+   "id": "ph-the-road-to-hell-is-paved-with-good-intentions",
+   "front": "TRTHIPWGI",
+   "back": "The road to hell is paved with good intentions.",
+   "from": "Famous phrases · Level 2"
+  },
+  {
+   "id": "ph-one-mans-trash-is-another-mans-treasure",
+   "front": "OMTIAMT",
+   "back": "One man's trash is another man's treasure.",
+   "from": "Famous phrases · Level 2"
+  },
+  {
+   "id": "ph-early-to-bed-and-early-to-rise-makes-a-man-healthy-wealthy-a",
+   "front": "ETBAETRMAMHWAW",
+   "back": "Early to bed and early to rise makes a man healthy, wealthy and wise.",
+   "why": "In Benjamin Franklin's Poor Richard's Almanack; older than Franklin.",
+   "from": "Famous phrases · Level 2"
+  },
+  {
+   "id": "ph-too-many-cooks-spoil-the-broth",
+   "front": "TMCSTB",
+   "back": "Too many cooks spoil the broth.",
+   "from": "Famous phrases · Level 2"
+  },
+  {
+   "id": "ph-when-life-gives-you-lemons-make-lemonade",
+   "front": "WLGYLML",
+   "back": "When life gives you lemons, make lemonade.",
+   "from": "Famous phrases · Level 2"
+  },
+  {
+   "id": "ph-fool-me-once-shame-on-you-fool-me-twice-shame-on-me",
+   "front": "FMOSOYFMTSOM",
+   "back": "Fool me once, shame on you; fool me twice, shame on me.",
+   "from": "Famous phrases · Level 2"
+  },
+  {
+   "id": "ph-im-gonna-make-him-an-offer-he-cant-refuse",
+   "front": "IGMHAOHCR",
+   "back": "I'm gonna make him an offer he can't refuse.",
+   "why": "The Godfather.",
+   "from": "Famous phrases · Level 2"
+  },
+  {
+   "id": "ph-youre-gonna-need-a-bigger-boat",
+   "front": "YGNABB",
+   "back": "You're gonna need a bigger boat.",
+   "why": "Jaws.",
+   "from": "Famous phrases · Level 2"
+  },
+  {
+   "id": "ph-a-stitch-in-time-saves-nine",
+   "front": "ASITSN",
+   "back": "A stitch in time saves nine.",
+   "from": "Famous phrases · Level 2"
+  },
+  {
+   "id": "ph-necessity-is-the-mother-of-invention",
+   "front": "NITMOI",
+   "back": "Necessity is the mother of invention.",
+   "from": "Famous phrases · Level 2"
+  },
+  {
+   "id": "ph-frankly-my-dear-i-dont-give-a-damn",
+   "front": "FMDIDGAD",
+   "back": "Frankly, my dear, I don't give a damn.",
+   "why": "Gone with the Wind.",
+   "from": "Famous phrases · Level 2"
+  },
+  {
+   "id": "ph-a-house-divided-against-itself-cannot-stand",
+   "front": "AHDAICS",
+   "back": "A house divided against itself cannot stand.",
+   "why": "Lincoln, 1858, echoing the Gospels.",
+   "from": "Famous phrases · Level 2"
+  },
+  {
+   "id": "ph-a-friend-in-need-is-a-friend-indeed",
+   "front": "AFINIAFI",
+   "back": "A friend in need is a friend indeed.",
+   "from": "Famous phrases · Level 2"
+  },
+  {
+   "id": "ph-fools-rush-in-where-angels-fear-to-tread",
+   "front": "FRIWAFTT",
+   "back": "Fools rush in where angels fear to tread.",
+   "why": "From Alexander Pope's Essay on Criticism.",
+   "from": "Famous phrases · Level 2"
+  },
+  {
+   "id": "ph-the-truth-the-whole-truth-and-nothing-but-the-truth",
+   "front": "TTTWTANBTT",
+   "back": "The truth, the whole truth, and nothing but the truth.",
+   "from": "Famous phrases · Level 2"
+  }
+ ]
+}

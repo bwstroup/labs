@@ -110,6 +110,9 @@ button.opt { width: 100%; }
 .tex-raw { font-family: ui-monospace, Menlo, monospace; font-size: .85em; }
 .katex { font-size: 1.05em; }
 
+/* Acronyms and first-letter phrases: large, spaced, and long ones wrap between any two letters. */
+.card.initials .front { font-size: clamp(32px, 8vw, 52px); line-height: 1.25; font-weight: 700; letter-spacing: .1em; text-align: center; overflow-wrap: anywhere; }
+
 /* Reaction pictures: line and atom colours from the Named Reactions Notebook, lightened for Dusk. */
 :root { --rx-ink:#22304A; --rx-o:#B5483A; --rx-n:#3D5A9E; --rx-hal:#4F7A3D; --rx-br:#8E4A2A; --rx-s:#B07A1E; --rx-i:#7A4E9B; }
 :root[data-theme=dusk], :root[data-theme=dark] { --rx-ink:#ECE7DC; --rx-o:#F0907F; --rx-n:#9DB6F0; --rx-hal:#9CCB86; --rx-br:#E0A07C; --rx-s:#E3B45C; --rx-i:#C9A4E6; }
