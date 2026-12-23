@@ -1,6 +1,6 @@
 {
   "title": "Code Lab",
-  "subtitle": "How computers work, where things live, Python, then keeping data safe",
+  "subtitle": "How computers work, where things live, Python, keeping data safe, then the web",
   "comingText": "Coming in a later unit",
   "levels": {
     "L1": "first look",
@@ -8,9 +8,9 @@
     "L3": "under the hood"
   },
   "about": [
-    "A study app for learning to code from the ground up: how a computer works from the electrons up, then files and folders, git and GitHub, then Python, then keeping data safe (ciphers, hashes, public keys and secrets in repos).",
+    "A study app for learning to code from the ground up: how a computer works from the electrons up, then files and folders, git and GitHub, then Python, keeping data safe (ciphers, hashes, public keys and secrets in repos), and the web (HTML, CSS, JavaScript and how your apps load).",
     "Each card follows the Engineering Lab loop: predict, the idea, a hands-on lab, how it works, try it, practice until three right in a row, then a bench task on your own computer or the Pencil pad.",
-    "The circuits, tiny computer, terminal, folder trees and git labs are pretend and live only on this page. The Python labs run real Python (Pyodide) inside the page, downloaded the first time you press Run; nothing is installed on the device and nothing touches your files.",
+    "The circuits, tiny computer, terminal, folder trees and git labs are pretend and live only on this page. The Python labs run real Python (Pyodide) inside the page, downloaded the first time you press Run; nothing is installed on the device and nothing touches your files. The web labs show your page in a sealed frame that cannot reach the app, your saved progress or anything else on the device.",
     "Prerequisite chips are suggestions, never locks. Progress is saved in this browser, so the phone and the iPad keep separate progress."
   ],
   "rungs": [
@@ -45,6 +45,13 @@
       "name": "Unit 2 · Keeping data safe",
       "modules": [
         "S1"
+      ]
+    },
+    {
+      "id": "u3",
+      "name": "Unit 3 · The web",
+      "modules": [
+        "W1"
       ]
     }
   ],
@@ -152,6 +159,18 @@
         "s1-hashes-and-passwords",
         "s1-public-key",
         "s1-secrets-in-repos"
+      ]
+    },
+    "W1": {
+      "title": "The web",
+      "start": "L1",
+      "intro": "How a web page is made and how your own Labs apps load: HTML, CSS, JavaScript, content in JSON files, and the trip from GitHub Pages to the iPad.",
+      "cards": [
+        "w1-html",
+        "w1-css",
+        "w1-js",
+        "w1-data",
+        "w1-your-apps"
       ]
     }
   }
