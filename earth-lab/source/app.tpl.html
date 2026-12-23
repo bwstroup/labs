@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Earth Lab</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Earth Lab">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+/* Earth Lab: Skyship Earthwatch. Sky Chart palette by day (picked Nov 11); Night Orbit in dark mode and for night episodes. */
+:root{
+  --mist:#E3F1F6; --sheet:#FBF5E8; --plate:#ffffff; --ink:#2A2620; --muted:#6A5E50; --line:#D9C7A0;
+  --leaf:#2F6F9E; --leaf-d:#24577D; --macaw:#B4562A; --sand:#D9C7A0; --sea:#3E86B8; --deep:#5B4636;
+  --good:#2F7A4A; --good-bg:#E2F2E8; --oops:#B5462F; --oops-bg:#FBE9E4; --chip:#EFE5D1;
+  --display:'Young Serif',Georgia,serif; --body:'Atkinson Hyperlegible',system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --mist:#0E2440; --sheet:#16304F; --ink:#E6EDF3; --muted:#A7B6C6; --line:#2A4668; --leaf:#3E86B8; --leaf-d:#2F6F9E; --deep:#0A1A30;
+  --good:#6FD39A; --good-bg:#173A26; --oops:#FF9B85; --oops-bg:#3A201B; --chip:#203A5C; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --mist:#0E2440; --sheet:#16304F; --ink:#E6EDF3; --muted:#A7B6C6; --line:#2A4668; --leaf:#3E86B8; --leaf-d:#2F6F9E; --deep:#0A1A30;
+  --good:#6FD39A; --good-bg:#173A26; --oops:#FF9B85; --oops-bg:#3A201B; --chip:#203A5C; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--mist);color:var(--ink);font:18px/1.5 var(--body);-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.15;margin:0;text-wrap:balance}
+h2{font-size:clamp(26px,3.6vw,34px)}
+h3{font-size:21px}
+p{margin:0}
+[hidden]{display:none!important}
+.wrap{max-width:1120px;margin:0 auto;padding-block:14px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:16px}
+
+/* top bar */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--deep);z-index:10}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--deep);color:#fff}
+.bar-in{max-width:1120px;margin:0 auto;padding-block:8px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.logo{display:flex;align-items:center;gap:8px;background:transparent;border:0;padding:4px 2px;font:400 24px/1.2 var(--display);color:#fff}
+.logo svg{width:28px;height:28px}
+.spacer{flex:1}
+.dial{display:flex;background:rgba(0,0,0,.25);border-radius:999px;padding:3px;gap:2px}
+.dial button{border:0;background:transparent;color:#F3E6CC;border-radius:999px;padding:6px 12px;min-height:40px;font:700 15px/1 var(--body);display:flex;gap:6px;align-items:center}
+.dial button b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.18);color:#fff;font-size:13px}
+.dial button[aria-pressed="true"]{background:#FFD86B;color:#2A2620}
+.dial button[aria-pressed="true"] b{background:#2A2620;color:#FFD86B}
+.chipbtn{border:0;background:rgba(255,255,255,.16);color:#fff;border-radius:999px;min-height:44px;padding:0 14px;font:700 16px/1 var(--body);display:flex;align-items:center;gap:6px}
+.chipbtn svg{width:20px;height:20px}
+.iconbtn{width:44px;padding:0;justify-content:center}
+
+/* shared */
+.sheet{background:var(--sheet);border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;gap:14px;min-width:0}
+.sign{justify-self:start;background:var(--leaf);color:#fff;font:700 13px/1 var(--body);letter-spacing:.1em;text-transform:uppercase;border-radius:999px;padding:7px 12px}
+.muted{color:var(--muted)}
+.btn{border:0;border-radius:12px;min-height:52px;padding:0 20px;background:var(--leaf);color:#fff;font:700 18px/1 var(--body);display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn.alt{background:var(--chip);color:var(--ink)}
+.btn.sun{background:var(--macaw);color:#fff}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.back{border:0;background:var(--chip);border-radius:999px;min-height:44px;padding:0 16px 0 10px;font:700 16px/1 var(--body);display:inline-flex;align-items:center;gap:6px;justify-self:start}
+.back svg{width:20px;height:20px}
+.guide{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:end}
+.guide .pic svg{width:96px;height:auto;display:block}
+.bubble{position:relative;background:var(--plate);color:#2A2620;border:2px solid #2A2620;border-radius:16px;padding:12px 14px;font-size:18px;margin-bottom:16px;min-width:0}
+.bubble::before{content:"";position:absolute;left:-12px;bottom:18px;border:10px solid transparent;border-right-color:#2A2620;border-left:0}
+.bubble::after{content:"";position:absolute;left:-8px;bottom:20px;border:8px solid transparent;border-right-color:var(--plate);border-left:0}
+.card{background:var(--plate);color:#2A2620;border-radius:14px;padding:14px;border:1px solid var(--line)}
+.more{border:0;background:none;padding:0;color:var(--leaf);font-weight:700;text-decoration:underline;text-underline-offset:3px;min-height:32px;justify-self:start}
+.facts{margin:0;padding-left:20px;display:grid;gap:6px}
+.stars{display:inline-flex;gap:2px;color:var(--macaw)}
+.stars svg{width:18px;height:18px}
+.finish{position:sticky;bottom:calc(12px + env(safe-area-inset-bottom,0px));justify-self:center;z-index:5}
+.finish .btn{box-shadow:0 6px 20px rgba(0,0,0,.28);min-height:56px}
+.finish .btn svg{width:22px;height:22px;color:#FFD86B}
+.card .muted{color:#6A5E50}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--deep);color:#fff;border-radius:12px;padding:12px 18px;font:700 17px/1.3 var(--body);z-index:40;max-width:min(92vw,520px);box-shadow:0 6px 24px rgba(0,0,0,.25)}
+
+/* station pictures */
+.art{background:#9FCFE0;border:1px solid var(--line);border-radius:16px;overflow:hidden;min-width:0}
+.art svg{display:block;width:100%;height:auto}
+.node{cursor:pointer}
+.node:focus{outline:none}
+.node:focus-visible .ring,.node.sel .ring{stroke:#2A2620;stroke-width:7}
+.node.done .ring{fill:#FFD86B;fill-opacity:1}
+.node .tick{display:none}
+.node.seen .tick{display:block}
+.cstop rect{transition:stroke-width .2s}
+.cstop.here rect{stroke-width:10}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.segbtn{font:700 16px/1.2 var(--body);min-height:44px;padding:10px 16px;border-radius:999px;border:2px solid var(--line);background:var(--plate);color:#2A2620;cursor:pointer}
+.segbtn[aria-pressed="true"]{background:var(--leaf);border-color:var(--leaf);color:#fff}
+.segbtn:focus-visible{outline:3px solid var(--macaw);outline-offset:2px}
+.stripe{cursor:pointer}.stripe:focus{outline:none}
+.stripe .selbox{display:none}.stripe.sel .selbox,.stripe:focus-visible .selbox{display:block}
+.thermo{color:#B5462F}
+.key{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;font-size:14px}
+.key i{display:block;width:26px;height:14px;border:1px solid var(--line)}
+.key b{margin-left:8px;font-weight:400;color:var(--muted)}
+#cvSvg{touch-action:none}
+.dots{display:flex;gap:6px;flex:1;justify-content:center}.dots i{width:12px;height:12px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--macaw)}
+.card .chip{justify-self:start;background:var(--chip);color:var(--ink);border-radius:999px;padding:4px 10px;font:700 13px/1.2 var(--body)}
+.over a{color:var(--leaf-d);font-weight:700}
+.card h3{color:var(--leaf-d)}
+/* home: the skyship map */
+.home{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;align-items:start}
+.mapbox{background:var(--plate);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.ship{display:block;width:100%;height:auto}
+{{MAPCSS}}
+.ship .pin,.ship .pin.home{cursor:pointer}
+.ship .pin.home:focus-visible path,.ship .pin.home:hover path{stroke:var(--macaw);stroke-width:5}
+.ship .pin.shut circle{fill:#9AB0A2}
+.ship .pin:focus{outline:none}
+.ship .pin:focus-visible circle,.ship .pin:hover circle{stroke:var(--macaw);stroke-width:5}
+.route{display:grid;gap:8px}
+.stop{display:grid;grid-template-columns:60px minmax(0,1fr) auto;gap:12px;align-items:center;text-align:left;border:1px solid var(--line);background:var(--sheet);border-radius:14px;padding:6px 12px 6px 6px;min-height:68px;width:100%}
+.stop .face{width:60px;height:60px;border-radius:12px;background:#fff;overflow:hidden;display:grid;place-items:center}
+.stop .face svg{width:80px;height:auto;margin-top:22px}
+.stop .t{display:grid;gap:2px;min-width:0}
+.stop .t b{font:400 18px/1.15 var(--display)}
+.stop .t span{font-size:14px;color:var(--muted)}
+.stop .tag{font:700 12px/1 var(--body);letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:6px 10px;white-space:nowrap}
+.stop .tag.open{background:var(--leaf);color:#fff}
+.stop .tag.soon{background:#F6E6CC;color:#6B4508}
+.stop.locked{opacity:.78}
+
+/* zone hub */
+.zonehead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:12px}
+.tile{display:grid;grid-template-rows:auto 1fr;gap:8px;text-align:left;background:var(--sheet);border:1px solid var(--line);border-radius:14px;padding:12px;min-height:140px;position:relative}
+.tile .ico{width:56px;height:56px;border-radius:12px;display:grid;place-items:center;background:#E3F1F6}
+.tile .ico svg{width:40px;height:40px}
+.tile b{font:400 19px/1.15 var(--display)}
+.tile span{font-size:15px;color:var(--muted)}
+.tile .done{position:absolute;right:10px;top:10px}
+.tile.paper{border-style:dashed;border-width:2px}
+
+/* stations */
+.station{display:grid;gap:14px}
+.two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;align-items:start}
+.choices{display:grid;gap:10px}
+.choice{border:2px solid var(--line);background:var(--sheet);border-radius:12px;min-height:56px;padding:10px 14px;text-align:left;font-size:18px;font-weight:700}
+.choice.right{border-color:var(--good);background:var(--good-bg)}
+.choice.wrong{border-color:var(--oops);background:var(--oops-bg)}
+.fb{border-radius:12px;padding:12px 14px;font-size:18px}
+.fb.good{background:var(--good-bg)}
+.fb.oops{background:var(--oops-bg)}
+.progress{height:10px;border-radius:5px;background:var(--chip);overflow:hidden}
+.progress i{display:block;height:100%;background:var(--leaf);transition:width .3s}
+.bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px}
+.binbtn{border:2px solid var(--line);background:var(--sheet);border-radius:14px;min-height:72px;padding:10px;display:grid;gap:4px;justify-items:center;text-align:center}
+.binbtn b{font:400 18px/1.1 var(--display)}
+.binbtn i{display:block;width:26px;height:8px;border-radius:4px}
+.binbtn span{font-size:13px;color:var(--muted)}
+.binbtn .n{font:700 14px var(--body);color:var(--ink)}
+.sortcard{display:grid;gap:10px;justify-items:center;text-align:center}
+.sortcard .photo{width:min(100%,340px)}
+.wordcard{width:min(100%,340px);min-height:140px;display:grid;place-items:center;text-align:center;background:#FFFDF6;border:2px dashed #C9B98A;border-radius:14px;padding:18px;font:400 24px/1.25 var(--display);color:#2A2620}
+.vs{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center}
+.vs .or{font:400 20px var(--display);color:var(--muted)}
+.signs{margin:0;padding-left:20px;display:grid;gap:4px}
+.mission{color-scheme:light;background:repeating-linear-gradient(#FFFEF8 0 31px,#D6E6EE 31px 32px);color:#2A2620;border-radius:16px;border:1px solid #D9D2B8;padding:18px 18px 18px 52px;position:relative;display:grid;gap:12px}
+.mission::before{content:"";position:absolute;left:36px;top:0;bottom:0;width:2px;background:#E8A1A1}
+.mission ol{margin:0;padding-left:22px;display:grid;gap:6px}
+.mission label{display:flex;gap:10px;align-items:center;min-height:40px}
+.mission input[type=checkbox]{width:24px;height:24px;flex:none;accent-color:#2F6F9E}
+.mission .meta{display:flex;flex-wrap:wrap;gap:8px}
+.mission .meta span{background:#fff;border:1px solid #D9D2B8;border-radius:999px;padding:4px 12px;font-size:15px}
+.stamp{display:grid;gap:10px;justify-items:start}
+.stamp img{max-width:min(100%,320px);border-radius:12px;border:6px solid #fff;box-shadow:0 3px 10px rgba(0,0,0,.2);transform:rotate(-2deg)}
+
+/* overlays */
+.over{position:fixed;inset:0;background:rgba(20,16,10,.55);z-index:30;display:grid;place-items:center;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.over .box{background:var(--sheet);border-radius:18px;max-width:640px;width:100%;max-height:100%;overflow:auto;padding:20px;display:grid;gap:14px}
+.win{text-align:center;justify-items:center}
+.win .big{font:400 40px/1 var(--display);color:var(--leaf)}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.bdg{display:grid;justify-items:center;gap:6px;text-align:center;padding:10px;border-radius:14px;background:var(--chip);font:700 15px/1.2 var(--body)}
+.bdg svg{width:64px;height:64px}
+.bdg.off{opacity:.38;filter:grayscale(1)}
+.holdreset{position:relative;overflow:hidden;background:var(--oops-bg);color:var(--oops);border:2px solid var(--oops);border-radius:12px;min-height:56px;font:700 17px/1 var(--body);touch-action:none;user-select:none;-webkit-user-select:none}
+.holdreset i{position:absolute;inset:0 auto 0 0;width:0;background:rgba(181,70,47,.25)}
+.credits{margin:0;padding-left:20px;display:grid;gap:6px;font-size:15px;min-width:0;overflow-wrap:anywhere}
+.wiggle{animation:wig .4s}
+@keyframes wig{20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+.pop{animation:pop .35s}
+@keyframes pop{50%{transform:scale(1.08)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (max-width:860px){.home,.two{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:520px){
+  body{font-size:17px}
+  .dial button span{display:none}
+  .dial button{padding:6px 8px}
+  .guide{grid-template-columns:72px minmax(0,1fr)}
+  .guide .pic svg{width:72px}
+  .stop{grid-template-columns:52px minmax(0,1fr);row-gap:6px}
+  .stop .face{width:52px;height:52px}
+  .stop .tag{grid-column:2;justify-self:start}
+  .mission{padding-left:44px}.mission::before{left:30px}
+  .vs{grid-template-columns:1fr}
+  .vs .or{justify-self:center}
+}
+</style>
+
+<header class="bar"><div class="bar-in">
+  <button class="logo" id="homeBtn" aria-label="Earth Lab home">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="#3E86B8" stroke="#fff" stroke-width="1.6"/><path d="M7 11c4-2 7 1 9 4s-1 6-4 5-4 2-6 1M19 6c3 2 6 4 5 8s-4 2-5 5 1 5 3 6" fill="#6FAE5A" stroke="#fff" stroke-width="1"/></svg>
+    Earth Lab
+  </button>
+  <span class="spacer"></span>
+  <div class="dial" role="group" aria-label="Level" id="dial"></div>
+  <button class="chipbtn" id="starBtn" aria-label="Stars and badges"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3-4.6-4.4 6.3-.9z" fill="#FFD86B"/></svg><span id="starCount">0</span></button>
+  <button class="chipbtn iconbtn" id="soundBtn" aria-label="Sound on"></button>
+  <button class="chipbtn iconbtn" id="adultBtn" aria-label="Grown-ups"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.4" fill="none" stroke="#fff" stroke-width="1.8"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+</div></header>
+
+<main class="wrap" id="main"></main>
+<template id="mapTpl">{{MAP_SVG}}</template>
+
+<script>{{CREW_JS}}</script>
+<script>{{CONTENT_JS}}</script>
+<script>{{PHOTOS_JS}}</script>
+<script>
+(function(){
+'use strict';
+const W = window.EARTH, CREW = window.EarthCrew;
+let ZONE = 'cycles';
+const ZM = () => W[ZONE];
+const META = id => W.zones.find(z => z.id === (id || ZONE));
+const GID = () => META().guide, GNAME = () => CREW.CREW[GID()].name;
+const badgeOf = id => (ZM().stations.find(s => s.id === id) || {}).badge;
+const $ = (s, r) => (r || document).querySelector(s);
+const esc = t => String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const main = $('#main');
+
+/* ---------- state ---------- */
+const KEY = 'earthlab.v1';
+const fresh = () => ({ level: 1, stars: {}, badges: {}, sound: true, quiz: {}, mission: {}, seen: {} });
+let S;
+try { S = Object.assign(fresh(), JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { S = fresh(); }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+const lv = () => S.level;
+const pick = arr => arr[Math.min(lv(), arr.length) - 1];
+const starCount = () => Object.keys(S.stars).length;
+const zoneStars = z => Object.keys(S.stars).filter(k => k.startsWith(z + '.')).length;
+
+/* ---------- mission photo stamps (IndexedDB) ---------- */
+const DB = {
+  open() { return new Promise((res, rej) => { try { const r = indexedDB.open('earthlab', 1); r.onupgradeneeded = () => r.result.createObjectStore('stamps'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); } catch (e) { rej(e); } }); },
+  async put(k, v) { const d = await this.open(); return new Promise((res, rej) => { const t = d.transaction('stamps', 'readwrite'); t.objectStore('stamps').put(v, k); t.oncomplete = res; t.onerror = () => rej(t.error); }); },
+  async get(k) { const d = await this.open(); return new Promise((res, rej) => { const q = d.transaction('stamps').objectStore('stamps').get(k); q.onsuccess = () => res(q.result); q.onerror = () => rej(q.error); }); },
+  async clear() { const d = await this.open(); return new Promise(res => { const t = d.transaction('stamps', 'readwrite'); t.objectStore('stamps').clear(); t.oncomplete = res; t.onerror = res; }); },
+};
+
+/* ---------- sound (synthesized, soft) ---------- */
+let AC = null;
+function ac() { if (!AC) { try { AC = new (window.AudioContext || window.webkitAudioContext)(); try { navigator.audioSession && (navigator.audioSession.type = 'playback'); } catch (e) {} } catch (e) { return null; } } if (AC.state === 'suspended') AC.resume(); return AC; }
+function tone(f1, f2, dur, type, vol, delay) {
+  if (!S.sound) return; const c = ac(); if (!c) return;
+  const t = c.currentTime + (delay || 0), o = c.createOscillator(), g = c.createGain();
+  o.type = type || 'sine'; o.frequency.setValueAtTime(f1, t); o.frequency.exponentialRampToValueAtTime(f2, t + dur);
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol || 0.2, t + 0.015); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o.connect(g).connect(c.destination); o.start(t); o.stop(t + dur + 0.02);
+}
+const sfx = {
+  good() { tone(520, 880, 0.18, 'sine', 0.18); tone(780, 1170, 0.2, 'sine', 0.12, 0.09); },
+  oops() { tone(220, 160, 0.22, 'triangle', 0.16); },
+  tap() { tone(660, 620, 0.08, 'sine', 0.12); },
+  star() { [660, 880, 1320].forEach((f, i) => tone(f, f * 1.01, 0.18, 'sine', 0.13, i * 0.09)); },
+};
+
+/* ---------- helpers ---------- */
+const STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3-4.6-4.4 6.3-.9z" fill="currentColor"/></svg>';
+const BACK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function toast(msg) { const t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status'); t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), 3200); }
+function bump(el, cls) { if (!el) return; el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
+function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function guide(id, mood, text) {
+  return `<div class="guide"><div class="pic">${CREW.svg(id, mood, 96)}</div><div class="bubble" aria-live="polite">${text}</div></div>`;
+}
+function setGuide(root, id, mood, html) { const g = $('.guide', root); if (!g) return; $('.pic', g).innerHTML = CREW.svg(id, mood, 96); $('.bubble', g).innerHTML = html; }
+const g = () => `<b>${esc(GNAME())}:</b>`;
+function award(station, badge) {
+  const k = `${ZONE}.${station}.${lv()}`, first = !S.stars[k];
+  S.stars[k] = 1; let newBadge = false;
+  if (badge && !S.badges[badge]) { S.badges[badge] = Date.now(); newBadge = true; }
+  save(); paintBar();
+  if (!(first || newBadge) || $('#finishBtn')) return;
+  // let him read the last card and see the finished picture; the star pop-up waits for this button
+  const host = $('.station', main) || main, bar = document.createElement('div'); bar.className = 'finish';
+  bar.innerHTML = `<button class="btn sun" id="finishBtn">${STAR} Finish${first ? ' and collect your star' : ''}</button>`;
+  host.appendChild(bar); bump(bar, 'pop');
+  $('#finishBtn').onclick = () => { bar.remove(); win(first, newBadge ? badge : null); };
+}
+function win(star, badge) {
+  sfx.star();
+  const o = document.createElement('div'); o.className = 'over';
+  o.innerHTML = `<div class="box win" role="dialog" aria-modal="true" aria-label="Well done">
+    ${CREW.svg(GID(), 'happy', 120)}
+    <div class="big">${star ? '+1 star' : 'Nice!'}</div>
+    ${badge ? `<div class="bdg" style="background:var(--good-bg)">${badgeSvg(badge)}<span>New badge: ${esc(badge)}</span></div>` : ''}
+    <p class="muted">${starCount()} stars so far.</p>
+    <button class="btn" data-close>Back to ${esc(META().name)}</button></div>`;
+  o.addEventListener('click', e => { if (e.target.closest('[data-close]') || e.target === o) { o.remove(); go('zone'); } });
+  document.body.appendChild(o); $('[data-close]', o).focus();
+}
+function badgeSvg(name) {
+  const h = [...name].reduce((a, c) => a + c.charCodeAt(0), 0), hues = ['#3E86B8', '#B4562A', '#6FAE5A', '#5B4636', '#2F6F9E', '#C9862A', '#2A8F9A'];
+  const col = hues[h % hues.length];
+  return `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4l7 5 8-1 3 8 7 5-2 8 3 8-7 5-3 8-8-1-7 5-7-5-8 1-3-8-7-5 3-8-2-8 7-5 3-8 8 1z" fill="${col}"/><circle cx="32" cy="32" r="16" fill="#fff"/><path d="M20 37c-3-7 4-11 8-8 2-5 10-5 11 1 5-1 7 5 4 8z" fill="${col}"/><path d="M26 41l-2 5M32 41l-2 5M38 41l-2 5" stroke="${col}" stroke-width="2.4" stroke-linecap="round"/></svg>`;
+}
+
+const STATIONS = {};
+
+/* ---------- top bar ---------- */
+function paintBar() {
+  $('#dial').innerHTML = W.levels.map(l => `<button aria-pressed="${l.n === lv()}" data-lv="${l.n}" title="${esc(l.says)}"><b>${l.n}</b><span>${esc(l.name)}</span></button>`).join('');
+  $('#starCount').textContent = starCount();
+  $('#soundBtn').innerHTML = S.sound
+    ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#fff"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>'
+    : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#fff"/><path d="M16 9l5 6M21 9l-5 6" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>';
+  $('#soundBtn').setAttribute('aria-label', S.sound ? 'Sound on' : 'Sound off');
+}
+$('#dial').addEventListener('click', e => { const b = e.target.closest('[data-lv]'); if (!b) return; S.level = +b.dataset.lv; save(); paintBar(); render(); toast(`Level ${S.level}, ${W.levels[S.level - 1].name}: ${W.levels[S.level - 1].says}.${STATIONS[view.name] ? ' This station starts over.' : ''}`); });
+$('#homeBtn').addEventListener('click', () => go('home'));
+$('#soundBtn').addEventListener('click', () => { S.sound = !S.sound; save(); paintBar(); if (S.sound) sfx.good(); });
+$('#starBtn').addEventListener('click', showBadges);
+$('#adultBtn').addEventListener('click', showAdults);
+
+/* ---------- routing ---------- */
+let view = { name: 'home' };
+function go(name, arg) { view = { name, arg }; render(); window.scrollTo(0, 0); }
+function render() {
+  main.innerHTML = '';
+  if (view.name === 'home') return home();
+  if (view.name === 'zone') return zone();
+  const fn = STATIONS[view.name]; if (fn) fn();
+}
+main.addEventListener('click', e => {
+  const b = e.target.closest('[data-go]'); if (b) return go(b.dataset.go);
+  const m = e.target.closest('[data-more]'); if (m) { const l = m.nextElementSibling; l.hidden = !l.hidden; m.setAttribute('aria-expanded', String(!l.hidden)); m.textContent = l.hidden ? 'Tell me more' : 'Show less'; }
+});
+
+/* ---------- home: the Skyship Earthwatch ---------- */
+function home() {
+  main.innerHTML = `
+  <div class="home">
+    <section class="mapbox map-wrap" aria-label="Map of the Skyship Earthwatch" id="mapbox"></section>
+    <section class="sheet">
+      <span class="sign">Skyship Earthwatch</span>
+      ${guide('amara', 'happy', `<b>Captain Amara:</b> ${esc(W.welcome)}`)}
+      <div class="route">
+        ${W.zones.map(z => `
+          <button class="stop ${z.open ? '' : 'locked'}" data-zone="${z.id}">
+            <span class="face">${CREW.svg(z.guide, 'rest', 80)}</span>
+            <span class="t"><b>${z.n} · ${esc(z.name)}</b><span>${esc(z.place)} · with ${esc(CREW.CREW[z.guide].name)}</span></span>
+            ${z.open ? `<span class="tag open">${zoneStars(z.id)} ★ · Go</span>` : '<span class="tag soon">Coming soon</span>'}
+          </button>`).join('')}
+      </div>
+    </section>
+  </div>`;
+  const box = $('#mapbox'); box.appendChild($('#mapTpl').content.cloneNode(true));
+  box.querySelectorAll('.pin[data-n]').forEach(p => {
+    const z = W.zones.find(x => x.n === +p.dataset.n);
+    if (!z) { p.removeAttribute('tabindex'); p.removeAttribute('role'); return; }
+    p.dataset.zone = z.id; p.setAttribute('aria-label', `${z.name}${z.open ? '' : ', coming soon'}`);
+    if (!z.open) p.classList.add('shut');
+  });
+  const lodge = box.querySelector('.pin.home');
+  if (lodge) { lodge.setAttribute('tabindex', '0'); lodge.setAttribute('role', 'button'); lodge.setAttribute('aria-label', 'Crew Quarters: your stars and badges'); lodge.dataset.lodge = '1'; }
+}
+function openZone(id, el) {
+  const z = W.zones.find(x => x.id === id); if (!z) return;
+  if (z.open) { ZONE = id; S.seen[id] = 1; save(); return go('zone'); }
+  sfx.oops(); bump(el, 'wiggle'); toast(`${CREW.CREW[z.guide].name}: ${z.name} isn’t open yet. Coming soon!`);
+}
+main.addEventListener('click', e => { if (view.name !== 'home') return; if (e.target.closest('[data-lodge]')) return showBadges(); const b = e.target.closest('[data-zone]'); if (b) openZone(b.dataset.zone, b); });
+main.addEventListener('keydown', e => { if (view.name !== 'home' || (e.key !== 'Enter' && e.key !== ' ')) return; if (e.target.closest('[data-lodge]')) { e.preventDefault(); return showBadges(); } const b = e.target.closest('.pin[data-zone]'); if (b) { e.preventDefault(); openZone(b.dataset.zone, b); } });
+
+/* ---------- zone hub ---------- */
+const ICONS = {
+  loop: '<svg viewBox="0 0 40 40"><path d="M20 6a14 14 0 1 1-13 9" fill="none" stroke="#3E86B8" stroke-width="3.4" stroke-linecap="round"/><path d="M3 12l4 4 4-5" fill="none" stroke="#3E86B8" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 14c-4 5-5 7-5 9a5 5 0 0 0 10 0c0-2-1-4-5-9z" fill="#9FCFE0" stroke="#2F6F9E" stroke-width="2"/></svg>',
+  carbon: '<svg viewBox="0 0 40 40"><path d="M8 30C8 18 16 10 30 8c0 14-8 22-20 22z" fill="#6FAE5A" stroke="#3A6A2A" stroke-width="2"/><circle cx="28" cy="28" r="9" fill="#2A2620" stroke="#FFD86B" stroke-width="2.4"/><text x="28" y="32.5" text-anchor="middle" font-size="12" font-family="Georgia,serif" fill="#fff">C</text></svg>',
+  roots: '<svg viewBox="0 0 40 40"><path d="M20 4v14" stroke="#3A6A2A" stroke-width="3" stroke-linecap="round"/><path d="M20 10c-6-5-11-3-12 0 4 3 9 3 12 0zM20 8c5-5 10-4 11-1-4 3-8 4-11 1z" fill="#6FAE5A"/><path d="M4 18h32" stroke="#8A6A3F" stroke-width="3"/><path d="M20 18c0 6-4 10-8 16M20 22c2 4 6 7 8 12" fill="none" stroke="#B88E5E" stroke-width="2.6" stroke-linecap="round"/><circle cx="14" cy="28" r="3.4" fill="#F2B5A8" stroke="#8A4A3A" stroke-width="1.4"/><circle cx="25" cy="27" r="3.4" fill="#F2B5A8" stroke="#8A4A3A" stroke-width="1.4"/></svg>',
+  sort: '<svg viewBox="0 0 40 40"><rect x="3" y="20" width="10" height="15" rx="2" fill="#3E86B8"/><rect x="15" y="20" width="10" height="15" rx="2" fill="#5B4636"/><rect x="27" y="20" width="10" height="15" rx="2" fill="#6FAE5A"/><rect x="11" y="4" width="18" height="11" rx="2" fill="#fff" stroke="#5B4636" stroke-width="2"/></svg>',
+  wvc: '<svg viewBox="0 0 40 40"><circle cx="13" cy="13" r="7" fill="#FFD86B" stroke="#E0A030" stroke-width="2"/><path d="M14 28c-4 0-6-3-4-6 1-3 5-4 7-2 2-4 9-4 10 1 4 0 5 4 3 6z" fill="#fff" stroke="#8FA3B0" stroke-width="2"/><rect x="22" y="30" width="14" height="6" rx="2" fill="#B4562A"/><path d="M22 33h14" stroke="#fff" stroke-width="1.4"/></svg>',
+  blanket: '<svg viewBox="0 0 40 40"><rect x="2" y="10" width="36" height="8" fill="#F2C14E" opacity=".7"/><rect x="2" y="30" width="36" height="8" fill="#6FAE5A"/><path d="M20 30c-3-4 3-6 0-10s3-6 0-8" fill="none" stroke="#C8323C" stroke-width="2.6" stroke-linecap="round"/><path d="M28 30c-3-4 3-8 0-12 4 0 3 6 3 10" fill="none" stroke="#C8323C" stroke-width="2.6" stroke-linecap="round"/></svg>',
+  curve: '<svg viewBox="0 0 40 40"><path d="M5 5v30h31" fill="none" stroke="#5B4636" stroke-width="2.4"/><path d="M8 30c8-2 12-5 16-10s7-9 10-13" fill="none" stroke="#B4562A" stroke-width="3.4" stroke-linecap="round"/></svg>',
+  stripes: '<svg viewBox="0 0 40 40"><rect x="3" y="6" width="5" height="28" fill="#2166AC"/><rect x="8" y="6" width="5" height="28" fill="#67A9CF"/><rect x="13" y="6" width="5" height="28" fill="#D1E5F0"/><rect x="18" y="6" width="5" height="28" fill="#FDDBC7"/><rect x="23" y="6" width="5" height="28" fill="#EF8A62"/><rect x="28" y="6" width="5" height="28" fill="#D6604D"/><rect x="33" y="6" width="5" height="28" fill="#B2182B"/></svg>',
+  core: '<svg viewBox="0 0 40 40"><rect x="12" y="3" width="16" height="34" rx="3" fill="#8A8F96" stroke="#5B4636" stroke-width="2"/><rect x="13" y="4" width="14" height="5" fill="#5B3A1E"/><rect x="13" y="9" width="14" height="9" fill="#4A3424"/><rect x="13" y="18" width="14" height="10" fill="#B5703A"/></svg>',
+  spoon: '<svg viewBox="0 0 40 40"><circle cx="17" cy="17" r="12" fill="#EADFC8" stroke="#5B4636" stroke-width="3"/><circle cx="13" cy="14" r="4" fill="#C9A66B"/><circle cx="21" cy="20" r="3" fill="#A88A6A"/><rect x="18" y="12" width="5" height="2" rx="1" fill="#B4562A"/><path d="M26 26l10 10" stroke="#5B4636" stroke-width="4" stroke-linecap="round"/></svg>',
+  grains: '<svg viewBox="0 0 40 40"><circle cx="10" cy="22" r="8" fill="#E0B865" stroke="#7A5A3A" stroke-width="1.6"/><circle cx="24" cy="24" r="4.5" fill="#A88A6A" stroke="#7A5A3A" stroke-width="1.4"/><circle cx="33" cy="25" r="2" fill="#B5703A"/></svg>',
+  clock: '<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" fill="#F6EBD3" stroke="#5B4636" stroke-width="2.6"/><path d="M4 22h32v6c-4 6-10 8-16 8S8 34 4 28z" fill="#4A3424"/><path d="M20 20V9M20 20l7 4" stroke="#B4562A" stroke-width="2.8" stroke-linecap="round"/></svg>',
+  quiz: '<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="15" fill="#B4562A"/><path d="M15 15.5a5 5 0 119 3c-2 1.5-4 2.5-4 5M20 29v.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/></svg>',
+  mission: '<svg viewBox="0 0 40 40"><rect x="8" y="5" width="24" height="30" rx="3" fill="#fffef8" stroke="#5B4636" stroke-width="2"/><path d="M13 13h14M13 19h14M13 25h9" stroke="#3E86B8" stroke-width="2.4" stroke-linecap="round"/></svg>',
+};
+function zone() {
+  const zm = ZM(), meta = META(), done = id => S.stars[`${ZONE}.${id}.${lv()}`];
+  main.innerHTML = `
+  <button class="back" data-go="home">${BACK} The Skyship</button>
+  <section class="sheet">
+    <div class="zonehead"><div style="display:grid;gap:6px"><span class="sign">Zone ${meta.n} · ${esc(meta.place)}</span><h2>${esc(meta.name)}</h2></div>
+      <span class="stars" aria-label="${zoneStars(ZONE)} stars in this zone">${STAR}<b style="color:var(--ink)">${zoneStars(ZONE)}</b></span></div>
+    ${guide(meta.guide, 'happy', `${g()} ${esc(pick(zm.hello))}`)}
+  </section>
+  <div class="tiles">
+    ${zm.stations.map((s, i) => `
+      <button class="tile ${s.paper ? 'paper' : ''}" data-go="${s.id}">
+        <span class="ico">${ICONS[s.id] || ''}</span>
+        <span style="display:grid;gap:4px"><b>${i + 1}. ${esc(s.title)}</b><span>${esc(s.blurb)}</span></span>
+        ${done(s.id) ? `<span class="done stars" aria-label="Done at this level">${STAR}</span>` : ''}
+      </button>`).join('')}
+  </div>
+  <p class="muted" style="font-size:15px">Stars count per level: try a station again at Level ${lv() < 3 ? lv() + 1 : 1} for another star.</p>`;
+}
+const stationNo = id => ZM().stations.findIndex(s => s.id === id) + 1;
+const stationTitle = id => ZM().stations.find(s => s.id === id).title;
+function stationShell(id, inner) {
+  main.innerHTML = `<button class="back" data-go="zone">${BACK} ${esc(META().name)}</button>
+  <section class="sheet station"><div style="display:grid;gap:6px"><span class="sign">Station ${stationNo(id)}</span><h2>${esc(stationTitle(id))}</h2></div>${inner}</section>`;
+  return $('.station', main);
+}
+function moreFacts(list) {
+  return `<div style="display:grid;gap:6px"><button class="more" data-more aria-expanded="false">Tell me more</button><ul class="facts" hidden>${list.map(f => `<li>${esc(f)}</li>`).join('')}</ul></div>`;
+}
+
+/* ================= Zone 1: Cycles (Mei, Cloud Deck) ================= */
+const C = () => W.cycles;
+const svgText = (x, y, t, o) => `<text x="${x}" y="${y}" text-anchor="middle" font-family="Atkinson Hyperlegible,sans-serif" font-weight="700" font-size="${(o && o.size) || 20}" fill="#2A2620" paint-order="stroke" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round">${esc(t)}</text>`;
+const TICK = (x, y) => `<g class="tick"><circle cx="${x}" cy="${y}" r="13" fill="#2F7A4A" stroke="#fff" stroke-width="3"/><path d="M${x - 6},${y} l4,5 l8,-9" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+
+/* 1. Water Cycle Loop: tap one drop's stops in order */
+const LOOP_AT = { ocean: [130, 452], cloud: [440, 92], rain: [585, 238], snow: [778, 196], ground: [470, 486], tree: [300, 300], river: [660, 410] };
+function loopScene() {
+  const ocean = '<path d="M0,392 Q40,384 80,392 T160,392 T240,392 L262,400 L262,520 L0,520Z" fill="#3E86B8"/><path d="M20,412 q20,-8 40,0 M110,428 q20,-8 40,0 M40,470 q20,-8 40,0 M170,480 q20,-8 40,0" fill="none" stroke="#9FCFE0" stroke-width="3" stroke-linecap="round"/>';
+  const land = '<path d="M262,400 Q420,380 600,404 L640,420 L900,420 L900,520 L262,520Z" fill="#6FAE5A"/>';
+  const under = '<path d="M262,452 L900,452 L900,520 L262,520Z" fill="#B88E5E"/><g fill="#9FCFE0">' +
+    [300, 350, 400, 450, 520, 570, 620, 680, 740, 800, 850].map((x, i) => `<circle cx="${x}" cy="${502 + (i % 2) * 8}" r="5"/>`).join('') + '</g>' +
+    '<path d="M262,452 L900,452" stroke="#8A6A3F" stroke-width="3"/>';
+  const mtn = '<path d="M600,420 L780,170 L900,330 L900,420Z" fill="#8A7F72" stroke="#5B4636" stroke-width="3" stroke-linejoin="round"/><path d="M745,218 L780,170 L815,218 L800,212 L790,224 L776,210 L762,224Z" fill="#FFFFFF" stroke="#5B4636" stroke-width="2" stroke-linejoin="round"/>';
+  const river = '<path d="M720,410 C680,420 660,440 600,430 C520,418 470,440 400,428 C340,420 300,410 262,404" fill="none" stroke="#3E86B8" stroke-width="12" stroke-linecap="round"/>';
+  const tree = '<path d="M294,404 L294,330 M306,404 L306,330" stroke="#5B4636" stroke-width="10" stroke-linecap="round"/><path d="M294,404 L294,330 L306,330 L306,404Z" fill="#5B4636"/><path d="M300,404 C290,430 270,440 256,452 M300,404 C312,432 330,442 346,452" fill="none" stroke="#5B4636" stroke-width="5" stroke-linecap="round"/>' +
+    '<ellipse cx="300" cy="300" rx="64" ry="54" fill="#4F8F3F" stroke="#2F5F27" stroke-width="3"/><path d="M262,276 q14,-10 28,0 M300,262 q14,-10 28,0 M280,312 q14,-10 28,0" fill="none" stroke="#6FAE5A" stroke-width="4" stroke-linecap="round"/>';
+  const sun = '<g stroke="#E0A030" stroke-width="5" stroke-linecap="round"><path d="M90,18 V6 M90,154 V142 M24,80 H12 M168,80 H156 M43,33 L35,25 M137,127 L145,135 M137,33 L145,25 M43,127 L35,135"/></g><circle cx="90" cy="80" r="44" fill="#FFD86B" stroke="#E0A030" stroke-width="4"/>';
+  const cloud = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="0" cy="0" rx="70" ry="34" fill="#FFFFFF" stroke="#8FA3B0" stroke-width="3"/><ellipse cx="-38" cy="8" rx="42" ry="26" fill="#FFFFFF" stroke="#8FA3B0" stroke-width="3"/><ellipse cx="44" cy="10" rx="40" ry="24" fill="#FFFFFF" stroke="#8FA3B0" stroke-width="3"/><ellipse cx="0" cy="12" rx="80" ry="22" fill="#FFFFFF"/></g>`;
+  const rain = '<g stroke="#3E86B8" stroke-width="4" stroke-linecap="round">' + [[560, 196], [585, 214], [610, 196], [572, 248], [598, 262], [624, 240], [548, 236]].map(([x, y]) => `<path d="M${x},${y} l-6,16"/>`).join('') + '</g>';
+  const vapor = '<g fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity=".9"><path d="M110,370 c-10,-20 10,-30 0,-50 M150,370 c-10,-20 10,-30 0,-50"/></g>';
+  return `<rect width="900" height="520" fill="#9FCFE0"/>${sun}${cloud(440, 92, 1)}${cloud(590, 168, .6)}${rain}${mtn}${land}${under}${river}${ocean}${vapor}${tree}`;
+}
+STATIONS.loop = function () {
+  const L = lv(), J = C().loop.journeys[L - 1], N = C().loop.names, stops = J.stops;
+  const st = stationShell('loop', `
+    ${guide('mei', 'rest', `${g()} ${esc(J.title)}! Tap the <b>${esc(N[stops[0].at])}</b> to start. Then tap where the drop goes next.`)}
+    <div class="two">
+      <div class="art" id="loopArt"><svg viewBox="0 0 900 520" role="group" aria-label="Water cycle picture">${loopScene()}<g id="loopArrows"></g>
+        ${Object.entries(LOOP_AT).map(([id, [x, y]]) => `<g class="node" data-s="${id}" tabindex="0" role="button" aria-label="${esc(N[id])}">
+          <circle class="ring" cx="${x}" cy="${y}" r="34" fill="#FFFFFF" fill-opacity=".72" stroke="#B4562A" stroke-width="5"/>
+          <text class="nn" x="${x}" y="${y + 8}" text-anchor="middle" font-family="Young Serif,Georgia,serif" font-size="24" fill="#2A2620"></text>
+          ${svgText(x, y > 440 ? y - 42 : y + 58, N[id], { size: 22 })}</g>`).join('')}
+      </svg></div>
+      <div style="display:grid;gap:12px">
+        <div class="card" id="loopCard" style="display:grid;gap:8px;min-height:150px"><b>Stop 1 of ${stops.length}</b><span class="muted">Tap the ${esc(N[stops[0].at])}.</span></div>
+        <div id="loopFb"></div>
+        ${moreFacts(C().loop.more)}
+      </div>
+    </div>`);
+  const art = $('#loopArt', st);
+  let k = 0, tries = 0;
+  const arrow = (a, b) => { const [x1, y1] = LOOP_AT[a], [x2, y2] = LOOP_AT[b], mx = (x1 + x2) / 2, my = (y1 + y2) / 2 - 50;
+    return `<path d="M${x1},${y1} Q${mx},${my} ${x2},${y2}" fill="none" stroke="#B4562A" stroke-width="5" stroke-dasharray="10 8" stroke-linecap="round" opacity=".9"/>`; };
+  const tapNode = id => {
+    if (k >= stops.length) return;
+    const s = stops[k], node = $(`.node[data-s="${id}"]`, art);
+    if (id === s.at) {
+      sfx.good(); tries = 0;
+      node.classList.add('done'); $('.nn', node).textContent = String(k + 1);
+      if (k > 0) $('#loopArrows', art).insertAdjacentHTML('beforeend', arrow(stops[k - 1].at, id));
+      $('#loopCard').innerHTML = `<b>Stop ${k + 1} of ${stops.length}: ${esc(s.step)}</b><p>${esc(s.say)}</p>`;
+      $('#loopFb').innerHTML = '';
+      k++;
+      if (k === stops.length) {
+        $('#loopArrows', art).insertAdjacentHTML('beforeend', arrow(id, J.close));
+        $('#loopFb').innerHTML = `<div class="fb good">${esc(J.back)}</div>`;
+        setGuide(st, 'mei', 'happy', `${g()} You rode the whole loop!`); award('loop', badgeOf('loop'));
+      }
+    } else if (!node.classList.contains('done')) {
+      sfx.oops(); bump(node, 'wiggle'); tries++;
+      $('#loopFb').innerHTML = `<div class="fb oops">Not that stop yet. ${tries > 1 ? `Hint: look for the ${esc(N[s.at].toLowerCase())}.` : 'Where does the water go next?'}</div>`;
+    }
+  };
+  art.addEventListener('click', e => { const n = e.target.closest('.node'); if (n) tapNode(n.dataset.s); });
+  art.addEventListener('keydown', e => { const n = e.target.closest('.node'); if (n && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); tapNode(n.dataset.s); } });
+};
+
+/* 2. Carbon Trail: follow carbon from stop to stop */
+const CARB_AT = { air: [450, 70], leaf: [700, 140], you: [790, 290], rabbit: [700, 440], microbes: [450, 505], fossil: [200, 440], engine: [110, 290], ocean: [200, 140] };
+const CARB_COL = { air: '#9FCFE0', leaf: '#6FAE5A', you: '#F2C14E', rabbit: '#D9C7A0', microbes: '#B88E5E', fossil: '#5B4636', engine: '#8A7F72', ocean: '#3E86B8' };
+STATIONS.carbon = function () {
+  const L = lv(), steps = C().carbon.trips[L - 1], N = C().carbon.names;
+  const st = stationShell('carbon', `
+    ${guide('mei', 'think', `${g()} The dark dot is a bit of carbon. Help it travel: pick where it goes next.`)}
+    <div class="two">
+      <div class="art"><svg viewBox="0 0 900 570" role="img" aria-label="Carbon trail map" id="carbArt">
+        <rect width="900" height="570" fill="#F6EBD3"/><circle cx="450" cy="285" r="196" fill="none" stroke="#D9C7A0" stroke-width="4" stroke-dasharray="4 10"/>
+        <g id="carbTrail"></g>
+        ${Object.entries(CARB_AT).map(([id, [x, y]]) => `<g class="cstop" data-s="${id}"><rect x="${x - 94}" y="${y - 28}" width="188" height="56" rx="28" fill="#FFFFFF" stroke="${CARB_COL[id]}" stroke-width="6"/>
+          <circle cx="${x - 68}" cy="${y}" r="11" fill="${CARB_COL[id]}" stroke="#2A2620" stroke-width="1.5"/>
+          <text x="${x + 12}" y="${y + 7}" text-anchor="middle" font-family="Atkinson Hyperlegible,sans-serif" font-weight="700" font-size="${N[id].length > 10 ? 18 : 21}" fill="#2A2620">${esc(N[id])}</text></g>`).join('')}
+        <g id="carbDot"><circle r="17" fill="#2A2620" stroke="#FFD86B" stroke-width="4"/><text y="7" text-anchor="middle" font-family="Young Serif,Georgia,serif" font-size="20" fill="#FFFFFF">C</text></g>
+      </svg></div>
+      <div style="display:grid;gap:12px;align-content:start">
+        <div class="progress" aria-hidden="true"><i id="cprog" style="width:0"></i></div>
+        <h3 id="cq"></h3>
+        <div class="choices" id="cch"></div>
+        <div id="cfb"></div>
+        ${moreFacts(C().carbon.more)}
+      </div>
+    </div>`);
+  let k = 0;
+  const dotTo = id => { const [x, y] = CARB_AT[id]; $('#carbDot', st).setAttribute('transform', `translate(${x + 86} ${y - 28})`); };
+  const show = () => {
+    $('#cprog').style.width = (100 * k / steps.length) + '%';
+    st.querySelectorAll('.cstop').forEach(s => s.classList.remove('here'));
+    if (k >= steps.length) {
+      $('#cq').textContent = 'Trail complete!'; $('#cch').innerHTML = ''; $('#cfb').innerHTML = `<div class="fb good">${esc(C().carbon.done[L - 1])}</div>`;
+      setGuide(st, 'mei', 'happy', `${g()} You tracked carbon all the way round!`); award('carbon', badgeOf('carbon')); return;
+    }
+    const s = steps[k]; dotTo(s.at); $(`.cstop[data-s="${s.at}"]`, st).classList.add('here');
+    $('#cq').textContent = s.q; $('#cfb').innerHTML = '';
+    $('#cch').innerHTML = shuffle([s.a, ...s.w]).map(o => `<button class="choice" data-a="${o}">${esc(N[o])}</button>`).join('');
+  };
+  $('#cch').addEventListener('click', e => {
+    const b = e.target.closest('[data-a]'); if (!b || $('#cnext')) return;
+    const s = steps[k];
+    if (b.dataset.a === s.a) {
+      sfx.good(); b.classList.add('right');
+      const [x1, y1] = CARB_AT[s.at], [x2, y2] = CARB_AT[s.a];
+      $('#carbTrail', st).insertAdjacentHTML('beforeend', `<path d="M${x1},${y1} Q${(x1 + x2) / 2 + (450 - (x1 + x2) / 2) * .35},${(y1 + y2) / 2 + (285 - (y1 + y2) / 2) * .35} ${x2},${y2}" fill="none" stroke="#B4562A" stroke-width="6" stroke-linecap="round" stroke-dasharray="12 8"/>`);
+      dotTo(s.a);
+      $('#cfb').innerHTML = `<div class="fb good">Yes! ${esc(s.why)}</div><button class="btn" id="cnext" style="margin-top:10px">${k + 1 < steps.length ? 'Next' : 'Finish'}</button>`;
+      $('#cnext').onclick = () => { k++; show(); }; $('#cnext').focus();
+    } else { sfx.oops(); b.classList.add('wrong'); bump(b, 'wiggle'); $('#cfb').innerHTML = '<div class="fb oops">Not there. Think about who uses the carbon next, then try again.</div>'; }
+  });
+  show();
+};
+
+/* 3. Bean Root Bumps: tap each part of the picture */
+const ROOT_AT = { air: [150, 60], leaf: [470, 112], bumps: [400, 384], inside: [700, 392], soil: [250, 470], rot: [140, 248], lightning: [800, 70], corn: [820, 220] };
+function rootScene(L) {
+  const sky = '<rect width="900" height="560" fill="#9FCFE0"/><rect y="270" width="900" height="290" fill="#B88E5E"/><path d="M0,270 H900" stroke="#6FAE5A" stroke-width="10"/>';
+  const air = '<g font-family="Young Serif,Georgia,serif" font-size="22" fill="#2A2620" opacity=".75"><text x="70" y="120">N₂</text><text x="230" y="100">N₂</text><text x="320" y="40">N₂</text><text x="90" y="175">N₂</text><text x="600" y="54">N₂</text></g>';
+  const bean = '<path d="M450,270 C448,220 452,170 450,120" fill="none" stroke="#3A6A2A" stroke-width="7" stroke-linecap="round"/>' +
+    [[450, 210, -1], [450, 170, 1], [450, 130, -1]].map(([x, y, d]) => `<path d="M${x},${y} C${x + d * 30},${y - 30} ${x + d * 80},${y - 20} ${x + d * 90},${y} C${x + d * 70},${y + 22} ${x + d * 30},${y + 18} ${x},${y}Z" fill="#6FAE5A" stroke="#3A6A2A" stroke-width="3"/>`).join('') +
+    '<path d="M462,228 c14,4 18,22 10,40" fill="none" stroke="#5E9C48" stroke-width="6" stroke-linecap="round"/>';
+  const roots = '<g fill="none" stroke="#E8D9B0" stroke-width="5" stroke-linecap="round"><path d="M450,270 C452,320 448,380 450,470"/><path d="M450,310 C420,330 380,360 350,420"/><path d="M450,330 C490,350 520,380 540,440"/><path d="M450,380 C420,400 400,430 390,480"/><path d="M450,400 C480,420 500,450 510,500"/></g>' +
+    '<g fill="#F2B5A8" stroke="#8A4A3A" stroke-width="2">' + [[388, 372], [372, 392], [405, 352], [512, 400], [528, 424], [418, 438], [402, 462], [494, 470], [458, 440]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="9"/>`).join('') + '</g>';
+  const zoom = '<path d="M528,424 L640,392" stroke="#2A2620" stroke-width="2" stroke-dasharray="6 5"/><circle cx="700" cy="392" r="78" fill="#F7C9C0" stroke="#2A2620" stroke-width="4"/>' +
+    '<g fill="#B4562A">' + [[660, 360, 20], [700, 340, -30], [740, 372, 60], [672, 410, -10], [716, 420, 40], [690, 380, 80], [736, 418, -50], [650, 392, 70]].map(([x, y, r]) => `<rect x="${x - 11}" y="${y - 4.5}" width="22" height="9" rx="4.5" transform="rotate(${r} ${x} ${y})"/>`).join('') + '</g>';
+  const rot = L > 1 ? '<path d="M100,268 C120,240 170,236 190,262 C170,270 120,274 100,268Z" fill="#C9862A" stroke="#7A5236" stroke-width="2.5"/><path d="M104,267 Q150,252 188,262" fill="none" stroke="#7A5236" stroke-width="1.6"/><path d="M168,262 v-14" stroke="#E8D9B0" stroke-width="4"/><path d="M158,250 q10,-14 20,0z" fill="#D9C7A0" stroke="#7A5236" stroke-width="2"/>' : '';
+  const bolt = L > 2 ? '<ellipse cx="800" cy="44" rx="70" ry="28" fill="#8FA3B0"/><path d="M800,66 L784,110 L800,108 L788,150 L820,96 L804,98 L816,66Z" fill="#FFD86B" stroke="#B4562A" stroke-width="2.5" stroke-linejoin="round"/>' : '';
+  const corn = L > 2 ? '<path d="M820,270 V150" stroke="#8A9A3A" stroke-width="8" stroke-linecap="round"/><path d="M820,240 C790,220 770,200 760,180 M820,210 C850,190 870,170 880,150 M820,180 C800,160 790,140 788,120" fill="none" stroke="#6FAE5A" stroke-width="7" stroke-linecap="round"/><path d="M826,200 c10,-12 14,-30 8,-44 c-8,4 -14,22 -8,44z" fill="#F2C14E" stroke="#A37A14" stroke-width="2"/>' : '';
+  return sky + air + bolt + corn + rot + bean + roots + zoom;
+}
+STATIONS.roots = function () {
+  const L = lv(), R = C().roots, spots = R.spots.filter(s => s.say[L - 1]), seen = new Set();
+  const st = stationShell('roots', `
+    ${guide('mei', 'think', `${g()} Something tiny is helping this bean plant. Tap each numbered spot to find out what.`)}
+    <div class="two">
+      <div class="art" id="rootArt"><svg viewBox="0 0 900 560" role="group" aria-label="Bean plant with its roots">${rootScene(L)}
+        ${spots.map((s, i) => { const [x, y] = ROOT_AT[s.id]; return `<g class="node" data-s="${s.id}" tabindex="0" role="button" aria-label="${esc(s.name)}">
+          <circle class="ring" cx="${x}" cy="${y}" r="24" fill="#FFFFFF" stroke="#B4562A" stroke-width="5"/>
+          <text x="${x}" y="${y + 8}" text-anchor="middle" font-family="Young Serif,Georgia,serif" font-size="22" fill="#2A2620">${i + 1}</text>${TICK(x + 20, y - 20)}</g>`; }).join('')}
+      </svg></div>
+      <div style="display:grid;gap:12px;align-content:start">
+        <div class="card" id="rootCard" style="display:grid;gap:8px;min-height:150px"><b>Tap a numbered spot.</b><span class="muted">There are ${spots.length} to find.</span></div>
+        <p class="muted" id="rootSeen">Found 0 of ${spots.length}.</p>
+      </div>
+    </div>`);
+  const art = $('#rootArt', st);
+  const open = id => {
+    const s = spots.find(x => x.id === id), node = $(`.node[data-s="${id}"]`, art);
+    art.querySelectorAll('.node').forEach(n => n.classList.toggle('sel', n === node)); node.classList.add('seen');
+    $('#rootCard').innerHTML = `<h3>${esc(s.name)}</h3><p>${esc(s.say[L - 1])}</p>`;
+    sfx.tap(); seen.add(id); $('#rootSeen').textContent = `Found ${seen.size} of ${spots.length}.`;
+    if (seen.size === spots.length) { setGuide(st, 'mei', 'happy', `${g()} ${esc(R.done[L - 1])}`); award('roots', badgeOf('roots')); }
+  };
+  art.addEventListener('click', e => { const n = e.target.closest('.node'); if (n) open(n.dataset.s); });
+  art.addEventListener('keydown', e => { const n = e.target.closest('.node'); if (n && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); open(n.dataset.s); } });
+};
+
+/* 4. Cycle Sort, on the shared bin sort */
+function binSort(id, bins, deck, hint, ask, doneMsg) {
+  const st = stationShell(id, `
+    ${guide(GID(), 'think', `${g()} ${esc(ask)}`)}
+    <div class="two">
+      <div style="display:grid;gap:12px">
+        <div class="progress" aria-hidden="true"><i id="sprog" style="width:0"></i></div>
+        <div class="sortcard" id="scard"></div>
+        <div id="sfb"></div>
+      </div>
+      <div class="bins" id="sbins">${bins.map(b => `<button class="binbtn" data-b="${b.id}"><i style="background:${b.color}"></i><b>${esc(b.name)}</b></button>`).join('')}</div>
+    </div>`);
+  let k = 0, tries = 0;
+  const show = () => {
+    $('#sprog').style.width = (100 * k / deck.length) + '%';
+    if (k >= deck.length) { $('#scard').innerHTML = `<div class="wordcard">All ${deck.length} sorted!</div>`; $('#sfb').innerHTML = '';
+      setGuide(st, GID(), 'happy', `${g()} ${esc(doneMsg)}`); award(id, badgeOf(id)); return; }
+    $('#scard').innerHTML = `<div class="wordcard">${esc(deck[k].t)}</div><span class="muted">${k + 1} of ${deck.length}</span>`; $('#sfb').innerHTML = ''; tries = 0;
+    st.querySelectorAll('.binbtn').forEach(b => b.classList.remove('wrong', 'right'));
+  };
+  $('#sbins').addEventListener('click', e => {
+    const b = e.target.closest('.binbtn'); if (!b || k >= deck.length || $('#snext')) return;
+    const c = deck[k];
+    if (b.dataset.b === c.a) {
+      sfx.good(); b.classList.add('right');
+      $('#sfb').innerHTML = `<div class="fb good">Yes! ${esc(c.why)}</div><button class="btn" id="snext" style="margin-top:10px">${k + 1 < deck.length ? 'Next' : 'Finish'}</button>`;
+      $('#snext').onclick = () => { k++; show(); }; $('#snext').focus();
+    } else {
+      sfx.oops(); b.classList.add('wrong'); bump(b, 'wiggle'); tries++;
+      $('#sfb').innerHTML = `<div class="fb oops">Not that one. ${tries > 1 ? esc(hint[c.a]) : 'Try again!'}</div>`;
+    }
+  });
+  show();
+}
+STATIONS.sort = function () {
+  const L = lv(), S0 = C().sort, all = S0.cards;
+  const deck = shuffle(L === 1 ? all.filter(c => c.lv === 1) : L === 2 ? shuffle(all.filter(c => c.lv <= 2)).slice(0, 10) : all.filter(c => c.lv === 3).concat(shuffle(all.filter(c => c.lv < 3)).slice(0, 4)));
+  const hint = { water: 'Is water moving, changing or being stored?', carbon: 'Is something breathing, burning or growing?', nitrogen: 'Is it about plant food from the air, or root bumps?' };
+  binSort('sort', S0.bins, deck, hint, 'Which cycle is each one part of? Tap the cycle.', 'Every one in the right cycle. Nicely done!');
+};
+
+/* ================= Zone 2: Weather and Climate (Mei, Weather Bridge) ================= */
+const WX = () => W.weather;
+
+/* shared: questions under a picture; right answers move on, marks call back into the picture */
+function taskPanel(st, tasks, onMark, onDone) {
+  let k = 0;
+  const box = $('#tbox', st);
+  const show = () => {
+    if (k >= tasks.length) { box.innerHTML = ''; onDone(); return; }
+    const t = tasks[k];
+    box.innerHTML = `<div class="progress" aria-hidden="true"><i style="width:${100 * k / tasks.length}%"></i></div>
+      <h3>${esc(t.q)}</h3><div class="choices">${shuffle([t.a, ...t.w]).map(o => `<button class="choice" data-a="${esc(o)}">${esc(o)}</button>`).join('')}</div><div class="tfb"></div>`;
+  };
+  box.addEventListener('click', e => {
+    const b = e.target.closest('[data-a]'); if (!b || $('#tnext', box)) return;
+    const t = tasks[k];
+    if (b.dataset.a === t.a) {
+      sfx.good(); b.classList.add('right'); if (t.mark != null) onMark(t.mark);
+      $('.tfb', box).innerHTML = `<div class="fb good">Yes! ${esc(t.why)}</div><button class="btn" id="tnext" style="margin-top:10px">${k + 1 < tasks.length ? 'Next' : 'Finish'}</button>`;
+      $('#tnext', box).onclick = () => { k++; show(); }; $('#tnext', box).focus();
+    } else { sfx.oops(); b.classList.add('wrong'); bump(b, 'wiggle'); $('.tfb', box).innerHTML = '<div class="fb oops">Not quite. Look at the picture again, then try another answer.</div>'; }
+  });
+  show();
+}
+
+/* 1. Weather or Climate? */
+STATIONS.wvc = function () {
+  const L = lv(), D = WX().wvc, all = D.cards;
+  const deck = shuffle(L === 1 ? all.filter(c => c.lv === 1) : L === 2 ? shuffle(all.filter(c => c.lv <= 2)).slice(0, 10) : all.filter(c => c.lv === 3).concat(shuffle(all.filter(c => c.lv < 3)).slice(0, 6)));
+  binSort('wvc', D.bins, deck, D.hint, 'Is it about today, or about what usually happens? Tap the right one.', 'Weather and climate, all sorted!');
+};
+
+/* 2. Greenhouse Blanket */
+function blanketScene(thick) {
+  // greenhouse gases are mixed all through the air (more near the ground), not a layer up high: draw them as dots.
+  // 24 dots for the 1800s and 36 for today: half again as many, like 280 and 427 parts per million.
+  const nDots = [0, 24, 36][thick];
+  const dots = Array.from({ length: nDots }, (_, k) => { const u = ((k * 61) % 97) / 97, v = ((k * 37 + 11) % 89) / 89;
+    return `<circle cx="${(30 + u * 840).toFixed(0)}" cy="${(316 - Math.pow(v, 1.6) * 250).toFixed(0)}" r="7" fill="#C9862A" stroke="#7A4A12" stroke-width="2"/>`; }).join('');
+  const band = thick === 0 ? '' : `<g>${dots}</g><g><rect x="590" y="396" width="296" height="38" rx="19" fill="#FFFFFF" fill-opacity=".92"/><circle cx="612" cy="415" r="7" fill="#C9862A" stroke="#7A4A12" stroke-width="2"/>
+    <text x="628" y="422" font-family="Atkinson Hyperlegible,sans-serif" font-weight="700" font-size="20" fill="#2A2620">= greenhouse gases (${nDots})</text></g>`;
+  const sun = '<circle cx="96" cy="70" r="46" fill="#FFD86B" stroke="#E0A030" stroke-width="4"/>';
+  const light = [[150, 120, 300, 330], [170, 100, 420, 330], [130, 130, 220, 330]].map(([x1, y1, x2, y2]) => `<path d="M${x1},${y1} L${x2},${y2}" stroke="#E0A030" stroke-width="7" stroke-linecap="round" marker-end="url(#arY)"/>`).join('');
+  // heat leaving the ground: wavy arrows going up; with a blanket some turn back down
+  const up = x => `<path d="M${x},330 q-14,-30 0,-60 q14,-30 0,-60 q-14,-30 0,-60 q14,-30 0,-60 L${x},40" fill="none" stroke="#C8323C" stroke-width="6" stroke-linecap="round" marker-end="url(#arR)"/>`;
+  const back = x => `<path d="M${x},330 q-14,-30 0,-60 q14,-30 0,-60 q-10,-20 6,-${thick === 1 ? 70 : 90} q24,0 30,20 q4,40 -6,${thick === 1 ? 120 : 140} L${x + 30},322" fill="none" stroke="#C8323C" stroke-width="6" stroke-linecap="round" marker-end="url(#arR)"/>`;
+  const heat = thick === 0 ? up(560) + up(660) + up(760) : thick === 1 ? up(560) + up(660) + back(740) : up(560) + back(640) + back(740);
+  const ground = '<rect y="330" width="900" height="110" fill="#6FAE5A"/><rect y="400" width="900" height="40" fill="#B88E5E"/>' +
+    '<g transform="translate(280 270)"><rect width="90" height="60" fill="#F6EBD3" stroke="#5B4636" stroke-width="3"/><path d="M-10,0 L45,-40 L100,0Z" fill="#B4562A" stroke="#5B4636" stroke-width="3" stroke-linejoin="round"/><rect x="35" y="25" width="22" height="35" fill="#5B4636"/></g>' +
+    '<g transform="translate(150 260)"><rect x="-6" y="30" width="12" height="40" fill="#5B4636"/><ellipse cx="0" cy="20" rx="36" ry="32" fill="#4F8F3F"/></g>';
+  return `<defs><marker id="arY" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="#E0A030"/></marker>
+    <marker id="arR" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="#C8323C"/></marker></defs>
+    <rect width="900" height="440" fill="#9FCFE0"/><rect width="900" height="40" fill="#0E2440"/><text x="450" y="28" text-anchor="middle" font-family="Atkinson Hyperlegible,sans-serif" font-weight="700" font-size="20" fill="#FFFFFF">to space</text>
+    ${sun}${light}${ground}${band}${heat}`;
+}
+STATIONS.blanket = function () {
+  const L = lv(), B = WX().blanket, seen = new Set();
+  const st = stationShell('blanket', `
+    ${guide('mei', 'think', `${g()} Yellow arrows are sunlight coming in. Red wavy arrows are heat leaving the ground. The dots are greenhouse gases, mixed all through the air. Try all three blankets.`)}
+    <div class="seg" id="bseg" role="group" aria-label="Blanket">${B.settings.map((s, i) => `<button class="segbtn" data-i="${i}" aria-pressed="false">${esc(s.name)}</button>`).join('')}</div>
+    <div class="two">
+      <div class="art" id="bArt"><svg viewBox="0 0 900 440" role="img" aria-label="Sunlight and heat with a greenhouse blanket" id="bSvg">${blanketScene(1)}</svg></div>
+      <div style="display:grid;gap:12px;align-content:start">
+        <div class="card" id="bCard" style="display:grid;gap:8px;min-height:150px"><b>Tap a blanket above.</b><span class="muted">See what each one does.</span></div>
+        <div id="tbox"></div>
+        ${moreFacts(B.more)}
+      </div>
+    </div>`);
+  const pick = i => {
+    const s = B.settings[i]; seen.add(i); sfx.tap();
+    st.querySelectorAll('.segbtn').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.i === i)));
+    $('#bSvg', st).innerHTML = blanketScene(s.thick);
+    $('#bCard').innerHTML = `<h3>${esc(s.name)}</h3><p class="thermo"><b>Earth’s average:</b> ${esc(s.temp)}</p><p>${esc(s.say[L - 1])}</p>`;
+    if (seen.size === B.settings.length && !$('#tbox h3', st) && !st.dataset.done) {
+      taskPanel(st, [B.check[L - 1]], () => {}, () => { st.dataset.done = 1; $('#tbox', st).innerHTML = `<div class="fb good">${esc(B.done[L - 1])}</div>`;
+        setGuide(st, 'mei', 'happy', `${g()} ${esc(B.done[L - 1])}`); award('blanket', badgeOf('blanket')); });
+    }
+  };
+  $('#bseg', st).addEventListener('click', e => { const b = e.target.closest('.segbtn'); if (b) pick(+b.dataset.i); });
+};
+
+/* 3. The Carbon Dioxide Curve: tap the graph to read it */
+const CV = { x0: 90, x1: 870, y0: 400, y1: 40, lo: 260, hi: 440, a: 1959, b: 2025 };
+const cvX = yr => CV.x0 + (yr - CV.a) / (CV.b - CV.a) * (CV.x1 - CV.x0), cvY = v => CV.y0 - (v - CV.lo) / (CV.hi - CV.lo) * (CV.y0 - CV.y1);
+function curveSvg(data) {
+  const font = 'font-family="Atkinson Hyperlegible,sans-serif"';
+  const grid = [280, 320, 360, 400, 440].map(v => `<path d="M${CV.x0},${cvY(v)} H${CV.x1}" stroke="#D9C7A0" stroke-width="2"/><text x="${CV.x0 - 12}" y="${cvY(v) + 7}" text-anchor="end" ${font} font-size="20" fill="#5B4636">${v}</text>`).join('');
+  const years = [1960, 1970, 1980, 1990, 2000, 2010, 2020].map(y => `<path d="M${cvX(y)},${CV.y0} v8" stroke="#5B4636" stroke-width="2"/><text x="${cvX(y)}" y="${CV.y0 + 32}" text-anchor="middle" ${font} font-size="20" fill="#5B4636">${y}</text>`).join('');
+  const line = data.map(([y, v], i) => `${i ? 'L' : 'M'}${cvX(y).toFixed(1)},${cvY(v).toFixed(1)}`).join(' ');
+  return `<rect width="900" height="460" fill="#FBF5E8"/>${grid}${years}
+    <path d="M${CV.x0},${cvY(280)} H${CV.x1}" stroke="#2F7A4A" stroke-width="3" stroke-dasharray="10 8"/>
+    <text x="${CV.x1}" y="${cvY(280) - 10}" text-anchor="end" ${font} font-weight="700" font-size="20" fill="#2F7A4A">before factories: about 280</text>
+    <text x="${CV.x0}" y="26" ${font} font-weight="700" font-size="20" fill="#5B4636">parts per million</text>
+    <path d="${line}" fill="none" stroke="#B4562A" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+    <g id="cvMarks"></g>
+    <g id="cvCur" style="display:none"><path id="cvLine" stroke="#2A2620" stroke-width="2" stroke-dasharray="5 5"/><circle id="cvDot" r="9" fill="#B4562A" stroke="#fff" stroke-width="3"/>
+      <rect id="cvBox" width="210" height="44" rx="10" fill="#2A2620"/><text id="cvTxt" ${font} font-weight="700" font-size="22" fill="#FFFFFF"></text></g>
+    <rect id="cvHit" x="${CV.x0 - 20}" y="0" width="${CV.x1 - CV.x0 + 40}" height="460" fill="transparent" style="cursor:crosshair"/>`;
+}
+STATIONS.curve = function () {
+  const L = lv(), Cv = WX().curve, data = Cv.data;
+  const st = stationShell('curve', `
+    ${guide('mei', 'think', `${g()} This line shows carbon dioxide in the air, measured every year since 1959. Tap or slide along the graph to read any year.`)}
+    <div class="two">
+      <div style="display:grid;gap:6px;min-width:0"><div class="art" style="background:#FBF5E8"><svg viewBox="0 0 900 460" role="img" aria-label="Line graph of carbon dioxide from 1959 to 2025, rising every year from about 316 to about 427 parts per million" id="cvSvg">${curveSvg(data)}</svg></div>
+        <p class="muted" style="font-size:14px">${esc(Cv.source)}</p></div>
+      <div style="display:grid;gap:12px;align-content:start"><div id="tbox"></div><div id="cvDone"></div></div>
+    </div>`);
+  const svg = $('#cvSvg', st);
+  const readYear = yr => {
+    const p = data.find(d => d[0] === yr) || data[data.length - 1], x = cvX(p[0]), y = cvY(p[1]);
+    $('#cvCur', svg).style.display = '';
+    $('#cvLine', svg).setAttribute('d', `M${x},${CV.y0} V${y}`);
+    $('#cvDot', svg).setAttribute('cx', x); $('#cvDot', svg).setAttribute('cy', y);
+    const bx = Math.min(Math.max(x - 105, CV.x0), CV.x1 - 210), by = y - 70 < 34 ? y + 24 : y - 70;
+    $('#cvBox', svg).setAttribute('x', bx); $('#cvBox', svg).setAttribute('y', by);
+    $('#cvTxt', svg).setAttribute('x', bx + 14); $('#cvTxt', svg).setAttribute('y', by + 30);
+    $('#cvTxt', svg).textContent = `${p[0]}: ${Math.round(p[1])}`;
+  };
+  const toYear = e => { const r = svg.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 900;
+    return Math.max(CV.a, Math.min(CV.b, Math.round(CV.a + (x - CV.x0) / (CV.x1 - CV.x0) * (CV.b - CV.a)))); };
+  const hit = $('#cvHit', svg); let drag = false;
+  hit.addEventListener('pointerdown', e => { drag = true; hit.setPointerCapture && hit.setPointerCapture(e.pointerId); readYear(toYear(e)); });
+  hit.addEventListener('pointermove', e => { if (drag) readYear(toYear(e)); });
+  hit.addEventListener('pointerup', () => { drag = false; });
+  hit.addEventListener('click', e => readYear(toYear(e)));
+  const mark = yr => { const p = data.find(d => d[0] === yr); $('#cvMarks', svg).insertAdjacentHTML('beforeend', `<circle cx="${cvX(p[0])}" cy="${cvY(p[1])}" r="11" fill="#FFD86B" stroke="#2A2620" stroke-width="3"/>`); readYear(yr); };
+  readYear(1959);
+  taskPanel(st, Cv.tasks[L - 1], mark, () => { $('#cvDone').innerHTML = `<div class="fb good">${esc(Cv.done[L - 1])}</div>`;
+    setGuide(st, 'mei', 'happy', `${g()} ${esc(Cv.done[L - 1])}`); award('curve', badgeOf('curve')); });
+};
+
+/* 4. Cincinnati Temperatures: decade stripes */
+STATIONS.stripes = function () {
+  const L = lv(), Sx = WX().stripes, D = Sx.decades.map(d => ({ ...d, avg: Math.round((d.hi + d.lo) / 2 * 10) / 10 }));
+  // color = how far the decade is from the average of all seven, in fixed steps, so near-equal decades get the same color
+  const mean = D.reduce((a, d) => a + (d.hi + d.lo) / 2, 0) / D.length;
+  const col = v => { const x = v - mean, a = Math.abs(x), k = a < 0.15 ? 0 : a < 0.6 ? 1 : a < 1.1 ? 2 : 3;
+    return k === 0 ? '#F4F1EA' : (x < 0 ? ['#BBD9EC', '#5E9FD0', '#1F5FA8'] : ['#FBD3BC', '#E8825E', '#B2182B'])[k - 1]; };
+  const w = 900 / D.length;
+  const st = stationShell('stripes', `
+    ${guide('mei', 'think', `${g()} Each stripe is ten years of Cincinnati weather. Blue is cooler than the 70-year average, red is warmer. Tap a stripe to read it.`)}
+    <div class="two">
+      <div style="display:grid;gap:6px;min-width:0"><div class="art"><svg viewBox="0 0 900 420" role="group" aria-label="Cincinnati temperature stripes by decade" id="sxSvg">
+        ${D.map((d, i) => `<g class="stripe" data-i="${i}" tabindex="0" role="button" aria-label="${d.d}: average ${d.avg} degrees"><rect x="${i * w}" y="0" width="${w + .5}" height="420" fill="${col(d.avg)}"/>
+          <rect class="selbox" x="${i * w + 4}" y="4" width="${w - 8}" height="412" fill="none" stroke="#2A2620" stroke-width="6" rx="6"/>
+          ${svgText(i * w + w / 2, 400, d.d, { size: 24 })}${svgText(i * w + w / 2, 50, d.avg.toFixed(1) + '°', { size: 26 })}</g>`).join('')}
+      </svg></div>
+        <div class="key" aria-label="Color key"><span>cooler</span>${[-1.3, -0.9, -0.4, 0, 0.4, 0.9, 1.3].map(x => `<i style="background:${col(mean + x)}"></i>`).join('')}<span>warmer</span><b>middle = 70-year average, ${mean.toFixed(1)}°F</b></div>
+        <p class="muted" style="font-size:14px">${esc(Sx.source)}</p></div>
+      <div style="display:grid;gap:12px;align-content:start">
+        <div class="card" id="sxCard" style="display:grid;gap:6px;min-height:120px"><b>Tap a stripe.</b><span class="muted">Each one shows a decade’s averages.</span></div>
+        <div id="tbox"></div><div id="sxDone"></div>
+      </div>
+    </div>`);
+  const svg = $('#sxSvg', st);
+  const open = i => { const d = D[i]; sfx.tap();
+    svg.querySelectorAll('.stripe').forEach(s => s.classList.toggle('sel', +s.dataset.i === i));
+    $('#sxCard').innerHTML = `<h3>The ${d.d}</h3><p><b>Average:</b> ${d.avg.toFixed(1)}°F</p><p><b>Average daily high:</b> ${d.hi}°F · <b>low:</b> ${d.lo}°F</p><p><b>Freezing nights:</b> ${d.freeze} a year</p>`; };
+  svg.addEventListener('click', e => { const s = e.target.closest('.stripe'); if (s) open(+s.dataset.i); });
+  svg.addEventListener('keydown', e => { const s = e.target.closest('.stripe'); if (s && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); open(+s.dataset.i); } });
+  taskPanel(st, Sx.tasks[L - 1], () => {}, () => { $('#sxDone').innerHTML = `<div class="fb good">${esc(Sx.done[L - 1])}</div>`;
+    setGuide(st, 'mei', 'happy', `${g()} ${esc(Sx.done[L - 1])}`); award('stripes', badgeOf('stripes')); });
+};
+
+/* ================= Zone 3: Soil (Kai, Sample Winch) ================= */
+const SO = () => W.soil;
+
+/* 1. Soil Core: a pit wall; tap each layer */
+const CORE_LOOK = {
+  O: { h: 44, fill: '#5B3A1E' }, A: { h: 110, fill: '#4A3424' }, B: { h: 120, fill: '#B5703A' }, C: { h: 92, fill: '#9C8C74' }, R: { h: 110, fill: '#8A8F96' },
+};
+function coreScene(layers, L) {
+  let y = 64, out = '<rect width="900" height="560" fill="#9FCFE0"/><path d="M0,52 H900 V66 H0Z" fill="#6FAE5A"/>' +
+    '<g stroke="#4F8F3F" stroke-width="4" stroke-linecap="round">' + [40, 120, 210, 330, 470, 560, 690, 780, 860].map(x => `<path d="M${x},56 l-6,-16 M${x + 6},56 l4,-18 M${x + 12},56 l10,-12"/>`).join('') + '</g>' +
+    '<path d="M250,56 V18 M250,30 c-14,-10 -28,-6 -32,4 c12,6 24,6 32,-4z M250,24 c12,-12 26,-10 30,-2 c-10,8 -22,8 -30,2z" fill="#6FAE5A" stroke="#3A6A2A" stroke-width="3"/>';
+  const pos = {};
+  const tex = {
+    O: (y, h) => [60, 160, 260, 380, 500, 610, 720, 830].map((x, i) => `<ellipse cx="${x}" cy="${y + 14 + (i % 2) * 14}" rx="22" ry="7" transform="rotate(${(i * 37) % 50 - 25} ${x} ${y + 20})" fill="${['#C9862A', '#8A5A2A', '#B4562A'][i % 3]}"/>`).join(''),
+    A: (y, h) => '<g fill="none" stroke="#C9A66B" stroke-width="3" stroke-linecap="round">' + [[250, 0], [520, 1], [700, 0]].map(([x, k]) => `<path d="M${x},${y} c${k ? 10 : -8},30 ${k ? -14 : 12},60 ${k ? 4 : -4},${h - 10} M${x},${y + 40} c20,10 30,20 40,40"/>`).join('') + '</g>' +
+      '<g fill="#2E2016">' + Array.from({ length: 26 }, (_, i) => `<circle cx="${(i * 137) % 880 + 10}" cy="${y + 12 + (i * 53) % (h - 20)}" r="${3 + i % 3}"/>`).join('') + '</g>' +
+      `<circle cx="420" cy="${y + h / 2}" r="9" fill="#2A1C12" stroke="#6B4A30" stroke-width="3"/>`,
+    B: (y, h) => '<g fill="#8F4E22" opacity=".7">' + Array.from({ length: 30 }, (_, i) => `<circle cx="${(i * 113) % 880 + 10}" cy="${y + 10 + (i * 41) % (h - 18)}" r="${2 + i % 4}"/>`).join('') + '</g>',
+    C: (y, h) => '<g fill="#B8AA92" stroke="#6E6252" stroke-width="2">' + Array.from({ length: 14 }, (_, i) => `<rect x="${(i * 71) % 860 + 8}" y="${y + 12 + (i * 29) % (h - 40)}" width="${34 + (i * 13) % 30}" height="${18 + (i * 7) % 14}" rx="7" transform="rotate(${(i * 23) % 40 - 20} ${(i * 71) % 860 + 30} ${y + 30})"/>`).join('') + '</g>',
+    R: (y, h) => '<g stroke="#6E737A" stroke-width="3">' + [0.25, 0.5, 0.75].map(f => `<path d="M0,${y + h * f} H900"/>`).join('') + '</g><g stroke="#6E737A" stroke-width="2">' + [120, 340, 560, 780].map((x, i) => `<path d="M${x},${y + h * (i % 2 ? .25 : .5)} v${h * .25}"/>`).join('') + '</g>',
+  };
+  const total = layers.reduce((a, l) => a + CORE_LOOK[l.id].h, 0), k = (560 - 64) / total;
+  layers.forEach(l => { const h = CORE_LOOK[l.id].h * k; out += `<rect x="0" y="${y}" width="900" height="${h + .5}" fill="${CORE_LOOK[l.id].fill}"/>${tex[l.id](y, h)}`; pos[l.id] = [820, y + h / 2]; y += h; });
+  return { svg: out, pos };
+}
+STATIONS.core = function () {
+  const L = lv(), Co = SO().core, layers = Co.layers.filter(l => l.say[L - 1]), seen = new Set();
+  const { svg, pos } = coreScene(layers, L);
+  const st = stationShell('core', `
+    ${guide(GID(), 'think', `${g()} I pulled up a soil core! Tap each layer, top to bottom, to read it.`)}
+    <div class="two">
+      <div class="art" id="coreArt"><svg viewBox="0 0 900 560" role="group" aria-label="Soil layers from the surface down to bedrock">${svg}
+        ${layers.map((l, i) => { const [x, y] = pos[l.id]; return `<g class="node" data-s="${l.id}" tabindex="0" role="button" aria-label="${esc(l.name)}">
+          <rect x="${x - 250}" y="${y - 22}" width="220" height="44" rx="22" fill="#FFFFFF" fill-opacity=".88"/>
+          <text x="${x - 140}" y="${y + 8}" text-anchor="middle" font-family="Atkinson Hyperlegible,sans-serif" font-weight="700" font-size="21" fill="#2A2620">${esc(l.name)}${L === 3 ? ` (${l.letter})` : ''}</text>
+          <circle class="ring" cx="${x}" cy="${y}" r="26" fill="#FFFFFF" stroke="#B4562A" stroke-width="5"/>
+          <text x="${x}" y="${y + 8}" text-anchor="middle" font-family="Young Serif,Georgia,serif" font-size="22" fill="#2A2620">${i + 1}</text>${TICK(x + 22, y - 22)}</g>`; }).join('')}
+      </svg></div>
+      <div style="display:grid;gap:12px;align-content:start">
+        <div class="card" id="coreCard" style="display:grid;gap:8px;min-height:150px"><b>Tap layer 1 at the top.</b><span class="muted">There are ${layers.length} layers.</span></div>
+        <p class="muted" id="coreSeen">Read 0 of ${layers.length}.</p>
+        <div id="tbox"></div><div id="coreDone"></div>
+      </div>
+    </div>`);
+  const art = $('#coreArt', st);
+  const open = id => {
+    const l = layers.find(x => x.id === id), node = $(`.node[data-s="${id}"]`, art);
+    art.querySelectorAll('.node').forEach(n => n.classList.toggle('sel', n === node)); node.classList.add('seen'); sfx.tap();
+    $('#coreCard').innerHTML = `<h3>${esc(l.name)}${L === 3 ? ` · ${l.letter} layer` : ''}</h3><p>${esc(l.say[L - 1])}</p>`;
+    seen.add(id); $('#coreSeen').textContent = `Read ${seen.size} of ${layers.length}.`;
+    if (seen.size === layers.length && !st.dataset.tasks) { st.dataset.tasks = 1;
+      taskPanel(st, Co.tasks[L - 1], () => {}, () => { $('#coreDone').innerHTML = `<div class="fb good">${esc(Co.done[L - 1])}</div>`;
+        setGuide(st, GID(), 'happy', `${g()} ${esc(Co.done[L - 1])}`); award('core', badgeOf('core')); }); }
+  };
+  art.addEventListener('click', e => { const n = e.target.closest('.node'); if (n) open(n.dataset.s); });
+  art.addEventListener('keydown', e => { const n = e.target.closest('.node'); if (n && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); open(n.dataset.s); } });
+};
+
+/* 2. Life in a Spoonful: a zoom ladder, so a worm tunnel and a bacterium are never drawn the same size */
+const SPOON_AT = { grains: [585, 150], air: [468, 232], humus: [430, 430], tunnel: [300, 300], water: [452, 318], root: [560, 150], fungi: [650, 420], tiny: [380, 150], bacteria: [520, 262] };
+function spoonScene(L, z) {
+  const R = (k, m) => ((k * 9301 + 49297) % 233280) / 233280 * m;
+  let inner = '';
+  if (z === 10) {
+    // about 7 mm across: sand grains you can see, fine silt and clay between, crumbs of humus, a worm tunnel, air gaps
+    const fine = Array.from({ length: 150 }, (_, k) => `<circle cx="${(210 + R(k * 7 + 1, 520)).toFixed(0)}" cy="${(20 + R(k * 13 + 5, 520)).toFixed(0)}" r="${(1.5 + R(k * 3, 2.5)).toFixed(1)}" fill="${['#B88E5E', '#A88A6A', '#8F6A4A'][k % 3]}"/>`).join('');
+    const sand = [[585, 150, 50], [455, 120, 34], [668, 262, 46], [545, 300, 40], [450, 330, 24], [600, 420, 52], [500, 470, 30], [700, 380, 22], [390, 200, 26], [350, 470, 34], [640, 60, 26]];
+    const air = [[468, 232, 30, 20], [540, 220, 16, 12], [520, 385, 20, 13], [650, 335, 14, 10], [420, 262, 12, 9]].map(([x, y, a, b]) => `<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="#FBF5E8" stroke="#C9B98A" stroke-width="2"/>`).join('');
+    const g = sand.map(([x, y, r], i) => `<path d="M${x - r},${y} q${r * .1},${-r * 1.05} ${r},${-r} q${r * 1.05},${r * .15} ${r},${r} q${-r * .1},${r * 1.05} ${-r},${r} q${-r * 1.05},${-r * .1} ${-r},${-r}z" fill="${['#D8B77A', '#C9A66B', '#E3CFA0', '#BFA070'][i % 4]}" stroke="#7A5A3A" stroke-width="2.5" transform="rotate(${i * 37} ${x} ${y})"/><path d="M${x - r * .4},${y - r * .35} q${r * .3},${-r * .3} ${r * .6},${-r * .1}" fill="none" stroke="#FFFFFF" stroke-opacity=".55" stroke-width="3" stroke-linecap="round"/>`).join('');
+    const humus = '<g fill="#2E2016">' + [[430, 430, 20], [455, 446, 14], [412, 452, 12], [445, 410, 10], [560, 200, 9], [690, 200, 12], [400, 380, 8], [575, 350, 7]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}"/>`).join('') + '</g>';
+    const tunnel = '<circle cx="300" cy="300" r="98" fill="#6B4A30"/><circle cx="300" cy="300" r="84" fill="#2A1C12"/><circle cx="292" cy="296" r="62" fill="#140D08"/><path d="M222,262 q20,-44 70,-50" fill="none" stroke="#8F6A4A" stroke-width="5" stroke-linecap="round" opacity=".7"/>';
+    inner = `<rect width="900" height="560" fill="#C4A57C"/>${fine}${air}${g}${humus}${tunnel}`;
+  } else if (z === 100) {
+    // about 0.7 mm across: one sand grain fills a corner; silt grains, films of water, a root hair, fungus threads
+    const big = '<circle cx="250" cy="560" r="330" fill="#D8B77A" stroke="#7A5A3A" stroke-width="4"/><circle cx="800" cy="90" r="210" fill="#C9A66B" stroke="#7A5A3A" stroke-width="4"/>';
+    const film = '<circle cx="250" cy="560" r="346" fill="none" stroke="#6FB4DC" stroke-width="26" stroke-opacity=".75"/><circle cx="800" cy="90" r="226" fill="none" stroke="#6FB4DC" stroke-width="26" stroke-opacity=".75"/><path d="M452,318 q40,-34 96,-22 q-20,50 -70,62z" fill="#6FB4DC" fill-opacity=".8"/>';
+    const silt = [[330, 120, 18], [300, 190, 12], [392, 232, 15], [610, 330, 16], [660, 372, 11], [700, 470, 17], [600, 500, 12], [520, 110, 10], [250, 150, 9], [730, 330, 9], [470, 60, 13]].map(([x, y, r], i) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${['#A88A6A', '#B89A78', '#9A7C5E'][i % 3]}" stroke="#6E5238" stroke-width="2"/>`).join('');
+    const hum = '<g fill="#2E2016"><path d="M560,400 q30,-20 50,6 q10,30 -24,36 q-34,-6 -26,-42z"/><circle cx="350" cy="170" r="10"/></g>';
+    const fungi = L > 1 ? '<g fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"><path d="M560,560 C600,480 640,440 650,420 C668,380 700,350 760,300 M650,420 C620,400 590,360 560,300 C540,262 500,250 470,200 M690,372 C720,400 760,420 790,470"/></g>' : '';
+    const root = L > 1 ? '<path d="M520,10 C540,80 566,120 560,150 C552,200 500,260 470,300" fill="none" stroke="#7A5A3A" stroke-width="13" stroke-linecap="round"/><path d="M520,10 C540,80 566,120 560,150 C552,200 500,260 470,300" fill="none" stroke="#F1E6C6" stroke-width="9" stroke-linecap="round"/>' : '';
+    const tiny = L > 2 ? '<g fill="#F2DDA0" stroke="#5B4636" stroke-width="2.5"><ellipse cx="380" cy="150" rx="30" ry="17" transform="rotate(-20 380 150)"/><ellipse cx="430" cy="96" rx="18" ry="10" transform="rotate(30 430 96)"/></g><path d="M250,250 q30,-30 60,0 q30,30 60,0" fill="none" stroke="#5B4636" stroke-width="9" stroke-linecap="round"/><path d="M250,250 q30,-30 60,0 q30,30 60,0" fill="none" stroke="#F2DDA0" stroke-width="5" stroke-linecap="round"/>' : '';
+    inner = `<rect width="900" height="560" fill="#FBF5E8"/>${film}${big}${silt}${hum}${fungi}${root}${tiny}`;
+  } else {
+    // about 0.07 mm across (one hair): a silt grain, flakes of clay, a film of water, one fungus thread, and bacteria at last
+    const grain = '<circle cx="250" cy="360" r="238" fill="none" stroke="#6FB4DC" stroke-width="30" stroke-opacity=".7"/><circle cx="250" cy="360" r="224" fill="#B89A78" stroke="#6E5238" stroke-width="4"/>';
+    const clay = Array.from({ length: 34 }, (_, k) => { const x = 480 + R(k * 11 + 3, 270), y = 30 + R(k * 17 + 7, 250); return `<rect x="${x.toFixed(0)}" y="${y.toFixed(0)}" width="${(14 + R(k, 14)).toFixed(0)}" height="5" rx="1.5" fill="#D9C7A0" stroke="#9C8C74" stroke-width="1" transform="rotate(${(R(k * 5, 160) - 80).toFixed(0)} ${x.toFixed(0)} ${y.toFixed(0)})"/>`; }).join('');
+    const thread = '<path d="M520,580 C560,470 640,430 660,330 C676,250 740,200 790,150" fill="none" stroke="#9C8C74" stroke-width="40" stroke-linecap="round"/><path d="M520,580 C560,470 640,430 660,330 C676,250 740,200 790,150" fill="none" stroke="#FFFFFF" stroke-width="33" stroke-linecap="round"/>';
+    const bact = '<g fill="#B4562A" stroke="#6E2F12" stroke-width="1.5">' + [[490, 230, 30], [512, 252, -20], [540, 238, 70], [500, 276, 10], [536, 270, -50], [470, 262, 60], [556, 300, 20], [600, 392, -30], [628, 420, 40], [590, 430, 80], [440, 180, -10], [700, 300, 50], [716, 330, -40], [420, 470, 15], [452, 492, -60], [300, 150, 35]].map(([x, y, r]) => `<rect x="${x - 10}" y="${y - 4.5}" width="20" height="9" rx="4.5" transform="rotate(${r} ${x} ${y})"/>`).join('') + '</g>';
+    inner = `<rect width="900" height="560" fill="#EAF4F8"/>${clay}${grain}${thread}${bact}`;
+  }
+  return `<defs><clipPath id="lens"><circle cx="470" cy="280" r="262"/></clipPath></defs>
+    <rect width="900" height="560" fill="#F6EBD3"/>
+    <g clip-path="url(#lens)">${inner}</g>
+    <circle cx="470" cy="280" r="262" fill="none" stroke="#5B4636" stroke-width="12"/>
+    <g transform="translate(46 480) rotate(-30)"><ellipse cx="0" cy="0" rx="46" ry="26" fill="#C9D3DC" stroke="#5B4636" stroke-width="4"/><ellipse cx="0" cy="-2" rx="34" ry="16" fill="#6B4A30"/><rect x="44" y="-7" width="90" height="14" rx="7" fill="#C9D3DC" stroke="#5B4636" stroke-width="4"/></g>
+    <path d="M112,462 L236,424" stroke="#5B4636" stroke-width="3" stroke-dasharray="8 6"/>
+    <g><rect x="748" y="14" width="140" height="50" rx="25" fill="#5B4636"/><text x="818" y="48" text-anchor="middle" font-family="Young Serif,Georgia,serif" font-size="26" fill="#FFFFFF">×${z.toLocaleString('en-US')}</text></g>`;
+}
+STATIONS.spoon = function () {
+  const L = lv(), Sp = SO().spoon, Z = Sp.zooms, seen = new Set();
+  const spots = Z.flatMap(zm => Sp.spots.filter(s => s.z === zm.z && s.say[L - 1])), num = id => spots.findIndex(s => s.id === id) + 1;
+  let zi = 0;
+  const st = stationShell('spoon', `
+    ${guide(GID(), 'think', `${g()} Here’s one spoonful of soil. Start with the hand lens, tap each number, then zoom in. Each zoom is 10 times closer!`)}
+    <div class="seg" id="zseg" role="group" aria-label="Zoom">${Z.map((zm, i) => `<button class="segbtn" data-i="${i}" aria-pressed="${i === 0}">${esc(zm.name)}</button>`).join('')}</div>
+    <div class="two">
+      <div style="display:grid;gap:6px;min-width:0"><div class="art" id="spoonArt" style="background:#F6EBD3"><svg viewBox="0 0 900 560" role="group" aria-label="A spoonful of soil seen through a magnifier" id="spoonSvg"></svg></div>
+        <p class="muted" style="font-size:15px" id="spoonView"></p></div>
+      <div style="display:grid;gap:12px;align-content:start">
+        <div class="card" id="spoonCard" style="display:grid;gap:8px;min-height:150px"><b>Tap a numbered spot.</b><span class="muted">There are ${spots.length} to find across the three zooms.</span></div>
+        <p class="muted" id="spoonSeen">Found 0 of ${spots.length}.</p>
+      </div>
+    </div>`);
+  const art = $('#spoonArt', st), svg = $('#spoonSvg', st);
+  const tally = () => { const here = spots.filter(s => s.z === Z[zi].z), left = here.filter(s => !seen.has(s.id)).length;
+    $('#spoonSeen').textContent = `Found ${seen.size} of ${spots.length}.` + (seen.size < spots.length && !left ? ' Nothing more at this zoom. Try another one!' : ''); };
+  const draw = () => {
+    const zm = Z[zi], here = spots.filter(s => s.z === zm.z);
+    svg.innerHTML = spoonScene(L, zm.z) + here.map(s => { const [x, y] = SPOON_AT[s.id]; return `<g class="node ${seen.has(s.id) ? 'seen' : ''}" data-s="${s.id}" tabindex="0" role="button" aria-label="${esc(s.name)}">
+      <circle class="ring" cx="${x}" cy="${y}" r="24" fill="#FFFFFF" stroke="#B4562A" stroke-width="5"/>
+      <text x="${x}" y="${y + 8}" text-anchor="middle" font-family="Young Serif,Georgia,serif" font-size="22" fill="#2A2620">${num(s.id)}</text>${TICK(x + 20, y - 20)}</g>`; }).join('');
+    st.querySelectorAll('#zseg .segbtn').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.i === zi)));
+    $('#spoonView').textContent = `${zm.name}. ${zm.view}`; tally();
+  };
+  const open = id => {
+    const s = spots.find(x => x.id === id), node = $(`.node[data-s="${id}"]`, art);
+    art.querySelectorAll('.node').forEach(n => n.classList.toggle('sel', n === node)); node.classList.add('seen'); sfx.tap();
+    $('#spoonCard').innerHTML = `<h3>${esc(s.name)}</h3><p>${esc(s.say[L - 1])}</p>`;
+    seen.add(id); tally();
+    if (seen.size === spots.length) { setGuide(st, GID(), 'happy', `${g()} ${esc(Sp.done[L - 1])}`); award('spoon', badgeOf('spoon')); }
+  };
+  $('#zseg', st).addEventListener('click', e => { const b = e.target.closest('.segbtn'); if (b && +b.dataset.i !== zi) { zi = +b.dataset.i; sfx.tap(); draw(); } });
+  art.addEventListener('click', e => { const n = e.target.closest('.node'); if (n) open(n.dataset.s); });
+  art.addEventListener('keydown', e => { const n = e.target.closest('.node'); if (n && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); open(n.dataset.s); } });
+  draw();
+};
+
+/* 3. Sand, Silt or Clay? */
+STATIONS.grains = function () {
+  const L = lv(), D = SO().grains, all = D.cards;
+  const deck = shuffle(L === 1 ? all.filter(c => c.lv === 1) : L === 2 ? shuffle(all.filter(c => c.lv <= 2)).slice(0, 10) : all.filter(c => c.lv === 3).concat(shuffle(all.filter(c => c.lv < 3)).slice(0, 4)));
+  binSort('grains', D.bins, deck, D.hint, 'Sand, silt or clay? Tap the grain size that fits.', 'Every clue in the right grain size!');
+};
+
+/* 4. The Soil Clock */
+function clockScene(i) {
+  const sky = '<rect width="900" height="440" fill="#9FCFE0"/>';
+  const rock = (cracked) => `<path d="M60,330 L160,250 L300,230 L460,250 L620,220 L780,260 L860,330Z" fill="#8A8F96" stroke="#5E6369" stroke-width="4" stroke-linejoin="round"/>` +
+    (cracked ? '<g stroke="#4A4E54" stroke-width="4" fill="none" stroke-linecap="round"><path d="M300,232 l14,40 l-10,30 M470,252 l-8,36 l16,26 M640,224 l10,46 M200,250 l20,50"/></g>' : '');
+  const ground = '<rect y="330" width="900" height="110" fill="#8A8F96"/>';
+  const ice = '<g fill="#E3F1F6" stroke="#8FA3B0" stroke-width="2"><path d="M306,260 l10,0 l-4,26z M462,276 l12,0 l-6,22z"/></g><g fill="#3E86B8"><path d="M600,90 l-8,18 M640,70 l-8,18 M700,100 l-8,18" stroke="#3E86B8" stroke-width="4" stroke-linecap="round"/></g>';
+  const moss = '<g fill="#6FAE5A" stroke="#3A6A2A" stroke-width="2">' + [[220, 252], [340, 236], [520, 244], [700, 236], [400, 240]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="26" ry="9"/>`).join('') + '</g><g fill="#C9B98A">' + [[260, 246], [600, 232]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="18" ry="6"/>`).join('') + '</g>';
+  const soilTop = (h, col) => `<path d="M0,${330 - h} Q450,${310 - h} 900,${330 - h} L900,440 L0,440Z" fill="${col}"/>`;
+  const plants = '<g stroke="#3A6A2A" stroke-width="4" stroke-linecap="round" fill="#6FAE5A">' + [150, 300, 450, 600, 750].map(x => `<path d="M${x},300 V250 M${x},270 c-14,-8 -24,-4 -26,4 c10,6 20,4 26,-4z M${x},262 c12,-10 24,-8 26,0 c-10,6 -20,6 -26,0z"/>`).join('') + '</g>' +
+    '<g stroke="#E8D9B0" stroke-width="3" fill="none">' + [150, 300, 450, 600, 750].map(x => `<path d="M${x},300 c-6,20 6,40 -4,64 M${x},310 c10,14 16,30 20,46"/>`).join('') + '</g>';
+  const layers = '<rect y="290" width="900" height="40" fill="#4A3424"/><rect y="330" width="900" height="50" fill="#B5703A"/><rect y="380" width="900" height="60" fill="#8A8F96"/>';
+  const tree = '<g transform="translate(700 150)"><rect x="-8" y="60" width="16" height="80" fill="#5B4636"/><ellipse cx="0" cy="40" rx="60" ry="54" fill="#4F8F3F" stroke="#2F5F27" stroke-width="3"/></g>';
+  const storm = '<ellipse cx="300" cy="60" rx="120" ry="40" fill="#8FA3B0"/><ellipse cx="450" cy="70" rx="100" ry="34" fill="#8FA3B0"/><g stroke="#3E86B8" stroke-width="4" stroke-linecap="round">' + [220, 270, 320, 370, 420, 470, 520].map((x, i) => `<path d="M${x},${110 + (i % 2) * 20} l-8,22"/>`).join('') + '</g>' +
+    '<path d="M0,290 Q450,270 900,290 L900,440 L0,440Z" fill="#6B4A30"/><g fill="none" stroke="#3E86B8" stroke-width="10" stroke-linecap="round"><path d="M260,290 c20,40 -10,70 10,140 M560,286 c-10,40 20,80 0,150"/></g><path d="M780,430 c40,-6 80,-6 110,0" stroke="#A88A6A" stroke-width="14" fill="none" stroke-linecap="round"/>';
+  const covered = '<g stroke="#4F8F3F" stroke-width="5" stroke-linecap="round">' + Array.from({ length: 30 }, (_, i) => { const x = 20 + i * 30; return `<path d="M${x},292 l-6,-22 M${x + 6},292 l4,-24 M${x + 12},292 l10,-18"/>`; }).join('') + '</g>' +
+    '<g transform="translate(820 140)">' + [0, -60, -120].map(dx => `<rect x="${dx - 6}" y="80" width="12" height="70" fill="#5B4636"/><ellipse cx="${dx}" cy="70" rx="26" ry="50" fill="#3A6A2A"/>`).join('') + '</g>';
+  const scenes = [
+    sky + ground + rock(false),
+    sky + ground + rock(true) + ice,
+    sky + ground + rock(true) + moss,
+    sky + ground + rock(true) + soilTop(10, '#8F6A4A') + plants,
+    sky + layers + '<path d="M0,290 H900" stroke="#6FAE5A" stroke-width="8"/>' + tree + plants.replace(/300/g, '290').replace(/,250/g, ',240'),
+    sky + storm,
+    sky + layers + covered,
+  ];
+  return scenes[i];
+}
+STATIONS.clock = function () {
+  const L = lv(), Ck = SO().clock, N = Ck.stages.length; let i = 0, tasked = false;
+  const st = stationShell('clock', `
+    ${guide(GID(), 'think', `${g()} Soil takes a long, long time to make. Tap Next to move the soil clock forward.`)}
+    <div class="two">
+      <div style="display:grid;gap:10px;min-width:0">
+        <div class="art"><svg viewBox="0 0 900 440" role="img" aria-label="How soil forms" id="clkSvg"></svg></div>
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+          <button class="btn alt" id="clkPrev">Back</button>
+          <div class="dots" id="clkDots" aria-hidden="true">${Ck.stages.map((_, k) => `<i data-k="${k}"></i>`).join('')}</div>
+          <button class="btn" id="clkNext">Next</button>
+        </div>
+      </div>
+      <div style="display:grid;gap:12px;align-content:start">
+        <div class="card" id="clkCard" style="display:grid;gap:6px;min-height:150px"></div>
+        <div id="tbox"></div><div id="clkDone"></div>
+      </div>
+    </div>`);
+  const show = () => {
+    const s = Ck.stages[i]; $('#clkSvg', st).innerHTML = clockScene(i);
+    $('#clkCard').innerHTML = `<span class="chip">${i + 1} of ${N} · ${esc(s.when)}</span><h3>${esc(s.name)}</h3><p>${esc(s.say[L - 1])}</p>`;
+    st.querySelectorAll('#clkDots i').forEach(d => d.classList.toggle('on', +d.dataset.k <= i));
+    $('#clkPrev').disabled = i === 0; $('#clkNext').style.display = i === N - 1 ? 'none' : '';
+    if (i === N - 1 && !tasked) { tasked = true;
+      taskPanel(st, Ck.tasks[L - 1], () => {}, () => { $('#clkDone').innerHTML = `<div class="fb good">${esc(Ck.done[L - 1])}</div>`;
+        setGuide(st, GID(), 'happy', `${g()} ${esc(Ck.done[L - 1])}`); award('clock', badgeOf('clock')); }); }
+  };
+  $('#clkNext').onclick = () => { if (i < N - 1) { i++; sfx.tap(); show(); } };
+  $('#clkPrev').onclick = () => { if (i > 0) { i--; sfx.tap(); show(); } };
+  show();
+};
+
+/* 5. Quick Quiz */
+const QUIZ_DONE = { cycles: 'You really know your cycles!', weather: 'You really know your weather and climate!', soil: 'You really dig soil!' };
+STATIONS.quiz = function () {
+  const L = lv(), qs = shuffle(ZM().quiz[L - 1]), QK = ZONE + L; let k = 0, score = 0;
+  const st = stationShell('quiz', `${guide(GID(), 'think', `${g()} Eight questions at Level ${L}. Get 6 right for a star, 7 for the badge. Take your time.`)}<div id="qbox" style="display:grid;gap:12px;max-width:760px"></div>`);
+  const box = $('#qbox');
+  const show = () => {
+    if (k >= qs.length) return end();
+    const q = qs[k], opts = shuffle([q.a, ...q.w]);
+    box.innerHTML = `<div class="progress" aria-hidden="true"><i style="width:${100 * k / qs.length}%"></i></div>
+      <h3>${k + 1}. ${esc(q.q)}</h3><div class="choices">${opts.map(o => `<button class="choice" data-a="${esc(o)}">${esc(o)}</button>`).join('')}</div><div id="qfb"></div>`;
+    let answered = false;
+    box.onclick = e => { const b = e.target.closest('[data-a]'); if (!b || answered) return; answered = true;
+      const ok = b.dataset.a === q.a; if (ok) score++;
+      box.querySelectorAll('.choice').forEach(x => { if (x.dataset.a === q.a) x.classList.add('right'); });
+      if (!ok) { b.classList.add('wrong'); sfx.oops(); } else sfx.good();
+      $('#qfb').innerHTML = `<div class="fb ${ok ? 'good' : 'oops'}">${ok ? 'Yes!' : 'Not quite.'} ${esc(q.why)}</div><button class="btn" id="qnext" style="margin-top:10px">${k + 1 < qs.length ? 'Next' : 'Finish'}</button>`;
+      setGuide(st, GID(), ok ? 'happy' : 'rest', ok ? `${g()} Got it!` : `${g()} Good try. Read why, then keep going.`);
+      $('#qnext').onclick = () => { k++; show(); }; $('#qnext').focus(); };
+  };
+  const end = () => {
+    S.quiz[QK] = Math.max(S.quiz[QK] || 0, score); save();
+    box.innerHTML = `<div class="fb ${score >= 6 ? 'good' : 'oops'}" style="font-size:22px"><b>${score} out of ${qs.length}</b></div>
+      <p>${score >= 7 ? 'Great work. That earns a star and the badge.' : score >= 6 ? (S.badges[badgeOf('quiz')] ? 'Great work. That earns a star.' : 'Great work. That earns a star. Get 7 for the badge.') : 'Get 6 or more for a star. Every try helps you learn.'}</p>
+      <div class="row"><button class="btn" id="qagain">Try again</button></div>`;
+    $('#qagain').onclick = () => STATIONS.quiz();
+    if (score >= 6) { setGuide(st, GID(), 'happy', `${g()} ${esc(QUIZ_DONE[ZONE] || 'You really know this deck!')}`); award('quiz', score >= 7 ? badgeOf('quiz') : null); }
+  };
+  show();
+};
+
+/* 6. Paper Mission */
+STATIONS.mission = function () {
+  const M = ZM().mission, L = lv(), key = ZONE + '.mission.' + L, alt = esc(`Photo of the ${M.title} work`);
+  const st = stationShell('mission', `
+    ${guide(GID(), 'happy', `${g()} Paper mission time! Grab the supplies and a grown-up, and do this one away from the screen.`)}
+    <div class="mission">
+      <h3>${esc(M.title)} · Level ${L}</h3>
+      <div class="meta"><span>${esc(M.time)}</span><span>${esc(M.where)}</span></div>
+      <div><b>Supplies</b>${M.supplies.map((s, i) => `<label><input type="checkbox" data-sup="${i}"> ${esc(s)}</label>`).join('')}</div>
+      <div><b>Steps</b><ol>${pick(M.steps).map(s => `<li>${esc(s)}</li>`).join('')}</ol></div>
+      <p><b>Why it works:</b> ${esc(M.why)}</p>
+    </div>
+    <div class="stamp">
+      <p>Done? Take a photo of your work or your drawing to stamp it here (it stays on this iPad).</p>
+      <div class="row"><label class="btn alt" style="cursor:pointer">Add a photo<input type="file" accept="image/*" id="stampFile" hidden></label>
+      <button class="btn" id="stampDone">${S.mission[key] ? 'Stamped ✓' : 'Mark it done'}</button></div>
+      <div id="stampImg"></div>
+    </div>`);
+  DB.get(key).then(src => { if (src) $('#stampImg').innerHTML = `<img src="${src}" alt="${alt}">`; }).catch(() => {});
+  $('#stampFile').addEventListener('change', e => {
+    const f = e.target.files[0]; if (!f) return;
+    const img = new Image(), url = URL.createObjectURL(f);
+    img.onload = () => { const r = Math.min(1, 700 / Math.max(img.width, img.height)), c = document.createElement('canvas');
+      c.width = Math.round(img.width * r); c.height = Math.round(img.height * r); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      const src = c.toDataURL('image/jpeg', 0.8); URL.revokeObjectURL(url);
+      $('#stampImg').innerHTML = `<img src="${src}" alt="${alt}">`;
+      DB.put(key, src).catch(() => toast('Couldn’t save the photo on this device, but your stamp still counts.')); stamp(); };
+    img.src = url;
+  });
+  $('#stampDone').addEventListener('click', stamp);
+  function stamp() { S.mission[key] = Date.now(); save(); $('#stampDone').textContent = 'Stamped ✓'; award('mission', badgeOf('mission')); }
+};
+
+/* ---------- badges ---------- */
+function showBadges() {
+  const open = W.zones.filter(z => z.open), total = open.reduce((a, z) => a + W[z.id].stations.length * 3, 0);
+  const o = document.createElement('div'); o.className = 'over';
+  o.innerHTML = `<div class="box" role="dialog" aria-modal="true" aria-label="Stars and badges">
+    <div class="row" style="justify-content:space-between"><h2>${starCount()} stars</h2><button class="btn alt" data-close>Close</button></div>
+    <p class="muted">Each station gives one star per level, so there are ${total} stars in the zones built so far.</p>
+    ${open.map(z => `<h3>${esc(z.name)} badges <span class="muted" style="font-size:15px">· ${zoneStars(z.id)} of ${W[z.id].stations.length * 3} stars</span></h3>
+    <div class="badges">${W[z.id].stations.map(s => s.badge).map(b => `<div class="bdg ${S.badges[b] ? '' : 'off'}">${badgeSvg(b)}<span>${esc(b)}</span></div>`).join('')}</div>`).join('')}</div>`;
+  o.addEventListener('click', e => { if (e.target === o || e.target.closest('[data-close]')) o.remove(); });
+  document.body.appendChild(o); $('[data-close]', o).focus();
+}
+
+/* ---------- grown-ups ---------- */
+function showAdults() {
+  const o = document.createElement('div'); o.className = 'over';
+  const qz = W.zones.filter(z => z.open).map(z => `${z.name}: ` + [1, 2, 3].map(l => S.quiz[z.id + l] != null ? `L${l} ${S.quiz[z.id + l]}/8` : `L${l} —`).join(', ')).join(' · ');
+  o.innerHTML = `<div class="box" role="dialog" aria-modal="true" aria-label="Grown-ups">
+    <div class="row" style="justify-content:space-between"><h2>Grown-ups</h2><button class="btn alt" data-close>Close</button></div>
+    <div class="card" style="display:grid;gap:4px"><b>Progress on this device</b><span>${starCount()} stars · ${Object.keys(S.badges).length} badges</span><span>Quiz best: ${qz}</span></div>
+    <div style="display:grid;gap:6px"><b>Levels</b><span>1 Deckhand: what happens. 2 Navigator: how it works. 3 Officer: the whole system, with real numbers. Felix picks the level in the top bar.</span></div>
+    <div style="display:grid;gap:6px"><b>Zones</b><span>Built: Cycles (Cloud Deck), Weather and Climate (Weather Bridge) and Soil (Sample Winch). Coming: Food and Farming, Energy, Water, Waste and Recycling, Conservation. Night episodes will use the Night Orbit colors, as does dark mode.</span></div>
+    ${W.zones.filter(z => z.open && W[z.id].mission.grownups).map(z => { const G = W[z.id].mission.grownups; return `<div style="display:grid;gap:6px"><b>For the ${esc(W[z.id].mission.title)} mission</b><a href="${G.url}" target="_blank" rel="noopener">${esc(G.text)}</a></div>`; }).join('')}
+    <div style="display:grid;gap:6px"><b>Reset progress</b><span class="muted">Press and hold for 3 seconds. This clears stars, badges and mission photos on this device.</span>
+      <button class="holdreset" id="resetBtn"><i></i><span style="position:relative">Hold to reset</span></button></div>
+    <div style="display:grid;gap:6px"><b>Credits</b><ul class="credits">${W.credits.map(c => `<li>${esc(c)}</li>`).join('')}</ul></div>
+  </div>`;
+  document.body.appendChild(o);
+  o.addEventListener('click', e => { if (e.target === o || e.target.closest('[data-close]')) o.remove(); });
+  const r = $('#resetBtn', o), bar = $('i', r); let t = null, start = 0;
+  const stop = () => { clearInterval(t); t = null; bar.style.width = '0'; };
+  r.addEventListener('pointerdown', e => { e.preventDefault(); r.setPointerCapture(e.pointerId); start = Date.now();
+    t = setInterval(() => { const k = (Date.now() - start) / 3000; bar.style.width = Math.min(100, k * 100) + '%';
+      if (k >= 1) { stop(); S = fresh(); save(); DB.clear().catch(() => {}); paintBar(); o.remove(); go('home'); toast('Progress reset on this device.'); } }, 50); });
+  ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(ev => r.addEventListener(ev, stop));
+  $('[data-close]', o).focus();
+}
+
+paintBar(); render();
+})();
+</script>

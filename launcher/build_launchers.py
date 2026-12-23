@@ -23,6 +23,7 @@ APPS = [
  ("body-lab",            "Body Lab",     "A road trip through the human body",                  "felix", "apple-touch-icon.png"),
  ("chess-lab",           "Chess Lab",    "Chess ideas to play with Dad",                        "felix", "apple-touch-icon.png"),
  ("energy-lab",          "Energy Lab",   "Power the town: sun, wind, water, atoms and more",   "felix", "apple-touch-icon.png"),
+ ("earth-lab",           "Earth Lab",    "Water, weather and soil aboard Skyship Earthwatch", "felix", "apple-touch-icon.png"),
  ("behavior-lab",        "Behavior Lab", "Alien scientists study the strangest creatures: humans", "felix", "apple-touch-icon.png"),
  ("money-lab",           "Money Lab",    "Gigs, a smoothie stand and a stock in Las Veritas", "felix", "apple-touch-icon.png"),
  ("relationships-lab",   "Relationships Lab", "Feelings and friendship with the Pod", "felix", "apple-touch-icon.png", "?kid=felix"),

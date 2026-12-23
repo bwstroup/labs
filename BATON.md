@@ -25,6 +25,7 @@ Code copies Version and Date into each app with `python3 tools/sync_versions.py`
 | Body Lab | WGT-120 | `body-lab` | free | v14 | 2026-11-15 |
 | Chess Lab | WGT-126 | `chess-lab` | free | v1 | 2026-11-04 |
 | Energy Lab | WGT-115 | `energy-lab` | free | v1 | 2026-11-23 |
+| Earth Lab | WGT-116 | `earth-lab` | free | v1 | 2026-12-23 |
 | Behavior Lab | WGT-123 | `behavior-lab` | free | v1 | 2026-11-23 |
 | Money Lab | WGT-112 | `money-lab` | free | v2 | 2026-12-13 |
 | Vroom Garage | WGT-103 | `vroom-garage` | free | v5 | 2026-12-20 |
@@ -32,7 +33,7 @@ Code copies Version and Date into each app with `python3 tools/sync_versions.py`
 | Observatory forward page | WGT-102 | `everetts-observatory` | free | v2 | 2026-12-12 |
 | Vehicle Lot forward page | WGT-105 | `vehicle-lot` | free | v2 | 2026-12-12 |
 | Letter Lookout | WGT-101 | `alphabet-zoo` | free | v5 | 2026-12-20 |
-| Launchers | — | `launcher` | free | v8 | 2026-12-20 |
+| Launchers | — | `launcher` | free | v9 | 2026-12-23 |
 | Matter and Motion | WGT-128 | `matter-and-motion` | free | v12 | 2026-12-22 |
 | Shared engine | ENG-01 | `shared/engine` | free | v5 | 2026-12-08 |
 | Sound Atlas | WGT-135 | `sound-atlas` | free | v5 | 2026-12-09 |

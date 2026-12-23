@@ -127,6 +127,12 @@ Felix's energy lab in The Powerhouse, the building that powers the town of Brigh
 
 Open it at https://bwstroup.github.io/labs/energy-lab/
 
+# Earth Lab
+
+Felix's lab for how Earth works, aboard Skyship Earthwatch with Captain Amara, Mei, Kai and Tomás. Three of eight decks open: Cycles, Weather and Climate, and Soil. 18 stations at three levels, 54 stars, a paper mission in every deck and a press-and-hold grown-ups reset.
+
+Open it at https://bwstroup.github.io/labs/earth-lab/
+
 # Launchers
 
 One home-screen icon per boy that opens all his apps. Each app opens in its own window; tap Done to come back. Press and hold the gear for the grown-ups area (show or hide apps on that iPad, links to every app).

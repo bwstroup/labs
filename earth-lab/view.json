@@ -1,0 +1,15 @@
+{
+  "code": "WGT-116",
+  "name": "Earth Lab",
+  "world": "Earth Lab",
+  "learners": [
+    "felix"
+  ],
+  "domains": [
+    "ES"
+  ],
+  "engine": null,
+  "status": "Active",
+  "mergedInto": null,
+  "concepts": []
+}
