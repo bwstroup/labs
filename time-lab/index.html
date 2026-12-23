@@ -215,6 +215,21 @@ ol.steps{margin:0;padding-left:1.4em;display:grid;gap:8px}
 .times{background:#fff;border-radius:14px;padding:10px 12px;margin-top:8px}
 .credits{max-height:46vh;overflow:auto;text-align:left;font-size:13px;display:grid;gap:8px;background:#fff;border-radius:14px;padding:12px}
 .credits p{margin:0}
+
+/* clocks: real photos and how-it-works pictures (Dec 2026) */
+.cpic{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:#fff;border-radius:12px}
+.card .cpic,.card .cbox{margin-bottom:4px;box-shadow:inset 0 0 0 2px var(--sand2)}
+.cbox{display:grid;place-items:center;width:100%;aspect-ratio:4/3;border-radius:12px;background:var(--zoneSoft);color:var(--zone)}
+.cbox svg{width:50%;height:auto}
+.bigph.cfit{object-fit:contain;background:#fff}
+.howbox{background:#fff;border-radius:16px;padding:14px;display:grid;gap:10px;margin-top:14px;text-align:left}
+.howbox h3{margin:0;color:var(--dusk);font-size:22px}
+.howbox p{margin:0}
+.howmedia{position:relative;background:#fff;border-radius:12px;overflow:hidden;box-shadow:inset 0 0 0 2px var(--sand2)}
+.howmedia img,.howmedia video{display:block;width:100%;max-height:440px;object-fit:contain;background:#fff}
+.playbtn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);min-width:150px;min-height:56px;padding:0 18px;border:0;border-radius:999px;background:var(--dusk);color:#fff;font-size:18px;font-weight:700;box-shadow:0 3px 0 #0003}
+.playbtn[hidden]{display:none}
+.feedback .howbox{margin-top:10px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 <div id="app" class="wrap" aria-live="polite"></div>
@@ -283,6 +298,24 @@ const CLOCKS = [
    good:'The best would be off by less than 1 second in billions of years.', bad:'Fills a whole lab table.',
    fact:'These clocks are so precise they can tell when one is lifted just a few centimeters higher, because time runs a tiny bit faster farther from Earth.', acc:10, icon:'laser', sortable:false},
 ];
+
+
+// ---------- clocks: real pictures (data in clock-pics.json; the drawn icons stay as the fallback) ----------
+let CLOCK_PICS={}, CLOCK_CREDITS=[];
+fetch('clock-pics.json').then(r=>r.json()).then(j=>{ CLOCK_PICS=j.clocks||{}; CLOCK_CREDITS=j.credits||[]; }).catch(()=>{});
+function cFail(img,icon){ img.onerror=null; const s=document.createElement('span'); s.className='cbox'; s.innerHTML=ICON[icon]||''; img.replaceWith(s); }
+function cPh(c,cls='cpic'){ const p=CLOCK_PICS[c.id]&&CLOCK_PICS[c.id].ph;
+  return p?`<img class="${cls}" src="photos/clocks/${p.f}" alt="${esc(p.alt)}" loading="lazy" decoding="async" onerror="cFail(this,'${c.icon}')">`:`<span class="cbox">${ICON[c.icon]}</span>`; }
+function howBlock(c){ const h=CLOCK_PICS[c.id]&&CLOCK_PICS[c.id].how; if(!h) return '';
+  const media=h.video
+    ? `<video src="photos/clocks/${h.f}.mp4" poster="photos/clocks/${h.f}.jpg" playsinline muted preload="none" aria-label="${esc(h.alt)}"></video><button class="playbtn" type="button">Play it</button>`
+    : `<img src="photos/clocks/${h.f}" alt="${esc(h.alt)}" loading="lazy" decoding="async">`;
+  return `<div class="howbox"><h3>How it works</h3><div class="howmedia">${media}</div><p>${esc(h.cap)}</p></div>`; }
+// an animation plays only when tapped, three times through, then stops (no looping while he reads)
+document.addEventListener('click',e=>{ const b=e.target.closest('.playbtn'); if(!b) return;
+  const v=b.parentElement.querySelector('video'); if(!v) return; let left=3; b.hidden=true;
+  v.onended=()=>{ if(--left>0){ v.currentTime=0; v.play().catch(()=>{}); } else b.hidden=false; };
+  v.currentTime=0; v.play().catch(()=>{ b.hidden=false; }); });
 
 // Pairs for "Better Timekeeper": only clocks whose accuracy scores differ by 2+ are paired.
 const LIFE = [
@@ -1015,7 +1048,7 @@ function grownups(){
   const o=document.createElement('div'); o.className='overlay';
   o.innerHTML=`<div class="box" role="dialog" aria-label="Grown-ups"><h2>Grown-ups</h2><p>Time Lab has earned <b>${ST.stars}</b> stars and <b>${ST.badges.length}</b> badges on this iPad. Progress and photo stamps stay on this device only.</p>
    <button class="link" id="gCred">Photo credits</button>
-   <div class="credits" id="gCredList" hidden>${Object.entries(PHOTO).map(([k,p])=>`<p><b>${esc(PHOTO_WHERE[k])}</b> (The Oasis): “${esc(p.file)}” by ${esc(p.by)}, ${esc(p.lic)}, via ${esc(p.via||'Wikimedia Commons')}. ${esc(p.changed||'Cropped and resized.')}</p>`).join('')}${VS_CREDITS.map(c=>`<p><b>${esc(c[0])}</b> (Who Lives Longer?): “${esc(c[1])}” by ${esc(c[2])}, ${esc(c[3])}, via Wikimedia Commons. Cropped and resized.</p>`).join('')}<p>Our changed versions of the CC BY-SA pictures are shared under the same license.</p></div>
+   <div class="credits" id="gCredList" hidden>${Object.entries(PHOTO).map(([k,p])=>`<p><b>${esc(PHOTO_WHERE[k])}</b> (The Oasis): “${esc(p.file)}” by ${esc(p.by)}, ${esc(p.lic)}, via ${esc(p.via||'Wikimedia Commons')}. ${esc(p.changed||'Cropped and resized.')}</p>`).join('')}${VS_CREDITS.map(c=>`<p><b>${esc(c[0])}</b> (Who Lives Longer?): “${esc(c[1])}” by ${esc(c[2])}, ${esc(c[3])}, via Wikimedia Commons. Cropped and resized.</p>`).join('')}${CLOCK_CREDITS.map(c=>`<p><b>${esc(c.where)}</b> (Clock Gallery and Better Timekeeper): “${esc(c.file)}” by ${esc(c.by)}, ${esc(c.lic)}, via Wikimedia Commons. ${esc(c.changed)}</p>`).join('')}<p>Our changed versions of the CC BY-SA pictures are shared under the same license.</p></div>
    <div class="row" id="gstep1"><button class="big" id="gReset" style="background:var(--rust)">Erase all progress</button><button class="big alt" id="gClose">Close</button></div>
    <div class="row" id="gstep2" hidden><p style="width:100%">This erases stars, badges, checklists and photo stamps. It can’t be undone.</p><button class="big" id="gYes" style="background:var(--rust)">Yes, erase everything</button><button class="big alt" id="gNo">Keep everything</button></div></div>`;
   document.body.appendChild(o);
@@ -1159,15 +1192,18 @@ const yearStr=y=>y<0?`${fmtN(-y)} BCE`:`${y}`;
 GAMES.gallery=(P)=>{
   function list(){
     P.innerHTML=`${guideBlock('tula','Tap any clock to see how it works. Some tell time with shadows, some with water, sand or fire, and the newest ones count atoms.')}
-      <p class="sub">${ST.seen.length} of ${CLOCKS.length} opened</p><div class="cards">${CLOCKS.map(c=>`<button class="card ${ST.seen.includes(c.id)?'seen':''}" data-id="${c.id}">${ICON[c.icon]}<b>${esc(c.name)}</b><small>${esc(c.when)}</small></button>`).join('')}</div>`;
+      <p class="sub">${ST.seen.length} of ${CLOCKS.length} opened</p><div class="cards">${CLOCKS.map(c=>`<button class="card ${ST.seen.includes(c.id)?'seen':''}" data-id="${c.id}">${cPh(c)}<b>${esc(c.name)}</b><small>${esc(c.when)}</small></button>`).join('')}</div>`;
     P.querySelectorAll('.card').forEach(b=>b.onclick=()=>open(b.dataset.id));
   }
   function open(id){
     const c=CLOCKS.find(x=>x.id===id), i=CLOCKS.indexOf(c);
     let newBadge=false;
     if(!ST.seen.includes(id)){ ST.seen.push(id); save(); if(ST.seen.length===CLOCKS.length){ newBadge=award('collector'); ST.stars++; save(); refreshStars(); } }
-    P.innerHTML=`<div class="detail"><div class="art">${ICON[c.icon]}</div><div style="display:grid;gap:10px;min-width:0"><h2 style="color:var(--dusk);font-size:30px">${esc(c.name)}</h2><p class="sub">${esc(c.when)} · ${esc(c.where)}</p><p>${esc(c.how)}</p></div></div>
+    const cp=CLOCK_PICS[c.id]&&CLOCK_PICS[c.id].ph;
+    const pic=cp?`<div class="photoWrap">${cPh(c,'bigph cfit')}<span class="realchip">${esc(cp.tag||'Real photo')}</span><p class="phcap">${esc(cp.cap)}</p></div>`:`<div class="art">${ICON[c.icon]}</div>`;
+    P.innerHTML=`<div class="detail ${cp?'withphoto':''}">${pic}<div style="display:grid;gap:10px;min-width:0"><h2 style="color:var(--dusk);font-size:30px">${esc(c.name)}</h2><p class="sub">${esc(c.when)} · ${esc(c.where)}</p><p>${esc(c.how)}</p></div></div>
       <div class="facts"><div><b>Good at</b>${esc(c.good)}</div><div><b>Trouble</b>${esc(c.bad)}</div><div><b>Tula’s fact</b>${esc(c.fact)}</div></div>
+      ${howBlock(c)}
       ${newBadge?'<div class="feedback ok"><b>You opened every clock! New badge: Clock Collector, plus a star.</b></div>':''}
       <div class="row"><button class="big alt" id="prev">Previous</button><button class="big" id="all">All clocks</button><button class="big alt" id="next">Next</button></div>`;
     $('#prev',P).onclick=()=>open(CLOCKS[(i+CLOCKS.length-1)%CLOCKS.length].id);
@@ -1227,10 +1263,10 @@ GAMES.better=(host,lv)=>{
   runQuiz(host,()=>{ const rounds=[]; let tries=0;
     while(rounds.length<6 && tries++<500){ const [a,b]=shuffle(CLOCKS).slice(0,2); if(Math.abs(a.acc-b.acc)<gapMin) continue; if(rounds.some(r=>r.key===[a.id,b.id].sort().join())) continue;
       const best=a.acc>b.acc?a:b, worse=best===a?b:a;
-      rounds.push({key:[a.id,b.id].sort().join(), q:'Which keeps better time?', html:'',
-        answers:[a,b].map(c=>({label:`<span style="display:flex;gap:10px;align-items:center;justify-content:center"><span style="width:44px;height:44px;color:var(--zone)">${ICON[c.icon]}</span>${esc(c.name)}</span>`, right:c===best,
+      rounds.push({key:[a.id,b.id].sort().join(), q:'Which keeps better time?', html:'', cls:'vs', joiner:'<span class="vsx" aria-hidden="true">VS</span>',
+        answers:[a,b].map(c=>({label:`${cPh(c)}<span>${esc(c.name)}</span>`, right:c===best,
           why: c===best? '' : `Not this time. ${esc(worse.name)}: ${esc(worse.bad)}`})),
-        why:`Right. ${esc(best.name)}: ${esc(best.good)}`}); }
+        why:`Right. ${esc(best.name)}: ${esc(best.good)}${howBlock(best)}`}); }
     return rounds; },{done:(f,n,again)=>{ addStar('better',lv); winOverlay(`${f} of ${n} right on the first try.`,again); }});
 };
 
@@ -2417,7 +2453,7 @@ render();
 
 <!-- app-version: start -->
 <!-- Kept in step with BATON.md. To change it, change BATON.md and run tools/sync_versions.py. -->
-<script>window.APP_VERSION={"app": "Time Lab", "code": "WGT-111", "version": "v2", "date": "2026-12-22"};</script>
+<script>window.APP_VERSION={"app": "Time Lab", "code": "WGT-111", "version": "v3", "date": "2026-12-23"};</script>
 <!-- app-version: end -->
 </body>
 </html>
