@@ -19,7 +19,7 @@ Code copies Version and Date into each app with `python3 tools/sync_versions.py`
 | Culture Lab | WGT-122 | `culture-lab` | free | v1 | 2026-11-04 |
 | History Lab | WGT-121 | `history-lab` | free | v3 | 2026-12-23 |
 | Data Lab | WGT-110 | `data-lab` | free | v2 | 2026-12-17 |
-| Time Lab | WGT-111 | `time-lab` | free | v2 | 2026-12-22 |
+| Time Lab | WGT-111 | `time-lab` | free | v3 | 2026-12-23 |
 | Wild Lab | WGT-119 | `wild-lab` | free | v11 | 2026-11-18 |
 | Science Lab | WGT-114 | `science-exploration` | free | v1 | 2026-11-18 |
 | Body Lab | WGT-120 | `body-lab` | free | v14 | 2026-11-15 |
