@@ -24,7 +24,7 @@ The Systems Binder (SOP-012) holds the full register, including apps that are no
 | WGT-118 | Build Lab | `build-lab` | Felix | EN, MA | v1 · 2026-11-08 | Active |
 | WGT-119 | Wild Lab | `wild-lab` | Felix | LS | v11 · 2026-11-18 | Active |
 | WGT-120 | Body Lab | `body-lab` | Felix | LS | v14 · 2026-11-15 | Active |
-| WGT-121 | History Lab | `history-lab` | Felix | HC | v5 · 2026-12-23 | Active |
+| WGT-121 | History Lab | `history-lab` | Felix | HC | v6 · 2026-12-23 | Active |
 | WGT-122 | Culture Lab | `culture-lab` | Felix | HC, WL | v1 · 2026-11-04 | Active |
 | WGT-123 | Behavior Lab | `behavior-lab` | Felix | PE | v1 · 2026-11-23 | Active |
 | WGT-124 | Word Lab | `word-lab` | Felix | LA, WL | v2 · 2026-12-02 | Active |

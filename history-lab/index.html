@@ -367,6 +367,11 @@
   .reclink::before { content: counter(rec); font: 800 22px var(--f-display); color: var(--brass); min-width: 22px; } .reclink b { flex: 1; color: var(--lamp); } .reclink span { color: var(--mist-2); font-size: 15px; }
   .older { gap: 12px; } .ochoice { flex: 1 1 200px; min-height: 120px; display: flex; flex-direction: column; align-items: center; gap: 6px; border: 2px solid var(--case-edge); border-radius: 12px; background: #141A3D; color: var(--mist); padding: 10px; font-size: 17px; }
   .ochoice span { color: var(--mist-2); font-size: 15px; }
+  .words { display: flex; flex-wrap: wrap; gap: 8px 24px; } .words p { margin: 2px 0; font-size: 18px; }
+  .bigq { border: 1px solid var(--case-edge); border-radius: 10px; padding: 8px 12px; } .bigq summary { min-height: 44px; display: flex; align-items: center; font-weight: 700; cursor: pointer; } .bigq p { margin: 6px 0; }
+  .gtpin { cursor: pointer; } .gtpin:focus { outline: none; } .gtpin:focus circle:last-child { stroke: #fff; }
+  .gtkey { display: inline-flex; align-items: center; gap: 6px; margin-right: 12px; } .gtkey i { width: 12px; height: 12px; border-radius: 50%; background: var(--c); display: inline-block; }
+  .gtlist { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 6px; margin-top: 8px; }
   .wcase .wl { display: flex; flex-direction: column; font-size: 14px; color: var(--mist-2); } .wcase .wl b { color: var(--lamp); font-size: 16px; font-family: var(--f-display); }
 </style>
 </head>
@@ -658,19 +663,20 @@ const DATA = {"content":{"version":2,"built":"2026-11-01","setting":"The Museum 
   document.getElementById('homeBtn').onclick = () => go('home');
 
   // ---------- routing ----------
-  const VIEWS = ['home', 'notebook', 'grownups', 'cases', 'wing', ...ROOMKEYS];
+  const VIEWS = ['home', 'notebook', 'grownups', 'cases', 'wing', 'globe', ...ROOMKEYS];
   let tab = 'explore', quiz = null;
   function go(v) { if (location.hash === '#' + v || (v === 'home' && !location.hash)) { render(); window.scrollTo(0, 0); } else location.hash = v; }
   window.addEventListener('hashchange', () => { quiz = null; tab = 'explore'; layer.innerHTML = ''; render(); window.scrollTo(0, 0); });
   function view() { const h = location.hash.slice(1); return VIEWS.includes(h) ? h : 'home'; }
   function render() {
     const v = view();
-    document.getElementById('title').textContent = v === 'home' ? 'History Lab' : v === 'notebook' ? 'Curator’s Notebook' : v === 'grownups' ? 'Grown-ups' : v === 'cases' ? 'Night Cases' : v === 'wing' ? 'My Wing' : ROOMS[v].name;
+    document.getElementById('title').textContent = v === 'home' ? 'History Lab' : v === 'notebook' ? 'Curator’s Notebook' : v === 'grownups' ? 'Grown-ups' : v === 'cases' ? 'Night Cases' : v === 'wing' ? 'My Wing' : v === 'globe' ? 'Globetrotter Map' : ROOMS[v].name;
     if (v === 'home') return home();
     if (v === 'notebook') return notebook();
     if (v === 'grownups') return grownups();
     if (v === 'cases') return casesView();
     if (v === 'wing') return wingView();
+    if (v === 'globe') return globeView();
     return room(v);
   }
 
@@ -1026,12 +1032,13 @@ const DATA = {"content":{"version":2,"built":"2026-11-01","setting":"The Museum 
       <h2 style="font-size:28px">${n ? 'Tonight’s case: a mystery object!' : 'Every Night Case is solved!'}</h2>
       <p>${n ? esc(n.tease) : 'A new daily case is waiting every day, and you can ask for more any time.'}</p>
       <div class="row">${n ? '' : `<button class="btn" id="ncDaily">Today’s case #${todayNum()}${gdone(todayNum()) ? ' · solved' : ''}</button>`}<button class="btn${n ? '' : ' alt'}" id="ncGo">${n ? (cprog(n.id).step ? 'Keep solving' : 'Open the case file') : 'See all cases'}</button>
-        <button class="btn alt" id="ncWing">My Wing · ${gotObjs().length} object${gotObjs().length === 1 ? '' : 's'}</button></div></div></div></section>`;
+        <button class="btn alt" id="ncWing">My Wing · ${gotObjs().length} object${gotObjs().length === 1 ? '' : 's'}</button><button class="btn alt" id="ncGlobe">Globetrotter map</button></div></div></div></section>`;
   }
   function bindBanner() {
     const g = document.getElementById('ncGo'); if (g) g.onclick = () => { const n = nextCase(); cur = n ? n.id : null; cst = null; gcur = null; sfx.tap(); go('cases'); };
     const dl = document.getElementById('ncDaily'); if (dl) dl.onclick = () => openGen(todayNum());
     const w = document.getElementById('ncWing'); if (w) w.onclick = () => { sfx.tap(); go('wing'); };
+    const gl = document.getElementById('ncGlobe'); if (gl) gl.onclick = () => { sfx.tap(); go('globe'); };
   }
 
   // ---------- the case board ----------
@@ -1653,7 +1660,8 @@ const DATA = {"content":{"version":2,"built":"2026-11-01","setting":"The Museum 
       ${got.length ? recordBoard(got) + olderGame(got) + `<section class="plaque"><div class="ph"><h3>My Time Road</h3><span class="cat">Chart</span></div><div class="scroll" style="margin-top:8px">${road}</div></section>
       <section class="plaque"><div class="ph"><h3>Where my objects came from</h3><span class="cat">Map</span></div><div class="scroll" style="margin-top:8px">${map}</div>
         <p class="muted" style="margin-top:6px">Farthest: ${(() => { const f = got.slice().sort(REC.far[1])[0]; return `${esc(f.name)}, ${homeMiles(f).toLocaleString()} miles`; })()}. Oldest: ${(() => { const o = got.slice().sort(REC.old[1])[0]; return `${esc(o.name)}, ${yearsAgo(o.year).toLocaleString()} years old`; })()}.</p></section>` : ''}
-      <div class="row"><button class="btn" id="wCases">${nextCase() ? 'Solve the next case' : 'All case files'}</button><button class="btn alt" id="wHome" style="color:var(--mist)">Back to the museum</button></div>`;
+      <div class="row"><button class="btn" id="wCases">${nextCase() ? 'Solve the next case' : 'All case files'}</button><button class="btn alt" id="wGlobe">Globetrotter map</button><button class="btn alt" id="wHome" style="color:var(--mist)">Back to the museum</button></div>`;
+    document.getElementById('wGlobe').onclick = () => go('globe');
     app.querySelectorAll('[data-ws]').forEach(b => b.onclick = () => { wingSort = b.dataset.ws; sfx.tap(); keepY(wingView); });
     app.querySelectorAll('[data-rec]').forEach(b => b.onclick = () => { recTab = b.dataset.rec; sfx.tap(); keepY(wingView); });
     app.querySelectorAll('[data-wo]').forEach(b => b.onclick = () => { wingPick = b.dataset.wo; sfx.tap(); wingView(); const fc = document.getElementById('wFact'); if (fc && fc.scrollIntoView) fc.scrollIntoView({ block: 'start', behavior: 'smooth' }); });
@@ -1674,6 +1682,95 @@ const DATA = {"content":{"version":2,"built":"2026-11-01","setting":"The Museum 
     document.getElementById('wHome').onclick = () => go('home');
   }
   // ====================== end NIGHT CASES ======================
+
+  // Globetrotter stops (Stage 5). Countries, words, dishes and Big Question cards come from Culture Lab (built Nov 2026, sources kept);
+  // pen pal names were taken out of every line. Food origins come from Culture Lab too, with the pen pal sentences rewritten.
+  const GT_COUNTRIES = [{"id":"c-china","kind":"country","name":"China","city":"Chengdu","lat":30.66,"lon":104.07,"tz":"Asia/Shanghai","color":"#C33B32","langs":[{"lang":"Mandarin","words":{"hello":["你好 nǐ hǎo","nee-HOW"],"thanks":["谢谢 xièxie","SHYEH-shyeh"],"bye":["再见 zàijiàn","dzai-JYEN"]}}],"dish":{"name":"Mapo tofu","source":"https://en.wikipedia.org/wiki/Mapo_tofu"},"trad":[{"name":"Chinese folk traditions, with Confucian and Taoist ideas","place":"Temples for local gods, and ancestral halls where families honor their ancestors.","festival":"Lunar New Year, when families travel home and honor relatives who have died.","kindness":"Confucius taught ren, which means kindness to others, and respect for parents, called filial piety.","sources":["https://www.pewresearch.org/religion/2023/08/30/confucianism-taoism-and-chinese-folk-religions/","https://www.britannica.com/topic/Chinese-religion","https://kids.britannica.com/kids/article/Daoism/353835","https://english.shanghai.gov.cn/en-KeyDatesAndCustoms/20260121/d5fabdb61d484e0cad772a56fe343c38.html"]}]},{"id":"c-india","kind":"country","name":"India","city":"Bengaluru","lat":12.97,"lon":77.59,"tz":"Asia/Kolkata","color":"#D9822B","langs":[{"lang":"Hindi","words":{"hello":["नमस्ते","nuh-muh-STAY"],"thanks":["धन्यवाद","DHUN-yuh-vahd"],"bye":["फिर मिलेंगे","pheer mi-LEN-gay"]}}],"dish":{"name":"Masala dosa","source":"https://en.wikipedia.org/wiki/Masala_dosa"},"trad":[{"name":"Hinduism","place":"A temple, called a mandir. Many families also keep a small shrine at home.","festival":"Diwali, the five-day festival of lights, with oil lamps, gifts and sweets.","kindness":"Ahimsa means non-violence: trying not to harm any living thing.","sources":["https://kids.britannica.com/kids/article/Hinduism/353249","https://www.pewresearch.org/religion/2025/06/09/how-the-global-religious-landscape-changed-from-2010-to-2020/","https://www.hinduamerican.org/blog/5-things-to-know-about-visiting-Hindu-temple"]},{"name":"Sikhism","place":"A gurdwara, which means \"doorway to the Guru\". Everyone is welcome.","festival":"Vaisakhi, which marks the founding of the Khalsa, the community of committed Sikhs.","kindness":"Sikhs are taught to work hard, share with others, and treat every person as equal.","sources":["https://www.britannica.com/topic/Sikhism","https://kids.britannica.com/kids/article/Sikhism/353772","https://pluralism.org/langar-the-communal-meal","https://www.pewresearch.org/religion/2025/06/09/how-the-global-religious-landscape-changed-from-2010-to-2020/"]}]},{"id":"c-thailand","kind":"country","name":"Thailand","city":"Chiang Mai","lat":18.79,"lon":98.98,"tz":"Asia/Bangkok","color":"#7B4BB0","langs":[{"lang":"Thai","words":{"hello":["สวัสดี","sah-waht-DEE"],"thanks":["ขอบคุณ","kawp-KOON"],"bye":["ลาก่อน","lah-GAWN"]}}],"dish":{"name":"Khao soi","source":"https://www.templeofthai.com/recipes/khao-soi.php"},"trad":[{"name":"Buddhism","place":"A temple. In Thailand, a temple and the monks' home around it is called a wat.","festival":"Visakha Bucha remembers the Buddha's birth, enlightenment and passing. In the evening, people walk around the temple three times with candles.","kindness":"The Buddha taught loving-kindness: wishing that all beings may be happy.","sources":["https://kids.britannica.com/kids/article/Buddhism/352887","https://kids.britannica.com/students/article/Buddhism/273390","https://www.pewresearch.org/short-reads/2025/06/10/islam-was-the-worlds-fastest-growing-religion-from-2010-to-2020/","https://thailandfoundation.or.th/?p=528662"]}]},{"id":"c-israel","kind":"country","name":"Israel","city":"Haifa","lat":32.79,"lon":34.99,"tz":"Asia/Jerusalem","color":"#2F6FB5","langs":[{"lang":"Hebrew","words":{"hello":["שָׁלוֹם","shah-LOHM"],"thanks":["תּוֹדָה","toh-DAH"],"bye":["לְהִתְרָאוֹת","leh-heet-rah-OHT"]}}],"dish":{"name":"Shakshuka","source":"https://embassies.gov.il/chicago/CulturalNews/Our Weekly Recipe/Pages/What-is-Shakshuka-.aspx"},"trad":[{"name":"Judaism","place":"A synagogue, where people pray, read from the Torah and meet as a community.","festival":"Passover, which remembers the Israelites' freedom from slavery in ancient Egypt.","kindness":"The teacher Hillel said: what is hateful to you, do not do to your neighbor.","sources":["https://kids.britannica.com/kids/article/Judaism/353327","https://www.pewresearch.org/religion/2025/06/09/how-the-global-religious-landscape-changed-from-2010-to-2020/"]}]},{"id":"c-morocco","kind":"country","name":"Morocco","city":"near Marrakech","lat":31.63,"lon":-8,"tz":"Africa/Casablanca","color":"#1E8C7E","langs":[{"lang":"Tamazight","words":{"hello":["ⴰⵣⵓⵍ azul","ah-ZOOL"],"thanks":["tanmmirt","tahn-MEERT"]}},{"lang":"Moroccan Arabic","words":{"hello":["سلام","sah-LAHM"],"thanks":["شكرا","SHOOK-rahn"],"bye":["بسلامة","bs-LAH-mah"]}}],"dish":{"name":"Chicken tagine with olives","source":"https://thehappyfoodie.co.uk/recipes/tagine-of-chicken-with-preserved-lemons-and-olives-tagine-djaj-bi-zaytoun-wal-hamid"},"trad":[{"name":"Islam","place":"A mosque. Many mosques have a tall tower called a minaret.","festival":"Eid al-Fitr ends the month of Ramadan, with special meals, gifts and new clothes.","kindness":"A saying of Muhammad: none of you truly believes until you love for your brother what you love for yourself.","sources":["https://kids.britannica.com/kids/article/Islam/353307","https://www.pewresearch.org/short-reads/2025/06/10/islam-was-the-worlds-fastest-growing-religion-from-2010-to-2020/","https://www.britannica.com/topic/iftar","https://sunnah.com/nawawi40:13"]}]},{"id":"c-ghana","kind":"country","name":"Ghana","city":"Kumasi","lat":6.69,"lon":-1.62,"tz":"Africa/Accra","color":"#A27A0C","langs":[{"lang":"Twi","words":{"hello":["Maakye","MAH-chee"],"thanks":["Medaase","meh-DAH-see"],"bye":["Nante yie","NAHN-teh YEE-eh"]}}],"dish":{"name":"Jollof rice","source":"https://ricetoday.irri.org/ghanaian-jollof-rice/"},"trad":[{"name":"Akan traditional beliefs","place":"Shrines for spirits called abosom, and the stool house, where chiefs honor the ancestors.","festival":"Akwasidae, held every six weeks on a Sunday, honors the ancestors with drumming and dancing.","kindness":"Many Akan see ancestors as guardians of good behavior, so living kindly honors the whole family.","sources":["https://www.britannica.com/topic/Nyame","https://www.britannica.com/topic/African-religions","https://www.britannica.com/topic/Adae","https://en.wikipedia.org/wiki/Akan_religion","https://en.wikipedia.org/wiki/Adae_Festival","https://ghanaremembers.com/stories/culture/akwasidae-festival-honouring-ancestors-and-tradition-in-the-ashanti-kingdom.html"]}]},{"id":"c-france","kind":"country","name":"France","city":"Lyon","lat":45.76,"lon":4.84,"tz":"Europe/Paris","color":"#3D4C9E","langs":[{"lang":"French","words":{"hello":["bonjour","bohn-ZHOOR"],"thanks":["merci","mair-SEE"],"bye":["au revoir","oh ruh-VWAHR"]}}],"dish":{"name":"Gratin dauphinois","source":"https://en.wikipedia.org/wiki/Gratin_dauphinois"},"trad":[{"name":"Non-religious life: humanists and people with no religion","place":"No special building is needed. In France, laïcité means schools and government stay neutral about religion.","festival":"No set festival. Some humanists mark World Humanist Day on June 21, and many families celebrate birthdays and the new year.","kindness":"Treat others as you would want to be treated in their place, and ask how they want to be treated.","sources":["https://understandinghumanism.org.uk/what-is-humanism/","https://humanists.uk/humanism-explained/humanist-values/being-good/","https://www.pewresearch.org/religion/2025/06/09/how-the-global-religious-landscape-changed-from-2010-to-2020/","https://www.pewresearch.org/religion/2025/09/04/what-do-religious-nones-believe/","https://understandinghumanism.org.uk/articles/world-humanist-day/","https://www.gouvernement.fr/en/secularism-and-religious-freedom"]}]},{"id":"c-mexico","kind":"country","name":"Mexico","city":"Oaxaca","lat":17.07,"lon":-96.72,"tz":"America/Mexico_City","color":"#2E8B3E","langs":[{"lang":"Spanish","words":{"hello":["hola","OH-lah"],"thanks":["gracias","GRAH-syahs"],"bye":["adiós","ah-DYOHS"]}}],"dish":{"name":"Mole negro","source":"https://en.wikipedia.org/wiki/Oaxacan_cuisine"},"trad":[{"name":"Christianity","place":"A church, where people sing, pray and hear readings from the Bible.","festival":"Christmas and Easter. In Mexico, December 12 honors Our Lady of Guadalupe, with hundreds of thousands of pilgrims.","kindness":"Jesus taught: love your neighbor as yourself.","sources":["https://kids.britannica.com/kids/article/Christianity/352957","https://www.pewresearch.org/short-reads/2025/06/10/islam-was-the-worlds-fastest-growing-religion-from-2010-to-2020/","https://www.britannica.com/topic/Our-Lady-of-Guadalupe-patron-saint-of-Mexico","https://understandinghumanism.org.uk/wp-content/uploads/2021/10/Golden-Rule-around-the-world.pdf"]}]},{"id":"c-usa","kind":"country","name":"United States","city":"Columbus, Ohio","lat":39.96,"lon":-83,"tz":"America/New_York","color":"#B23A5C","langs":[{"lang":"English","words":{"hello":["hello","heh-LOH"],"thanks":["thank you","THANK yoo"],"bye":["goodbye","good-BYE"]}}],"dish":{"name":"Apple pie","source":"https://en.wikipedia.org/wiki/Apple_pie"},"trad":[]}];
+  const GT_FOODS = [{"id":"f-chili-pepper","kind":"food","name":"Chili pepper","origin":"Central-east Mexico, from Puebla and Oaxaca toward Veracruz","lat":18.5,"lon":-97.4,"story":"Portuguese ships carried chilies to India around 1542. Now they spice dishes like sambar.","source":"https://www.ucdavis.edu/index%2Ephp/news/birthplace-domesticated-chili-pepper-identified-mexico"},{"id":"f-corn","kind":"food","name":"Corn (maize)","origin":"The Balsas River valley in south-central Mexico","lat":18.2,"lon":-99.6,"story":"Farmers there grew the first corn about 9,000 years ago. Tortillas come from that same plant.","source":"https://www.smithsonianmag.com/smart-news/rethinking-corny-history-maize-180971038/"},{"id":"f-cacao","kind":"food","name":"Cacao (chocolate)","origin":"The upper Amazon, in southeast Ecuador","lat":-4.9,"lon":-79.1,"story":"In 1876 Tetteh Quarshie brought cacao beans home to Ghana. Now Ghana is one of the world’s big cacao growers.","source":"https://digitalcommons.kennesaw.edu/facpubs/4424"},{"id":"f-tomato","kind":"food","name":"Tomato","origin":"Western South America, around Peru and Ecuador","lat":-8,"lon":-78.5,"story":"Spanish ships took tomatoes to Europe in the 1500s. Now they are in salads and sauces all over the world.","source":"https://en.wikipedia.org/wiki/Tomato"},{"id":"f-potato","kind":"food","name":"Potato","origin":"The Andes, around Lake Titicaca in Peru and Bolivia","lat":-15.8,"lon":-69.4,"story":"In the 1780s, Antoine Parmentier worked to get French people eating potatoes.","source":"https://en.wikipedia.org/wiki/Potato"},{"id":"f-rice","kind":"food","name":"Rice","origin":"The Yangtze River valley in China","lat":29.5,"lon":119.9,"story":"People there grew rice about 9,400 years ago. Rice farming spread south, and today Thai families eat rice most days.","source":"https://www.smithsonianmag.com/smart-news/domestic-rice-grown-china-9400-years-ago-180963567/"},{"id":"f-tea","kind":"food","name":"Tea","origin":"Southwest China, near the border with Myanmar","lat":23,"lon":100.5,"story":"British traders brought green tea to Morocco in the 1700s and 1800s. Moroccans add fresh mint and sugar.","source":"https://en.wikipedia.org/wiki/History_of_tea"},{"id":"f-coffee","kind":"food","name":"Coffee","origin":"The highlands of Ethiopia","lat":7.3,"lon":36.2,"story":"A famous story says that in the 1600s, Baba Budan hid seven coffee beans in his beard and planted them in Karnataka, India.","source":"https://en.wikipedia.org/wiki/Coffee_production_in_India"},{"id":"f-wheat","kind":"food","name":"Wheat","origin":"The Fertile Crescent, near the Karacadağ hills in southeastern Turkey","lat":37.7,"lon":39.8,"story":"Wheat farming spread across Europe thousands of years ago. French bread is made from it.","source":"https://encycloreader.org/r/citizendium.php?q=Wheat"},{"id":"f-mango","kind":"food","name":"Mango","origin":"Northeastern India, Bangladesh and Myanmar","lat":24,"lon":93.5,"story":"Spanish ships called Manila galleons carried mangoes from the Philippines to Mexico.","source":"https://en.wikipedia.org/wiki/Mango"},{"id":"f-peanut","kind":"food","name":"Peanut","origin":"Southern Bolivia and northwestern Argentina","lat":-22,"lon":-64,"story":"European traders spread peanuts around the world. In Ghana, people make peanut soup called nkate nkwan.","source":"https://en.wikipedia.org/wiki/Peanut"},{"id":"f-vanilla","kind":"food","name":"Vanilla","origin":"The Gulf coast of Mexico, where the Totonac people farmed it","lat":20.5,"lon":-97.3,"story":"In 1841, Edmond Albius, an enslaved 12-year-old on the French island of Réunion, found how to pollinate vanilla by hand.","source":"https://en.wikipedia.org/wiki/Vanilla"}];
+  // ====================== GLOBETROTTER MAP (Stage 5, Dec 2026) ======================
+  // Stops: the 9 Culture Lab countries, 12 places where a food first grew, and the home of every object in My Wing.
+  let gtPick = null, gtFilter = 'all', gtq = null;
+  const gtStamped = id => !!(S.globe && S.globe[id]);
+  function gtStamp(id) { S.globe = S.globe || {}; if (S.globe[id]) return false; S.globe[id] = { t: Date.now() }; S.stars += 1; save(); setTimeout(() => sfx.star(), 250); return true; }
+  const gtObjStops = () => ALLOBJ.map(o => ({ id: 'o-' + o.id, kind: 'object', name: o.place, obj: o, lat: o.lat, lon: o.lon, open: !!(S.wing && S.wing[o.id]) }));
+  const gtStops = () => GT_COUNTRIES.map(c => Object.assign({ open: true }, c)).concat(GT_FOODS.map(f => Object.assign({ open: true }, f)), gtObjStops());
+  const GT_KIND = { country: ['Countries', '#E2B44A'], food: ['Where foods began', '#8BD450'], object: ['Homes of my objects', '#7FD1FF'] };
+  function gtLocalTime(tz) { try { return new Date().toLocaleTimeString('en-US', { timeZone: tz, hour: 'numeric', minute: '2-digit' }); } catch (e) { return ''; } }
+  function gtShuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+  // One quick question per stop. A right answer stamps the passport.
+  function gtQuestion(st) {
+    if (st.kind === 'country') {
+      const L = st.langs[0], w = L.words, keys = ['thanks', 'hello', 'bye'].filter(k => w[k]);
+      const pool = keys.filter(k => k !== 'hello'), ask = pool[Math.floor(Math.random() * pool.length)] || 'hello', EN = { hello: 'hello', thanks: 'thank you', bye: 'goodbye' };
+      return { q: `Secret word: which one means “${EN[ask]}” in ${L.lang}?`, opts: gtShuffle(keys.map(k => ({ t: w[k][0], s: w[k][1], ok: k === ask }))) };
+    }
+    if (st.kind === 'food') {
+      const others = gtShuffle(GT_FOODS.filter(f => f.id !== st.id)).slice(0, 2);
+      return { q: `Which food first grew here: ${st.origin}?`, opts: gtShuffle([st].concat(others).map(f => ({ t: f.name, ok: f.id === st.id }))) };
+    }
+    const m = homeMiles(st.obj), r = n => Math.max(50, Math.round(n / 50) * 50), wrong = [r(m / 3), r(m * 2.5 + 300)];
+    return { q: `About how far is ${st.name} from your house?`, opts: gtShuffle([{ t: `${r(m).toLocaleString()} miles`, ok: true }].concat(wrong.filter(x => x !== r(m)).map(x => ({ t: `${x.toLocaleString()} miles`, ok: false })))) };
+  }
+  function gtCard(st) {
+    const done = gtStamped(st.id), m = homeMiles(st);
+    if (!gtq || gtq.id !== st.id) gtq = Object.assign({ id: st.id, done: false }, gtQuestion(st));
+    let body = '';
+    if (st.kind === 'country') {
+      const t = gtLocalTime(st.tz);
+      body = `<p>${esc(st.city)}, ${esc(st.name)} · ${m.toLocaleString()} miles from home${t ? ` · it is ${esc(t)} there now` : ''}</p>
+        <div class="words">${st.langs.map(L => `<div><span class="cat">${esc(L.lang)}</span>${['hello', 'thanks', 'bye'].filter(k => L.words[k] && (k === 'hello' || (done && !(gtq && gtq.again && !gtq.done)) || (gtq && gtq.done))).map(k => `<p><b>${esc(L.words[k][0])}</b> <span class="muted">(${esc(L.words[k][1])})</span> ${{ hello: 'hello', thanks: 'thank you', bye: 'goodbye' }[k]}</p>`).join('')}</div>`).join('')}</div>
+        ${st.dish ? `<p class="muted">A dish to know: ${esc(st.dish.name)}.</p>` : ''}
+        ${st.trad.map(T => `<details class="bigq"><summary>Big Question card: ${esc(T.name)}</summary><p><b>Where people gather:</b> ${esc(T.place)}</p><p><b>One big festival:</b> ${esc(T.festival)}</p><p><b>On kindness:</b> ${esc(T.kindness)}</p></details>`).join('')}`;
+    } else if (st.kind === 'food') {
+      body = `<p>${esc(st.origin)} · ${m.toLocaleString()} miles from home</p>${done ? `<p><b>${esc(st.name)}.</b> ${esc(st.story)}</p>` : '<p class="muted">Answer the question to find out which food began here.</p>'}`;
+    } else {
+      const o = st.obj;
+      body = `<div class="label-card">${objSVG(o.obj, 72)}<div>${ccivTag(o.civ)}<h3>${esc(o.name)}</h3><p>${esc(o.when)}</p></div></div>`;
+    }
+    const Q = gtq;
+    return `<section class="plaque" id="gtCard"><div class="ph"><h3>${esc(st.kind === 'food' && !done ? 'A mystery food' : st.kind === 'food' ? st.name : st.name)}</h3><span class="cat">${GT_KIND[st.kind][0]}${done ? ' · stamped' : ''}</span></div>
+      <div style="margin-top:8px;display:flex;flex-direction:column;gap:8px">${body}</div>
+      ${done && !Q.again && !Q.done ? `<p class="sealline" style="margin-top:10px"><span class="sealtag">Stamped</span> This stop is in your passport.</p><div class="row"><button class="btn alt" id="gtAgain">Ask me another</button><button class="btn alt" id="gtClose">Close</button></div>`
+        : `<div class="gtq" style="margin-top:12px"><p class="lead">${esc(Q.q)}</p><div class="row older" style="margin-top:8px">${Q.opts.map((o, i) => `<button class="ochoice" data-gto="${i}"${Q.done ? ' disabled' : ''}><b>${esc(o.t)}</b>${o.s ? `<span>${esc(o.s)}</span>` : ''}</button>`).join('')}</div><p class="note" data-note aria-live="polite"></p>
+          ${Q.done ? `<div class="explain good"><b>${done && Q.again ? 'Right again!' : 'Right! Stamped.'}</b>${st.kind === 'food' ? ' ' + esc(st.story) : ''}<div class="row" style="margin-top:10px"><button class="btn" id="gtClose">Back to the map</button></div></div>` : ''}</div>`}</section>`;
+  }
+  function globeView() {
+    const stops = gtStops(), open = stops.filter(s => s.open), got = stops.filter(s => gtStamped(s.id));
+    const traveled = got.reduce((n, s) => n + homeMiles(s), 0), far = got.slice().sort((a, b) => homeMiles(b) - homeMiles(a))[0];
+    const show = open.filter(s => gtFilter === 'all' || s.kind === gtFilter);
+    const [hx, hy] = mproj(HOME.lat, HOME.lon);
+    const pins = show.map(s => { const [x, y] = mproj(s.lat, s.lon), c = GT_KIND[s.kind][1], on = gtStamped(s.id);
+      return `<g class="gtpin" data-gt="${s.id}" tabindex="0" role="button" aria-label="${esc(s.kind === 'food' && !on ? 'Mystery food stop' : s.name)}${on ? ', stamped' : ''}"><circle cx="${x}" cy="${y}" r="16" fill="transparent"/>
+        <circle cx="${x}" cy="${y}" r="${gtPick === s.id ? 11 : 8}" fill="${on ? c : '#1B2A55'}" stroke="${c}" stroke-width="3"/></g>`; }).join('')
+      + `<circle cx="${hx}" cy="${hy}" r="8" fill="#FF9F6B" stroke="#0E1330" stroke-width="2"/><text x="${hx + 10}" y="${hy + 22}" font-size="16" fill="#FF9F6B" font-weight="700" stroke="#1B2A55" stroke-width="5" paint-order="stroke">Your house</text>`;
+    const pick = gtPick ? stops.find(s => s.id === gtPick && s.open) : null;
+    const locked = stops.filter(s => !s.open).length;
+    app.innerHTML = `<section class="plaque"><div class="roomhead">${img('kai', 'happy', 'Kai Kealoha')}<div style="min-width:0"><span class="cat">Globetrotter map · ${got.length}/${stops.length} stops stamped</span>
+        <h2>Felix the globetrotter</h2><p style="margin-top:6px">Tap a pin to visit. Answer one quick question at each stop to stamp your passport and earn a star.</p>
+        <p class="muted" style="margin-top:4px">${traveled ? `Miles traveled from home: ${traveled.toLocaleString()}.` : 'No stamps yet.'}${far ? ` Farthest stop: ${esc(far.kind === 'object' ? far.obj.place : far.name)}.` : ''}${locked ? ` ${locked} more stops open as you collect objects.` : ''}</p></div></div></section>
+      ${pick ? gtCard(pick) : ''}
+      <div class="row tabs">${[['all', 'All stops'], ...Object.entries(GT_KIND).map(([k, v]) => [k, v[0]])].map(([k, t]) => `<button data-gf="${k}" aria-pressed="${gtFilter === k}">${t}</button>`).join('')}</div>
+      <section class="plaque"><div class="scroll">${worldSVG(pins, 'Globetrotter map')}</div>
+        <p class="muted" style="margin-top:6px">${Object.entries(GT_KIND).map(([k, v]) => `<span class="gtkey" style="--c:${v[1]}"><i></i>${v[0]}</span>`).join(' ')} Filled pins are stamped.</p></section>
+      <section class="plaque"><div class="ph"><h3>All my stops</h3><span class="cat">List</span></div>
+        <div class="gtlist">${show.map(s => `<button class="reclink" data-gt="${s.id}"><b>${esc(s.kind === 'food' && !gtStamped(s.id) ? 'Mystery food' : s.kind === 'object' ? s.obj.name : s.name)}</b><span>${gtStamped(s.id) ? '✓ stamped' : s.kind === 'food' ? esc(s.origin.split(',')[0]) : esc(s.kind === 'object' ? s.obj.place : s.city)}</span></button>`).join('')}</div></section>
+      <div class="row"><button class="btn alt" id="gtWing">My Wing</button><button class="btn alt" id="gtHome" style="color:var(--mist)">Back to the museum</button></div>`;
+    const openStop = id => { gtPick = id; gtq = null; sfx.tap(); globeView(); const c = document.getElementById('gtCard'); if (c && c.scrollIntoView) c.scrollIntoView({ block: 'start', behavior: 'smooth' }); };
+    app.querySelectorAll('[data-gt]').forEach(b => { b.onclick = () => openStop(b.dataset.gt); b.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openStop(b.dataset.gt); } }; });
+    app.querySelectorAll('[data-gf]').forEach(b => b.onclick = () => { gtFilter = b.dataset.gf; sfx.tap(); keepY(globeView); });
+    const $ = id => document.getElementById(id);
+    if ($('gtClose')) $('gtClose').onclick = () => { gtPick = null; gtq = null; sfx.tap(); keepY(globeView); };
+    if ($('gtAgain')) $('gtAgain').onclick = () => { gtq = Object.assign({ id: pick.id, done: false, again: true }, gtQuestion(pick)); sfx.tap(); keepY(globeView); };
+    const card = $('gtCard');
+    if (card) card.querySelectorAll('[data-gto]').forEach(b => b.onclick = () => {
+      const o = gtq.opts[+b.dataset.gto];
+      if (o.ok) { gtq.done = true; if (!gtq.again) gtStamp(pick.id); sfx.right(); keepY(globeView); }
+      else miss(b, card, pick.kind === 'object' ? 'Not that one. Look at the map: is it near your house, or across an ocean?' : 'Not that one. Have another look and try again.');
+    });
+    $('gtWing').onclick = () => go('wing');
+    $('gtHome').onclick = () => go('home');
+  }
+  // ====================== end GLOBETROTTER MAP ======================
 
   // ---------- curator's notebook ----------
   function notebook() {
@@ -3308,7 +3405,7 @@ const DATA = {"content":{"version":2,"built":"2026-11-01","setting":"The Museum 
 </script>
 <!-- app-version: start -->
 <!-- Kept in step with BATON.md. To change it, change BATON.md and run tools/sync_versions.py. -->
-<script>window.APP_VERSION={"app": "History Lab", "code": "WGT-121", "version": "v5", "date": "2026-12-23"};</script>
+<script>window.APP_VERSION={"app": "History Lab", "code": "WGT-121", "version": "v6", "date": "2026-12-23"};</script>
 <!-- app-version: end -->
 </body>
 </html>
