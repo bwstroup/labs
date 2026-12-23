@@ -1,0 +1,187 @@
+{
+  "id": "s1-xor-and-pads",
+  "module": "S1",
+  "title": "XOR and the one-time pad",
+  "level": "L2",
+  "prereqs": [
+    {
+      "id": "s1-codes-and-keys",
+      "label": "Secret codes and keys"
+    },
+    {
+      "id": "h0-gates",
+      "label": "Logic gates"
+    }
+  ],
+  "predict": {
+    "q": "XOR a byte with a key, then XOR the result with the same key again. What comes out?",
+    "opts": [
+      "Zero",
+      "The key",
+      "The original byte",
+      "Something random"
+    ],
+    "a": 2,
+    "why": "XOR flips bits wherever the key has a 1. Flipping the same bits twice puts them back."
+  },
+  "interactive": {
+    "tool": "python",
+    "goal": "Encrypt with XOR, decrypt with the same key, then see why a key must never be used twice.",
+    "caption": "Fig. 1 · ^ is XOR, the gate from Unit 00, applied to all eight bits of each letter at once.",
+    "code": "msg = \"MEET AT 9\"\nkey = \"XQ7PLM2ZK\"\nsecret = bytes([m ^ k for m, k in zip(msg.encode(), key.encode())])\nprint(secret.hex())\n",
+    "solution": "msg = \"MEET AT 9\"\nkey = \"XQ7PLM2ZK\"\nsecret = bytes([m ^ k for m, k in zip(msg.encode(), key.encode())])\nprint(secret.hex())\nback = bytes([s ^ k for s, k in zip(secret, key.encode())])\nprint(back.decode())\nsecret2 = bytes([m ^ k for m, k in zip(\"RUN NOW!!\".encode(), key.encode())])\nleak = bytes([a ^ b for a, b in zip(secret, secret2)])\nprint(leak == bytes([a ^ b for a, b in zip(b\"MEET AT 9\", b\"RUN NOW!!\")]))\n",
+    "tasks": [
+      {
+        "text": "Run it: the secret, shown as hex. Nothing of the message shows.",
+        "check": {
+          "out": "^[0-9a-f]{18}$"
+        }
+      },
+      {
+        "text": "Decrypt: make back by XORing each byte of secret with the key, and print back.decode().",
+        "check": {
+          "out": "^MEET AT 9$"
+        }
+      },
+      {
+        "text": "Reuse the key for a second message, \"RUN NOW!!\", as secret2. Make leak by XORing secret with secret2, and print whether leak equals the two plain messages XORed together.",
+        "check": {
+          "out": "^True$",
+          "test": "leak == bytes([a ^ b for a, b in zip(b'MEET AT 9', b'RUN NOW!!')])"
+        }
+      }
+    ]
+  },
+  "idea": [
+    "XOR with a key hides a message; XOR with the same key again brings it back.",
+    "A truly random key as long as the message, used once, makes a one-time pad that cannot be broken. Use the key twice and the two messages leak into each other."
+  ],
+  "mechanism": {
+    "text": [
+      "XOR outputs 1 when its two inputs differ. So message XOR key XOR key gives back the message: the key cancels itself.",
+      "Claude Shannon proved in 1949 that a one-time pad is unbreakable: a given secret could have come from any message of that length, so it carries no information without the key.",
+      "Its weakness is the key. Two secrets made with the same key, XORed together, cancel the key and leave the two messages XORed, which a codebreaker can pick apart. Soviet spies reused pads in the 1940s, and the US Venona project read thousands of their messages.",
+      "Everyday ciphers such as AES and ChaCha20 work like a pad made from a short key: they stretch a 128 or 256-bit key into a long keystream, with a fresh starting value for every message so no stretch is ever reused."
+    ],
+    "equation": {
+      "code": "c = m ^ k          encrypt\nc ^ k = m          decrypt: k ^ k is 0\nc1 ^ c2 = m1 ^ m2  reuse k and it cancels out, leaving both messages",
+      "caption": "Three lines that explain the one-time pad, and its one rule: never reuse the key."
+    },
+    "figure": {
+      "tool": "python",
+      "code": "print(format(0b01001101 ^ 0b01011000, \"08b\"))",
+      "output": "00010101",
+      "caption": "M (01001101) XOR X (01011000): a 1 wherever the two differ."
+    }
+  },
+  "try": {
+    "q": "A one-time pad cannot be broken. Why is it not used for everything?",
+    "a": [
+      "The key must be truly random, as long as every message, used only once, and delivered in secret beforehand.",
+      "Getting that much key safely to the other side is the very problem you were trying to solve. Public-key methods (later in this module) solve it."
+    ]
+  },
+  "practice": {
+    "need": 3,
+    "bank": [
+      {
+        "q": "What is 1 XOR 1?",
+        "opts": [
+          "0",
+          "1",
+          "2",
+          "It depends"
+        ],
+        "a": 0,
+        "why": "XOR is 1 only when the inputs differ."
+      },
+      {
+        "q": "m ^ k ^ k equals...",
+        "opts": [
+          "k",
+          "m",
+          "0",
+          "m ^ k"
+        ],
+        "a": 1,
+        "why": "k ^ k is 0, and m ^ 0 is m."
+      },
+      {
+        "q": "What makes a one-time pad unbreakable?",
+        "opts": [
+          "A long password",
+          "A random key as long as the message, used once",
+          "Hex output",
+          "Keeping the method secret"
+        ],
+        "a": 1,
+        "why": "All three conditions matter: random, as long, once."
+      },
+      {
+        "q": "Two secrets made with the same pad are XORed together. What is left?",
+        "opts": [
+          "Nothing",
+          "The key",
+          "The two messages XORed together",
+          "The first message"
+        ],
+        "a": 2,
+        "why": "The key cancels, so the messages leak into each other."
+      },
+      {
+        "q": "Who proved the one-time pad cannot be broken?",
+        "opts": [
+          "Alan Turing",
+          "Claude Shannon",
+          "Julius Caesar",
+          "Linus Torvalds"
+        ],
+        "a": 1,
+        "why": "In his 1949 paper on secrecy systems."
+      },
+      {
+        "q": "Why do AES and ChaCha20 use a fresh starting value for every message?",
+        "opts": [
+          "To look tidy",
+          "So the same keystream is never reused",
+          "To make files smaller",
+          "It is required by GitHub"
+        ],
+        "a": 1,
+        "why": "Reuse would bring back the two-message leak."
+      }
+    ]
+  },
+  "mission": {
+    "heading": "Pencil mission",
+    "task": "On paper, XOR the 4-bit message 1011 with the key 0110. Then XOR the result with 0110 again. Finally, make up a second message, XOR it with the same key, and XOR your two secrets together. What did the key do?",
+    "solution": [
+      {
+        "t": "1011 XOR 0110 = 1101; 1101 XOR 0110 = 1011, the message again."
+      },
+      {
+        "t": "The two secrets XORed equal the two messages XORed: the key vanished, which is the reused-pad leak."
+      }
+    ]
+  },
+  "threads": [
+    {
+      "id": "s1-hashes-and-passwords",
+      "label": "Fingerprints you cannot run backwards"
+    },
+    {
+      "id": "h0-gates",
+      "label": "The XOR gate"
+    }
+  ],
+  "reading": [
+    {
+      "cite": "Claude Shannon, \"Communication Theory of Secrecy Systems\", Bell System Technical Journal 28 (1949).",
+      "note": "The proof that the one-time pad is perfectly secret."
+    },
+    {
+      "cite": "Simon Singh, The Code Book (1999).",
+      "note": "The one-time pad and the codebreakers who exploited reused keys."
+    }
+  ]
+}

@@ -1,0 +1,238 @@
+{
+  "id": "g0-housekeeping",
+  "module": "G0",
+  "title": "Housekeeping: branches, repos and access",
+  "level": "L2",
+  "prereqs": [
+    {
+      "id": "g0-pull-requests",
+      "label": "Pull requests"
+    }
+  ],
+  "predict": {
+    "q": "A pull request has merged, and GitHub offers a Delete branch button. If you tap it, what is lost?",
+    "opts": [
+      "The work in the pull request",
+      "Nothing: the commits are part of main now",
+      "The whole repository",
+      "The main branch"
+    ],
+    "a": 1,
+    "why": "A branch is only a name tag pointing at commits. After the merge those commits are in main, so the tag can go."
+  },
+  "interactive": {
+    "tool": "sorter",
+    "goal": "Sort ten real jobs from your own repos into safe now, check first, or only you.",
+    "caption": "Fig. 1 · Tidying is mostly safe. Changing the repository itself is a setting, and settings are yours.",
+    "prompt": "Can it just be done?",
+    "bins": [
+      "Safe now",
+      "Check first",
+      "Only you, in GitHub settings"
+    ],
+    "items": [
+      {
+        "name": "Delete a branch after its pull request merged",
+        "sub": "branch",
+        "a": 0,
+        "why": "Its commits live on in main. GitHub even keeps a Restore branch button on the pull request page."
+      },
+      {
+        "name": "Fetch the newest main before starting work",
+        "sub": "everyday",
+        "a": 0,
+        "why": "It only reads. It saves you from building on an old copy, as with the stale v42 Music Visualizer branch."
+      },
+      {
+        "name": "Delete a branch whose pull request never merged",
+        "sub": "branch",
+        "a": 1,
+        "why": "Its commits exist only on that branch. Merge it, or be sure nobody needs them. git branch -d refuses for exactly this reason."
+      },
+      {
+        "name": "Merge a pull request",
+        "sub": "pull request",
+        "a": 1,
+        "why": "Read what it changes and whether its checks passed. Claude can prepare one; pressing merge is your decision."
+      },
+      {
+        "name": "Delete the word-lab forwarding repo",
+        "sub": "repository",
+        "a": 1,
+        "why": "Old home-screen icons still go through it. Keep it while anyone uses an icon made before the move."
+      },
+      {
+        "name": "Rename a repo that publishes a site",
+        "sub": "repository",
+        "a": 2,
+        "why": "A setting, so only you can do it. And check first: GitHub forwards the code, not the site, so every old address breaks."
+      },
+      {
+        "name": "Let Claude see a new private repo",
+        "sub": "access",
+        "a": 2,
+        "why": "Add it to the Claude GitHub app at github.com/settings/installations. Claude cannot grant itself access."
+      },
+      {
+        "name": "Turn on GitHub Pages",
+        "sub": "site",
+        "a": 2,
+        "why": "Settings, then Pages, then choose the main branch. On the free plan the repository must be public."
+      },
+      {
+        "name": "Make a private repo public",
+        "sub": "repository",
+        "a": 2,
+        "why": "Your setting, and the whole history becomes readable, not just today's files. Check it for secrets first."
+      },
+      {
+        "name": "Delete a repository",
+        "sub": "repository",
+        "a": 2,
+        "why": "Every branch, pull request and the site go with it. GitHub makes you type the name to be sure."
+      }
+    ]
+  },
+  "idea": [
+    "Most tidying is safe because git keeps commits: a merged branch's work lives on in main, so its name can go.",
+    "Changes to a repository itself (its name, who can see it, its site, who has access) are settings: they are yours to make, and some move addresses or open the history to everyone."
+  ],
+  "mechanism": {
+    "text": [
+      "Deleting a branch deletes a label, not commits that something else still points to. That is why git branch -d (small d) deletes a merged branch but refuses an unmerged one; -D (capital) forces it and can lose work.",
+      "A rename moves the address. GitHub forwards git and web links to the new name, but not the published site: bwstroup.github.io/word-lab/ only kept working because a new word-lab repo was made to forward to /labs/.",
+      "Public or private decides who can read everything, history included. On the free plan, GitHub Pages publishes only public repos, which is why labs is public and music-visualizer, private, has no site.",
+      "Claude works through the Claude GitHub app, which sees only the repos you picked, and its sessions cannot change repository settings. On an iPhone, Settings hides until you ask Safari for the desktop website."
+    ],
+    "equation": {
+      "code": "git branch -d faster-ship              delete a merged branch (refuses if unmerged)\ngit branch -D faster-ship              force it: can throw away work\ngit push origin --delete faster-ship   delete the branch on GitHub",
+      "caption": "Small d is the safe one. The branch on your computer and the one on GitHub are deleted separately."
+    }
+  },
+  "try": {
+    "q": "After music-visualizer pull request 1 merged, why was it safe to delete the old claude/... session branches?",
+    "a": [
+      "Each one's commits were already part of main: v56's branch contained v48's, and main now contains v56's.",
+      "Deleting them removes only the names. Had one held unmerged work, git and GitHub would have shown it as ahead of main."
+    ]
+  },
+  "practice": {
+    "need": 3,
+    "bank": [
+      {
+        "q": "What does deleting a merged branch remove?",
+        "opts": [
+          "Its commits",
+          "Only the name tag",
+          "main",
+          "The pull request"
+        ],
+        "a": 1,
+        "why": "The commits are reachable from main, so nothing is lost."
+      },
+      {
+        "q": "Which command refuses to delete a branch with unmerged work?",
+        "opts": [
+          "git branch -d",
+          "git branch -D",
+          "git push --force",
+          "git reset"
+        ],
+        "a": 0,
+        "why": "Small d checks first; capital D does not."
+      },
+      {
+        "q": "You rename a repo that has a GitHub Pages site. What breaks?",
+        "opts": [
+          "Nothing",
+          "The site's old address",
+          "All the commits",
+          "Your GitHub login"
+        ],
+        "a": 1,
+        "why": "GitHub forwards code links but not Pages addresses."
+      },
+      {
+        "q": "On GitHub's free plan, which repos can publish a Pages site?",
+        "opts": [
+          "Public ones",
+          "Private ones",
+          "Both",
+          "Neither"
+        ],
+        "a": 0,
+        "why": "Private Pages needs a paid plan."
+      },
+      {
+        "q": "Claude says it cannot see your new private repo. Who fixes that, and where?",
+        "opts": [
+          "Claude, by retrying",
+          "You, in the Claude GitHub app's repository access",
+          "GitHub support",
+          "Nobody: private repos are closed to apps"
+        ],
+        "a": 1,
+        "why": "github.com/settings/installations, Configure, then add the repo."
+      },
+      {
+        "q": "Before making a private repo public, what should you check?",
+        "opts": [
+          "The file sizes",
+          "The history for secrets and private material",
+          "The branch names",
+          "The README"
+        ],
+        "a": 1,
+        "why": "Public means every old commit is readable too."
+      },
+      {
+        "q": "You cannot find Settings in GitHub on your iPhone. What helps?",
+        "opts": [
+          "Reinstall the app",
+          "Safari's Request Desktop Website",
+          "A private window",
+          "Log out"
+        ],
+        "a": 1,
+        "why": "The mobile site and the app hide repository settings."
+      }
+    ]
+  },
+  "mission": {
+    "heading": "Pencil mission",
+    "task": "Make a three-row table: labs, word-lab, music-visualizer. For each, write public or private, whether it publishes a site, and what would break if it were renamed tomorrow.",
+    "solution": [
+      {
+        "t": "labs: public, publishes bwstroup.github.io/labs/. A rename breaks every app address and home-screen icon."
+      },
+      {
+        "t": "word-lab: public, publishes only forwarding pages. Renaming or deleting it breaks the old icons it rescues."
+      },
+      {
+        "t": "music-visualizer: private, no site (you open it through the chat artifact). A rename breaks only links to the repo, and GitHub forwards those."
+      }
+    ]
+  },
+  "threads": [
+    {
+      "id": "g0-tour",
+      "label": "A tour of your own repo"
+    },
+    {
+      "id": "s1-secrets-in-repos",
+      "label": "What must never go in a repo"
+    }
+  ],
+  "reading": [
+    {
+      "cite": "Scott Chacon and Ben Straub, Pro Git, 2nd edition, section 3.2, \"Basic Branching and Merging\" and 3.3, \"Branch Management\".",
+      "note": "Deleting merged and unmerged branches.",
+      "url": "https://git-scm.com/book/en/v2/Git-Branching-Branch-Management"
+    },
+    {
+      "cite": "GitHub Docs, \"Renaming a repository\".",
+      "note": "What GitHub forwards after a rename, and what it does not.",
+      "url": "https://docs.github.com/en/repositories/creating-and-managing-repositories/renaming-a-repository"
+    }
+  ]
+}
