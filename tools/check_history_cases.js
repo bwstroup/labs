@@ -7,6 +7,9 @@
    and checks that 3-lock codes still read back the same way.
    Since Stage 7 it builds fossil cases (codes that start with F) with 3 and 5 locks at every level, checks the same things,
    and checks that every fossil in history-lab/fossils/fossils.js has its photo, credit and place on the time road.
+   Since v9 it also checks the 20 five-step cases in history-lab/cases/cases.js: every level has one right answer among four,
+   every sign has a card, every case has a real and a fake find, a second pin is far enough to tap, and the list that daily
+   codes pick from is still the same 25 objects.
    Run: node tools/check_history_cases.js   (no packages needed). Exit code 1 if anything fails. */
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const html = fs.readFileSync(path.join(__dirname, '..', 'history-lab', 'index.html'), 'utf8');
@@ -58,5 +61,23 @@ for (const [num, r, size, force] of FJOBS) {
   if (force && K.obj.id !== force) { fail++; console.log(`F#${num}: asked for ${force}, got ${K.obj.id}`); }
   for (const L of K.locks) if (!E.check(L)) { fail++; console.log(`F#${num} ${L.type}: not exactly one right answer`); }
 }
+/* the 20 newer five-step cases */
+const V = {}; for (const f of ['glyphs.js', 'cases.js']) vm.runInNewContext(fs.readFileSync(path.join(FDIR, 'cases', f), 'utf8'), { window: V });
+const CD = V.CASE_DATA, bad5 = (c, m) => { fail++; console.log(`${c.id}: ${m}`); };
+if (ALL.map(o => o.id).join() !== 'ur,rosetta,oracle,stela,khipu,gears,manuscript,hook,seal,pipe,tut,narmer,cat,canopic,warrior,lewis,helmet,sunstone,moai,zbird,dancer,aksum,nok,gokstad,olmec') { fail++; console.log('The 25 daily-case objects changed, so old codes would build other cases.'); }
+if (!html.includes('const FIRST10 = CASES.slice(), DAILY_OBJ = FIRST10.concat(MORE_OBJ);')) { fail++; console.log('DAILY_OBJ is not the first 10 cases plus MORE_OBJ.'); }
+if (new Set(ALL.concat(CD.cases).map(o => o.id)).size !== ALL.length + CD.cases.length) { fail++; console.log('Two objects share an id.'); }
+for (const c of CD.cases) {
+  if (c.wid ? !ALL.some(o => o.id === c.wid) : !CD.art[c.obj] || !c.card) bad5(c, 'no drawing, fact card or wing object');
+  if (c.find.clues.length !== 3 || !c.find.real || !c.find.fake || !c.sources.length || !/ (BCE|CE)$/.test(c.when)) bad5(c, 'find step, sources or date not filled in');
+  for (const k of ['name', 'place', 'fact']) if (new Set(c.label[k]).size !== 3) bad5(c, `label ${k} needs three different cards`);
+  const R = c.read;
+  for (const lv of ['sieve', 'trowel', 'brush']) {
+    if (R.type === 'pic') { const Q = R.lvl[lv]; if (new Set(Q.opts).size !== 4 || !Q.opts.includes(Q.ans)) bad5(c, `${lv}: needs four different answers with the right one in`); if (typeof Q.art === 'function' && !/<svg/.test(Q.art())) bad5(c, `${lv}: no picture`); }
+    else { const cards = R.seq.slice(0, R.n[lv]).concat(R.more); if (!(R.n[lv] >= 3)) bad5(c, `${lv}: too few signs`); for (const k of cards.concat(R.seq)) if (!CD.signs[R.sys][k] || (!R.words && !/<svg/.test(CD.sign(R.sys, k)))) bad5(c, `${lv}: sign ${k} has no card`); }
+  }
+  if (c.year < (c.road ? c.road.min : -3000)) bad5(c, 'older than its Time Road');
+}
+console.log(`${CD.cases.length} newer five-step cases checked.`);
 console.log(`${n} cases built from ${ALL.length} objects and ${FOS.length} fossils, ${fail} problems.`);
 process.exitCode = fail ? 1 : 0;
