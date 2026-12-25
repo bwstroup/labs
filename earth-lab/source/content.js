@@ -747,7 +747,7 @@ window.EARTH = {
   },
 
   credits: [
-    'Crew, Skyship map, water cycle scene and station pictures: Bryan’s Image Playground art, made from the Earth Lab drawings.',
+    'Crew, Skyship map, water cycle, bean root, greenhouse, soil layer and spoonful scenes, and station pictures: Bryan’s Image Playground art, made from the Earth Lab drawings.',
     'All other pictures drawn in code; no photos.',
     'Carbon dioxide: NOAA Global Monitoring Laboratory, Mauna Loa Observatory yearly averages, 1959 to 2025.',
     'Cincinnati temperatures: NOAA NCEI Global Summary of the Year for the Cincinnati/Northern Kentucky airport, decade averages as listed by Current Results.',

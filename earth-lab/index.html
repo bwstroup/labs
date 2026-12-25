@@ -1336,7 +1336,7 @@ window.EARTH = {
   },
 
   credits: [
-    'Crew, Skyship map, water cycle scene and station pictures: Bryan’s Image Playground art, made from the Earth Lab drawings.',
+    'Crew, Skyship map, water cycle, bean root, greenhouse, soil layer and spoonful scenes, and station pictures: Bryan’s Image Playground art, made from the Earth Lab drawings.',
     'All other pictures drawn in code; no photos.',
     'Carbon dioxide: NOAA Global Monitoring Laboratory, Mauna Loa Observatory yearly averages, 1959 to 2025.',
     'Cincinnati temperatures: NOAA NCEI Global Summary of the Year for the Cincinnati/Northern Kentucky airport, decade averages as listed by Current Results.',
@@ -1647,28 +1647,18 @@ STATIONS.carbon = function () {
 };
 
 /* 3. Bean Root Bumps: tap each part of the picture */
-const ROOT_AT = { air: [150, 60], leaf: [470, 112], bumps: [400, 384], inside: [700, 392], soil: [250, 470], rot: [140, 248], lightning: [800, 70], corn: [820, 220] };
-function rootScene(L) {
-  const sky = '<rect width="900" height="560" fill="#9FCFE0"/><rect y="270" width="900" height="290" fill="#B88E5E"/><path d="M0,270 H900" stroke="#6FAE5A" stroke-width="10"/>';
-  const air = '<g font-family="Young Serif,Georgia,serif" font-size="22" fill="#2A2620" opacity=".75"><text x="70" y="120">N₂</text><text x="230" y="100">N₂</text><text x="320" y="40">N₂</text><text x="90" y="175">N₂</text><text x="600" y="54">N₂</text></g>';
-  const bean = '<path d="M450,270 C448,220 452,170 450,120" fill="none" stroke="#3A6A2A" stroke-width="7" stroke-linecap="round"/>' +
-    [[450, 210, -1], [450, 170, 1], [450, 130, -1]].map(([x, y, d]) => `<path d="M${x},${y} C${x + d * 30},${y - 30} ${x + d * 80},${y - 20} ${x + d * 90},${y} C${x + d * 70},${y + 22} ${x + d * 30},${y + 18} ${x},${y}Z" fill="#6FAE5A" stroke="#3A6A2A" stroke-width="3"/>`).join('') +
-    '<path d="M462,228 c14,4 18,22 10,40" fill="none" stroke="#5E9C48" stroke-width="6" stroke-linecap="round"/>';
-  const roots = '<g fill="none" stroke="#E8D9B0" stroke-width="5" stroke-linecap="round"><path d="M450,270 C452,320 448,380 450,470"/><path d="M450,310 C420,330 380,360 350,420"/><path d="M450,330 C490,350 520,380 540,440"/><path d="M450,380 C420,400 400,430 390,480"/><path d="M450,400 C480,420 500,450 510,500"/></g>' +
-    '<g fill="#F2B5A8" stroke="#8A4A3A" stroke-width="2">' + [[388, 372], [372, 392], [405, 352], [512, 400], [528, 424], [418, 438], [402, 462], [494, 470], [458, 440]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="9"/>`).join('') + '</g>';
-  const zoom = '<path d="M528,424 L640,392" stroke="#2A2620" stroke-width="2" stroke-dasharray="6 5"/><circle cx="700" cy="392" r="78" fill="#F7C9C0" stroke="#2A2620" stroke-width="4"/>' +
-    '<g fill="#B4562A">' + [[660, 360, 20], [700, 340, -30], [740, 372, 60], [672, 410, -10], [716, 420, 40], [690, 380, 80], [736, 418, -50], [650, 392, 70]].map(([x, y, r]) => `<rect x="${x - 11}" y="${y - 4.5}" width="22" height="9" rx="4.5" transform="rotate(${r} ${x} ${y})"/>`).join('') + '</g>';
-  const rot = L > 1 ? '<path d="M100,268 C120,240 170,236 190,262 C170,270 120,274 100,268Z" fill="#C9862A" stroke="#7A5236" stroke-width="2.5"/><path d="M104,267 Q150,252 188,262" fill="none" stroke="#7A5236" stroke-width="1.6"/><path d="M168,262 v-14" stroke="#E8D9B0" stroke-width="4"/><path d="M158,250 q10,-14 20,0z" fill="#D9C7A0" stroke="#7A5236" stroke-width="2"/>' : '';
-  const bolt = L > 2 ? '<ellipse cx="800" cy="44" rx="70" ry="28" fill="#8FA3B0"/><path d="M800,66 L784,110 L800,108 L788,150 L820,96 L804,98 L816,66Z" fill="#FFD86B" stroke="#B4562A" stroke-width="2.5" stroke-linejoin="round"/>' : '';
-  const corn = L > 2 ? '<path d="M820,270 V150" stroke="#8A9A3A" stroke-width="8" stroke-linecap="round"/><path d="M820,240 C790,220 770,200 760,180 M820,210 C850,190 870,170 880,150 M820,180 C800,160 790,140 788,120" fill="none" stroke="#6FAE5A" stroke-width="7" stroke-linecap="round"/><path d="M826,200 c10,-12 14,-30 8,-44 c-8,4 -14,22 -8,44z" fill="#F2C14E" stroke="#A37A14" stroke-width="2"/>' : '';
-  return sky + air + bolt + corn + rot + bean + roots + zoom;
+const ROOT_AT = { air: [150, 60], leaf: [470, 112], bumps: [400, 384], inside: [700, 392], soil: [250, 450], rot: [296, 246], lightning: [752, 44], corn: [820, 190] };
+function rootScene() {
+  // Playground picture (repaired in source/art3d/diagrams.py); the gas labels and the zoom line stay drawn here
+  const air = '<g font-family="Young Serif,Georgia,serif" font-size="22" fill="#2A2620" opacity=".8"><text x="66" y="185">N₂</text><text x="230" y="100">N₂</text><text x="320" y="40">N₂</text><text x="100" y="230">N₂</text><text x="570" y="60">N₂</text></g>';
+  return '<image href="art/roots.jpg" width="900" height="505"/>' + air + '<path d="M539,424 L618,398" stroke="#FFFFFF" stroke-width="3" stroke-dasharray="7 6"/>';
 }
 STATIONS.roots = function () {
   const L = lv(), R = C().roots, spots = R.spots.filter(s => s.say[L - 1]), seen = new Set();
   const st = stationShell('roots', `
     ${guide('mei', 'think', `${g()} Something tiny is helping this bean plant. Tap each numbered spot to find out what.`)}
     <div class="two">
-      <div class="art" id="rootArt"><svg viewBox="0 0 900 560" role="group" aria-label="Bean plant with its roots">${rootScene(L)}
+      <div class="art" id="rootArt"><svg viewBox="0 0 900 505" role="group" aria-label="Bean plant with its roots">${rootScene()}
         ${spots.map((s, i) => { const [x, y] = ROOT_AT[s.id]; return `<g class="node" data-s="${s.id}" tabindex="0" role="button" aria-label="${esc(s.name)}">
           <circle class="ring" cx="${x}" cy="${y}" r="24" fill="#FFFFFF" stroke="#B4562A" stroke-width="5"/>
           <text x="${x}" y="${y + 8}" text-anchor="middle" font-family="Young Serif,Georgia,serif" font-size="22" fill="#2A2620">${i + 1}</text>${TICK(x + 20, y - 20)}</g>`; }).join('')}
@@ -1772,19 +1762,15 @@ function blanketScene(thick) {
     return `<circle cx="${(30 + u * 840).toFixed(0)}" cy="${(316 - Math.pow(v, 1.6) * 250).toFixed(0)}" r="7" fill="#C9862A" stroke="#7A4A12" stroke-width="2"/>`; }).join('');
   const band = thick === 0 ? '' : `<g>${dots}</g><g><rect x="590" y="396" width="296" height="38" rx="19" fill="#FFFFFF" fill-opacity=".92"/><circle cx="612" cy="415" r="7" fill="#C9862A" stroke="#7A4A12" stroke-width="2"/>
     <text x="628" y="422" font-family="Atkinson Hyperlegible,sans-serif" font-weight="700" font-size="20" fill="#2A2620">= greenhouse gases (${nDots})</text></g>`;
-  const sun = '<circle cx="96" cy="70" r="46" fill="#FFD86B" stroke="#E0A030" stroke-width="4"/>';
   const light = [[150, 120, 300, 330], [170, 100, 420, 330], [130, 130, 220, 330]].map(([x1, y1, x2, y2]) => `<path d="M${x1},${y1} L${x2},${y2}" stroke="#E0A030" stroke-width="7" stroke-linecap="round" marker-end="url(#arY)"/>`).join('');
   // heat leaving the ground: wavy arrows going up; with a blanket some turn back down
   const up = x => `<path d="M${x},330 q-14,-30 0,-60 q14,-30 0,-60 q-14,-30 0,-60 q14,-30 0,-60 L${x},40" fill="none" stroke="#C8323C" stroke-width="6" stroke-linecap="round" marker-end="url(#arR)"/>`;
   const back = x => `<path d="M${x},330 q-14,-30 0,-60 q14,-30 0,-60 q-10,-20 6,-${thick === 1 ? 70 : 90} q24,0 30,20 q4,40 -6,${thick === 1 ? 120 : 140} L${x + 30},322" fill="none" stroke="#C8323C" stroke-width="6" stroke-linecap="round" marker-end="url(#arR)"/>`;
   const heat = thick === 0 ? up(560) + up(660) + up(760) : thick === 1 ? up(560) + up(660) + back(740) : up(560) + back(640) + back(740);
-  const ground = '<rect y="330" width="900" height="110" fill="#6FAE5A"/><rect y="400" width="900" height="40" fill="#B88E5E"/>' +
-    '<g transform="translate(280 270)"><rect width="90" height="60" fill="#F6EBD3" stroke="#5B4636" stroke-width="3"/><path d="M-10,0 L45,-40 L100,0Z" fill="#B4562A" stroke="#5B4636" stroke-width="3" stroke-linejoin="round"/><rect x="35" y="25" width="22" height="35" fill="#5B4636"/></g>' +
-    '<g transform="translate(150 260)"><rect x="-6" y="30" width="12" height="40" fill="#5B4636"/><ellipse cx="0" cy="20" rx="36" ry="32" fill="#4F8F3F"/></g>';
   return `<defs><marker id="arY" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="#E0A030"/></marker>
     <marker id="arR" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="#C8323C"/></marker></defs>
-    <rect width="900" height="440" fill="#9FCFE0"/><rect width="900" height="40" fill="#0E2440"/><text x="450" y="28" text-anchor="middle" font-family="Atkinson Hyperlegible,sans-serif" font-weight="700" font-size="20" fill="#FFFFFF">to space</text>
-    ${sun}${light}${ground}${band}${heat}`;
+    <image href="art/greenhouse.jpg" width="900" height="505"/><text x="450" y="26" text-anchor="middle" font-family="Atkinson Hyperlegible,sans-serif" font-weight="700" font-size="20" fill="#FFFFFF">to space</text>
+    ${light}${band}${heat}`;
 }
 STATIONS.blanket = function () {
   const L = lv(), B = WX().blanket, seen = new Set();
@@ -1900,34 +1886,20 @@ STATIONS.stripes = function () {
 const SO = () => W.soil;
 
 /* 1. Soil Core: a pit wall; tap each layer */
-const CORE_LOOK = {
-  O: { h: 44, fill: '#5B3A1E' }, A: { h: 110, fill: '#4A3424' }, B: { h: 120, fill: '#B5703A' }, C: { h: 92, fill: '#9C8C74' }, R: { h: 110, fill: '#8A8F96' },
-};
-function coreScene(layers, L) {
-  let y = 64, out = '<rect width="900" height="560" fill="#9FCFE0"/><path d="M0,52 H900 V66 H0Z" fill="#6FAE5A"/>' +
-    '<g stroke="#4F8F3F" stroke-width="4" stroke-linecap="round">' + [40, 120, 210, 330, 470, 560, 690, 780, 860].map(x => `<path d="M${x},56 l-6,-16 M${x + 6},56 l4,-18 M${x + 12},56 l10,-12"/>`).join('') + '</g>' +
-    '<path d="M250,56 V18 M250,30 c-14,-10 -28,-6 -32,4 c12,6 24,6 32,-4z M250,24 c12,-12 26,-10 30,-2 c-10,8 -22,8 -30,2z" fill="#6FAE5A" stroke="#3A6A2A" stroke-width="3"/>';
-  const pos = {};
-  const tex = {
-    O: (y, h) => [60, 160, 260, 380, 500, 610, 720, 830].map((x, i) => `<ellipse cx="${x}" cy="${y + 14 + (i % 2) * 14}" rx="22" ry="7" transform="rotate(${(i * 37) % 50 - 25} ${x} ${y + 20})" fill="${['#C9862A', '#8A5A2A', '#B4562A'][i % 3]}"/>`).join(''),
-    A: (y, h) => '<g fill="none" stroke="#C9A66B" stroke-width="3" stroke-linecap="round">' + [[250, 0], [520, 1], [700, 0]].map(([x, k]) => `<path d="M${x},${y} c${k ? 10 : -8},30 ${k ? -14 : 12},60 ${k ? 4 : -4},${h - 10} M${x},${y + 40} c20,10 30,20 40,40"/>`).join('') + '</g>' +
-      '<g fill="#2E2016">' + Array.from({ length: 26 }, (_, i) => `<circle cx="${(i * 137) % 880 + 10}" cy="${y + 12 + (i * 53) % (h - 20)}" r="${3 + i % 3}"/>`).join('') + '</g>' +
-      `<circle cx="420" cy="${y + h / 2}" r="9" fill="#2A1C12" stroke="#6B4A30" stroke-width="3"/>`,
-    B: (y, h) => '<g fill="#8F4E22" opacity=".7">' + Array.from({ length: 30 }, (_, i) => `<circle cx="${(i * 113) % 880 + 10}" cy="${y + 10 + (i * 41) % (h - 18)}" r="${2 + i % 4}"/>`).join('') + '</g>',
-    C: (y, h) => '<g fill="#B8AA92" stroke="#6E6252" stroke-width="2">' + Array.from({ length: 14 }, (_, i) => `<rect x="${(i * 71) % 860 + 8}" y="${y + 12 + (i * 29) % (h - 40)}" width="${34 + (i * 13) % 30}" height="${18 + (i * 7) % 14}" rx="7" transform="rotate(${(i * 23) % 40 - 20} ${(i * 71) % 860 + 30} ${y + 30})"/>`).join('') + '</g>',
-    R: (y, h) => '<g stroke="#6E737A" stroke-width="3">' + [0.25, 0.5, 0.75].map(f => `<path d="M0,${y + h * f} H900"/>`).join('') + '</g><g stroke="#6E737A" stroke-width="2">' + [120, 340, 560, 780].map((x, i) => `<path d="M${x},${y + h * (i % 2 ? .25 : .5)} v${h * .25}"/>`).join('') + '</g>',
-  };
-  const total = layers.reduce((a, l) => a + CORE_LOOK[l.id].h, 0), k = (560 - 64) / total;
-  layers.forEach(l => { const h = CORE_LOOK[l.id].h * k; out += `<rect x="0" y="${y}" width="900" height="${h + .5}" fill="${CORE_LOOK[l.id].fill}"/>${tex[l.id](y, h)}`; pos[l.id] = [820, y + h / 2]; y += h; });
-  return { svg: out, pos };
+// layer edges in the picture (0 to 505), top to bottom. Level 1 skips broken rock, so it has its own picture.
+const CORE_EDGE = { 5: [58, 101, 203, 317, 403, 505], 4: [58, 111, 238, 379, 505] };
+function coreScene(layers) {
+  const e = CORE_EDGE[layers.length], pos = {};
+  layers.forEach((l, i) => { pos[l.id] = [820, (e[i] + e[i + 1]) / 2]; });
+  return { svg: `<image href="art/soil-core${layers.length === 4 ? '-4' : ''}.jpg" width="900" height="505"/>`, pos };
 }
 STATIONS.core = function () {
   const L = lv(), Co = SO().core, layers = Co.layers.filter(l => l.say[L - 1]), seen = new Set();
-  const { svg, pos } = coreScene(layers, L);
+  const { svg, pos } = coreScene(layers);
   const st = stationShell('core', `
     ${guide(GID(), 'think', `${g()} I pulled up a soil core! Tap each layer, top to bottom, to read it.`)}
     <div class="two">
-      <div class="art" id="coreArt"><svg viewBox="0 0 900 560" role="group" aria-label="Soil layers from the surface down to bedrock">${svg}
+      <div class="art" id="coreArt"><svg viewBox="0 0 900 505" role="group" aria-label="Soil layers from the surface down to bedrock">${svg}
         ${layers.map((l, i) => { const [x, y] = pos[l.id]; return `<g class="node" data-s="${l.id}" tabindex="0" role="button" aria-label="${esc(l.name)}">
           <rect x="${x - 250}" y="${y - 22}" width="220" height="44" rx="22" fill="#FFFFFF" fill-opacity=".88"/>
           <text x="${x - 140}" y="${y + 8}" text-anchor="middle" font-family="Atkinson Hyperlegible,sans-serif" font-weight="700" font-size="21" fill="#2A2620">${esc(l.name)}${L === 3 ? ` (${l.letter})` : ''}</text>
@@ -1955,43 +1927,10 @@ STATIONS.core = function () {
 };
 
 /* 2. Life in a Spoonful: a zoom ladder, so a worm tunnel and a bacterium are never drawn the same size */
-const SPOON_AT = { grains: [585, 150], air: [468, 232], humus: [430, 430], tunnel: [300, 300], water: [452, 318], root: [560, 150], fungi: [650, 420], tiny: [380, 150], bacteria: [520, 262] };
-function spoonScene(L, z) {
-  const R = (k, m) => ((k * 9301 + 49297) % 233280) / 233280 * m;
-  let inner = '';
-  if (z === 10) {
-    // about 7 mm across: sand grains you can see, fine silt and clay between, crumbs of humus, a worm tunnel, air gaps
-    const fine = Array.from({ length: 150 }, (_, k) => `<circle cx="${(210 + R(k * 7 + 1, 520)).toFixed(0)}" cy="${(20 + R(k * 13 + 5, 520)).toFixed(0)}" r="${(1.5 + R(k * 3, 2.5)).toFixed(1)}" fill="${['#B88E5E', '#A88A6A', '#8F6A4A'][k % 3]}"/>`).join('');
-    const sand = [[585, 150, 50], [455, 120, 34], [668, 262, 46], [545, 300, 40], [450, 330, 24], [600, 420, 52], [500, 470, 30], [700, 380, 22], [390, 200, 26], [350, 470, 34], [640, 60, 26]];
-    const air = [[468, 232, 30, 20], [540, 220, 16, 12], [520, 385, 20, 13], [650, 335, 14, 10], [420, 262, 12, 9]].map(([x, y, a, b]) => `<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="#FBF5E8" stroke="#C9B98A" stroke-width="2"/>`).join('');
-    const g = sand.map(([x, y, r], i) => `<path d="M${x - r},${y} q${r * .1},${-r * 1.05} ${r},${-r} q${r * 1.05},${r * .15} ${r},${r} q${-r * .1},${r * 1.05} ${-r},${r} q${-r * 1.05},${-r * .1} ${-r},${-r}z" fill="${['#D8B77A', '#C9A66B', '#E3CFA0', '#BFA070'][i % 4]}" stroke="#7A5A3A" stroke-width="2.5" transform="rotate(${i * 37} ${x} ${y})"/><path d="M${x - r * .4},${y - r * .35} q${r * .3},${-r * .3} ${r * .6},${-r * .1}" fill="none" stroke="#FFFFFF" stroke-opacity=".55" stroke-width="3" stroke-linecap="round"/>`).join('');
-    const humus = '<g fill="#2E2016">' + [[430, 430, 20], [455, 446, 14], [412, 452, 12], [445, 410, 10], [560, 200, 9], [690, 200, 12], [400, 380, 8], [575, 350, 7]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}"/>`).join('') + '</g>';
-    const tunnel = '<circle cx="300" cy="300" r="98" fill="#6B4A30"/><circle cx="300" cy="300" r="84" fill="#2A1C12"/><circle cx="292" cy="296" r="62" fill="#140D08"/><path d="M222,262 q20,-44 70,-50" fill="none" stroke="#8F6A4A" stroke-width="5" stroke-linecap="round" opacity=".7"/>';
-    inner = `<rect width="900" height="560" fill="#C4A57C"/>${fine}${air}${g}${humus}${tunnel}`;
-  } else if (z === 100) {
-    // about 0.7 mm across: one sand grain fills a corner; silt grains, films of water, a root hair, fungus threads
-    const big = '<circle cx="250" cy="560" r="330" fill="#D8B77A" stroke="#7A5A3A" stroke-width="4"/><circle cx="800" cy="90" r="210" fill="#C9A66B" stroke="#7A5A3A" stroke-width="4"/>';
-    const film = '<circle cx="250" cy="560" r="346" fill="none" stroke="#6FB4DC" stroke-width="26" stroke-opacity=".75"/><circle cx="800" cy="90" r="226" fill="none" stroke="#6FB4DC" stroke-width="26" stroke-opacity=".75"/><path d="M452,318 q40,-34 96,-22 q-20,50 -70,62z" fill="#6FB4DC" fill-opacity=".8"/>';
-    const silt = [[330, 120, 18], [300, 190, 12], [392, 232, 15], [610, 330, 16], [660, 372, 11], [700, 470, 17], [600, 500, 12], [520, 110, 10], [250, 150, 9], [730, 330, 9], [470, 60, 13]].map(([x, y, r], i) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${['#A88A6A', '#B89A78', '#9A7C5E'][i % 3]}" stroke="#6E5238" stroke-width="2"/>`).join('');
-    const hum = '<g fill="#2E2016"><path d="M560,400 q30,-20 50,6 q10,30 -24,36 q-34,-6 -26,-42z"/><circle cx="350" cy="170" r="10"/></g>';
-    const fungi = L > 1 ? '<g fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"><path d="M560,560 C600,480 640,440 650,420 C668,380 700,350 760,300 M650,420 C620,400 590,360 560,300 C540,262 500,250 470,200 M690,372 C720,400 760,420 790,470"/></g>' : '';
-    const root = L > 1 ? '<path d="M520,10 C540,80 566,120 560,150 C552,200 500,260 470,300" fill="none" stroke="#7A5A3A" stroke-width="13" stroke-linecap="round"/><path d="M520,10 C540,80 566,120 560,150 C552,200 500,260 470,300" fill="none" stroke="#F1E6C6" stroke-width="9" stroke-linecap="round"/>' : '';
-    const tiny = L > 2 ? '<g fill="#F2DDA0" stroke="#5B4636" stroke-width="2.5"><ellipse cx="380" cy="150" rx="30" ry="17" transform="rotate(-20 380 150)"/><ellipse cx="430" cy="96" rx="18" ry="10" transform="rotate(30 430 96)"/></g><path d="M250,250 q30,-30 60,0 q30,30 60,0" fill="none" stroke="#5B4636" stroke-width="9" stroke-linecap="round"/><path d="M250,250 q30,-30 60,0 q30,30 60,0" fill="none" stroke="#F2DDA0" stroke-width="5" stroke-linecap="round"/>' : '';
-    inner = `<rect width="900" height="560" fill="#FBF5E8"/>${film}${big}${silt}${hum}${fungi}${root}${tiny}`;
-  } else {
-    // about 0.07 mm across (one hair): a silt grain, flakes of clay, a film of water, one fungus thread, and bacteria at last
-    const grain = '<circle cx="250" cy="360" r="238" fill="none" stroke="#6FB4DC" stroke-width="30" stroke-opacity=".7"/><circle cx="250" cy="360" r="224" fill="#B89A78" stroke="#6E5238" stroke-width="4"/>';
-    const clay = Array.from({ length: 34 }, (_, k) => { const x = 480 + R(k * 11 + 3, 270), y = 30 + R(k * 17 + 7, 250); return `<rect x="${x.toFixed(0)}" y="${y.toFixed(0)}" width="${(14 + R(k, 14)).toFixed(0)}" height="5" rx="1.5" fill="#D9C7A0" stroke="#9C8C74" stroke-width="1" transform="rotate(${(R(k * 5, 160) - 80).toFixed(0)} ${x.toFixed(0)} ${y.toFixed(0)})"/>`; }).join('');
-    const thread = '<path d="M520,580 C560,470 640,430 660,330 C676,250 740,200 790,150" fill="none" stroke="#9C8C74" stroke-width="40" stroke-linecap="round"/><path d="M520,580 C560,470 640,430 660,330 C676,250 740,200 790,150" fill="none" stroke="#FFFFFF" stroke-width="33" stroke-linecap="round"/>';
-    const bact = '<g fill="#B4562A" stroke="#6E2F12" stroke-width="1.5">' + [[490, 230, 30], [512, 252, -20], [540, 238, 70], [500, 276, 10], [536, 270, -50], [470, 262, 60], [556, 300, 20], [600, 392, -30], [628, 420, 40], [590, 430, 80], [440, 180, -10], [700, 300, 50], [716, 330, -40], [420, 470, 15], [452, 492, -60], [300, 150, 35]].map(([x, y, r]) => `<rect x="${x - 10}" y="${y - 4.5}" width="20" height="9" rx="4.5" transform="rotate(${r} ${x} ${y})"/>`).join('') + '</g>';
-    inner = `<rect width="900" height="560" fill="#EAF4F8"/>${clay}${grain}${thread}${bact}`;
-  }
-  return `<defs><clipPath id="lens"><circle cx="470" cy="280" r="262"/></clipPath></defs>
-    <rect width="900" height="560" fill="#F6EBD3"/>
-    <g clip-path="url(#lens)">${inner}</g>
-    <circle cx="470" cy="280" r="262" fill="none" stroke="#5B4636" stroke-width="12"/>
-    <g transform="translate(46 480) rotate(-30)"><ellipse cx="0" cy="0" rx="46" ry="26" fill="#C9D3DC" stroke="#5B4636" stroke-width="4"/><ellipse cx="0" cy="-2" rx="34" ry="16" fill="#6B4A30"/><rect x="44" y="-7" width="90" height="14" rx="7" fill="#C9D3DC" stroke="#5B4636" stroke-width="4"/></g>
-    <path d="M112,462 L236,424" stroke="#5B4636" stroke-width="3" stroke-dasharray="8 6"/>
+const SPOON_AT = { grains: [585, 150], air: [500, 256], humus: [430, 430], tunnel: [300, 300], water: [518, 350], root: [560, 150], fungi: [650, 420], tiny: [440, 142], bacteria: [520, 262] };
+function spoonScene(z) {
+  return `<image href="art/spoon-${z}.jpg" x="-48" width="996" height="560" preserveAspectRatio="xMidYMid slice"/>
+    <path d="M150,410 L214,372" stroke="#5B4636" stroke-width="3" stroke-dasharray="8 6"/>
     <g><rect x="748" y="14" width="140" height="50" rx="25" fill="#5B4636"/><text x="818" y="48" text-anchor="middle" font-family="Young Serif,Georgia,serif" font-size="26" fill="#FFFFFF">×${z.toLocaleString('en-US')}</text></g>`;
 }
 STATIONS.spoon = function () {
@@ -2014,7 +1953,7 @@ STATIONS.spoon = function () {
     $('#spoonSeen').textContent = `Found ${seen.size} of ${spots.length}.` + (seen.size < spots.length && !left ? ' Nothing more at this zoom. Try another one!' : ''); };
   const draw = () => {
     const zm = Z[zi], here = spots.filter(s => s.z === zm.z);
-    svg.innerHTML = spoonScene(L, zm.z) + here.map(s => { const [x, y] = SPOON_AT[s.id]; return `<g class="node ${seen.has(s.id) ? 'seen' : ''}" data-s="${s.id}" tabindex="0" role="button" aria-label="${esc(s.name)}">
+    svg.innerHTML = spoonScene(zm.z) + here.map(s => { const [x, y] = SPOON_AT[s.id]; return `<g class="node ${seen.has(s.id) ? 'seen' : ''}" data-s="${s.id}" tabindex="0" role="button" aria-label="${esc(s.name)}">
       <circle class="ring" cx="${x}" cy="${y}" r="24" fill="#FFFFFF" stroke="#B4562A" stroke-width="5"/>
       <text x="${x}" y="${y + 8}" text-anchor="middle" font-family="Young Serif,Georgia,serif" font-size="22" fill="#2A2620">${num(s.id)}</text>${TICK(x + 20, y - 20)}</g>`; }).join('');
     st.querySelectorAll('#zseg .segbtn').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.i === zi)));
@@ -2208,5 +2147,5 @@ paintBar(); render();
 </script>
 <!-- app-version: start -->
 <!-- Kept in step with BATON.md. To change it, change BATON.md and run tools/sync_versions.py. -->
-<script>window.APP_VERSION={"app": "Earth Lab", "code": "WGT-116", "version": "v2", "date": "2026-12-25"};</script>
+<script>window.APP_VERSION={"app": "Earth Lab", "code": "WGT-116", "version": "v3", "date": "2026-12-25"};</script>
 <!-- app-version: end -->
