@@ -683,7 +683,7 @@ const STARS=[
   {m:40,col:'#7AA5FF',cn:'blue',temp:42000,r:10,life:'about 4 million years',end:'bh'},
 ];
 let ST_I=4;
-const stEnd=s=>s.end==='bh'?'a supernova, then a black hole':s.end==='ns'?'a supernova, then a neutron star':s.m<0.5?'slowly fades to a white dwarf':'a red giant, then a white dwarf';
+const stEnd=s=>s.end==='bh'?`a supernova, then ${s.m<30?'probably ':''}a black hole`:s.end==='ns'?'a supernova, then a neutron star':s.m<0.5?'slowly fades to a white dwarf':'a red giant, then a white dwarf';
 const stMass=s=>s.m===1?'the same as the Sun':s.m<1?`${fmtNum(s.m)} of the Sun's mass`:`${s.m} Suns`;
 function stMix(a,b,t){const h=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)),A=h(a),B=h(b);return '#'+A.map((v,i)=>Math.round(v+(B[i]-v)*t).toString(16).padStart(2,'0')).join('');}
 const ST_TASKS=[
@@ -693,7 +693,7 @@ const ST_TASKS=[
   [['Make a star that lives longer than the Sun.',s=>s.m<1,'Small stars sip their fuel slowly.','Small stars burn their fuel so slowly that they outlive the big ones by billions of years.'],
    ['Make a star that ends in a supernova.',s=>s.end!=='wd','It takes a star of about 10 Suns or more.','Only heavy stars explode. The blast scatters the stuff that new stars and planets are made from.'],
    ['Make the smallest star.',s=>s.m===0.1,'Slide all the way down.','The smallest stars are dim red dwarfs. They are the most common stars in our galaxy.']],
-  [['Make a star that ends as a black hole.',s=>s.end==='bh','Only the very heaviest stars leave a black hole.','A black hole\'s gravity is so strong that not even light can get out.'],
+  [['Make a star that ends as a black hole.',s=>s.end==='bh','Only the very heaviest stars leave a black hole.','A black hole\'s gravity is so strong that not even light can get out. Scientists are still working out exactly how heavy a star must be to leave one.'],
    ['Make a white star with a surface near 8,700 °C.',s=>s.m===2,'It is a bit heavier than the Sun.','Sirius, the brightest star in our night sky, is a white star about twice the Sun\'s mass.'],
    ['Make a star heavier than the Sun that still ends as a white dwarf.',s=>s.m>1&&s.end==='wd','Heavier than the Sun, but not heavy enough to explode.','Stars up to about 8 Suns end quietly, as a white dwarf about the size of Earth.']],
   [['Make a star that lives about 100 million years.',s=>s.m===5,'Shorter than the Sun\'s life, so it must be heavier.','That sounds long, but it is 100 times shorter than the Sun\'s life.'],
@@ -728,7 +728,7 @@ function starLab(T,work,pad,done){
     if(small)stages.push(['fade',2.6,'Tiny red stars never swell up. Very slowly, it cools and fades into a white dwarf.']);
     else{stages.push(['swell',2.6,big?'Its fuel runs low. It swells into a red supergiant.':'Its fuel runs low. It swells into a red giant.']);
       stages.push(big?['boom',2.4,'Supernova! The star blows itself apart.']:['puff',2.6,'It gently puffs its outer layers into space.']);}
-    stages.push(['rest',1.8,s.end==='bh'?'What is left is a black hole.':s.end==='ns'?'What is left is a neutron star, the size of a city.':'What is left is a white dwarf, about the size of Earth.']);
+    stages.push(['rest',1.8,s.end==='bh'?`What is left is ${s.m<30?'probably ':''}a black hole.`:s.end==='ns'?'What is left is a neutron star, the size of a city.':'What is left is a white dwarf, about the size of Earth.']);
     const render=(id,p,t)=>{const e=p*p*(3-2*p);
       if(id==='cloud'){set(cl,{opacity:(0.5*(1-e)).toFixed(2),transform:`scale(${(1-0.8*e).toFixed(3)})`});set(st,{r:(R*e).toFixed(1),fill:s.col,opacity:e.toFixed(2)});set(gl,{r:(R*1.5*e).toFixed(1),fill:s.col,opacity:(.22*e).toFixed(2)});}
       else if(id==='shine'){set(cl,{opacity:0});set(st,{r:R.toFixed(1),fill:s.col,opacity:1});set(gl,{r:(R*1.5+3*Math.sin(t*2.2)).toFixed(1),opacity:(.22+.06*Math.sin(t*2.2)).toFixed(2)});}

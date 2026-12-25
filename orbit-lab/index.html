@@ -436,7 +436,26 @@ h1,h2,h3{font-family:var(--display);font-weight:400;letter-spacing:1.5px;margin:
 .mm-steps{min-height:1.5em;font-size:17px;font-weight:600;font-variant-numeric:tabular-nums}
 .mm-q{font-weight:800;font-size:clamp(26px,4.6vw,42px);font-variant-numeric:tabular-nums}
 /* ---------- Stardust (Stars and Galaxies) ---------- */
-.sd-box{position:relative;width:100%;max-width:calc(42vh*1.5);align-self:center;aspect-ratio:3/2;cursor:pointer}
+.sd-body{display:flex;flex-direction:column;gap:16px}
+.sd-stage{display:grid;grid-template-columns:minmax(0,1fr);gap:14px 20px}
+.sd-side{display:flex;flex-direction:column;gap:12px;min-width:0}
+@media (orientation:portrait){.sd-stage.hunt .sd-box{max-width:calc(28vh*1.5)}}
+@media (min-width:1000px) and (orientation:landscape){
+  .sd-stage{grid-template-columns:minmax(0,auto) minmax(260px,1fr)}
+  .sd-box{width:calc(42vh*1.5)!important;max-width:100%!important}
+  .sd-side{grid-column:2;grid-row:1}.sd-moves,.sd-cap{grid-column:1/-1}
+}
+.sd-side>.sd-count{flex:none}.sd-side>.sd-count b{font-size:24px}
+.sd-hole{position:absolute;left:50%;top:50%;height:10%;aspect-ratio:1;transform:translate(-50%,-50%);border:3px solid var(--orange);border-radius:50%;opacity:0;pointer-events:none}
+.sd-mass{font-size:17px;font-weight:700}.sd-mass b{color:var(--yellow)}
+.sd-about{margin:0;font-size:16px}
+.sd-logtitle{font-size:17px;font-weight:700;margin-bottom:8px}
+.sd-cells{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px}
+@media (max-width:640px){.sd-cells{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.sd-cell{display:flex;flex-direction:column;align-items:center;padding:6px 2px;border:3px solid var(--ink);border-radius:8px;background:var(--navy);font-size:16px;font-weight:700;color:var(--muted)}
+.sd-cell b{font-size:22px;color:var(--cream);font-variant-numeric:tabular-nums}.sd-cell.now{border-color:var(--yellow)}
+.sd-logdone{margin:10px 0 0;font-size:17px;font-weight:700;color:var(--yellow)}
+.sd-box{position:relative;width:100%;max-width:calc(35vh*1.5);justify-self:center;aspect-ratio:3/2;cursor:pointer}
 .sd-canvas,.sky .sd-svg{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none;max-height:none}
 .sd-cap{font-size:18px}
 .sd-counts{display:flex;flex-wrap:wrap;gap:10px}
@@ -2396,7 +2415,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#overlay').hidd
 
 <!-- app-version: start -->
 <!-- Kept in step with BATON.md. To change it, change BATON.md and run tools/sync_versions.py. -->
-<script>window.APP_VERSION={"app": "Orbit Lab", "code": "WGT-109", "version": "v20", "date": "2026-12-25"};</script>
+<script>window.APP_VERSION={"app": "Orbit Lab", "code": "WGT-109", "version": "v21", "date": "2026-12-25"};</script>
 <!-- app-version: end -->
 </body>
 </html>
