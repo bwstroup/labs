@@ -161,6 +161,19 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .binbtn i{display:block;width:26px;height:8px;border-radius:4px}
 .binbtn span{font-size:13px;color:var(--muted)}
 .binbtn .n{font:700 14px var(--body);color:var(--ink)}
+.fb.note{background:var(--chip)}
+.trees{display:grid;gap:12px;grid-template-columns:repeat(3,minmax(0,1fr))}.trees.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.treebtn{border:3px solid var(--line);background:#EAF4F8;color:#2A2620;border-radius:14px;padding:8px;display:grid;gap:2px;justify-items:center;min-width:0}
+.treebtn svg{width:100%;max-width:220px;height:auto}.treebtn b{font:400 20px/1.15 var(--display)}.treebtn span{font-size:16px;color:#55645D}
+.treebtn.goal{border-color:#B9861B;background:#FFF6DC}.treebtn.sel{border-color:#2A2620}
+.treebtn:focus-visible,.rankbtn:focus-visible{outline:3px solid var(--macaw);outline-offset:2px}
+.rank{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.rankbtn{border:2px solid var(--line);background:var(--sheet);border-radius:12px;min-height:60px;padding:8px 12px;display:flex;gap:12px;align-items:center}
+.rankbtn i{width:36px;height:36px;flex:none;border-radius:50%;border:2px dashed var(--muted);display:grid;place-items:center;font:700 18px/1 var(--body)}
+.rankbtn[aria-pressed="true"] i{background:var(--leaf);border:0;color:#fff}.btn:disabled{opacity:.5}
+.landt{border-collapse:collapse;width:100%}.landt th,.landt td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);font-size:17px}
+.station{scroll-margin-top:90px}
+.found{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
 .sortcard{display:grid;gap:10px;justify-items:center;text-align:center}
 .sortcard .photo{width:min(100%,340px)}
 .wordcard{width:min(100%,340px);min-height:140px;display:grid;place-items:center;text-align:center;background:#FFFDF6;border:2px dashed #C9B98A;border-radius:14px;padding:18px;font:400 24px/1.25 var(--display);color:#2A2620}
@@ -195,6 +208,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 @keyframes pop{50%{transform:scale(1.08)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media (max-width:860px){.home,.two{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){.trees.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.trees{gap:8px}.treebtn b{font-size:18px}}
 @media (max-width:520px){
   body{font-size:17px}
   .dial button span{display:none}
@@ -601,13 +615,13 @@ window.EARTH = {
     { id: 'cycles', n: 1, name: 'Cycles', place: 'Cloud Deck', guide: 'mei', open: true },
     { id: 'weather', n: 2, name: 'Weather and Climate', place: 'Weather Bridge', guide: 'mei', open: true },
     { id: 'soil', n: 3, name: 'Soil', place: 'Sample Winch', guide: 'kai', open: true },
-    { id: 'farming', n: 4, name: 'Food and Farming', place: 'Flyover Gallery', guide: 'kai' },
+    { id: 'farming', n: 4, name: 'Food and Farming', place: 'Flyover Gallery', guide: 'kai', open: true },
     { id: 'energy', n: 5, name: 'Energy', place: 'Engine Room', guide: 'tomas' },
     { id: 'water', n: 6, name: 'Water', place: 'Map Room', guide: 'amara' },
     { id: 'waste', n: 7, name: 'Waste and Recycling', place: 'Cargo Hold', guide: 'tomas' },
     { id: 'conservation', n: 8, name: 'Conservation', place: 'Rescue Log', guide: 'amara' },
   ],
-  welcome: 'Welcome aboard the Skyship Earthwatch! The Cloud Deck, the Weather Bridge and the Sample Winch are open. The other decks open one by one.',
+  welcome: 'Welcome aboard the Skyship Earthwatch! The Cloud Deck, the Weather Bridge, the Sample Winch and the Flyover Gallery are open. The other decks open one by one.',
 
   /* ================= Zone 1: Cycles ================= */
   cycles: {
@@ -1335,10 +1349,289 @@ window.EARTH = {
     },
   },
 
+  /* ================= Zone 4: Food and Farming =================
+     Sources (checked Dec 25, 2026): land per food, Poore & Nemecek 2018 via Our World in Data; Ohio farms, USDA 2022 Census of Agriculture;
+     egg, soybean and Swiss cheese ranks, Ohio Legislative Service Commission and Ohio Dept. of Agriculture; organic rules, 7 CFR 205;
+     organic yields, Ponisio 2015; living things, Tuck 2014; biodynamic preparations, Chalker-Scott 2013; feed, Mottet 2017 (FAO);
+     corn, Purdue and Iowa State Extension; soybeans and apples, Ohio State Extension. */
+  farming: {
+    hello: [
+      'Welcome to the Flyover Gallery! From up here you can see where dinner starts. Can you guess what grows in the most Ohio fields?',
+      'Every meal starts on a farm, and farms need sun, soil, water and often bees. Let’s fly over and see how it all fits together.',
+      'Growing food uses more land than anything else people do. Let’s look at real numbers and see how farmers make every field count.',
+    ],
+    stations: [
+      { id: 'flyover', title: 'Ohio Flyover', blurb: 'Look down on a farm. What is each part for?', badge: 'Farm Spotter' },
+      { id: 'pollen', title: 'Bee Delivery', blurb: 'Be the bee. Carry pollen so apples can grow.', badge: 'Pollen Pilot' },
+      { id: 'land', title: 'How Much Land?', blurb: 'Guess which foods need the most room.', badge: 'Land Measurer' },
+      { id: 'ways', title: 'Ways to Farm', blurb: 'Sort what farmers do. Then see what tests found.', badge: 'Farm Fact Checker' },
+      { id: 'quiz', title: 'Quick Quiz', blurb: 'Eight questions at your level.', badge: 'Flyover Expert' },
+      { id: 'mission', title: 'Paper Mission: Dinner Map', blurb: 'Find out where one dinner came from.', badge: 'Dinner Detective', paper: true },
+    ],
+
+    /* 1. Ohio Flyover: tap each numbered part. say[L-1] null = not shown at that level. The picture is September, so apples and pumpkins are ripe. */
+    flyover: {
+      spots: [
+        { id: 'corn', name: 'Corn', say: [
+          'This is corn, but not the kind you eat off the cob. It’s field corn. Most of it feeds animals or gets made into fuel.',
+          'About 99 out of 100 Ohio corn plants are field corn, not sweet corn. It becomes animal feed, fuel for cars, and a little of our food.',
+          'Field corn becomes livestock feed, ethanol fuel and ingredients like corn meal. Each corn silk catches pollen on the wind and can grow one kernel.',
+        ] },
+        { id: 'soy', name: 'Soybeans', say: [
+          'These low, bushy plants are soybeans. Ohio farmers plant more of them than any other crop!',
+          'Soybeans fill the most Ohio fields. They’re pressed into cooking oil, and what’s left feeds animals. Some become tofu and soy milk.',
+          'Ohio planted about 4.9 million acres of soybeans in 2025, more than corn. They’re legumes, so root bumps full of bacteria help feed them nitrogen.',
+        ] },
+        { id: 'dairy', name: 'Dairy barn', say: [
+          'Cows live here. They eat grass, hay and corn, and they make milk. Milk becomes cheese, butter and ice cream.',
+          'A cow’s stomach has four parts, so it can eat grass that people can’t. It turns grass and grain into milk.',
+          'Ohio makes more Swiss cheese than any other state. Cows can live on grass, hay and leftovers from other crops that people can’t eat.',
+        ] },
+        { id: 'hens', name: 'Hen house', say: [
+          'Hens live here and lay eggs. A good hen lays an egg most days.',
+          'Ohio is one of the top egg states. Hens eat mostly corn and soybean meal, so those big fields feed them too.',
+          'Ohio ranked second in the country for eggs in 2022. Most hens eat ground corn and soybean meal, so an egg starts in a crop field.',
+        ] },
+        { id: 'orchard', name: 'Orchard and beehives', say: [
+          'Apples ripen here in the fall. In spring, bees from those little boxes visited the flowers. No bees, hardly any apples!',
+          'Bees carry pollen from tree to tree in spring. By fall, the flowers they visited have turned into apples.',
+          'Most apple trees need pollen from a different kind of apple that blooms at the same time. Hives near the trees help get the job done.',
+        ] },
+        { id: 'pumpkins', name: 'Pumpkin patch', say: [
+          'Pumpkins grow on long vines on the ground. Their big yellow flowers need bees too.',
+          'A pumpkin vine has two kinds of flowers. Bees have to carry pollen from one kind to the other before a pumpkin can grow.',
+          'Pumpkins need insects to pollinate them. Wild squash bees, which nest in the ground, do much of the work early in the morning.',
+        ] },
+        { id: 'cover', name: 'Green winter field', say: [
+          null,
+          'The crop here is already picked, but the field isn’t bare. The farmer planted a cover crop so roots hold the soil all winter.',
+          'This is a cover crop, like rye or clover. It holds soil against wind and rain. You met cover crops on the Soil Clock!',
+        ] },
+        { id: 'stream', name: 'Trees by the stream', say: [
+          null,
+          'Farmers leave a strip of trees and grass beside a stream. It catches soil and fertilizer before they wash into the water.',
+          'This strip is called a buffer. It slows rain running off the field, so less soil and fertilizer reach the stream. Extra fertilizer in Lake Erie feeds harmful algae.',
+        ] },
+        { id: 'house', name: 'Farmhouse', say: [
+          null,
+          null,
+          'In 2022 Ohio had 76,009 farms. The average was 180 acres, and plenty are much smaller. An acre is a bit smaller than a football field.',
+        ] },
+      ],
+      tasks: [
+        [ { q: 'What do most Ohio corn fields grow?', a: 'Corn for animals and fuel', w: ['Corn on the cob', 'Popcorn'], why: 'Almost all of it is field corn.' },
+          { q: 'Which two need bees?', a: 'Apples and pumpkins', w: ['Corn and grass', 'Eggs and milk'], why: 'Bees carry pollen between their flowers.' } ],
+        [ { q: 'How do soybean fields help make eggs?', a: 'Hens eat soybean meal', w: ['Hens nest in soybeans', 'Eggs grow on the plants'], why: 'Many foods from animals start in a crop field.' },
+          { q: 'Why leave trees beside a stream?', a: 'They catch soil and fertilizer', w: ['They make it rain', 'They warm the water'], why: 'Cleaner water flows out of the farm.' } ],
+        [ { q: 'What can cows eat that people can’t?', a: 'Grass and hay', w: ['Apples', 'Corn meal'], why: 'That lets farms make food from land that is hard to plant.' },
+          { q: 'What happens if extra fertilizer reaches Lake Erie?', a: 'It feeds harmful algae', w: ['The lake freezes sooner', 'Fish stop needing food'], why: 'That’s one big reason farmers plant buffer strips.' } ],
+      ],
+      done: [
+        'You know what every part of the farm is for!',
+        'Crops feed animals, bees feed orchards, and plants guard the soil. It’s all connected.',
+        'You read a whole farm from the air, right down to the stream.',
+      ],
+    },
+
+    /* 2. Bee Delivery. Each round: goal tree g, and trees left to right [kind, state]. state: open, closed (still buds), gone (petals dropped).
+       A delivery works from an open tree of a different kind that isn't Jonagold (a triploid: its pollen hardly works; Stark Bro's chart, WSU Extension). */
+    pollen: {
+      ask: [
+        'You’re the bee! Tap a tree to pick up its pollen. Then tap the tree with the gold sign.',
+        'You’re the bee! Look closely at the flowers. Which tree has pollen that will work for the gold sign tree?',
+        'You’re the bee! Three things can go wrong: same kind, wrong time, or pollen that doesn’t work. Pick well.',
+      ],
+      rounds: [
+        [ { g: 1, trees: [['Gala', 'open'], ['Gala', 'open'], ['Honeycrisp', 'open']] },
+          { g: 0, trees: [['Honeycrisp', 'open'], ['Honeycrisp', 'open'], ['Gala', 'open']] },
+          { g: 2, trees: [['Golden Delicious', 'open'], ['Gala', 'open'], ['Gala', 'open']] } ],
+        [ { g: 1, trees: [['Honeycrisp', 'closed'], ['Gala', 'open'], ['Gala', 'open'], ['Golden Delicious', 'open']] },
+          { g: 3, trees: [['Golden Delicious', 'gone'], ['Honeycrisp', 'open'], ['Gala', 'open'], ['Gala', 'open']] },
+          { g: 0, trees: [['Honeycrisp', 'open'], ['Gala', 'gone'], ['Crabapple', 'open'], ['Golden Delicious', 'closed']] } ],
+        [ { g: 2, trees: [['Jonagold', 'open'], ['Gala', 'open'], ['Honeycrisp', 'open'], ['Golden Delicious', 'closed']] },
+          { g: 0, trees: [['Gala', 'open'], ['Jonagold', 'open'], ['Honeycrisp', 'gone'], ['Crabapple', 'open']] },
+          { g: 1, trees: [['Gala', 'open'], ['Jonagold', 'open'], ['Golden Delicious', 'gone'], ['Jonagold', 'open']] } ],
+      ],
+      no: {
+        same: 'Those two trees are the same kind. Most apples need pollen from a different kind.',
+        closed: 'Those flowers are still closed, so there’s no pollen yet. Find a tree with open flowers.',
+        gone: 'Those petals have already dropped. The pollen is gone. Find a tree with open flowers.',
+        weak: 'Jonagold makes lovely apples, but its pollen hardly works for other trees. Try another kind.',
+      },
+      yes: 'It worked! Now the flower can grow into an apple.',
+      tasks: [
+        [ { q: 'Why does a bee visit flowers?', a: 'To get food', w: ['To hide from rain', 'To water them'], why: 'Bees come for sweet nectar and pollen. Moving pollen around is a lucky accident!' },
+          { q: 'What do most apple trees need to make apples?', a: 'Pollen from a different kind of apple', w: ['Pollen from corn', 'Snow in summer'], why: 'That’s what you just delivered.' } ],
+        [ { q: 'Corn doesn’t need bees. What moves its pollen?', a: 'Wind', w: ['Worms', 'Rivers'], why: 'Light corn pollen blows from the tassels to the silks.' },
+          { q: 'Why plant two kinds of apples that bloom at the same time?', a: 'So bees can carry pollen between them', w: ['So they get the same sunshine', 'So the apples look alike'], why: 'If one blooms too late, there’s no pollen to share.' } ],
+        [ { q: 'About how much of the food people grow comes from crops that pollinators help?', a: 'About a third', w: ['Almost none', 'All of it'], why: 'Wheat, rice and corn use wind or pollinate themselves. Many fruits, nuts and vegetables need animals.' },
+          { q: 'How do soybeans get pollinated?', a: 'Each flower mostly pollinates itself', w: ['Only by bats', 'Only by wind'], why: 'Soybeans don’t need insects, but their flowers still feed bees.' } ],
+      ],
+      done: [
+        'Special delivery! You helped apples grow.',
+        'Right kind, right time. You think like an orchard bee!',
+        'Kind, timing and good pollen: you could help plan an orchard.',
+      ],
+    },
+
+    /* 3. How Much Land? Square meters of land, for one year, to make food with 100 grams of protein. World averages, Poore & Nemecek 2018.
+       The picture draws each food as a square of land, all at one scale. */
+    land: {
+      foods: [
+        { id: 'tofu', name: 'Tofu', m2: 2.2, kind: 'plant', lv: [2, 3] },
+        { id: 'beans', name: 'Beans', m2: 7.3, kind: 'plant', lv: [1, 3] },
+        { id: 'chicken', name: 'Chicken', m2: 7.1, kind: 'animal', lv: [2] },
+        { id: 'pork', name: 'Pork', m2: 10.7, kind: 'animal', lv: [1, 2, 3] },
+        { id: 'milk', name: 'Milk', m2: 27.1, kind: 'animal', lv: [2, 3] },
+        { id: 'cheese', name: 'Cheese', m2: 39.8, kind: 'animal', lv: [1, 3] },
+        { id: 'beef', name: 'Beef', m2: 163.6, kind: 'animal', lv: [1, 2, 3] },
+      ],
+      ask: [
+        'Some foods need a tiny patch of land. Some need a lot. Guess! Tap the foods in order, from the least land to the most.',
+        'Each food here gives the same amount of protein, the stuff that builds muscles. Tap them in order, from the least land to the most.',
+        'Same protein, very different land. Predict the order from least to most, then check it against real measurements.',
+      ],
+      fair: [
+        'Beef needs the most land because cattle eat lots of grass before they grow up. Some of that grass grows where crops can’t.',
+        'Animals have to eat plants first, and that takes extra land. But a lot of grazing land is too steep, dry or rocky for crops, and cattle can use it. Beef from dairy herds needs much less land than the beef shown here, about 22.',
+        'These are world averages, and farms differ a lot. Worldwide, about 86% of what farm animals eat is stuff people don’t eat now, like grass and stalks. But some pasture and feed fields could grow food for people instead. The beef here is from cattle raised just for beef. Beef from dairy herds needs much less land, about 22.',
+      ],
+      tasks: [
+        [ { q: 'Which needs the most land?', a: 'Beef', w: ['Beans', 'Pork'], why: 'Look at the biggest square!' },
+          { q: 'Why do foods from animals often need more land?', a: 'The animals eat plants first', w: ['Animals plant the seeds', 'Barns are as big as cities'], why: 'You need land for the animal and for its food.' } ],
+        [ { q: 'The beef in this picture needs about how many times as much land as chicken?', a: 'About 23 times', w: ['About 2 times', 'About the same'], why: '163.6 divided by 7.1 is about 23.' },
+          { q: 'How can steep, rocky land still make food?', a: 'Cattle or sheep can graze on it', w: ['It can’t make any food', 'Plant wheat on the rocks'], why: 'They turn grass into milk and meat.' } ],
+        [ { q: 'Chicken isn’t in this picture. It needs 7.1 square meters, and beans need 7.3. What’s the fairest thing to say?', a: 'They need about the same land', w: ['Beans need far more land', 'Chicken needs no land'], why: 'The gap is tiny, and farms differ much more than that. Numbers this close are a tie.' },
+          { q: 'Why do scientists compare foods by protein, not by weight?', a: 'So it’s a fair match of what the food gives you', w: ['Protein is easier to spell', 'Weight can’t be measured'], why: 'A pound of milk is mostly water, so comparing pounds could fool you.' } ],
+      ],
+      done: [
+        'You measured dinner in squares of land!',
+        'Same protein, different land. Now you can explain why.',
+        'You checked a prediction against real data, and you kept it fair.',
+      ],
+    },
+
+    /* 4. Ways to Farm: what farmers do (sort), kept apart from what tests found (cards after the sort). */
+    ways: {
+      bins: [
+        { id: 'conv', name: 'Conventional', color: '#C9862A' },
+        { id: 'org', name: 'Organic', color: '#6FAE5A' },
+        { id: 'bio', name: 'Biodynamic', color: '#7A5AA0' },
+        { id: 'any', name: 'Any of them', color: '#3E86B8' },
+      ],
+      key: [
+        '<b>Conventional:</b> the most common way. It can use lab-made fertilizer and sprays. <b>Organic:</b> follows the government’s organic rules. <b>Biodynamic:</b> like organic, plus some special steps of its own.',
+        '<b>Conventional:</b> the most common way, with the most tools allowed. <b>Organic:</b> follows the USDA’s organic rules. <b>Biodynamic:</b> starts like organic, then adds its own special steps.',
+        '<b>Conventional:</b> the most common system. <b>Organic:</b> certified under USDA rules. <b>Biodynamic:</b> organic-style rules plus its own preparations, checked by a private group.',
+      ],
+      hint: { conv: 'Is it something lab-made that the others mostly can’t use?', org: 'Is it about the government’s label or rules?', bio: 'Is it one of the special extra steps?', any: 'Could every farmer do this?' },
+      cards: [
+        { t: 'Can use most lab-made (synthetic) fertilizers', a: 'conv', lv: 1, why: 'The other two mostly use things like compost and manure.' },
+        { t: 'Can use most lab-made weed killers, if they follow the label', a: 'conv', lv: 1, why: 'Organic and biodynamic rules don’t allow most of these.' },
+        { t: 'The green and white USDA seal has this word on it', a: 'org', lv: 1, why: 'The seal says “USDA Organic”.' },
+        { t: 'Buries cow horns packed with manure, then uses it on the fields', a: 'bio', lv: 1, why: 'That’s a special biodynamic step.' },
+        { t: 'Has its own special planting calendar, based on the Moon and stars', a: 'bio', lv: 1, why: 'Some other farmers plant by the Moon too, but this calendar was made for biodynamic farming.' },
+        { t: 'Checks the weather before planting', a: 'any', lv: 1, why: 'Every farmer watches the weather!' },
+        { t: 'Can grow corn one year and beans the next', a: 'any', lv: 1, why: 'Taking turns with crops helps any field.' },
+        { t: 'Can plant GMO seeds (seeds with genes changed in a lab)', a: 'conv', lv: 2, why: 'Organic and biodynamic farms can’t use them.' },
+        { t: 'Must follow the government’s National List of sprays to use the USDA seal', a: 'org', lv: 2, why: 'Organic farms can spray, but only with things the rules allow.' },
+        { t: 'Mixes herbs like yarrow and chamomile into compost in a special way', a: 'bio', lv: 2, why: 'These are called biodynamic preparations.' },
+        { t: 'Can plant cover crops to protect the soil', a: 'any', lv: 2, why: 'Roots hold soil no matter who planted them.' },
+        { t: 'The most common way to farm in the United States', a: 'conv', lv: 3, why: 'Most U.S. farmland is farmed this way.' },
+        { t: 'Must go 3 years without banned sprays to earn the green and white USDA seal', a: 'org', lv: 3, why: 'That’s in the USDA organic rules.' },
+        { t: 'Its label comes from a private group called Demeter', a: 'bio', lv: 3, why: 'The USDA seal and the Demeter label are different things.' },
+        { t: 'Can use a tractor steered by satellites', a: 'any', lv: 3, why: 'No farming rules ban a clever tractor.' },
+        { t: 'Tries to see the whole farm as one living thing', a: 'bio', lv: 3, why: 'That’s a main idea of biodynamic farming.' },
+      ],
+      /* what tests found: shown only after the sort, so practice and evidence stay apart */
+      found: [
+        ['Organic fields usually grow about one-fifth less food than conventional fields the same size.', 'Organic fields usually have more kinds of wild plants and bugs.', 'When scientists tested the cow horn mixes, they didn’t find good proof that they help.'],
+        ['In 115 studies, organic fields grew about one-fifth less food on the same land.', 'Organic fields had about 30% more kinds of living things, on average.', 'A review of tests found that biodynamic farms and organic farms usually do about the same. The special mixes rarely made a difference.'],
+        ['Across 115 studies, organic yields averaged about 19% lower. The gap shrank when organic farms rotated crops or grew several together and the conventional farms didn’t.', 'Organic fields had about 30% more kinds of living things on average. The cost is needing more land to grow the same food.', 'A 2013 review found the biodynamic preparations rarely improved anything beyond organic. Good compost and crop rotation help either way.'],
+      ],
+      tasks: [
+        [ { q: 'What did tests find about organic fields?', a: 'More kinds of plants and bugs, but less food', w: ['They grow twice as much', 'Nothing can live there'], why: 'Each way has something it does well.' } ],
+        [ { q: 'A label says a farm buries cow horns. What does that tell you?', a: 'What the farmer does, not whether it works', w: ['That it’s proven to work', 'That the food is unsafe'], why: 'To know if something works, you need a fair test.' } ],
+        [ { q: 'Organic fields have more wildlife but grow less food per acre. What’s the trade-off?', a: 'You may need more land for the same food', w: ['There isn’t one', 'You need fewer farms'], why: 'Good choices mean looking at both sides.' } ],
+      ],
+      done: [
+        'You can tell what farmers do from what tests found!',
+        'Doing something and proving it works are two different things. Nice work!',
+        'That’s real science: ask what’s done, then ask what’s been tested.',
+      ],
+    },
+
+    /* 5. Quick Quiz: 8 per level; the last one in each level looks back at an earlier deck */
+    quiz: [
+      [ // Level 1
+        { q: 'Which crop fills the most Ohio fields?', a: 'Soybeans', w: ['Pumpkins', 'Bananas'], why: 'Soybeans first, then corn.' },
+        { q: 'Most Ohio corn is grown for…', a: 'Animals and fuel', w: ['Corn on the cob', 'Decorations'], why: 'It’s called field corn.' },
+        { q: 'What do bees carry from flower to flower?', a: 'Pollen', w: ['Seeds', 'Water'], why: 'Pollen helps the flower grow into fruit.' },
+        { q: 'Which food comes from an animal?', a: 'Cheese', w: ['Tofu', 'Bread'], why: 'Cheese is made from milk. Tofu is made from soybeans.' },
+        { q: 'Which needs the most land?', a: 'Beef', w: ['Beans', 'Pork'], why: 'Cattle eat lots of grass while they grow.' },
+        { q: 'The green and white USDA seal says…', a: 'Organic', w: ['Delicious', 'Homemade'], why: 'It means the farm followed the organic rules.' },
+        { q: 'Most apple trees need pollen from…', a: 'A different kind of apple tree', w: ['A corn plant', 'Its own roots'], why: 'Bees do the delivering.' },
+        { q: 'Look back: which soil layer is best for growing food?', a: 'Topsoil', w: ['Bedrock', 'Subsoil'], why: 'Dark, soft and full of life.' },
+      ],
+      [ // Level 2
+        { q: 'What moves corn pollen?', a: 'Wind', w: ['Bees', 'Tractors'], why: 'It blows from the tassel to the silks.' },
+        { q: 'Hens eat mostly…', a: 'Corn and soybean meal', w: ['Apples and cheese', 'Grass and leaves'], why: 'So eggs start in crop fields.' },
+        { q: 'What does a buffer strip beside a stream do?', a: 'Catches soil and fertilizer', w: ['Keeps cows warm', 'Makes the stream faster'], why: 'It helps keep the water clean.' },
+        { q: 'Two apple trees bloom three weeks apart. Can they share pollen?', a: 'No, their flowers aren’t open together', w: ['Yes, any time', 'Only if it snows'], why: 'They need to bloom at the same time.' },
+        { q: 'Why does beef need so much land?', a: 'Cattle eat a lot of plants as they grow', w: ['Cattle need big houses', 'Beef grows on trees'], why: 'You need land for the animal and for its food.' },
+        { q: 'Can organic farmers use any sprays?', a: 'Yes, but only ones the rules allow', w: ['No, never', 'Yes, anything they like'], why: 'The National List says what’s allowed.' },
+        { q: 'Which could any farmer do?', a: 'Plant a cover crop', w: ['Use every lab-made spray and still be organic', 'Skip the soil'], why: 'Cover crops protect any field.' },
+        { q: 'Look back: how do soybeans get help with nitrogen?', a: 'Bacteria in their root bumps', w: ['Bees bring it', 'Worms carry it up the stem'], why: 'Remember Bean Root Bumps on the Cloud Deck?' },
+      ],
+      [ // Level 3
+        { q: 'Each silk on an ear of corn can become…', a: 'One kernel', w: ['One whole ear', 'One leaf'], why: 'A missed silk leaves a gap on the cob.' },
+        { q: 'Why won’t Jonagold pollinate a Gala tree well?', a: 'Its pollen hardly works', w: ['It has no flowers', 'Bees are scared of it'], why: 'Growers plant another kind nearby to do that job.' },
+        { q: 'Organic fields averaged about how much less food in 115 studies?', a: 'About 19% less', w: ['About 90% less', 'No less at all'], why: 'The gap was smaller when only the organic farms rotated their crops.' },
+        { q: 'Farm A gives 7.1 and Farm B gives 7.3. Farms usually differ by much more than that. So…', a: 'Call it a tie', w: ['Farm B is far bigger', 'Farm A is broken'], why: 'A tiny gap may not mean anything.' },
+        { q: 'Worldwide, about how much of what farm animals eat is stuff people don’t eat?', a: 'About 86%', w: ['About 5%', 'All of it'], why: 'It’s mostly grass, leaves, stalks and leftovers from crops.' },
+        { q: 'How do we know if a farming step really works?', a: 'Compare fields with and without it', w: ['Ask who shouts loudest', 'Read the label'], why: 'That’s a fair test.' },
+        { q: 'Extra fertilizer washing into Lake Erie can cause…', a: 'Harmful algae', w: ['Earthquakes', 'Saltier water'], why: 'Algae grow fast when they get extra plant food.' },
+        { q: 'Look back: which gas do plants take from the air to make food?', a: 'Carbon dioxide', w: ['Helium', 'Nitrogen gas'], why: 'Remember the Carbon Trail? Every crop starts that way.' },
+      ],
+    ],
+
+    /* 6. Paper Mission: Dinner Map (from the look book) */
+    mission: {
+      title: 'Dinner Map',
+      time: 'About 30 minutes, around dinner time',
+      where: 'The kitchen, with a grown-up',
+      supplies: ['One family dinner', 'The packages the food came in', 'A big sheet of paper', 'Colored pencils', 'A map or globe, if you have one'],
+      steps: [
+        ['Do this with a grown-up. Let them handle knives, the hot stove, raw meat and raw-meat packages. They can read those labels to you. Wash your hands before you start and again after touching packages.',
+         'Draw your dinner plate in the middle of the paper.',
+         'Ask what’s in the food. Draw each thing around the plate, like tomatoes, cheese or noodles.',
+         'Circle foods from plants in green. Circle foods from animals in orange. Leave things like salt, water and mushrooms plain. They’re neither!',
+         'Pick one package. With your grown-up, look for words like “Product of” or “Grown in”. Write down the place. “Distributed by” only tells you about the company.',
+         'Show your map at dinner and tell everyone one thing you found.'],
+        ['Do this with a grown-up. Let them handle knives, the hot stove, raw meat and raw-meat packages. They can read those labels to you. Wash your hands before you start and again after touching packages.',
+         'List every ingredient in one dinner. Look on the packages, too. Some foods hide a lot of ingredients!',
+         'Sort your list into two columns: plants and animals. Some foods, like pizza, need splitting up. Make a third column for things like salt, water and mushrooms.',
+         'Find where three of the foods came from. Look for “Product of” or “Grown in”. If the label doesn’t say, write “doesn’t say”. That counts as a finding! “Distributed by” tells you about the company, not where the food grew.',
+         'Mark the places on a map, or list them from closest to farthest.',
+         'Which food needed bees? Which one started in a corn or soybean field? Put a star by them.'],
+        ['Do this with a grown-up. Let them handle knives, the hot stove, raw meat and raw-meat packages. They can read those labels to you. Wash your hands before you start and again after touching packages.',
+         'List every ingredient in one dinner and sort it: plant, animal or neither (like salt, water and mushrooms).',
+         'Find where at least three came from. Count how many labels don’t say, and work out the fraction. “Distributed by” doesn’t count: that’s the company, not the farm.',
+         'Use a map’s scale to estimate how far each one traveled.',
+         'Pick one animal food and trace it back: what did the animal eat, and where did that grow? Draw the chain back to the Sun.',
+         'Plan one swap for next time, like something grown in Ohio or something in season. Share your reason at dinner.'],
+      ],
+      why: 'Almost every food goes back to plants, and plants run on sunlight. A dinner can link farms in lots of places. Labels tell part of the story, and noticing what they leave out is good detective work.',
+    },
+  },
+
   credits: [
     'Crew, Skyship map, water cycle, bean root, greenhouse, soil layer and spoonful scenes, and station pictures: Bryan’s Image Playground art, made from the Earth Lab drawings.',
     'All other pictures drawn in code; no photos.',
     'Carbon dioxide: NOAA Global Monitoring Laboratory, Mauna Loa Observatory yearly averages, 1959 to 2025.',
+    'Land for each food: Poore and Nemecek, Science, 2018 (world averages), as charted by Our World in Data.',
+    'Ohio farms: USDA 2022 Census of Agriculture, USDA crop reports for 2025, and the Ohio Department of Agriculture.',
+    'Organic yields: Ponisio and others, 2015. Living things on organic farms: Tuck and others, 2014. Biodynamic preparations: Chalker-Scott, 2013. Animal feed: Mottet and others (FAO), 2017.',
     'Cincinnati temperatures: NOAA NCEI Global Summary of the Year for the Cincinnati/Northern Kentucky airport, decade averages as listed by Current Results.',
   ],
 };
@@ -1504,7 +1797,12 @@ main.addEventListener('click', e => { if (view.name !== 'home') return; if (e.ta
 main.addEventListener('keydown', e => { if (view.name !== 'home' || (e.key !== 'Enter' && e.key !== ' ')) return; if (e.target.closest('[data-lodge]')) { e.preventDefault(); return showBadges(); } const b = e.target.closest('.pin[data-zone]'); if (b) { e.preventDefault(); openZone(b.dataset.zone, b); } });
 
 /* ---------- zone hub ---------- */
+const BEE = (x, y) => `<g transform="translate(${x} ${y})"><ellipse cx="-3" cy="-13" rx="8" ry="12" fill="#E3F1F6" stroke="#8FA3B0" stroke-width="2" transform="rotate(-24)"/><ellipse cx="8" cy="-12" rx="7" ry="11" fill="#E3F1F6" stroke="#8FA3B0" stroke-width="2" transform="rotate(16)"/><ellipse rx="19" ry="12" fill="#F2B632"/><path d="M-6,-11 q-4,11 0,22 M3,-12 q-4,12 0,24 M11,-9 q-3,9 0,18" stroke="#3A2A1E" stroke-width="5" fill="none"/><circle cx="-18" cy="-1" r="8" fill="#3A2A1E"/><circle cx="-20" cy="-3" r="2" fill="#fff"/><circle cx="4" cy="12" r="5" fill="#FFD86B" stroke="#B9861B" stroke-width="1.5"/></g>`;
 const ICONS = {
+  flyover: '<svg viewBox="0 0 40 40"><rect width="40" height="40" rx="8" fill="#BFE0EC"/><path d="M0,16 L18,14 L16,40 H8 Q0,40 0,32Z" fill="#7C8F3A"/><path d="M18,14 L40,16 V32 Q40,40 32,40 H16Z" fill="#8DBB6C"/><path d="M4,17 L3,36 M9,16 L8,38 M14,15 L13,38" stroke="#D9B44A" stroke-width="1.8"/><path d="M21,24 L27,18 L33,24 V34 H21Z" fill="#A9482F"/><path d="M19,25 L27,17 L35,25" fill="none" stroke="#fff" stroke-width="2"/><rect x="25" y="27" width="5" height="7" fill="#fff"/></svg>',
+  pollen: `<svg viewBox="0 0 40 40"><rect width="40" height="40" rx="8" fill="#FBE4E6"/><g transform="translate(21 24) scale(.72)">${BEE(0, 0)}</g></svg>`,
+  land: '<svg viewBox="0 0 40 40"><rect width="40" height="40" rx="8" fill="#F6EBD3"/><rect x="4" y="26" width="6" height="6" fill="#6FAE5A"/><rect x="12" y="22" width="10" height="10" fill="#6FAE5A"/><rect x="18" y="8" width="18" height="24" fill="#D9925F"/><path d="M3,33 H37" stroke="#5B4636" stroke-width="2.4"/></svg>',
+  ways: '<svg viewBox="0 0 40 40"><rect width="40" height="40" rx="8" fill="#E3EFD8"/><path d="M20,35 V14 M20,24 C12,24 8,19 8,13 C15,12 20,17 20,24Z M20,20 C28,20 32,15 32,8 C25,8 20,13 20,20Z" fill="#6FAE5A" stroke="#3A6A2A" stroke-width="2" stroke-linejoin="round"/><path d="M10,35 H30" stroke="#8F6A4A" stroke-width="4" stroke-linecap="round"/></svg>',
   quiz: '<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="15" fill="#B4562A"/><path d="M15 15.5a5 5 0 119 3c-2 1.5-4 2.5-4 5M20 29v.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/></svg>',
   mission: '<svg viewBox="0 0 40 40"><rect x="8" y="5" width="24" height="30" rx="3" fill="#fffef8" stroke="#5B4636" stroke-width="2"/><path d="M13 13h14M13 19h14M13 25h9" stroke="#3E86B8" stroke-width="2.4" stroke-linecap="round"/></svg>',
 };
@@ -1681,9 +1979,10 @@ STATIONS.roots = function () {
 };
 
 /* 4. Cycle Sort, on the shared bin sort */
-function binSort(id, bins, deck, hint, ask, doneMsg) {
+// opts.intro: a card above the sort. opts.after(st): runs instead of the star when the sort is only the first half.
+function binSort(id, bins, deck, hint, ask, doneMsg, opts = {}) {
   const st = stationShell(id, `
-    ${guide(GID(), 'think', `${g()} ${esc(ask)}`)}
+    ${guide(GID(), 'think', `${g()} ${esc(ask)}`)}${opts.intro || ''}
     <div class="two">
       <div style="display:grid;gap:12px">
         <div class="progress" aria-hidden="true"><i id="sprog" style="width:0"></i></div>
@@ -1695,6 +1994,7 @@ function binSort(id, bins, deck, hint, ask, doneMsg) {
   let k = 0, tries = 0;
   const show = () => {
     $('#sprog').style.width = (100 * k / deck.length) + '%';
+    if (k >= deck.length && opts.after) return opts.after(st);
     if (k >= deck.length) { $('#scard').innerHTML = `<div class="wordcard">All ${deck.length} sorted!</div>`; $('#sfb').innerHTML = '';
       setGuide(st, GID(), 'happy', `${g()} ${esc(doneMsg)}`); award(id, badgeOf(id)); return; }
     $('#scard').innerHTML = `<div class="wordcard">${esc(deck[k].t)}</div><span class="muted">${k + 1} of ${deck.length}</span>`; $('#sfb').innerHTML = ''; tries = 0;
@@ -1741,7 +2041,7 @@ function taskPanel(st, tasks, onMark, onDone) {
       sfx.good(); b.classList.add('right'); if (t.mark != null) onMark(t.mark);
       $('.tfb', box).innerHTML = `<div class="fb good">Yes! ${esc(t.why)}</div><button class="btn" id="tnext" style="margin-top:10px">${k + 1 < tasks.length ? 'Next' : 'Finish'}</button>`;
       $('#tnext', box).onclick = () => { k++; show(); }; $('#tnext', box).focus();
-    } else { sfx.oops(); b.classList.add('wrong'); bump(b, 'wiggle'); $('.tfb', box).innerHTML = '<div class="fb oops">Not quite. Look at the picture again, then try another answer.</div>'; }
+    } else { sfx.oops(); b.classList.add('wrong'); bump(b, 'wiggle'); $('.tfb', box).innerHTML = `<div class="fb oops">Not quite. ${esc(st.dataset.look || 'Look at the picture again')}, then try another answer.</div>`; }
   });
   show();
 }
@@ -2039,8 +2339,171 @@ STATIONS.clock = function () {
   show();
 };
 
+/* ================= Zone 4: Food and Farming (Kai, Flyover Gallery) ================= */
+const FA = () => W.farming;
+
+/* 1. Ohio Flyover: a farm seen from the ship, in September. Spots number from the back of the picture to the front. */
+const FLY_AT = { corn: [130, 200], soy: [430, 185], cover: [745, 190], house: [120, 335], dairy: [352, 300], hens: [560, 352], stream: [800, 385], orchard: [160, 470], pumpkins: [470, 500] };
+function farmScene() {
+  const leaf = (x, y, r, c) => `<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r * .82}" fill="${c}"/><ellipse cx="${x - r * .28}" cy="${y - r * .28}" rx="${r * .5}" ry="${r * .36}" fill="#fff" opacity=".16"/>`;
+  const tree = (x, y, r, c) => `<ellipse cx="${x + 4}" cy="${y + r * .95}" rx="${r * .9}" ry="${r * .26}" fill="#2A4A20" opacity=".25"/><rect x="${x - r * .13}" y="${y + r * .4}" width="${r * .26}" height="${r * .6}" fill="#6B4A30"/>${leaf(x, y, r, c)}`;
+  // rows inside a slanted field: lerp between the left and right edges so they run into the distance
+  const rows = (tl, tr, br, bl, n, draw) => Array.from({ length: n }, (_, i) => { const t = (i + .5) / n; return draw(tl[0] + (tr[0] - tl[0]) * t, tl[1] + (tr[1] - tl[1]) * t, bl[0] + (br[0] - bl[0]) * t, bl[1] + (br[1] - bl[1]) * t); }).join('');
+  const quad = (a, b, c, d, f) => `<path d="M${a} L${b} L${c} L${d}Z" fill="${f}"/>`;
+  const line = (col, w, dash) => (x1, y1, x2, y2) => `<path d="M${x1},${y1} L${x2},${y2}" stroke="${col}" stroke-width="${w}" stroke-linecap="round" ${dash ? `stroke-dasharray="${dash}"` : ''}/>`;
+  const cow = (x, y) => `<g transform="translate(${x} ${y})"><ellipse cx="2" cy="13" rx="17" ry="4" fill="#2A4A20" opacity=".25"/><path d="M-10,4 v9 M-5,5 v9 M7,5 v9 M11,4 v9" stroke="#3A332C" stroke-width="3"/><ellipse rx="15" ry="8" fill="#FBF7EE"/><path d="M-8,-5 q6,-3 8,3 q-4,5 -9,2z M5,-4 q7,0 6,6 q-6,2 -8,-2z" fill="#3A332C"/><ellipse cx="-17" cy="-3" rx="6" ry="5" fill="#FBF7EE"/><path d="M-21,-2 a3 3 0 0 0 4,4" fill="#E9B3A6"/></g>`;
+  const barn = `<ellipse cx="392" cy="372" rx="92" ry="13" fill="#2A4A20" opacity=".25"/><path d="M330,300 L380,262 L430,300 V368 H330Z" fill="#A9482F"/><path d="M380,262 L440,256 L484,290 V356 L430,368 V300Z" fill="#8C3A25"/><path d="M322,304 L380,256 L446,250 L494,290 L484,294 L441,260 L381,266 L332,308Z" fill="#E9E2D3"/><path d="M360,368 V324 H400 V368Z" fill="#6E2B1B"/><path d="M360,324 L400,368 M400,324 L360,368" stroke="#E9E2D3" stroke-width="3"/><rect x="371" y="286" width="18" height="16" fill="#F3E6CC"/><rect x="494" y="262" width="30" height="98" fill="#C9D3D8"/><path d="M494,264 a15 13 0 0 1 30,0z" fill="#8FA3B0"/><path d="M494,290 h30 M494,320 h30" stroke="#8FA3B0" stroke-width="2"/>`;
+  const hens = `<ellipse cx="618" cy="392" rx="62" ry="9" fill="#2A4A20" opacity=".25"/><rect x="570" y="352" width="92" height="38" fill="#F3E6CC"/><path d="M560,354 L582,330 H652 L672,354Z" fill="#8F6A4A"/><path d="M580,362 h16 v12 h-16z M604,362 h16 v12 h-16z" fill="#5B4636"/><rect x="632" y="364" width="18" height="26" fill="#5B4636"/>` +
+    [[590, 408], [622, 414], [650, 404], [606, 424]].map(([x, y], i) => `<g transform="translate(${x} ${y})"><path d="M-9,-2 q2,9 10,7 q9,-1 8,-10 q-4,4 -9,2 q-4,-2 -9,1z" fill="${i % 2 ? '#B4562A' : '#FBF7EE'}"/><circle cx="8" cy="-6" r="4" fill="${i % 2 ? '#B4562A' : '#FBF7EE'}"/><path d="M6,-10 q2,-4 5,0z" fill="#C4452F"/><path d="M12,-6 l4,1 l-4,2z" fill="#E3A33C"/><path d="M-1,5 v5 M3,5 v5" stroke="#E3A33C" stroke-width="2"/></g>`).join('');
+  const house = `<ellipse cx="208" cy="372" rx="62" ry="9" fill="#2A4A20" opacity=".25"/><rect x="164" y="326" width="84" height="44" fill="#FBF7EE"/><path d="M154,328 L182,298 H232 L258,328Z" fill="#5D7383"/><rect x="198" y="344" width="16" height="26" fill="#3E86B8"/><path d="M174,338 h14 v14 h-14z M224,338 h14 v14 h-14z" fill="#9FCFE0" stroke="#5D7383" stroke-width="2"/><rect x="226" y="292" width="10" height="18" fill="#A9482F"/>`;
+  const orchard = [[60, 432], [118, 424], [238, 424], [48, 492], [250, 488], [90, 540], [165, 545], [240, 545]].map(([x, y]) => tree(x, y, 27, '#5E9A48') + [[-12, -4], [8, -12], [12, 7], [-4, 10], [-16, 9]].map(([a, b]) => `<circle cx="${x + a}" cy="${y + b}" r="4" fill="#C4452F"/>`).join('')).join('') +
+    [[298, 432], [298, 466], [298, 500]].map(([x, y]) => `<g transform="translate(${x} ${y})"><rect x="-12" y="-10" width="24" height="11" fill="#FBF7EE" stroke="#C9B98A" stroke-width="1.5"/><rect x="-12" y="1" width="24" height="11" fill="#F1E4C4" stroke="#C9B98A" stroke-width="1.5"/><rect x="-14" y="-14" width="28" height="5" fill="#C9B98A"/><path d="M-5,9 h10" stroke="#5B4636" stroke-width="2.5"/></g>`).join('');
+  const patch = '<path d="M345,440 L640,440 L610,560 L330,560Z" fill="#8F6A4A"/><g fill="none" stroke="#4F8F3F" stroke-width="5" stroke-linecap="round">' + [462, 496, 530].map(y => `<path d="M350,${y} q35,-14 70,0 t70,0 t70,0 t50,0"/>`).join('') + '</g>' +
+    [[372, 458], [560, 460], [600, 462], [395, 494], [548, 498], [592, 500], [365, 536], [430, 540], [520, 542], [580, 540]].map(([x, y], i) => `<ellipse cx="${x - 20}" cy="${y - 4}" rx="12" ry="8" fill="#5E9A48"/><ellipse cx="${x}" cy="${y}" rx="${14 + i % 3 * 2}" ry="${11 + i % 3}" fill="#E0812B"/><path d="M${x - 6},${y - 9} q-5,9 0,19 M${x + 6},${y - 9} q5,9 0,19 M${x},${y - 11} v22" stroke="#B9611B" stroke-width="2" fill="none"/><path d="M${x},${y - 11} q1,-6 5,-6" stroke="#4F6F2A" stroke-width="4" fill="none"/>`).join('');
+  return `<rect width="900" height="560" fill="#8DBB6C"/><rect width="900" height="92" fill="#BFE0EC"/>
+    <path d="M0,92 Q150,52 330,82 T660,76 T900,84 V110 H0Z" fill="#7FAE86"/><path d="M0,100 Q220,78 460,96 T900,94 V118 H0Z" fill="#6E9F63"/>
+    ${quad([0, 122], [282, 112], [262, 272], [0, 292], '#7C8F3A')}${rows([0, 122], [282, 112], [262, 272], [0, 292], 11, (a, b, c, d) => line('#5E7A2C', 12)(a, b, c, d) + line('#D9B44A', 5, '1 13')(a, b, c, d))}
+    ${quad([298, 112], [592, 112], [608, 262], [278, 270], '#A67B4E')}${rows([298, 112], [592, 112], [608, 262], [278, 270], 12, line('#4F8F3F', 13, '2 13'))}
+    ${quad([610, 112], [900, 122], [900, 280], [626, 264], '#7A5A3C')}${rows([610, 112], [900, 122], [900, 280], [626, 264], 15, line('#9CCB5B', 9))}
+    <path d="M0,306 Q300,284 620,282 T900,298" stroke="#E2D0A6" stroke-width="16" fill="none"/>
+    <path d="M900,322 C800,340 790,420 720,450 S650,520 660,560" stroke="#6E9F4A" stroke-width="104" fill="none"/><path d="M900,322 C800,340 790,420 720,450 S650,520 660,560" stroke="#3E86B8" stroke-width="36" fill="none"/><path d="M880,328 C805,346 786,420 722,448 S662,520 668,560" stroke="#8CC4E0" stroke-width="6" fill="none" stroke-dasharray="40 26"/>
+    ${[[745, 348], [728, 392], [664, 446], [884, 392], [850, 440], [790, 478], [738, 520]].map(([x, y], i) => tree(x, y, 23, i % 2 ? '#3F7F45' : '#56904A')).join('')}
+    ${house}${barn}${cow(300, 392)}${cow(352, 404)}${cow(424, 398)}${cow(498, 410)}${hens}${orchard}${patch}`;
+}
+STATIONS.flyover = function () {
+  const L = lv(), Fl = FA().flyover, spots = Object.keys(FLY_AT).map(id => Fl.spots.find(s => s.id === id)).filter(s => s.say[L - 1]), seen = new Set();
+  const st = stationShell('flyover', `
+    ${guide(GID(), 'think', `${g()} We’re over an Ohio farm in September. Tap each number to see what it’s for.`)}
+    <div class="two">
+      <div class="art" id="flyoverArt"><svg viewBox="0 0 900 560" role="group" aria-label="An Ohio farm seen from the air">${farmScene()}
+        ${spots.map((s, i) => { const [x, y] = FLY_AT[s.id]; return `<g class="node" data-s="${s.id}" tabindex="0" role="button" aria-label="${esc(s.name)}"><circle cx="${x}" cy="${y}" r="56" fill="transparent"/>
+          <circle class="ring" cx="${x}" cy="${y}" r="26" fill="#FFFFFF" stroke="#B4562A" stroke-width="5"/>
+          <text x="${x}" y="${y + 8}" text-anchor="middle" font-family="Young Serif,Georgia,serif" font-size="24" fill="#2A2620">${i + 1}</text>${TICK(x + 22, y - 22)}</g>`; }).join('')}
+      </svg></div>
+      <div style="display:grid;gap:12px;align-content:start">
+        <div class="card" id="flyCard" style="display:grid;gap:8px;min-height:150px"><b>Tap a number on the farm.</b><span class="muted">There are ${spots.length} places to visit.</span></div>
+        <p class="muted" id="flySeen">Visited 0 of ${spots.length}.</p>
+        <div id="tbox"></div><div id="flyDone"></div>
+      </div>
+    </div>`);
+  const art = $('#flyoverArt', st);
+  const open = id => {
+    const s = spots.find(x => x.id === id), node = $(`.node[data-s="${id}"]`, art);
+    art.querySelectorAll('.node').forEach(n => n.classList.toggle('sel', n === node)); node.classList.add('seen'); sfx.tap();
+    $('#flyCard').innerHTML = `<h3>${esc(s.name)}</h3><p>${esc(s.say[L - 1])}</p>`;
+    seen.add(id); $('#flySeen').textContent = `Visited ${seen.size} of ${spots.length}.`;
+    if (seen.size === spots.length && !st.dataset.tasks) { st.dataset.tasks = 1; st.dataset.look = 'Tap the farm again for a clue';
+      taskPanel(st, Fl.tasks[L - 1], () => {}, () => { $('#flyDone').innerHTML = `<div class="fb good">${esc(Fl.done[L - 1])}</div>`;
+        setGuide(st, GID(), 'happy', `${g()} ${esc(Fl.done[L - 1])}`); award('flyover', badgeOf('flyover')); }); }
+  };
+  art.addEventListener('click', e => { const n = e.target.closest('.node'); if (n) open(n.dataset.s); });
+  art.addEventListener('keydown', e => { const n = e.target.closest('.node'); if (n && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); open(n.dataset.s); } });
+};
+
+/* 2. Bee Delivery: pick up pollen from one tree, drop it on the tree with the gold sign */
+function appleTree(state, goal, bee, fruit) {
+  const at = [[52, 62], [84, 40], [118, 58], [72, 92], [106, 94], [138, 84], [40, 92], [96, 68]];
+  const flower = (x, y, r) => [0, 72, 144, 216, 288].map(a => `<ellipse cx="${x}" cy="${y - r}" rx="${r * .68}" ry="${r * .85}" fill="#FFF4F4" stroke="#E7A9B4" stroke-width="1.6" transform="rotate(${a} ${x} ${y})"/>`).join('') + `<circle cx="${x}" cy="${y}" r="${r * .45}" fill="#E9B22E"/>`;
+  const bud = (x, y, r) => `<path d="M${x},${y - r * 1.3} q${r},${r} 0,${r * 2} q-${r},-${r} 0,-${r * 2}z" fill="#D9798C"/><path d="M${x - r * .7},${y + r * .4} q${r * .7},${r * .9} ${r * 1.4},0" fill="none" stroke="#3A6A2A" stroke-width="3"/>`;
+  const drop = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r * .55}" fill="#7FAF4E" stroke="#3A6A2A" stroke-width="1.6"/><path d="M${x},${y - r * .5} v-${r * .5} M${x - 2},${y - r * .5} l-${r * .4},-${r * .4} M${x + 2},${y - r * .5} l${r * .4},-${r * .4}" stroke="#8F6A4A" stroke-width="1.8"/>`;
+  const apple = (x, y) => `<circle cx="${x}" cy="${y}" r="11" fill="#C4452F"/><path d="M${x},${y - 9} q1,-6 5,-7" stroke="#5B4636" stroke-width="2.5" fill="none"/><ellipse cx="${x - 4}" cy="${y - 4}" rx="3" ry="4" fill="#fff" opacity=".45"/>`;
+  const one = state === 'open' ? flower : state === 'closed' ? bud : drop;
+  return `<svg viewBox="0 0 180 200" aria-hidden="true"><ellipse cx="90" cy="184" rx="68" ry="11" fill="#8DBB6C"/><path d="M80,184 Q86,140 78,108 h24 Q96,140 102,184Z" fill="#7A5638"/>
+    <path d="M22,88 q-6,-30 24,-38 q8,-30 42,-30 q34,-2 42,28 q30,6 28,38 q0,30 -34,32 q-34,12 -68,0 q-32,0 -34,-30z" fill="${state === 'closed' ? '#8FB56A' : '#6FA653'}"/>
+    ${at.map(([x, y]) => fruit ? apple(x, y) : one(x, y, 9)).join('')}
+    ${state === 'gone' && !fruit ? [[40, 182], [62, 188], [116, 189], [138, 181], [80, 191]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="6" ry="3" fill="#FFF4F4" stroke="#E7A9B4"/>`).join('') : ''}
+    ${fruit ? '' : `<circle cx="146" cy="146" r="28" fill="#FFFDF6" stroke="#5B4636" stroke-width="3"/>${one(146, 148, 15)}`}
+    ${goal ? '<path d="M36,184 V140" stroke="#5B4636" stroke-width="5"/><path d="M36,106 l6,12 l14,2 l-10,10 l2,14 l-12,-7 l-12,7 l2,-14 l-10,-10 l14,-2z" fill="#FFD86B" stroke="#8A6414" stroke-width="3" stroke-linejoin="round"/>' : ''}
+    ${bee ? BEE(92, 24) : ''}</svg>`;
+}
+STATIONS.pollen = function () {
+  const L = lv(), P = FA().pollen, R = P.rounds[L - 1]; let k = 0, from = null, won = false;
+  const st = stationShell('pollen', `
+    ${guide(GID(), 'think', `${g()} ${esc(P.ask[L - 1])}`)}
+    <p class="muted" id="polNo"></p>
+    <div class="trees" id="trees"></div>
+    <div id="polFb" role="status"></div>
+    <div id="tbox"></div>`);
+  const STATE = { open: 'flowers open', closed: 'flowers still closed', gone: 'petals dropped' };
+  const say = (cls, t) => { $('#polFb').innerHTML = `<div class="fb ${cls}">${esc(t)}</div>`; };
+  const draw = () => {
+    const r = R[k]; $('#polNo').textContent = `Delivery ${k + 1} of ${R.length}`;
+    $('#trees').className = 'trees n' + r.trees.length;
+    $('#trees').innerHTML = r.trees.map(([kind, state], i) => { const goal = i === r.g; return `<button class="treebtn${goal ? ' goal' : ''}${from === i ? ' sel' : ''}" data-i="${i}" ${goal ? '' : `aria-pressed="${from === i}"`} aria-label="${esc(kind)} tree, ${STATE[state]}${goal ? ', the tree with the gold sign' : ''}">${appleTree(state, goal, from === i || (won && goal), won && goal)}<b>${esc(kind)}</b><span>${goal ? 'Deliver here' : from === i ? 'Got pollen' : 'Pick up'}</span></button>`; }).join('');
+  };
+  const focus = i => { const b = $(`.treebtn[data-i="${i}"]`, st); if (b) b.focus({ preventScroll: true }); return b; };
+  $('#trees').addEventListener('click', e => {
+    const b = e.target.closest('.treebtn'); if (!b || won) return; const i = +b.dataset.i, r = R[k], [kind, state] = r.trees[i];
+    if (i !== r.g) {
+      if (state !== 'open') { sfx.oops(); bump(b, 'wiggle'); return say('oops', P.no[state]); }
+      from = i; sfx.tap(); draw(); focus(i); return say('note', `You have ${kind} pollen. Now tap the tree with the gold sign.`);
+    }
+    if (from === null) { sfx.oops(); bump(b, 'wiggle'); return say('oops', 'You don’t have any pollen yet. Tap another tree first.'); }
+    const src = r.trees[from][0], no = src === kind ? P.no.same : src === 'Jonagold' ? P.no.weak : null;
+    if (no) { from = null; sfx.oops(); draw(); bump(focus(i), 'wiggle'); return say('oops', no); }
+    won = true; from = null; sfx.good(); draw();
+    $('#polFb').innerHTML = `<div class="fb good">${esc(P.yes)}</div><button class="btn" id="pnext" style="margin-top:10px">${k + 1 < R.length ? 'Next delivery' : 'On to the questions'}</button>`;
+    $('#pnext').focus(); $('#pnext').onclick = () => {
+      $('#polFb').innerHTML = '';
+      if (k + 1 < R.length) { k++; won = false; draw(); return; }
+      $('#polNo').textContent = `All ${R.length} deliveries done.`; st.dataset.look = 'Think about how the bee helped';
+      taskPanel(st, P.tasks[L - 1], () => {}, () => { say('good', P.done[L - 1]); setGuide(st, GID(), 'happy', `${g()} ${esc(P.done[L - 1])}`); award('pollen', badgeOf('pollen')); });
+    };
+  });
+  draw();
+};
+
+/* 3. How Much Land? Predict the order, then see the squares drawn to one scale */
+const LAND_COL = { plant: '#6FAE5A', animal: '#D9925F' };
+function landSvg(foods) {
+  const K = 25, base = 372, pad = 14, slot = f => Math.max(Math.sqrt(f.m2) * K, 84), total = foods.reduce((n, f) => n + slot(f) + pad, pad); let x = pad;
+  return `<svg viewBox="0 0 ${Math.ceil(total)} 440" role="img" aria-label="Squares of land drawn to the same scale. ${foods.map(f => `${f.name}: ${f.m2} square meters`).join('. ')}."><rect width="100%" height="440" fill="#FBF3E1"/><path d="M0,${base} H2000" stroke="#5B4636" stroke-width="4"/>` +
+    foods.map(f => { const s = Math.sqrt(f.m2) * K, w = slot(f), cx = x + w / 2; x += w + pad;
+      return `<rect x="${cx - s / 2}" y="${base - s}" width="${s}" height="${s}" fill="${LAND_COL[f.kind]}" stroke="#5B4636" stroke-width="2"/>` + svgText(cx, 400, f.name, { size: 22 }) + svgText(cx, 428, String(f.m2), { size: 20 }) +
+        (f.id === 'beef' ? `<g transform="translate(${cx} ${base})" stroke="#2A2620" stroke-width="3" stroke-linecap="round" fill="none"><circle cy="-28" r="4.5" fill="#2A2620"/><path d="M0,-23 V-11 M0,-11 l-5,10 M0,-11 l5,10 M-7,-17 H7"/></g>` : ''); }).join('') + '</svg>';
+}
+STATIONS.land = function () {
+  const L = lv(), D = FA().land, foods = D.foods.filter(f => f.lv.includes(L)), right = foods.slice().sort((a, b) => a.m2 - b.m2), deck = shuffle(foods); let pick = [];
+  const st = stationShell('land', `
+    ${guide(GID(), 'think', `${g()} ${esc(D.ask[L - 1])}`)}
+    <div id="landBox" style="display:grid;gap:12px">
+      <p class="muted">Changed your mind? Tap a food again to take it back.</p>
+      <div class="rank" id="rank">${deck.map(f => `<button class="rankbtn" data-f="${f.id}" aria-pressed="false"><i></i><b>${esc(f.name)}</b></button>`).join('')}</div>
+      <button class="btn" id="landGo" disabled style="justify-self:start">Check my guess</button>
+    </div>
+    <div id="tbox"></div><div id="landDone"></div>`);
+  const paint = () => { st.querySelectorAll('.rankbtn').forEach(b => { const n = pick.indexOf(b.dataset.f) + 1; b.setAttribute('aria-pressed', String(n > 0)); $('i', b).textContent = n || ''; b.setAttribute('aria-label', foods.find(f => f.id === b.dataset.f).name + (n ? `, number ${n}` : '')); }); $('#landGo').disabled = pick.length < foods.length; };
+  $('#rank').addEventListener('click', e => { const b = e.target.closest('.rankbtn'); if (!b) return; const id = b.dataset.f; pick = pick.includes(id) ? pick.filter(x => x !== id) : pick.concat(id); sfx.tap(); paint(); });
+  $('#landGo').onclick = () => {
+    const hits = right.filter((f, i) => pick[i] === f.id).length; sfx.good();
+    $('#landBox').innerHTML = `<div class="fb ${hits === foods.length ? 'good' : 'note'}">${hits === foods.length ? 'You got the whole order right!' : `You put ${hits} of ${foods.length} in the right spot. Here’s what scientists measured.`}</div>
+      <div class="art">${landSvg(right)}</div>
+      <p class="muted">Each square is the land needed for one year to make the same amount of protein (100 grams). All the squares and the kid are drawn at the same scale. Green is a food from plants. Orange is a food from animals. Beef here means cattle raised just for beef.</p>
+      <table class="landt"><thead><tr><th>Food</th><th>Square meters</th><th>Your guess</th></tr></thead><tbody>${right.map((f, i) => { const n = pick.indexOf(f.id) + 1; return `<tr><td>${i + 1}. ${esc(f.name)}</td><td>${f.m2}</td><td>${n === i + 1 ? `${n} ✓` : n}</td></tr>`; }).join('')}</tbody></table>
+      <div class="card">${esc(D.fair[L - 1])}</div>`;
+    st.dataset.look = 'Look at the squares again';
+    taskPanel(st, D.tasks[L - 1], () => {}, () => { $('#landDone').innerHTML = `<div class="fb good">${esc(D.done[L - 1])}</div>`; setGuide(st, GID(), 'happy', `${g()} ${esc(D.done[L - 1])}`); award('land', badgeOf('land')); });
+  };
+};
+
+/* 4. Ways to Farm: sort what farmers do, then (kept apart) read what tests found */
+STATIONS.ways = function () {
+  const L = lv(), D = FA().ways, all = D.cards;
+  const deck = shuffle(L === 1 ? all.filter(c => c.lv === 1) : L === 2 ? all.filter(c => c.lv <= 2) : all.filter(c => c.lv === 3).concat(all.filter(c => c.lv === 2), shuffle(all.filter(c => c.lv === 1)).slice(0, 2)));
+  binSort('ways', D.bins, deck, D.hint, 'Here are things farmers do. Whose way is it? Tap the best fit.', '', {
+    intro: `<div class="card">${D.key[L - 1]}</div>`,
+    after: st => {
+      setGuide(st, GID(), 'think', `${g()} Now you know what farmers do. But does it work? Here’s what fair tests found.`);
+      $('.two', st).previousElementSibling.remove();
+      $('.two', st).outerHTML = `<div class="found">${D.found[L - 1].map((t, i) => `<div class="card"><b>What tests found: ${['food', 'wildlife', 'special mixes'][i]}</b><p>${esc(t)}</p></div>`).join('')}</div><div id="tbox"></div><div id="waysDone"></div>`;
+      st.dataset.look = 'Read the test cards again';
+      taskPanel(st, D.tasks[L - 1], () => {}, () => { $('#waysDone').innerHTML = `<div class="fb good">${esc(D.done[L - 1])}</div>`; setGuide(st, GID(), 'happy', `${g()} ${esc(D.done[L - 1])}`); award('ways', badgeOf('ways')); });
+      st.scrollIntoView({ block: 'start' });
+    } });
+};
+
 /* 5. Quick Quiz */
-const QUIZ_DONE = { cycles: 'You really know your cycles!', weather: 'You really know your weather and climate!', soil: 'You really dig soil!' };
+const QUIZ_DONE = { cycles: 'You really know your cycles!', weather: 'You really know your weather and climate!', soil: 'You really dig soil!', farming: 'You really know your farms!' };
 STATIONS.quiz = function () {
   const L = lv(), qs = shuffle(ZM().quiz[L - 1]), QK = ZONE + L; let k = 0, score = 0;
   const st = stationShell('quiz', `${guide(GID(), 'think', `${g()} Eight questions at Level ${L}. Get 6 right for a star, 7 for the badge. Take your time.`)}<div id="qbox" style="display:grid;gap:12px;max-width:760px"></div>`);
@@ -2124,7 +2587,7 @@ function showAdults() {
     <div class="row" style="justify-content:space-between"><h2>Grown-ups</h2><button class="btn alt" data-close>Close</button></div>
     <div class="card" style="display:grid;gap:4px"><b>Progress on this device</b><span>${starCount()} stars · ${Object.keys(S.badges).length} badges</span><span>Quiz best: ${qz}</span></div>
     <div style="display:grid;gap:6px"><b>Levels</b><span>1 Deckhand: what happens. 2 Navigator: how it works. 3 Officer: the whole system, with real numbers. Felix picks the level in the top bar.</span></div>
-    <div style="display:grid;gap:6px"><b>Zones</b><span>Built: Cycles (Cloud Deck), Weather and Climate (Weather Bridge) and Soil (Sample Winch). Coming: Food and Farming, Energy, Water, Waste and Recycling, Conservation. Night episodes will use the Night Orbit colors, as does dark mode.</span></div>
+    <div style="display:grid;gap:6px"><b>Zones</b><span>Built: Cycles (Cloud Deck), Weather and Climate (Weather Bridge), Soil (Sample Winch) and Food and Farming (Flyover Gallery). Coming: Energy, Water, Waste and Recycling, Conservation. Night episodes will use the Night Orbit colors, as does dark mode.</span></div>
     ${W.zones.filter(z => z.open && W[z.id].mission.grownups).map(z => { const G = W[z.id].mission.grownups; return `<div style="display:grid;gap:6px"><b>For the ${esc(W[z.id].mission.title)} mission</b><a href="${G.url}" target="_blank" rel="noopener">${esc(G.text)}</a></div>`; }).join('')}
     <div style="display:grid;gap:6px"><b>Reset progress</b><span class="muted">Press and hold for 3 seconds. This clears stars, badges and mission photos on this device.</span>
       <button class="holdreset" id="resetBtn"><i></i><span style="position:relative">Hold to reset</span></button></div>
@@ -2147,5 +2610,5 @@ paintBar(); render();
 </script>
 <!-- app-version: start -->
 <!-- Kept in step with BATON.md. To change it, change BATON.md and run tools/sync_versions.py. -->
-<script>window.APP_VERSION={"app": "Earth Lab", "code": "WGT-116", "version": "v3", "date": "2026-12-25"};</script>
+<script>window.APP_VERSION={"app": "Earth Lab", "code": "WGT-116", "version": "v4", "date": "2026-12-25"};</script>
 <!-- app-version: end -->

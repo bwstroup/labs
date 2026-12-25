@@ -114,6 +114,28 @@ if(O.clock.stages.length!==7||O.clock.stages.some(s=>s.say.length!==3)) bad.push
 O.quiz.forEach((lv,i)=>{ if(lv.length!==8) bad.push('soil quiz len '+i); lv.forEach(q=>{ if(q.w.includes(q.a)||new Set(q.w).size!==q.w.length||!q.why) bad.push('soil quiz '+q.q); }); });
 O.mission.steps.forEach((s,i)=>{ if(!/plastic jar/.test(s[0])||!/grown-up says/.test(s[0])||!/Wash your hands/.test(s[0])) bad.push('soil mission safety L'+(i+1)); });
 
+// ===== Zone 4: Food and Farming
+const F=E.farming;
+if(F.stations.map(s=>s.id).join()!=='flyover,pollen,land,ways,quiz,mission') bad.push('farm stations');
+if(new Set(F.stations.map(s=>s.badge)).size!==6||F.hello.length!==3) bad.push('farm badges/hello');
+F.flyover.spots.forEach(s=>{ if(s.say.length!==3) bad.push('flyover say '+s.id); });
+[0,1,2].forEach(L=>{ if(F.flyover.spots.filter(s=>s.say[L]).length<6) bad.push('flyover L'+(L+1)); });
+// bee delivery: the goal is open; every round has exactly the right number of working trees (one), and Jonagold never works
+F.pollen.rounds.forEach((rs,i)=>{ if(rs.length!==3) bad.push('pollen rounds L'+(i+1)); rs.forEach((r,k)=>{ const [kind,state]=r.trees[r.g];
+  const ok=r.trees.filter(([t,s],j)=>j!==r.g&&s==='open'&&t!==kind&&t!=='Jonagold').length; if(state!=='open'||ok!==1) bad.push('pollen L'+(i+1)+' round '+(k+1)+' has '+ok+' answers'); }); });
+// land: numbers as published, stated sums hold, no near-ties to put in order
+const LF=F.land.foods, m=id=>LF.find(f=>f.id===id).m2;
+if(LF.map(f=>f.id+f.m2).join()!=='tofu2.2,beans7.3,chicken7.1,pork10.7,milk27.1,cheese39.8,beef163.6') bad.push('land numbers');
+if(Math.round(m('beef')/m('chicken'))!==23) bad.push('beef 23 times');
+[1,2,3].forEach(L=>{ const v=LF.filter(f=>f.lv.includes(L)).map(f=>f.m2).sort((a,b)=>a-b); if(v.length<4) bad.push('land L'+L); v.forEach((x,i)=>{ if(i&&x/v[i-1]<1.3) bad.push('land near-tie L'+L); }); });
+const fb=new Set(F.ways.bins.map(b=>b.id)); F.ways.cards.forEach(c=>{ if(!fb.has(c.a)||!c.why||![1,2,3].includes(c.lv)) bad.push('ways '+c.t); });
+if(F.ways.cards.filter(c=>c.lv===1).length<6||F.ways.cards.filter(c=>c.lv<=2).length<10||F.ways.cards.filter(c=>c.lv===3).length<5) bad.push('ways decks');
+F.ways.bins.forEach(b=>{ if(!F.ways.cards.some(c=>c.lv===1&&c.a===b.id)) bad.push('ways L1 missing '+b.id); });
+if(F.ways.found.length!==3||F.ways.found.some(x=>x.length!==3)) bad.push('ways found');
+if(F.ways.cards.some(c=>/test|proof|study|studies/i.test(c.t))) bad.push('ways: keep what was tested out of the sort');
+[F.flyover,F.pollen,F.land,F.ways].forEach(x=>{ if(x.tasks.length!==3||x.done.length!==3) bad.push('farm tasks/done'); x.tasks.flat().forEach(q=>{ if(q.w.includes(q.a)||q.w.length!==2||!q.why) bad.push('farm task '+q.q); }); });
+F.quiz.forEach((lv,i)=>{ if(lv.length!==8) bad.push('farm quiz len '+i); lv.forEach(q=>{ if(q.w.includes(q.a)||q.w.length!==2||new Set(q.w).size!==2||!q.why) bad.push('farm quiz '+q.q); }); if(!/^Look back/.test(lv[7].q)) bad.push('farm quiz look back '+i); });
+F.mission.steps.forEach((s,i)=>{ if(!/with a grown-up/.test(s[0])||!/raw-meat packages/.test(s[0])||!/Wash your hands before you start and again after/.test(s[0])) bad.push('farm mission safety L'+(i+1)); });
 
 if(Z.mission.steps.length!==3) bad.push('mission levels');
 console.log(JSON.stringify(bad));
