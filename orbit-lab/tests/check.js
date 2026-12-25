@@ -10,6 +10,8 @@
      7. The Light Board's Palindrome button, against a separate string check, on every number to 999,999.
      8. The split: the Number Telescope and space zones load from their own files, and nothing points at the zones that
         moved to Pattern Lab (Shape Forge, Pi Vault, Fractals).
+     9. Stardust: the two counts add to 100 at every slider value, the ending is 54 and 46, the shares nearest the middle
+        are the ones that stay, and the followed speck keeps the same share throughout.
    Exit code 1 if anything fails. */
 const path = require('path');
 const { chromium } = require('playwright');
@@ -195,6 +197,38 @@ function mr(n) { if (n < 2) return false; for (const p of [2, 3, 5, 7, 11, 13]) 
       if (n > 1 && (r.f.reduce((a, b) => a * b, 1) !== n || !r.f.every(NC.isPrime))) kindBad.push(`${n}: factors ${r.f.join('×')}`);
       const dv = NC.divisors(n); if (r.d.count !== dv.length || r.d.sum !== NC.sum(dv)) kindBad.push(`${n}: divisors ${r.d.count}/${r.d.sum}`); }
     ok(`Number Facts: the card's kind words, prime factors and divisor count are right for ${nf.rows.length} numbers (0 to 3,000 and every fun-fact number)`, !kindBad.length, kindBad.slice(0, 4).join(' | '));
+  }
+  /* 9. Stardust */
+  { const sd = await page.evaluate(async () => {
+      await loadPart('stardust-data.js'); await loadPart('stardust.js');
+      const r = { sums: [], back: 0, before: [], end: sdCounts(3), stops: SD_DATA.stops.length, names: SD_DATA.stops.map(s => s.name).join() };
+      let last = 0; for (let v = 0; v <= 1000; v++) { const t = v / 1000 * 3, c = sdCounts(t); if (c.stayed + c.away !== 100) r.sums.push(v); if (c.away < last) r.back++; last = c.away; if (t <= 2 && c.away) r.before.push(v); }
+      const P = sdBuild(20000), R = (i, o) => Math.hypot(P[i * 12 + o], P[i * 12 + o + 1], P[i * 12 + o + 2]);
+      r.bytes = P.byteLength; r.bad = P.some(x => !Number.isFinite(x)); r.same = sdBuild(20000).every((x, i) => x === P[i]);
+      r.inStar = 0; r.outStar = 9; r.dwarf = 0; r.shell = 9; r.off = 0;
+      for (let i = 0; i < 20000; i++) { const stays = i % 100 < 54;
+        if (stays) { r.inStar = Math.max(r.inStar, R(i, 3)); r.dwarf = Math.max(r.dwarf, R(i, 9)); } else { r.outStar = Math.min(r.outStar, R(i, 3)); r.shell = Math.min(r.shell, Math.hypot(P[i * 12 + 9], P[i * 12 + 10])); }
+        for (let o = 0; o < 12; o += 3) if (Math.abs(P[i * 12 + o]) > 1.5 || Math.abs(P[i * 12 + o + 1]) > 1) r.off++; }
+      // every first 5,000, 10,000 and 20,000 hold each share equally
+      r.even = SD_STEPS.every(n => { const c = Array(100).fill(0); for (let i = 0; i < n; i++) c[i % 100]++; return c.every(x => x === n / 100); });
+      // following: a speck is found again at its own place, and a drop to fewer specks keeps its share and its path
+      r.lost = []; for (const i of [3, 153, 9954, 17321, 19999]) { const path = [0, .7, 1.4, 2.2, 2.9, 3].map(t => sdPlace(P, i, t).join()); const q = sdNearest(P, 20000, 0, ...sdPlace(P, i, 0)); if (q !== i) r.lost.push('find ' + i);
+        for (const lim of [10000, 5000, 100]) { const Q = P.slice(), j = sdKeep(Q, i, lim); if (j >= lim || j % 100 !== i % 100 || [0, .7, 1.4, 2.2, 2.9, 3].map(t => sdPlace(Q, j, t).join()).join() !== path.join()) r.lost.push(`${i} to ${lim}`); } }
+      // no jump at the stops, and no color clue before the ending
+      r.jump = 0; for (let i = 0; i < 20000; i += 37) for (const t of [1, 2]) { const a = sdPlace(P, i, t - 1e-6), b = sdPlace(P, i, t); r.jump = Math.max(r.jump, Math.hypot(a[0] - b[0], a[1] - b[1])); }
+      r.clue = [0, 1, 2, 2.5, 2.8].filter(t => sdColor(true, t).join() !== sdColor(false, t).join()); r.endColors = sdColor(true, 3).join() !== sdColor(false, 3).join();
+      return r; });
+    ok('Stardust: Stayed and Drifted away add to 100 at every slider value (0 to 100% in tenths)', !sd.sums.length, sd.sums.slice(0, 5).join());
+    ok('Stardust: the ending is 54 stayed and 46 drifted', sd.end.stayed === 54 && sd.end.away === 46, JSON.stringify(sd.end));
+    ok('Stardust: nothing drifts before the red giant, and the drifted count never goes down as time runs forward', !sd.before.length && !sd.back);
+    ok('Stardust: four stops in order', sd.names === 'Cloud,Star,Red giant,Ending', sd.names);
+    ok('Stardust: the 54 shares that stay are the ones nearest the middle of the star', sd.inStar <= sd.outStar, `${sd.inStar} vs ${sd.outStar}`);
+    ok('Stardust: small white dwarf, clear gap, loose shell, all inside the picture', sd.dwarf < .1 && sd.shell > .4 && sd.off === 0 && !sd.bad, `${sd.dwarf} ${sd.shell} ${sd.off}`);
+    ok('Stardust: 20,000, 10,000 and 5,000 specks all hold every share equally', sd.even);
+    ok('Stardust: the followed speck keeps the same share and path, also when fewer specks are drawn', !sd.lost.length, sd.lost.join(', '));
+    ok('Stardust: specks do not jump at the stops, and the scene is the same every time', sd.jump < 1e-4 && sd.same, String(sd.jump));
+    ok('Stardust: no color clue until the ending', !sd.clue.length && sd.endColors, sd.clue.join());
+    ok('Stardust: about 1 MB of positions, stardust.js under 40 KB', sd.bytes <= 1048576 && fs.statSync(path.join(dir, 'stardust.js')).size < 40960, String(sd.bytes));
   }
   ok('no errors on the page', !errors.length, errors.join(' | '));
   await browser.close();

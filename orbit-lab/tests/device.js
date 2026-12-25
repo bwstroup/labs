@@ -5,6 +5,7 @@
      - no errors on the page, no sideways scrolling
      - every visible button, chip, input and select is at least 44 px tall
      - no visible text in the zone is smaller than 16 px
+     - Stardust: counts, the followed speck, no frames at rest, everything freed after ten visits, reduced motion, no WebGL2
      - the board fills its box: it spans its panel, and no number spills out of its square
    It also times, with the CPU slowed 4 times (a rough stand-in for an older iPad): a gate step, a Commander fire on the
    top window, and drawing the spiral at full size. Exit code 1 if anything fails. */
@@ -48,6 +49,62 @@ async function audit(page, where, opt = {}) {
 async function shot(page, size, name) { if (SHOTS) { fs.mkdirSync(SHOTS, { recursive: true }); await page.screenshot({ path: path.join(SHOTS, `${size.name.replace(/ /g, '-')}-${name}.png`), fullPage: true }); } }
 const overlayBtn = async (page, text) => { await page.click(`#overlay button:has-text("${text}")`); await page.waitForTimeout(150); };
 
+/* Stardust (Stars and Galaxies): guess, pick, drag, count, leave; then with reduced motion, without WebGL2, and with the graphics chip taken away. */
+/* is it cyan at this place in the scene? Reads the canvas in the same frame as a fresh draw. */
+const sdCyan = (page, at) => page.evaluate(([x, y]) => new Promise(ok => { const r = document.querySelector('#stage input[type=range]'); r.dispatchEvent(new Event('input')); requestAnimationFrame(() => {
+  const c = document.querySelector('.sd-canvas'), o = document.createElement('canvas'); o.width = c.width; o.height = c.height; const g = o.getContext('2d'); g.drawImage(c, 0, 0);
+  const d = g.getImageData(Math.floor((x / 1.5 + 1) / 2 * c.width), Math.floor((1 - y) / 2 * c.height), 1, 1).data; ok(d[0] > 110 && d[0] < 145 && d[1] > 220 && d[2] > 245); }); }), at);
+async function sdOpen(page, guess) {
+  await page.click('.planet:has-text("Stars and Galaxies")'); await page.click('.mode-tabs button:text-is("Stardust")'); await page.waitForSelector('#stage .pad');
+  if (guess != null) { for (const k of String(guess)) await page.click(`#stage .pad button:text-is("${k}")`); await page.click('#stage .pad .go'); await page.waitForSelector('.sd-box'); await page.waitForTimeout(200); } }
+const sdSee = page => page.evaluate(() => { const b = [...document.querySelectorAll('.sd-count b')].map(e => +e.textContent); return { stayed: b[0], away: b[1], guess: b[2], cap: document.querySelector('.sd-cap').textContent, v: +document.querySelector('.sd-moves input').value, result: document.querySelector('.sd-result').hidden ? '' : document.querySelector('.sd-result').textContent, stats: { ...SD_STATS }, at: sdLive.at() }; });
+const sdTo = (page, v) => page.evaluate(v => { const r = document.querySelector('#stage input[type=range]'); r.value = v; r.dispatchEvent(new Event('input', { bubbles: true })); }, v);
+const sdTap = async page => { const b = await page.locator('.sd-box').boundingBox(); await page.touchscreen.tap(b.x + b.width * .6, b.y + b.height * .35); await page.waitForTimeout(100); };
+async function stardust(browser, base, size, page) {
+  const W = size.name + ' / Stardust';
+  await sdOpen(page); await audit(page, W + ' guess'); await shot(page, size, '14-stardust-guess');
+  if (await page.$('.sd-box')) fail(W, 'nothing should show before the guess');
+  for (const k of '101') await page.click(`#stage .pad button:text-is("${k}")`); await page.click('#stage .pad .go');
+  if (await page.$('.sd-box')) fail(W, '101 is not a guess out of 100');
+  await page.click('#stage .pad button:text-is("0")'); await page.click('#stage .pad .go'); await page.waitForSelector('.sd-box'); await page.waitForTimeout(300);
+  let s = await sdSee(page); if (s.stats.mode !== 'webgl') fail(W, 'should draw with WebGL2 here, got ' + s.stats.mode); if (s.guess !== 0) fail(W, '0 should be accepted as a guess');
+  { const low = await page.evaluate(() => { scrollTo(0, 0); return ['.sd-box', '.sd-moves', '.sd-counts'].filter(q => { const b = document.querySelector(q).getBoundingClientRect(); return b.top < 0 || b.bottom > innerHeight; }); }); if (low.length) fail(W, 'picture, slider and counts should all fit without scrolling: ' + low.join()); }
+  await sdTap(page); s = await sdSee(page); if (s.at.pick < 0) fail(W, 'a tap should pick a speck'); const share = s.at.pick % 100;
+  /* the speck must be cyan at the place the tap formula says, all the way along: this proves the shader and the formula agree */
+  for (const v of [0, 20, 33.3, 50, 66.7, 80, 90, 100, 45]) { await sdTo(page, v); await page.waitForTimeout(60); s = await sdSee(page);
+    if (s.stayed + s.away !== 100) fail(W, `counts at ${v}%: ${s.stayed} + ${s.away}`); if (s.at.pick % 100 !== share) fail(W, 'the followed speck changed at ' + v);
+    if (!(await sdCyan(page, s.at.place))) fail(W, `the picked speck is not cyan where it should be at ${v}%`);
+    if (v === 100) { if (s.stayed !== 54 || s.away !== 46) fail(W, `ending ${s.stayed}/${s.away}`); if (!s.result.includes('Your guess: 0 stay.') || !s.result.includes(share < 54 ? 'Your speck stayed' : 'Your speck drifted')) fail(W, 'result: ' + s.result); await audit(page, W + ' ending'); await shot(page, size, '15-stardust-end'); } }
+  /* a real drag on the slider */
+  const h = await page.locator('#stage input[type=range]').boundingBox(); const y = h.y + h.height / 2; const v0 = (await sdSee(page)).v;
+  await page.mouse.move(h.x + 19 + (h.width - 38) * v0 / 100, y); await page.mouse.down(); for (let i = 0; i <= 12; i++) await page.mouse.move(h.x + 19 + (h.width - 38) * (.45 + i * .04), y); await page.mouse.up();
+  s = await sdSee(page); if (s.v < 80) fail(W, 'dragging the slider should move time, at ' + s.v);
+  /* at rest: no frames */
+  await page.waitForTimeout(500); const d0 = (await sdSee(page)).stats.draws; await page.waitForTimeout(600); const d1 = (await sdSee(page)).stats.draws; if (d1 !== d0) fail(W, `${d1 - d0} frames drawn at rest`);
+  /* buttons: one stop at a time, under a second */
+  for (let i = 0; i < 3; i++) { if (await page.isDisabled('.sd-moves button:text-is("Back")')) break; await page.click('.sd-moves button:text-is("Back")'); await page.waitForTimeout(950); const t = (await sdSee(page)).at.t; if (Math.abs(t - Math.round(t)) > 1e-6) fail(W, 'a Back move should finish on a stop in under a second, at ' + t); }
+  if ((await sdSee(page)).at.t !== 0) fail(W, 'Back should reach the cloud'); await shot(page, size, '16-stardust-cloud');
+  await page.click('.sd-moves button:text-is("Next")'); await page.waitForTimeout(950); if ((await sdSee(page)).at.t !== 1) fail(W, 'Next should go to the star'); await shot(page, size, '17-stardust-star');
+  /* cleaning up: home, another tab, another level, ten times in all */
+  for (let i = 0; i < 10; i++) {
+    if (i % 3 === 0) { await page.click('#homeBtn'); await sdOpen(page, 40); }
+    else if (i % 3 === 1) { await page.click('.mode-tabs button:text-is("Star Maker")'); await page.click('.mode-tabs button:text-is("Stardust")'); await page.waitForSelector('#stage .pad'); await page.click('#stage .pad button:text-is("7")'); await page.click('#stage .pad .go'); await page.waitForSelector('.sd-box'); }
+    else { await page.click(`#dial button >> nth=${i % 2 ? 1 : 2}`); await page.waitForSelector('#stage .pad'); await page.click('#stage .pad button:text-is("7")'); await page.click('#stage .pad .go'); await page.waitForSelector('.sd-box'); } }
+  await page.click('#homeBtn'); const st = await page.evaluate(() => ({ ...SD_STATS, live: !!sdLive })); if (st.live || st.made !== st.freed || st.made < 60) fail(W, `made ${st.made}, freed ${st.freed} after ten visits`);
+  /* the three other ways it can run */
+  for (const way of ['reduced motion', 'no WebGL2', 'chip taken away']) {
+    const ctx = await browser.newContext({ viewport: size.viewport, hasTouch: true, isMobile: true, reducedMotion: way === 'reduced motion' ? 'reduce' : 'no-preference' }), p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(e.message));
+    if (way === 'no WebGL2') await p.addInitScript(() => { const g = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (k, ...a) { return k === 'webgl2' ? null : g.call(this, k, ...a); }; });
+    await p.goto(base + '/orbit-lab/'); await sdOpen(p, 60); await sdTap(p); const w = `${W} (${way})`; let q = await sdSee(p); const mine = q.at.pick % 100; if (q.at.pick < 0) fail(w, 'tap should pick');
+    if (way === 'reduced motion') { for (const [v, t] of [[10, 0], [40, 1], [60, 2], [90, 3], [20, 1]]) { await sdTo(p, v); q = await sdSee(p); if (q.at.t !== t || Math.abs(q.v - t * 100 / 3) > .1) fail(w, `slider at ${v} should snap to stop ${t}, got ${q.at.t} (${q.v})`); }
+      const n = q.stats.draws; await p.click('.sd-moves button:text-is("Next")'); await p.waitForTimeout(300); q = await sdSee(p); if (q.at.t !== 2 || q.stats.draws - n > 2) fail(w, `Next should swap in one still picture, drew ${q.stats.draws - n}`); }
+    else { if (way === 'chip taken away') { await p.evaluate(() => document.querySelector('.sd-canvas').getContext('webgl2').getExtension('WEBGL_lose_context').loseContext()); await p.waitForTimeout(200); }
+      if ((await p.$$('.sd-svg circle')).length !== 100) fail(w, 'should show 100 dots'); await sdTo(p, 100); await p.waitForTimeout(100); q = await sdSee(p);
+      if (q.stats.mode !== 'svg' || q.stayed !== 54 || q.away !== 46 || q.at.pick % 100 !== mine || !q.result.includes('Your guess: 60 stay.')) fail(w, JSON.stringify(q)); await sdTap(p); await audit(p, w); await shot(p, size, '18-stardust-' + way.replace(/ /g, '-'));
+      const near = await p.$$eval('.sd-svg circle', a => { let c = 0; for (const e of a) if (Math.hypot(+e.getAttribute('cx'), +e.getAttribute('cy')) < 12) c++; return c; }); if (near !== 54) fail(w, `${near} dots in the white dwarf`); }
+    await p.click('#homeBtn'); const z = await p.evaluate(() => [SD_STATS.made, SD_STATS.freed]); if (z[0] !== z[1]) fail(w, `made ${z[0]}, freed ${z[1]}`); if (errs.length) fail(w, errs.join(' | ')); await ctx.close();
+  }
+}
 async function run(browser, base, size) {
   const ctx = await browser.newContext({ viewport: size.viewport, hasTouch: true, isMobile: true });
   const page = await ctx.newPage(); const errors = [];
@@ -217,6 +274,7 @@ async function run(browser, base, size) {
     await audit(page, W + ' / ' + zone, { text: false }); if (zone === 'Solar System Tour') await shot(page, size, '12-solar');
     await page.click('#homeBtn'); await page.waitForSelector('#v-home:not([hidden])');
   }
+  await stardust(browser, base, size, page);
   await page.click('.planet.moved:has-text("Pi Vault") button:has-text("Open Pattern Lab")'); await page.waitForURL('**/pattern-lab/');
   if (!(await page.title()).includes('Pattern Lab')) fail(W, 'Open Pattern Lab should open Pattern Lab, got ' + await page.title());
   if (errors.length) fail(W, 'errors: ' + errors.join(' | '));
@@ -229,7 +287,7 @@ async function run(browser, base, size) {
   for (const size of SIZES.filter(s => !process.env.ONLY || s.name.includes(process.env.ONLY))) { const before = fails; try { await run(browser, base, size); } catch (e) { fail(size.name, 'stopped: ' + e.message.split('\n').slice(0, 3).join(' ')); } console.log(`${size.name}: ${fails === before ? 'ok' : 'problems above'}`); }
   await browser.close(); srv.close();
   const kb = f => (fs.statSync(path.join(ROOT, 'orbit-lab', f)).size / 1024).toFixed(0) + ' KB';
-  console.log(`Sizes: index.html ${kb('index.html')} (opens first), number-telescope.js ${kb('number-telescope.js')} and space-zones.js ${kb('space-zones.js')} (load when their zone opens).`);
+  console.log(`Sizes: index.html ${kb('index.html')} (opens first), number-telescope.js ${kb('number-telescope.js')} space-zones.js ${kb('space-zones.js')} and stardust.js ${kb('stardust.js')} (load when their zone opens).`);
   console.log(`Timings with the CPU slowed 4x (last size): tap on Even to every even number starting its fade ${timings.gate} ms, top-window fire ${timings.fire} ms, full spiral draw ${timings.spiral} ms.`);
   console.log(fails ? `${fails} problem(s).` : 'All device checks passed.');
   process.exit(fails ? 1 : 0);

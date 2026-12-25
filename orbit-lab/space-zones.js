@@ -388,7 +388,7 @@ function solarPaper(st,L){
 }
 
 /* =================== SPACE SCIENCE ZONES (batch 11): Rockets, Seasons, Stars, Mission Control =================== */
-/* A zone is a set of tabs. Each tab is a lab (missions on a live scene), a math set, a quick quiz, or a paper mission. */
+/* A zone is a set of tabs. Each tab is a lab (missions on a live scene), a math set, a quick quiz, a paper mission, or a scene from its own file (Stardust). */
 function sciState(id){S.sci=S.sci||{};return S.sci[id]=S.sci[id]||{paper:false};}
 function slider(min,max,step,val,label,oninput){const s=el('input',{type:'range',class:'tilt',min,max,step,value:val,'aria-label':label});s.addEventListener('input',()=>oninput(parseFloat(s.value)));return s;}
 function labWin(work,T,done,clean){SFX.ok();work.append(el('div',{class:'factbox'},T.why));sayLine('cheer');done(clean);}
@@ -396,6 +396,13 @@ function sciZone(id,cfg){
   const L=level(),mode=cfg.get(),tab=cfg.tabs[mode],again=()=>sciZone(id,cfg);
   if(tab.kind==='paper'){const st=$('#stage');st.textContent='';keyHandler=null;stopSpin();
     st.append(modeTabs(cfg.modes,mode,k=>{cfg.set(k);stopTimers();again();}));return paperPanel(st,id,tab.paper(L));}
+  if(tab.kind==='scene'){ // no rounds: one panel that the tab's own file fills in, loaded when the tab opens
+    const st=$('#stage');st.textContent='';keyHandler=null;stopSpin();
+    const work=el('div',{class:'panel work'},'Loading…');
+    st.append(modeTabs(cfg.modes,mode,k=>{cfg.set(k);stopTimers();again();}),work);
+    tab.files.reduce((p,f)=>p.then(()=>loadPart(f)),Promise.resolve()).then(()=>{if(work.isConnected&&!$('#v-zone').hidden)window[tab.start](work);})
+      .catch(()=>{work.textContent='This tab could not load. Check the connection, then open it again.';});
+    return;}
   let i=0,deck=[];
   runZone({modes:cfg.modes,mode,setMode:cfg.set,round:typeof tab.round==='function'?tab.round(L):tab.round,title:tab.title,
     make:()=>{if(tab.kind==='quiz'){if(!deck.length)deck=shuffle(tab.bank.filter(q=>(q[3]||0)<=L));return deck.pop();}return tab.make(L,i++);},
@@ -778,8 +785,9 @@ function stPaper(L){return {title:'Star Color Hunt',kind:'Outdoors on a clear, d
     ['Find one star that looks orange and one that looks white.','Find 3 bright stars and say the color of each.','Make a tally: how many orange stars and how many blue-white stars can you find?','Draw Orion and color Betelgeuse and Rigel the way they really look.','Sirius, below Orion, flashes many colors when it is low. Watch it and work out why (hint: it is the air).'][L]],
   fact:'A star\'s color tells its temperature. Blue-white stars are the hottest, yellow ones are in the middle and orange-red ones are the coolest.'};}
 let STMODE='maker';
-function startStars(){sciZone('stars',{modes:[['maker','Star Maker'],['math','Big Number Math'],['quiz','Quick Quiz'],['paper','Paper mission']],get:()=>STMODE,set:k=>STMODE=k,tabs:{
+function startStars(){sciZone('stars',{modes:[['maker','Star Maker'],['stardust','Stardust'],['math','Big Number Math'],['quiz','Quick Quiz'],['paper','Paper mission']],get:()=>STMODE,set:k=>STMODE=k,tabs:{
   maker:{kind:'lab',round:3,title:'Star maker!',make:(L,i)=>ST_TASKS[L][i%3],play:starLab,done:r=>`${r} stars made.`},
+  stardust:{kind:'scene',files:STARDUST_FILES,start:'startStardust'},
   math:{kind:'math',round:5,title:'Big numbers tamed!',make:stMath,done:r=>`${r} problems solved.`},
   quiz:{kind:'quiz',round:6,title:'Quiz complete!',bank:ST_QUIZ,done:r=>`${r} questions answered.`},
   paper:{kind:'paper',paper:stPaper}}});}
