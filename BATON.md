@@ -13,7 +13,7 @@ Code copies Version and Date into each app with `python3 tools/sync_versions.py`
 | Front page | — | `/` (top level) | free | v1 | 2026-12-02 |
 | Word Lab | WGT-124 | `word-lab` | free | v2 | 2026-12-02 |
 | Build Lab | WGT-118 | `build-lab` | free | v1 | 2026-11-08 |
-| Orbit Lab | WGT-109 | `orbit-lab` | free | v20 | 2026-12-25 |
+| Orbit Lab | WGT-109 | `orbit-lab` | free | v21 | 2026-12-25 |
 | Logic Lab | WGT-125 | `logic-lab` | free | v1 | 2026-10-31 |
 | Gizmo Lab | WGT-117 | `gizmo-lab` | free | v5 | 2026-11-04 |
 | Culture Lab | WGT-122 | `culture-lab` | free | v2 | 2026-12-24 |
@@ -23,7 +23,7 @@ Code copies Version and Date into each app with `python3 tools/sync_versions.py`
 | Wild Lab | WGT-119 | `wild-lab` | free | v11 | 2026-11-18 |
 | Science Lab | WGT-114 | `science-exploration` | free | v1 | 2026-11-18 |
 | Body Lab | WGT-120 | `body-lab` | free | v14 | 2026-11-15 |
-| Chess Lab | WGT-126 | `chess-lab` | free | v1 | 2026-11-04 |
+| Chess Lab | WGT-126 | `chess-lab` | free | v2 | 2026-12-25 |
 | Energy Lab | WGT-115 | `energy-lab` | free | v1 | 2026-11-23 |
 | Earth Lab | WGT-116 | `earth-lab` | free | v3 | 2026-12-25 |
 | Behavior Lab | WGT-123 | `behavior-lab` | free | v1 | 2026-11-23 |

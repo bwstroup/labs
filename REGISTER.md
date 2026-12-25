@@ -14,7 +14,7 @@ The Systems Binder (SOP-012) holds the full register, including apps that are no
 | WGT-105 | Vehicle Lot forward page | `vehicle-lot` | Everett | MA, LK | v2 · 2026-12-12 | Merged into WGT-103 |
 | WGT-107 | Wellness Lab | `wellness-lab` | Everett | PE, LS | v7 · 2026-12-20 | Active |
 | WGT-108 | Relationships Lab | `relationships-lab` | Felix | PE | v5 · 2026-12-20 | Active |
-| WGT-109 | Orbit Lab | `orbit-lab` | Felix | MA, ES | v20 · 2026-12-25 | Active |
+| WGT-109 | Orbit Lab | `orbit-lab` | Felix | MA, ES | v21 · 2026-12-25 | Active |
 | WGT-110 | Data Lab | `data-lab` | Felix | MA | v2 · 2026-12-17 | Active |
 | WGT-111 | Time Lab | `time-lab` | Felix | MA, LK, ES | v3 · 2026-12-23 | Active |
 | WGT-112 | Money Lab | `money-lab` | Felix | LK, MA | v2 · 2026-12-13 | Active |
@@ -30,7 +30,7 @@ The Systems Binder (SOP-012) holds the full register, including apps that are no
 | WGT-123 | Behavior Lab | `behavior-lab` | Felix | PE | v1 · 2026-11-23 | Active |
 | WGT-124 | Word Lab | `word-lab` | Felix | LA, WL | v2 · 2026-12-02 | Active |
 | WGT-125 | Logic Lab | `logic-lab` | Felix | LG | v1 · 2026-10-31 | Active |
-| WGT-126 | Chess Lab | `chess-lab` | Felix, Bryan | LG | v1 · 2026-11-04 | Active |
+| WGT-126 | Chess Lab | `chess-lab` | Felix, Bryan | LG | v2 · 2026-12-25 | Active |
 | WGT-127 | Engineering Lab | `engineering-lab` | Bryan | EN, PS, MA | v3 · 2026-12-10 | Active |
 | WGT-128 | Matter and Motion | `matter-and-motion` | Bryan | PS, MA | v12 · 2026-12-22 | Active |
 | WGT-129 | Code Lab | `code-lab` | Bryan | CS | v7 · 2026-12-23 | Active |

@@ -51,14 +51,14 @@ const overlayBtn = async (page, text) => { await page.click(`#overlay button:has
 
 /* Stardust (Stars and Galaxies): guess, pick, drag, count, leave; then with reduced motion, without WebGL2, and with the graphics chip taken away. */
 /* is it cyan at this place in the scene? Reads the canvas in the same frame as a fresh draw. */
-const sdCyan = (page, at) => page.evaluate(([x, y]) => new Promise(ok => { const r = document.querySelector('#stage input[type=range]'); r.dispatchEvent(new Event('input')); requestAnimationFrame(() => {
+const sdCyan = (page, at) => page.evaluate(([x, y]) => new Promise(ok => { const r = document.querySelector('.sd-moves input'); r.dispatchEvent(new Event('input')); requestAnimationFrame(() => {
   const c = document.querySelector('.sd-canvas'), o = document.createElement('canvas'); o.width = c.width; o.height = c.height; const g = o.getContext('2d'); g.drawImage(c, 0, 0);
   const d = g.getImageData(Math.floor((x / 1.5 + 1) / 2 * c.width), Math.floor((1 - y) / 2 * c.height), 1, 1).data; ok(d[0] > 110 && d[0] < 145 && d[1] > 220 && d[2] > 245); }); }), at);
 async function sdOpen(page, guess) {
   await page.click('.planet:has-text("Stars and Galaxies")'); await page.click('.mode-tabs button:text-is("Stardust")'); await page.waitForSelector('#stage .pad');
   if (guess != null) { for (const k of String(guess)) await page.click(`#stage .pad button:text-is("${k}")`); await page.click('#stage .pad .go'); await page.waitForSelector('.sd-box'); await page.waitForTimeout(200); } }
 const sdSee = page => page.evaluate(() => { const b = [...document.querySelectorAll('.sd-count b')].map(e => +e.textContent); return { stayed: b[0], away: b[1], guess: b[2], cap: document.querySelector('.sd-cap').textContent, v: +document.querySelector('.sd-moves input').value, result: document.querySelector('.sd-result').hidden ? '' : document.querySelector('.sd-result').textContent, stats: { ...SD_STATS }, at: sdLive.at() }; });
-const sdTo = (page, v) => page.evaluate(v => { const r = document.querySelector('#stage input[type=range]'); r.value = v; r.dispatchEvent(new Event('input', { bubbles: true })); }, v);
+const sdTo = (page, v) => page.evaluate(v => { const r = document.querySelector('.sd-moves input'); r.value = v; r.dispatchEvent(new Event('input', { bubbles: true })); }, v);
 const sdTap = async page => { const b = await page.locator('.sd-box').boundingBox(); await page.touchscreen.tap(b.x + b.width * .6, b.y + b.height * .35); await page.waitForTimeout(100); };
 async function stardust(browser, base, size, page) {
   const W = size.name + ' / Stardust';
@@ -104,6 +104,32 @@ async function stardust(browser, base, size, page) {
       const near = await p.$$eval('.sd-svg circle', a => { let c = 0; for (const e of a) if (Math.hypot(+e.getAttribute('cx'), +e.getAttribute('cy')) < 12) c++; return c; }); if (near !== 54) fail(w, `${near} dots in the white dwarf`); }
     await p.click('#homeBtn'); const z = await p.evaluate(() => [SD_STATS.made, SD_STATS.freed]); if (z[0] !== z[1]) fail(w, `made ${z[0]}, freed ${z[1]}`); if (errs.length) fail(w, errs.join(' | ')); await ctx.close();
   }
+}
+/* Stardust step 2: all ten stars and the record hunts, on a fresh save */
+async function stardustTen(browser, base, size) {
+  const W = size.name + ' / Stardust ten', ctx = await browser.newContext({ viewport: size.viewport, hasTouch: true, isMobile: true }), page = await ctx.newPage(), errs = []; page.on('pageerror', e => errs.push(e.message));
+  const mass = k => page.evaluate(k => { const r = document.querySelector('.sd-mass input'); r.value = k; r.dispatchEvent(new Event('input', { bubbles: true })); }, k);
+  const fits = async (sel, what) => { const low = await page.evaluate(sel => { scrollTo(0, 0); return sel.filter(q => { const b = document.querySelector(q).getBoundingClientRect(); return b.top < 0 || b.bottom > innerHeight; }); }, sel); if (low.length) fail(W, `${what} should fit without scrolling: ${low.join()}`); };
+  await page.goto(base + '/orbit-lab/'); await sdOpen(page); await page.click('.mode-tabs button:text-is("All ten stars")'); await page.waitForSelector('.sd-mass'); await page.waitForTimeout(200);
+  await fits(['.sd-box', '.sd-moves', '.sd-mass', '.sd-counts'], 'picture, both sliders and counts'); await audit(page, W);
+  if (await page.$('.sd-cell b:not(:text-is("?"))')) fail(W, 'the log should start empty');
+  const keeps = [97, 85, 72, 69, 54, 32, 20, 14, 36, 36];
+  for (let k = 0; k < 10; k++) { await mass(k === 4 ? 5 : k); if (k === 4) await mass(4); await page.waitForTimeout(40);
+    let q = await page.evaluate(() => ({ at: sdLive.at(), hid: document.querySelector('.sd-result').hidden })); if (q.at.star !== k || q.at.t !== 1 || q.at.pick !== -1 || !q.hid) fail(W, `star ${k} should open shining, with no answer showing: ${JSON.stringify(q)}`);
+    await sdTap(page); for (const v of [50, 83, 100]) { await sdTo(page, v); await page.waitForTimeout(50); const at = await page.evaluate(() => sdLive.at()); if (!(await sdCyan(page, at.place))) fail(W, `star ${k}: the picked speck is not cyan where it should be at ${v}%`); }
+    const e = await page.evaluate(() => ({ b: [...document.querySelectorAll('.sd-count b')].map(x => +x.textContent), r: document.querySelector('.sd-result').textContent, pick: sdLive.at().pick % 100, hole: +document.querySelector('.sd-hole').style.opacity, cell: document.querySelectorAll('.sd-cell b')[sdLive.at().star].textContent }));
+    if (e.b[0] !== keeps[k] || e.b[1] !== 100 - keeps[k] || e.cell !== String(keeps[k]) || !e.r.includes(`about ${keeps[k]} of its 100`) || e.r.includes('Your speck stayed') !== (e.pick < keeps[k]) || (e.hole > .9) !== (k > 7) || /rough/.test(e.r) !== (k > 7)) fail(W, `star ${k}: ${JSON.stringify(e)}`);
+    if (k === 7 || k === 9) await shot(page, size, '19-stardust-star' + k); }
+  if (!(await page.textContent('.sd-log')).includes('All ten found')) fail(W, 'the log should say all ten are found'); await audit(page, W + ' log');
+  await page.reload(); await sdOpen(page); await page.click('.mode-tabs button:text-is("All ten stars")'); if (!(await page.textContent('.sd-log')).includes('10 of 10')) fail(W, 'the log should be saved');
+  /* hunts: one wrong answer, then all five */
+  await page.click('.mode-tabs button:text-is("Record hunts")'); await page.waitForTimeout(200); await fits(['.sd-box', '.sd-mass', '.sd-side .btn'], 'picture, slider and button'); await audit(page, W + ' hunt'); await shot(page, size, '20-stardust-hunt');
+  await page.click('text="This is the one"'); if (!(await page.textContent('#hostSay')).includes('about 10 billion years. Can you find one that lives longer?')) fail(W, 'a wrong record should say what this star does and ask on');
+  for (const k of [0, 9, 9, 0, 9]) { await mass(k); await page.click('text="This is the one"'); if (await page.isHidden('.sd-side .factbox')) fail(W, 'the record should be found on star ' + k); if (k === 9) await fits(['.sd-side .btn'], 'the next button'); await page.click('.sd-side .btn'); }
+  await page.waitForSelector('#overlay:not([hidden])'); if (!(await page.textContent('#overlay')).includes('4 of 5 on the first try')) fail(W, 'win: ' + await page.textContent('#overlay')); await audit(page, W + ' win');
+  await page.click('#overlay button >> nth=-1'); await page.waitForTimeout(200); await page.evaluate(() => { closeOverlay(); showHome(); });
+  const st = await page.evaluate(() => [SD_STATS.made, SD_STATS.freed, !!sdLive]); if (st[0] !== st[1] || st[2]) fail(W, `made ${st[0]}, freed ${st[1]}`);
+  if (errs.length) fail(W, errs.join(' | ')); await ctx.close();
 }
 async function run(browser, base, size) {
   const ctx = await browser.newContext({ viewport: size.viewport, hasTouch: true, isMobile: true });
@@ -275,6 +301,7 @@ async function run(browser, base, size) {
     await page.click('#homeBtn'); await page.waitForSelector('#v-home:not([hidden])');
   }
   await stardust(browser, base, size, page);
+  await stardustTen(browser, base, size);
   await page.click('.planet.moved:has-text("Pi Vault") button:has-text("Open Pattern Lab")'); await page.waitForURL('**/pattern-lab/');
   if (!(await page.title()).includes('Pattern Lab')) fail(W, 'Open Pattern Lab should open Pattern Lab, got ' + await page.title());
   if (errors.length) fail(W, 'errors: ' + errors.join(' | '));

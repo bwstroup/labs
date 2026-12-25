@@ -11,7 +11,8 @@
      8. The split: the Number Telescope and space zones load from their own files, and nothing points at the zones that
         moved to Pattern Lab (Shape Forge, Pi Vault, Fractals).
      9. Stardust: the two counts add to 100 at every slider value, the ending is 54 and 46, the shares nearest the middle
-        are the ones that stay, and the followed speck keeps the same share throughout.
+        are the ones that stay, and the followed speck keeps the same share throughout. All ten stars: the shares each one
+        keeps, worked out again from the published formulas; and the five records, against Star Maker's numbers.
    Exit code 1 if anything fails. */
 const path = require('path');
 const { chromium } = require('playwright');
@@ -201,7 +202,7 @@ function mr(n) { if (n < 2) return false; for (const p of [2, 3, 5, 7, 11, 13]) 
   /* 9. Stardust */
   { const sd = await page.evaluate(async () => {
       await loadPart('stardust-data.js'); await loadPart('stardust.js');
-      const r = { sums: [], back: 0, before: [], end: sdCounts(3), stops: SD_DATA.stops.length, names: SD_DATA.stops.map(s => s.name).join() };
+      const r = { sums: [], back: 0, before: [], end: sdCounts(3), names: [0, 1, 2, 3].map(i => sdStop4(sdStar(4), i)[0]).join(), sun: [0, 1, 2, 3].map(i => sdStop4(sdStar(4), i)[1]) };
       let last = 0; for (let v = 0; v <= 1000; v++) { const t = v / 1000 * 3, c = sdCounts(t); if (c.stayed + c.away !== 100) r.sums.push(v); if (c.away < last) r.back++; last = c.away; if (t <= 2 && c.away) r.before.push(v); }
       const P = sdBuild(20000), R = (i, o) => Math.hypot(P[i * 12 + o], P[i * 12 + o + 1], P[i * 12 + o + 2]);
       r.bytes = P.byteLength; r.bad = P.some(x => !Number.isFinite(x)); r.same = sdBuild(20000).every((x, i) => x === P[i]);
@@ -217,7 +218,27 @@ function mr(n) { if (n < 2) return false; for (const p of [2, 3, 5, 7, 11, 13]) 
       // no jump at the stops, and no color clue before the ending
       r.jump = 0; for (let i = 0; i < 20000; i += 37) for (const t of [1, 2]) { const a = sdPlace(P, i, t - 1e-6), b = sdPlace(P, i, t); r.jump = Math.max(r.jump, Math.hypot(a[0] - b[0], a[1] - b[1])); }
       r.clue = [0, 1, 2, 2.5, 2.8].filter(t => sdColor(true, t).join() !== sdColor(false, t).join()); r.endColors = sdColor(true, 3).join() !== sdColor(false, 3).join();
+      // all ten stars
+      r.ten = STARS.map((s, k) => { const K = sdStar(k), Q = sdBuild(5000, K), e = sdCounts(3, K.stay); let bad = 0, seen = 0, inn = 0, out = 9;
+        for (let v = 0; v <= 300; v++) { const c = sdCounts(v / 100, K.stay); if (c.stayed + c.away !== 100 || c.away < seen || (v <= 200 && c.away)) bad++; seen = c.away; }
+        for (let i = 0; i < 5000; i++) { const a = Math.hypot(Q[i * 12 + 3], Q[i * 12 + 4], Q[i * 12 + 5]); if (i % 100 < K.stay) inn = Math.max(inn, a); else out = Math.min(out, a);
+          for (let o = 0; o < 12; o += 3) if (!(Math.abs(Q[i * 12 + o]) <= 1.5 && Math.abs(Q[i * 12 + o + 1]) <= 1)) bad++; }
+        const clue = [0, 1, 2, 2.8].some(t => sdColor(true, t, K).join() !== sdColor(false, t, K).join());
+        return { m: s.m, end: s.end, keeps: e.stayed, away: e.away, bad, order: inn <= out, clue, kind: K.kind, says: [0, 1, 2, 3].map(i => sdStop4(K, i)[1]) }; });
+      const life = { 'trillions of years': 1e13, 'hundreds of billions of years': 3e11 }, years = t => life[t] || (([, n, u]) => n * { million: 1e6, billion: 1e9 }[u])(t.match(/about (\d+) (million|billion) years/));
+      const val = { life: s => years(s.life), temp: s => s.temp, wide: s => s.r };
+      r.hunts = SD_DATA.hunts.map((h, n) => { const a = STARS.map(val[h.fact]), want = [1, 3].includes(n) ? Math.min(...a) : Math.max(...a); return a[h.best] === want && a.filter(x => x === want).length === 1; });
       return r; });
+    { const by = m => sd.ten.find(s => s.m === m), near = (m, final) => Math.abs(by(m).keeps - 100 * final / m) <= 1;
+      ok('Stardust: ten stars, counts always add to 100, everything inside the picture, no color clue early', sd.ten.length === 10 && sd.ten.every(s => !s.bad && s.order && !s.clue && s.keeps + s.away === 100), JSON.stringify(sd.ten.filter(s => s.bad || !s.order || s.clue).map(s => s.m)));
+      ok('Stardust: 0.8, 2 and 5 Suns keep what the measured white dwarf formula says', near(.8, .08 * .8 + .489) && near(2, .08 * 2 + .489) && near(5, .107 * 5 + .471), sd.ten.map(s => s.keeps).join());
+      ok('Stardust: the Sun keeps 54 and 10 Suns keeps 14 (a 1.4-Sun neutron star)', by(1).keeps === 54 && near(10, 1.4));
+      const bh = m => { const c = -2.024 + .413 * m, x = m - 21.872, a = 16.28 + .00694 * x - .05973 * x * x + .003112 * x ** 3; return .9 * c + .1 * a; };
+      ok('Stardust: 25 and 40 Suns match the published black hole formula', near(25, bh(25)) && near(40, bh(40)));
+      ok('Stardust: 0.1, 0.3 and 0.5 Suns match the star-life model (0.097, 0.254, 0.361 Suns left)', near(.1, .097) && near(.3, .254) && near(.5, .361));
+      ok('Stardust: endings match Star Maker, small stars never swell, 25 Suns says "probably"', sd.ten.every(s => /supernova/i.test(s.says[3]) === (s.end !== 'wd') && /hardly/.test(s.says[2]) === (s.m < .5)) && /Probably a black hole/.test(by(25).says[3]) && !/Probably/.test(by(40).says[3]));
+      ok('Stardust: all five records have one right star, by Star Maker\'s numbers', sd.hunts.length === 5 && sd.hunts.every(Boolean), sd.hunts.join());
+    }
     ok('Stardust: Stayed and Drifted away add to 100 at every slider value (0 to 100% in tenths)', !sd.sums.length, sd.sums.slice(0, 5).join());
     ok('Stardust: the ending is 54 stayed and 46 drifted', sd.end.stayed === 54 && sd.end.away === 46, JSON.stringify(sd.end));
     ok('Stardust: nothing drifts before the red giant, and the drifted count never goes down as time runs forward', !sd.before.length && !sd.back);
