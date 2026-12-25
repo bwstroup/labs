@@ -1,9 +1,10 @@
 """Play-test Earth Lab: every Cycles station, every level, three screen sizes. Usage: python3 playtest.py [shotdir]"""
 import sys, os, json
 from playwright.sync_api import sync_playwright
-HERE = os.path.dirname(os.path.abspath(__file__)); URL = 'file://' + os.path.join(HERE, 'out', 'index.html')
+HERE = os.path.dirname(os.path.abspath(__file__)); URL = 'file://' + os.path.join(os.path.dirname(HERE), 'index.html')
 SHOT = sys.argv[1] if len(sys.argv) > 1 else None
 SIZES = {'ipad-land': (1180, 820), 'ipad-port': (820, 1180), 'phone': (390, 844)}
+if os.environ.get('SIZE'): SIZES = {os.environ['SIZE']: SIZES[os.environ['SIZE']]}  # run one size, so the three can run side by side
 ZONES = [('cycles', 1, ['loop', 'carbon', 'roots', 'sort', 'quiz', 'mission']), ('weather', 2, ['wvc', 'blanket', 'curve', 'stripes', 'quiz', 'mission']), ('soil', 3, ['core', 'spoon', 'grains', 'clock', 'quiz', 'mission'])]
 problems = []
 def hscroll(pg, where):

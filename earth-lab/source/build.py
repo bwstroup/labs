@@ -1,40 +1,13 @@
 """Build Earth Lab: inlines the crew, content and the Skyship map into one page.
-Run from earth-lab/app:  python3 build.py   ->  out/index.html
-Adapted from Wild Lab's build.py (Nov 13). Batch 1: Cycles (Mei). Fact checks below run by script on every build.
-  python3 build.py --map   only lift and check the ship map (writes out/map-check.html)"""
-import re, os, json, subprocess, sys
-HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
+Run from anywhere:  python3 earth-lab/source/build.py   ->  earth-lab/index.html, then python3 tools/sync_versions.py for the version stamp.
+Pictures are separate files in earth-lab/art/ (how they were made: source/art3d/). The fact checks below run on every build."""
+import re, os, json, subprocess
+HERE = ROOT = os.path.dirname(os.path.abspath(__file__)); APP = os.path.dirname(HERE)
 rd = lambda p: open(p, encoding='utf-8').read()
 
-# --- ship map: lifted from the settled look book, pins made tappable
-lb = rd(os.path.join(ROOT, 'out', 'earth-lookbook.html'))
-i = lb.find('<svg class="ship"'); j = lb.find('</svg>', i) + 6
-assert i > 0, 'ship svg not found'
-svg = lb[i:j].replace('role="img"', 'role="group"', 1)
-def pin(m):
-    return f'<g class="pin" data-n="{m.group(2)}" tabindex="0" role="button">{m.group(1)}{m.group(2)}</text>'
-svg, n = re.subn(r'<g class="pin">(<circle[^>]*/><text class="num"[^>]*>)(\d)</text>', pin, svg)
-assert n == 8, f'expected 8 numbered pins, got {n}'
-svg, h = re.subn(r'<g class="pin home">', '<g class="pin home" data-n="0" tabindex="0" role="button" aria-label="Crew Quarters: your stars and badges">', svg)
-assert h == 1, f'expected 1 home pin, got {h}'
-nums = sorted(int(x) for x in re.findall(r'data-n="(\d)"', svg) if x != '0')
-assert nums == list(range(1, 9)), nums
-css_lines = [l for l in lb.splitlines() if l.startswith('.ship .')]
-assert len(css_lines) > 20, len(css_lines)
-pal = {}
-for k in 'ab':  # A Sky Chart by day, B Night Orbit for dark mode / night episodes
-    m = re.search(r'\.ship-wrap\[data-pal="%s"\]\{([^}]*)\}' % k, lb); pal[k] = m.group(1)
-mapcss = '\n'.join(css_lines) + f'\n.mapbox{{{pal["a"]}}}\n' \
-  f'@media (prefers-color-scheme:dark){{:root:not([data-theme="light"]) .mapbox{{{pal["b"]}}}}}\n:root[data-theme="dark"] .mapbox{{{pal["b"]}}}'
-os.makedirs(os.path.join(HERE, 'out'), exist_ok=True)
-
-if '--map' in sys.argv or not os.path.exists(os.path.join(HERE, 'content.js')):
-    page = f'<!doctype html><meta charset="utf-8"><style>{mapcss}\nbody{{margin:0}}.ship{{width:100%;height:auto}}</style><section class="mapbox">{svg}</section>'
-    open(os.path.join(HERE, 'out', 'map-check.html'), 'w', encoding='utf-8').write(page)
-    print('map ok: 8 pins + home,', len(css_lines), 'css lines, palettes a and b')
-    if not os.path.exists(os.path.join(HERE, 'content.js')):
-        print('content.js not written yet: page build waits for Cycles content')
-    sys.exit(0)
+svg = rd(os.path.join(HERE, 'shipmap.svg'))   # Playground picture with tappable rooms and pins on top
+assert sorted(re.findall(r'data-n="(\d)"', svg)) == list('012345678'), 'ship pins'
+mapcss = ''
 
 tpl = rd(os.path.join(HERE, 'app.tpl.html'))
 crew = rd(os.path.join(ROOT, 'earthkids.js'))
@@ -148,5 +121,6 @@ console.log(JSON.stringify(bad));
 assert chk.returncode == 0, chk.stderr
 bad = json.loads(chk.stdout); assert not bad, bad
 
-open(os.path.join(HERE, 'out', 'index.html'), 'w', encoding='utf-8').write(out)
+for f in set(re.findall(r'art/[a-z0-9-]+\.(?:jpg|webp)', out)): assert os.path.exists(os.path.join(APP, f)), f
+open(os.path.join(APP, 'index.html'), 'w', encoding='utf-8').write(out)
 print('ok', len(out) // 1024, 'KB')

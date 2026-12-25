@@ -747,9 +747,8 @@ window.EARTH = {
   },
 
   credits: [
-    'Crew drawn for Earth Lab, built on Body Lab’s Map Crew drawings.',
-    'Skyship Earthwatch map from the Earth Lab look book.',
-    'All pictures drawn in code; no photos.',
+    'Crew, Skyship map, water cycle scene and station pictures: Bryan’s Image Playground art, made from the Earth Lab drawings.',
+    'All other pictures drawn in code; no photos.',
     'Carbon dioxide: NOAA Global Monitoring Laboratory, Mauna Loa Observatory yearly averages, 1959 to 2025.',
     'Cincinnati temperatures: NOAA NCEI Global Summary of the Year for the Cincinnati/Northern Kentucky airport, decade averages as listed by Current Results.',
   ],
