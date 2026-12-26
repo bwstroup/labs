@@ -6,6 +6,7 @@
      remote    your computer and GitHub side by side: clone, commit, push, pull
      pr        a real pull request taken apart, then merged
      python    a real Python editor with Run; checks run in Python after each run; optional TI-82 column and game buttons
+     web       a real web page (HTML, CSS and JavaScript in one index.html) shown beside its editor; checks run in a hidden copy
    Every tool takes (el, cfg, opt). opt.still draws a figure with no controls. opt.onGoal() is called
    when the lab's tasks are all done. Content (names, tasks, explanations) lives in the topic files. */
 (function () {
@@ -654,6 +655,85 @@
     if (cfg.game) el.querySelector('.gbtns').addEventListener('click', e => { const b = e.target.closest('[data-move]'); if (b) call(cfg.game.fn, [b.dataset.move]); });
   };
 
-  window.CodeLabTools = { parseFs, resolve, lookup, Repo, replay };
+  /* ---------- web: one index.html, shown in a sealed frame ---------- */
+  // The page runs in an iframe with sandbox="allow-scripts" and no same-origin, so it cannot read this app,
+  // its saved progress or anything else on the device. Checks run in a second, hidden copy of the page, so a
+  // check that taps a button never changes the page you are looking at. Each check is a JavaScript expression
+  // that must come out true; the copy reports back with postMessage.
+  function webDoc(code, tests, nonce) {
+    const send = `function(m){m.nonce=${JSON.stringify(nonce)};m.mm='web';parent.postMessage(m,'*')}`;
+    const head = `<script>(function(){var send=${send};var sh=function(a){return Array.prototype.map.call(a,function(x){return typeof x==='string'?x:(function(){try{return JSON.stringify(x)}catch(e){return String(x)}})()}).join(' ')};` +
+      `['log','warn','error'].forEach(function(k){var o=console[k];console[k]=function(){send({log:(k==='log'?'':k+': ')+sh(arguments)});o.apply(console,arguments)}});` +
+      `window.addEventListener('error',function(e){send({log:'Error: '+e.message+(e.lineno?' (line '+e.lineno+')':'')})});})();<\/script>`;
+    const tail = tests ? `<script>window.addEventListener('load',function(){setTimeout(function(){var T=${JSON.stringify(tests)};` +
+      `var r=T.map(function(t){try{return !!(new Function('return ('+t+')'))()}catch(e){return false}});` +
+      `parent.postMessage({mm:'web',nonce:${JSON.stringify(nonce)},tests:r},'*')},60)});<\/script>` : '';
+    // the log catcher goes first inside <head> (or at the very top), the checks after everything else
+    const m = /<head[^>]*>/i.exec(code);
+    const withHead = m ? code.slice(0, m.index + m[0].length) + head + code.slice(m.index + m[0].length) : head + code;
+    return withHead + tail;
+  }
+  T.web = function (el, cfg, opt = {}) {
+    if (opt.still) {
+      el.innerHTML = fig(`<div class="webstill"><pre class="code">${esc(cfg.code)}</pre><iframe class="webview" sandbox="" title="The page this code makes" style="height:${cfg.height || 220}px"></iframe></div>`, cfg.caption);
+      el.querySelector('iframe').srcdoc = cfg.code;
+      return;
+    }
+    const rows = Math.max(6, Math.min(22, cfg.code.split('\n').length + 1));
+    el.innerHTML = fig(`<div class="weblab"><div class="pyed">
+        <label class="pyl" for="web-${opt.id}">index.html</label>
+        <textarea id="web-${opt.id}" class="code" rows="${rows}" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off" wrap="off"></textarea>
+        <div class="pybar"><button type="button" class="btn primary" data-a="run">Show the page</button><button type="button" class="btn" data-a="reset">Start over</button>${cfg.solution ? '<button type="button" class="btn" data-a="sol">Show a solution</button>' : ''}</div>
+        <p class="pystat" aria-live="polite"></p></div>
+        <div class="webside"><p class="pyl">The page</p><iframe class="webview" sandbox="allow-scripts" title="Your page" style="height:${cfg.height || 260}px"></iframe>
+        <p class="pyl">Console</p><pre class="pyout webcon" aria-live="polite" aria-label="Console"></pre></div>
+        <iframe class="webtest" sandbox="allow-scripts" title="A hidden copy for the checks" aria-hidden="true" tabindex="-1"></iframe>
+      </div>`, cfg.caption) + '<div class="tk"></div>';
+    const ed = el.querySelector('textarea.code'), view = el.querySelector('.webview'), probe = el.querySelector('.webtest');
+    const con = el.querySelector('.webcon'), stat = el.querySelector('.pystat');
+    const key = 'code-' + opt.id;
+    const saved = opt.store ? opt.store.get(key, null) : null;
+    ed.value = saved || cfg.code;
+    const tasks = taskList(el.querySelector('.tk'), cfg.tasks || [], opt.onGoal || noop);
+    ed.addEventListener('keydown', e => {
+      if (e.key === 'Tab') { e.preventDefault(); const s = ed.selectionStart; ed.setRangeText('  ', s, ed.selectionEnd, 'end'); }
+    });
+    ed.addEventListener('input', () => opt.store && opt.store.set(key, ed.value));
+    let nonce = '', timer = null;
+    window.addEventListener('message', e => {
+      const m = e.data;
+      if (!m || m.mm !== 'web' || m.nonce !== nonce) return;
+      if (m.log !== undefined && e.source === view.contentWindow) { con.textContent += (con.textContent ? '\n' : '') + m.log; con.classList.toggle('err', /^Error: /m.test(con.textContent)); }
+      if (m.tests && e.source === probe.contentWindow) {
+        clearTimeout(timer);
+        const code = ed.value;
+        tasks.check((t, i) => {
+          const c = t.check || {};
+          if (c.code && !new RegExp(c.code, 'm').test(code)) return false;
+          if (c.notcode && new RegExp(c.notcode, 'm').test(code)) return false;
+          return !!m.tests[i];
+        });
+        stat.textContent = con.classList.contains('err') ? 'The page has an error. Read the console under the page: it names the line.' : tasks.all ? 'Done. Every task is ticked.' : 'Shown. ' + (tasks.current ? 'Next: ' + tasks.current.text : '');
+      }
+    });
+    function show() {
+      nonce = Math.random().toString(36).slice(2);
+      con.textContent = ''; con.classList.remove('err');
+      const tests = (cfg.tasks || []).map(t => (t.check && t.check.test) || 'true');
+      view.srcdoc = webDoc(ed.value, null, nonce);
+      probe.srcdoc = webDoc(ed.value, tests, nonce);
+      stat.textContent = 'Showing the page…';
+      clearTimeout(timer);
+      timer = setTimeout(() => { stat.textContent = 'The page did not finish loading. Look in the console for an error.'; }, 4000);
+    }
+    el.querySelector('.pybar').addEventListener('click', e => {
+      const a = e.target.closest('[data-a]'); if (!a) return;
+      if (a.dataset.a === 'run') show();
+      if (a.dataset.a === 'reset') { ed.value = cfg.code; opt.store && opt.store.set(key, null); con.textContent = ''; stat.textContent = ''; }
+      if (a.dataset.a === 'sol') { ed.value = cfg.solution; opt.store && opt.store.set(key, ed.value); stat.textContent = 'A solution is in the editor. Press Show the page to try it.'; }
+    });
+  };
+
+  window.CodeLabTools = { parseFs, resolve, lookup, Repo, replay, webDoc };
   if (typeof module !== 'undefined') module.exports = window.CodeLabTools;
 })();

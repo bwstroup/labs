@@ -1,0 +1,189 @@
+{
+  "id": "w1-data",
+  "module": "W1",
+  "title": "Content from a data file",
+  "level": "L2",
+  "prereqs": [
+    {
+      "id": "w1-js",
+      "label": "JavaScript"
+    },
+    {
+      "id": "p2-lists",
+      "label": "Lists"
+    }
+  ],
+  "predict": {
+    "q": "Word Lab's words and Code Lab's cards live in .json files, not in the program. Why?",
+    "opts": [
+      "JSON runs faster",
+      "You can add or fix content without touching the program",
+      "Browsers require it",
+      "It hides the words"
+    ],
+    "a": 1,
+    "why": "Content changes far more often than code. Keeping them apart means a new word cannot break a button."
+  },
+  "interactive": {
+    "tool": "web",
+    "goal": "Build the list from the data, then add a word by changing only the data.",
+    "caption": "Fig. 1 · The data is JSON text, as it would arrive from a file. JSON.parse turns it into a real list.",
+    "code": "<!DOCTYPE html>\n<html>\n<body>\n  <h2>Words that sound alike</h2>\n  <ul id=\"words\"></ul>\n\n  <script>\n    const data = '{\"words\": [\"knight\", \"night\", \"write\"]}';\n    const words = JSON.parse(data).words;\n    const list = document.querySelector('#words');\n    console.log(words.length + ' words');\n  </script>\n</body>\n</html>\n",
+    "solution": "<!DOCTYPE html>\n<html>\n<body>\n  <h2>Words that sound alike</h2>\n  <ul id=\"words\"></ul>\n\n  <script>\n    const data = '{\"words\": [\"knight\", \"night\", \"write\", \"right\"]}';\n    const words = JSON.parse(data).words;\n    const list = document.querySelector('#words');\n    console.log(words.length + ' words');\n\n    for (const w of words) {\n      const li = document.createElement('li');\n      li.textContent = w;\n      list.appendChild(li);\n    }\n  </script>\n</body>\n</html>\n",
+    "tasks": [
+      {
+        "text": "Show the page. The console counts the words, but the list on the page is empty.",
+        "check": {
+          "test": "Array.isArray(words) && words.length >= 3"
+        }
+      },
+      {
+        "text": "Build the list: for (const w of words) { const li = document.createElement('li'); li.textContent = w; list.appendChild(li); }",
+        "check": {
+          "test": "document.querySelectorAll('#words li').length === words.length"
+        }
+      },
+      {
+        "text": "Add \"right\" to the data string only, not as an <li> in the HTML. The loop puts it on the page.",
+        "check": {
+          "test": "words.includes('right') && [...document.querySelectorAll('#words li')].some(li => li.textContent === 'right')",
+          "notcode": "<li>\\s*right"
+        }
+      }
+    ]
+  },
+  "idea": [
+    "JSON is a way of writing lists and named fields as text, so content can live in its own file, apart from the code.",
+    "The code reads the data and builds the page from it with a loop. Add an item to the data and the page grows by itself."
+  ],
+  "mechanism": {
+    "text": [
+      "JSON (JavaScript Object Notation) looks like Python: lists in [ ], named fields in { } as \"name\": value. Every name and string needs double quotes, and there must be no comma after the last item.",
+      "JSON.parse turns the text into real lists and objects. A loop then makes one element per item with document.createElement and adds it with appendChild.",
+      "Real apps fetch the file. Code Lab runs fetch on content/app.json for its units and modules, then on one file per card in content/topics/. The rule in your CLAUDE.md, \"keep content in data files\", is this idea.",
+      "One mistake spoils the whole file: the reader refuses it, and the page has nothing to show. That is why check.js reads every card file before anything is published."
+    ],
+    "equation": {
+      "code": "{ \"words\": [\"knight\", \"night\", \"write\"] }\n\n{ }        an object: named fields\n\"words\":   a name, always in double quotes\n[ ]        a list, in order, commas between items",
+      "caption": "The whole of JSON is these pieces, plus numbers, true, false and null."
+    },
+    "figure": {
+      "tool": "python",
+      "code": "import json\ntry:\n    json.loads('{\"words\": [\"knight\", \"night\",]}')\nexcept ValueError as e:\n    print(\"Refused:\", type(e).__name__)",
+      "output": "Refused: JSONDecodeError",
+      "caption": "Python reads the same files. One comma after the last item, and the whole file is refused."
+    }
+  },
+  "try": {
+    "q": "A card file has a comma after its last answer. What happens in the app, and how would you find the mistake?",
+    "a": [
+      "The file cannot be read, so the app cannot load that card, and Code Lab loads every card at the start.",
+      "The error names a line and column. Better still, check.js reads every file and names the broken one before it is ever published."
+    ]
+  },
+  "practice": {
+    "need": 3,
+    "bank": [
+      {
+        "q": "Which is valid JSON?",
+        "opts": [
+          "{\"a\": 1}",
+          "{'a': 1}",
+          "{a: 1}",
+          "{\"a\": 1,}"
+        ],
+        "a": 0,
+        "why": "Double quotes on names and no trailing comma."
+      },
+      {
+        "q": "What does JSON.parse do?",
+        "opts": [
+          "Fetches a file",
+          "Turns JSON text into real lists and objects",
+          "Checks spelling",
+          "Saves to disk"
+        ],
+        "a": 1,
+        "why": "Text in, data out."
+      },
+      {
+        "q": "Which line makes a new list item?",
+        "opts": [
+          "document.createElement('li')",
+          "new li()",
+          "<li>",
+          "list.add()"
+        ],
+        "a": 0,
+        "why": "Then appendChild puts it on the page."
+      },
+      {
+        "q": "Why keep content in data files?",
+        "opts": [
+          "It looks tidier",
+          "Content can change without touching the code",
+          "Browsers need it",
+          "It loads faster"
+        ],
+        "a": 1,
+        "why": "A new word cannot break a button."
+      },
+      {
+        "q": "In JSON, a list is written in...",
+        "opts": [
+          "( )",
+          "[ ]",
+          "{ }",
+          "< >"
+        ],
+        "a": 1,
+        "why": "Braces are for named fields."
+      },
+      {
+        "q": "A JSON file is missing one quote. How much of it loads?",
+        "opts": [
+          "All but that line",
+          "None of it",
+          "Half",
+          "All of it"
+        ],
+        "a": 1,
+        "why": "The reader refuses the whole file."
+      }
+    ]
+  },
+  "mission": {
+    "heading": "Bench mission",
+    "task": "In Safari, open bwstroup.github.io/labs/code-lab/content/app.json. Find module S1. How many cards does it list, and what are their file names?",
+    "solution": [
+      {
+        "t": "Five: s1-codes-and-keys, s1-xor-and-pads, s1-hashes-and-passwords, s1-public-key, s1-secrets-in-repos."
+      },
+      {
+        "t": "Each is a file in content/topics/ with .json on the end. This is the very file the app fetches when it starts."
+      }
+    ]
+  },
+  "threads": [
+    {
+      "id": "p2-lists",
+      "label": "Lists in Python"
+    },
+    {
+      "id": "w1-your-apps",
+      "label": "How your apps load"
+    }
+  ],
+  "reading": [
+    {
+      "cite": "MDN Web Docs, \"JSON.parse()\".",
+      "note": "What it accepts and the errors it gives.",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/parse"
+    },
+    {
+      "cite": "Douglas Crockford, \"Introducing JSON\", json.org.",
+      "note": "The whole format on one page, with railroad diagrams.",
+      "url": "https://www.json.org/json-en.html"
+    }
+  ]
+}

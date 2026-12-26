@@ -157,6 +157,12 @@ pre.code{margin:0;padding:8px 10px;font:15px/1.5 var(--mono);white-space:pre-wra
 .pyout:empty::before{content:"Output appears here.";opacity:.6}
 .pyout.err{box-shadow:inset 4px 0 0 var(--a2)}
 .pystill .pyout{margin-top:6px}
+.weblab,.webstill{display:grid;gap:12px;padding:10px}
+@media (min-width:900px){.weblab,.webstill{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}}
+.webview{display:block;width:100%;border:1.5px solid var(--line);background:var(--card);border-radius:0}
+.webtest{position:absolute;width:1px;height:1px;left:-9999px;border:0;visibility:hidden}
+.webcon{max-height:140px}
+.webcon:empty::before{content:"Messages from console.log and errors appear here."}
 .game{margin-top:10px;display:grid;gap:8px;justify-items:start}
 .game[hidden]{display:none}
 .screen{margin:0;font:18px/1.25 var(--mono);padding:10px 12px;background:var(--mat);border:1.5px solid var(--line);min-width:16.5ch;min-height:calc(8 * 1.25em + 20px);white-space:pre}

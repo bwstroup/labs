@@ -1,0 +1,182 @@
+{
+  "id": "w1-js",
+  "module": "W1",
+  "title": "Making it do something: JavaScript",
+  "level": "L2",
+  "prereqs": [
+    {
+      "id": "w1-html",
+      "label": "A page is a text file"
+    },
+    {
+      "id": "p1-variables",
+      "label": "Variables"
+    }
+  ],
+  "predict": {
+    "q": "A button's code does count = count + 1. You tap it three times, then reload the page. What does the count show?",
+    "opts": [
+      "3",
+      "0",
+      "4",
+      "An error"
+    ],
+    "a": 1,
+    "why": "Reloading starts the page's program from the top, so count = 0 runs again. Nothing is remembered unless the page saves it."
+  },
+  "interactive": {
+    "tool": "web",
+    "goal": "Make a button add a tile, then add a second button that starts again.",
+    "caption": "Fig. 1 · The script finds the button and the number by their ids. You tell it what to do when the button is tapped.",
+    "code": "<!DOCTYPE html>\n<html>\n<head>\n  <style>\n    button { font-size: 18px; min-height: 44px; padding: 0 16px; }\n  </style>\n</head>\n<body>\n  <p>Tiles: <span id=\"count\">0</span></p>\n  <button id=\"add\">Add a tile</button>\n\n  <script>\n    let count = 0;\n    const shown = document.querySelector('#count');\n    const add = document.querySelector('#add');\n    console.log('The page is ready.');\n  </script>\n</body>\n</html>\n",
+    "solution": "<!DOCTYPE html>\n<html>\n<head>\n  <style>\n    button { font-size: 18px; min-height: 44px; padding: 0 16px; }\n  </style>\n</head>\n<body>\n  <p>Tiles: <span id=\"count\">0</span></p>\n  <button id=\"add\">Add a tile</button>\n  <button id=\"reset\">Start again</button>\n\n  <script>\n    let count = 0;\n    const shown = document.querySelector('#count');\n    const add = document.querySelector('#add');\n    console.log('The page is ready.');\n\n    add.addEventListener('click', () => {\n      count = count + 1;\n      shown.textContent = count;\n    });\n\n    document.querySelector('#reset').addEventListener('click', () => {\n      count = 0;\n      shown.textContent = count;\n    });\n  </script>\n</body>\n</html>\n",
+    "tasks": [
+      {
+        "text": "Show the page. The console says the page is ready, but the button does nothing yet.",
+        "check": {
+          "test": "!!document.querySelector('#add')"
+        }
+      },
+      {
+        "text": "Make it work: add.addEventListener('click', () => { count = count + 1; shown.textContent = count; });",
+        "check": {
+          "test": "(() => { const s = document.querySelector('#count'), n = +s.textContent; document.querySelector('#add').click(); document.querySelector('#add').click(); return +s.textContent === n + 2; })()"
+        }
+      },
+      {
+        "text": "Add a second button, <button id=\"reset\">Start again</button>, and code that sets count back to 0 and shows it.",
+        "check": {
+          "test": "(() => { document.querySelector('#add').click(); document.querySelector('#reset').click(); return document.querySelector('#count').textContent.trim() === '0'; })()"
+        }
+      }
+    ]
+  },
+  "idea": [
+    "JavaScript is the page's own programming language: variables, if, loops and functions, as in Python, written with braces and semicolons.",
+    "Page code mostly waits: you hand the browser a function to run when something happens, such as a tap, and that function changes the page."
+  ],
+  "mechanism": {
+    "text": [
+      "document.querySelector('#add') finds an element in the DOM using the same selectors as CSS. Change its textContent and the page updates at once.",
+      "addEventListener('click', ...) gives the browser a function to run every time the button is tapped. On an iPad a tap counts as a click.",
+      "() => { ... } is a function with no name, written on the spot. It is the same as def in Python, without the name.",
+      "Variables last only while the page is open. To remember between visits a page saves to localStorage, a small store in that one browser. Word Lab keeps its settings there under names that start with wl., which is why the phone and the iPad keep separate progress."
+    ],
+    "equation": {
+      "code": "Python                    JavaScript\ncount = 0                 let count = 0;\ncount = count + 1         count = count + 1;\nprint(count)              console.log(count);\ndef add(): ...            function add() { ... }\nif n > 3:                 if (n > 3) { ... }",
+      "caption": "The same ideas you met in Python, in the other language."
+    }
+  },
+  "try": {
+    "q": "You tap Add three times, then press Show the page again. Why is the count back at 0, and how would the page keep it?",
+    "a": [
+      "Showing the page again runs its program from the top, so let count = 0 runs again.",
+      "To keep it, save with localStorage.setItem('count', count) after each tap, and read it back with localStorage.getItem('count') when the page starts."
+    ]
+  },
+  "practice": {
+    "need": 3,
+    "bank": [
+      {
+        "q": "What does document.querySelector('#add') give you?",
+        "opts": [
+          "The text \"#add\"",
+          "The element with id=\"add\"",
+          "Every button",
+          "Nothing until clicked"
+        ],
+        "a": 1,
+        "why": "A # means id, as in CSS."
+      },
+      {
+        "q": "Which line writes a message to the console?",
+        "opts": [
+          "print('hi')",
+          "console.log('hi');",
+          "echo 'hi'",
+          "alert.log('hi')"
+        ],
+        "a": 1,
+        "why": "console.log is JavaScript's print."
+      },
+      {
+        "q": "What does addEventListener('click', f) do?",
+        "opts": [
+          "Runs f once now",
+          "Runs f every time the element is clicked",
+          "Deletes the element",
+          "Saves f"
+        ],
+        "a": 1,
+        "why": "It hands the browser f to run later."
+      },
+      {
+        "q": "In JavaScript, what marks the body of a function or loop?",
+        "opts": [
+          "Indenting",
+          "Braces { }",
+          "Colons",
+          "Brackets [ ]"
+        ],
+        "a": 1,
+        "why": "Indenting is only for people; braces are what count."
+      },
+      {
+        "q": "Where can a page keep a number between visits?",
+        "opts": [
+          "In a variable",
+          "In localStorage",
+          "In the title",
+          "In the console"
+        ],
+        "a": 1,
+        "why": "Variables vanish when the page closes."
+      },
+      {
+        "q": "Your code sets shown.textContent = 5. What happens?",
+        "opts": [
+          "Nothing until reload",
+          "The number on the page changes at once",
+          "An error",
+          "The file changes"
+        ],
+        "a": 1,
+        "why": "The DOM is live; the file on disk never changes."
+      }
+    ]
+  },
+  "mission": {
+    "heading": "Bench mission",
+    "task": "On a Mac, open Safari Settings, Advanced, and tick \"Show features for web developers\". Open any page, choose Develop, Show JavaScript Console, then type 2 + 2 and press Return. Then type document.title.",
+    "solution": [
+      {
+        "t": "2 + 2 gives 4: the console runs JavaScript one line at a time, like Python's >>> prompt."
+      },
+      {
+        "t": "document.title gives the text on that page's tab, read straight from the DOM."
+      }
+    ]
+  },
+  "threads": [
+    {
+      "id": "p1-functions",
+      "label": "Functions in Python"
+    },
+    {
+      "id": "w1-data",
+      "label": "Content from a data file"
+    }
+  ],
+  "reading": [
+    {
+      "cite": "Marijn Haverbeke, Eloquent JavaScript, 4th edition (No Starch Press, 2024).",
+      "note": "Free to read online; chapters 14 and 15 cover the DOM and events.",
+      "url": "https://eloquentjavascript.net/"
+    },
+    {
+      "cite": "MDN Web Docs, \"JavaScript\".",
+      "note": "The reference for the language.",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript"
+    }
+  ]
+}

@@ -258,6 +258,36 @@
    "level": "L2",
    "app": "Code Lab"
   },
+  "code-lab/W1/w1-css": {
+   "file": "code-lab/content/topics/w1-css.json",
+   "title": "How it looks: CSS",
+   "level": "L2",
+   "app": "Code Lab"
+  },
+  "code-lab/W1/w1-data": {
+   "file": "code-lab/content/topics/w1-data.json",
+   "title": "Content from a data file",
+   "level": "L2",
+   "app": "Code Lab"
+  },
+  "code-lab/W1/w1-html": {
+   "file": "code-lab/content/topics/w1-html.json",
+   "title": "A page is a text file",
+   "level": "L1",
+   "app": "Code Lab"
+  },
+  "code-lab/W1/w1-js": {
+   "file": "code-lab/content/topics/w1-js.json",
+   "title": "Making it do something: JavaScript",
+   "level": "L2",
+   "app": "Code Lab"
+  },
+  "code-lab/W1/w1-your-apps": {
+   "file": "code-lab/content/topics/w1-your-apps.json",
+   "title": "How your Labs apps load",
+   "level": "L2",
+   "app": "Code Lab"
+  },
   "life-lab/B11/b11-drift": {
    "file": "life-lab/content/topics/b11-drift.json",
    "title": "Drift: evolution by chance",

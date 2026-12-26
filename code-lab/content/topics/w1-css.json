@@ -1,0 +1,189 @@
+{
+  "id": "w1-css",
+  "module": "W1",
+  "title": "How it looks: CSS",
+  "level": "L2",
+  "prereqs": [
+    {
+      "id": "w1-html",
+      "label": "A page is a text file"
+    }
+  ],
+  "predict": {
+    "q": "Two rules both set the paragraph colour: p { color: green; } and, further down, p { color: purple; }. Which colour shows?",
+    "opts": [
+      "Green: the first rule",
+      "Purple: the later rule",
+      "A mix",
+      "Neither: it is an error"
+    ],
+    "a": 1,
+    "why": "When two equally specific rules disagree, the later one wins. That ordering is the cascade, the C in CSS."
+  },
+  "interactive": {
+    "tool": "web",
+    "goal": "Turn a plain caption into a museum label: a thin ink line, room inside, readable text.",
+    "caption": "Fig. 1 · The style rules sit in <style> in the head. They change how the page looks, not what it says.",
+    "code": "<!DOCTYPE html>\n<html>\n<head>\n  <style>\n    body { font-family: sans-serif; }\n  </style>\n</head>\n<body>\n  <div class=\"label\">\n    <h2>The Starry Night</h2>\n    <p>Vincent van Gogh, 1889. Oil on canvas.</p>\n  </div>\n</body>\n</html>\n",
+    "solution": "<!DOCTYPE html>\n<html>\n<head>\n  <style>\n    body { font-family: sans-serif; }\n    .label { border: 1px solid #222; padding: 16px; }\n    .label p { font-size: 18px; }\n  </style>\n</head>\n<body>\n  <div class=\"label\">\n    <h2>The Starry Night</h2>\n    <p>Vincent van Gogh, 1889. Oil on canvas.</p>\n  </div>\n</body>\n</html>\n",
+    "tasks": [
+      {
+        "text": "Show the page: a title and a caption with no frame.",
+        "check": {
+          "test": "!!document.querySelector('.label')"
+        }
+      },
+      {
+        "text": "Give the label a thin ink line: add .label { border: 1px solid #222; } inside <style>.",
+        "check": {
+          "test": "getComputedStyle(document.querySelector('.label')).borderTopStyle === 'solid' && getComputedStyle(document.querySelector('.label')).borderTopWidth === '1px'"
+        }
+      },
+      {
+        "text": "Give it room inside the line: add padding: 16px; to the same rule.",
+        "check": {
+          "test": "getComputedStyle(document.querySelector('.label')).paddingTop === '16px'"
+        }
+      },
+      {
+        "text": "Make the caption 18px, the size of reading text in your Labs: .label p { font-size: 18px; }",
+        "check": {
+          "test": "getComputedStyle(document.querySelector('.label p')).fontSize === '18px'"
+        }
+      }
+    ]
+  },
+  "idea": [
+    "CSS rules pick elements with a selector and change how they look with properties: colour, size, spacing, lines.",
+    "Every element is a box: the content, then padding inside the line, then the border, then margin outside. Most layout work is adjusting those four."
+  ],
+  "mechanism": {
+    "text": [
+      "A rule is a selector and a list of property: value; pairs in braces. p picks every paragraph, .label every element with class=\"label\", #title the one element with id=\"title\".",
+      "The box model: content in the middle, padding around it, then the border line, then margin to keep other boxes away. Your Lab Design Sheet's \"square corners, thin ink line\" is border: 1px solid with no border-radius.",
+      "When rules disagree, the more specific selector wins (an id beats a class, a class beats a tag); between equals, the later rule wins.",
+      "A CSS pixel is not one dot on the screen: an iPad's Retina screen draws each CSS pixel with two dots across and two down, so 44px buttons are the same finger size on every iPad."
+    ],
+    "equation": {
+      "code": ".label {                    selector: every element with class=\"label\"\n  border: 1px solid #222;   the thin ink line\n  padding: 16px;            space between the line and the words\n}",
+      "caption": "One rule: which elements, then what to change."
+    },
+    "figure": {
+      "tool": "web",
+      "code": "<div style=\"margin: 20px; border: 1px solid #222; padding: 16px; font-family: sans-serif\">\n  Content. Padding is the space inside the line;\n  margin is the space outside it.\n</div>",
+      "height": 140,
+      "caption": "Margin 20px outside the line, border 1px, padding 16px inside."
+    }
+  },
+  "try": {
+    "q": "Buttons for small fingers must be at least 44px tall. Which CSS would you change, and why not just make the text bigger?",
+    "a": [
+      "min-height: 44px, or more padding. Padding grows the box around the words.",
+      "Bigger text would grow the button too, but it changes the look and still might not reach 44px. The box size is what fingers hit."
+    ]
+  },
+  "practice": {
+    "need": 3,
+    "bank": [
+      {
+        "q": "Which selector picks elements with class=\"label\"?",
+        "opts": [
+          ".label",
+          "#label",
+          "label",
+          "*label"
+        ],
+        "a": 0,
+        "why": "A dot means class, a # means id."
+      },
+      {
+        "q": "The space between an element's border and its content is...",
+        "opts": [
+          "margin",
+          "padding",
+          "outline",
+          "gap"
+        ],
+        "a": 1,
+        "why": "Padding is inside the line."
+      },
+      {
+        "q": "The space outside the border is...",
+        "opts": [
+          "margin",
+          "padding",
+          "content",
+          "inset"
+        ],
+        "a": 0,
+        "why": "Margin keeps other boxes away."
+      },
+      {
+        "q": "An id rule and a tag rule disagree. Which wins?",
+        "opts": [
+          "The tag rule",
+          "The id rule",
+          "Whichever is first",
+          "Neither"
+        ],
+        "a": 1,
+        "why": "More specific wins: id, then class, then tag."
+      },
+      {
+        "q": "Two rules with the same selector disagree. Which wins?",
+        "opts": [
+          "The first",
+          "The later one",
+          "The shorter one",
+          "Neither"
+        ],
+        "a": 1,
+        "why": "That is the cascade."
+      },
+      {
+        "q": "Which gives square corners?",
+        "opts": [
+          "border-radius: 0",
+          "border: square",
+          "corner: none",
+          "padding: 0"
+        ],
+        "a": 0,
+        "why": "border-radius rounds corners; 0 means none."
+      }
+    ]
+  },
+  "mission": {
+    "heading": "Pencil mission",
+    "task": "Draw a museum label as nested boxes: content 300px wide, padding 16px, border 1px, margin 24px. Write the width at each layer. How wide is the space the whole label takes up?",
+    "solution": [
+      {
+        "t": "Content 300. With padding: 300 + 16 + 16 = 332. With the border: 332 + 1 + 1 = 334."
+      },
+      {
+        "t": "With the margin: 334 + 24 + 24 = 382px across."
+      }
+    ]
+  },
+  "threads": [
+    {
+      "id": "w1-html",
+      "label": "Tags and the DOM"
+    },
+    {
+      "id": "w1-js",
+      "label": "Making it do something"
+    }
+  ],
+  "reading": [
+    {
+      "cite": "MDN Web Docs, \"CSS: Cascading Style Sheets\".",
+      "note": "Every property, with live examples.",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+    },
+    {
+      "cite": "Jon Duckett, HTML and CSS: Design and Build Websites (Wiley, 2011).",
+      "note": "The CSS half covers boxes, colour and type."
+    }
+  ]
+}
