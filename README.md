@@ -87,7 +87,7 @@ Open it at https://bwstroup.github.io/labs/history-lab/
 
 # Chess Lab
 
-Felix's guided chess training on a cream-and-brown marble board: Think Like a Player (strategy), Tactics, Checkmate Nets, Endgame Mastery (with a perfect king-and-pawn coach), Three Simple Openings, and Bonus Openings (French Defense, Danish Gambit). Short lessons with a For Dad panel. In The Board Room, Felix picks from six house boards and seven piece sets, or designs his own board. Move rules by chess.js (BSD, see chess-lab/CHESS-JS-LICENSE.txt). The Symbols pieces are from DejaVu Sans (see chess-lab/DEJAVU-LICENSE.txt).
+Felix's guided chess training on a cream-and-brown marble board: Think Like a Player (strategy), Tactics, Checkmate Nets, Endgame Mastery (with a perfect king-and-pawn coach), Three Simple Openings, and Bonus Openings (French Defense, Danish Gambit). Short lessons with a For Dad panel. In The Board Room, Felix picks from six house boards and seven piece sets, or designs his own board. Real games against the computer or for two players. Move rules by chess.js (BSD, see chess-lab/CHESS-JS-LICENSE.txt). Computer opponent by js-chess-engine 2.4.6 (MIT, see chess-lab/engine/LICENSE.txt). The Symbols pieces are from DejaVu Sans (see chess-lab/DEJAVU-LICENSE.txt).
 
 Open it at https://bwstroup.github.io/labs/chess-lab/
 

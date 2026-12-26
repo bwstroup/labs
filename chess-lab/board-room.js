@@ -8,7 +8,7 @@ const SAMPLE_GAME = 'r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/3P1N2/PPP2PPP/RNBQK2R w 
 const STEPS = [['Squares', 'Pick your squares'], ['Stone', 'Pick your stone'], ['Frame', 'Pick your frame'], ['Emblem', 'Draw your emblem'], ['Name', 'Name your board']];
 
 function roomScreen(html) {
-  V = null;
+  V = null; leaveGame();
   freePictures(app);
   app.innerHTML = html;
   const note = $('#room-note'); if (note) { note.textContent = roomNote; roomNote = ''; }
