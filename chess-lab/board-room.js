@@ -44,9 +44,20 @@ function showBoard(id) {
     <div class="stage room"><div class="board-col"><div class="board-holder"><div id="board"></div></div></div>
       <div class="panel">${plate(t)}
         <div class="actions"><button class="btn primary" id="play">Play on this board</button></div>
-        ${t.own ? '<div class="actions"><button class="btn" id="change">Change</button><button class="btn" id="remove">Remove</button><span id="remove-msg" role="status"></span></div>' : ''}
+        <div><h3>Pieces</h3><div class="sets">${Object.values(PIECE_SETS).map(x => `<button class="swatch" data-set="${x.name}" aria-pressed="${x.name === setFor(id)}">${setSample(x.name, t)}<span class="name">${x.name}</span>${x.board === id && x.name !== 'Classic' ? '<span class="made">Made for this board</span>' : ''}</button>`).join('')}</div></div>
+        <div class="actions"><button class="btn" id="letters"></button></div>
+        <p class="sub">Letters put K, Q, B, N, R or P beside each piece. N is the knight, because K is taken.</p>
+        ${t.own ? '<div class="actions"><button class="btn" id="change">Change this board</button><button class="btn" id="remove">Remove this board</button><span id="remove-msg" role="status"></span></div>' : ''}
       </div></div>`);
-  drawSample(new Board($('#board'), null, { theme: t, live: true }));
+  const view = new Board($('#board'), null, { theme: t, live: true });
+  drawSample(view);
+  const refreshLetters = lettersSwitch($('#letters'), view);
+  app.querySelectorAll('[data-set]').forEach(x => x.addEventListener('click', () => {
+    chooseSet(id, x.dataset.set);
+    $('#room-note').textContent = saveBoards() ? '' : CANT_SAVE;
+    app.querySelectorAll('[data-set]').forEach(y => y.setAttribute('aria-pressed', y === x));
+    view.setPieces(x.dataset.set); refreshLetters();
+  }));
   $('#to-room').addEventListener('click', showRoom);
   $('#play').addEventListener('click', () => playOn(id));
   if (!t.own) return;
@@ -63,6 +74,17 @@ function showBoard(id) {
     armed = Date.now(); msg.textContent = 'Tap again to remove it for good.';
     setTimeout(() => { if (msg.isConnected) msg.textContent = ''; }, 4000);
   });
+}
+/* The Letters button, here and under the board in a lesson. It belongs to the set, so each new set starts with letters on. */
+function lettersSwitch(btn, board) {
+  const show = () => { const on = lettersOn(board.set); btn.textContent = `Letters: ${on ? 'on' : 'off'}`; btn.setAttribute('aria-pressed', on); };
+  btn.addEventListener('click', () => {
+    setLetters(board.set, !lettersOn(board.set));
+    const note = $('#room-note'), saved = saveBoards(); if (note) note.textContent = saved ? '' : CANT_SAVE;
+    show(); board.draw(board.opts);
+  });
+  show();
+  return show;
 }
 const drawSample = board => board.draw({ game: new Chess(SAMPLE_GAME), orient: 'w', locked: true });
 function playOn(id) {
@@ -92,6 +114,7 @@ function newBoard() {
   const d = new Date(), pad = n => String(n).padStart(2, '0');
   const b = { id: 'b' + (Math.max(0, ...BOARDS.boards.map(x => +x.id.slice(1))) + 1), name: autoName() };
   for (const k of ['light', 'dark', 'stone', 'frame', 'metal', 'emblem']) b[k] = from[k];
+  b.set = setFor(t.id);
   b.made = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
   ROOM = { b: repair(b), step: 0, isNew: true, undo: [], mirror: true };
   showDesigner();
@@ -108,7 +131,7 @@ function showDesigner() {
   roomScreen(`${roomTop('to-room', 'Boards', 'The Board Room')}
     <div class="stage room"><div class="board-col"><div class="board-holder"><div id="board"></div></div></div><div class="panel" id="panel"></div></div>`);
   $('#to-room').addEventListener('click', showRoom);
-  ROOM.view = new Board($('#board'), null, { theme: ownTheme(ROOM.b), live: true });
+  ROOM.view = new Board($('#board'), null, { theme: ownTheme(ROOM.b), live: true, set: isSet(ROOM.b.set) ? ROOM.b.set : 'Classic' });
   drawSample(ROOM.view);
   showDesignStep(0);
 }
