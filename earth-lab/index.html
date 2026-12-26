@@ -1626,7 +1626,7 @@ window.EARTH = {
   },
 
   credits: [
-    'Crew, Skyship map, water cycle, bean root, greenhouse, soil layer and spoonful scenes, and station pictures: Bryan’s Image Playground art, made from the Earth Lab drawings.',
+    'Crew, Skyship map, water cycle, bean root, greenhouse, soil layer, spoonful, soil clock and farm scenes, and station pictures: Bryan’s Image Playground art, made from the Earth Lab drawings.',
     'All other pictures drawn in code; no photos.',
     'Carbon dioxide: NOAA Global Monitoring Laboratory, Mauna Loa Observatory yearly averages, 1959 to 2025.',
     'Land for each food: Poore and Nemecek, Science, 2018 (world averages), as charted by Our World in Data.',
@@ -2280,40 +2280,13 @@ STATIONS.grains = function () {
 };
 
 /* 4. The Soil Clock */
-function clockScene(i) {
-  const sky = '<rect width="900" height="440" fill="#9FCFE0"/>';
-  const rock = (cracked) => `<path d="M60,330 L160,250 L300,230 L460,250 L620,220 L780,260 L860,330Z" fill="#8A8F96" stroke="#5E6369" stroke-width="4" stroke-linejoin="round"/>` +
-    (cracked ? '<g stroke="#4A4E54" stroke-width="4" fill="none" stroke-linecap="round"><path d="M300,232 l14,40 l-10,30 M470,252 l-8,36 l16,26 M640,224 l10,46 M200,250 l20,50"/></g>' : '');
-  const ground = '<rect y="330" width="900" height="110" fill="#8A8F96"/>';
-  const ice = '<g fill="#E3F1F6" stroke="#8FA3B0" stroke-width="2"><path d="M306,260 l10,0 l-4,26z M462,276 l12,0 l-6,22z"/></g><g fill="#3E86B8"><path d="M600,90 l-8,18 M640,70 l-8,18 M700,100 l-8,18" stroke="#3E86B8" stroke-width="4" stroke-linecap="round"/></g>';
-  const moss = '<g fill="#6FAE5A" stroke="#3A6A2A" stroke-width="2">' + [[220, 252], [340, 236], [520, 244], [700, 236], [400, 240]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="26" ry="9"/>`).join('') + '</g><g fill="#C9B98A">' + [[260, 246], [600, 232]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="18" ry="6"/>`).join('') + '</g>';
-  const soilTop = (h, col) => `<path d="M0,${330 - h} Q450,${310 - h} 900,${330 - h} L900,440 L0,440Z" fill="${col}"/>`;
-  const plants = '<g stroke="#3A6A2A" stroke-width="4" stroke-linecap="round" fill="#6FAE5A">' + [150, 300, 450, 600, 750].map(x => `<path d="M${x},300 V250 M${x},270 c-14,-8 -24,-4 -26,4 c10,6 20,4 26,-4z M${x},262 c12,-10 24,-8 26,0 c-10,6 -20,6 -26,0z"/>`).join('') + '</g>' +
-    '<g stroke="#E8D9B0" stroke-width="3" fill="none">' + [150, 300, 450, 600, 750].map(x => `<path d="M${x},300 c-6,20 6,40 -4,64 M${x},310 c10,14 16,30 20,46"/>`).join('') + '</g>';
-  const layers = '<rect y="290" width="900" height="40" fill="#4A3424"/><rect y="330" width="900" height="50" fill="#B5703A"/><rect y="380" width="900" height="60" fill="#8A8F96"/>';
-  const tree = '<g transform="translate(700 150)"><rect x="-8" y="60" width="16" height="80" fill="#5B4636"/><ellipse cx="0" cy="40" rx="60" ry="54" fill="#4F8F3F" stroke="#2F5F27" stroke-width="3"/></g>';
-  const storm = '<ellipse cx="300" cy="60" rx="120" ry="40" fill="#8FA3B0"/><ellipse cx="450" cy="70" rx="100" ry="34" fill="#8FA3B0"/><g stroke="#3E86B8" stroke-width="4" stroke-linecap="round">' + [220, 270, 320, 370, 420, 470, 520].map((x, i) => `<path d="M${x},${110 + (i % 2) * 20} l-8,22"/>`).join('') + '</g>' +
-    '<path d="M0,290 Q450,270 900,290 L900,440 L0,440Z" fill="#6B4A30"/><g fill="none" stroke="#3E86B8" stroke-width="10" stroke-linecap="round"><path d="M260,290 c20,40 -10,70 10,140 M560,286 c-10,40 20,80 0,150"/></g><path d="M780,430 c40,-6 80,-6 110,0" stroke="#A88A6A" stroke-width="14" fill="none" stroke-linecap="round"/>';
-  const covered = '<g stroke="#4F8F3F" stroke-width="5" stroke-linecap="round">' + Array.from({ length: 30 }, (_, i) => { const x = 20 + i * 30; return `<path d="M${x},292 l-6,-22 M${x + 6},292 l4,-24 M${x + 12},292 l10,-18"/>`; }).join('') + '</g>' +
-    '<g transform="translate(820 140)">' + [0, -60, -120].map(dx => `<rect x="${dx - 6}" y="80" width="12" height="70" fill="#5B4636"/><ellipse cx="${dx}" cy="70" rx="26" ry="50" fill="#3A6A2A"/>`).join('') + '</g>';
-  const scenes = [
-    sky + ground + rock(false),
-    sky + ground + rock(true) + ice,
-    sky + ground + rock(true) + moss,
-    sky + ground + rock(true) + soilTop(10, '#8F6A4A') + plants,
-    sky + layers + '<path d="M0,290 H900" stroke="#6FAE5A" stroke-width="8"/>' + tree + plants.replace(/300/g, '290').replace(/,250/g, ',240'),
-    sky + storm,
-    sky + layers + covered,
-  ];
-  return scenes[i];
-}
 STATIONS.clock = function () {
   const L = lv(), Ck = SO().clock, N = Ck.stages.length; let i = 0, tasked = false;
   const st = stationShell('clock', `
     ${guide(GID(), 'think', `${g()} Soil takes a long, long time to make. Tap Next to move the soil clock forward.`)}
     <div class="two">
       <div style="display:grid;gap:10px;min-width:0">
-        <div class="art"><svg viewBox="0 0 900 440" role="img" aria-label="How soil forms" id="clkSvg"></svg></div>
+        <div class="art"><svg viewBox="0 0 900 505" role="img" aria-label="How soil forms" id="clkSvg"></svg></div>
         <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
           <button class="btn alt" id="clkPrev">Back</button>
           <div class="dots" id="clkDots" aria-hidden="true">${Ck.stages.map((_, k) => `<i data-k="${k}"></i>`).join('')}</div>
@@ -2326,7 +2299,7 @@ STATIONS.clock = function () {
       </div>
     </div>`);
   const show = () => {
-    const s = Ck.stages[i]; $('#clkSvg', st).innerHTML = clockScene(i);
+    const s = Ck.stages[i]; $('#clkSvg', st).innerHTML = `<image href="art/clock-${i + 1}.jpg" width="900" height="505"/>`; $('#clkSvg', st).setAttribute('aria-label', `${s.name}: ${s.say[L - 1]}`);
     $('#clkCard').innerHTML = `<span class="chip">${i + 1} of ${N} · ${esc(s.when)}</span><h3>${esc(s.name)}</h3><p>${esc(s.say[L - 1])}</p>`;
     st.querySelectorAll('#clkDots i').forEach(d => d.classList.toggle('on', +d.dataset.k <= i));
     $('#clkPrev').disabled = i === 0; $('#clkNext').style.display = i === N - 1 ? 'none' : '';
@@ -2343,39 +2316,13 @@ STATIONS.clock = function () {
 const FA = () => W.farming;
 
 /* 1. Ohio Flyover: a farm seen from the ship, in September. Spots number from the back of the picture to the front. */
-const FLY_AT = { corn: [130, 200], soy: [430, 185], cover: [745, 190], house: [120, 335], dairy: [352, 300], hens: [560, 352], stream: [800, 385], orchard: [160, 470], pumpkins: [470, 500] };
-function farmScene() {
-  const leaf = (x, y, r, c) => `<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r * .82}" fill="${c}"/><ellipse cx="${x - r * .28}" cy="${y - r * .28}" rx="${r * .5}" ry="${r * .36}" fill="#fff" opacity=".16"/>`;
-  const tree = (x, y, r, c) => `<ellipse cx="${x + 4}" cy="${y + r * .95}" rx="${r * .9}" ry="${r * .26}" fill="#2A4A20" opacity=".25"/><rect x="${x - r * .13}" y="${y + r * .4}" width="${r * .26}" height="${r * .6}" fill="#6B4A30"/>${leaf(x, y, r, c)}`;
-  // rows inside a slanted field: lerp between the left and right edges so they run into the distance
-  const rows = (tl, tr, br, bl, n, draw) => Array.from({ length: n }, (_, i) => { const t = (i + .5) / n; return draw(tl[0] + (tr[0] - tl[0]) * t, tl[1] + (tr[1] - tl[1]) * t, bl[0] + (br[0] - bl[0]) * t, bl[1] + (br[1] - bl[1]) * t); }).join('');
-  const quad = (a, b, c, d, f) => `<path d="M${a} L${b} L${c} L${d}Z" fill="${f}"/>`;
-  const line = (col, w, dash) => (x1, y1, x2, y2) => `<path d="M${x1},${y1} L${x2},${y2}" stroke="${col}" stroke-width="${w}" stroke-linecap="round" ${dash ? `stroke-dasharray="${dash}"` : ''}/>`;
-  const cow = (x, y) => `<g transform="translate(${x} ${y})"><ellipse cx="2" cy="13" rx="17" ry="4" fill="#2A4A20" opacity=".25"/><path d="M-10,4 v9 M-5,5 v9 M7,5 v9 M11,4 v9" stroke="#3A332C" stroke-width="3"/><ellipse rx="15" ry="8" fill="#FBF7EE"/><path d="M-8,-5 q6,-3 8,3 q-4,5 -9,2z M5,-4 q7,0 6,6 q-6,2 -8,-2z" fill="#3A332C"/><ellipse cx="-17" cy="-3" rx="6" ry="5" fill="#FBF7EE"/><path d="M-21,-2 a3 3 0 0 0 4,4" fill="#E9B3A6"/></g>`;
-  const barn = `<ellipse cx="392" cy="372" rx="92" ry="13" fill="#2A4A20" opacity=".25"/><path d="M330,300 L380,262 L430,300 V368 H330Z" fill="#A9482F"/><path d="M380,262 L440,256 L484,290 V356 L430,368 V300Z" fill="#8C3A25"/><path d="M322,304 L380,256 L446,250 L494,290 L484,294 L441,260 L381,266 L332,308Z" fill="#E9E2D3"/><path d="M360,368 V324 H400 V368Z" fill="#6E2B1B"/><path d="M360,324 L400,368 M400,324 L360,368" stroke="#E9E2D3" stroke-width="3"/><rect x="371" y="286" width="18" height="16" fill="#F3E6CC"/><rect x="494" y="262" width="30" height="98" fill="#C9D3D8"/><path d="M494,264 a15 13 0 0 1 30,0z" fill="#8FA3B0"/><path d="M494,290 h30 M494,320 h30" stroke="#8FA3B0" stroke-width="2"/>`;
-  const hens = `<ellipse cx="618" cy="392" rx="62" ry="9" fill="#2A4A20" opacity=".25"/><rect x="570" y="352" width="92" height="38" fill="#F3E6CC"/><path d="M560,354 L582,330 H652 L672,354Z" fill="#8F6A4A"/><path d="M580,362 h16 v12 h-16z M604,362 h16 v12 h-16z" fill="#5B4636"/><rect x="632" y="364" width="18" height="26" fill="#5B4636"/>` +
-    [[590, 408], [622, 414], [650, 404], [606, 424]].map(([x, y], i) => `<g transform="translate(${x} ${y})"><path d="M-9,-2 q2,9 10,7 q9,-1 8,-10 q-4,4 -9,2 q-4,-2 -9,1z" fill="${i % 2 ? '#B4562A' : '#FBF7EE'}"/><circle cx="8" cy="-6" r="4" fill="${i % 2 ? '#B4562A' : '#FBF7EE'}"/><path d="M6,-10 q2,-4 5,0z" fill="#C4452F"/><path d="M12,-6 l4,1 l-4,2z" fill="#E3A33C"/><path d="M-1,5 v5 M3,5 v5" stroke="#E3A33C" stroke-width="2"/></g>`).join('');
-  const house = `<ellipse cx="208" cy="372" rx="62" ry="9" fill="#2A4A20" opacity=".25"/><rect x="164" y="326" width="84" height="44" fill="#FBF7EE"/><path d="M154,328 L182,298 H232 L258,328Z" fill="#5D7383"/><rect x="198" y="344" width="16" height="26" fill="#3E86B8"/><path d="M174,338 h14 v14 h-14z M224,338 h14 v14 h-14z" fill="#9FCFE0" stroke="#5D7383" stroke-width="2"/><rect x="226" y="292" width="10" height="18" fill="#A9482F"/>`;
-  const orchard = [[60, 432], [118, 424], [238, 424], [48, 492], [250, 488], [90, 540], [165, 545], [240, 545]].map(([x, y]) => tree(x, y, 27, '#5E9A48') + [[-12, -4], [8, -12], [12, 7], [-4, 10], [-16, 9]].map(([a, b]) => `<circle cx="${x + a}" cy="${y + b}" r="4" fill="#C4452F"/>`).join('')).join('') +
-    [[298, 432], [298, 466], [298, 500]].map(([x, y]) => `<g transform="translate(${x} ${y})"><rect x="-12" y="-10" width="24" height="11" fill="#FBF7EE" stroke="#C9B98A" stroke-width="1.5"/><rect x="-12" y="1" width="24" height="11" fill="#F1E4C4" stroke="#C9B98A" stroke-width="1.5"/><rect x="-14" y="-14" width="28" height="5" fill="#C9B98A"/><path d="M-5,9 h10" stroke="#5B4636" stroke-width="2.5"/></g>`).join('');
-  const patch = '<path d="M345,440 L640,440 L610,560 L330,560Z" fill="#8F6A4A"/><g fill="none" stroke="#4F8F3F" stroke-width="5" stroke-linecap="round">' + [462, 496, 530].map(y => `<path d="M350,${y} q35,-14 70,0 t70,0 t70,0 t50,0"/>`).join('') + '</g>' +
-    [[372, 458], [560, 460], [600, 462], [395, 494], [548, 498], [592, 500], [365, 536], [430, 540], [520, 542], [580, 540]].map(([x, y], i) => `<ellipse cx="${x - 20}" cy="${y - 4}" rx="12" ry="8" fill="#5E9A48"/><ellipse cx="${x}" cy="${y}" rx="${14 + i % 3 * 2}" ry="${11 + i % 3}" fill="#E0812B"/><path d="M${x - 6},${y - 9} q-5,9 0,19 M${x + 6},${y - 9} q5,9 0,19 M${x},${y - 11} v22" stroke="#B9611B" stroke-width="2" fill="none"/><path d="M${x},${y - 11} q1,-6 5,-6" stroke="#4F6F2A" stroke-width="4" fill="none"/>`).join('');
-  return `<rect width="900" height="560" fill="#8DBB6C"/><rect width="900" height="92" fill="#BFE0EC"/>
-    <path d="M0,92 Q150,52 330,82 T660,76 T900,84 V110 H0Z" fill="#7FAE86"/><path d="M0,100 Q220,78 460,96 T900,94 V118 H0Z" fill="#6E9F63"/>
-    ${quad([0, 122], [282, 112], [262, 272], [0, 292], '#7C8F3A')}${rows([0, 122], [282, 112], [262, 272], [0, 292], 11, (a, b, c, d) => line('#5E7A2C', 12)(a, b, c, d) + line('#D9B44A', 5, '1 13')(a, b, c, d))}
-    ${quad([298, 112], [592, 112], [608, 262], [278, 270], '#A67B4E')}${rows([298, 112], [592, 112], [608, 262], [278, 270], 12, line('#4F8F3F', 13, '2 13'))}
-    ${quad([610, 112], [900, 122], [900, 280], [626, 264], '#7A5A3C')}${rows([610, 112], [900, 122], [900, 280], [626, 264], 15, line('#9CCB5B', 9))}
-    <path d="M0,306 Q300,284 620,282 T900,298" stroke="#E2D0A6" stroke-width="16" fill="none"/>
-    <path d="M900,322 C800,340 790,420 720,450 S650,520 660,560" stroke="#6E9F4A" stroke-width="104" fill="none"/><path d="M900,322 C800,340 790,420 720,450 S650,520 660,560" stroke="#3E86B8" stroke-width="36" fill="none"/><path d="M880,328 C805,346 786,420 722,448 S662,520 668,560" stroke="#8CC4E0" stroke-width="6" fill="none" stroke-dasharray="40 26"/>
-    ${[[745, 348], [728, 392], [664, 446], [884, 392], [850, 440], [790, 478], [738, 520]].map(([x, y], i) => tree(x, y, 23, i % 2 ? '#3F7F45' : '#56904A')).join('')}
-    ${house}${barn}${cow(300, 392)}${cow(352, 404)}${cow(424, 398)}${cow(498, 410)}${hens}${orchard}${patch}`;
-}
+const FLY_AT = { corn: [130, 173], soy: [430, 158], cover: [745, 163], house: [130, 308], dairy: [348, 262], hens: [560, 325], stream: [806, 342], orchard: [160, 443], pumpkins: [470, 452] };
 STATIONS.flyover = function () {
   const L = lv(), Fl = FA().flyover, spots = Object.keys(FLY_AT).map(id => Fl.spots.find(s => s.id === id)).filter(s => s.say[L - 1]), seen = new Set();
   const st = stationShell('flyover', `
     ${guide(GID(), 'think', `${g()} We’re over an Ohio farm in September. Tap each number to see what it’s for.`)}
     <div class="two">
-      <div class="art" id="flyoverArt"><svg viewBox="0 0 900 560" role="group" aria-label="An Ohio farm seen from the air">${farmScene()}
+      <div class="art" id="flyoverArt"><svg viewBox="0 0 900 505" role="group" aria-label="An Ohio farm seen from the air"><image href="art/farm.jpg" width="900" height="505"/>
         ${spots.map((s, i) => { const [x, y] = FLY_AT[s.id]; return `<g class="node" data-s="${s.id}" tabindex="0" role="button" aria-label="${esc(s.name)}"><circle cx="${x}" cy="${y}" r="56" fill="transparent"/>
           <circle class="ring" cx="${x}" cy="${y}" r="26" fill="#FFFFFF" stroke="#B4562A" stroke-width="5"/>
           <text x="${x}" y="${y + 8}" text-anchor="middle" font-family="Young Serif,Georgia,serif" font-size="24" fill="#2A2620">${i + 1}</text>${TICK(x + 22, y - 22)}</g>`; }).join('')}
@@ -2610,5 +2557,5 @@ paintBar(); render();
 </script>
 <!-- app-version: start -->
 <!-- Kept in step with BATON.md. To change it, change BATON.md and run tools/sync_versions.py. -->
-<script>window.APP_VERSION={"app": "Earth Lab", "code": "WGT-116", "version": "v4", "date": "2026-12-25"};</script>
+<script>window.APP_VERSION={"app": "Earth Lab", "code": "WGT-116", "version": "v4", "date": "2026-12-26"};</script>
 <!-- app-version: end -->
