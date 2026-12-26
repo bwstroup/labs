@@ -30,7 +30,7 @@ The Systems Binder (SOP-012) holds the full register, including apps that are no
 | WGT-123 | Behavior Lab | `behavior-lab` | Felix | PE | v1 · 2026-11-23 | Active |
 | WGT-124 | Word Lab | `word-lab` | Felix | LA, WL | v2 · 2026-12-02 | Active |
 | WGT-125 | Logic Lab | `logic-lab` | Felix | LG | v1 · 2026-10-31 | Active |
-| WGT-126 | Chess Lab | `chess-lab` | Felix, Bryan | LG | v4 · 2026-12-26 | Active |
+| WGT-126 | Chess Lab | `chess-lab` | Felix, Bryan | LG | v5 · 2026-12-26 | Active |
 | WGT-127 | Engineering Lab | `engineering-lab` | Bryan | EN, PS, MA | v3 · 2026-12-10 | Active |
 | WGT-128 | Matter and Motion | `matter-and-motion` | Bryan | PS, MA | v12 · 2026-12-22 | Active |
 | WGT-129 | Code Lab | `code-lab` | Bryan | CS | v8 · 2026-12-23 | Active |

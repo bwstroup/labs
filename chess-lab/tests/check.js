@@ -8,6 +8,7 @@
    7. Timing and memory: reported, on this computer, not an iPad.
    8. The Board Room: all five steps, saving, names, remove, the 24 board limit, damaged boards, memory, and layout.
    9. Piece sets: no two shapes too alike, saving, letters, damaged choices, credit. Every kind of lesson step is played with every set.
+   Real games have their own checks: tests/play.js for the screens, tests/engine.js for the computer opponent.
    Exit code 1 if anything fails. */
 const path = require('path'), fs = require('fs'), http = require('http');
 const { chromium } = require('playwright');
@@ -124,7 +125,7 @@ const SIZES = [['ipad-landscape', 1180, 820], ['ipad-portrait', 820, 1180], ['ip
     alike.forEach(([set, v, pair, edge]) => { ok(`${set}: no two pieces too alike`, v <= .88, `${pair} ${v}`); ok(`${set}: pieces fit their box`, !edge, edge); });
     console.log('Closest pair in each set (limit 0.88):', alike.map(a => `${a[0]} ${a[2]} ${a[1]}`).join(', '));
     ok('seven sets of six', await pg.evaluate(() => Object.keys(PIECE_SETS).length === 7 && Object.values(PIECE_SETS).every(x => PIECE_TYPES.every(t => x.pieces[t]))));
-    ok('no typed chess characters', !['index.html', 'pieces.js', 'piece-art.js', 'board-room.js', 'boards.js'].some(f => /[\u2654-\u265f]/.test(fs.readFileSync(path.join(__dirname, '..', f), 'utf8'))));
+    ok('no typed chess characters', !['index.html', 'pieces.js', 'piece-art.js', 'board-room.js', 'boards.js', 'play.js', 'openings.js'].some(f => /[\u2654-\u265f]/.test(fs.readFileSync(path.join(__dirname, '..', f), 'utf8'))));
     // a v3 save with no set stays Classic, and nothing in it changes
     const mine = { id: 'b1', name: 'Mine', light: 'rose', dark: 'plum', stone: 'wood', frame: 'forest', metal: 'silver', emblem: '183c243c7edb9918', made: '2026-12-25' };
     const old = JSON.stringify({ v: 1, active: 'b1', boards: [mine] });
