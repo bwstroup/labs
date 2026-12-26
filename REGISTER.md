@@ -20,7 +20,7 @@ The Systems Binder (SOP-012) holds the full register, including apps that are no
 | WGT-112 | Money Lab | `money-lab` | Felix | LK, MA | v2 · 2026-12-13 | Active |
 | WGT-114 | Science Lab | `science-exploration` | Felix | PS, ES | v1 · 2026-11-18 | Active |
 | WGT-115 | Energy Lab | `energy-lab` | Felix | PS | v1 · 2026-11-23 | Active |
-| WGT-116 | Earth Lab | `earth-lab` | Felix | ES | v4 · 2026-12-26 | Active |
+| WGT-116 | Earth Lab | `earth-lab` | Felix | ES | v5 · 2026-12-26 | Active |
 | WGT-117 | Gizmo Lab | `gizmo-lab` | Felix | EN, PS | v5 · 2026-11-04 | Active |
 | WGT-118 | Build Lab | `build-lab` | Felix | EN, MA | v1 · 2026-11-08 | Active |
 | WGT-119 | Wild Lab | `wild-lab` | Felix | LS | v11 · 2026-11-18 | Active |

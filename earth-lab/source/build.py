@@ -137,12 +137,38 @@ if(F.ways.cards.some(c=>/test|proof|study|studies/i.test(c.t))) bad.push('ways: 
 F.quiz.forEach((lv,i)=>{ if(lv.length!==8) bad.push('farm quiz len '+i); lv.forEach(q=>{ if(q.w.includes(q.a)||q.w.length!==2||new Set(q.w).size!==2||!q.why) bad.push('farm quiz '+q.q); }); if(!/^Look back/.test(lv[7].q)) bad.push('farm quiz look back '+i); });
 F.mission.steps.forEach((s,i)=>{ if(!/with a grown-up/.test(s[0])||!/raw-meat packages/.test(s[0])||!/Wash your hands before you start and again after/.test(s[0])) bad.push('farm mission safety L'+(i+1)); });
 
+// ===== Zone 5: Energy
+const N=E.energy;
+if(N.stations.map(s=>s.id).join()!=='grid,swap,fuels,watts,quiz,mission') bad.push('energy stations');
+if(new Set(N.stations.map(s=>s.badge)).size!==6||N.hello.length!==3) bad.push('energy badges/hello');
+N.grid.spots.forEach(s=>{ if(s.say.length!==3) bad.push('grid say '+s.id); });
+const mx=n=>N.grid.mix.find(m=>m.name.startsWith(n)).pct;
+if(N.grid.mix.map(m=>m.pct).join()!=='41,18,17,11,7,6'||mx('Nat')+mx('Coal')!==58||mx('Wind')+mx('Solar')+mx('Hydro')!==24) bad.push('US mix');
+// swap: try every way to swap; each level can be won, needs thought, and coal must go
+const W5=N.swap, K5=W5.kinds, sum5=g=>g.reduce((n,k)=>n+K5[k].c,0);
+if(W5.start.length!==10||sum5(W5.start)!==36) bad.push('swap start');
+if(['coal','gas','nuke','wind'].map(k=>K5[k].c).join()!=='8,5,0,0'||Math.round(820/100)!==8||Math.round(490/100)!==5) bad.push('carbon points');
+if(Math.round(820/11)!==75) bad.push('75 times');
+W5.rules.forEach((R,i)=>{ let win=0, tried=0, few=99; const go=(g,at,n)=>{ tried++;
+  if(sum5(g)<=R.goal&&g.filter(k=>K5[k].steady).length>=R.steady&&g.filter(k=>k==='hydro').length<=R.hydro){ win++; few=Math.min(few,n); if(g.filter(k=>k==='coal').length>1) bad.push('swap L'+(i+1)+' winnable without touching coal'); }
+  if(n===R.swaps) return; for(let a=at;a<10;a++) R.add.forEach(k=>{ if(k!==g[a]){ const h=g.slice(); h[a]=k; go(h,a+1,n+1); } }); };
+  go(W5.start,0,0); if(!win||win/tried>.5) bad.push('swap L'+(i+1)+' wins '+win+' of '+tried); if(R.steady&&!(10-W5.start.filter(k=>!K5[k].steady).length-R.swaps<R.steady)) bad.push('swap L'+(i+1)+' steady rule can never bite'); if(few<3) bad.push('swap L'+(i+1)+' too quick'); });
+const nb=new Set(N.fuels.bins.map(b=>b.id)); N.fuels.cards.forEach(c=>{ if(!nb.has(c.a)||!c.why||![1,2,3].includes(c.lv)) bad.push('fuels '+c.t); });
+[1,2,3].forEach(L=>N.fuels.bins.forEach(b=>{ if(!N.fuels.cards.some(c=>c.lv===L&&c.a===b.id)) bad.push('fuels L'+L+' missing '+b.id); }));
+if(N.fuels.found.length!==3||N.fuels.found.some(x=>x.length!==3||x.some(t=>!/^Good: .* Tricky: /.test(t)))) bad.push('fuels found');
+// watts: no near-ties to put in order; level 3 really is watts x hours
+N.watts.sets.forEach((s,i)=>{ const v=s.list.map(([id,h])=>N.watts.items.find(x=>x.id===id).w*(h||1)).sort((a,b)=>a-b); v.forEach((x,k)=>{ if(k&&x/v[k-1]<1.19) bad.push('watts near-tie L'+(i+1)); }); });
+if(1-9/60<.75) bad.push('LED 75% less');
+[N.grid,N.swap,N.fuels,N.watts].forEach(x=>{ if(x.tasks.length!==3||x.done.length!==3) bad.push('energy tasks/done'); x.tasks.flat().forEach(q=>{ if(q.w.includes(q.a)||q.w.length!==2||!q.why) bad.push('energy task '+q.q); }); });
+N.quiz.forEach((lv,i)=>{ if(lv.length!==8) bad.push('energy quiz len '+i); lv.forEach(q=>{ if(q.w.includes(q.a)||new Set(q.w).size!==q.w.length||!q.why) bad.push('energy quiz '+q.q); }); });
+N.mission.steps.forEach((s,i)=>{ if(!/Only the grown-up unplugs/.test(s[0])||!/medical/.test(s[0])) bad.push('energy mission safety L'+(i+1)); });
+
 if(Z.mission.steps.length!==3) bad.push('mission levels');
 console.log(JSON.stringify(bad));
 ''', os.path.join(HERE, 'content.js'), os.path.join(ROOT, 'earthkids.js')], capture_output=True, text=True)
 assert chk.returncode == 0, chk.stderr
 bad = json.loads(chk.stdout); assert not bad, bad
 
-for f in set(re.findall(r'art/[a-z0-9-]+\.(?:jpg|webp)', out)) | {f'art/clock-{i}.jpg' for i in range(1, 8)} | {f'art/obj-{o}.webp' for o in 'barn bee land sprout bulb clipboard tree-open tree-buds tree-fallen tree-apples air leaf you rabbit fossil engine ocean'.split()} | {f'art/zoom-{o}.webp' for o in 'open closed gone microbes'.split()} | {'art/soil-core.jpg', 'art/soil-core-4.jpg', 'art/spoon-10.jpg', 'art/spoon-100.jpg', 'art/spoon-1000.jpg'}: assert os.path.exists(os.path.join(APP, f)), f
+for f in set(re.findall(r'art/[a-z0-9-]+\.(?:jpg|webp)', out)) | {f'art/clock-{i}.jpg' for i in range(1, 8)} | {f'art/obj-{o}.webp' for o in 'turbine solar dam plant tower plug coal barn bee land sprout bulb clipboard tree-open tree-buds tree-fallen tree-apples air leaf you rabbit fossil engine ocean'.split()} | {f'art/zoom-{o}.webp' for o in 'open closed gone microbes'.split()} | {'art/energy.jpg', 'art/soil-core.jpg', 'art/soil-core-4.jpg', 'art/spoon-10.jpg', 'art/spoon-100.jpg', 'art/spoon-1000.jpg'}: assert os.path.exists(os.path.join(APP, f)), f
 open(os.path.join(APP, 'index.html'), 'w', encoding='utf-8').write(out)
 print('ok', len(out) // 1024, 'KB')

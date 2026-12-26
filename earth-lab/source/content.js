@@ -1,4 +1,4 @@
-/* Earth Lab content. Batch 1: the app frame and Zone 1, Cycles (Mei, the Cloud Deck). Batch 2: Zone 2, Weather and Climate (Mei, the Weather Bridge). Batch 3: Zone 3, Soil (Kai, the Sample Winch).
+/* Earth Lab content. Batch 1: the app frame and Zone 1, Cycles (Mei, the Cloud Deck). Batch 2: Zone 2, Weather and Climate (Mei, the Weather Bridge). Batch 3: Zone 3, Soil (Kai, the Sample Winch). Then Zone 4, Food and Farming (Kai, the Flyover Gallery) and Zone 5, Energy (Tomás, the Engine Room).
    Levels: 1 Deckhand (what happens), 2 Navigator (how it works), 3 Officer (the whole system, with numbers).
    Text per level is written as [L1, L2, L3]. Animals are dropped from Earth Lab; living things appear only as words. */
 window.EARTH = {
@@ -13,12 +13,12 @@ window.EARTH = {
     { id: 'weather', n: 2, name: 'Weather and Climate', place: 'Weather Bridge', guide: 'mei', open: true },
     { id: 'soil', n: 3, name: 'Soil', place: 'Sample Winch', guide: 'kai', open: true },
     { id: 'farming', n: 4, name: 'Food and Farming', place: 'Flyover Gallery', guide: 'kai', open: true },
-    { id: 'energy', n: 5, name: 'Energy', place: 'Engine Room', guide: 'tomas' },
+    { id: 'energy', n: 5, name: 'Energy', place: 'Engine Room', guide: 'tomas', open: true },
     { id: 'water', n: 6, name: 'Water', place: 'Map Room', guide: 'amara' },
     { id: 'waste', n: 7, name: 'Waste and Recycling', place: 'Cargo Hold', guide: 'tomas' },
     { id: 'conservation', n: 8, name: 'Conservation', place: 'Rescue Log', guide: 'amara' },
   ],
-  welcome: 'Welcome aboard the Skyship Earthwatch! The Cloud Deck, the Weather Bridge, the Sample Winch and the Flyover Gallery are open. The other decks open one by one.',
+  welcome: 'Welcome aboard the Skyship Earthwatch! The Cloud Deck, the Weather Bridge, the Sample Winch, the Flyover Gallery and the Engine Room are open. The other decks open one by one.',
 
   /* ================= Zone 1: Cycles ================= */
   cycles: {
@@ -1022,13 +1022,231 @@ window.EARTH = {
     },
   },
 
+  /* ================= Zone 5: Energy (Tomás, the Engine Room) =================
+     Energy Lab teaches forms of energy, circuits and running a town through a day. This deck is about what making electricity does to Earth. */
+  energy: {
+    hello: [
+      'Welcome to the Engine Room! Flip a switch and a light comes on. But where did that electricity come from? Let’s look.',
+      'Electricity has to be made somewhere, every second of the day. Let’s find out how, and what it leaves behind.',
+      'Every way of making electricity has a cost. Bring your number brain. We’re going to compare them fairly.',
+    ],
+    stations: [
+      { id: 'grid', title: 'Power Map', blurb: 'Tap each part. See how electricity gets made.', badge: 'Power Mapper' },
+      { id: 'swap', title: 'Swap the Grid', blurb: 'Trade power blocks to cut the carbon.', badge: 'Carbon Cutter' },
+      { id: 'fuels', title: 'Will It Run Out?', blurb: 'Sort energy sources. Then weigh the good and the tricky.', badge: 'Source Sorter' },
+      { id: 'watts', title: 'Watt Watch', blurb: 'Guess what uses the most electricity at home.', badge: 'Watt Watcher' },
+      { id: 'quiz', title: 'Quick Quiz', blurb: 'Eight questions at your level.', badge: 'Engine Room Expert' },
+      { id: 'mission', title: 'Paper Mission: Standby Hunt', blurb: 'Find the things that are never really off.', badge: 'Standby Sleuth', paper: true },
+    ],
+
+    /* 1. Power Map. Shares: EIA, U.S. utility-scale generation, 2025 (preliminary, rounded). */
+    grid: {
+      spots: [
+        { id: 'wind', name: 'Wind turbines', say: ['Wind pushes the blades around. The spinning makes electricity. No wind, no power.', 'Wind turns the blades, and the blades turn a generator inside the box at the top. Nothing burns.', 'The blades spin a generator, where magnets and coils of wire move past each other and push electricity along. Wind made about 11% of U.S. electricity in 2025.'] },
+        { id: 'sun', name: 'Solar panels', say: ['Sunlight hits the panels and turns into electricity. At night they rest.', 'Solar panels turn light straight into electricity. They’re the odd one out here: nothing spins!', 'Solar cells turn light straight into electricity, with no spinning generator. Solar power plants made about 7% of U.S. electricity in 2025.'] },
+        { id: 'dam', name: 'Dam', say: ['Water rushes down through the dam and spins a big wheel. The spinning makes electricity.', 'Falling water spins a wheel called a turbine, and the turbine spins a generator. A dam can also change a river for its fish.', 'The Ohio River makes power too. The city of Hamilton, Ohio, runs a plant at Meldahl Dam that can make 105 megawatts.'] },
+        { id: 'plant', name: 'Power plant', say: ['This plant burns fuel to boil water. The steam spins a big wheel to make electricity. Smoke and gases go up the chimney.', 'Heat boils water, and steam spins a turbine. Many plants burn coal or gas for the heat. That lets carbon dioxide out through the chimney.', 'Coal plants boil water to spin a turbine with steam. Many gas plants also spin one with the hot gas itself. Nuclear plants boil water too, but they split atoms instead of burning anything.'] },
+        { id: 'tower', name: 'Cooling tower', say: [null, 'Surprise: the white puff from this wide tower isn’t smoke. It’s a cloud of tiny water drops, because the tower cools hot water.', 'This tower cools the plant’s water, so its white puff is water, not smoke. The gases from burning fuel leave by the tall, thin chimney.'] },
+        { id: 'wires', name: 'Power lines', say: ['Tall towers hold up the wires that carry electricity to homes. Never climb one or play near it.', 'Wires join the power plants and homes in one big network called the grid. Stay far away from power lines, and tell a grown-up if one is down.', 'The grid has to make almost exactly as much electricity as people use, every second. About 5% is lost as heat along the way.'] },
+        { id: 'homes', name: 'Homes', say: ['The electricity ends up here. It runs lights, the fridge and the TV.', 'Homes use electricity from many places at once. You can’t tell which plant made the bit in your lamp.', 'More than half of the energy a typical U.S. home uses, counting gas and oil too, goes to heating and cooling the air. Small savings there can beat big savings on lights.'] },
+      ],
+      mix: [ // percent, largest first
+        { name: 'Natural gas', pct: 41, kind: 'fossil' }, { name: 'Nuclear', pct: 18, kind: 'nuke' }, { name: 'Coal', pct: 17, kind: 'fossil' },
+        { name: 'Wind', pct: 11, kind: 'renew' }, { name: 'Solar', pct: 7, kind: 'renew' }, { name: 'Hydro (dams)', pct: 6, kind: 'renew' },
+      ],
+      mixNote: 'About how the United States made its electricity in 2025. This counts power plants, not panels on roofs. The numbers are rounded, and a few tiny sources are left out.',
+      tasks: [
+        [{ q: 'What spins to make electricity at a dam?', a: 'A wheel pushed by falling water', w: ['A fish', 'A solar panel'], why: 'It’s called a turbine.' },
+         { q: 'Look at the bars. What makes the most electricity in the United States?', a: 'Natural gas', w: ['Solar', 'Dams'], why: 'It has the longest bar by far.' }],
+        [{ q: 'Which one makes electricity without spinning anything?', a: 'Solar panels', w: ['Wind turbines', 'Dam'], why: 'Light turns straight into electricity in a solar panel.' },
+         { q: 'What is the white puff from the wide cooling tower?', a: 'Tiny water drops', w: ['Smoke', 'Dust'], why: 'The tower cools hot water. The thin chimney is the one that lets out gases.' }],
+        [{ q: 'Add up natural gas and coal. About how much of U.S. electricity came from them?', a: '58%', w: ['35%', '80%'], why: '41 + 17 = 58, so more than half.' },
+         { q: 'What do a coal plant and a nuclear plant have in common?', a: 'Both boil water to spin a turbine', w: ['Both burn fuel', 'Both need wind'], why: 'Only the source of the heat is different.' }],
+      ],
+      done: ['You followed electricity all the way home!', 'Spinning, steam and sunlight. You know how the grid works.', 'You can read a whole power grid, and the data behind it.'],
+    },
+
+    /* 2. Swap the Grid: ten blocks set out like the U.S. mix. Carbon points: IPCC 2014 life-cycle medians, rounded to the nearest 100 g per kWh (coal 820, gas 490, the rest under 50). */
+    swap: {
+      kinds: {
+        coal: { name: 'Coal', c: 8, steady: true }, gas: { name: 'Gas', c: 5, steady: true }, nuke: { name: 'Nuclear', c: 0, steady: true },
+        hydro: { name: 'Dam', c: 0, steady: true }, wind: { name: 'Wind', c: 0 }, sun: { name: 'Solar', c: 0 },
+      },
+      start: ['gas', 'gas', 'gas', 'gas', 'coal', 'coal', 'nuke', 'nuke', 'wind', 'sun'],
+      rules: [
+        { swaps: 3, goal: 18, steady: 0, hydro: 10, add: ['wind', 'sun', 'hydro'] },
+        { swaps: 4, goal: 15, steady: 5, hydro: 10, add: ['wind', 'sun', 'gas'] },
+        { swaps: 5, goal: 10, steady: 5, hydro: 1, add: ['wind', 'sun', 'hydro', 'gas'] },
+      ],
+      ask: [
+        'These ten blocks are the country’s power. Some let out carbon. Tap a block, then pick a new one. You get 3 swaps to cut the carbon in half!',
+        'Cut the carbon to 15 or less with up to 4 swaps. But wind can stop and the Sun sets, so keep at least 5 blocks that work on a still, dark night.',
+        'Get the carbon to 10 or less with up to 5 swaps, and keep 5 blocks that work on a still, dark night. There’s only one good spot left for a new dam.',
+      ],
+      note: 'Carbon points come from scientists’ estimates, counting the fuel and the building. Coal lets out the most carbon, and gas a bit over half as much. The others let out so little that they round to 0. This is a simple model. Real swaps take years, cost money and need new wires. Batteries help too.',
+      hint: 'Hint: which kind of block has the most carbon points? Start there.',
+      tasks: [
+        [{ q: 'Which swap cuts the most carbon?', a: 'Coal to wind', w: ['Gas to wind', 'Solar to wind'], why: 'Coal has the most carbon points, so taking it away helps most.' }],
+        [{ q: 'Why not swap every block for wind and solar in this game?', a: 'You still need power on a still, dark night', w: ['Wind costs too many points', 'The Sun is too hot'], why: 'Batteries, dams and other steady sources help fill the gap.' },
+         { q: 'Swap one coal block for a gas block. What happens to the carbon?', a: 'It drops by 3', w: ['It goes to 0', 'It goes up by 3'], why: '8 − 5 = 3. It’s better, but not zero.' }],
+        [{ q: 'Coal lets out about 820 grams per unit of electricity, and gas about 490. About what fraction of coal’s carbon is gas?', a: 'Three fifths', w: ['One tenth', 'Nine tenths'], why: '490 ÷ 820 is about 0.6.' },
+         { q: 'Building a wind turbine takes steel and concrete. Is its carbon really zero?', a: 'No, but it’s tiny next to coal', w: ['Yes, exactly zero', 'No, it’s more than coal'], why: 'Counting the building, wind is about 11 grams and coal is about 820.' }],
+      ],
+      done: ['You cut the carbon in half!', 'Less carbon, and the lights stay on at night. That’s the real puzzle engineers work on.', 'You solved it with real limits: steady power, few rivers and only a handful of swaps.'],
+    },
+
+    /* 3. Will It Run Out? EIA's grouping: renewable, fossil fuels, and uranium (nonrenewable, not a fossil fuel). */
+    fuels: {
+      bins: [
+        { id: 'renew', name: 'Renewable', color: '#3F9A5F' }, { id: 'fossil', name: 'Fossil fuel', color: '#B4562A' }, { id: 'nuke', name: 'Nuclear fuel', color: '#7A5AA0' },
+      ],
+      key: [
+        '<b>Renewable:</b> nature keeps making more. <b>Fossil fuel:</b> made from living things buried long, long ago. It can run out. <b>Nuclear fuel:</b> a special metal from the ground. It can run out too.',
+        '<b>Renewable:</b> nature refills it quickly. <b>Fossil fuel:</b> made from living things buried for millions of years. People burn it for energy. <b>Nuclear fuel:</b> uranium, a metal that gives heat when its atoms split.',
+        '<b>Renewable:</b> refilled within a human lifetime. <b>Fossil fuel:</b> ancient carbon, millions of years old. <b>Nuclear fuel:</b> nonrenewable, but with no ancient carbon to burn.',
+      ],
+      hint: { renew: 'Does nature make more of it all the time?', fossil: 'Did it come from living things buried long ago?', nuke: 'Is it about uranium or splitting atoms?' },
+      ask: 'Where does each one belong? Tap the best fit.',
+      cards: [
+        { t: 'Sunlight', a: 'renew', lv: 1, why: 'The Sun will keep shining for billions of years.' },
+        { t: 'Wind', a: 'renew', lv: 1, why: 'The Sun warms the air unevenly, and that keeps wind blowing.' },
+        { t: 'A rushing river', a: 'renew', lv: 1, why: 'The water cycle refills rivers with rain and snow.' },
+        { t: 'Coal', a: 'fossil', lv: 1, why: 'Coal is made from swamp plants that were buried long ago.' },
+        { t: 'Natural gas', a: 'fossil', lv: 1, why: 'It formed deep underground from tiny buried living things.' },
+        { t: 'Gasoline for a car', a: 'fossil', lv: 1, why: 'Gasoline is made from oil, and oil is a fossil fuel.' },
+        { t: 'Uranium, a metal that can give off lots of heat', a: 'nuke', lv: 1, why: 'Nuclear power plants use it.' },
+        { t: 'Heat from deep inside the Earth', a: 'renew', lv: 2, why: 'It’s called geothermal energy. The Earth keeps making more heat.' },
+        { t: 'Firewood, when new trees are planted', a: 'renew', lv: 2, why: 'New trees can grow back in a few decades. Burning wood does make smoke, though.' },
+        { t: 'Oil pumped from deep underground', a: 'fossil', lv: 2, why: 'It took millions of years to form.' },
+        { t: 'Heats water by splitting tiny atoms', a: 'nuke', lv: 2, why: 'Nothing burns in a nuclear reactor.' },
+        { t: 'Made from swamp plants buried for millions of years', a: 'fossil', lv: 2, why: 'That’s how coal forms.' },
+        { t: 'Car fuel called ethanol, made from corn', a: 'renew', lv: 3, why: 'Farmers can grow more corn next year. You saw it on the Ohio Flyover!' },
+        { t: 'Gas that rotting food makes in a landfill', a: 'renew', lv: 3, why: 'People keep making food scraps, so it counts as renewable.' },
+        { t: 'Can run out, but was never alive', a: 'nuke', lv: 3, why: 'Uranium is a metal in rocks. It isn’t a fossil fuel.' },
+        { t: 'Propane for a grill', a: 'fossil', lv: 3, why: 'Propane comes from natural gas and oil.' },
+        { t: 'Formed from tiny sea life buried under mud', a: 'fossil', lv: 3, why: 'That’s how most oil and natural gas began.' },
+        { t: 'Leaves used fuel that must be stored safely for thousands of years', a: 'nuke', lv: 3, why: 'There isn’t much of it, but it has to be guarded for a very long time.' },
+      ],
+      found: [ // renewable, fossil, nuclear: what it does well, and what is tricky
+        ['Good: it won’t run out, and sun, wind and water power don’t make smoke. Tricky: the wind can stop, and the Sun sets.', 'Good: it works day and night. Tricky: burning it makes dirty air and carbon dioxide, which warms the Earth.', 'Good: it works day and night without smoke. Tricky: its used fuel stays dangerous for a very long time.'],
+        ['Good: it won’t run out, and most kinds add very little carbon. Tricky: wind and sun come and go, and big projects need land or change rivers.', 'Good: it’s easy to store and use any time. Tricky: burning it pollutes the air and adds carbon dioxide to the Greenhouse Blanket.', 'Good: steady power with very little carbon. Tricky: plants cost a lot to build, and used fuel must be guarded.'],
+        ['Good: very low carbon, and sun and wind cost nothing as fuel. Tricky: output rises and falls, so grids need storage, long wires or backup.', 'Good: stored energy you can call on in minutes or hours. Tricky: it moves carbon buried for millions of years into the air, and dirty air harms people’s lungs.', 'Good: steady, and about as low in carbon as wind. Tricky: it’s slow and costly to build, and used fuel must be stored safely for thousands of years.'],
+      ],
+      foundTitles: ['Renewable', 'Fossil fuels', 'Nuclear'],
+      tasks: [
+        [{ q: 'Which of these could run out one day?', a: 'Coal', w: ['Wind', 'Sunlight'], why: 'Nature takes millions of years to make more coal.' }],
+        [{ q: 'Someone says, “Nuclear isn’t renewable, so it must be a fossil fuel.” Is that right?', a: 'No, uranium was never alive', w: ['Yes, they’re the same thing', 'Yes, because it burns'], why: 'It can run out, but it’s a metal from rocks.' }],
+        [{ q: 'Which sentence is the fairest?', a: 'Every source does something well and has a cost', w: ['Renewables have no downsides', 'Fossil fuels do nothing well'], why: 'Good choices compare the whole picture. The size of each cost matters, too.' }],
+      ],
+      done: ['You know what can run out and what keeps coming!', 'You can sort the sources and say what’s tricky about each one.', 'Fair comparing is what real energy planners do.'],
+    },
+
+    /* 4. Watt Watch: typical wattages (Penn State appliance table, within its range); LED 9 W and old bulb 60 W give about the same light. Level 3 uses watt-hours = watts x hours. */
+    watts: {
+      items: [
+        { id: 'led', name: 'LED bulb', w: 9 }, { id: 'laptop', name: 'Laptop', w: 50 }, { id: 'old', name: 'Old-style bulb', w: 60 },
+        { id: 'micro', name: 'Microwave', w: 1000 }, { id: 'hair', name: 'Hair dryer', w: 1500 }, { id: 'dryer', name: 'Electric clothes dryer', w: 3000 },
+      ],
+      sets: [
+        { unit: 'watts', list: [['led'], ['laptop'], ['hair'], ['dryer']] },
+        { unit: 'watts', list: [['led'], ['old'], ['micro'], ['hair'], ['dryer']] },
+        { unit: 'watt-hours', list: [['led', 8, '8 hours'], ['laptop', 2, '2 hours'], ['hair', 1 / 6, '10 minutes'], ['old', 8, '8 hours'], ['dryer', 1, '1 hour']] },
+      ],
+      ask: [
+        'All of these use electricity. Some sip it and some gulp it! Tap them in order, from the one that uses the least to the one that uses the most.',
+        'A watt tells how fast something uses energy. Predict the order, from the fewest watts to the most.',
+        'Now time counts too! Watts times hours gives watt-hours, the energy used. Predict the order, from the least energy to the most.',
+      ],
+      note: [
+        'Things that make heat use the most. An electric clothes dryer makes heat and spins, too.',
+        'Things that make heat use the most watts. An LED bulb gives about as much light as the old bulb with much less energy, because the old bulb wastes most of its energy as heat.',
+        'A small thing left on for hours can use more than a big thing used for minutes. The old bulb beat the hair dryer!',
+      ],
+      small: 'These are typical numbers. Yours at home may be higher or lower. The label on each thing tells you.',
+      tasks: [
+        [{ q: 'What do the biggest users have in common?', a: 'They make heat', w: ['They are blue', 'They are quiet'], why: 'Making heat takes a lot of energy.' },
+         { q: 'What’s an easy way to use less?', a: 'Turn off lights when you leave', w: ['Leave the fridge open', 'Run a half-empty dryer'], why: 'Little savings add up when everyone helps.' }],
+        [{ q: 'An old bulb uses 60 watts and an LED uses 9. How many watts do you save by switching?', a: '51', w: ['69', '6'], why: '60 − 9 = 51, for about the same light.' },
+         { q: 'Which saves the most energy?', a: 'Hanging one load of clothes to dry', w: ['Closing a laptop for a minute', 'Turning off one LED for a minute'], why: 'The dryer has the longest bar by far.' }],
+        [{ q: 'A 1,500-watt heater runs for 2 hours. How much energy does it use?', a: '3,000 watt-hours', w: ['750 watt-hours', '1,502 watt-hours'], why: '1,500 × 2 = 3,000. That’s 3 kilowatt-hours.' },
+         { q: 'Heating and cooling use more than half of a typical home’s energy. What helps most?', a: 'Turning the heat down a few degrees at night', w: ['Unplugging one phone charger', 'Using a smaller night light'], why: 'Work on the biggest user first.' }],
+      ],
+      done: ['You know what sips and what gulps!', 'Watch the heat makers. That’s where the big savings are.', 'Watts times time: now you can work out the energy of anything.'],
+    },
+
+    /* 5. Quick Quiz: 8 per level; the last one in each level looks back at an earlier deck */
+    quiz: [
+      [
+        { q: 'What pushes the blades of a wind turbine?', a: 'Moving air', w: ['Falling water', 'Steam'], why: 'Wind is moving air.' },
+        { q: 'When do solar panels rest?', a: 'At night', w: ['At noon', 'On Mondays'], why: 'They need light.' },
+        { q: 'Which one is a fossil fuel?', a: 'Coal', w: ['Wind', 'Sunlight'], why: 'Coal is made from plants buried long ago.' },
+        { q: 'Which one won’t run out?', a: 'Wind', w: ['Oil', 'Coal'], why: 'The Sun keeps the air moving.' },
+        { q: 'How does electricity get to your home?', a: 'Through wires', w: ['In trucks', 'In water pipes'], why: 'The wires and power plants together are called the grid.' },
+        { q: 'Which uses the most electricity?', a: 'An electric clothes dryer', w: ['An LED bulb', 'A laptop'], why: 'Making heat takes lots of energy.' },
+        { q: 'You see a power line on the ground. What do you do?', a: 'Stay far away and tell a grown-up', w: ['Move it with a stick', 'Step over it'], why: 'A line on the ground can still be dangerous.' },
+        { q: 'Look back at the Flyover Gallery. What do bees carry between flowers?', a: 'Pollen', w: ['Seeds', 'Rain'], why: 'That’s how apples get their start.' },
+      ],
+      [
+        { q: 'What does a generator use to make electricity?', a: 'Spinning', w: ['Smoke', 'Sound'], why: 'Wind, water or steam can do the spinning.' },
+        { q: 'What does a cooling tower’s white puff contain?', a: 'Tiny water drops', w: ['Black smoke', 'Sand'], why: 'It’s a little cloud, not smoke.' },
+        { q: 'What makes most of Ohio’s electricity?', a: 'Natural gas', w: ['Dams', 'Wind'], why: 'Gas comes first in Ohio, and coal is second.' },
+        { q: 'Burning which fuel lets out the most carbon for the same electricity?', a: 'Coal', w: ['Natural gas', 'Uranium'], why: 'Gas is a bit over half of coal, and uranium isn’t burned.' },
+        { q: 'Is uranium a fossil fuel?', a: 'No, it’s a metal from rocks', w: ['Yes, it’s made of dead plants', 'Yes, it’s a kind of oil'], why: 'It can run out, but it was never alive.' },
+        { q: 'What can save solar power for the evening?', a: 'A battery', w: ['A mirror', 'A cooling tower'], why: 'It fills up in the day and empties after dark.' },
+        { q: 'Why does an LED bulb save energy?', a: 'It wastes less as heat', w: ['It makes no light', 'It uses sunlight'], why: 'LEDs use at least 75% less than old-style bulbs.' },
+        { q: 'Look back at the Greenhouse Blanket. What does extra carbon dioxide do?', a: 'Holds in more heat', w: ['Blocks the wind', 'Makes the Sun brighter'], why: 'It makes the blanket thicker.' },
+      ],
+      [
+        { q: 'About how much U.S. electricity came from wind, solar and dams together in 2025?', a: 'About one quarter', w: ['About one tenth', 'About three quarters'], why: '11 + 7 + 6 = 24%.' },
+        { q: 'Why is solar different from almost every other power source?', a: 'It needs no turbine', w: ['It makes the most carbon', 'It works best at night'], why: 'Light turns straight into electricity.' },
+        { q: 'What must a grid balance every second?', a: 'Electricity made and electricity used', w: ['Coal and gas', 'Wind and rain'], why: 'If they don’t match, the power can fail.' },
+        { q: 'Coal is about 820 grams of carbon dioxide per kilowatt-hour, and wind is about 11. About how many times more is coal?', a: '75 times', w: ['8 times', '800 times'], why: '820 ÷ 11 is about 75.' },
+        { q: 'A 50-watt laptop runs for 4 hours. How many watt-hours is that?', a: '200', w: ['54', '12.5'], why: '50 × 4 = 200.' },
+        { q: 'Which is nonrenewable but not a fossil fuel?', a: 'Uranium', w: ['Natural gas', 'Geothermal heat'], why: 'It’s a metal, and only so much can be mined.' },
+        { q: 'About how much of a home’s electricity can standby power use?', a: 'About 5 to 10%', w: ['About 50%', 'Exactly 0%'], why: 'That’s the usual range scientists give for homes.' },
+        { q: 'Look back at the Carbon Trail. Why does burning coal add carbon to today’s air?', a: 'Its carbon was buried for millions of years', w: ['Coal eats oxygen forever', 'It makes brand-new atoms'], why: 'It moves old carbon out of the ground and into the air.' },
+      ],
+    ],
+
+    /* 6. Paper Mission */
+    mission: {
+      title: 'Standby Hunt',
+      time: 'About 20 minutes, after dark if you can',
+      where: 'One room at home, with a grown-up',
+      supplies: ['Paper on a clipboard or a hard book', 'A pencil', 'A flashlight', 'A grown-up to do any unplugging'],
+      steps: [
+        ['Do this with a grown-up. Look, but don’t touch plugs, outlets or cords. Only the grown-up unplugs things. Don’t turn off or unplug the fridge, the internet box, alarms or anything medical.',
+         'Pick one room. Turn everything off the normal way.',
+         'Clear the floor. Turn off the lights and use a flashlight if you walk. Look for little lights and glowing clocks. Those things are still sipping electricity! Skip anything that runs on batteries.',
+         'Turn the lights back on. Draw each thing you found.',
+         'Count them. Write the number big at the top of your page.',
+         'Ask your grown-up which ones could be switched all the way off. Put a star by those.'],
+        ['Do this with a grown-up. Look, but don’t touch plugs, outlets or cords. Only the grown-up unplugs things. Don’t turn off or unplug the fridge, the internet box, alarms or anything medical.',
+         'Pick one room. Before you look, write down your guess: how many things use electricity while they’re “off”?',
+         'Clear the floor. Turn everything off, then the lights, and use a flashlight if you walk. Skip anything that runs on batteries. Hunt for little lights, clocks and warm chargers. Let the grown-up check if a charger is warm.',
+         'Make a table: the thing, the clue you saw, and whether it needs to stay on.',
+         'Compare your count to your guess.',
+         'Choose one thing with your grown-up to switch off fully every night. A power strip with a switch can turn off several at once.'],
+        ['Do this with a grown-up. Look, but don’t touch plugs, outlets or cords. Only the grown-up unplugs things. Don’t turn off or unplug the fridge, the internet box, alarms or anything medical.',
+         'Pick one room and predict how many things draw power while they’re “off”.',
+         'Clear the floor. Hunt with the lights out, and use a flashlight if you walk. Count only things that plug in. Make a table: the thing, the clue, and whether it needs to stay on.',
+         'Estimate: say each one uses 2 watts all day. Multiply your count by 2, then by 24. That’s watt-hours in one day.',
+         'Multiply by 365, then divide by 1,000. That’s kilowatt-hours in a year. With your grown-up, find the price of 1 kilowatt-hour on the electric bill and work out the cost.',
+         'Some things have no light but still use power. What does that mean for your count? Write one sentence about what your method might miss.'],
+      ],
+      why: 'Many machines keep sipping electricity while they wait for a remote, a button or a clock. In many homes it adds up to about 5 to 10% of the electricity. Finding it is the first step to saving it.',
+    },
+  },
+
   credits: [
-    'Crew, Skyship map, water cycle, bean root, greenhouse, soil layer, spoonful, soil clock and farm scenes, apple trees, bee, carbon trail stops and station pictures: Bryan’s Image Playground art, made from the Earth Lab drawings.',
+    'Crew, Skyship map, water cycle, bean root, greenhouse, soil layer, spoonful, soil clock, farm and power scenes, apple trees, bee, power sources, carbon trail stops and station pictures: Bryan’s Image Playground art, made from the Earth Lab drawings.',
     'All other pictures drawn in code; no photos.',
     'Carbon dioxide: NOAA Global Monitoring Laboratory, Mauna Loa Observatory yearly averages, 1959 to 2025.',
     'Land for each food: Poore and Nemecek, Science, 2018 (world averages), as charted by Our World in Data.',
     'Ohio farms: USDA 2022 Census of Agriculture, USDA crop reports for 2025, and the Ohio Department of Agriculture.',
     'Organic yields: Ponisio and others, 2015. Living things on organic farms: Tuck and others, 2014. Biodynamic preparations: Chalker-Scott, 2013. Animal feed: Mottet and others (FAO), 2017.',
+    'U.S. electricity: U.S. Energy Information Administration, 2025 (preliminary). Carbon for each source: IPCC, 2014, middle values, counting building and fuel, and other warming gases as carbon dioxide. Heating and cooling share: EIA home energy survey, 2020.',
+    'Appliance watts: Penn State EGEE 102 table. LED savings: U.S. Department of Energy. Standby power: Lawrence Berkeley National Laboratory. Meldahl Dam: American Municipal Power.',
     'Cincinnati temperatures: NOAA NCEI Global Summary of the Year for the Cincinnati/Northern Kentucky airport, decade averages as listed by Current Results.',
   ],
 };
