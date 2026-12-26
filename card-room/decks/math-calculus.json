@@ -28,7 +28,12 @@
       "front": "How is the average speed of a whole trip worked out?",
       "back": "Total distance ÷ total time, stops included.",
       "why": "An average hides the shape of the trip.",
-      "from": "Math Lab · Speed in pictures"
+      "from": "Math Lab · Speed in pictures",
+      "wrong": [
+        "Total distance ÷ moving time, stops left out.",
+        "The average of the speeds on each leg of the trip.",
+        "(Top speed + lowest speed) ÷ 2, stops included."
+      ]
     },
     {
       "id": "c2-tank",
@@ -47,14 +52,24 @@
       "id": "c2-average-rate",
       "front": "Average rate of change of f from a to b? What is it on the graph?",
       "back": "\\(\\frac{f(b)-f(a)}{b-a}\\): the slope of the secant line joining the two points.",
-      "from": "Math Lab · Rates on graphs"
+      "from": "Math Lab · Rates on graphs",
+      "wrong": [
+        "\\(\\frac{f(b)-f(a)}{b-a}\\): the slope of the tangent line at the midpoint.",
+        "\\(\\frac{f(a)+f(b)}{2}\\): the height halfway along the line joining the two points.",
+        "\\(\\frac{b-a}{f(b)-f(a)}\\): the slope of the secant line joining the two points."
+      ]
     },
     {
       "id": "c2-x2-rate",
       "front": "What is the average rate of change of \\(x^2\\) from a to b, and what does it become as b → a?",
       "back": "\\(a+b\\), which becomes \\(2a\\).",
       "why": "\\(\\frac{b^2-a^2}{b-a}=a+b\\). That limit is the derivative of \\(x^2\\) at a.",
-      "from": "Math Lab · Rates on graphs"
+      "from": "Math Lab · Rates on graphs",
+      "wrong": [
+        "\\(2(a+b)\\), which becomes \\(4a\\).",
+        "\\(b-a\\), which becomes \\(0\\).",
+        "\\(\\frac{a+b}{2}\\), which becomes \\(a\\)."
+      ]
     },
     {
       "id": "c3-sinx-over-x",
@@ -74,14 +89,24 @@
       "front": "Does the value of f at the point itself matter for a limit there?",
       "back": "No: a limit describes the approach, not the value at the point.",
       "why": "A limit is the value a quantity settles on as you shrink a gap, even when the gap itself cannot be zero.",
-      "from": "Math Lab · Limits: as close as you like"
+      "from": "Math Lab · Limits: as close as you like",
+      "wrong": [
+        "No: a limit depends only on values far from the point.",
+        "Yes: a limit exists only where f itself is defined.",
+        "Yes: a limit is the value f takes on reaching the point itself."
+      ]
     },
     {
       "id": "c3-epsilon-delta",
       "front": "State the epsilon-delta definition of \\(\\lim_{x\\to a}f(x)=L\\).",
       "back": "For every \\(\\varepsilon>0\\) there is a \\(\\delta>0\\) with \\(0\\lt|x-a|\\lt\\delta\\Rightarrow|f(x)-L|\\lt\\varepsilon\\).",
       "why": "For every tolerance, a distance that works.",
-      "from": "Math Lab · Limits: as close as you like"
+      "from": "Math Lab · Limits: as close as you like",
+      "wrong": [
+        "For every \\(\\delta>0\\) there is an \\(\\varepsilon>0\\) with \\(0\\lt|x-a|\\lt\\delta\\Rightarrow|f(x)-L|\\lt\\varepsilon\\).",
+        "For every \\(\\varepsilon>0\\) there is a \\(\\delta>0\\) with \\(|f(x)-L|\\lt\\varepsilon\\Rightarrow0\\lt|x-a|\\lt\\delta\\).",
+        "There is a \\(\\delta>0\\) that for every \\(\\varepsilon>0\\) has \\(0\\lt|x-a|\\lt\\delta\\Rightarrow|f(x)-L|\\lt\\varepsilon\\)."
+      ]
     },
     {
       "id": "pl-calc-limit",
@@ -101,7 +126,12 @@
       "front": "Why are 0/0 and 0⁰ called indeterminate forms rather than numbers?",
       "back": "Because different ways of approaching them give different limits.",
       "why": "Example: along \\(x^0\\), \\(0^0\\) heads to 1; along \\(0^y\\) it heads to 0.",
-      "from": "Number Lab · Zero"
+      "from": "Number Lab · Zero",
+      "wrong": [
+        "Because every way of approaching them grows without bound.",
+        "Because their limits are irrational and cannot be written exactly.",
+        "Because every way of approaching them gives a limit of zero."
+      ]
     },
     {
       "id": "c4-slope-x2",
@@ -121,41 +151,71 @@
       "front": "Define the derivative of f at a.",
       "back": "\\(f'(a)=\\lim_{h\\to0}\\frac{f(a+h)-f(a)}{h}\\)",
       "why": "The slope of the line that just touches the curve there: the instantaneous rate.",
-      "from": "Math Lab · The derivative: secant to tangent"
+      "from": "Math Lab · The derivative: secant to tangent",
+      "wrong": [
+        "\\(f'(a)=\\lim_{h\\to\\infty}\\frac{f(a+h)-f(a)}{h}\\)",
+        "\\(f'(a)=\\lim_{h\\to0}\\frac{f(a+h)-f(h)}{a}\\)",
+        "\\(f'(a)=\\lim_{h\\to0}\\frac{f(a+h)+f(a)}{h}\\)"
+      ]
     },
     {
       "id": "c4-power-rule",
       "front": "Derivative of \\(x^n\\)?",
       "back": "\\(nx^{n-1}\\)",
       "why": "Bring the exponent down, reduce it by one.",
-      "from": "Math Lab · The derivative: secant to tangent"
+      "from": "Math Lab · The derivative: secant to tangent",
+      "wrong": [
+        "\\(nx^{n+1}\\)",
+        "\\((n-1)x^n\\)",
+        "\\(\\frac{x^{n+1}}{n+1}\\)"
+      ]
     },
     {
       "id": "c4-sin-deriv",
       "front": "Derivative of \\(\\sin x\\)? What condition is needed?",
       "back": "\\(\\cos x\\), with x in radians.",
       "why": "The secant slope sin h / h settles on 1 only when h is measured in radians.",
-      "from": "Math Lab · The derivative: secant to tangent"
+      "from": "Math Lab · The derivative: secant to tangent",
+      "wrong": [
+        "\\(-\\cos x\\), with x in radians.",
+        "\\(\\cos x\\), with x in degrees.",
+        "\\(-\\sin x\\), with x in radians."
+      ]
     },
     {
       "id": "c4-corners",
       "front": "Where does a continuous graph have no derivative?",
       "back": "At a corner.",
-      "from": "Math Lab · The derivative: secant to tangent"
+      "from": "Math Lab · The derivative: secant to tangent",
+      "wrong": [
+        "At a smooth peak.",
+        "At a level spot.",
+        "At a zero."
+      ]
     },
     {
       "id": "m5-max-min",
       "front": "What is the derivative at a smooth maximum or minimum?",
       "back": "Zero.",
       "why": "The tangent there is flat.",
-      "from": "Engineering Lab · Derivatives: rates of change"
+      "from": "Engineering Lab · Derivatives: rates of change",
+      "wrong": [
+        "One.",
+        "Infinite.",
+        "Undefined."
+      ]
     },
     {
       "id": "mm-sine-slope",
       "front": "Between 0 and 2π, where is the slope of sin x zero, and what is it at π?",
       "back": "Zero at π/2 and 3π/2 (peak and trough); about −1 at π.",
       "why": "The slope of sine is cosine: cos π = −1.",
-      "from": "Matter and Motion · The derivative as slope"
+      "from": "Matter and Motion · The derivative as slope",
+      "wrong": [
+        "Zero at 0, π and 2π (the axis crossings); about 1 at π/2.",
+        "Zero at π/2 and 3π/2 (peak and trough); about +1 at π.",
+        "Zero at π/4 and 3π/4 (either side of the peak); about −1 at π."
+      ]
     },
     {
       "id": "c5-area-y-x",
@@ -175,26 +235,46 @@
       "front": "What is an integral, as a definition?",
       "back": "The limit of sums of thin strips (rectangles) under the curve.",
       "why": "\\(\\int_a^bf(x)\\,dx=\\lim_{N\\to\\infty}\\sum f(x_i)\\,\\Delta x\\), with \\(\\Delta x=(b-a)/N\\).",
-      "from": "Math Lab · The integral: adding up strips"
+      "from": "Math Lab · The integral: adding up strips",
+      "wrong": [
+        "The limit of slopes of shorter and shorter chords along the curve.",
+        "The sum of a fixed number of strips (rectangles) under the curve.",
+        "The average height of the curve, sampled at many points."
+      ]
     },
     {
       "id": "c5-x2-area",
       "front": "\\(\\int_0^bx^2\\,dx\\) = ?",
       "back": "\\(\\frac{b^3}{3}\\)",
-      "from": "Math Lab · The integral: adding up strips"
+      "from": "Math Lab · The integral: adding up strips",
+      "wrong": [
+        "\\(\\frac{b^3}{2}\\)",
+        "\\(\\frac{b^2}{2}\\)",
+        "\\(3b^3\\)"
+      ]
     },
     {
       "id": "c5-below-axis",
       "front": "How does area below the x-axis count in an integral?",
       "back": "As negative.",
-      "from": "Math Lab · The integral: adding up strips"
+      "from": "Math Lab · The integral: adding up strips",
+      "wrong": [
+        "As positive.",
+        "As zero.",
+        "As undefined."
+      ]
     },
     {
       "id": "mm-x2-1-to-2",
       "front": "Area under y = x² from x = 1 to x = 2?",
       "back": "7/3 ≈ 2.333",
       "why": "Take \\(x^3/3\\) at each end: \\(\\frac83-\\frac13=\\frac73\\).",
-      "from": "Matter and Motion · The integral and the fundamental theorem"
+      "from": "Matter and Motion · The integral and the fundamental theorem",
+      "wrong": [
+        "8/3 ≈ 2.667",
+        "5/3 ≈ 1.667",
+        "7/6 ≈ 1.167"
+      ]
     },
     {
       "id": "m6-tank-rates",
@@ -213,7 +293,12 @@
       "id": "m6-numerical",
       "front": "No antiderivative formula? How do you estimate an integral, and which rules work best?",
       "back": "Add up strips; the midpoint and trapezoid rules beat the left-edge rule by a wide margin.",
-      "from": "Engineering Lab · Integrals: adding up a rate"
+      "from": "Engineering Lab · Integrals: adding up a rate",
+      "wrong": [
+        "Add up strips; the left-edge rule beats the midpoint and trapezoid rules by a wide margin.",
+        "Add up slopes; the midpoint and trapezoid rules beat the left-edge rule by a wide margin.",
+        "Add up strips; the left-edge and right-edge rules beat the midpoint rule by a wide margin."
+      ]
     },
     {
       "id": "c6-ftc-rate",
@@ -233,14 +318,24 @@
       "front": "State the fundamental theorem of calculus (evaluation form).",
       "back": "\\(\\int_a^bf(x)\\,dx=F(b)-F(a)\\), where \\(F'=f\\).",
       "why": "Integrating and differentiating undo each other.",
-      "from": "Math Lab · The fundamental theorem"
+      "from": "Math Lab · The fundamental theorem",
+      "wrong": [
+        "\\(\\int_a^bf(x)\\,dx=F(a)-F(b)\\), where \\(F'=f\\).",
+        "\\(\\int_a^bf(x)\\,dx=F(b)-F(a)\\), where \\(F=f'\\).",
+        "\\(\\int_a^bf(x)\\,dx=\\frac{F(b)-F(a)}{b-a}\\), where \\(F'=f\\)."
+      ]
     },
     {
       "id": "c-gaussian",
       "front": "\\(\\int_{-\\infty}^{\\infty}e^{-x^2}\\,dx\\) = ?",
       "back": "\\(\\sqrt\\pi\\)",
       "why": "Square it, switch to polar coordinates (rings), and the double integral is π.",
-      "from": "Math Lab · Slopes on a surface"
+      "from": "Math Lab · Slopes on a surface",
+      "wrong": [
+        "\\(\\pi\\)",
+        "\\(\\sqrt{2\\pi}\\)",
+        "\\(\\frac{\\sqrt\\pi}{2}\\)"
+      ]
     },
     {
       "id": "c7-coffee",
@@ -260,19 +355,34 @@
       "front": "Solve \\(\\frac{dy}{dt}=ky\\).",
       "back": "\\(y=y_0e^{kt}\\)",
       "why": "Growth if k is positive, decay if k is negative.",
-      "from": "Math Lab · Rate set by amount: first-order equations"
+      "from": "Math Lab · Rate set by amount: first-order equations",
+      "wrong": [
+        "\\(y=y_0+e^{kt}\\)",
+        "\\(y=y_0e^{t/k}\\)",
+        "\\(y=y_0(1+kt)\\)"
+      ]
     },
     {
       "id": "c7-cooling",
       "front": "Newton's law of cooling: how does an object's temperature approach room temperature?",
       "back": "The gap decays exponentially: \\(T(t)=T_{\\text{room}}+(T_0-T_{\\text{room}})e^{-kt}\\).",
-      "from": "Math Lab · Rate set by amount: first-order equations"
+      "from": "Math Lab · Rate set by amount: first-order equations",
+      "wrong": [
+        "The gap shrinks at a steady rate: \\(T(t)=T_0-(T_0-T_{\\text{room}})kt\\) until it closes.",
+        "The gap decays exponentially: \\(T(t)=T_0+(T_{\\text{room}}-T_0)e^{-kt}\\).",
+        "The gap falls off as one over time: \\(T(t)=T_{\\text{room}}+\\frac{T_0-T_{\\text{room}}}{1+kt}\\)."
+      ]
     },
     {
       "id": "c7-half-life",
       "front": "For exponential decay at rate k, what are the time constant and the half-life?",
       "back": "Time constant \\(\\tau=1/k\\); half-life \\(t_{1/2}=\\ln2/k\\).",
-      "from": "Math Lab · Rate set by amount: first-order equations"
+      "from": "Math Lab · Rate set by amount: first-order equations",
+      "wrong": [
+        "Time constant \\(\\tau=\\ln2/k\\); half-life \\(t_{1/2}=1/k\\).",
+        "Time constant \\(\\tau=k\\); half-life \\(t_{1/2}=k\\ln2\\).",
+        "Time constant \\(\\tau=1/k\\); half-life \\(t_{1/2}=1/(k\\ln2)\\)."
+      ]
     },
     {
       "id": "pl-calc-ode1",
@@ -305,7 +415,12 @@
       "front": "Name the time constant τ for an RC circuit, a stirred tank, a first-order reaction and a cooling body.",
       "back": "RC, V/Q, 1/k and mc/(hA).",
       "why": "The same first-order equation turns up in every field.",
-      "from": "Engineering Lab · First-order differential equations"
+      "from": "Engineering Lab · First-order differential equations",
+      "wrong": [
+        "R/C, V/Q, 1/k and hA/(mc).",
+        "RC, Q/V, k and mc/(hA).",
+        "1/(RC), Q/V, k and hA/(mc)."
+      ]
     },
     {
       "id": "c8-spring",
@@ -325,14 +440,24 @@
       "front": "Solutions of \\(\\ddot x=-\\omega^2x\\) repeat with what period?",
       "back": "\\(2\\pi/\\omega\\)",
       "why": "The solution is \\(x=A\\cos\\omega t+B\\sin\\omega t\\): sine is the function whose second derivative is minus itself.",
-      "from": "Math Lab · Second-order: the wheel returns"
+      "from": "Math Lab · Second-order: the wheel returns",
+      "wrong": [
+        "\\(\\omega/2\\pi\\)",
+        "\\(2\\pi\\omega\\)",
+        "\\(2\\pi/\\omega^2\\)"
+      ]
     },
     {
       "id": "c8-omega",
       "front": "Natural frequency of a mass m on a spring of stiffness k?",
       "back": "\\(\\omega=\\sqrt{k/m}\\)",
       "why": "Stiffer is faster, heavier is slower.",
-      "from": "Math Lab · Second-order: the wheel returns"
+      "from": "Math Lab · Second-order: the wheel returns",
+      "wrong": [
+        "\\(\\omega=\\sqrt{m/k}\\)",
+        "\\(\\omega=k/m\\)",
+        "\\(\\omega=\\sqrt{km}\\)"
+      ]
     },
     {
       "id": "pl-calc-ode2",
@@ -352,7 +477,12 @@
       "front": "What does the damping ratio ζ tell you about an oscillator?",
       "back": "Under 1 it rings, exactly 1 is critical, over 1 it crawls back.",
       "why": "For a mass–spring–damper, \\(\\zeta=c/(2\\sqrt{km})\\).",
-      "from": "Math Lab · Second-order: the wheel returns"
+      "from": "Math Lab · Second-order: the wheel returns",
+      "wrong": [
+        "Under 1 it crawls back, exactly 1 is critical, over 1 it rings.",
+        "Under 1 it dies away, exactly 1 rings steadily, over 1 it grows.",
+        "Under 1 it rings, exactly 1 is resonant, over 1 it rings faster."
+      ]
     },
     {
       "id": "m8-shocks",
@@ -371,7 +501,12 @@
       "id": "m8-rlc",
       "front": "Which electrical circuit obeys the same equation as a mass–spring–damper?",
       "back": "The RLC circuit.",
-      "from": "Engineering Lab · Second-order systems and oscillation"
+      "from": "Engineering Lab · Second-order systems and oscillation",
+      "wrong": [
+        "The RC circuit.",
+        "The RL circuit.",
+        "The LC circuit."
+      ]
     },
     {
       "id": "c9-contours",
@@ -390,14 +525,24 @@
       "id": "c9-partial",
       "front": "What is a partial derivative?",
       "back": "The slope in one direction, with the other variable held still.",
-      "from": "Math Lab · Slopes on a surface"
+      "from": "Math Lab · Slopes on a surface",
+      "wrong": [
+        "The slope in the steepest direction, with both variables changing.",
+        "The slope in one direction, with the function's value held still.",
+        "Half the total slope, shared equally between the two variables."
+      ]
     },
     {
       "id": "c9-gradient",
       "front": "Which way does the gradient point?",
       "back": "Uphill (steepest ascent), at right angles to the contour lines.",
       "why": "\\(\\nabla f=(\\partial f/\\partial x,\\ \\partial f/\\partial y)\\)",
-      "from": "Math Lab · Slopes on a surface"
+      "from": "Math Lab · Slopes on a surface",
+      "wrong": [
+        "Downhill (steepest descent), at right angles to the contour lines.",
+        "Uphill (steepest ascent), at 45° to the contour lines.",
+        "Sideways (constant height), along the contour lines."
+      ]
     },
     {
       "id": "pl-calc-grad",
@@ -417,7 +562,12 @@
       "front": "At a level spot of f(x, y), what does \\(D\\lt0\\) mean, where \\(D=f_{xx}f_{yy}-f_{xy}^2\\)?",
       "back": "A saddle.",
       "why": "Level spots are summits, hollows or saddles.",
-      "from": "Math Lab · Slopes on a surface"
+      "from": "Math Lab · Slopes on a surface",
+      "wrong": [
+        "A summit.",
+        "A hollow.",
+        "A flat plain."
+      ]
     },
     {
       "id": "t7-basel",
@@ -436,93 +586,163 @@
       "id": "t7-evens-odds",
       "front": "Split \\(\\sum1/n^2=\\pi^2/6\\) into even and odd n. What does each part give?",
       "back": "Evens: \\(\\pi^2/24\\). Odds: \\(\\pi^2/8\\).",
-      "from": "Math Lab · Euler's leap: pi squared over six"
+      "from": "Math Lab · Euler's leap: pi squared over six",
+      "wrong": [
+        "Evens: \\(\\pi^2/8\\). Odds: \\(\\pi^2/24\\).",
+        "Evens: \\(\\pi^2/12\\). Odds: \\(\\pi^2/12\\).",
+        "Evens: \\(\\pi^2/18\\). Odds: \\(\\pi^2/9\\)."
+      ]
     },
     {
       "id": "t7-zeta4",
       "front": "What is \\(\\zeta(4)=\\sum1/n^4\\)?",
       "back": "\\(\\pi^4/90\\)",
-      "from": "Math Lab · Euler's leap: pi squared over six"
+      "from": "Math Lab · Euler's leap: pi squared over six",
+      "wrong": [
+        "\\(\\pi^4/96\\)",
+        "\\(\\pi^4/36\\)",
+        "\\(\\pi^4/120\\)"
+      ]
     },
     {
       "id": "gate-geometric",
       "front": "Sum of the geometric series \\(1+x+x^2+\\cdots\\)?",
       "back": "\\(\\frac{1}{1-x}\\), for \\(|x|\\lt1\\).",
       "why": "An infinite sum means the limit of its partial sums, when that exists.",
-      "from": "Number Lab · Glossary: series"
+      "from": "Number Lab · Glossary: series",
+      "wrong": [
+        "\\(\\frac{1}{1+x}\\), for \\(|x|\\lt1\\).",
+        "\\(\\frac{x}{1-x}\\), for \\(|x|\\lt1\\).",
+        "\\(\\frac{1}{1-x}\\), for \\(|x|\\gt1\\)."
+      ]
     },
     {
       "id": "gate-harmonic",
       "front": "Does the harmonic series \\(1+\\frac12+\\frac13+\\cdots\\) converge?",
       "back": "No: it diverges, but only as slowly as ln n.",
       "why": "Group the terms in blocks of 1, 2, 4, 8, …; each block is worth at least ½.",
-      "from": "Number Lab · Glossary: harmonic series"
+      "from": "Number Lab · Glossary: harmonic series",
+      "wrong": [
+        "No: it diverges, growing in step with n itself.",
+        "Yes: its terms shrink to 0, so the sum settles.",
+        "Yes: it converges to 2, but only very slowly."
+      ]
     },
     {
       "id": "c-exp-series",
       "front": "Write eˣ as a power series.",
       "back": "\\(e^x=1+x+\\frac{x^2}{2!}+\\frac{x^3}{3!}+\\cdots\\)",
-      "from": "Math Lab · Crossings and the sine series"
+      "from": "Math Lab · Crossings and the sine series",
+      "wrong": [
+        "\\(e^x=1+x+\\frac{x^2}{2}+\\frac{x^3}{3}+\\frac{x^4}{4}+\\cdots\\)",
+        "\\(e^x=x+\\frac{x^2}{2!}+\\frac{x^3}{3!}+\\frac{x^4}{4!}+\\cdots\\)",
+        "\\(e^x=1-x+\\frac{x^2}{2!}-\\frac{x^3}{3!}+\\cdots\\)"
+      ]
     },
     {
       "id": "mm-taylor-idea",
       "front": "What does a Taylor polynomial match at its centre point?",
       "back": "The height, slope, bend and higher rates of change of the curve.",
       "why": "Each term you add matches one more rate of change, so the copy holds good further out.",
-      "from": "Matter and Motion · Taylor series"
+      "from": "Matter and Motion · Taylor series",
+      "wrong": [
+        "The heights of the curve at several evenly spaced points nearby.",
+        "The height, area and arc length of the curve up to that point.",
+        "The average height, slope and bend of the curve over its whole domain."
+      ]
     },
     {
       "id": "mm-taylor-error",
       "front": "Using two terms of the sine series, sin 0.5 ≈ 0.47917 (true 0.4794). How big is the error, roughly?",
       "back": "About 0.00026: the size of the next term, 0.5⁵/120.",
-      "from": "Matter and Motion · Taylor series"
+      "from": "Matter and Motion · Taylor series",
+      "wrong": [
+        "About 0.0026: the size of the skipped power, 0.5⁴/24.",
+        "About 0.021: the size of the last term kept, 0.5³/6.",
+        "About 0.00052: twice the size of the next term, 0.5⁵/60."
+      ]
     },
     {
       "id": "mm-fourier-idea",
       "front": "What can any repeating shape be built from?",
       "back": "Sine waves of whole-number frequencies, each with the right size.",
       "why": "That is a Fourier series.",
-      "from": "Matter and Motion · Fourier series and transform"
+      "from": "Matter and Motion · Fourier series and transform",
+      "wrong": [
+        "Sine waves of whole-number frequencies, all of equal size.",
+        "Sine waves of odd-number frequencies only, each with the right size.",
+        "Sine waves of one shared frequency, each with the right size."
+      ]
     },
     {
       "id": "mm-fourier-square",
       "front": "Write a square wave of height 1 as a Fourier series.",
       "back": "\\(\\frac4\\pi\\left(\\sin x+\\frac{\\sin3x}{3}+\\frac{\\sin5x}{5}+\\cdots\\right)\\)",
       "why": "Odd sine waves only, each sized one over its frequency.",
-      "from": "Matter and Motion · Fourier series and transform"
+      "from": "Matter and Motion · Fourier series and transform",
+      "wrong": [
+        "\\(\\frac4\\pi\\left(\\sin x+\\frac{\\sin2x}{2}+\\frac{\\sin3x}{3}+\\cdots\\right)\\)",
+        "\\(\\frac4\\pi\\left(\\sin x+\\frac{\\sin3x}{9}+\\frac{\\sin5x}{25}+\\cdots\\right)\\)",
+        "\\(\\frac4\\pi\\left(\\sin x-\\frac{\\sin3x}{3}+\\frac{\\sin5x}{5}-\\cdots\\right)\\)"
+      ]
     },
     {
       "id": "mm-fourier-overshoot",
       "front": "As you add more waves to a Fourier sum for a square wave, what never goes away?",
       "back": "A small overshoot beside each jump.",
-      "from": "Matter and Motion · Fourier series and transform"
+      "from": "Matter and Motion · Fourier series and transform",
+      "wrong": [
+        "A small ripple in mid-plateau.",
+        "A small error in the average height.",
+        "A small shift in where each jump falls."
+      ]
     },
     {
       "id": "mm-fourier-coeff",
       "front": "How do you find the size of one sine wave inside a repeating shape?",
       "back": "Multiply the shape by that wave and average over one period.",
       "why": "Every other wave averages out to zero, so only its own size survives.",
-      "from": "Matter and Motion · Fourier series and transform"
+      "from": "Matter and Motion · Fourier series and transform",
+      "wrong": [
+        "Divide the shape by that wave and average over one period.",
+        "Subtract that wave from the shape and average over one period.",
+        "Multiply the shape by that wave and take the peak over one period."
+      ]
     },
     {
       "id": "mm-variations-idea",
       "front": "What does the calculus of variations find, compared with ordinary calculus?",
       "back": "The whole curve that makes a total (a length, a travel time) smallest, not just a point.",
-      "from": "Matter and Motion · Calculus of variations"
+      "from": "Matter and Motion · Calculus of variations",
+      "wrong": [
+        "The single point where a total (a length, a travel time) is smallest, not a whole curve.",
+        "The slope at every point of a given curve (its rate of change), not just at one point.",
+        "The area under a whole family of curves (their combined total), not just under one."
+      ]
     },
     {
       "id": "mm-euler-lagrange",
       "front": "What equation must the best curve satisfy at every point?",
       "back": "The Euler–Lagrange equation: \\(\\frac{\\partial F}{\\partial y}-\\frac{d}{dx}\\frac{\\partial F}{\\partial y'}=0\\).",
       "why": "F is the piece added up along the curve.",
-      "from": "Matter and Motion · Calculus of variations"
+      "from": "Matter and Motion · Calculus of variations",
+      "wrong": [
+        "The Euler–Lagrange equation: \\(\\frac{\\partial F}{\\partial y}+\\frac{d}{dx}\\frac{\\partial F}{\\partial y'}=0\\).",
+        "The Euler–Lagrange equation: \\(\\frac{\\partial F}{\\partial y'}-\\frac{d}{dx}\\frac{\\partial F}{\\partial y}=0\\).",
+        "The Euler–Lagrange equation: \\(\\frac{\\partial F}{\\partial x}-\\frac{d}{dy}\\frac{\\partial F}{\\partial y'}=0\\)."
+      ]
     },
     {
       "id": "mm-mirror",
       "front": "Light bounces off a flat mirror from a lamp to your eye. What is made smallest, and what follows?",
       "back": "Travel time (here also path length); so the angle in equals the angle out.",
       "why": "Reflect your eye in the mirror: the shortest route is a straight line to that image.",
-      "from": "Matter and Motion · Calculus of variations"
+      "from": "Matter and Motion · Calculus of variations",
+      "wrong": [
+        "Travel time (here also path length); so the light strikes midway between lamp and eye.",
+        "The angle at the mirror (here also travel time); so the light strikes as near head-on as it can.",
+        "Distance from lamp to mirror; so the light strikes directly below the lamp."
+      ]
     }
   ]
 }

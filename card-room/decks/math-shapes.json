@@ -25,20 +25,35 @@
       "id": "g1-regular-symmetry",
       "front": "How many mirror lines and how many symmetric turns does a regular n-sided shape have?",
       "back": "n mirror lines and n turns.",
-      "from": "Math Lab · Shapes and symmetry"
+      "from": "Math Lab · Shapes and symmetry",
+      "wrong": [
+        "n mirror lines and 2n turns.",
+        "2n mirror lines and n turns.",
+        "n/2 mirror lines and n turns."
+      ]
     },
     {
       "id": "g1-smallest-turn",
       "front": "What is the smallest turn that leaves a regular n-sided shape looking the same?",
       "back": "\\(360^\\circ/n\\)",
-      "from": "Math Lab · Shapes and symmetry"
+      "from": "Math Lab · Shapes and symmetry",
+      "wrong": [
+        "\\(180^\\circ/n\\)",
+        "\\(360^\\circ/(n-1)\\)",
+        "\\(180^\\circ-360^\\circ/n\\)"
+      ]
     },
     {
       "id": "g1-inside-angle",
       "front": "What is each inside angle of a regular n-sided shape?",
       "back": "\\(180^\\circ-\\frac{360^\\circ}{n}\\)",
       "why": "The turn at each corner is 360°/n, and the inside angle and the turn make a straight line.",
-      "from": "Math Lab · Shapes and symmetry"
+      "from": "Math Lab · Shapes and symmetry",
+      "wrong": [
+        "\\(180^\\circ-\\frac{180^\\circ}{n}\\)",
+        "\\(360^\\circ-\\frac{360^\\circ}{n}\\)",
+        "\\(90^\\circ+\\frac{360^\\circ}{n}\\)"
+      ]
     },
     {
       "id": "g2-fence",
@@ -57,20 +72,35 @@
       "id": "g2-rect-formulas",
       "front": "Perimeter and area of a rectangle of width w and length l?",
       "back": "\\(P=2w+2l\\), \\(A=w\\times l\\)",
-      "from": "Math Lab · Perimeter and area: fence and field"
+      "from": "Math Lab · Perimeter and area: fence and field",
+      "wrong": [
+        "\\(P=w+l\\), \\(A=w\\times l\\)",
+        "\\(P=2w+2l\\), \\(A=2w\\times2l\\)",
+        "\\(P=w\\times l\\), \\(A=2w+2l\\)"
+      ]
     },
     {
       "id": "g2-max-area",
       "front": "For a fixed perimeter P, which rectangle encloses the most area, and how much?",
       "back": "The square, with side P/4 and area \\((P/4)^2\\).",
-      "from": "Math Lab · Perimeter and area: fence and field"
+      "from": "Math Lab · Perimeter and area: fence and field",
+      "wrong": [
+        "The square, with side P/2 and area \\((P/2)^2\\).",
+        "The 2 : 1 rectangle, with short side P/6 and area \\(P^2/18\\).",
+        "The square, with side P/4 and area \\(P^2/4\\)."
+      ]
     },
     {
       "id": "g2-cost-d",
       "front": "A rectangle with the same perimeter as a square has sides d longer and d shorter than the square. How much area does it lose?",
       "back": "\\(d^2\\)",
       "why": "With a 6 m square: \\((6+d)(6-d)=36-d^2\\).",
-      "from": "Math Lab · Perimeter and area: fence and field"
+      "from": "Math Lab · Perimeter and area: fence and field",
+      "wrong": [
+        "\\(2d\\)",
+        "\\(2d^2\\)",
+        "\\(4d\\)"
+      ]
     },
     {
       "id": "g3-third-angle",
@@ -90,14 +120,24 @@
       "front": "What do the inside angles of an n-sided shape add up to?",
       "back": "\\((n-2)\\times180^\\circ\\)",
       "why": "It splits into n − 2 triangles. A pentagon: 3 × 180° = 540°.",
-      "from": "Math Lab · Angles: why a triangle makes 180"
+      "from": "Math Lab · Angles: why a triangle makes 180",
+      "wrong": [
+        "\\((n-1)\\times180^\\circ\\)",
+        "\\((n-2)\\times360^\\circ\\)",
+        "\\(n\\times180^\\circ\\)"
+      ]
     },
     {
       "id": "g3-parallel",
       "front": "The proof that a triangle's angles add to 180° rests on which assumption of Euclid?",
       "back": "The parallel postulate.",
       "why": "Draw the line through the top corner parallel to the base; alternate angles do the rest. On a sphere, with no parallels, the sum is bigger.",
-      "from": "Math Lab · Angles: why a triangle makes 180"
+      "from": "Math Lab · Angles: why a triangle makes 180",
+      "wrong": [
+        "The right-angle postulate.",
+        "The circle postulate.",
+        "The line-segment postulate."
+      ]
     },
     {
       "id": "g4-photo",
@@ -116,26 +156,46 @@
       "id": "g4-scale-rule",
       "front": "Scale a shape by k in every direction. What happens to lengths, areas and volumes?",
       "back": "Lengths × k, areas × \\(k^2\\), volumes × \\(k^3\\).",
-      "from": "Math Lab · Scaling: why area grows faster than length"
+      "from": "Math Lab · Scaling: why area grows faster than length",
+      "wrong": [
+        "Lengths × k, areas × \\(2k\\), volumes × \\(3k\\).",
+        "Lengths × k, areas × \\(k^3\\), volumes × \\(k^2\\).",
+        "Lengths × k, areas × \\(k\\), volumes × \\(k^2\\)."
+      ]
     },
     {
       "id": "g4-animal",
       "front": "Double an animal's size in every direction. How do its weight and the strength of its bones change?",
       "back": "Weight grows 8 times; bone strength (cross-section area) only 4 times.",
       "why": "Weight goes with volume (k³), strength with cross-section area (k²).",
-      "from": "Math Lab · Scaling: why area grows faster than length"
+      "from": "Math Lab · Scaling: why area grows faster than length",
+      "wrong": [
+        "Weight grows 4 times; bone strength (cross-section area) grows 8 times.",
+        "Weight grows 8 times; bone strength (bone volume) also grows 8 times.",
+        "Weight grows 4 times; bone strength (bone width) only 2 times."
+      ]
     },
     {
       "id": "g4-similar",
       "front": "What makes two shapes similar?",
       "back": "The same angles, with sides in one fixed ratio.",
-      "from": "Math Lab · Scaling: why area grows faster than length"
+      "from": "Math Lab · Scaling: why area grows faster than length",
+      "wrong": [
+        "The same angles, with sides in any ratio.",
+        "The same area, with sides of any length.",
+        "Equal sides, with angles in one fixed ratio."
+      ]
     },
     {
       "id": "g4-area-to-length",
       "front": "A similar shape has m times the area. By what factor did its lengths grow?",
       "back": "\\(\\sqrt m\\)",
-      "from": "Math Lab · Scaling: why area grows faster than length"
+      "from": "Math Lab · Scaling: why area grows faster than length",
+      "wrong": [
+        "\\(m\\)",
+        "\\(m^2\\)",
+        "\\(\\sqrt[3]m\\)"
+      ]
     },
     {
       "id": "g5-3-4-5",
@@ -155,27 +215,47 @@
       "front": "State Pythagoras' theorem.",
       "back": "In a right triangle with legs a, b and hypotenuse c: \\(a^2+b^2=c^2\\).",
       "why": "One proof: the altitude splits the triangle into two similar copies of itself.",
-      "from": "Math Lab · Pythagoras and distance"
+      "from": "Math Lab · Pythagoras and distance",
+      "wrong": [
+        "In a right triangle with legs a, b and hypotenuse c: \\((a+b)^2=c^2\\).",
+        "In a right triangle with legs a, b and hypotenuse c: \\(a^2-b^2=c^2\\).",
+        "In any triangle with sides a, b and longest side c: \\(a^2+b^2=c^2\\)."
+      ]
     },
     {
       "id": "g5-distance",
       "front": "Distance between \\((x_1,y_1)\\) and \\((x_2,y_2)\\)?",
       "back": "\\(d=\\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}\\)",
       "why": "Pythagoras on the across and up differences.",
-      "from": "Math Lab · Pythagoras and distance"
+      "from": "Math Lab · Pythagoras and distance",
+      "wrong": [
+        "\\(d=\\sqrt{(x_2+x_1)^2+(y_2+y_1)^2}\\)",
+        "\\(d=\\sqrt{(x_2-x_1)^2-(y_2-y_1)^2}\\)",
+        "\\(d=\\sqrt{(x_2-x_1)+(y_2-y_1)}\\)"
+      ]
     },
     {
       "id": "g5-law-cosines",
       "front": "What replaces Pythagoras when the angle C is not a right angle?",
       "back": "The law of cosines: \\(c^2=a^2+b^2-2ab\\cos C\\).",
-      "from": "Math Lab · Pythagoras and distance"
+      "from": "Math Lab · Pythagoras and distance",
+      "wrong": [
+        "The law of cosines: \\(c^2=a^2+b^2+2ab\\cos C\\).",
+        "The law of cosines: \\(c^2=a^2+b^2-ab\\cos C\\).",
+        "The law of cosines: \\(c^2=a^2+b^2-2ab\\sin C\\)."
+      ]
     },
     {
       "id": "gate-unit-diagonal",
       "front": "How long is the diagonal of a square of side 1?",
       "back": "√2.",
       "why": "Pythagoras: \\(1^2+1^2=2\\).",
-      "from": "Number Lab · Glossary: Pythagorean theorem"
+      "from": "Number Lab · Glossary: Pythagorean theorem",
+      "wrong": [
+        "√3.",
+        "2.",
+        "1.5."
+      ]
     },
     {
       "id": "g6-reflect-x",
@@ -194,7 +274,12 @@
       "id": "g6-reflections",
       "front": "Reflect (x, y) in the y-axis, and in the line y = x.",
       "back": "y-axis: (−x, y). Line y = x: (y, x).",
-      "from": "Math Lab · Moves as rules on coordinates"
+      "from": "Math Lab · Moves as rules on coordinates",
+      "wrong": [
+        "y-axis: (x, −y). Line y = x: (y, x).",
+        "y-axis: (−x, y). Line y = x: (−y, −x).",
+        "y-axis: (−x, −y). Line y = x: (y, x)."
+      ]
     },
     {
       "id": "pl-geo-turn90",
@@ -213,19 +298,34 @@
       "id": "g6-turn180",
       "front": "Turn (x, y) by 180° about the origin.",
       "back": "(−x, −y)",
-      "from": "Math Lab · Moves as rules on coordinates"
+      "from": "Math Lab · Moves as rules on coordinates",
+      "wrong": [
+        "(−y, x)",
+        "(−y, −x)",
+        "(x, −y)"
+      ]
     },
     {
       "id": "g6-translate",
       "front": "Slide (translate) the point (x, y) by (a, b).",
       "back": "(x + a, y + b)",
-      "from": "Math Lab · Moves as rules on coordinates"
+      "from": "Math Lab · Moves as rules on coordinates",
+      "wrong": [
+        "(x − a, y − b)",
+        "(x + b, y + a)",
+        "(ax, by)"
+      ]
     },
     {
       "id": "g6-two-reflections",
       "front": "Two reflections, one after the other, in lines that cross at an angle θ. What single move is that?",
       "back": "A turn by 2θ (twice the angle between the lines).",
-      "from": "Math Lab · Moves as rules on coordinates"
+      "from": "Math Lab · Moves as rules on coordinates",
+      "wrong": [
+        "A turn by θ (the same as the angle between the lines).",
+        "A turn by θ/2 (half the angle between the lines).",
+        "A reflection in the line midway between the two lines."
+      ]
     },
     {
       "id": "g7-thales",
@@ -245,19 +345,34 @@
       "front": "What is special about the base angles of an isosceles triangle?",
       "back": "They are equal.",
       "why": "The two equal sides meet at the top; the angles opposite them match. Thales' proof uses two such triangles.",
-      "from": "Math Lab · Proof: the angle in a semicircle"
+      "from": "Math Lab · Proof: the angle in a semicircle",
+      "wrong": [
+        "They add to 90°.",
+        "They are both 60°.",
+        "They add to 180°."
+      ]
     },
     {
       "id": "g7-inscribed",
       "front": "How does an angle at the circle compare with the angle at the centre on the same arc?",
       "back": "It is half the angle at the centre.",
-      "from": "Math Lab · Proof: the angle in a semicircle"
+      "from": "Math Lab · Proof: the angle in a semicircle",
+      "wrong": [
+        "It is twice the angle at the centre.",
+        "It is equal to the angle at the centre.",
+        "It is a third of the angle at the centre."
+      ]
     },
     {
       "id": "gate-circle",
       "front": "Circumference and area of a circle of radius r?",
       "back": "\\(C=2\\pi r\\), \\(A=\\pi r^2\\)",
-      "from": "Number Lab · Glossary: circles and radians"
+      "from": "Number Lab · Glossary: circles and radians",
+      "wrong": [
+        "\\(C=\\pi r\\), \\(A=2\\pi r^2\\)",
+        "\\(C=\\pi r^2\\), \\(A=2\\pi r\\)",
+        "\\(C=2\\pi r\\), \\(A=2\\pi r^2\\)"
+      ]
     },
     {
       "id": "g8-cube-edges",
@@ -276,21 +391,36 @@
       "id": "g8-euler",
       "front": "State Euler's formula for a solid without holes (V corners, E edges, F faces).",
       "back": "\\(V-E+F=2\\)",
-      "from": "Math Lab · Solids: corners, edges and faces"
+      "from": "Math Lab · Solids: corners, edges and faces",
+      "wrong": [
+        "\\(V+E-F=2\\)",
+        "\\(E-V+F=2\\)",
+        "\\(V-E+F=0\\)"
+      ]
     },
     {
       "id": "g8-prism",
       "front": "A prism has an n-sided base. How many corners, edges and faces?",
       "back": "\\(V=2n\\), \\(E=3n\\), \\(F=n+2\\).",
       "why": "Check with Euler: 2n − 3n + (n + 2) = 2.",
-      "from": "Math Lab · Solids: corners, edges and faces"
+      "from": "Math Lab · Solids: corners, edges and faces",
+      "wrong": [
+        "\\(V=n+2\\), \\(E=3n\\), \\(F=2n\\).",
+        "\\(V=2n\\), \\(E=2n\\), \\(F=n+2\\).",
+        "\\(V=n+1\\), \\(E=2n\\), \\(F=n+1\\)."
+      ]
     },
     {
       "id": "g8-holes",
       "front": "How does Euler's count V − E + F change for a solid with g holes?",
       "back": "It becomes \\(2-2g\\).",
       "why": "A doughnut-shaped solid (one hole) gives 0.",
-      "from": "Math Lab · Solids: corners, edges and faces"
+      "from": "Math Lab · Solids: corners, edges and faces",
+      "wrong": [
+        "It becomes \\(2-g\\).",
+        "It becomes \\(2+2g\\).",
+        "It becomes \\(2g-2\\)."
+      ]
     },
     {
       "id": "g9-sphere-path",
@@ -309,27 +439,47 @@
       "id": "g9-great-circles",
       "front": "On a sphere, what plays the part of straight lines, and are there parallels?",
       "back": "Great circles; there are no parallels.",
-      "from": "Math Lab · Curved space: triangles on a sphere"
+      "from": "Math Lab · Curved space: triangles on a sphere",
+      "wrong": [
+        "Great circles; some pairs are parallel.",
+        "Circles of latitude; all of them are parallel.",
+        "Small circles; there are no parallels."
+      ]
     },
     {
       "id": "g9-girard",
       "front": "Girard's theorem: what is the angle excess of a triangle on a sphere of radius R?",
       "back": "\\(A+B+C-\\pi=\\frac{\\text{area}}{R^2}\\), angles in radians.",
       "why": "Example: a triangle with three right angles has excess π/2.",
-      "from": "Math Lab · Curved space: triangles on a sphere"
+      "from": "Math Lab · Curved space: triangles on a sphere",
+      "wrong": [
+        "\\(A+B+C-\\pi=\\frac{\\text{area}}{R}\\), angles in radians.",
+        "\\(A+B+C-\\pi=\\frac{\\text{area}}{4\\pi R^2}\\), angles in radians.",
+        "\\(A+B+C-2\\pi=\\frac{\\text{area}}{R^2}\\), angles in radians."
+      ]
     },
     {
       "id": "g9-sphere-area",
       "front": "Surface area of a sphere of radius R?",
       "back": "\\(4\\pi R^2\\)",
-      "from": "Math Lab · Curved space: triangles on a sphere"
+      "from": "Math Lab · Curved space: triangles on a sphere",
+      "wrong": [
+        "\\(2\\pi R^2\\)",
+        "\\(\\pi R^2\\)",
+        "\\(\\frac43\\pi R^3\\)"
+      ]
     },
     {
       "id": "g9-lune",
       "front": "Area of a lune (orange-segment slice) of angle θ on a sphere of radius R?",
       "back": "\\(2\\theta R^2\\)",
       "why": "It is \\(\\frac{\\theta}{2\\pi}\\) of the whole surface \\(4\\pi R^2\\).",
-      "from": "Math Lab · Curved space: triangles on a sphere"
+      "from": "Math Lab · Curved space: triangles on a sphere",
+      "wrong": [
+        "\\(\\theta R^2\\)",
+        "\\(4\\theta R^2\\)",
+        "\\(\\frac12\\theta R^2\\)"
+      ]
     }
   ]
 }

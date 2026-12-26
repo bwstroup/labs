@@ -19,6 +19,18 @@
   const STORE = 'labs:card-room:v1';
   const SIZES = [10, 15, 25];
 
+  /* ---------- how each bucket asks and moves on ----------
+     The app checks every answer itself, so nobody is asked "did you have it?".
+     Fast buckets: a right answer shows for half a second, then the next card comes. A miss waits for a tap.
+     All other buckets wait for a tap either way, because there is something to read.
+     Typed buckets: 'only' is always typed, 'type' starts typed, 'choose' starts as four choices. The rest are choices. */
+  const FAST = new Set(['math-add', 'math-sub', 'math-mul', 'math-div', 'lang-hiragana', 'lang-katakana', 'lang-kanji-n5', 'lang-kanji-n4', 'lang-kanji-n3',
+    'lang-jp-words', 'arts-paintings', 'sci-plants', 'arts-chords', 'arts-staff']);
+  const FAST_PAUSE = 500; // ms
+  const TYPED = { 'lang-hiragana': 'type', 'lang-katakana': 'type', 'lang-kanji-n5': 'choose', 'lang-kanji-n4': 'choose', 'lang-kanji-n3': 'choose', 'sci-plants': 'choose',
+    'lang-phrases-1': 'only', 'lang-phrases-2': 'only', 'lang-phrases-3': 'only' };
+  const answerBy = id => TYPED[id] === 'only' ? 'type' : (store.settings.by || {})[id] || TYPED[id] || 'choose';
+
   const $paper = document.getElementById('paper');
   const $plate = document.getElementById('plate');
   const DECKS = {};       // id -> deck
@@ -31,8 +43,8 @@
   function load() {
     try {
       const s = JSON.parse(localStorage.getItem(STORE) || '{}');
-      return { v: 1, cards: s.cards || {}, settings: Object.assign({ size: 15, mode: 'recall', theme: 'auto' }, s.settings || {}), days: s.days || {}, times: s.times || {} };
-    } catch (e) { return { v: 1, cards: {}, settings: { size: 15, mode: 'recall', theme: 'auto' }, days: {}, times: {} }; }
+      return { v: 1, cards: s.cards || {}, settings: Object.assign({ size: 15, theme: 'auto' }, s.settings || {}), days: s.days || {}, times: s.times || {} };
+    } catch (e) { return { v: 1, cards: {}, settings: { size: 15, theme: 'auto' }, days: {}, times: {} }; }
   }
   function save() { try { localStorage.setItem(STORE, JSON.stringify(store)); } catch (e) { /* private mode: progress lasts this visit */ } }
   const today = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
@@ -189,15 +201,16 @@
     const d = DECKS[id], s = stats([id]);
     const t = TILES.find(x => x.decks.includes(id));
     const five = !!d.five;
-    const initials = /^lang-(acronyms|phrases)/.test(id);
-    const canChoose = d.cards.some(c => c.pool || c.choices);
     const typed = isTyped(id);
     const sizeBtns = SIZES.map(n => `<button class="seg ${store.settings.size === n ? 'on' : ''}" data-act="size" data-n="${n}" aria-pressed="${store.settings.size === n}">${n}</button>`).join('');
-    const modeBtns = typed ? '<p class="small muted">The clock starts when you tap Start. Type each answer on the keypad, or on a keyboard.</p>' : five ? '<p class="small muted">Every card has five choices. The "?" in the picture is what you are asked for.</p>' : initials ? `<p class="small muted">${id === 'lang-acronyms' ? 'Say what the letters stand for, then check.' : 'Each letter starts one word. Say the whole phrase, then check.'}</p>` : canChoose ? `
-      <div class="set"><span class="set-label">Answer by</span>
-        <button class="seg ${store.settings.mode === 'recall' ? 'on' : ''}" data-act="mode" data-m="recall" aria-pressed="${store.settings.mode === 'recall'}">Recall</button>
-        <button class="seg ${store.settings.mode === 'choose' ? 'on' : ''}" data-act="mode" data-m="choose" aria-pressed="${store.settings.mode === 'choose'}">Choose from 4</button>
-      </div><p class="small muted">Recall makes it stick better: say the answer to yourself, then check. Choose is quicker for a first pass.</p>` : '';
+    const by = answerBy(id);
+    const how = typed ? 'The clock starts when you tap Start. Type each answer on the keypad, or on a keyboard.'
+      : five ? 'Every card has five choices. The "?" in the picture is what you are asked for.'
+      : TYPED[id] === 'only' ? 'Type the phrase. The first four words are enough, and small slips in spelling are fine.'
+      : by === 'type' ? 'Type the answer.' : 'Pick from four.';
+    const pace = typed ? '' : FAST.has(id) ? ' A right answer goes straight to the next card; a miss waits for you.' : ' Each card waits for your tap, so you can read it.';
+    const byBtn = (v, label) => `<button class="seg ${by === v ? 'on' : ''}" data-act="by" data-id="${id}" data-v="${v}" aria-pressed="${by === v}">${label}</button>`;
+    const modeBtns = `${TYPED[id] && TYPED[id] !== 'only' ? `<div class="set"><span class="set-label">Answer by</span>${byBtn('type', 'Typing')}${byBtn('choose', 'Choosing from 4')}</div>` : ''}<p class="small muted">${how}${pace}</p>`;
     screen(`
       <header class="top">${btn('← ' + esc(t.name), 'tile', 'quiet', `data-id="${t.id}"`)}<h1>${esc(d.name)}</h1></header>
       <p>${esc(d.blurb || '')}</p>
@@ -282,15 +295,15 @@
     screen(`<header class="top">${btn('← Home', 'home', 'quiet')}<h1>${esc(title)}</h1></header><p>${esc(text)}</p>`, title, '');
   }
 
+  const mixUp = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  // Some answers carry an explanation; "right" is the short form used as a choice, and the full answer follows.
+  const shortAnswer = c => c.right || c.back;
   function choicesFor(item) {
-    const c = item.c;
-    if (c.wrong) { const opts = [c.back, ...c.wrong]; for (let i = 4; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [opts[i], opts[j]] = [opts[j], opts[i]]; } return { opts, answer: opts.indexOf(c.back) }; }
+    const c = item.c, right = shortAnswer(c);
     if (c.choices) return { opts: c.choices, answer: c.answer };
-    if (store.settings.mode !== 'choose' || !c._pool || c._pool.length < 4) return null;
-    const others = c._pool.filter(b => b !== c.back);
-    const wrong = shuffle(others.slice(), hash(c.id + today())).slice(0, 3);
-    const opts = shuffle([c.back, ...wrong], hash(c.id));
-    return { opts, answer: opts.indexOf(c.back) };
+    const wrong = c.wrong || mixUp((c._pool || []).filter(b => b !== c.back)).slice(0, 3);
+    const opts = mixUp([right, ...wrong]);
+    return { opts, answer: opts.indexOf(right) };
   }
 
   const letter = (c, k) => c.ask ? `<b class="letter">${'ABCDE'[k]}</b>` : '';
@@ -298,16 +311,15 @@
     const s = session, item = s.queue[s.i];
     if (!item) return finish();
     const c = item.c, d = DECKS[item.id];
+    clearTimeout(s.timer);
     if (c.input) return padCard(item);
+    if (asksTyping(item)) return typeCard(item);
     const ch = choicesFor(item);
     const big = /^lang-(hiragana|katakana|kanji|jp-words)/.test(item.id) && String(c.front).length <= 4;
     const initials = /^lang-(acronyms|phrases)/.test(item.id);
     const pic = c.img ? `<figure class="pic"><img src="${esc(c.img)}" alt="${esc(c.imgAlt || '')}"></figure>` : c.svg ? `<div class="pic">${c.svg}</div>` : c.ask ? `<div id="scheme">${scheme(item.id, c, false)}</div>` : '';
     const progress = `<div class="progress" aria-label="Card ${s.i + 1} of ${s.queue.length}">${s.queue.map((_, k) => `<i class="${k < s.i ? 'done' : k === s.i ? 'now' : ''}"></i>`).join('')}</div>`;
-    const answerArea = () => {
-      if (ch) return `<div class="opts ${c.ask === 'prod' ? 'drawn' : ''}">${ch.opts.map((o, k) => `<button class="opt" data-act="pick" data-k="${k}">${letter(c, k)}${answerHtml(c, o)}</button>`).join('')}</div>`;
-      return `<div class="row">${btn('Show answer', 'reveal', 'primary')}</div><p class="small muted">Say or picture the answer first.</p>`;
-    };
+    const answerArea = () => `<div class="opts ${c.ask === 'prod' ? 'drawn' : ''}">${ch.opts.map((o, k) => `<button class="opt" data-act="pick" data-k="${k}">${letter(c, k)}${answerHtml(c, o)}</button>`).join('')}</div>`;
     const render = () => {
       screen(`
         <header class="top">${btn('End round', 'end', 'quiet')}<span class="count">${s.i + 1} of ${s.queue.length}</span></header>
@@ -325,37 +337,100 @@
   }
 
   function reveal(pick) {
-    const s = session, item = s.queue[s.i], c = item.c;
+    const s = session, item = s.queue[s.i], c = item.c, ch = item.ch;
     item.revealed = true; item.lastPick = pick;
-    const ch = item.ch;
-    let html = '', auto = null;
-    if (ch) {
-      const ok = pick === ch.answer;
-      auto = ok;
-      if (c.ask) document.getElementById('scheme').innerHTML = scheme(item.id, c, true); // fill in the blank
-      html = `<div class="opts ${c.ask === 'prod' ? 'drawn' : ''}">${ch.opts.map((o, k) => {
+    const ok = pick === ch.answer, moveOn = ok && FAST.has(item.id);
+    if (c.ask) document.getElementById('scheme').innerHTML = scheme(item.id, c, true); // fill in the blank
+    document.getElementById('answer').innerHTML = `<div class="opts ${c.ask === 'prod' ? 'drawn' : ''}">${ch.opts.map((o, k) => {
         const cls = k === ch.answer ? 'opt right' : k === pick ? 'opt wrong' : 'opt dim';
         const mark = k === ch.answer ? '<span class="mark" aria-hidden="true">✓</span>' : k === pick ? '<span class="mark" aria-hidden="true">○</span>' : '';
         return `<div class="${cls}">${mark}${letter(c, k)}${answerHtml(c, o)}</div>`;
       }).join('')}</div>
-      <p class="verdict ${ok ? 'good' : 'not-yet'}">${ok ? 'Right.' : 'Not yet. The answer is marked with a check.'}</p>`;
-    } else {
-      html = `<div class="back">${c.backSvg ? `<div class="pic">${c.backSvg}</div>` : ''}${rich(c.back)}</div>`;
-    }
-    if (c.why) html += `<p class="why">${rich(c.why)}</p>`;
-    if (c.credit) html += `<p class="credit">${esc(c.credit)}</p>`;
-    if (auto === null) {
-      html += `<p class="small muted">Did you have it?</p><div class="row grade">${btn('Not yet', 'grade', 'notyet', 'data-ok="0"')}${btn('Got it', 'grade', 'primary', 'data-ok="1"')}</div>`;
-    } else {
-      html += `<div class="row">${btn('Next', 'next', 'primary', `data-ok="${auto ? 1 : 0}"`)}</div>`;
-    }
-    document.getElementById('answer').innerHTML = html;
-    const first = document.querySelector('#answer button.primary'); if (first) first.focus({ preventScroll: true });
+      <p class="verdict ${ok ? 'good' : 'not-yet'}" role="status">${ok ? 'Right.' : 'Not yet. The answer is marked with a check.'}</p>
+      ${moveOn ? '' : more(c, c.right) + `<div class="row">${btn('Next', 'next', 'primary', `data-ok="${ok ? 1 : 0}"`)}</div>`}`;
+    settle(moveOn);
   }
+  // What there is to read once a card is answered.
+  const more = (c, full) => `${c.backSvg || full ? `<div class="back">${c.backSvg ? `<div class="pic">${c.backSvg}</div>` : ''}${rich(c.back)}</div>` : ''}
+    ${c.why ? `<p class="why">${rich(c.why)}</p>` : ''}${c.credit ? `<p class="credit">${esc(c.credit)}</p>` : ''}`;
+  // Move on by itself, or put the keyboard focus on Next.
+  function settle(moveOn) {
+    const s = session;
+    clearTimeout(s.timer);
+    if (moveOn) { s.timer = setTimeout(() => { if (session === s && !s.done) grade(true); }, FAST_PAUSE); return; }
+    document.querySelector('#answer [data-act="next"]')?.focus({ preventScroll: true });
+  }
+
+  /* ---------- typed cards ----------
+     The text box stays on screen from card to card, so the iPad keyboard stays up. */
+  const asksTyping = item => TYPED[item.id] && !item.c.wrong && (TYPED[item.id] === 'only' || (session.deckIds.length === 1 && answerBy(item.id) === 'type'));
+  const words = t => String(t).replace(/<[^>]+>/g, ' ').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/['’‘]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+  function slips(a, b) { // letters added, dropped or changed between two words
+    let row = [...Array(b.length + 1).keys()];
+    for (let i = 1; i <= a.length; i++) { const next = [i]; for (let j = 1; j <= b.length; j++) next[j] = Math.min(row[j] + 1, next[j - 1] + 1, row[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); row = next; }
+    return row[b.length];
+  }
+  const near = (a, b) => a === b || slips(a, b) <= (b.length >= 11 ? 2 : b.length >= 6 ? 1 : 0);
+  // Other common spellings of the same kana.
+  const ROMAJI = { si: 'shi', ti: 'chi', tu: 'tsu', hu: 'fu', zi: 'ji', di: 'dji', du: 'dzu', sya: 'sha', syu: 'shu', syo: 'sho', tya: 'cha', tyu: 'chu', tyo: 'cho', zya: 'ja', zyu: 'ju', zyo: 'jo', jya: 'ja', jyu: 'ju', jyo: 'jo', nn: 'n' };
+  function typedRight(id, c, text) {
+    const t = words(text); if (!t) return false;
+    if (/^lang-phrases/.test(id)) {
+      const want = words(c.back).split(' '), got = t.split(' '), n = Math.min(4, want.length);
+      return got.length >= n && got.slice(0, want.length).every((w, i) => w === want[i] || (want[i].length >= 4 && slips(w, want[i]) <= 1));
+    }
+    const kana = /^lang-(hira|kata)/.test(id);
+    const first = c.back.split('<br>')[0];
+    const alts = [first, first.replace(/\([^)]*\)/g, ''), ...(first.match(/\(([^)]*)\)/g) || [])].flatMap(x => [x, ...x.split(/[,;/]| or /)]).map(words).filter(Boolean);
+    if (kana) return alts.includes(t) || alts.includes(ROMAJI[t]);
+    const bare = x => x.replace(/^(to|the|an?) /, '');
+    return alts.some(x => near(bare(t), bare(x)));
+  }
+  let box = null; // { locked, ok }
+  function typeCard(item) {
+    const s = session, c = item.c, kana = /^lang-(hira|kata)/.test(item.id);
+    if (!document.querySelector('.typing')) {
+      screen(`<div class="typing">
+        <header class="top">${btn('End round', 'end', 'quiet')}<span class="count"></span></header>
+        <div class="progress"></div>
+        <article class="card"><div id="typed-q"></div>
+          <input id="typed" type="text" aria-label="Your answer" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="go">
+          <div id="answer"></div></article></div>`, '', '');
+      const el = document.getElementById('typed');
+      el.addEventListener('input', () => { if (box.locked) el.value = box.text; else if (box.kana && typedRight(box.id, box.c, el.value)) checkTyped(); });
+      el.addEventListener('keydown', e => { if (e.key !== 'Enter' || e.repeat || e.isComposing) return; e.preventDefault(); if (!box.locked) checkTyped(); else if (!box.moving) grade(box.ok); });
+    }
+    setPlate(DECKS[item.id].name, c.from || '');
+    $paper.querySelector('.count').textContent = `${s.i + 1} of ${s.queue.length}`;
+    $paper.querySelector('.progress').innerHTML = s.queue.map((_, k) => `<i class="${k < s.i ? 'done' : k === s.i ? 'now' : ''}"></i>`).join('');
+    const big = /^lang-(hiragana|katakana|kanji)/.test(item.id) && c.front.length <= 4;
+    $paper.querySelector('.card').className = `card ${big ? 'lang-big' : /^lang-phrases/.test(item.id) ? 'initials' : ''}`;
+    document.getElementById('typed-q').innerHTML = `${c.img ? `<figure class="pic"><img src="${esc(c.img)}" alt="${esc(c.imgAlt || '')}"></figure>` : ''}<div class="front">${rich(c.front)}</div>`;
+    document.getElementById('answer').innerHTML = `<div class="row">${btn('Check', 'check', 'primary')}${btn("Don't know", 'giveup')}</div>`;
+    const el = document.getElementById('typed');
+    el.value = ''; el.className = '';
+    box = { id: item.id, c, kana, locked: false, ok: false, moving: false, text: '' };
+    el.focus({ preventScroll: true });
+  }
+  function checkTyped(giveUp) {
+    const el = document.getElementById('typed');
+    if (box.locked || (!giveUp && !el.value.trim())) { el.focus({ preventScroll: true }); return; }
+    const c = box.c, ok = !giveUp && typedRight(box.id, c, el.value);
+    Object.assign(box, { locked: true, ok, text: el.value, moving: ok && FAST.has(box.id) });
+    session.queue[session.i].revealed = true;
+    el.className = ok ? 'good' : 'miss';
+    document.getElementById('answer').innerHTML = `<p class="verdict ${ok ? 'good' : 'not-yet'}" role="status">${ok ? '✓ Right.' : 'Not yet. Here is the answer.'}</p>
+      ${box.moving ? '' : more(c, true) + `<div class="row">${btn('Next', 'next', 'primary', `data-ok="${ok ? 1 : 0}"`)}${!ok && !giveUp && !box.kana ? btn('My answer means the same', 'next', 'quiet', 'data-ok="1"') : ''}</div>`}`;
+    if (box.moving) settle(true); // otherwise the box keeps the focus, so Return goes on
+  }
+
   const normalise = s => String(s || '').replace(/<[^>]+>/g, '').replace(/[\s,]/g, '').replace(/−/g, '-').toLowerCase();
 
   function grade(ok) {
-    const s = session, item = s.queue[s.i], k = key(item.id, item.c.id);
+    const s = session, item = s.queue[s.i];
+    if (!item) return;
+    clearTimeout(s.timer);
+    const k = key(item.id, item.c.id);
     const r = store.cards[k] || { b: 0, n: 0, g: 0 };
     if (!item.again) {
       // Only the first try in a round moves the schedule.
@@ -552,15 +627,16 @@
     else if (a === 'deck') deckScreen(id);
     else if (a === 'browse') browse(id, +(b.dataset.p || 0));
     else if (a === 'size') { store.settings.size = +b.dataset.n; save(); deckScreen(currentDeck()); }
-    else if (a === 'mode') { store.settings.mode = b.dataset.m; save(); deckScreen(currentDeck()); }
+    else if (a === 'by') { store.settings.by = Object.assign({}, store.settings.by, { [id]: b.dataset.v }); save(); deckScreen(id); }
     else if (a === 'theme') { store.settings.theme = b.dataset.v; save(); applyTheme(); about(); }
     else if (a === 'start') startRound([id], DECKS[id].name);
     else if (a === 'mix') { const t = TILES.find(x => x.id === id); startRound(t.decks.filter(x => DECKS[x]), t.name); }
     else if (a === 'review') startRound(allDeckIds(), 'Review', true);
-    else if (a === 'reveal') reveal();
+    else if (a === 'check') checkTyped();
+    else if (a === 'giveup') checkTyped(true);
     else if (a === 'pick') { if (!session.queue[session.i].revealed) reveal(+b.dataset.k); }
-    else if (a === 'grade' || a === 'next') grade(b.dataset.ok === '1');
-    else if (a === 'end') { if (pad) clearTimeout(pad.timer); if (session && session.results.length) finish(); else home(); }
+    else if (a === 'next') grade(b.dataset.ok === '1');
+    else if (a === 'end') { if (pad) clearTimeout(pad.timer); if (session) clearTimeout(session.timer); if (session && session.results.length) finish(); else home(); }
     else if (a === 'again') startRound(session.deckIds, session.title, session.title === 'Review');
   });
   // Press-and-hold to clear progress.
@@ -574,12 +650,11 @@
   const holdEnd = () => { clearTimeout(holdTimer); document.querySelectorAll('.holding').forEach(x => x.classList.remove('holding')); };
   document.addEventListener('pointerdown', holdStart);
   ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => document.addEventListener(ev, holdEnd));
-  // Keyboard: space shows the answer; 1 and 2 grade.
+  // Keyboard: 1 to 5 pick a choice; Return goes on, because Next has the focus.
   document.addEventListener('keydown', e => {
-    if (!session || session.done || e.target.tagName === 'INPUT') return;
-    const item = session.queue[session.i]; if (!item) return;
-    if (!item.revealed && e.key === ' ' && document.querySelector('[data-act="reveal"]')) { e.preventDefault(); reveal(); }
-    else if (item.revealed && (e.key === '1' || e.key === '2') && document.querySelector('[data-act="grade"]')) grade(e.key === '2');
+    if (!session || session.done || e.target.tagName === 'INPUT' || padOpen() || e.metaKey || e.ctrlKey || e.altKey) return;
+    const item = session.queue[session.i], b = /^[1-5]$/.test(e.key) && document.querySelector(`[data-act="pick"][data-k="${e.key - 1}"]`);
+    if (item && b && !item.revealed) reveal(+b.dataset.k);
   });
 
   /* ---------- start ---------- */

@@ -13,7 +13,12 @@
       "front": "Why is \\(r\\times(c_1+c_2)=r\\times c_1+r\\times c_2\\)?",
       "back": "Split the array's columns into two blocks and count each block.",
       "why": "Counting an array by rows or by columns gives the same total: r × c = c × r.",
-      "from": "Math Lab · Arrays: counting in rows and columns"
+      "from": "Math Lab · Arrays: counting in rows and columns",
+      "wrong": [
+        "Split the array's rows into two blocks and count each block.",
+        "Turn the array on its side, so its rows become columns.",
+        "Stack two copies of the array and halve the total count."
+      ]
     },
     {
       "id": "l2-walk",
@@ -32,13 +37,23 @@
       "id": "l2-add-scale",
       "front": "How do you add two vectors, and scale one by a number?",
       "back": "Add matching parts: \\((u_1+v_1,\\,u_2+v_2)\\). Scale every part: \\(a\\mathbf u=(au_1,\\,au_2)\\).",
-      "from": "Math Lab · Vectors: adding and scaling arrows"
+      "from": "Math Lab · Vectors: adding and scaling arrows",
+      "wrong": [
+        "Add matching parts: \\((u_1+v_1,\\,u_2+v_2)\\). Scale the first part: \\(a\\mathbf u=(au_1,\\,u_2)\\).",
+        "Add each vector's parts: \\((u_1+u_2,\\,v_1+v_2)\\). Scale every part: \\(a\\mathbf u=(au_1,\\,au_2)\\).",
+        "Add matching parts: \\((u_1+v_1,\\,u_2+v_2)\\). Shift every part: \\(a\\mathbf u=(a+u_1,\\,a+u_2)\\)."
+      ]
     },
     {
       "id": "l2-combination",
       "front": "What is a linear combination of u and v?",
       "back": "A mix \\(a\\mathbf u+b\\mathbf v=(au_1+bv_1,\\,au_2+bv_2)\\).",
-      "from": "Math Lab · Vectors: adding and scaling arrows"
+      "from": "Math Lab · Vectors: adding and scaling arrows",
+      "wrong": [
+        "A mix \\(a\\mathbf u+b\\mathbf v=(au_1+bu_2,\\,av_1+bv_2)\\).",
+        "A product \\(a\\mathbf u\\cdot b\\mathbf v=ab(u_1v_1+u_2v_2)\\).",
+        "A shift \\(\\mathbf u+\\mathbf v+(a,b)=(u_1+v_1+a,\\,u_2+v_2+b)\\)."
+      ]
     },
     {
       "id": "m3-ropes",
@@ -57,13 +72,23 @@
       "id": "m3-components",
       "front": "Two forces point in different directions. How do you add them?",
       "back": "Add their components, never their magnitudes.",
-      "from": "Engineering Lab · Vectors and equilibrium"
+      "from": "Engineering Lab · Vectors and equilibrium",
+      "wrong": [
+        "Add their magnitudes, never their components.",
+        "Add their magnitudes and average their angles.",
+        "Multiply their magnitudes by the angle between."
+      ]
     },
     {
       "id": "m3-equilibrium",
       "front": "What does equilibrium look like when the force arrows are drawn head to tail?",
       "back": "The polygon closes.",
-      "from": "Engineering Lab · Vectors and equilibrium"
+      "from": "Engineering Lab · Vectors and equilibrium",
+      "wrong": [
+        "The polygon stays open.",
+        "The arrows are all parallel.",
+        "The arrows are equal."
+      ]
     },
     {
       "id": "g10-perp",
@@ -83,14 +108,24 @@
       "front": "Length of the vector \\(\\mathbf a=(a_1,a_2)\\)?",
       "back": "\\(|\\mathbf a|=\\sqrt{a_1^2+a_2^2}\\)",
       "why": "Pythagoras.",
-      "from": "Math Lab · Vectors: length, angle and the dot product"
+      "from": "Math Lab · Vectors: length, angle and the dot product",
+      "wrong": [
+        "\\(|\\mathbf a|=\\sqrt{a_1+a_2}\\)",
+        "\\(|\\mathbf a|=\\sqrt{a_1^2-a_2^2}\\)",
+        "\\(|\\mathbf a|=|a_1|+|a_2|\\)"
+      ]
     },
     {
       "id": "g10-dot",
       "front": "Give the dot product of a and b two ways.",
       "back": "\\(\\mathbf a\\cdot\\mathbf b=a_1b_1+a_2b_2=|\\mathbf a||\\mathbf b|\\cos\\theta\\)",
       "why": "In words: how much of one vector lies along the other. A dot product of 0 means a right angle.",
-      "from": "Math Lab · Vectors: length, angle and the dot product"
+      "from": "Math Lab · Vectors: length, angle and the dot product",
+      "wrong": [
+        "\\(\\mathbf a\\cdot\\mathbf b=a_1b_1+a_2b_2=|\\mathbf a||\\mathbf b|\\sin\\theta\\)",
+        "\\(\\mathbf a\\cdot\\mathbf b=a_1b_2+a_2b_1=|\\mathbf a||\\mathbf b|\\cos\\theta\\)",
+        "\\(\\mathbf a\\cdot\\mathbf b=a_1b_2-a_2b_1=|\\mathbf a||\\mathbf b|\\sin\\theta\\)"
+      ]
     },
     {
       "id": "l3-double",
@@ -109,13 +144,23 @@
       "id": "l3-apply",
       "front": "What does the matrix with rows (a, b) and (c, d) do to the point (x, y)?",
       "back": "Sends it to (ax + by, cx + dy).",
-      "from": "Math Lab · Matrices: a grid of numbers that moves the plane"
+      "from": "Math Lab · Matrices: a grid of numbers that moves the plane",
+      "wrong": [
+        "Sends it to (ax + cy, bx + dy).",
+        "Sends it to (ay + bx, cy + dx).",
+        "Sends it to (ax + dy, bx + cy)."
+      ]
     },
     {
       "id": "l3-columns",
       "front": "What do the columns of a matrix tell you?",
       "back": "Where the unit vectors land: column 1 is where (1, 0) goes, column 2 where (0, 1) goes.",
-      "from": "Math Lab · Matrices: a grid of numbers that moves the plane"
+      "from": "Math Lab · Matrices: a grid of numbers that moves the plane",
+      "wrong": [
+        "Where the unit vectors land: column 1 is where (0, 1) goes, column 2 where (1, 0) goes.",
+        "What lands on the unit vectors: column 1 is sent to (1, 0), column 2 is sent to (0, 1).",
+        "Which directions stay fixed: column 1 and column 2 are stretched but not turned."
+      ]
     },
     {
       "id": "pl-lin-col",
@@ -135,14 +180,24 @@
       "front": "In the product AB, which move happens first, and does order matter?",
       "back": "B first, then A; and usually AB ≠ BA.",
       "why": "Entry (i, j) of AB is row i of A times column j of B.",
-      "from": "Math Lab · Matrices: a grid of numbers that moves the plane"
+      "from": "Math Lab · Matrices: a grid of numbers that moves the plane",
+      "wrong": [
+        "A first, then B; and usually AB ≠ BA.",
+        "B first, then A; and in general AB = BA.",
+        "A first, then B; and in general AB = BA."
+      ]
     },
     {
       "id": "geo-rotation",
       "front": "What matrix turns the plane by an angle t?",
       "back": "\\(\\begin{pmatrix}\\cos t&-\\sin t\\\\ \\sin t&\\cos t\\end{pmatrix}\\)",
       "why": "Reflection in the x-axis is \\(\\begin{pmatrix}1&0\\\\0&-1\\end{pmatrix}\\).",
-      "from": "Math Lab · Moves as rules on coordinates"
+      "from": "Math Lab · Moves as rules on coordinates",
+      "wrong": [
+        "\\(\\begin{pmatrix}\\cos t&\\sin t\\\\ -\\sin t&\\cos t\\end{pmatrix}\\)",
+        "\\(\\begin{pmatrix}\\cos t&\\sin t\\\\ \\sin t&-\\cos t\\end{pmatrix}\\)",
+        "\\(\\begin{pmatrix}\\sin t&-\\cos t\\\\ \\cos t&\\sin t\\end{pmatrix}\\)"
+      ]
     },
     {
       "id": "l4-system",
@@ -161,19 +216,34 @@
       "id": "m9-axb",
       "front": "What single shape do linear models in engineering share?",
       "back": "\\(A\\mathbf x=\\mathbf b\\)",
-      "from": "Engineering Lab · Linear algebra: systems and matrices"
+      "from": "Engineering Lab · Linear algebra: systems and matrices",
+      "wrong": [
+        "\\(A\\mathbf x=\\lambda\\mathbf x\\)",
+        "\\(A+\\mathbf x=\\mathbf b\\)",
+        "\\(\\mathbf x^TA\\mathbf x=b\\)"
+      ]
     },
     {
       "id": "l4-cramer",
       "front": "Cramer's rule: solve \\(ax+by=e\\), \\(cx+dy=f\\).",
       "back": "\\(x=\\frac{ed-bf}{ad-bc}\\), \\(y=\\frac{af-ce}{ad-bc}\\), when \\(ad-bc\\neq0\\).",
-      "from": "Math Lab · Systems of equations: where lines meet"
+      "from": "Math Lab · Systems of equations: where lines meet",
+      "wrong": [
+        "\\(x=\\frac{af-ce}{ad-bc}\\), \\(y=\\frac{ed-bf}{ad-bc}\\), when \\(ad-bc\\neq0\\).",
+        "\\(x=\\frac{ed+bf}{ad+bc}\\), \\(y=\\frac{af+ce}{ad+bc}\\), when \\(ad+bc\\neq0\\).",
+        "\\(x=\\frac{bf-ed}{ad-bc}\\), \\(y=\\frac{ce-af}{ad-bc}\\), when \\(ad-bc\\neq0\\)."
+      ]
     },
     {
       "id": "l4-det-zero",
       "front": "For a 2 × 2 system, what does ad − bc = 0 mean?",
       "back": "No unique solution: the lines are parallel (none) or the same line (infinitely many).",
-      "from": "Math Lab · Systems of equations: where lines meet"
+      "from": "Math Lab · Systems of equations: where lines meet",
+      "wrong": [
+        "A unique solution: the lines cross at right angles (once only).",
+        "No solution at all: the lines are parallel (and cannot be the same line).",
+        "A unique solution: both lines pass through the origin (x = 0 and y = 0)."
+      ]
     },
     {
       "id": "l5-area",
@@ -192,14 +262,24 @@
       "id": "l5-det",
       "front": "Determinant of the matrix with rows (a, b) and (c, d)?",
       "back": "\\(\\det A=ad-bc\\)",
-      "from": "Math Lab · The determinant: how much a matrix scales area"
+      "from": "Math Lab · The determinant: how much a matrix scales area",
+      "wrong": [
+        "\\(\\det A=ad+bc\\)",
+        "\\(\\det A=ab-cd\\)",
+        "\\(\\det A=ac-bd\\)"
+      ]
     },
     {
       "id": "l5-meaning",
       "front": "What does the determinant tell you geometrically?",
       "back": "How much the matrix scales area: new area = |ad − bc| × old area.",
       "why": "Negative: the plane is flipped. Zero: it is flattened onto a line.",
-      "from": "Math Lab · The determinant: how much a matrix scales area"
+      "from": "Math Lab · The determinant: how much a matrix scales area",
+      "wrong": [
+        "How much the matrix scales length: new length = |ad − bc| × old length.",
+        "How much the matrix scales area: new area = (ad − bc)² × old area.",
+        "How far the matrix turns the plane: new angle = old angle + (ad − bc)."
+      ]
     },
     {
       "id": "pl-lin-det",
@@ -218,14 +298,24 @@
       "id": "l5-inverse",
       "front": "Inverse of the 2 × 2 matrix with rows (a, b) and (c, d)?",
       "back": "\\(\\frac{1}{ad-bc}\\begin{pmatrix}d&-b\\\\-c&a\\end{pmatrix}\\), when \\(ad-bc\\neq0\\).",
-      "from": "Math Lab · The determinant: how much a matrix scales area"
+      "from": "Math Lab · The determinant: how much a matrix scales area",
+      "wrong": [
+        "\\(\\frac{1}{ad-bc}\\begin{pmatrix}a&-b\\\\-c&d\\end{pmatrix}\\), when \\(ad-bc\\neq0\\).",
+        "\\(\\frac{1}{ad-bc}\\begin{pmatrix}d&-c\\\\-b&a\\end{pmatrix}\\), when \\(ad-bc\\neq0\\).",
+        "\\(\\frac{1}{ad-bc}\\begin{pmatrix}-d&b\\\\c&-a\\end{pmatrix}\\), when \\(ad-bc\\neq0\\)."
+      ]
     },
     {
       "id": "l5-product",
       "front": "\\(\\det(AB)\\) = ?",
       "back": "\\(\\det A\\cdot\\det B\\)",
       "why": "Doing two moves multiplies their area factors.",
-      "from": "Math Lab · The determinant: how much a matrix scales area"
+      "from": "Math Lab · The determinant: how much a matrix scales area",
+      "wrong": [
+        "\\(\\det A+\\det B\\)",
+        "\\(\\frac{\\det A}{\\det B}\\)",
+        "\\(-\\det A\\cdot\\det B\\)"
+      ]
     },
     {
       "id": "l6-reach",
@@ -244,25 +334,45 @@
       "id": "l6-span",
       "front": "What is the span of a set of vectors?",
       "back": "All their mixes (linear combinations).",
-      "from": "Math Lab · Vector spaces: span, independence and basis"
+      "from": "Math Lab · Vector spaces: span, independence and basis",
+      "wrong": [
+        "All vectors at right angles to them.",
+        "All their whole-number mixes (integer amounts).",
+        "All their pairwise dot products."
+      ]
     },
     {
       "id": "l6-independent",
       "front": "When are vectors linearly independent?",
       "back": "When the only mix that gives zero uses all-zero amounts.",
-      "from": "Math Lab · Vector spaces: span, independence and basis"
+      "from": "Math Lab · Vector spaces: span, independence and basis",
+      "wrong": [
+        "When some mix that gives zero uses nonzero amounts.",
+        "When no two of them point along the same line.",
+        "When every vector in the space is a mix of them."
+      ]
     },
     {
       "id": "l6-basis",
       "front": "What is a basis?",
       "back": "A set of vectors that is independent and spans the space.",
-      "from": "Math Lab · Vector spaces: span, independence and basis"
+      "from": "Math Lab · Vector spaces: span, independence and basis",
+      "wrong": [
+        "A set of vectors that is dependent and spans the space.",
+        "A set of unit vectors that need not span the space.",
+        "A set of vectors that contains every vector in the space."
+      ]
     },
     {
       "id": "l6-plane-basis",
       "front": "When are (a, c) and (b, d) a basis of the plane?",
       "back": "Exactly when \\(ad-bc\\neq0\\).",
-      "from": "Math Lab · Vector spaces: span, independence and basis"
+      "from": "Math Lab · Vector spaces: span, independence and basis",
+      "wrong": [
+        "Exactly when \\(ad-bc=1\\).",
+        "Exactly when \\(ab+cd=0\\).",
+        "Exactly when \\(ad+bc\\neq0\\)."
+      ]
     },
     {
       "id": "pl-lin-dim",
@@ -282,7 +392,12 @@
       "front": "What is the dimension of the space of m × n matrices?",
       "back": "mn",
       "why": "Dimension is the number of vectors in a basis: the plane has 2.",
-      "from": "Math Lab · Vector spaces: span, independence and basis"
+      "from": "Math Lab · Vector spaces: span, independence and basis",
+      "wrong": [
+        "m + n",
+        "min(m, n)",
+        "n²"
+      ]
     },
     {
       "id": "l7-eigen",
@@ -301,20 +416,35 @@
       "id": "l7-def",
       "front": "What is an eigenvector of A?",
       "back": "A nonzero v with \\(A\\mathbf v=\\lambda\\mathbf v\\): A only stretches it, by λ.",
-      "from": "Math Lab · Eigenvalues: the arrows a matrix only stretches"
+      "from": "Math Lab · Eigenvalues: the arrows a matrix only stretches",
+      "wrong": [
+        "A nonzero v with \\(A\\mathbf v=\\mathbf v+\\lambda\\): A only shifts it, by λ.",
+        "A nonzero v with \\(|A\\mathbf v|=|\\mathbf v|\\): A only turns it, by λ.",
+        "A nonzero v with \\(A\\mathbf v\\cdot\\mathbf v=0\\): A turns it by a right angle."
+      ]
     },
     {
       "id": "l7-char",
       "front": "Characteristic equation of the 2 × 2 matrix with rows (a, b), (c, d)?",
       "back": "\\(\\lambda^2-(a+d)\\lambda+(ad-bc)=0\\)",
       "why": "So \\(\\lambda=\\frac{T\\pm\\sqrt{T^2-4D}}{2}\\) with \\(T=a+d\\), \\(D=ad-bc\\).",
-      "from": "Math Lab · Eigenvalues: the arrows a matrix only stretches"
+      "from": "Math Lab · Eigenvalues: the arrows a matrix only stretches",
+      "wrong": [
+        "\\(\\lambda^2+(a+d)\\lambda+(ad-bc)=0\\)",
+        "\\(\\lambda^2-(ad-bc)\\lambda+(a+d)=0\\)",
+        "\\(\\lambda^2-(a+d)\\lambda-(ad-bc)=0\\)"
+      ]
     },
     {
       "id": "l7-sum-product",
       "front": "What do the eigenvalues of a 2 × 2 matrix add up to, and multiply to?",
       "back": "Sum = trace a + d; product = determinant ad − bc.",
-      "from": "Math Lab · Eigenvalues: the arrows a matrix only stretches"
+      "from": "Math Lab · Eigenvalues: the arrows a matrix only stretches",
+      "wrong": [
+        "Sum = determinant ad − bc; product = trace a + d.",
+        "Sum = trace a + d; product = diagonal product ad.",
+        "Sum = off-diagonal total b + c; product = determinant ad − bc."
+      ]
     },
     {
       "id": "pl-lin-eigen",
@@ -347,14 +477,24 @@
       "front": "For a 2 × 2 matrix, what are σ₁² + σ₂² and σ₁σ₂?",
       "back": "\\(\\sigma_1^2+\\sigma_2^2=a^2+b^2+c^2+d^2\\); \\(\\sigma_1\\sigma_2=|ad-bc|\\).",
       "why": "So the squares \\(\\sigma^2\\) solve \\(t^2-St+D^2=0\\).",
-      "from": "Math Lab · The singular value decomposition: circle to ellipse"
+      "from": "Math Lab · The singular value decomposition: circle to ellipse",
+      "wrong": [
+        "\\(\\sigma_1^2+\\sigma_2^2=(a+d)^2\\); \\(\\sigma_1\\sigma_2=|ad-bc|\\).",
+        "\\(\\sigma_1^2+\\sigma_2^2=a^2+b^2+c^2+d^2\\); \\(\\sigma_1\\sigma_2=(ad-bc)^2\\).",
+        "\\(\\sigma_1^2+\\sigma_2^2=|ad-bc|\\); \\(\\sigma_1\\sigma_2=a^2+b^2+c^2+d^2\\)."
+      ]
     },
     {
       "id": "l8-svd",
       "front": "Read the singular value decomposition A = UΣVᵀ as three moves.",
       "back": "Turn, stretch along the axes, turn.",
       "why": "The stretches are the singular values. They differ from eigenvalues except for special matrices.",
-      "from": "Math Lab · The singular value decomposition: circle to ellipse"
+      "from": "Math Lab · The singular value decomposition: circle to ellipse",
+      "wrong": [
+        "Stretch along the axes, turn, stretch.",
+        "Turn, shear along the axes, turn.",
+        "Shear, turn about the origin, shear."
+      ]
     }
   ]
 }

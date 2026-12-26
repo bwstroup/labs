@@ -12,32 +12,57 @@
       "id": "f1-notation",
       "front": "What do \\(x\\in A\\) and \\(|A|\\) mean?",
       "back": "x is a member of A; |A| is the number of members of A.",
-      "from": "Math Lab · Sets: sorting by a rule"
+      "from": "Math Lab · Sets: sorting by a rule",
+      "wrong": [
+        "x is a subset of A; |A| is the number of subsets of A.",
+        "x is a member of A; |A| is the largest member of A.",
+        "x contains A; |A| is the number of members of A."
+      ]
     },
     {
       "id": "f1-builder",
       "front": "What do \\(\\{n:\\text{rule}\\}\\) and \\(\\varnothing\\) mean?",
       "back": "The set of everything that obeys the rule; the empty set.",
-      "from": "Math Lab · Sets: sorting by a rule"
+      "from": "Math Lab · Sets: sorting by a rule",
+      "wrong": [
+        "The set of everything that breaks the rule; the empty set.",
+        "The set of everything that obeys the rule; the set containing zero.",
+        "The rule itself, written as a function; the set of everything."
+      ]
     },
     {
       "id": "gate-set",
       "front": "What does a set keep track of, and what does it ignore?",
       "back": "Only membership; it ignores order and repeats.",
       "why": "The power set \\(\\mathcal P(S)\\) is the set of all subsets of S.",
-      "from": "Number Lab · Glossary: sets"
+      "from": "Number Lab · Glossary: sets",
+      "wrong": [
+        "Order and membership; it ignores repeats.",
+        "Membership and repeats; it ignores order.",
+        "Only the number of members; it ignores which they are."
+      ]
     },
     {
       "id": "f1-multiples",
       "front": "How many multiples of k are there from 1 to N?",
       "back": "\\(\\lfloor N/k\\rfloor\\), the whole-number part of N ÷ k.",
-      "from": "Math Lab · Sets: sorting by a rule"
+      "from": "Math Lab · Sets: sorting by a rule",
+      "wrong": [
+        "\\(\\lceil N/k\\rceil\\), that is, N ÷ k rounded up.",
+        "\\(\\lfloor N/k\\rfloor+1\\), one more than the whole part of N ÷ k.",
+        "\\(N-k+1\\), the count from k to N."
+      ]
     },
     {
       "id": "f1-fencepost",
       "front": "How many whole numbers are there from a to b, inclusive?",
       "back": "b − a + 1",
-      "from": "Math Lab · Sets: sorting by a rule"
+      "from": "Math Lab · Sets: sorting by a rule",
+      "wrong": [
+        "b − a",
+        "b − a − 1",
+        "b + a − 1"
+      ]
     },
     {
       "id": "f2-apples-pears",
@@ -56,21 +81,36 @@
       "id": "f2-union-intersect",
       "front": "What are \\(A\\cup B\\) and \\(A\\cap B\\)?",
       "back": "Union: in A or B (or both). Intersection: in both.",
-      "from": "Math Lab · Venn diagrams: or, and, and counting both"
+      "from": "Math Lab · Venn diagrams: or, and, and counting both",
+      "wrong": [
+        "Union: in both. Intersection: in A or B (or both).",
+        "Union: in A or B, but not both. Intersection: in both.",
+        "Union: in A or B (or both). Intersection: in neither."
+      ]
     },
     {
       "id": "f2-incl-excl",
       "front": "Count the union: \\(|A\\cup B|\\) = ?",
       "back": "\\(|A|+|B|-|A\\cap B|\\)",
       "why": "Inclusion–exclusion: the overlap was counted twice.",
-      "from": "Math Lab · Venn diagrams: or, and, and counting both"
+      "from": "Math Lab · Venn diagrams: or, and, and counting both",
+      "wrong": [
+        "\\(|A|+|B|+|A\\cap B|\\)",
+        "\\(|A|+|B|-2|A\\cap B|\\)",
+        "\\(|A|\\cdot|B|-|A\\cap B|\\)"
+      ]
     },
     {
       "id": "f2-lcm",
       "front": "How many numbers from 1 to N are multiples of both a and b?",
       "back": "\\(\\lfloor N/\\operatorname{lcm}(a,b)\\rfloor\\)",
       "why": "Multiples of both are exactly the multiples of the least common multiple.",
-      "from": "Math Lab · Venn diagrams: or, and, and counting both"
+      "from": "Math Lab · Venn diagrams: or, and, and counting both",
+      "wrong": [
+        "\\(\\lfloor N/\\gcd(a,b)\\rfloor\\)",
+        "\\(\\lfloor N/(ab)\\rfloor\\)",
+        "\\(\\lfloor N/a\\rfloor+\\lfloor N/b\\rfloor\\)"
+      ]
     },
     {
       "id": "f3-count-functions",
@@ -89,33 +129,58 @@
       "id": "f3-kinds",
       "front": "Define one-to-one, onto and bijection.",
       "back": "One-to-one: no two inputs share an output. Onto: every output is used. Bijection: both.",
-      "from": "Math Lab · Functions: rules that match one set to another"
+      "from": "Math Lab · Functions: rules that match one set to another",
+      "wrong": [
+        "One-to-one: every output is used. Onto: no two inputs share an output. Bijection: both.",
+        "One-to-one: each input has just one output. Onto: every input is used. Bijection: both.",
+        "One-to-one: no two inputs share an output. Onto: every output is used. Bijection: either one."
+      ]
     },
     {
       "id": "f3-counts",
       "front": "How many functions from an m-set to an n-set, and how many are one-to-one?",
       "back": "\\(n^m\\) functions; \\(n(n-1)\\cdots(n-m+1)\\) one-to-one.",
-      "from": "Math Lab · Functions: rules that match one set to another"
+      "from": "Math Lab · Functions: rules that match one set to another",
+      "wrong": [
+        "\\(m^n\\) functions; \\(m(m-1)\\cdots(m-n+1)\\) one-to-one.",
+        "\\(n^m\\) functions; \\(\\binom{n}{m}=\\frac{n!}{m!(n-m)!}\\) one-to-one.",
+        "\\(mn\\) functions; \\(n(n-1)\\cdots(n-m+1)\\) one-to-one."
+      ]
     },
     {
       "id": "f3-subsets",
       "front": "How many subsets does a set with n members have?",
       "back": "\\(2^n\\)",
       "why": "Each member is either in or out.",
-      "from": "Math Lab · Functions: rules that match one set to another"
+      "from": "Math Lab · Functions: rules that match one set to another",
+      "wrong": [
+        "\\(n^2\\)",
+        "\\(n!\\)",
+        "\\(2^n-1\\)"
+      ]
     },
     {
       "id": "f3-pigeonhole",
       "front": "The pigeonhole principle: when can there be no one-to-one function from an m-set to an n-set?",
       "back": "When m > n.",
-      "from": "Math Lab · Functions: rules that match one set to another"
+      "from": "Math Lab · Functions: rules that match one set to another",
+      "wrong": [
+        "When m < n.",
+        "When m = n.",
+        "When n is not a multiple of m."
+      ]
     },
     {
       "id": "gate-same-size",
       "front": "When do two sets have the same size?",
       "back": "Exactly when there is a bijection between them.",
       "why": "This is how sizes of infinite sets are compared.",
-      "from": "Number Lab · Glossary: functions and bijections"
+      "from": "Number Lab · Glossary: functions and bijections",
+      "wrong": [
+        "Exactly when one is a subset of the other.",
+        "Exactly when there is a function from one to the other.",
+        "Exactly when both of them are infinite."
+      ]
     },
     {
       "id": "f4-catalog",
@@ -135,27 +200,49 @@
       "front": "Russell's paradox: which set causes the contradiction?",
       "back": "\\(R=\\{x:x\\notin x\\}\\), the set of all sets that are not members of themselves.",
       "why": "Then \\(R\\in R\\iff R\\notin R\\).",
-      "from": "Math Lab · Russell's paradox and the axioms of ZFC"
+      "from": "Math Lab · Russell's paradox and the axioms of ZFC",
+      "wrong": [
+        "\\(R=\\{x:x\\in x\\}\\), the set of all sets that are members of themselves.",
+        "\\(R=\\{x:x=x\\}\\), the set of all sets that are equal to themselves.",
+        "\\(R=\\{x:x\\subseteq x\\}\\), the set of all sets that are subsets of themselves."
+      ]
     },
     {
       "id": "f4-separation",
       "front": "How does ZFC's axiom of separation avoid Russell's paradox?",
       "back": "You may only carve out \\(\\{x\\in A:P(x)\\}\\) inside a set A already built.",
       "why": "Zermelo, 1908.",
-      "from": "Math Lab · Russell's paradox and the axioms of ZFC"
+      "from": "Math Lab · Russell's paradox and the axioms of ZFC",
+      "wrong": [
+        "You may form \\(\\{x:P(x)\\}\\) for any property P, so long as the result is not empty.",
+        "You may form \\(\\{x:P(x)\\}\\) for any P, so long as the result is finite or countable.",
+        "You may only form \\(\\{x\\in A:P(x)\\}\\) when the set A is a member of itself."
+      ]
     },
     {
       "id": "f4-no-universal",
       "front": "Is there a set that contains every set?",
       "back": "No.",
-      "from": "Math Lab · Russell's paradox and the axioms of ZFC"
+      "from": "Math Lab · Russell's paradox and the axioms of ZFC",
+      "right": "No: it would let you carve out Russell's contradictory set.",
+      "wrong": [
+        "Yes: the union axiom builds it from all smaller sets.",
+        "Yes: it is the power set of the set of all ordinals.",
+        "No: a set can hold only countably many members."
+      ]
     },
     {
       "id": "gate-zfc",
       "front": "Name some of the ZFC axioms.",
       "back": "Extensionality, pairing, union, power set, infinity, replacement, foundation, choice (and separation).",
       "why": "Modern mathematics is formally built on them; \"independent of ZFC\" means ZFC can neither prove nor refute it.",
-      "from": "Number Lab · Glossary: ZFC axioms"
+      "from": "Number Lab · Glossary: ZFC axioms",
+      "right": "Extensionality, pairing, union, power set, infinity, replacement, foundation, choice.",
+      "wrong": [
+        "Closure, associativity, identity, inverses, commutativity, distributivity (and completeness).",
+        "Reflexivity, symmetry, transitivity, union, power set, induction, unrestricted comprehension.",
+        "Extensionality, pairing, union, power set, continuum hypothesis, universal set (and choice)."
+      ]
     },
     {
       "id": "f5-incomparable",
@@ -175,27 +262,47 @@
       "front": "What three properties make a partial order?",
       "back": "Reflexive, antisymmetric, transitive.",
       "why": "\\(a\\le a\\); \\(a\\le b\\) and \\(b\\le a\\Rightarrow a=b\\); \\(a\\le b\\) and \\(b\\le c\\Rightarrow a\\le c\\).",
-      "from": "Math Lab · Orders: before, after, and incomparable"
+      "from": "Math Lab · Orders: before, after, and incomparable",
+      "wrong": [
+        "Reflexive, symmetric, transitive.",
+        "Irreflexive, symmetric, transitive.",
+        "Reflexive, antisymmetric, total."
+      ]
     },
     {
       "id": "f5-total-well",
       "front": "What is a total order, and what is a well-order?",
       "back": "Total: any two elements can be compared. Well-order: every non-empty subset has a least member.",
-      "from": "Math Lab · Orders: before, after, and incomparable"
+      "from": "Math Lab · Orders: before, after, and incomparable",
+      "wrong": [
+        "Total: any two elements can be compared. Well-order: every non-empty subset has a greatest member.",
+        "Total: every non-empty subset has a least member. Well-order: any two elements can be compared.",
+        "Total: the whole set has a least and a greatest member. Well-order: any two elements can be compared."
+      ]
     },
     {
       "id": "gate-well-ordering",
       "front": "Which of ℕ, ℤ and ℚ is well-ordered (in the usual order)?",
       "back": "Only ℕ.",
       "why": "ℤ and ℚ have subsets with no least member, such as themselves.",
-      "from": "Number Lab · Glossary: well-ordering"
+      "from": "Number Lab · Glossary: well-ordering",
+      "wrong": [
+        "Only ℕ and ℤ.",
+        "Only ℚ.",
+        "All three of them."
+      ]
     },
     {
       "id": "f5-chain",
       "front": "In the \"divides\" order, how many numbers are in the longest chain from 1 to \\(n=2^a3^b5^c\\)?",
       "back": "\\(a+b+c+1\\)",
       "why": "Multiply in one prime at a time.",
-      "from": "Math Lab · Orders: before, after, and incomparable"
+      "from": "Math Lab · Orders: before, after, and incomparable",
+      "wrong": [
+        "\\(a+b+c\\)",
+        "\\((a+1)(b+1)(c+1)\\)",
+        "\\(abc+1\\)"
+      ]
     },
     {
       "id": "a7-turn-flip",
@@ -214,7 +321,12 @@
       "id": "a7-axioms",
       "front": "What four properties make a group?",
       "back": "Closure, associativity, an identity, and inverses.",
-      "from": "Math Lab · Groups: the algebra of symmetry"
+      "from": "Math Lab · Groups: the algebra of symmetry",
+      "wrong": [
+        "Closure, commutativity, an identity, and inverses.",
+        "Closure, associativity, distributivity, and an identity.",
+        "Associativity, commutativity, a zero, and inverses."
+      ]
     },
     {
       "id": "pl-alg-group",
@@ -233,7 +345,12 @@
       "id": "a7-lagrange",
       "front": "Lagrange's theorem?",
       "back": "The size of any subgroup divides the size of the group.",
-      "from": "Math Lab · Groups: the algebra of symmetry"
+      "from": "Math Lab · Groups: the algebra of symmetry",
+      "wrong": [
+        "The size of the group divides the size of any subgroup.",
+        "Every divisor of the size of the group is the size of a subgroup.",
+        "The size of any subgroup is a prime power."
+      ]
     },
     {
       "id": "a8-zero-divisors",
@@ -252,7 +369,12 @@
       "id": "a8-ring-field",
       "front": "What is the difference between a ring and a field?",
       "back": "A ring lets you add, subtract, multiply and distribute; a field also lets you divide by anything nonzero.",
-      "from": "Math Lab · Rings and fields: where division works"
+      "from": "Math Lab · Rings and fields: where division works",
+      "wrong": [
+        "A ring lets you add, subtract, multiply and divide by anything nonzero; a field has no division.",
+        "A ring lets you only add and subtract; a field also lets you multiply and distribute.",
+        "A ring lets you add, multiply and divide, but not subtract; a field also lets you subtract."
+      ]
     },
     {
       "id": "pl-alg-field",
@@ -271,21 +393,36 @@
       "id": "a8-finite-fields",
       "front": "What sizes can a finite field have?",
       "back": "\\(p^k\\): a prime power.",
-      "from": "Math Lab · Rings and fields: where division works"
+      "from": "Math Lab · Rings and fields: where division works",
+      "wrong": [
+        "\\(p\\): a prime, and no other size.",
+        "\\(2^k\\): a power of two.",
+        "\\(n\\): any whole number above 1."
+      ]
     },
     {
       "id": "gate-induction",
       "front": "How does proof by induction work?",
       "back": "Prove P(0); prove P(n) implies P(n + 1); conclude P(n) for all n.",
       "why": "Transfinite induction goes past ω by adding a case for limit ordinals.",
-      "from": "Number Lab · Glossary: induction"
+      "from": "Number Lab · Glossary: induction",
+      "wrong": [
+        "Prove P(0); prove P(n + 1) implies P(n); conclude P(n) for all n.",
+        "Prove P(0), P(1) and P(2); see the pattern; conclude P(n) for all n.",
+        "Assume P(n) for all n; check that P(0) holds; conclude P(n + 1) for all n."
+      ]
     },
     {
       "id": "gate-contradiction",
       "front": "How does proof by contradiction work?",
       "back": "Assume the statement is false, derive something impossible, and conclude it is true.",
       "why": "The standard tool for proving that something does not exist, such as a fraction equal to √2.",
-      "from": "Number Lab · Glossary: proof by contradiction"
+      "from": "Number Lab · Glossary: proof by contradiction",
+      "wrong": [
+        "Assume the statement is true, derive something true, and conclude it is true.",
+        "Assume the statement is true, derive something impossible, and conclude it is true.",
+        "Assume the statement is false, fail to find an example of it, and conclude it is false."
+      ]
     }
   ]
 }
