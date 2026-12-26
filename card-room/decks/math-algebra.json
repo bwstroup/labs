@@ -27,13 +27,23 @@
       "front": "What is \\(1+2+\\cdots+n\\)?",
       "back": "\\(\\frac{n(n+1)}{2}\\)",
       "why": "Put a second copy of the dot triangle upside down beside the first: together they make an n by (n + 1) rectangle.",
-      "from": "Math Lab · Patterns: what comes next, and why"
+      "from": "Math Lab · Patterns: what comes next, and why",
+      "wrong": [
+        "\\(\\frac{n(n-1)}{2}\\)",
+        "\\(\\frac{n^2}{2}\\)",
+        "\\(n(n+1)\\)"
+      ]
     },
     {
       "id": "a1-even-spaced",
       "front": "How do you add up any evenly spaced list of numbers?",
       "back": "Sum = count × (first + last) ÷ 2.",
-      "from": "Math Lab · Patterns: what comes next, and why"
+      "from": "Math Lab · Patterns: what comes next, and why",
+      "wrong": [
+        "Sum = count × (last − first) ÷ 2.",
+        "Sum = (count + 1) × (first + last) ÷ 2.",
+        "Sum = (count − 1) × (first + last) ÷ 2."
+      ]
     },
     {
       "id": "pl-alg-sum20",
@@ -53,7 +63,13 @@
       "front": "Joining every pair of points on a circle gives 1, 2, 4, 8, 16 pieces for 1 to 5 points. How many for 6 points?",
       "back": "31, not 32.",
       "why": "Checking cases is not proof: the doubling pattern breaks at 6 points.",
-      "from": "Math Lab · Patterns: what comes next, and why"
+      "from": "Math Lab · Patterns: what comes next, and why",
+      "right": "31",
+      "wrong": [
+        "32",
+        "30",
+        "33"
+      ]
     },
     {
       "id": "a2-boxes",
@@ -73,20 +89,35 @@
       "front": "What is the one rule for keeping an equation true while you solve it?",
       "back": "Do the same thing to both sides.",
       "why": "An equation is a level beam: whatever you do to one pan, do to the other.",
-      "from": "Math Lab · Missing numbers: keeping the balance"
+      "from": "Math Lab · Missing numbers: keeping the balance",
+      "wrong": [
+        "Do opposite things to the two sides.",
+        "Do the same thing to every single term.",
+        "Keep every unknown on the same side."
+      ]
     },
     {
       "id": "a2-linear-solve",
       "front": "Solve \\(ax+b=c\\) for x.",
       "back": "\\(x=\\frac{c-b}{a}\\), provided \\(a\\ne0\\).",
       "why": "Undo the adding first, then undo the multiplying.",
-      "from": "Math Lab · Missing numbers: keeping the balance"
+      "from": "Math Lab · Missing numbers: keeping the balance",
+      "wrong": [
+        "\\(x=\\frac{b-c}{a}\\), provided \\(a\\ne0\\).",
+        "\\(x=\\frac{c}{a}-b\\), provided \\(a\\ne0\\).",
+        "\\(x=\\frac{c+b}{a}\\), provided \\(a\\ne0\\)."
+      ]
     },
     {
       "id": "a2-never-divide",
       "front": "When solving an equation, what must you never divide both sides by?",
       "back": "Anything that might be zero.",
-      "from": "Math Lab · Missing numbers: keeping the balance"
+      "from": "Math Lab · Missing numbers: keeping the balance",
+      "wrong": [
+        "Anything that might be negative.",
+        "Anything that might be irrational.",
+        "Anything smaller than one."
+      ]
     },
     {
       "id": "pl-alg-4x3",
@@ -118,13 +149,23 @@
       "id": "a3-slope-intercept",
       "front": "In \\(y=mx+b\\), what do m and b mean?",
       "back": "m is the slope; b is the starting height, where the line crosses the y-axis.",
-      "from": "Math Lab · Variables and straight lines"
+      "from": "Math Lab · Variables and straight lines",
+      "wrong": [
+        "m is the slope; b is where the line crosses the x-axis, its starting point across.",
+        "m is the starting height, where the line crosses the y-axis; b is the slope.",
+        "m is the angle to the x-axis in degrees; b is the height where x = 1."
+      ]
     },
     {
       "id": "a3-two-points",
       "front": "Find the slope m and intercept b of the line through \\((x_1,y_1)\\) and \\((x_2,y_2)\\).",
       "back": "\\(m=\\frac{y_2-y_1}{x_2-x_1}\\), \\(b=y_1-mx_1\\)",
-      "from": "Math Lab · Variables and straight lines"
+      "from": "Math Lab · Variables and straight lines",
+      "wrong": [
+        "\\(m=\\frac{x_2-x_1}{y_2-y_1}\\), \\(b=y_1-mx_1\\)",
+        "\\(m=\\frac{y_2-y_1}{x_2-x_1}\\), \\(b=x_1-my_1\\)",
+        "\\(m=\\frac{y_2+y_1}{x_2+x_1}\\), \\(b=y_1+mx_1\\)"
+      ]
     },
     {
       "id": "pl-alg-slope",
@@ -143,14 +184,24 @@
       "id": "a3-simultaneous",
       "front": "Solving two linear equations together means finding what, on a graph?",
       "back": "The point where the two lines cross.",
-      "from": "Math Lab · Variables and straight lines"
+      "from": "Math Lab · Variables and straight lines",
+      "wrong": [
+        "The points where the lines cross the axes.",
+        "The point where the two slopes are equal.",
+        "The region that lies below both lines."
+      ]
     },
     {
       "id": "a3-circle",
       "front": "What is the equation of a circle of radius r centred at the origin?",
       "back": "\\(x^2+y^2=r^2\\)",
       "why": "Lines are the first-degree equations; circles, ellipses, parabolas and hyperbolas are exactly the second-degree ones.",
-      "from": "Math Lab · Variables and straight lines"
+      "from": "Math Lab · Variables and straight lines",
+      "wrong": [
+        "\\(x^2+y^2=r\\)",
+        "\\(x+y=r^2\\)",
+        "\\(x^2-y^2=r^2\\)"
+      ]
     },
     {
       "id": "a4-undo",
@@ -169,20 +220,35 @@
       "id": "a4-function-def",
       "front": "What makes a rule a function?",
       "back": "Each input has exactly one output.",
-      "from": "Math Lab · Functions: machines and their inverses"
+      "from": "Math Lab · Functions: machines and their inverses",
+      "wrong": [
+        "Each output has exactly one input.",
+        "Every possible output is reached.",
+        "Each input has at least one output."
+      ]
     },
     {
       "id": "a4-inverse-graph",
       "front": "How do you get the graph of an inverse function, and which functions have one?",
       "back": "Reflect the graph in the line y = x; only one-to-one functions have an inverse.",
-      "from": "Math Lab · Functions: machines and their inverses"
+      "from": "Math Lab · Functions: machines and their inverses",
+      "wrong": [
+        "Reflect the graph in the x-axis; only one-to-one functions have an inverse.",
+        "Reflect the graph in the line y = x; every continuous function has an inverse.",
+        "Turn the graph by 90° about the origin; only increasing functions have an inverse."
+      ]
     },
     {
       "id": "a4-inverse-composite",
       "front": "What is the inverse of a composite \\(f\\circ g\\)?",
       "back": "\\((f\\circ g)^{-1}=g^{-1}\\circ f^{-1}\\)",
       "why": "Undo in reverse order: shoes off before socks.",
-      "from": "Math Lab · Functions: machines and their inverses"
+      "from": "Math Lab · Functions: machines and their inverses",
+      "wrong": [
+        "\\((f\\circ g)^{-1}=f^{-1}\\circ g^{-1}\\)",
+        "\\((f\\circ g)^{-1}=g\\circ f\\)",
+        "\\((f\\circ g)^{-1}=g^{-1}\\circ f\\)"
+      ]
     },
     {
       "id": "a5-from-roots",
@@ -202,21 +268,36 @@
       "front": "If \\(p(r)=0\\), what does that tell you about \\(p(x)\\)?",
       "back": "\\((x-r)\\) is a factor of \\(p(x)\\).",
       "why": "The factor theorem: root r ⇔ factor (x − r).",
-      "from": "Math Lab · Polynomials: built from their roots"
+      "from": "Math Lab · Polynomials: built from their roots",
+      "wrong": [
+        "\\((x+r)\\) is a factor of \\(p(x)\\).",
+        "\\((x-r)^2\\) is a factor of \\(p(x)\\).",
+        "\\(r\\) is the constant term of \\(p(x)\\)."
+      ]
     },
     {
       "id": "a5-viete",
       "front": "For a cubic with leading term x³ and roots r₁, r₂, r₃, what are the x² coefficient and the constant term?",
       "back": "\\(-(r_1+r_2+r_3)\\) and \\(-r_1r_2r_3\\).",
       "why": "\\((x-r_1)(x-r_2)(x-r_3)=x^3-(r_1+r_2+r_3)x^2+(r_1r_2+r_1r_3+r_2r_3)x-r_1r_2r_3\\). Coefficients are sums and products of roots (Viète).",
-      "from": "Math Lab · Polynomials: built from their roots"
+      "from": "Math Lab · Polynomials: built from their roots",
+      "wrong": [
+        "\\((r_1+r_2+r_3)\\) and \\(r_1r_2r_3\\).",
+        "\\(-(r_1+r_2+r_3)\\) and \\(+r_1r_2r_3\\).",
+        "\\(-r_1r_2r_3\\) and \\(-(r_1+r_2+r_3)\\)."
+      ]
     },
     {
       "id": "a5-quadratic",
       "front": "Solve \\(ax^2+bx+c=0\\).",
       "back": "\\(x=\\frac{-b\\pm\\sqrt{b^2-4ac}}{2a}\\)",
       "why": "The quadratic formula is completing the square, done once in general.",
-      "from": "Math Lab · Polynomials: built from their roots"
+      "from": "Math Lab · Polynomials: built from their roots",
+      "wrong": [
+        "\\(x=\\frac{b\\pm\\sqrt{b^2-4ac}}{2a}\\)",
+        "\\(x=\\frac{-b\\pm\\sqrt{b^2+4ac}}{2a}\\)",
+        "\\(x=\\frac{-b\\pm\\sqrt{b^2-4ac}}{a}\\)"
+      ]
     },
     {
       "id": "pl-alg-roots",
@@ -236,20 +317,35 @@
       "front": "At most how many real roots can a polynomial of degree n have?",
       "back": "n.",
       "why": "It can have fewer: \\(x^2+1\\) has none.",
-      "from": "Number Lab · Glossary: polynomials and roots"
+      "from": "Number Lab · Glossary: polynomials and roots",
+      "wrong": [
+        "n − 1.",
+        "n + 1.",
+        "2n."
+      ]
     },
     {
       "id": "n7-fta",
       "front": "Over the complex numbers, how does every polynomial of degree n factor?",
       "back": "Into n linear factors.",
       "why": "\\(a_nx^n+\\cdots+a_0=a_n(x-z_1)(x-z_2)\\cdots(x-z_n)\\), with every \\(z_k\\in\\mathbb C\\).",
-      "from": "Math Lab · Complex numbers: the quarter turn"
+      "from": "Math Lab · Complex numbers: the quarter turn",
+      "wrong": [
+        "Into n − 1 linear factors.",
+        "Into n distinct linear factors.",
+        "Into n/2 quadratic factors."
+      ]
     },
     {
       "id": "gate-recurrence",
       "front": "How do you solve a linear recurrence such as \\(F_{n+1}=F_n+F_{n-1}\\)?",
       "back": "Try \\(x^n\\); it turns the recurrence into a polynomial equation.",
-      "from": "Number Lab · Glossary: recurrences"
+      "from": "Number Lab · Glossary: recurrences",
+      "wrong": [
+        "Try \\(n^x\\); it turns the recurrence into a polynomial equation.",
+        "Try \\(\\ln n\\); it turns the recurrence into a differential equation.",
+        "Try \\(An+B\\); it turns the recurrence into two linear equations."
+      ]
     },
     {
       "id": "a6-doubling",
@@ -269,26 +365,46 @@
       "front": "What does \\(\\log_by=x\\) mean?",
       "back": "\\(b^x=y\\)",
       "why": "A logarithm is the power you raise b to in order to get y. Logs count steps of multiplying.",
-      "from": "Math Lab · Exponentials and logarithms"
+      "from": "Math Lab · Exponentials and logarithms",
+      "wrong": [
+        "\\(x^b=y\\)",
+        "\\(b^y=x\\)",
+        "\\(y^x=b\\)"
+      ]
     },
     {
       "id": "a6-log-rules",
       "front": "What do logarithms turn products and powers into?",
       "back": "Sums and multiples: \\(\\log(uv)=\\log u+\\log v\\), \\(\\log(u^k)=k\\log u\\).",
-      "from": "Math Lab · Exponentials and logarithms"
+      "from": "Math Lab · Exponentials and logarithms",
+      "wrong": [
+        "Products and powers: \\(\\log(uv)=\\log u\\cdot\\log v\\), \\(\\log(u^k)=(\\log u)^k\\).",
+        "Sums and powers: \\(\\log(uv)=\\log u+\\log v\\), \\(\\log(u^k)=(\\log u)^k\\).",
+        "Sums and shifts: \\(\\log(uv)=\\log u+\\log v\\), \\(\\log(u^k)=k+\\log u\\)."
+      ]
     },
     {
       "id": "a6-change-base",
       "front": "Change of base: write \\(\\log_by\\) using natural logs.",
       "back": "\\(\\log_by=\\frac{\\ln y}{\\ln b}\\)",
-      "from": "Math Lab · Exponentials and logarithms"
+      "from": "Math Lab · Exponentials and logarithms",
+      "wrong": [
+        "\\(\\log_by=\\frac{\\ln b}{\\ln y}\\)",
+        "\\(\\log_by=\\ln y-\\ln b\\)",
+        "\\(\\log_by=\\ln y\\cdot\\ln b\\)"
+      ]
     },
     {
       "id": "a6-doubling-time",
       "front": "Something grows by a fraction r each period. How many periods until it doubles?",
       "back": "\\(t=\\frac{\\ln2}{\\ln(1+r)}\\)",
       "why": "Solve \\((1+r)^t=2\\) by taking logs.",
-      "from": "Math Lab · Exponentials and logarithms"
+      "from": "Math Lab · Exponentials and logarithms",
+      "wrong": [
+        "\\(t=\\frac{\\ln(1+r)}{\\ln2}\\)",
+        "\\(t=\\frac{\\ln2}{1+\\ln r}\\)",
+        "\\(t=\\frac{2}{\\ln(1+r)}\\)"
+      ]
     },
     {
       "id": "pl-alg-log32",
@@ -321,14 +437,24 @@
       "front": "On semi-log axes a curve is a straight line. On log-log axes another is. Which family is each?",
       "back": "Straight on semi-log: exponential. Straight on log-log: power law.",
       "why": "\\(y=Ae^{kx}\\Rightarrow\\ln y=\\ln A+kx\\); \\(y=ax^n\\Rightarrow\\log y=\\log a+n\\log x\\).",
-      "from": "Engineering Lab · Exponentials, logs and power laws"
+      "from": "Engineering Lab · Exponentials, logs and power laws",
+      "wrong": [
+        "Straight on semi-log: power law. Straight on log-log: exponential.",
+        "Straight on semi-log: quadratic. Straight on log-log: power law.",
+        "Straight on semi-log: exponential. Straight on log-log: logarithmic."
+      ]
     },
     {
       "id": "m1-exponent-two-points",
       "front": "A power law y = axⁿ passes through (x₁, y₁) and (x₂, y₂). Find the exponent n.",
       "back": "\\(n=\\frac{\\log(y_2/y_1)}{\\log(x_2/x_1)}\\)",
       "why": "It is the slope of the line on log-log axes.",
-      "from": "Engineering Lab · Exponentials, logs and power laws"
+      "from": "Engineering Lab · Exponentials, logs and power laws",
+      "wrong": [
+        "\\(n=\\frac{\\log(x_2/x_1)}{\\log(y_2/y_1)}\\)",
+        "\\(n=\\frac{\\log(y_2-y_1)}{\\log(x_2-x_1)}\\)",
+        "\\(n=\\log\\frac{y_2/y_1}{x_2/x_1}\\)"
+      ]
     }
   ]
 }

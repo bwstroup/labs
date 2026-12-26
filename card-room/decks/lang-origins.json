@@ -12,7 +12,12 @@
       "front": "Roughly what share of English words come from Latin, French and Germanic?",
       "back": "About 29% Latin, 29% French and 26% Germanic.",
       "why": "Full estimate: Latin 29%; French 29%; Germanic (Old English, Old Norse, Dutch) 26%; Greek 6%; Other languages 6%; Names of people and places 4%. These are estimates from a famous 1973 study of about 80,000 English words. The everyday words you use most, like the, water, and house, come mostly from Old English.",
-      "from": "Word Lab · Word origins"
+      "from": "Word Lab · Word origins",
+      "wrong": [
+        "About 15% Latin, 15% French and 60% Germanic.",
+        "About 45% Latin, 10% French and 35% Germanic.",
+        "About 10% Latin, 50% French and 30% Germanic."
+      ]
     },
     {
       "id": "lang-sky",
@@ -1019,297 +1024,522 @@
       "front": "Eponym: who is <b>sandwich</b> named after?",
       "back": "John Montagu, the Earl of Sandwich",
       "why": "A story says he ate meat between bread so he could keep playing cards. Nobody knows if it's true. Meaning: food between two slices of bread. It's named after the Earl of Sandwich, who lived in the 1700s.",
-      "from": "Word Lab · Named after people"
+      "from": "Word Lab · Named after people",
+      "wrong": [
+        "John Russell, the Duke of Sandwich",
+        "Edward Sandwich, a London innkeeper",
+        "Henry Sandwich, a naval cook"
+      ]
     },
     {
       "id": "epo-saxophone",
       "front": "Eponym: who is <b>saxophone</b> named after?",
       "back": "Adolphe Sax",
       "why": "A Belgian instrument maker who invented it in the 1840s.",
-      "from": "Word Lab · Named after people"
+      "from": "Word Lab · Named after people",
+      "wrong": [
+        "Antoine Saxe",
+        "Hermann Sachs",
+        "Maurice de Saxe"
+      ]
     },
     {
       "id": "epo-braille",
       "front": "Eponym: who is <b>braille</b> named after?",
       "back": "Louis Braille",
       "why": "He lost his sight as a small child and invented his reading system at 15.",
-      "from": "Word Lab · Named after people"
+      "from": "Word Lab · Named after people",
+      "wrong": [
+        "Charles Braille",
+        "Valentin Braille",
+        "Louis Brayer"
+      ]
     },
     {
       "id": "epo-teddy-bear",
       "front": "Eponym: who is <b>teddy bear</b> named after?",
       "back": "President Theodore \"Teddy\" Roosevelt",
       "why": "On a 1902 hunting trip, he refused to shoot a bear that had been tied up. A toy maker named a bear after him.",
-      "from": "Word Lab · Named after people"
+      "from": "Word Lab · Named after people",
+      "wrong": [
+        "President William \"Teddy\" Howard Taft",
+        "Prince Edward \"Teddy\" of Wales",
+        "Toy maker Theodor \"Teddy\" Steiff"
+      ]
     },
     {
       "id": "epo-ferris-wheel",
       "front": "Eponym: who is <b>Ferris wheel</b> named after?",
       "back": "George Ferris",
       "why": "He built a giant one for the 1893 World's Fair in Chicago.",
-      "from": "Word Lab · Named after people"
+      "from": "Word Lab · Named after people",
+      "wrong": [
+        "William Ferris",
+        "Ferris Burnham",
+        "Henry Ferris"
+      ]
     },
     {
       "id": "epo-diesel",
       "front": "Eponym: who is <b>diesel</b> named after?",
       "back": "Rudolf Diesel",
       "why": "A German engineer who invented the diesel engine.",
-      "from": "Word Lab · Named after people"
+      "from": "Word Lab · Named after people",
+      "wrong": [
+        "Karl Diesel",
+        "Gottlieb Diesel",
+        "Rudolf Diessel"
+      ]
     },
     {
       "id": "epo-leotard",
       "front": "Eponym: who is <b>leotard</b> named after?",
       "back": "Jules Léotard",
       "why": "A French acrobat who wore one.",
-      "from": "Word Lab · Named after people"
+      "from": "Word Lab · Named after people",
+      "wrong": [
+        "Marius Léotard",
+        "Jules Liotard",
+        "Henri Léotard"
+      ]
     },
     {
       "id": "epo-cardigan",
       "front": "Eponym: who is <b>cardigan</b> named after?",
       "back": "the Earl of Cardigan",
       "why": "A British army officer who wore the knitted jacket.",
-      "from": "Word Lab · Named after people"
+      "from": "Word Lab · Named after people",
+      "wrong": [
+        "the Duke of Cardigan",
+        "the Bishop of Cardigan",
+        "the Marquess of Cardigan"
+      ]
     },
     {
       "id": "epo-fahrenheit",
       "front": "Eponym: who is <b>Fahrenheit</b> named after?",
       "back": "Daniel Gabriel Fahrenheit",
       "why": "A scientist who made the temperature scale.",
-      "from": "Word Lab · Named after people"
+      "from": "Word Lab · Named after people",
+      "wrong": [
+        "Johann Wilhelm Fahrenheit",
+        "Otto Friedrich Fahrenheit",
+        "Gabriel Anton Fahrenheit"
+      ]
     },
     {
       "id": "epo-celsius",
       "front": "Eponym: who is <b>Celsius</b> named after?",
       "back": "Anders Celsius",
       "why": "A Swedish astronomer who made the other temperature scale.",
-      "from": "Word Lab · Named after people"
+      "from": "Word Lab · Named after people",
+      "wrong": [
+        "Carl Celsius",
+        "Olof Celsius",
+        "Nils Celsius"
+      ]
     },
     {
       "id": "epo-watt",
       "front": "Eponym: who is <b>watt</b> named after?",
       "back": "James Watt",
       "why": "A Scottish inventor who improved steam engines.",
-      "from": "Word Lab · Named after people"
+      "from": "Word Lab · Named after people",
+      "wrong": [
+        "William Watt",
+        "Robert Watt",
+        "Isaac Watts"
+      ]
     },
     {
       "id": "epo-volt",
       "front": "Eponym: who is <b>volt</b> named after?",
       "back": "Alessandro Volta",
       "why": "An Italian scientist who invented the first battery.",
-      "from": "Word Lab · Named after people"
+      "from": "Word Lab · Named after people",
+      "wrong": [
+        "Luigi Volta",
+        "Giuseppe Volta",
+        "Alessandro Voltini"
+      ]
     },
     {
       "id": "epo-boycott",
       "front": "Eponym: who is <b>boycott</b> named after?",
       "back": "Charles Boycott",
       "why": "In 1880, his Irish neighbors refused to work for him or sell to him.",
-      "from": "Word Lab · Named after people"
+      "from": "Word Lab · Named after people",
+      "wrong": [
+        "William Boycott",
+        "Geoffrey Boycott",
+        "James Boycott"
+      ]
     },
     {
       "id": "epo-poinsettia",
       "front": "Eponym: who is <b>poinsettia</b> named after?",
       "back": "Joel Poinsett",
       "why": "The first U.S. minister to Mexico, who brought the plant to America.",
-      "from": "Word Lab · Named after people"
+      "from": "Word Lab · Named after people",
+      "wrong": [
+        "Henri Poinset",
+        "Louis Poinsot",
+        "Paul Poinsette"
+      ]
     },
     {
       "id": "epo-silhouette",
       "front": "Eponym: who is <b>silhouette</b> named after?",
       "back": "Étienne de Silhouette",
       "why": "A French official in 1759. The name may have stuck because he was famous for being cheap, and shadow pictures were cheap art.",
-      "from": "Word Lab · Named after people"
+      "from": "Word Lab · Named after people",
+      "wrong": [
+        "Antoine de Silhouette",
+        "Jacques Silhouette",
+        "François de la Silhouette"
+      ]
     },
     {
       "id": "epo-graham-cracker",
       "front": "Eponym: who is <b>graham cracker</b> named after?",
       "back": "Sylvester Graham",
       "why": "A minister who wanted people to eat plain, healthy food.",
-      "from": "Word Lab · Named after people"
+      "from": "Word Lab · Named after people",
+      "wrong": [
+        "William Graham",
+        "Thomas Graham",
+        "Graham Kellogg"
+      ]
     },
     {
       "id": "topo-hamburger",
       "front": "Toponym: what place is <b>hamburger</b> named after?",
       "back": "Hamburg, Germany",
-      "from": "Word Lab · Named after places"
+      "from": "Word Lab · Named after places",
+      "wrong": [
+        "Homburg, Germany",
+        "Hamburg, New York",
+        "Hanover, Germany"
+      ]
     },
     {
       "id": "topo-frankfurter",
       "front": "Toponym: what place is <b>frankfurter</b> named after?",
       "back": "Frankfurt, Germany",
-      "from": "Word Lab · Named after places"
+      "from": "Word Lab · Named after places",
+      "wrong": [
+        "Frankfort, Kentucky",
+        "Frankenberg, Germany",
+        "Franconia, Germany"
+      ]
     },
     {
       "id": "topo-jeans",
       "front": "Toponym: what place is <b>jeans</b> named after?",
       "back": "Genoa, Italy",
       "why": "Sailors there wore tough cotton pants.",
-      "from": "Word Lab · Named after places"
+      "from": "Word Lab · Named after places",
+      "wrong": [
+        "Geneva, Switzerland",
+        "Aix-en-Provence, France",
+        "Jaén, Spain"
+      ]
     },
     {
       "id": "topo-denim",
       "front": "Toponym: what place is <b>denim</b> named after?",
       "back": "Nîmes, France",
       "why": "Serge de Nîmes was a fabric \"from Nîmes.\"",
-      "from": "Word Lab · Named after places"
+      "from": "Word Lab · Named after places",
+      "wrong": [
+        "Reims, France",
+        "Denain, France",
+        "Nantes, France"
+      ]
     },
     {
       "id": "topo-marathon",
       "front": "Toponym: what place is <b>marathon</b> named after?",
       "back": "Marathon, Greece",
       "why": "A legend says a runner ran from Marathon to Athens to announce a victory.",
-      "from": "Word Lab · Named after places"
+      "from": "Word Lab · Named after places",
+      "wrong": [
+        "Mount Marathon, Crete",
+        "Marathon, Turkey",
+        "Marathon, Cyprus"
+      ]
     },
     {
       "id": "topo-cheddar",
       "front": "Toponym: what place is <b>cheddar</b> named after?",
       "back": "Cheddar, England",
-      "from": "Word Lab · Named after places"
+      "from": "Word Lab · Named after places",
+      "wrong": [
+        "Chester, England",
+        "Cheadle, England",
+        "Chedworth, England"
+      ]
     },
     {
       "id": "topo-tuxedo",
       "front": "Toponym: what place is <b>tuxedo</b> named after?",
       "back": "Tuxedo Park, New York",
-      "from": "Word Lab · Named after places"
+      "from": "Word Lab · Named after places",
+      "wrong": [
+        "Tuxedo Hall, London",
+        "Tuxedo Beach, Florida",
+        "Tucson, Arizona"
+      ]
     },
     {
       "id": "topo-canary",
       "front": "Toponym: what place is <b>canary</b> named after?",
       "back": "the Canary Islands",
       "why": "The islands were named after dogs! In Latin they were the Canariae Insulae, the \"islands of dogs.\"",
-      "from": "Word Lab · Named after places"
+      "from": "Word Lab · Named after places",
+      "wrong": [
+        "Canary Wharf",
+        "the Canara Coast",
+        "the city of Calgary"
+      ]
     },
     {
       "id": "topo-turkey",
       "front": "Toponym: what place is <b>turkey</b> named after?",
       "back": "the country Turkey",
       "why": "People mixed up the American bird with an African bird that was sold through Turkey.",
-      "from": "Word Lab · Named after places"
+      "from": "Word Lab · Named after places",
+      "wrong": [
+        "the city Turku",
+        "the region Turkestan",
+        "the town Torquay"
+      ]
     },
     {
       "id": "topo-peach",
       "front": "Toponym: what place is <b>peach</b> named after?",
       "back": "Persia",
       "why": "Romans called it the \"Persian apple.\"",
-      "from": "Word Lab · Named after places"
+      "from": "Word Lab · Named after places",
+      "wrong": [
+        "Phoenicia",
+        "Pisa",
+        "Pergamon"
+      ]
     },
     {
       "id": "topo-cantaloupe",
       "front": "Toponym: what place is <b>cantaloupe</b> named after?",
       "back": "Cantalupo, Italy",
       "why": "a town near Rome",
-      "from": "Word Lab · Named after places"
+      "from": "Word Lab · Named after places",
+      "wrong": [
+        "Guadeloupe, France",
+        "Canterbury, England",
+        "Catalonia, Spain"
+      ]
     },
     {
       "id": "topo-magnet",
       "front": "Toponym: what place is <b>magnet</b> named after?",
       "back": "Magnesia, Greece",
       "why": "a region where natural magnet stones were found",
-      "from": "Word Lab · Named after places"
+      "from": "Word Lab · Named after places",
+      "wrong": [
+        "Magdeburg, Germany",
+        "Macedonia, Greece",
+        "Magna Graecia, Italy"
+      ]
     },
     {
       "id": "topo-rugby",
       "front": "Toponym: what place is <b>rugby</b> named after?",
       "back": "Rugby School, England",
-      "from": "Word Lab · Named after places"
+      "from": "Word Lab · Named after places",
+      "wrong": [
+        "Rugeley, England",
+        "Rugby Castle, Scotland",
+        "Rügen, Germany"
+      ]
     },
     {
       "id": "topo-badminton",
       "front": "Toponym: what place is <b>badminton</b> named after?",
       "back": "Badminton House, England",
-      "from": "Word Lab · Named after places"
+      "from": "Word Lab · Named after places",
+      "wrong": [
+        "Badminton College, India",
+        "Bodmin Moor, England",
+        "Bedminster, England"
+      ]
     },
     {
       "id": "topo-spa",
       "front": "Toponym: what place is <b>spa</b> named after?",
       "back": "Spa, Belgium",
       "why": "a town famous for its healing springs",
-      "from": "Word Lab · Named after places"
+      "from": "Word Lab · Named after places",
+      "wrong": [
+        "Spalding, England",
+        "Sparta, Greece",
+        "Spalato, Dalmatia"
+      ]
     },
     {
       "id": "farm-why",
       "front": "Why does English have one word for a farm animal and another for its meat (cow / beef)?",
       "back": "After the Normans conquered England in 1066, English farmers raised the animals and French-speaking nobles ate the meat.",
       "why": "That's the famous version. The novelist Walter Scott made it popular in 1819, and the real history is a bit messier, but the word pairs are real.",
-      "from": "Word Lab · Farm words vs. castle words"
+      "from": "Word Lab · Farm words vs. castle words",
+      "wrong": [
+        "After the Vikings settled England in the 800s, Norse farmers raised the animals and English-speaking traders sold the meat.",
+        "After Rome conquered Britain in 43, Celtic farmers raised the animals and Latin-speaking soldiers ate the meat.",
+        "After the Black Death reached England in 1348, English farmers sold the animals and Flemish butchers named the meat."
+      ]
     },
     {
       "id": "farm-cow",
       "front": "Farm word <b>cow</b>: what is its meat called, and from which French word?",
       "back": "beef, from French boeuf",
-      "from": "Word Lab · Farm words vs. castle words"
+      "from": "Word Lab · Farm words vs. castle words",
+      "wrong": [
+        "veal, from French boeuf",
+        "beef, from French bouche",
+        "beef, from French vache"
+      ]
     },
     {
       "id": "farm-pig",
       "front": "Farm word <b>pig</b>: what is its meat called, and from which French word?",
       "back": "pork, from French porc",
-      "from": "Word Lab · Farm words vs. castle words"
+      "from": "Word Lab · Farm words vs. castle words",
+      "wrong": [
+        "pork, from French poulet",
+        "bacon, from French porc",
+        "pork, from French cochon"
+      ]
     },
     {
       "id": "farm-sheep",
       "front": "Farm word <b>sheep</b>: what is its meat called, and from which French word?",
       "back": "mutton, from French mouton",
-      "from": "Word Lab · Farm words vs. castle words"
+      "from": "Word Lab · Farm words vs. castle words",
+      "wrong": [
+        "mutton, from French agneau",
+        "lamb, from French mouton",
+        "mutton, from French moulin"
+      ]
     },
     {
       "id": "farm-calf",
       "front": "Farm word <b>calf</b>: what is its meat called, and from which French word?",
       "back": "veal, from French veau",
-      "from": "Word Lab · Farm words vs. castle words"
+      "from": "Word Lab · Farm words vs. castle words",
+      "wrong": [
+        "veal, from French ville",
+        "veal, from French vache",
+        "beef, from French veau"
+      ]
     },
     {
       "id": "farm-deer",
       "front": "Farm word <b>deer</b>: what is its meat called, and from which French word?",
       "back": "venison, from French venaison",
-      "from": "Word Lab · Farm words vs. castle words"
+      "from": "Word Lab · Farm words vs. castle words",
+      "wrong": [
+        "venison, from French cerf",
+        "venison, from French vin",
+        "mutton, from French venaison"
+      ]
     },
     {
       "id": "farm-chicken",
       "front": "Farm word <b>chicken</b>: what is its meat called, and from which French word?",
       "back": "poultry, from French poulet",
-      "from": "Word Lab · Farm words vs. castle words"
+      "from": "Word Lab · Farm words vs. castle words",
+      "wrong": [
+        "poultry, from French volaille",
+        "poultry, from French poudre",
+        "fowl, from French poulet"
+      ]
     },
     {
       "id": "trip-kingly",
       "front": "English often has a plain Old English word, a French one and a Latin one for one idea. Old English <b>kingly</b>: the French and Latin words?",
       "back": "royal (French), regal (Latin)",
-      "from": "Word Lab · Farm words vs. castle words"
+      "from": "Word Lab · Farm words vs. castle words",
+      "wrong": [
+        "regal (French), royal (Latin)",
+        "lordly (French), royal (Latin)",
+        "royal (French), rural (Latin)"
+      ]
     },
     {
       "id": "trip-ask",
       "front": "English often has a plain Old English word, a French one and a Latin one for one idea. Old English <b>ask</b>: the French and Latin words?",
       "back": "question (French), interrogate (Latin)",
-      "from": "Word Lab · Farm words vs. castle words"
+      "from": "Word Lab · Farm words vs. castle words",
+      "wrong": [
+        "interrogate (French), question (Latin)",
+        "beseech (French), interrogate (Latin)",
+        "question (French), intercede (Latin)"
+      ]
     },
     {
       "id": "trip-rise",
       "front": "English often has a plain Old English word, a French one and a Latin one for one idea. Old English <b>rise</b>: the French and Latin words?",
       "back": "mount (French), ascend (Latin)",
-      "from": "Word Lab · Farm words vs. castle words"
+      "from": "Word Lab · Farm words vs. castle words",
+      "wrong": [
+        "ascend (French), mount (Latin)",
+        "climb (French), ascend (Latin)",
+        "mount (French), descend (Latin)"
+      ]
     },
     {
       "id": "trip-fear",
       "front": "English often has a plain Old English word, a French one and a Latin one for one idea. Old English <b>fear</b>: the French and Latin words?",
       "back": "terror (French), trepidation (Latin)",
-      "from": "Word Lab · Farm words vs. castle words"
+      "from": "Word Lab · Farm words vs. castle words",
+      "wrong": [
+        "trepidation (French), terror (Latin)",
+        "dread (French), trepidation (Latin)",
+        "terror (French), temerity (Latin)"
+      ]
     },
     {
       "id": "trip-goodness",
       "front": "English often has a plain Old English word, a French one and a Latin one for one idea. Old English <b>goodness</b>: the French and Latin words?",
       "back": "virtue (French), probity (Latin)",
-      "from": "Word Lab · Farm words vs. castle words"
+      "from": "Word Lab · Farm words vs. castle words",
+      "wrong": [
+        "probity (French), virtue (Latin)",
+        "worth (French), probity (Latin)",
+        "virtue (French), probation (Latin)"
+      ]
     },
     {
       "id": "trip-fast",
       "front": "English often has a plain Old English word, a French one and a Latin one for one idea. Old English <b>fast</b>: the French and Latin words?",
       "back": "firm (French), secure (Latin)",
-      "from": "Word Lab · Farm words vs. castle words"
+      "from": "Word Lab · Farm words vs. castle words",
+      "wrong": [
+        "secure (French), firm (Latin)",
+        "steady (French), secure (Latin)",
+        "firm (French), rapid (Latin)"
+      ]
     },
     {
       "id": "cousins-why",
       "front": "Why do night, Nacht, noche, nuit and nox look alike?",
       "back": "They all grew from one ancient language, Proto-Indo-European, spoken more than 5,000 years ago.",
       "why": "Linguists rebuilt it by comparing its descendants.",
-      "from": "Word Lab · Cousin words"
+      "from": "Word Lab · Cousin words",
+      "wrong": [
+        "They all grew from Latin, which Roman soldiers carried across Europe about 2,000 years ago.",
+        "They were all borrowed from Ancient Greek, the language of learning, more than 2,500 years ago.",
+        "They look alike by chance; their families are unrelated and settled on similar sounds."
+      ]
     },
     {
       "id": "latin-night",
@@ -1371,254 +1601,468 @@
       "id": "hist-printing-froze-the-spellings",
       "front": "Who set up England’s first printing press, when, and what did it do to spelling?",
       "back": "William Caxton, 1476. Printed books spread fixed spellings while speech kept changing.",
-      "from": "Word Lab · Spelling history"
+      "from": "Word Lab · Spelling history",
+      "wrong": [
+        "Johannes Gutenberg, 1455. Printed books replaced local spellings while speech stayed the same.",
+        "William Tyndale, 1526. Printed Bibles spread phonetic spellings while speech kept changing.",
+        "William Caxton, 1576. Printed books reformed old spellings to match the way people now spoke."
+      ]
     },
     {
       "id": "hist-the-great-vowel-shift",
       "front": "What was the Great Vowel Shift?",
       "back": "A slow change in English long vowels between about 1400 and 1700. The sounds moved; the spellings stayed put.",
       "why": "Bite used to sound like “beet,” and house sounded like “hoose.”",
-      "from": "Word Lab · Spelling history"
+      "from": "Word Lab · Spelling history",
+      "wrong": [
+        "A slow change in English long vowels between about 700 and 1000. The sounds moved; the spellings moved with them.",
+        "A slow change in English short vowels between about 1400 and 1700. The spellings moved; the sounds stayed put.",
+        "A quick change in English long vowels just after 1066. French sounds arrived; the spellings stayed put."
+      ]
     },
     {
       "id": "hist-words-from-everywhere",
       "front": "Why do chef, choir and yacht follow different spelling rules?",
       "back": "English borrows words from hundreds of languages and often keeps their spelling.",
-      "from": "Word Lab · Spelling history"
+      "from": "Word Lab · Spelling history",
+      "wrong": [
+        "English respells borrowed words to match how each one sounded in Old English.",
+        "English builds new words from Latin roots and often keeps the Latin spelling.",
+        "English printers each chose their own spellings and never agreed on one."
+      ]
     },
     {
       "id": "weird-knight",
       "front": "Spelling story: why is <b>knight</b> spelled that way when it is said “NITE”?",
       "back": "The K and the GH were once spoken. Around 1400, knight sounded a bit like \"k-nikht.\"",
-      "from": "Word Lab · Spelling history"
+      "from": "Word Lab · Spelling history",
+      "wrong": [
+        "The K and the GH were added by printers. Around 1500, knight was respelled to match \"k-night.\"",
+        "The K and the GH came from French. Around 1100, knight sounded a bit like \"k-nift.\"",
+        "The K and the GH were never spoken. Around 1400, they were added to tell knight from night."
+      ]
     },
     {
       "id": "weird-colonel",
       "front": "Spelling story: why is <b>colonel</b> spelled that way when it is said “KUR-nul”?",
       "back": "English borrowed the spelling from Italian colonnello but the sound from French coronel.",
       "from": "Word Lab · Spelling history",
-      "why": "Meaning: an officer in the army. It has no R, but we say it like kernel."
+      "why": "Meaning: an officer in the army. It has no R, but we say it like kernel.",
+      "wrong": [
+        "English borrowed the spelling from French coronel but the sound from Italian colonnello.",
+        "English borrowed the spelling from Latin colonia but the sound from German Kernel.",
+        "English borrowed the spelling from Spanish coronel but the sound from Dutch kornel."
+      ]
     },
     {
       "id": "weird-wednesday",
       "front": "Spelling story: why is <b>Wednesday</b> spelled that way when it is said “WENZ-day”?",
       "back": "It was Woden's day in Old English. People stopped saying the D, but the spelling kept it.",
       "from": "Word Lab · Spelling history",
-      "why": "Meaning: the middle day of the week. It's \"Woden's day,\" and it has a silent D."
+      "why": "Meaning: the middle day of the week. It's \"Woden's day,\" and it has a silent D.",
+      "wrong": [
+        "It was the wedding day in Old English. People stopped saying the D, but the spelling kept it.",
+        "It was Woden's day in Old English. Nobody ever said the D, but scholars added it later.",
+        "It was the week's middle day in Old Norse. The D was added to match Latin dies."
+      ]
     },
     {
       "id": "weird-island",
       "front": "Spelling story: why is <b>island</b> spelled that way when it is said “EYE-lund”?",
       "back": "It used to be spelled iland. In the 1500s, people added an S because they wrongly thought it came from the French word isle.",
-      "from": "Word Lab · Spelling history"
+      "from": "Word Lab · Spelling history",
+      "right": "It used to be spelled iland. In the 1500s, an S was added by mistake, as if it came from French isle.",
+      "wrong": [
+        "It used to be spelled isleland. In the 1500s, the first L and E were dropped but the S from isle stayed.",
+        "It used to be said “IZ-land.” In the 1500s, people stopped saying the S, but the spelling kept it.",
+        "It used to be spelled iland. In the 1500s, an S was added by mistake, as if it came from Dutch eiland."
+      ]
     },
     {
       "id": "weird-debt",
       "front": "Spelling story: why is <b>debt</b> spelled that way when it is said “DET”?",
       "back": "Scholars in the 1500s added the B so it would look like the Latin word debitum. Nobody ever said it.",
-      "from": "Word Lab · Spelling history"
+      "from": "Word Lab · Spelling history",
+      "wrong": [
+        "Printers in the 1500s added the B so it would look like the German word. Everybody once said it.",
+        "The B was spoken until the 1500s, as in the Latin word debitum. Then people stopped saying it.",
+        "Scholars in the 1500s added the B to tell it apart from the word death. Nobody ever said it."
+      ]
     },
     {
       "id": "weird-receipt",
       "front": "Spelling story: why is <b>receipt</b> spelled that way when it is said “rih-SEET”?",
       "back": "The P was added to match the Latin word recepta. It was never spoken in English.",
-      "from": "Word Lab · Spelling history"
+      "from": "Word Lab · Spelling history",
+      "wrong": [
+        "The P was once spoken, as in the French word recepte. It fell silent in English.",
+        "The P was added to match the word recipe. It was spoken until the 1700s.",
+        "The P was added by printers to tell it from reseat. It was never in the Latin."
+      ]
     },
     {
       "id": "weird-ghost",
       "front": "Spelling story: why is <b>ghost</b> spelled that way when it is said “GOHST”?",
       "back": "It used to be spelled gost. Printers who came from Flanders, now part of Belgium, probably added the H in the 1400s, because their word was gheest.",
-      "from": "Word Lab · Spelling history"
+      "from": "Word Lab · Spelling history",
+      "right": "It used to be spelled gost. Printers from Flanders probably added the H in the 1400s; their word was gheest.",
+      "wrong": [
+        "It used to be spelled gost. Scholars probably added the H in the 1500s to match the Greek word ghostos.",
+        "It used to be spelled ghast. The H was spoken until the 1400s, and then only the spelling kept it.",
+        "It used to be spelled gost. Norman scribes probably added the H in the 1100s; their word was ghoste."
+      ]
     },
     {
       "id": "weird-women",
       "front": "Spelling story: why is <b>women</b> spelled that way when it is said “WIM-in”?",
       "back": "The O says a short I. The word used to be wifmen, and its sounds shifted over hundreds of years while the spelling stayed close to the old one.",
-      "from": "Word Lab · Spelling history"
+      "from": "Word Lab · Spelling history",
+      "right": "The O says a short I. The word was once wifmen; its sounds shifted while the spelling stayed close to the old one.",
+      "wrong": [
+        "The O says a short I. The word was once wombmen; its sounds shifted after the B was dropped.",
+        "The O says a short I. The word was once wimmen; printers changed the I to an O to match the word men.",
+        "The O says a short I. The word was once womanen; its sounds shifted when the Danish plural was borrowed."
+      ]
     },
     {
       "id": "weird-one",
       "front": "Spelling story: why is <b>one</b> spelled that way when it is said “WUN”?",
       "back": "The W sound crept in during the 1400s in some parts of England and spread everywhere. The spelling never got a W.",
-      "from": "Word Lab · Spelling history"
+      "from": "Word Lab · Spelling history",
+      "wrong": [
+        "The W sound was there in Old English and was dropped in most of England. The spelling lost its W in the 1400s.",
+        "The W sound came in with Norman French in the 1100s. Scribes refused to write the W.",
+        "The W sound was added in the 1700s to match the word won. The spelling never got a W."
+      ]
     },
     {
       "id": "weird-choir",
       "front": "Spelling story: why is <b>choir</b> spelled that way when it is said “KWIRE”?",
       "back": "It used to be spelled quire! In the 1600s it was respelled to look more like the Latin word chorus.",
-      "from": "Word Lab · Spelling history"
+      "from": "Word Lab · Spelling history",
+      "wrong": [
+        "It used to be spelled quire! In the 1600s it was respelled to look more like the French word choisir.",
+        "It used to be spelled choros! In the 1600s it was respelled to look more like the Italian word coro.",
+        "It used to be spelled kwire! In the 1400s it was respelled by Flemish printers to match the word chair."
+      ]
     },
     {
       "id": "weird-business",
       "front": "Spelling story: why is <b>business</b> spelled that way when it is said “BIZ-ness”?",
       "back": "It's busy plus ness, but the I is silent and the U says a short I.",
-      "from": "Word Lab · Spelling history"
+      "from": "Word Lab · Spelling history",
+      "wrong": [
+        "It's bus plus iness, but the I is silent and the U says a short I.",
+        "It's busy plus ness, but the I is silent and the U says a short E.",
+        "It's from French besogne plus ness; the I is silent and the U was added."
+      ]
     },
     {
       "id": "weird-arkansas",
       "front": "Spelling story: why is <b>Arkansas</b> spelled that way when it is said “AR-kun-saw”?",
       "back": "French explorers wrote down a Native name in French spelling. In 1881, the state made AR-kun-saw the official way to say it.",
-      "from": "Word Lab · Spelling history"
+      "from": "Word Lab · Spelling history",
+      "wrong": [
+        "Spanish explorers wrote down a Native name in Spanish spelling. In 1836, the state made AR-kun-saw the official way to say it.",
+        "English settlers added “Ar” to the name Kansas. In 1881, the state made AR-kun-saw the official way to say it.",
+        "French explorers named it after a town in France. In 1803, the U.S. Congress made AR-kun-saw the official way to say it."
+      ]
     },
     {
       "id": "weird-worcestershire",
       "front": "Spelling story: why is <b>Worcestershire</b> spelled that way when it is said “WUSS-ter-sher”?",
       "back": "Named after the English county of Worcestershire. Most of its letters are skipped when you say it!",
-      "from": "Word Lab · Spelling history"
+      "from": "Word Lab · Spelling history",
+      "wrong": [
+        "Named after a sauce maker called Worcester. Most of its letters are skipped when you say it!",
+        "Named after the English city of Wooster. Its extra letters were added by printers!",
+        "Named after the English county of Worcestershire. Its middle letters were never spoken by anyone!"
+      ]
     },
     {
       "id": "weird-queue",
       "front": "Spelling story: why is <b>queue</b> spelled that way when it is said “KYOO”?",
       "back": "It's French for \"tail.\" A line of people is like a long tail.",
       "from": "Word Lab · Spelling history",
-      "why": "Meaning: a line of people waiting. Say the Q, and the other four letters are silent."
+      "why": "Meaning: a line of people waiting. Say the Q, and the other four letters are silent.",
+      "wrong": [
+        "It's French for \"wait.\" A line of people is waiting its turn.",
+        "It's Latin for \"who.\" A line of people shows who is next.",
+        "It's French for \"rope.\" A line of people is like a long rope."
+      ]
     },
     {
       "id": "wotd-onomatopoeia",
       "front": "Word of the day: what does <b>onomatopoeia</b> mean?",
       "back": "A word that sounds like what it means, like buzz<br>Say: on-uh-mat-uh-PEE-uh",
       "why": "It has four vowels in a row: O, E, I, A.",
-      "from": "Word Lab · Word of the day"
+      "from": "Word Lab · Word of the day",
+      "right": "A word that sounds like what it means, like buzz",
+      "wrong": [
+        "A word formed from the first letters of others, like NASA",
+        "A run of words that start with one sound, like big blue bus",
+        "A word that has two opposite meanings, like dust"
+      ]
     },
     {
       "id": "wotd-rhythm",
       "front": "Word of the day: what does <b>rhythm</b> mean?",
       "back": "A steady beat<br>Say: RITH-um",
       "why": "It has no A, E, I, O, or U. The Y does the vowel's job.",
-      "from": "Word Lab · Word of the day"
+      "from": "Word Lab · Word of the day",
+      "right": "A steady beat",
+      "wrong": [
+        "A sung melody",
+        "A rising pitch",
+        "A matching end sound"
+      ]
     },
     {
       "id": "wotd-strengths",
       "front": "Word of the day: what does <b>strengths</b> mean?",
       "back": "The things you're good at<br>Say: STRENGKTHS",
       "why": "It's nine letters long with only one vowel, and it's one of the longest one-syllable words in English.",
-      "from": "Word Lab · Word of the day"
+      "from": "Word Lab · Word of the day",
+      "right": "The things you're good at",
+      "wrong": [
+        "The things you hope to do",
+        "The limits you work within",
+        "The people who support you"
+      ]
     },
     {
       "id": "wotd-facetious",
       "front": "Word of the day: what does <b>facetious</b> mean?",
       "back": "Joking when you're supposed to be serious<br>Say: fuh-SEE-shus",
       "why": "It has all five vowels in order: A, E, I, O, U.",
-      "from": "Word Lab · Word of the day"
+      "from": "Word Lab · Word of the day",
+      "right": "Joking when you're supposed to be serious",
+      "wrong": [
+        "Being serious when others are joking around",
+        "Flattering someone in order to get something",
+        "Changing your mind for no good reason"
+      ]
     },
     {
       "id": "wotd-tsundoku",
       "front": "Word of the day: what does <b>tsundoku</b> mean?",
       "back": "Buying books and letting them pile up unread<br>Say: tsoon-DOH-koo",
       "why": "It's Japanese. English has no single word for this.",
-      "from": "Word Lab · Word of the day"
+      "from": "Word Lab · Word of the day",
+      "right": "Buying books and letting them pile up unread",
+      "wrong": [
+        "Reading several books at once and finishing none",
+        "Rereading a favorite book every single year",
+        "Browsing a bookshop without buying anything"
+      ]
     },
     {
       "id": "wotd-serendipity",
       "front": "Word of the day: what does <b>serendipity</b> mean?",
       "back": "A lucky, happy surprise<br>Say: sair-un-DIP-uh-tee",
       "why": "The writer Horace Walpole invented it in 1754, from a fairy tale called The Three Princes of Serendip.",
-      "from": "Word Lab · Word of the day"
+      "from": "Word Lab · Word of the day",
+      "right": "A lucky, happy surprise",
+      "wrong": [
+        "A calm, peaceful mood",
+        "A strong sense of fate",
+        "A sad, sudden goodbye"
+      ]
     },
     {
       "id": "wotd-defenestrate",
       "front": "Word of the day: what does <b>defenestrate</b> mean?",
       "back": "To throw something out of a window<br>Say: dee-FEN-uh-strayt",
       "why": "It comes from fenestra, the Latin word for window.",
-      "from": "Word Lab · Word of the day"
+      "from": "Word Lab · Word of the day",
+      "right": "To throw something out of a window",
+      "wrong": [
+        "To take the windows out of a building",
+        "To remove someone from the throne",
+        "To strip the leaves from a branch"
+      ]
     },
     {
       "id": "wotd-petrichor",
       "front": "Word of the day: what does <b>petrichor</b> mean?",
       "back": "The smell of rain on dry ground<br>Say: PET-rih-kor",
       "why": "Two Australian scientists named it in 1964, from Greek words for \"stone\" and the \"blood of the gods.\"",
-      "from": "Word Lab · Word of the day"
+      "from": "Word Lab · Word of the day",
+      "right": "The smell of rain on dry ground",
+      "wrong": [
+        "The smell of old paper and books",
+        "The sound of rain on dry leaves",
+        "The glow of the sky after a storm"
+      ]
     },
     {
       "id": "wotd-bamboozle",
       "front": "Word of the day: what does <b>bamboozle</b> mean?",
       "back": "To trick someone<br>Say: bam-BOO-zul",
       "why": "Nobody knows where it came from. It first showed up around 1700.",
-      "from": "Word Lab · Word of the day"
+      "from": "Word Lab · Word of the day",
+      "right": "To trick someone",
+      "wrong": [
+        "To tease someone",
+        "To startle someone",
+        "To outrun someone"
+      ]
     },
     {
       "id": "wotd-kerfuffle",
       "front": "Word of the day: what does <b>kerfuffle</b> mean?",
       "back": "A fuss or commotion<br>Say: ker-FUFF-ul",
       "why": "It probably comes from Scotland.",
-      "from": "Word Lab · Word of the day"
+      "from": "Word Lab · Word of the day",
+      "right": "A fuss or commotion",
+      "wrong": [
+        "A clumsy stumble",
+        "A light snowfall",
+        "A messy hairdo"
+      ]
     },
     {
       "id": "wotd-palindrome",
       "front": "Word of the day: what does <b>palindrome</b> mean?",
       "back": "A word that reads the same backward and forward<br>Say: PAL-in-drohm",
       "why": "It comes from Greek for \"running back again.\"",
-      "from": "Word Lab · Word of the day"
+      "from": "Word Lab · Word of the day",
+      "right": "A word that reads the same backward and forward",
+      "wrong": [
+        "A word that spells a different word backward",
+        "A sentence that uses every letter of the alphabet",
+        "A word made by shuffling the letters of another"
+      ]
     },
     {
       "id": "wotd-bookkeeper",
       "front": "Word of the day: what does <b>bookkeeper</b> mean?",
       "back": "Someone who keeps track of money<br>Say: BOOK-kee-per",
       "why": "It has three double letters in a row: OO, KK, EE.",
-      "from": "Word Lab · Word of the day"
+      "from": "Word Lab · Word of the day",
+      "right": "Someone who keeps track of money",
+      "wrong": [
+        "Someone who looks after a library",
+        "Someone who takes bets on races",
+        "Someone who repairs worn books"
+      ]
     },
     {
       "id": "wotd-uncopyrightable",
       "front": "Word of the day: what does <b>uncopyrightable</b> mean?",
       "back": "Not able to be copyrighted<br>Say: un-kop-ee-RY-tuh-bul",
       "why": "It's 15 letters long, and no letter repeats.",
-      "from": "Word Lab · Word of the day"
+      "from": "Word Lab · Word of the day",
+      "right": "Not able to be copyrighted",
+      "wrong": [
+        "Not yet out of copyright",
+        "Not licensed for copying",
+        "Not possible to duplicate"
+      ]
     },
     {
       "id": "wotd-typewriter",
       "front": "Word of the day: what does <b>typewriter</b> mean?",
       "back": "A machine that types on paper<br>Say: TYPE-ry-ter",
       "why": "You can type it using only the top row of letters on a keyboard.",
-      "from": "Word Lab · Word of the day"
+      "from": "Word Lab · Word of the day",
+      "right": "A machine that types on paper",
+      "wrong": [
+        "A person who copies letters",
+        "A machine that prints books",
+        "A desk made for typing on"
+      ]
     },
     {
       "id": "wotd-schwa",
       "front": "Word of the day: what does <b>schwa</b> mean?",
       "back": "The lazy \"uh\" vowel sound<br>Say: SHWAH",
       "why": "It's the most common vowel sound in English, and the word comes from Hebrew.",
-      "from": "Word Lab · Word of the day"
+      "from": "Word Lab · Word of the day",
+      "right": "The lazy \"uh\" vowel sound",
+      "wrong": [
+        "The long \"ee\" vowel sound",
+        "The hushing \"sh\" consonant",
+        "The catch in \"uh-oh\""
+      ]
     },
     {
       "id": "wotd-sesquipedalian",
       "front": "Word of the day: what does <b>sesquipedalian</b> mean?",
       "back": "Using really long words<br>Say: ses-kwih-pih-DAY-lee-un",
       "why": "It comes from Latin for \"a foot and a half long.\" It's a long word about long words!",
-      "from": "Word Lab · Word of the day"
+      "from": "Word Lab · Word of the day",
+      "right": "Using really long words",
+      "wrong": [
+        "Walking long distances",
+        "Speaking many languages",
+        "Arguing over tiny details"
+      ]
     },
     {
       "id": "wotd-gargantuan",
       "front": "Word of the day: what does <b>gargantuan</b> mean?",
       "back": "Enormous<br>Say: gar-GAN-choo-un",
       "why": "It comes from Gargantua, a giant in a French story from the 1500s.",
-      "from": "Word Lab · Word of the day"
+      "from": "Word Lab · Word of the day",
+      "right": "Enormous",
+      "wrong": [
+        "Greedy",
+        "Ancient",
+        "Monstrously ugly"
+      ]
     },
     {
       "id": "wotd-mnemonic",
       "front": "Word of the day: what does <b>mnemonic</b> mean?",
       "back": "A trick to help you remember<br>Say: nih-MON-ik",
       "why": "The first M is silent. It comes from the Greek word for memory.",
-      "from": "Word Lab · Word of the day"
+      "from": "Word Lab · Word of the day",
+      "right": "A trick to help you remember",
+      "wrong": [
+        "A sign of losing your memory",
+        "A machine that stores data",
+        "A speech learned by heart"
+      ]
     },
     {
       "id": "wotd-nice",
       "front": "Word of the day: what does <b>nice</b> mean?",
       "back": "Kind and pleasant<br>Say: NYSE",
       "why": "Hundreds of years ago, nice meant \"foolish.\"",
-      "from": "Word Lab · Word of the day"
+      "from": "Word Lab · Word of the day",
+      "right": "Kind and pleasant",
+      "wrong": [
+        "Rude and hurtful",
+        "Clever and quick",
+        "Quiet and timid"
+      ]
     },
     {
       "id": "wotd-clue",
       "front": "Word of the day: what does <b>clue</b> mean?",
       "back": "A hint that helps solve a mystery<br>Say: KLOO",
       "why": "It comes from clew, a ball of thread. In a Greek myth, a hero follows a thread to find his way out of a maze.",
-      "from": "Word Lab · Word of the day"
+      "from": "Word Lab · Word of the day",
+      "right": "A hint that helps solve a mystery",
+      "wrong": [
+        "A false trail that misleads a detective",
+        "A witness who saw what happened",
+        "A motive that explains a crime"
+      ]
     },
     {
       "id": "wotd-muscle",
       "front": "Word of the day: what does <b>muscle</b> mean?",
       "back": "Body tissue that makes you move<br>Say: MUSS-ul",
       "why": "It comes from the Latin for \"little mouse.\"",
-      "from": "Word Lab · Word of the day"
+      "from": "Word Lab · Word of the day",
+      "right": "Body tissue that makes you move",
+      "wrong": [
+        "Body tissue that joins bone to bone",
+        "Body tissue that carries signals",
+        "Body tissue that stores fat"
+      ]
     }
   ]
 }

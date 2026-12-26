@@ -880,13 +880,23 @@
       "front": "ー",
       "back": "Long vowel mark",
       "why": "Katakana long vowels use a dash: コーヒー (kōhī, coffee).",
-      "from": "Kana & Kanji Study · Katakana · Loanword sounds"
+      "from": "Kana & Kanji Study · Katakana · Loanword sounds",
+      "wrong": [
+        "Double consonant mark",
+        "Word divider mark",
+        "Kanji repetition mark"
+      ]
     },
     {
       "id": "k-rule-small-tsu",
       "front": "What does a small ッ do in a katakana word?",
       "back": "It doubles the next consonant: ベッド (beddo, bed).",
-      "from": "Kana & Kanji Study · Katakana"
+      "from": "Kana & Kanji Study · Katakana",
+      "wrong": [
+        "It lengthens the vowel before it: ベッド (bēdo, bed).",
+        "It adds a quick tsu sound: ベッド (betsudo, bed).",
+        "It voices the next consonant: ベッド (bedo, bed)."
+      ]
     }
   ]
 }

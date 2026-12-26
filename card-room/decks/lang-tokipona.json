@@ -988,119 +988,209 @@
       "front": "jan pona",
       "back": "good person: friend",
       "why": "Modifiers come after the main word, and each one narrows it down.",
-      "from": "Sound Atlas · Toki Pona · Modifiers"
+      "from": "Sound Atlas · Toki Pona · Modifiers",
+      "wrong": [
+        "wise person: teacher",
+        "strong person: leader",
+        "new person: stranger"
+      ]
     },
     {
       "id": "tpp-tomo-tawa",
       "front": "tomo tawa",
       "back": "moving building: car",
       "why": "Modifiers come after the main word, and each one narrows it down.",
-      "from": "Sound Atlas · Toki Pona · Modifiers"
+      "from": "Sound Atlas · Toki Pona · Modifiers",
+      "wrong": [
+        "tall building: tower",
+        "far building: hotel",
+        "open building: tent"
+      ]
     },
     {
       "id": "tpp-telo-nasa",
       "front": "telo nasa",
       "back": "crazy water: alcohol",
       "why": "Modifiers come after the main word, and each one narrows it down.",
-      "from": "Sound Atlas · Toki Pona · Modifiers"
+      "from": "Sound Atlas · Toki Pona · Modifiers",
+      "wrong": [
+        "strong water: ocean",
+        "hot water: coffee",
+        "sweet water: juice"
+      ]
     },
     {
       "id": "tpp-tomo-pi-telo-nasa",
       "front": "tomo pi telo nasa",
       "back": "a building of crazy water: a bar",
       "why": "pi bundles the words after it into one modifier.",
-      "from": "Sound Atlas · Toki Pona · pi"
+      "from": "Sound Atlas · Toki Pona · pi",
+      "wrong": [
+        "a building of cold water: a swimming pool",
+        "a building of strange people: a circus",
+        "a moving building of water: a ship"
+      ]
     },
     {
       "id": "tpp-toki",
       "front": "toki!",
       "back": "Hello! (literally: language!)",
-      "from": "Sound Atlas · Toki Pona · Everyday phrases"
+      "from": "Sound Atlas · Toki Pona · Everyday phrases",
+      "wrong": [
+        "Goodbye! (literally: going!)",
+        "Welcome! (literally: arrive!)",
+        "Listen! (literally: ear!)"
+      ]
     },
     {
       "id": "tpp-mi-pona",
       "front": "mi pona.",
       "back": "I'm good.",
-      "from": "Sound Atlas · Toki Pona · Everyday phrases"
+      "from": "Sound Atlas · Toki Pona · Everyday phrases",
+      "wrong": [
+        "I'm new.",
+        "I'm lost.",
+        "I'm tired."
+      ]
     },
     {
       "id": "tpp-pona",
       "front": "pona!",
       "back": "Thanks! Good!",
-      "from": "Sound Atlas · Toki Pona · Everyday phrases"
+      "from": "Sound Atlas · Toki Pona · Everyday phrases",
+      "wrong": [
+        "Sorry! Oops!",
+        "Wait! Stop!",
+        "Please! Come!"
+      ]
     },
     {
       "id": "tpp-o-tawa-pona",
       "front": "o tawa pona.",
       "back": "Goodbye (to someone leaving): go well.",
-      "from": "Sound Atlas · Toki Pona · Everyday phrases"
+      "from": "Sound Atlas · Toki Pona · Everyday phrases",
+      "wrong": [
+        "Goodbye (to someone staying): stay well.",
+        "Hello (to someone arriving): come in.",
+        "Good night (to someone tired): sleep well."
+      ]
     },
     {
       "id": "tpp-o-awen-pona",
       "front": "o awen pona.",
       "back": "Goodbye (to someone staying): stay well.",
-      "from": "Sound Atlas · Toki Pona · Everyday phrases"
+      "from": "Sound Atlas · Toki Pona · Everyday phrases",
+      "wrong": [
+        "Goodbye (to someone leaving): go well.",
+        "Hello (to someone arriving): come in.",
+        "Good night (to someone tired): sleep well."
+      ]
     },
     {
       "id": "tpp-mi-sona-ala",
       "front": "mi sona ala.",
       "back": "I don't know.",
-      "from": "Sound Atlas · Toki Pona · Everyday phrases"
+      "from": "Sound Atlas · Toki Pona · Everyday phrases",
+      "wrong": [
+        "I don't want to.",
+        "I can't hear.",
+        "I don't eat it."
+      ]
     },
     {
       "id": "tpf-creator",
       "front": "Who created Toki Pona, and when was it first shared?",
       "back": "Sonja Lang, a Canadian linguist; first shared online in 2001",
       "why": "Its idea: say a lot with very little, and simplify thought along the way.",
-      "from": "Sound Atlas · Toki Pona"
+      "from": "Sound Atlas · Toki Pona",
+      "wrong": [
+        "Sonja Lang, a Swiss teacher; first shared online in 2014",
+        "Suzette Haden Elgin, an American linguist; first shared in 1984",
+        "Marc Okrand, an American linguist; first shared online in 1991"
+      ]
     },
     {
       "id": "tpf-name",
       "front": "What does “toki pona” mean?",
       "back": "Good language",
-      "from": "Sound Atlas · Toki Pona"
+      "from": "Sound Atlas · Toki Pona",
+      "wrong": [
+        "New language",
+        "Small language",
+        "World language"
+      ]
     },
     {
       "id": "tpf-pu",
       "front": "How many words are in pu, the official Toki Pona book (2014)?",
       "back": "120 words plus 3 synonyms",
       "why": "Toki Pona Dictionary (ku, 2021) lists 137 essential words, based on how speakers actually use it.",
-      "from": "Sound Atlas · Toki Pona"
+      "from": "Sound Atlas · Toki Pona",
+      "wrong": [
+        "100 words plus 20 synonyms",
+        "137 words plus 3 synonyms",
+        "150 words plus 12 synonyms"
+      ]
     },
     {
       "id": "tpf-letters",
       "front": "How many letters does Toki Pona use?",
       "back": "14: a e i o u · j k l m n p s t w",
       "why": "Vowels as in Spanish or Italian; j sounds like English y. Every word is lowercase, and stress falls on the first syllable.",
-      "from": "Sound Atlas · Toki Pona"
+      "from": "Sound Atlas · Toki Pona",
+      "wrong": [
+        "14: a e i o u · h k l m n p s t w",
+        "15: a e i o u · j k l m n p r s t w",
+        "12: a e i o u · k l m n p s t"
+      ]
     },
     {
       "id": "tpf-syllables",
       "front": "Which four syllables does Toki Pona never use?",
       "back": "ji, ti, wo and wu",
       "why": "They are hard to tell apart from other syllables.",
-      "from": "Sound Atlas · Toki Pona"
+      "from": "Sound Atlas · Toki Pona",
+      "wrong": [
+        "ja, ta, wa and wi",
+        "je, te, we and ju",
+        "ki, si, po and pu"
+      ]
     },
     {
       "id": "tpf-tense",
       "front": "Toki Pona has no tenses. How do you say “I slept”?",
       "back": "tenpo pini la mi lape.",
       "why": "Whatever comes before la is the setting: “in the past time, I sleep.”",
-      "from": "Sound Atlas · Toki Pona"
+      "from": "Sound Atlas · Toki Pona",
+      "wrong": [
+        "tenpo kama la mi lape.",
+        "tenpo ni la mi lape.",
+        "mi lape ala tenpo pini."
+      ]
     },
     {
       "id": "tpf-question",
       "front": "Toki Pona: how do you ask “Are you eating?” without seme?",
       "back": "sina moku ala moku?",
       "why": "Repeat the verb with ala between. Answer moku (yes) or moku ala (no).",
-      "from": "Sound Atlas · Toki Pona"
+      "from": "Sound Atlas · Toki Pona",
+      "wrong": [
+        "sina ala moku?",
+        "sina moku e ala?",
+        "moku ala la sina?"
+      ]
     },
     {
       "id": "tpf-script",
       "front": "What is sitelen pona?",
       "back": "A Toki Pona script that gives every word one picture",
       "why": "A circle for sike, a little house for tomo. Names go inside a box called a cartouche.",
-      "from": "Sound Atlas · Toki Pona"
+      "from": "Sound Atlas · Toki Pona",
+      "wrong": [
+        "A Toki Pona script that gives every sound one letter",
+        "A Toki Pona script that gives every syllable one shape",
+        "A Toki Pona script that borrows one kanji for each word"
+      ]
     }
   ]
 }

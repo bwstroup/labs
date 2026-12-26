@@ -57,6 +57,13 @@
     return s + '</svg>';
   }
 
+  // Wrong notes for "which notes?": other chords on the same root with as many notes.
+  const HALF_DIM = ['R', 'm3', 'd5', 'm7'];
+  function otherNotes(ti, rl, ra) {
+    const own = TYPES[ti][3], same = [...TYPES.map(t => t[3]), HALF_DIM].filter(iv => iv !== own && iv.length === own.length);
+    return same.map((_, i) => same[(i + ti) % same.length]).slice(0, 3).map(iv => iv.map(x => spell(rl, ra, x).name).join(' · '));
+  }
+
   const chords = [];
   TYPES.forEach(([tid, sym, full, ivs], ti) => {
     ROOTS.forEach(([rname, rl, ra], ri) => {
@@ -69,7 +76,7 @@
       chords.push({
         id: 'play-' + id, rank: rank * 2,
         front: `Play <b>${short}</b> (${long}). Which notes?`,
-        back: names,
+        back: names, wrong: otherNotes(ti, rl, ra),
         backSvg: keyboard(midis, midis[0], `Keyboard with ${long} pressed`),
         why: `Root position, root marked with the copper dot. Built as ${ivs.join(' + ').replace('R + ', 'root + ')} above ${rname}.`,
         from: 'Piano chords · ' + full

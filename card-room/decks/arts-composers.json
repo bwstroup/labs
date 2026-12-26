@@ -19,7 +19,12 @@
       "id": "j-s-bach-born",
       "front": "In what year was J. S. Bach born?",
       "back": "1685",
-      "from": "Score Room · Works index"
+      "from": "Score Room · Works index",
+      "wrong": [
+        "1679",
+        "1675",
+        "1693"
+      ]
     },
     {
       "id": "j-s-bach-region",
@@ -40,7 +45,12 @@
       "id": "handel-born",
       "front": "In what year was Handel born?",
       "back": "1685",
-      "from": "Score Room · Works index"
+      "from": "Score Room · Works index",
+      "wrong": [
+        "1676",
+        "1689",
+        "1697"
+      ]
     },
     {
       "id": "handel-region",
@@ -61,7 +71,12 @@
       "id": "haydn-born",
       "front": "In what year was Haydn born?",
       "back": "1732",
-      "from": "Score Room · Works index"
+      "from": "Score Room · Works index",
+      "wrong": [
+        "1728",
+        "1720",
+        "1737"
+      ]
     },
     {
       "id": "haydn-region",
@@ -82,7 +97,12 @@
       "id": "mozart-born",
       "front": "In what year was Mozart born?",
       "back": "1756",
-      "from": "Score Room · Works index"
+      "from": "Score Room · Works index",
+      "wrong": [
+        "1749",
+        "1765",
+        "1773"
+      ]
     },
     {
       "id": "mozart-region",
@@ -103,7 +123,12 @@
       "id": "beethoven-born",
       "front": "In what year was Beethoven born?",
       "back": "1770",
-      "from": "Score Room · Works index"
+      "from": "Score Room · Works index",
+      "wrong": [
+        "1777",
+        "1783",
+        "1790"
+      ]
     },
     {
       "id": "beethoven-region",
@@ -124,7 +149,12 @@
       "id": "rossini-born",
       "front": "In what year was Rossini born?",
       "back": "1792",
-      "from": "Score Room · Works index"
+      "from": "Score Room · Works index",
+      "wrong": [
+        "1800",
+        "1807",
+        "1813"
+      ]
     },
     {
       "id": "rossini-region",
@@ -145,7 +175,12 @@
       "id": "berlioz-born",
       "front": "In what year was Berlioz born?",
       "back": "1803",
-      "from": "Score Room · Works index"
+      "from": "Score Room · Works index",
+      "wrong": [
+        "1797",
+        "1792",
+        "1808"
+      ]
     },
     {
       "id": "berlioz-region",
@@ -166,7 +201,12 @@
       "id": "mendelssohn-born",
       "front": "In what year was Mendelssohn born?",
       "back": "1809",
-      "from": "Score Room · Works index"
+      "from": "Score Room · Works index",
+      "wrong": [
+        "1800",
+        "1795",
+        "1791"
+      ]
     },
     {
       "id": "mendelssohn-region",
@@ -187,7 +227,12 @@
       "id": "chopin-born",
       "front": "In what year was Chopin born?",
       "back": "1810",
-      "from": "Score Room · Works index"
+      "from": "Score Room · Works index",
+      "wrong": [
+        "1802",
+        "1796",
+        "1788"
+      ]
     },
     {
       "id": "chopin-region",
@@ -208,7 +253,12 @@
       "id": "liszt-born",
       "front": "In what year was Liszt born?",
       "back": "1811",
-      "from": "Score Room · Works index"
+      "from": "Score Room · Works index",
+      "wrong": [
+        "1804",
+        "1798",
+        "1789"
+      ]
     },
     {
       "id": "liszt-region",
@@ -229,7 +279,12 @@
       "id": "wagner-born",
       "front": "In what year was Wagner born?",
       "back": "1813",
-      "from": "Score Room · Works index"
+      "from": "Score Room · Works index",
+      "wrong": [
+        "1806",
+        "1819",
+        "1827"
+      ]
     },
     {
       "id": "wagner-region",
@@ -250,7 +305,12 @@
       "id": "johann-strauss-ii-born",
       "front": "In what year was Johann Strauss II born?",
       "back": "1825",
-      "from": "Score Room · Works index"
+      "from": "Score Room · Works index",
+      "wrong": [
+        "1829",
+        "1833",
+        "1841"
+      ]
     },
     {
       "id": "johann-strauss-ii-region",
@@ -271,7 +331,12 @@
       "id": "brahms-born",
       "front": "In what year was Brahms born?",
       "back": "1833",
-      "from": "Score Room · Works index"
+      "from": "Score Room · Works index",
+      "wrong": [
+        "1840",
+        "1845",
+        "1851"
+      ]
     },
     {
       "id": "brahms-region",
@@ -292,7 +357,12 @@
       "id": "wieniawski-born",
       "front": "In what year was Wieniawski born?",
       "back": "1835",
-      "from": "Score Room · Works index"
+      "from": "Score Room · Works index",
+      "wrong": [
+        "1840",
+        "1847",
+        "1854"
+      ]
     },
     {
       "id": "wieniawski-region",
@@ -313,7 +383,12 @@
       "id": "saint-saens-born",
       "front": "In what year was Saint-Saëns born?",
       "back": "1835",
-      "from": "Score Room · Works index"
+      "from": "Score Room · Works index",
+      "wrong": [
+        "1831",
+        "1822",
+        "1818"
+      ]
     },
     {
       "id": "saint-saens-region",
@@ -334,7 +409,12 @@
       "id": "mussorgsky-born",
       "front": "In what year was Mussorgsky born?",
       "back": "1839",
-      "from": "Score Room · Works index"
+      "from": "Score Room · Works index",
+      "wrong": [
+        "1847",
+        "1855",
+        "1861"
+      ]
     },
     {
       "id": "mussorgsky-region",
@@ -355,7 +435,12 @@
       "id": "tchaikovsky-born",
       "front": "In what year was Tchaikovsky born?",
       "back": "1840",
-      "from": "Score Room · Works index"
+      "from": "Score Room · Works index",
+      "wrong": [
+        "1846",
+        "1855",
+        "1861"
+      ]
     },
     {
       "id": "tchaikovsky-region",
@@ -376,7 +461,12 @@
       "id": "dvorak-born",
       "front": "In what year was Dvořák born?",
       "back": "1841",
-      "from": "Score Room · Works index"
+      "from": "Score Room · Works index",
+      "wrong": [
+        "1833",
+        "1848",
+        "1856"
+      ]
     },
     {
       "id": "dvorak-region",
@@ -397,7 +487,12 @@
       "id": "rimsky-korsakov-born",
       "front": "In what year was Rimsky-Korsakov born?",
       "back": "1844",
-      "from": "Score Room · Works index"
+      "from": "Score Room · Works index",
+      "wrong": [
+        "1837",
+        "1833",
+        "1829"
+      ]
     },
     {
       "id": "rimsky-korsakov-region",
@@ -418,7 +513,12 @@
       "id": "mahler-born",
       "front": "In what year was Mahler born?",
       "back": "1860",
-      "from": "Score Room · Works index"
+      "from": "Score Room · Works index",
+      "wrong": [
+        "1854",
+        "1867",
+        "1876"
+      ]
     },
     {
       "id": "mahler-region",
@@ -439,7 +539,12 @@
       "id": "debussy-born",
       "front": "In what year was Debussy born?",
       "back": "1862",
-      "from": "Score Room · Works index"
+      "from": "Score Room · Works index",
+      "wrong": [
+        "1853",
+        "1849",
+        "1866"
+      ]
     },
     {
       "id": "debussy-region",
@@ -460,7 +565,12 @@
       "id": "richard-strauss-born",
       "front": "In what year was Richard Strauss born?",
       "back": "1864",
-      "from": "Score Room · Works index"
+      "from": "Score Room · Works index",
+      "wrong": [
+        "1855",
+        "1846",
+        "1870"
+      ]
     },
     {
       "id": "richard-strauss-region",
@@ -481,7 +591,12 @@
       "id": "sibelius-born",
       "front": "In what year was Sibelius born?",
       "back": "1865",
-      "from": "Score Room · Works index"
+      "from": "Score Room · Works index",
+      "wrong": [
+        "1856",
+        "1848",
+        "1839"
+      ]
     },
     {
       "id": "sibelius-region",
@@ -502,7 +617,12 @@
       "id": "vaughan-williams-born",
       "front": "In what year was Vaughan Williams born?",
       "back": "1872",
-      "from": "Score Room · Works index"
+      "from": "Score Room · Works index",
+      "wrong": [
+        "1865",
+        "1878",
+        "1887"
+      ]
     },
     {
       "id": "vaughan-williams-region",
@@ -523,7 +643,12 @@
       "id": "holst-born",
       "front": "In what year was Holst born?",
       "back": "1874",
-      "from": "Score Room · Works index"
+      "from": "Score Room · Works index",
+      "wrong": [
+        "1867",
+        "1858",
+        "1880"
+      ]
     },
     {
       "id": "holst-region",
@@ -544,7 +669,12 @@
       "id": "ives-born",
       "front": "In what year was Ives born?",
       "back": "1874",
-      "from": "Score Room · Works index"
+      "from": "Score Room · Works index",
+      "wrong": [
+        "1870",
+        "1863",
+        "1857"
+      ]
     },
     {
       "id": "ives-region",
@@ -565,7 +695,12 @@
       "id": "ravel-born",
       "front": "In what year was Ravel born?",
       "back": "1875",
-      "from": "Score Room · Works index"
+      "from": "Score Room · Works index",
+      "wrong": [
+        "1870",
+        "1883",
+        "1887"
+      ]
     },
     {
       "id": "ravel-region",
@@ -586,7 +721,12 @@
       "id": "falla-born",
       "front": "In what year was Falla born?",
       "back": "1876",
-      "from": "Score Room · Works index"
+      "from": "Score Room · Works index",
+      "wrong": [
+        "1883",
+        "1887",
+        "1892"
+      ]
     },
     {
       "id": "falla-region",
@@ -607,7 +747,12 @@
       "id": "respighi-born",
       "front": "In what year was Respighi born?",
       "back": "1879",
-      "from": "Score Room · Works index"
+      "from": "Score Room · Works index",
+      "wrong": [
+        "1873",
+        "1868",
+        "1859"
+      ]
     },
     {
       "id": "respighi-region",
@@ -628,7 +773,12 @@
       "id": "bloch-born",
       "front": "In what year was Bloch born?",
       "back": "1880",
-      "from": "Score Room · Works index"
+      "from": "Score Room · Works index",
+      "wrong": [
+        "1875",
+        "1868",
+        "1887"
+      ]
     },
     {
       "id": "bloch-region",
@@ -649,7 +799,12 @@
       "id": "bartok-born",
       "front": "In what year was Bartók born?",
       "back": "1881",
-      "from": "Score Room · Works index"
+      "from": "Score Room · Works index",
+      "wrong": [
+        "1874",
+        "1885",
+        "1890"
+      ]
     },
     {
       "id": "bartok-region",
@@ -670,7 +825,12 @@
       "id": "kodaly-born",
       "front": "In what year was Kodály born?",
       "back": "1882",
-      "from": "Score Room · Works index"
+      "from": "Score Room · Works index",
+      "wrong": [
+        "1875",
+        "1889",
+        "1897"
+      ]
     },
     {
       "id": "kodaly-region",
@@ -691,7 +851,12 @@
       "id": "stravinsky-born",
       "front": "In what year was Stravinsky born?",
       "back": "1882",
-      "from": "Score Room · Works index"
+      "from": "Score Room · Works index",
+      "wrong": [
+        "1888",
+        "1893",
+        "1900"
+      ]
     },
     {
       "id": "stravinsky-region",
@@ -712,7 +877,12 @@
       "id": "prokofiev-born",
       "front": "In what year was Prokofiev born?",
       "back": "1891",
-      "from": "Score Room · Works index"
+      "from": "Score Room · Works index",
+      "wrong": [
+        "1883",
+        "1877",
+        "1900"
+      ]
     },
     {
       "id": "prokofiev-region",
@@ -733,7 +903,12 @@
       "id": "hindemith-born",
       "front": "In what year was Hindemith born?",
       "back": "1895",
-      "from": "Score Room · Works index"
+      "from": "Score Room · Works index",
+      "wrong": [
+        "1888",
+        "1882",
+        "1873"
+      ]
     },
     {
       "id": "hindemith-region",
@@ -754,7 +929,12 @@
       "id": "gershwin-born",
       "front": "In what year was Gershwin born?",
       "back": "1898",
-      "from": "Score Room · Works index"
+      "from": "Score Room · Works index",
+      "wrong": [
+        "1891",
+        "1886",
+        "1903"
+      ]
     },
     {
       "id": "gershwin-region",
@@ -775,7 +955,12 @@
       "id": "chavez-born",
       "front": "In what year was Chávez born?",
       "back": "1899",
-      "from": "Score Room · Works index"
+      "from": "Score Room · Works index",
+      "wrong": [
+        "1895",
+        "1890",
+        "1904"
+      ]
     },
     {
       "id": "chavez-region",
@@ -796,7 +981,12 @@
       "id": "copland-born",
       "front": "In what year was Copland born?",
       "back": "1900",
-      "from": "Score Room · Works index"
+      "from": "Score Room · Works index",
+      "wrong": [
+        "1905",
+        "1914",
+        "1919"
+      ]
     },
     {
       "id": "copland-region",
@@ -817,7 +1007,12 @@
       "id": "shostakovich-born",
       "front": "In what year was Shostakovich born?",
       "back": "1906",
-      "from": "Score Room · Works index"
+      "from": "Score Room · Works index",
+      "wrong": [
+        "1902",
+        "1895",
+        "1887"
+      ]
     },
     {
       "id": "shostakovich-region",
@@ -838,7 +1033,12 @@
       "id": "britten-born",
       "front": "In what year was Britten born?",
       "back": "1913",
-      "from": "Score Room · Works index"
+      "from": "Score Room · Works index",
+      "wrong": [
+        "1908",
+        "1919",
+        "1925"
+      ]
     },
     {
       "id": "britten-region",
@@ -859,7 +1059,12 @@
       "id": "bernstein-born",
       "front": "In what year was Bernstein born?",
       "back": "1918",
-      "from": "Score Room · Works index"
+      "from": "Score Room · Works index",
+      "wrong": [
+        "1914",
+        "1923",
+        "1930"
+      ]
     },
     {
       "id": "bernstein-region",
@@ -880,7 +1085,12 @@
       "id": "foss-born",
       "front": "In what year was Foss born?",
       "back": "1922",
-      "from": "Score Room · Works index"
+      "from": "Score Room · Works index",
+      "wrong": [
+        "1930",
+        "1936",
+        "1944"
+      ]
     },
     {
       "id": "foss-region",

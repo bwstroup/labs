@@ -743,26 +743,46 @@
       "front": "What do the two small marks ゛ (dakuten) do to a kana?",
       "back": "They voice the sound: k→g, s→z, t→d, h→b.",
       "why": "Example: か ka → が ga.",
-      "from": "Kana & Kanji Study · Hiragana"
+      "from": "Kana & Kanji Study · Hiragana",
+      "wrong": [
+        "They harden the sound: g→k, z→s, d→t, b→h.",
+        "They double the sound: k→kk, s→ss, t→tt, h→hh.",
+        "They soften the sound: k→h, s→sh, t→ts, h→f."
+      ]
     },
     {
       "id": "h-rule-handakuten",
       "front": "What does the small circle ゜ (handakuten) do?",
       "back": "It turns h into p.",
       "why": "Example: は ha → ぱ pa.",
-      "from": "Kana & Kanji Study · Hiragana"
+      "from": "Kana & Kanji Study · Hiragana",
+      "wrong": [
+        "It turns h into b.",
+        "It turns b into m.",
+        "It turns h into f."
+      ]
     },
     {
       "id": "h-rule-small-tsu",
       "front": "What does a small っ do in a hiragana word?",
       "back": "It doubles the next consonant: きって (kitte, stamp).",
-      "from": "Kana & Kanji Study · Hiragana"
+      "from": "Kana & Kanji Study · Hiragana",
+      "wrong": [
+        "It lengthens the vowel before it: きって (kiite, stamp).",
+        "It adds a quick tsu sound: きって (kitsute, stamp).",
+        "It voices the next consonant: きって (kide, stamp)."
+      ]
     },
     {
       "id": "h-rule-yoon",
       "front": "How do combinations like きゃ work?",
       "back": "An i-sound kana plus a small ゃ, ゅ or ょ blends into one beat: き + ゃ = kya.",
-      "from": "Kana & Kanji Study · Hiragana"
+      "from": "Kana & Kanji Study · Hiragana",
+      "wrong": [
+        "An a-sound kana plus a small ゃ, ゅ or ょ blends into one beat: か + ゃ = kya.",
+        "An i-sound kana plus a full-size や, ゆ or よ makes two beats: き + や = ki-ya.",
+        "An i-sound kana plus a small ゃ, ゅ or ょ stretches to two beats: き + ゃ = kiya."
+      ]
     }
   ]
 }

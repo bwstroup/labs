@@ -711,7 +711,12 @@
       "id": "n5-rule-readings",
       "front": "Kanji readings: when do you use the kun reading, and when the on reading?",
       "back": "Kun (written in hiragana) when a kanji stands alone: 山 やま. On (katakana) in compounds: 富士山 ふじさん.",
-      "from": "Kana & Kanji Study · Kanji N5"
+      "from": "Kana & Kanji Study · Kanji N5",
+      "wrong": [
+        "On (written in hiragana) when a kanji stands alone: 山 やま. Kun (katakana) in compounds: 富士山 ふじさん.",
+        "Kun (written in hiragana) in compounds: 富士山 ふじさん. On (katakana) when a kanji stands alone: 山 やま.",
+        "Kun (written in hiragana) in place names: 富士山 ふじさん. On (katakana) in everyday words: 山 やま."
+      ]
     }
   ]
 }
