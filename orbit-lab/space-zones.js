@@ -388,7 +388,7 @@ function solarPaper(st,L){
 }
 
 /* =================== SPACE SCIENCE ZONES (batch 11): Rockets, Seasons, Stars, Mission Control =================== */
-/* A zone is a set of tabs. Each tab is a lab (missions on a live scene), a math set, a quick quiz, a paper mission, or a scene from its own file (Stardust). */
+/* A zone is a set of tabs. Each tab is a lab (missions on a live scene), a math set, a quick quiz, a paper mission, or a scene from its own file (Stardust, Two Waves). */
 function sciState(id){S.sci=S.sci||{};return S.sci[id]=S.sci[id]||{paper:false};}
 function slider(min,max,step,val,label,oninput){const s=el('input',{type:'range',class:'tilt',min,max,step,value:val,'aria-label':label});s.addEventListener('input',()=>oninput(parseFloat(s.value)));return s;}
 function labWin(work,T,done,clean){SFX.ok();work.append(el('div',{class:'factbox'},T.why));sayLine('cheer');done(clean);}
@@ -887,8 +887,9 @@ function mcPaper(L){return {title:'Touchdown!',kind:'Indoors · about 25 minutes
     ['Start from knee height.','Start from knee height, then try waist height.','Land safely from waist height 3 times in a row.','Land safely from shoulder height.','Land safely from shoulder height using only 2 pieces of paper and 4 straws.'][L]],
   fact:'Real landers have used legs, giant airbags and even a rocket-powered sky crane. Every one of them was tested over and over on Earth first.'};}
 let MCMODE='rover';
-function startMission(){sciZone('mission',{modes:[['rover','Rover Command'],['math','Mission Math'],['quiz','Quick Quiz'],['paper','Paper mission']],get:()=>MCMODE,set:k=>MCMODE=k,tabs:{
+function startMission(){sciZone('mission',{modes:[['rover','Rover Command'],['waves','Two Waves'],['math','Mission Math'],['quiz','Quick Quiz'],['paper','Paper mission']],get:()=>MCMODE,set:k=>MCMODE=k,tabs:{
   rover:{kind:'lab',round:3,title:'Rover on target!',make:L=>makeRover(L),play:roverLab,done:r=>`${r} rover drives planned.`},
+  waves:{kind:'scene',files:WAVES_FILES,start:'startTwoWaves'},
   math:{kind:'math',round:5,title:'Mission math done!',make:mcMath,done:r=>`${r} problems solved.`},
   quiz:{kind:'quiz',round:6,title:'Quiz complete!',bank:MC_QUIZ,done:r=>`${r} questions answered.`},
   paper:{kind:'paper',paper:mcPaper}}});}
