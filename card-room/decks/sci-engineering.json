@@ -24,19 +24,34 @@
       "id": "eng-s1-key1",
       "front": "What is engineering, in one line?",
       "back": "Engineering is design under constraints: cost, time, safety, materials.",
-      "from": "Engineering Lab · The family of engineering disciplines"
+      "from": "Engineering Lab · The family of engineering disciplines",
+      "wrong": [
+        "Engineering is discovery under uncertainty: theory, data, models, experiments.",
+        "Engineering is applied mathematics: equations, proofs, models, simulation.",
+        "Engineering is the search for the single best design, whatever its cost."
+      ]
     },
     {
       "id": "eng-s1-key2",
       "front": "What are the root engineering disciplines the others branch from?",
       "back": "Civil, mechanical, electrical and chemical are the roots. The rest branch from them.",
-      "from": "Engineering Lab · The family of engineering disciplines"
+      "from": "Engineering Lab · The family of engineering disciplines",
+      "wrong": [
+        "Civil, mechanical, aerospace and software are the roots. The rest branch from them.",
+        "Industrial, materials, electrical and nuclear are the roots. The rest branch from them.",
+        "Mechanical, computer, chemical and biomedical are the roots. The rest branch from them."
+      ]
     },
     {
       "id": "eng-s1-key3",
       "front": "What do all engineering disciplines have in common?",
       "back": "All disciplines share the same core toolkit.",
-      "from": "Engineering Lab · The family of engineering disciplines"
+      "from": "Engineering Lab · The family of engineering disciplines",
+      "wrong": [
+        "All disciplines share the same licensing exam.",
+        "All disciplines share the same design codes.",
+        "All disciplines share the same root in physics research."
+      ]
     },
     {
       "id": "eng-s2-hook",
@@ -55,19 +70,34 @@
       "id": "eng-s2-key1",
       "front": "What is the first habit of dimensional analysis with numbers?",
       "back": "Write the unit on every number and cancel units like algebra.",
-      "from": "Engineering Lab · Units, dimensions and dimensional analysis"
+      "from": "Engineering Lab · Units, dimensions and dimensional analysis",
+      "wrong": [
+        "Convert every number to SI, then drop the units until the end.",
+        "Round every number first and add the units to the final answer.",
+        "Write the unit on the answer only and check that it looks right."
+      ]
     },
     {
       "id": "eng-s2-key2",
       "front": "What must be true of every term in a physical equation?",
       "back": "Every term in an equation must share the same dimensions.",
-      "from": "Engineering Lab · Units, dimensions and dimensional analysis"
+      "from": "Engineering Lab · Units, dimensions and dimensional analysis",
+      "wrong": [
+        "Every term in an equation must be free of dimensions.",
+        "Every term in an equation must be written in SI base units.",
+        "Every term in an equation must have the same numerical size."
+      ]
     },
     {
       "id": "eng-s2-key3",
       "front": "Why are dimensionless groups like the Reynolds number useful?",
       "back": "Dimensionless groups like Re let small tests predict large equipment.",
-      "from": "Engineering Lab · Units, dimensions and dimensional analysis"
+      "from": "Engineering Lab · Units, dimensions and dimensional analysis",
+      "wrong": [
+        "Dimensionless groups like Re convert results between SI and imperial units.",
+        "Dimensionless groups like Re remove the need for any tests at all.",
+        "Dimensionless groups like Re cancel the random error in small tests."
+      ]
     },
     {
       "id": "eng-s3-hook",
@@ -86,19 +116,34 @@
       "id": "eng-s3-key1",
       "front": "What is the difference between accuracy and precision?",
       "back": "Accuracy = closeness to truth (bias). Precision = repeatability (scatter).",
-      "from": "Engineering Lab · Measurement: accuracy, precision and uncertainty"
+      "from": "Engineering Lab · Measurement: accuracy, precision and uncertainty",
+      "wrong": [
+        "Accuracy = repeatability (scatter). Precision = closeness to truth (bias).",
+        "Accuracy = number of digits shown. Precision = closeness to truth (bias).",
+        "Accuracy = closeness to truth (bias). Precision = smallest detectable signal."
+      ]
     },
     {
       "id": "eng-s3-key2",
       "front": "What does averaging fix, and what does calibration fix?",
       "back": "Averaging beats random error, never bias. Calibration beats bias.",
-      "from": "Engineering Lab · Measurement: accuracy, precision and uncertainty"
+      "from": "Engineering Lab · Measurement: accuracy, precision and uncertainty",
+      "wrong": [
+        "Averaging beats bias, never random error. Calibration beats random error.",
+        "Averaging beats both bias and random error. Calibration only sets the units.",
+        "Averaging beats random error, never bias. Calibration beats random error too."
+      ]
     },
     {
       "id": "eng-s3-key3",
       "front": "How do independent uncertainties combine?",
       "back": "Independent uncertainties add in quadrature; the biggest one dominates.",
-      "from": "Engineering Lab · Measurement: accuracy, precision and uncertainty"
+      "from": "Engineering Lab · Measurement: accuracy, precision and uncertainty",
+      "wrong": [
+        "Independent uncertainties add directly; each one counts equally in the total.",
+        "Independent uncertainties average out; the smallest one sets the total.",
+        "Independent uncertainties multiply; the total is smaller than any one of them."
+      ]
     },
     {
       "id": "eng-s4-hook",
@@ -117,19 +162,34 @@
       "id": "eng-s4-key1",
       "front": "What is the general balance equation?",
       "back": "In − Out + Generation − Consumption = Accumulation.",
-      "from": "Engineering Lab · Conservation and balances: the master tool"
+      "from": "Engineering Lab · Conservation and balances: the master tool",
+      "wrong": [
+        "In + Out + Generation − Consumption = Accumulation.",
+        "In − Out − Generation + Consumption = Accumulation.",
+        "In − Out + Accumulation − Consumption = Generation."
+      ]
     },
     {
       "id": "eng-s4-key2",
       "front": "What does steady state mean in a balance?",
       "back": "Steady state means accumulation is zero.",
-      "from": "Engineering Lab · Conservation and balances: the master tool"
+      "from": "Engineering Lab · Conservation and balances: the master tool",
+      "wrong": [
+        "Steady state means generation is zero.",
+        "Steady state means the flow through is zero.",
+        "Steady state means the system is at equilibrium."
+      ]
     },
     {
       "id": "eng-s4-key3",
       "front": "What should you do before writing any balance equations?",
       "back": "Always draw the boundary and label the streams before writing equations.",
-      "from": "Engineering Lab · Conservation and balances: the master tool"
+      "from": "Engineering Lab · Conservation and balances: the master tool",
+      "wrong": [
+        "Always assume steady state and set every accumulation term to zero first.",
+        "Always convert each flow to moles and round it before writing equations.",
+        "Always pick the unknown to solve for and guess its value before writing equations."
+      ]
     },
     {
       "id": "eng-s5-hook",
@@ -148,19 +208,34 @@
       "id": "eng-s5-key1",
       "front": "What is power, and how many joules are in a kilowatt-hour?",
       "back": "Power is energy per time: 1 W = 1 J/s, 1 kWh = 3.6 MJ.",
-      "from": "Engineering Lab · Energy, work, power and efficiency"
+      "from": "Engineering Lab · Energy, work, power and efficiency",
+      "wrong": [
+        "Power is energy times time: 1 W = 1 J·s, 1 kWh = 3.6 MJ.",
+        "Power is energy per time: 1 W = 1 J/s, 1 kWh = 3.6 kJ.",
+        "Power is energy per time: 1 W = 1 J/s, 1 kWh = 1 MJ."
+      ]
     },
     {
       "id": "eng-s5-key2",
       "front": "How do efficiencies of stages in series combine?",
       "back": "Efficiencies in series multiply.",
-      "from": "Engineering Lab · Energy, work, power and efficiency"
+      "from": "Engineering Lab · Energy, work, power and efficiency",
+      "wrong": [
+        "Efficiencies in series add.",
+        "Efficiencies in series average.",
+        "The lowest one alone sets the total."
+      ]
     },
     {
       "id": "eng-s5-key3",
       "front": "Which loss should you fix first, and what caps heat-engine efficiency?",
       "back": "Fix the biggest loss first; heat engines are capped by the Carnot limit.",
-      "from": "Engineering Lab · Energy, work, power and efficiency"
+      "from": "Engineering Lab · Energy, work, power and efficiency",
+      "wrong": [
+        "Fix the cheapest loss first; heat engines are capped by the first law alone.",
+        "Fix the last stage’s loss first; heat engines are capped by friction alone.",
+        "Fix the biggest loss first; heat engines are capped by the fuel’s heating value."
+      ]
     },
     {
       "id": "eng-s6-hook",
@@ -179,19 +254,34 @@
       "id": "eng-s6-key1",
       "front": "How do you calculate a moment (torque)?",
       "back": "Moment = force × perpendicular distance.",
-      "from": "Engineering Lab · Mechanical primer: forces, moments and stress"
+      "from": "Engineering Lab · Mechanical primer: forces, moments and stress",
+      "wrong": [
+        "Moment = force ÷ perpendicular distance.",
+        "Moment = force × parallel distance.",
+        "Moment = mass × perpendicular distance."
+      ]
     },
     {
       "id": "eng-s6-key2",
       "front": "What are the two conditions for rigid-body equilibrium?",
       "back": "Rigid-body equilibrium: forces sum to zero and moments sum to zero.",
-      "from": "Engineering Lab · Mechanical primer: forces, moments and stress"
+      "from": "Engineering Lab · Mechanical primer: forces, moments and stress",
+      "wrong": [
+        "Rigid-body equilibrium: forces sum to zero and velocity is zero.",
+        "Rigid-body equilibrium: moments sum to zero and stresses sum to zero.",
+        "Rigid-body equilibrium: forces sum to zero and kinetic energy stays constant."
+      ]
     },
     {
       "id": "eng-s6-key3",
       "front": "What is stress, and how do you get a factor of safety?",
       "back": "Stress is force over area; compare it with strength to get a factor of safety.",
-      "from": "Engineering Lab · Mechanical primer: forces, moments and stress"
+      "from": "Engineering Lab · Mechanical primer: forces, moments and stress",
+      "wrong": [
+        "Stress is force times area; compare it with strength to get a factor of safety.",
+        "Stress is stretch over length; compare it with strength to get a factor of safety.",
+        "Stress is force over area; compare it with stiffness to get a factor of safety."
+      ]
     },
     {
       "id": "eng-s7-hook",
@@ -210,19 +300,34 @@
       "id": "eng-s7-key1",
       "front": "What are Ohm’s law and the electrical power law?",
       "back": "V = IR and P = VI.",
-      "from": "Engineering Lab · Electrical primer: voltage, current and resistance"
+      "from": "Engineering Lab · Electrical primer: voltage, current and resistance",
+      "wrong": [
+        "V = I/R and P = VI.",
+        "V = IR and P = V/I.",
+        "I = VR and P = V²I."
+      ]
     },
     {
       "id": "eng-s7-key2",
       "front": "What do Kirchhoff’s two laws express?",
       "back": "Kirchhoff: charge balance at nodes, energy balance around loops.",
-      "from": "Engineering Lab · Electrical primer: voltage, current and resistance"
+      "from": "Engineering Lab · Electrical primer: voltage, current and resistance",
+      "wrong": [
+        "Kirchhoff: energy balance at nodes, charge balance around loops.",
+        "Kirchhoff: charge balance at nodes, power balance in each resistor.",
+        "Kirchhoff: voltage balance at nodes, current balance around loops."
+      ]
     },
     {
       "id": "eng-s7-key3",
       "front": "What do series resistors divide, and what do parallel resistors divide?",
       "back": "Series resistors divide voltage; parallel resistors divide current.",
-      "from": "Engineering Lab · Electrical primer: voltage, current and resistance"
+      "from": "Engineering Lab · Electrical primer: voltage, current and resistance",
+      "wrong": [
+        "Series resistors divide current; parallel resistors divide voltage.",
+        "Series resistors divide voltage; parallel resistors divide voltage too.",
+        "Series resistors divide current; parallel resistors divide resistance."
+      ]
     },
     {
       "id": "eng-s8-hook",
@@ -241,19 +346,34 @@
       "id": "eng-s8-key1",
       "front": "What four subjects make up chemical engineering?",
       "back": "ChemE = balances + thermodynamics + transport + kinetics, applied to unit operations.",
-      "from": "Engineering Lab · Chemical primer: reactors and conversion"
+      "from": "Engineering Lab · Chemical primer: reactors and conversion",
+      "wrong": [
+        "ChemE = synthesis + analysis + spectroscopy + kinetics, applied to unit operations.",
+        "ChemE = statics + dynamics + materials + thermodynamics, applied to unit operations.",
+        "ChemE = balances + quantum chemistry + transport + circuits, applied to unit operations."
+      ]
     },
     {
       "id": "eng-s8-key2",
       "front": "What is residence time, and what group sets conversion?",
       "back": "Residence time τ = V/Q; the group kτ sets conversion.",
-      "from": "Engineering Lab · Chemical primer: reactors and conversion"
+      "from": "Engineering Lab · Chemical primer: reactors and conversion",
+      "wrong": [
+        "Residence time τ = Q/V; the group kτ sets conversion.",
+        "Residence time τ = V/Q; the group k/τ sets conversion.",
+        "Residence time τ = VQ; the group τ/k sets conversion."
+      ]
     },
     {
       "id": "eng-s8-key3",
       "front": "For a positive-order reaction, which converts more: a plug-flow reactor or a stirred tank of the same size?",
       "back": "For positive-order reactions, plug flow beats a stirred tank of the same size.",
-      "from": "Engineering Lab · Chemical primer: reactors and conversion"
+      "from": "Engineering Lab · Chemical primer: reactors and conversion",
+      "wrong": [
+        "For positive-order reactions, a stirred tank beats plug flow of the same size.",
+        "For positive-order reactions, plug flow and a stirred tank of the same size tie.",
+        "For positive-order reactions, plug flow wins only if the order is above one."
+      ]
     },
     {
       "id": "eng-s9-hook",
@@ -272,19 +392,34 @@
       "id": "eng-s9-key1",
       "front": "What chain of steps takes you from loads to stress and deflection in a beam?",
       "back": "Loads → reactions → internal moment → stress and deflection.",
-      "from": "Engineering Lab · Civil primer: beams and loads"
+      "from": "Engineering Lab · Civil primer: beams and loads",
+      "wrong": [
+        "Loads → deflection → reactions → internal moment and stress.",
+        "Loads → stress → internal moment → reactions and deflection.",
+        "Loads → internal moment → reactions → stress and deflection."
+      ]
     },
     {
       "id": "eng-s9-key2",
       "front": "Which support carries more of a load on a beam?",
       "back": "The nearer support carries more of the load.",
-      "from": "Engineering Lab · Civil primer: beams and loads"
+      "from": "Engineering Lab · Civil primer: beams and loads",
+      "wrong": [
+        "The farther support carries more of the load.",
+        "Both supports carry half, wherever the load sits.",
+        "The stiffer support carries more of the load."
+      ]
     },
     {
       "id": "eng-s9-key3",
       "front": "How does a rectangular beam’s stiffness depend on its depth?",
       "back": "Stiffness goes with depth cubed: I = bh³/12.",
-      "from": "Engineering Lab · Civil primer: beams and loads"
+      "from": "Engineering Lab · Civil primer: beams and loads",
+      "wrong": [
+        "Stiffness goes with depth squared: I = bh²/6.",
+        "Stiffness goes with depth directly: I = hb³/12.",
+        "Stiffness goes with depth to the fourth: I = bh⁴/64."
+      ]
     },
     {
       "id": "eng-s10-hook",
@@ -303,19 +438,34 @@
       "id": "eng-s10-key1",
       "front": "What are the three steps of feedback control?",
       "back": "Feedback = measure, compare with setpoint, act on the error.",
-      "from": "Engineering Lab · Systems primer: feedback and control"
+      "from": "Engineering Lab · Systems primer: feedback and control",
+      "wrong": [
+        "Feedback = predict, act on the disturbance, then measure it.",
+        "Feedback = measure, record the trend, act on a fixed timetable.",
+        "Feedback = act on the setpoint, measure the energy used, repeat."
+      ]
     },
     {
       "id": "eng-s10-key2",
       "front": "What does proportional control alone leave, and what removes it?",
       "back": "P alone leaves an offset; I removes it.",
-      "from": "Engineering Lab · Systems primer: feedback and control"
+      "from": "Engineering Lab · Systems primer: feedback and control",
+      "wrong": [
+        "P alone leaves an offset; D removes it.",
+        "P alone leaves dead time; I removes it.",
+        "P alone leaves noise; more P removes it."
+      ]
     },
     {
       "id": "eng-s10-key3",
       "front": "What happens as you keep raising a control loop’s gain?",
       "back": "More gain is faster until lag makes the loop oscillate.",
-      "from": "Engineering Lab · Systems primer: feedback and control"
+      "from": "Engineering Lab · Systems primer: feedback and control",
+      "wrong": [
+        "More gain is slower until the loop stops responding at all.",
+        "More gain is faster and steadier, with no upper limit.",
+        "More gain is faster until the offset makes the loop grow sluggish."
+      ]
     },
     {
       "id": "eng-s11-hook",
@@ -334,19 +484,34 @@
       "id": "eng-s11-key1",
       "front": "Why can a part with a factor of safety still fail?",
       "back": "A factor of safety compares averages; failure lives in the tails.",
-      "from": "Engineering Lab · Design, risk and the factor of safety"
+      "from": "Engineering Lab · Design, risk and the factor of safety",
+      "wrong": [
+        "A factor of safety compares worst cases; failure lives in the averages.",
+        "A factor of safety compares stiffnesses; failure depends on strength.",
+        "A factor of safety compares weights; failure depends on the cost of parts."
+      ]
     },
     {
       "id": "eng-s11-key2",
       "front": "How is the reliability index β defined?",
       "back": "β = margin ÷ its standard deviation.",
-      "from": "Engineering Lab · Design, risk and the factor of safety"
+      "from": "Engineering Lab · Design, risk and the factor of safety",
+      "wrong": [
+        "β = margin × its standard deviation.",
+        "β = mean strength ÷ mean load.",
+        "β = standard deviation ÷ margin."
+      ]
     },
     {
       "id": "eng-s11-key3",
       "front": "How can you raise reliability without adding material?",
       "back": "Cutting variation raises reliability without adding material.",
-      "from": "Engineering Lab · Design, risk and the factor of safety"
+      "from": "Engineering Lab · Design, risk and the factor of safety",
+      "wrong": [
+        "Raising the average load raises reliability without adding material.",
+        "Widening tolerances raises reliability without adding material.",
+        "Quoting a bigger safety factor raises reliability by itself."
+      ]
     },
     {
       "id": "eng-me1-hook",
@@ -365,19 +530,34 @@
       "id": "eng-me1-key1",
       "front": "What kind of force does a truss member carry?",
       "back": "Truss members carry only axial force: tension or compression.",
-      "from": "Engineering Lab · Statics: trusses and the method of joints"
+      "from": "Engineering Lab · Statics: trusses and the method of joints",
+      "wrong": [
+        "Truss members carry only shear force: up or down at each pin.",
+        "Truss members carry bending moment and axial force together.",
+        "Truss members carry only tension; the pins take the compression."
+      ]
     },
     {
       "id": "eng-me1-key2",
       "front": "How do you solve a truss by the method of joints?",
       "back": "Solve reactions first, then one pin at a time with ΣFx = 0 and ΣFy = 0.",
-      "from": "Engineering Lab · Statics: trusses and the method of joints"
+      "from": "Engineering Lab · Statics: trusses and the method of joints",
+      "wrong": [
+        "Solve every member first, then the reactions with ΣFx = 0 and ΣFy = 0.",
+        "Solve reactions first, then one pin at a time with ΣM = 0 about that same pin.",
+        "Solve reactions first, then one member at a time with σ = Eε and δ = PL/(AE)."
+      ]
     },
     {
       "id": "eng-me1-key3",
       "front": "What happens to member forces in a truss with flat angles?",
       "back": "Flat angles mean large forces. Compression members must also resist buckling.",
-      "from": "Engineering Lab · Statics: trusses and the method of joints"
+      "from": "Engineering Lab · Statics: trusses and the method of joints",
+      "wrong": [
+        "Flat angles mean small forces. Compression members are free of buckling.",
+        "Flat angles leave forces unchanged. Only the pins must resist more shear.",
+        "Flat angles mean large forces. Tension members are the ones that must resist buckling."
+      ]
     },
     {
       "id": "eng-me2-hook",
@@ -396,19 +576,34 @@
       "id": "eng-me2-key1",
       "front": "What does Newton’s second law reduce to when forces balance?",
       "back": "ΣF = ma. With balanced forces it reduces to statics.",
-      "from": "Engineering Lab · Dynamics: Newton, energy and projectiles"
+      "from": "Engineering Lab · Dynamics: Newton, energy and projectiles",
+      "wrong": [
+        "ΣF = mv. With balanced forces it reduces to zero velocity.",
+        "ΣF = ma. With balanced forces it reduces to constant acceleration.",
+        "ΣF = ma. With balanced forces it reduces to kinetic energy balance."
+      ]
     },
     {
       "id": "eng-me2-key2",
       "front": "How can a projectile’s motion be split?",
       "back": "A projectile is constant horizontal velocity plus vertical free fall.",
-      "from": "Engineering Lab · Dynamics: Newton, energy and projectiles"
+      "from": "Engineering Lab · Dynamics: Newton, energy and projectiles",
+      "wrong": [
+        "A projectile is constant vertical velocity plus horizontal free fall.",
+        "A projectile is steady horizontal slowing plus constant vertical velocity.",
+        "A projectile is constant speed along the path plus a steady change of direction."
+      ]
     },
     {
       "id": "eng-me2-key3",
       "front": "When are energy methods handy, and when are momentum methods?",
       "back": "Energy methods skip time; momentum methods handle impacts.",
-      "from": "Engineering Lab · Dynamics: Newton, energy and projectiles"
+      "from": "Engineering Lab · Dynamics: Newton, energy and projectiles",
+      "wrong": [
+        "Energy methods handle impacts; momentum methods skip time.",
+        "Energy methods need time; momentum methods need the path length.",
+        "Energy methods give directions; momentum methods give heights."
+      ]
     },
     {
       "id": "eng-me3-hook",
@@ -427,19 +622,34 @@
       "id": "eng-me3-key1",
       "front": "How is shaft power related to torque and speed?",
       "back": "P = Tω, with ω in rad/s (rpm × 2π/60).",
-      "from": "Engineering Lab · Rotation, gears and power transmission"
+      "from": "Engineering Lab · Rotation, gears and power transmission",
+      "wrong": [
+        "P = Tω, with ω in rpm (rad/s × 2π/60).",
+        "P = T/ω, with ω in rad/s (rpm × 2π/60).",
+        "P = Tω², with ω in rad/s (rpm × 60/2π)."
+      ]
     },
     {
       "id": "eng-me3-key2",
       "front": "How do a gear pair’s speed ratio and torque ratio relate to its tooth ratio?",
       "back": "Speed ratio = inverse tooth ratio; torque ratio = tooth ratio.",
-      "from": "Engineering Lab · Rotation, gears and power transmission"
+      "from": "Engineering Lab · Rotation, gears and power transmission",
+      "wrong": [
+        "Speed ratio = tooth ratio; torque ratio = inverse tooth ratio.",
+        "Speed ratio = tooth ratio; torque ratio = tooth ratio as well.",
+        "Speed ratio = inverse tooth ratio; torque ratio = tooth ratio squared."
+      ]
     },
     {
       "id": "eng-me3-key3",
       "front": "Does a gearbox add power?",
       "back": "A gearbox trades speed for torque. It never adds power.",
-      "from": "Engineering Lab · Rotation, gears and power transmission"
+      "from": "Engineering Lab · Rotation, gears and power transmission",
+      "wrong": [
+        "A gearbox trades torque for power. It never changes speed.",
+        "A gearbox adds power when it multiplies torque at the output.",
+        "A gearbox adds power when it raises speed, and loses it when it lowers speed."
+      ]
     },
     {
       "id": "eng-me4-hook",
@@ -458,19 +668,34 @@
       "id": "eng-me4-key1",
       "front": "What are the definitions of stress and strain, and Hooke’s law in the elastic range?",
       "back": "σ = P/A, ε = δ/L, and in the elastic range σ = Eε.",
-      "from": "Engineering Lab · Mechanics of materials: stress, strain and stiffness"
+      "from": "Engineering Lab · Mechanics of materials: stress, strain and stiffness",
+      "wrong": [
+        "σ = P/A, ε = L/δ, and in the elastic range σ = E/ε.",
+        "σ = PA, ε = δ/L, and in the elastic range σ = Eε.",
+        "σ = P/A, ε = δL, and in the elastic range ε = Eσ."
+      ]
     },
     {
       "id": "eng-me4-key2",
       "front": "Are strength and stiffness the same check?",
       "back": "Strength (Sy) and stiffness (E) are separate checks with separate properties.",
-      "from": "Engineering Lab · Mechanics of materials: stress, strain and stiffness"
+      "from": "Engineering Lab · Mechanics of materials: stress, strain and stiffness",
+      "wrong": [
+        "Strength (Sy) and stiffness (E) are one check, since E sets where yield begins.",
+        "Strength (E) and stiffness (Sy) are separate checks with separate properties.",
+        "Strength (Sy) and stiffness (E) are one check, since both scale with hardness."
+      ]
     },
     {
       "id": "eng-me4-key3",
       "front": "Is a stronger alloy of the same metal also stiffer?",
       "back": "Stronger alloys of the same metal are no stiffer.",
-      "from": "Engineering Lab · Mechanics of materials: stress, strain and stiffness"
+      "from": "Engineering Lab · Mechanics of materials: stress, strain and stiffness",
+      "wrong": [
+        "Stronger alloys of the same metal are stiffer in proportion.",
+        "Stronger alloys of the same metal are clearly less stiff.",
+        "Stronger alloys of the same metal are stiffer once heat treated."
+      ]
     },
     {
       "id": "eng-me5-hook",
@@ -489,19 +714,34 @@
       "id": "eng-me5-key1",
       "front": "How does a solid shaft’s torque capacity depend on its diameter?",
       "back": "τmax = 16T / (πd³): capacity goes with diameter cubed.",
-      "from": "Engineering Lab · Torsion and shaft design"
+      "from": "Engineering Lab · Torsion and shaft design",
+      "wrong": [
+        "τmax = 4T / (πd²): capacity goes with diameter squared.",
+        "τmax = 64T / (πd⁴): capacity goes with diameter to the fourth.",
+        "τmax = 16T / (πd): capacity goes with diameter directly."
+      ]
     },
     {
       "id": "eng-me5-key2",
       "front": "What is the twist of a shaft under torque, and how does J depend on diameter?",
       "back": "Twist φ = TL / (GJ), and J goes with diameter to the fourth.",
-      "from": "Engineering Lab · Torsion and shaft design"
+      "from": "Engineering Lab · Torsion and shaft design",
+      "wrong": [
+        "Twist φ = TL / (GJ), and J goes with diameter cubed.",
+        "Twist φ = GJ / (TL), and J goes with diameter to the fourth.",
+        "Twist φ = TJ / (GL), and J goes with diameter squared."
+      ]
     },
     {
       "id": "eng-me5-key3",
       "front": "What should you calculate first when sizing a shaft from power and speed?",
       "back": "Get torque from power and speed first: T = P/ω.",
-      "from": "Engineering Lab · Torsion and shaft design"
+      "from": "Engineering Lab · Torsion and shaft design",
+      "wrong": [
+        "Get torque from power and speed first: T = Pω.",
+        "Get diameter from power and speed first: d = P/ω.",
+        "Get twist from power and speed first: φ = P/ω."
+      ]
     },
     {
       "id": "eng-me6-hook",
@@ -520,19 +760,34 @@
       "id": "eng-me6-key1",
       "front": "What is the first law of thermodynamics, and what is work on a P–V diagram?",
       "back": "First law: ΔU = Q − W. Work is the area under the P–V path.",
-      "from": "Engineering Lab · Thermodynamics: work, heat and engine cycles"
+      "from": "Engineering Lab · Thermodynamics: work, heat and engine cycles",
+      "wrong": [
+        "First law: ΔU = Q − W. Work is the slope of the P–V path.",
+        "First law: ΔS = Q − W. Work is the area under the P–V path.",
+        "First law: ΔU = W/Q. Work is the length of the P–V path."
+      ]
     },
     {
       "id": "eng-me6-key2",
       "front": "What is the net work of an engine cycle on a P–V diagram, and its efficiency?",
       "back": "Net work per cycle is the area inside the loop; η = W/Q.",
-      "from": "Engineering Lab · Thermodynamics: work, heat and engine cycles"
+      "from": "Engineering Lab · Thermodynamics: work, heat and engine cycles",
+      "wrong": [
+        "Net work per cycle is the area inside the loop; η = Q/W.",
+        "Net work per cycle is the area under the top curve; η = W/Q.",
+        "Net work per cycle is the perimeter of the loop; η = 1 − W/Q."
+      ]
     },
     {
       "id": "eng-me6-key3",
       "front": "How does compression ratio affect ideal engine efficiency?",
       "back": "Higher compression ratio, higher ideal efficiency. Carnot caps everything.",
-      "from": "Engineering Lab · Thermodynamics: work, heat and engine cycles"
+      "from": "Engineering Lab · Thermodynamics: work, heat and engine cycles",
+      "wrong": [
+        "Higher compression ratio, lower ideal efficiency. Carnot caps everything.",
+        "Compression ratio changes power only. Ideal efficiency is set by the fuel.",
+        "Higher compression ratio, higher ideal efficiency, beyond Carnot at high enough ratios."
+      ]
     },
     {
       "id": "eng-me7-hook",
@@ -551,19 +806,34 @@
       "id": "eng-me7-key1",
       "front": "What does the continuity equation say about flow in a narrowing pipe?",
       "back": "Continuity: Q = Av. Narrow means fast.",
-      "from": "Engineering Lab · Fluid mechanics: continuity and Bernoulli"
+      "from": "Engineering Lab · Fluid mechanics: continuity and Bernoulli",
+      "wrong": [
+        "Continuity: Q = A/v. Narrow means slow.",
+        "Continuity: Q = Av. Narrow means less flow.",
+        "Continuity: Q = v/A. Narrow means fast."
+      ]
     },
     {
       "id": "eng-me7-key2",
       "front": "What does Bernoulli’s equation say?",
       "back": "Bernoulli: pressure + kinetic + potential energy is constant without friction.",
-      "from": "Engineering Lab · Fluid mechanics: continuity and Bernoulli"
+      "from": "Engineering Lab · Fluid mechanics: continuity and Bernoulli",
+      "wrong": [
+        "Bernoulli: pressure + kinetic + potential energy falls steadily without friction.",
+        "Bernoulli: pressure alone is constant along a streamline without friction.",
+        "Bernoulli: pressure rises wherever the fluid speeds up, without friction or height change."
+      ]
     },
     {
       "id": "eng-me7-key3",
       "front": "How does pipe friction head loss scale?",
       "back": "Friction adds a head loss that grows with v² and L/D.",
-      "from": "Engineering Lab · Fluid mechanics: continuity and Bernoulli"
+      "from": "Engineering Lab · Fluid mechanics: continuity and Bernoulli",
+      "wrong": [
+        "Friction adds a head loss that grows with v² and D/L.",
+        "Friction adds a head loss that grows with 1/v and L/D.",
+        "Friction adds a head loss that grows with v³ and D²."
+      ]
     },
     {
       "id": "eng-me8-hook",
@@ -582,19 +852,34 @@
       "id": "eng-me8-key1",
       "front": "What are the three modes of heat transfer?",
       "back": "Three modes: conduction (kAΔT/L), convection (hAΔT), radiation (T⁴).",
-      "from": "Engineering Lab · Heat transfer: conduction and thermal resistance"
+      "from": "Engineering Lab · Heat transfer: conduction and thermal resistance",
+      "wrong": [
+        "Three modes: conduction (hAΔT), convection (kAΔT/L), radiation (T²).",
+        "Three modes: conduction (kAΔT/L), evaporation (hAΔT), diffusion (T⁴).",
+        "Three modes: conduction (kLΔT/A), convection (hAΔT), radiation (linear in T)."
+      ]
     },
     {
       "id": "eng-me8-key2",
       "front": "How do thermal resistances in series combine?",
       "back": "Thermal resistances in series add, exactly like resistors.",
-      "from": "Engineering Lab · Heat transfer: conduction and thermal resistance"
+      "from": "Engineering Lab · Heat transfer: conduction and thermal resistance",
+      "wrong": [
+        "Thermal resistances in series add as reciprocals, like capacitors.",
+        "Thermal resistances in series multiply, like stage efficiencies.",
+        "Thermal resistances in series average, weighted by thickness."
+      ]
     },
     {
       "id": "eng-me8-key3",
       "front": "Which layer of a wall takes the biggest temperature drop?",
       "back": "The biggest resistance takes the biggest temperature drop.",
-      "from": "Engineering Lab · Heat transfer: conduction and thermal resistance"
+      "from": "Engineering Lab · Heat transfer: conduction and thermal resistance",
+      "wrong": [
+        "The biggest conductivity takes the biggest temperature drop.",
+        "The outermost layer takes the biggest temperature drop.",
+        "Each layer takes the same share of the temperature drop."
+      ]
     },
     {
       "id": "eng-me9-hook",
@@ -613,19 +898,34 @@
       "id": "eng-me9-key1",
       "front": "Which two numbers set a forced vibration’s response?",
       "back": "Response depends on r = ω/ωn and ζ.",
-      "from": "Engineering Lab · Vibration: forcing and resonance"
+      "from": "Engineering Lab · Vibration: forcing and resonance",
+      "wrong": [
+        "Response depends on m = F/a and ζ.",
+        "Response depends on r = ω/ωn and g.",
+        "Response depends on r = ω·ωn and k."
+      ]
     },
     {
       "id": "eng-me9-key2",
       "front": "About how much is motion amplified at resonance?",
       "back": "At resonance the amplification is about 1/(2ζ).",
-      "from": "Engineering Lab · Vibration: forcing and resonance"
+      "from": "Engineering Lab · Vibration: forcing and resonance",
+      "wrong": [
+        "At resonance the amplification is about 2ζ.",
+        "At resonance the amplification is about 1/ζ².",
+        "At resonance the amplification is about 1/(1 − ζ)."
+      ]
     },
     {
       "id": "eng-me9-key3",
       "front": "Where should machines run relative to resonance, and where does isolation start?",
       "back": "Run machines well away from r = 1; isolate by running above r = √2.",
-      "from": "Engineering Lab · Vibration: forcing and resonance"
+      "from": "Engineering Lab · Vibration: forcing and resonance",
+      "wrong": [
+        "Run machines as close as possible to r = 1; isolate by running above r = √2.",
+        "Run machines well away from r = 1; isolate by running below r = 1/√2.",
+        "Run machines well away from r = √2; isolate by running just above r = 1."
+      ]
     },
     {
       "id": "eng-me10-hook",
@@ -644,19 +944,34 @@
       "id": "eng-me10-key1",
       "front": "Can repeated loads break a part below its yield strength?",
       "back": "Repeated loads break parts well below yield. Check fatigue, not only static strength.",
-      "from": "Engineering Lab · Machine design: fatigue and stress concentration"
+      "from": "Engineering Lab · Machine design: fatigue and stress concentration",
+      "wrong": [
+        "Repeated loads break parts only above yield. A static strength check covers fatigue.",
+        "Repeated loads below yield strengthen parts. Check creep, not fatigue strength.",
+        "Repeated loads break parts only at resonance. Check frequency, not stress range."
+      ]
     },
     {
       "id": "eng-me10-key2",
       "front": "What is steel’s endurance limit, roughly?",
       "back": "Steel has an endurance limit near half its tensile strength; life is a steep power law above it.",
-      "from": "Engineering Lab · Machine design: fatigue and stress concentration"
+      "from": "Engineering Lab · Machine design: fatigue and stress concentration",
+      "wrong": [
+        "Steel has an endurance limit near twice its yield strength; life is linear in stress above it.",
+        "Steel has no endurance limit; life falls as a steep power law however small the stress is.",
+        "Steel has an endurance limit near a tenth of its tensile strength; life is constant above it."
+      ]
     },
     {
       "id": "eng-me10-key3",
       "front": "How do notches affect fatigue, and what is the design fix?",
       "back": "Notches multiply local stress. Radii and surface finish are fatigue design.",
-      "from": "Engineering Lab · Machine design: fatigue and stress concentration"
+      "from": "Engineering Lab · Machine design: fatigue and stress concentration",
+      "wrong": [
+        "Notches lower local stress. Sharp corners and rough finish are fatigue design.",
+        "Notches matter in static loading only. Extra thickness is the fatigue design fix.",
+        "Notches multiply local stiffness. A higher modulus alloy is the fatigue design fix."
+      ]
     },
     {
       "id": "eng-ch1-hook",
@@ -675,19 +990,34 @@
       "id": "eng-ch1-key1",
       "front": "What is the material balance at steady state?",
       "back": "Steady state: in − out + generated − consumed = 0, for any boundary you draw.",
-      "from": "Engineering Lab · Material balances: recycle and purge"
+      "from": "Engineering Lab · Material balances: recycle and purge",
+      "wrong": [
+        "Steady state: in + out − generated + consumed = 0, for any boundary you draw.",
+        "Steady state: in − out − generated + consumed = 0, for any boundary you draw.",
+        "Steady state: in − out = accumulated, for the boundary of the reactor only."
+      ]
     },
     {
       "id": "eng-ch1-key2",
       "front": "What does recycle do for overall yield, and at what cost?",
       "back": "Recycle turns low single-pass conversion into high overall yield, at the cost of a bigger loop.",
-      "from": "Engineering Lab · Material balances: recycle and purge"
+      "from": "Engineering Lab · Material balances: recycle and purge",
+      "wrong": [
+        "Recycle raises single-pass conversion and overall yield, at the cost of a smaller loop.",
+        "Recycle turns high single-pass conversion into low overall yield, at the cost of purity.",
+        "Recycle turns low overall yield into high single-pass conversion, at the cost of more feed."
+      ]
     },
     {
       "id": "eng-ch1-key3",
       "front": "Why must a recycle loop have a purge, and what sets its size?",
       "back": "Anything that cannot leave must be purged: purge × loop inerts = feed inerts.",
-      "from": "Engineering Lab · Material balances: recycle and purge"
+      "from": "Engineering Lab · Material balances: recycle and purge",
+      "wrong": [
+        "Anything that cannot react must be purged: purge × feed inerts = loop inerts.",
+        "Unreacted feed must be purged: purge × loop reactant = feed reactant.",
+        "Dissolved product must be purged: purge × loop product = feed product."
+      ]
     },
     {
       "id": "eng-ch2-hook",
@@ -706,19 +1036,34 @@
       "id": "eng-ch2-key1",
       "front": "What does an energy balance count?",
       "back": "Energy balances count enthalpy in and out, plus heat and shaft work.",
-      "from": "Engineering Lab · Energy balances: heat of reaction and runaway"
+      "from": "Engineering Lab · Energy balances: heat of reaction and runaway",
+      "wrong": [
+        "Energy balances count entropy in and out, plus heat and shaft work.",
+        "Energy balances count enthalpy in and out, plus pressure and volume flow.",
+        "Energy balances count Gibbs energy in and out, plus the activation energy."
+      ]
     },
     {
       "id": "eng-ch2-key2",
       "front": "What is the adiabatic temperature rise of a reaction?",
       "back": "ΔT_ad = (−ΔH) C X / ρcp: the first safety number for any exothermic step.",
-      "from": "Engineering Lab · Energy balances: heat of reaction and runaway"
+      "from": "Engineering Lab · Energy balances: heat of reaction and runaway",
+      "wrong": [
+        "ΔT_ad = ρcp / ((−ΔH) C X): the first safety number for any exothermic step.",
+        "ΔT_ad = (−ΔH) ρcp / (C X): the first safety number for any exothermic step.",
+        "ΔT_ad = Ea C X / ρcp: the first safety number for any exothermic step."
+      ]
     },
     {
       "id": "eng-ch2-key3",
       "front": "What lowers the worst-case temperature rise of an exothermic step?",
       "back": "Dilution, colder feed and slow addition all lower the worst case.",
-      "from": "Engineering Lab · Energy balances: heat of reaction and runaway"
+      "from": "Engineering Lab · Energy balances: heat of reaction and runaway",
+      "wrong": [
+        "Concentration, warmer feed and all-at-once charging lower the worst case.",
+        "Dilution, warmer feed and faster addition all lower the worst case.",
+        "More catalyst, less solvent and slower stirring all lower the worst case."
+      ]
     },
     {
       "id": "eng-ch3-hook",
@@ -737,19 +1082,34 @@
       "id": "eng-ch3-key1",
       "front": "What does Raoult’s law say?",
       "back": "Raoult: each component’s partial pressure is x × P^sat.",
-      "from": "Engineering Lab · Phase equilibrium: when a mixture boils"
+      "from": "Engineering Lab · Phase equilibrium: when a mixture boils",
+      "wrong": [
+        "Raoult: each component’s partial pressure is x / P^sat.",
+        "Raoult: each component’s partial pressure is y × P^sat.",
+        "Raoult: each component’s partial pressure is x × K<sub>H</sub>, Henry’s constant."
+      ]
     },
     {
       "id": "eng-ch3-key2",
       "front": "Which component is the vapour richer in, and what measures by how much?",
       "back": "The vapour is richer in the more volatile component; α measures by how much.",
-      "from": "Engineering Lab · Phase equilibrium: when a mixture boils"
+      "from": "Engineering Lab · Phase equilibrium: when a mixture boils",
+      "wrong": [
+        "The vapour is richer in the less volatile component; α measures by how much.",
+        "The vapour is richer in the more volatile component; reflux measures by how much.",
+        "The vapour is richer in the component with more moles in the liquid; α measures by how much."
+      ]
     },
     {
       "id": "eng-ch3-key3",
       "front": "Between the bubble and dew curves, what gives the phase compositions and what gives the amounts?",
       "back": "Between bubble and dew curves: tie line for compositions, lever rule for amounts.",
-      "from": "Engineering Lab · Phase equilibrium: when a mixture boils"
+      "from": "Engineering Lab · Phase equilibrium: when a mixture boils",
+      "wrong": [
+        "Between bubble and dew curves: lever rule for compositions, tie line for amounts.",
+        "Between bubble and dew curves: tie line for temperatures, bubble curve for amounts.",
+        "Between bubble and dew curves: dew curve for both compositions, lever rule for pressure."
+      ]
     },
     {
       "id": "eng-ch4-hook",
@@ -768,19 +1128,34 @@
       "id": "eng-ch4-key1",
       "front": "How does pipe pressure drop depend on diameter at fixed flow?",
       "back": "ΔP = f (L/D) ρv²/2; at fixed flow it goes as 1/D⁵.",
-      "from": "Engineering Lab · Moving fluids and heat: pipes, pumps and exchangers"
+      "from": "Engineering Lab · Moving fluids and heat: pipes, pumps and exchangers",
+      "wrong": [
+        "ΔP = f (D/L) ρv²/2; at fixed flow it goes as D.",
+        "ΔP = f (L/D) ρv²/2; at fixed flow it goes as 1/D.",
+        "ΔP = f (L/D) ρv²/2; at fixed flow it goes as 1/D²."
+      ]
     },
     {
       "id": "eng-ch4-key2",
       "front": "What are the heat-exchanger design equation and each stream’s duty?",
       "back": "Q = U A ΔT_lm; each stream obeys Q = ṁ cp ΔT.",
-      "from": "Engineering Lab · Moving fluids and heat: pipes, pumps and exchangers"
+      "from": "Engineering Lab · Moving fluids and heat: pipes, pumps and exchangers",
+      "wrong": [
+        "Q = U A / ΔT_lm; each stream obeys Q = ṁ cp ΔT.",
+        "Q = U A ΔT_lm; each stream obeys Q = ṁ cp / ΔT.",
+        "Q = U ΔT_lm / A; each stream obeys Q = ṁ ΔT / cp."
+      ]
     },
     {
       "id": "eng-ch4-key3",
       "front": "Which beats which: counter-flow or co-flow heat exchange?",
       "back": "Counter-flow beats co-flow: more heat for the same area.",
-      "from": "Engineering Lab · Moving fluids and heat: pipes, pumps and exchangers"
+      "from": "Engineering Lab · Moving fluids and heat: pipes, pumps and exchangers",
+      "wrong": [
+        "Co-flow beats counter-flow: more heat for the same area.",
+        "They tie: the same area moves the same heat either way.",
+        "Co-flow beats counter-flow: a higher mean ΔT along the wall."
+      ]
     },
     {
       "id": "eng-ch5-hook",
@@ -799,19 +1174,34 @@
       "id": "eng-ch5-key1",
       "front": "What drives mass transfer?",
       "back": "Mass transfer is driven by the distance from equilibrium.",
-      "from": "Engineering Lab · Separations: mass transfer and distillation"
+      "from": "Engineering Lab · Separations: mass transfer and distillation",
+      "wrong": [
+        "Mass transfer is driven by the approach to steady state.",
+        "Mass transfer is driven by the total pressure in the vessel.",
+        "Mass transfer is driven by the interfacial area alone."
+      ]
     },
     {
       "id": "eng-ch5-key2",
       "front": "On a McCabe–Thiele diagram, what is each step between the equilibrium curve and operating lines?",
       "back": "A column steps between the equilibrium curve and the operating lines: each step is a stage.",
-      "from": "Engineering Lab · Separations: mass transfer and distillation"
+      "from": "Engineering Lab · Separations: mass transfer and distillation",
+      "wrong": [
+        "A column steps between the equilibrium curve and the 45° line: each step is a unit of reflux.",
+        "A column steps between the two operating lines: each step is a stage.",
+        "A column steps between the equilibrium curve and the operating lines: each step is one hour."
+      ]
     },
     {
       "id": "eng-ch5-key3",
       "front": "How do total and minimum reflux compare, and what reflux do you design at?",
       "back": "Total reflux gives the fewest stages; minimum reflux needs infinitely many; design at 1.2 to 1.5 × R_min.",
-      "from": "Engineering Lab · Separations: mass transfer and distillation"
+      "from": "Engineering Lab · Separations: mass transfer and distillation",
+      "wrong": [
+        "Minimum reflux gives the fewest stages; total reflux needs infinitely many; design at 1.2 to 1.5 × R_min.",
+        "Total reflux gives the fewest stages; minimum reflux needs infinitely many; design at 0.5 to 0.8 × R_min.",
+        "Total reflux gives the most product; minimum reflux gives the fewest stages; design at exactly R_min."
+      ]
     },
     {
       "id": "eng-ch6-hook",
@@ -830,19 +1220,34 @@
       "id": "eng-ch6-key1",
       "front": "In series reactions A → B → C, what happens if you run past the best time for B?",
       "back": "In series reactions the wanted middle product has a best time; running longer destroys it.",
-      "from": "Engineering Lab · Reaction engineering: the product in the middle"
+      "from": "Engineering Lab · Reaction engineering: the product in the middle",
+      "wrong": [
+        "In series reactions the wanted middle product levels off; running longer keeps it unchanged.",
+        "In series reactions the wanted middle product climbs steadily; running longer makes more.",
+        "In series reactions the wanted middle product turns back into A; running longer recovers feed."
+      ]
     },
     {
       "id": "eng-ch6-key2",
       "front": "What does the best yield of the middle product depend on?",
       "back": "The best yield depends only on k₁/k₂.",
-      "from": "Engineering Lab · Reaction engineering: the product in the middle"
+      "from": "Engineering Lab · Reaction engineering: the product in the middle",
+      "wrong": [
+        "The best yield depends only on k₁ + k₂.",
+        "The best yield depends only on k₁ itself.",
+        "The best yield depends only on k₁ × k₂."
+      ]
     },
     {
       "id": "eng-ch6-key3",
       "front": "How does temperature shift selectivity between two steps?",
       "back": "Temperature shifts k₁/k₂ through the activation energies: cooler favours the lower-Ea step.",
-      "from": "Engineering Lab · Reaction engineering: the product in the middle"
+      "from": "Engineering Lab · Reaction engineering: the product in the middle",
+      "wrong": [
+        "Temperature shifts k₁/k₂ through the activation energies: cooler favours the higher-Ea step.",
+        "Temperature shifts k₁/k₂ through the reaction enthalpies: cooler favours the endothermic step.",
+        "Temperature leaves k₁/k₂ fixed whatever the activation energies: both steps speed up equally."
+      ]
     },
     {
       "id": "eng-ch7-hook",
@@ -861,19 +1266,34 @@
       "id": "eng-ch7-key1",
       "front": "What do the P, I and D parts of a controller respond to?",
       "back": "P reacts to now, I to the past (removes offset), D to the trend.",
-      "from": "Engineering Lab · Process control: tuning a feedback loop"
+      "from": "Engineering Lab · Process control: tuning a feedback loop",
+      "wrong": [
+        "P reacts to the trend, I to now (removes offset), D to the past.",
+        "P reacts to the past, I to the trend (removes noise), D to now.",
+        "P reacts to now, I to the trend (removes lag), D to the past."
+      ]
     },
     {
       "id": "eng-ch7-key2",
       "front": "What makes aggressive control loops oscillate?",
       "back": "Dead time is what makes aggressive loops oscillate.",
-      "from": "Engineering Lab · Process control: tuning a feedback loop"
+      "from": "Engineering Lab · Process control: tuning a feedback loop",
+      "wrong": [
+        "Steady offset is what makes aggressive loops oscillate.",
+        "Low gain is what makes aggressive loops oscillate.",
+        "A constant setpoint is what makes aggressive loops oscillate."
+      ]
     },
     {
       "id": "eng-ch7-key3",
       "front": "What should you tune a control loop for?",
       "back": "Tune for fast settling with little overshoot; never just “turn the gain up”.",
-      "from": "Engineering Lab · Process control: tuning a feedback loop"
+      "from": "Engineering Lab · Process control: tuning a feedback loop",
+      "wrong": [
+        "Tune for the highest gain the valve allows; overshoot shows the loop is working.",
+        "Tune for zero overshoot at any cost; settling time does not matter to the process.",
+        "Tune for sustained steady cycling; that is the setting to leave the loop running at."
+      ]
     },
     {
       "id": "eng-ch8-hook",
@@ -892,19 +1312,34 @@
       "id": "eng-ch8-key1",
       "front": "In layer-of-protection analysis, how is the harm frequency calculated?",
       "back": "LOPA: harm frequency = initiating frequency × product of independent PFDs.",
-      "from": "Engineering Lab · Safety and economics: layers of protection and payback"
+      "from": "Engineering Lab · Safety and economics: layers of protection and payback",
+      "wrong": [
+        "LOPA: harm frequency = initiating frequency × sum of independent PFDs.",
+        "LOPA: harm frequency = initiating frequency ÷ product of independent PFDs.",
+        "LOPA: harm frequency = initiating frequency + product of independent PFDs."
+      ]
     },
     {
       "id": "eng-ch8-key2",
       "front": "Can several modest independent protection layers beat one excellent one?",
       "back": "Several modest independent layers can beat one excellent one, and cost less.",
-      "from": "Engineering Lab · Safety and economics: layers of protection and payback"
+      "from": "Engineering Lab · Safety and economics: layers of protection and payback",
+      "wrong": [
+        "No: failure probabilities of layers add, so more layers mean more risk.",
+        "No: the weakest layer sets the risk, so one excellent layer always wins.",
+        "Yes, but only if the layers share one sensor, so they all trip together."
+      ]
     },
     {
       "id": "eng-ch8-key3",
       "front": "How does plant cost scale with capacity, and what is payback?",
       "back": "Cost scales with capacity to about the 0.6 power; payback = capital / annual cash.",
-      "from": "Engineering Lab · Safety and economics: layers of protection and payback"
+      "from": "Engineering Lab · Safety and economics: layers of protection and payback",
+      "wrong": [
+        "Cost scales with capacity to about the 1.6 power; payback = capital / annual cash.",
+        "Cost scales with capacity to about the 0.6 power; payback = annual cash / capital.",
+        "Cost scales with capacity in direct proportion; payback = capital × annual cash."
+      ]
     },
     {
       "id": "eng-ch9-hook",
@@ -923,19 +1358,34 @@
       "id": "eng-ch9-key1",
       "front": "What are the steps of a plant design study?",
       "back": "A design study is: target, balance, size, cost, optimise, then check safety and control.",
-      "from": "Engineering Lab · Capstone: design a small plant, end to end"
+      "from": "Engineering Lab · Capstone: design a small plant, end to end",
+      "wrong": [
+        "A design study is: cost, size, optimise, balance, target, then check safety and control.",
+        "A design study is: size, cost, target, optimise, balance, then check safety and control.",
+        "A design study is: target, cost, size, balance, build, then check safety and control."
+      ]
     },
     {
       "id": "eng-ch9-key2",
       "front": "What trade-off do recycle and purge set?",
       "back": "Recycle and purge set a trade-off between reactor size, loop size and lost feed.",
-      "from": "Engineering Lab · Capstone: design a small plant, end to end"
+      "from": "Engineering Lab · Capstone: design a small plant, end to end",
+      "wrong": [
+        "Recycle and purge set a trade-off between reactor pressure, colour and catalyst price.",
+        "Recycle and purge set a trade-off between reaction order, loop size and heat of reaction.",
+        "Recycle and purge set a trade-off between column stages, reflux and product purity."
+      ]
     },
     {
       "id": "eng-ch9-key3",
       "front": "What should you check before trusting any plant cost estimate?",
       "back": "Always check the plant boundary closes before trusting any cost.",
-      "from": "Engineering Lab · Capstone: design a small plant, end to end"
+      "from": "Engineering Lab · Capstone: design a small plant, end to end",
+      "wrong": [
+        "Always check the payback is short before trusting any cost.",
+        "Always check the largest vessel is oversized before trusting any cost.",
+        "Always check the recycle flow is zero before trusting any cost."
+      ]
     },
     {
       "id": "eng-ee1-hook",
@@ -954,19 +1404,34 @@
       "id": "eng-ee1-key1",
       "front": "What is electric current, and what is an ampere?",
       "back": "Current is charge per second: I = Q/t, and 1 A = 1 C/s.",
-      "from": "Engineering Lab · Charge and current: where the electrons go"
+      "from": "Engineering Lab · Charge and current: where the electrons go",
+      "wrong": [
+        "Current is energy per second: I = E/t, and 1 A = 1 J/s.",
+        "Current is charge times seconds: I = Qt, and 1 A = 1 C·s.",
+        "Current is energy per charge: I = E/Q, and 1 A = 1 J/C."
+      ]
     },
     {
       "id": "eng-ee1-key2",
       "front": "Why does a light come on at once when electrons drift so slowly?",
       "back": "Electrons drift slowly; the push travels fast because the wire is already full.",
-      "from": "Engineering Lab · Charge and current: where the electrons go"
+      "from": "Engineering Lab · Charge and current: where the electrons go",
+      "wrong": [
+        "Electrons race through the wire at near light speed; the drift is only an average.",
+        "Electrons drift slowly; the bulb keeps enough charge stored to light up first.",
+        "Electrons drift slowly; protons in the wire carry the push to the bulb much faster."
+      ]
     },
     {
       "id": "eng-ee1-key3",
       "front": "Which way does conventional current flow compared with electrons?",
       "back": "Conventional current runs + to −, opposite to electron motion. Both describe the same flow.",
-      "from": "Engineering Lab · Charge and current: where the electrons go"
+      "from": "Engineering Lab · Charge and current: where the electrons go",
+      "wrong": [
+        "Conventional current runs − to +, the same way as electron motion. Both describe one flow.",
+        "Conventional current runs + to −, the same way as electron motion in a metal wire.",
+        "Conventional current runs − to +, opposite to electron motion. The two flows cancel."
+      ]
     },
     {
       "id": "eng-ee2-hook",
@@ -985,19 +1450,34 @@
       "id": "eng-ee2-key1",
       "front": "What is voltage, and how is electrical power calculated?",
       "back": "Voltage is energy per charge: 1 V = 1 J/C. Power is V × I.",
-      "from": "Engineering Lab · Voltage: energy per charge"
+      "from": "Engineering Lab · Voltage: energy per charge",
+      "wrong": [
+        "Voltage is charge per energy: 1 V = 1 C/J. Power is V × I.",
+        "Voltage is energy per charge: 1 V = 1 J/C. Power is V ÷ I.",
+        "Voltage is energy per second: 1 V = 1 J/s. Power is V × I."
+      ]
     },
     {
       "id": "eng-ee2-key2",
       "front": "What do battery capacity (Ah) and energy (Wh) measure?",
       "back": "Capacity (Ah) is charge; energy (Wh) is voltage × capacity.",
-      "from": "Engineering Lab · Voltage: energy per charge"
+      "from": "Engineering Lab · Voltage: energy per charge",
+      "wrong": [
+        "Capacity (Ah) is energy; energy (Wh) is current × capacity.",
+        "Capacity (Ah) is current; energy (Wh) is capacity ÷ voltage.",
+        "Capacity (Ah) is power; energy (Wh) is charge × current."
+      ]
     },
     {
       "id": "eng-ee2-key3",
       "front": "What do series and parallel battery connections add?",
       "back": "Series adds voltage; parallel adds capacity.",
-      "from": "Engineering Lab · Voltage: energy per charge"
+      "from": "Engineering Lab · Voltage: energy per charge",
+      "wrong": [
+        "Series adds capacity; parallel adds voltage.",
+        "Series adds voltage; parallel adds voltage too.",
+        "Series adds capacity; parallel adds resistance."
+      ]
     },
     {
       "id": "eng-ee3-hook",
@@ -1016,19 +1496,34 @@
       "id": "eng-ee3-key1",
       "front": "How does a wire’s resistance depend on its length, area and material?",
       "back": "R = ρL/A: longer is more, thicker is less, material sets ρ.",
-      "from": "Engineering Lab · Resistance and heat: how a toaster works"
+      "from": "Engineering Lab · Resistance and heat: how a toaster works",
+      "wrong": [
+        "R = ρA/L: longer is less, thicker is more, material sets ρ.",
+        "R = ρLA: longer is more, thicker is more, material sets ρ.",
+        "R = L/(ρA): longer is more, thicker is less, material sets ρ."
+      ]
     },
     {
       "id": "eng-ee3-key2",
       "front": "What are the formulas for power dissipated in a resistance?",
       "back": "P = I²R = V²/R: use whichever quantity is held fixed.",
-      "from": "Engineering Lab · Resistance and heat: how a toaster works"
+      "from": "Engineering Lab · Resistance and heat: how a toaster works",
+      "wrong": [
+        "P = IR² = V²/R: use whichever quantity is held fixed.",
+        "P = I²R = V²R: use whichever quantity is held fixed.",
+        "P = I²/R = VR²: use whichever quantity is held fixed."
+      ]
     },
     {
       "id": "eng-ee3-key3",
       "front": "What does current through any resistance make?",
       "back": "Current through any resistance makes heat. Heaters want it; cords and chips fight it.",
-      "from": "Engineering Lab · Resistance and heat: how a toaster works"
+      "from": "Engineering Lab · Resistance and heat: how a toaster works",
+      "wrong": [
+        "Current through any resistance makes light. Lamps want it; heaters and motors fight it.",
+        "Current through any resistance makes charge. Batteries want it; cords and chips fight it.",
+        "Current through any resistance makes voltage gain. Amplifiers want it; heaters fight it."
+      ]
     },
     {
       "id": "eng-ee4-hook",
@@ -1047,19 +1542,34 @@
       "id": "eng-ee4-key1",
       "front": "How is a real voltage source modelled, and why does its terminal voltage sag?",
       "back": "A real source is E in series with r; the terminal voltage sags by I r.",
-      "from": "Engineering Lab · Real sources: internal resistance and maximum power"
+      "from": "Engineering Lab · Real sources: internal resistance and maximum power",
+      "wrong": [
+        "A real source is E in parallel with r; the terminal voltage rises by I r.",
+        "A real source is E in series with r; the terminal voltage sags by I / r.",
+        "A real source is E in series with C; the terminal voltage sags by I C."
+      ]
     },
     {
       "id": "eng-ee4-key2",
       "front": "When does a source deliver maximum power to a load, and at what efficiency?",
       "back": "Maximum power when the load matches r, at 50% efficiency.",
-      "from": "Engineering Lab · Real sources: internal resistance and maximum power"
+      "from": "Engineering Lab · Real sources: internal resistance and maximum power",
+      "wrong": [
+        "Maximum power when the load matches r, at 100% efficiency.",
+        "Maximum power when the load is far above r, at 50% efficiency.",
+        "Maximum power when the load is near zero, at 25% efficiency."
+      ]
     },
     {
       "id": "eng-ee4-key3",
       "front": "What does high efficiency need from a load?",
       "back": "High efficiency needs a load much bigger than r.",
-      "from": "Engineering Lab · Real sources: internal resistance and maximum power"
+      "from": "Engineering Lab · Real sources: internal resistance and maximum power",
+      "wrong": [
+        "High efficiency needs a load exactly equal to r.",
+        "High efficiency needs a load much smaller than r.",
+        "High efficiency needs a load that draws the most current."
+      ]
     },
     {
       "id": "eng-ee5-hook",
@@ -1078,19 +1588,34 @@
       "id": "eng-ee5-key1",
       "front": "What is capacitance, and what energy does a capacitor store?",
       "back": "C = Q/V; a capacitor stores E = ½CV².",
-      "from": "Engineering Lab · Capacitors and time: the RC circuit"
+      "from": "Engineering Lab · Capacitors and time: the RC circuit",
+      "wrong": [
+        "C = QV; a capacitor stores E = ½CV².",
+        "C = Q/V; a capacitor stores E = CV².",
+        "C = V/Q; a capacitor stores E = ½C²V."
+      ]
     },
     {
       "id": "eng-ee5-key2",
       "front": "How does a capacitor charge through a resistor?",
       "back": "Through a resistor it charges as 1 − e^(−t/RC): 63% at one τ, essentially full by 5τ.",
-      "from": "Engineering Lab · Capacitors and time: the RC circuit"
+      "from": "Engineering Lab · Capacitors and time: the RC circuit",
+      "wrong": [
+        "Through a resistor it charges as 1 − e^(−t/RC): 37% at one τ, essentially full by 2τ.",
+        "Through a resistor it charges as e^(−t/RC): 63% at one τ, essentially full by 5τ.",
+        "Through a resistor it charges as t/RC: 50% at one τ, completely full by 2τ."
+      ]
     },
     {
       "id": "eng-ee5-key3",
       "front": "How does DRAM store a bit?",
       "back": "DRAM stores each bit as charge on a tiny leaking capacitor, refreshed every few milliseconds.",
-      "from": "Engineering Lab · Capacitors and time: the RC circuit"
+      "from": "Engineering Lab · Capacitors and time: the RC circuit",
+      "wrong": [
+        "DRAM stores each bit in a pair of cross-coupled inverters, held for as long as power is on.",
+        "DRAM stores each bit as charge on a sealed floating gate, kept for years without power.",
+        "DRAM stores each bit as the direction of a tiny magnet, rewritten every few milliseconds."
+      ]
     },
     {
       "id": "eng-ee6-hook",
@@ -1109,19 +1634,34 @@
       "id": "eng-ee6-key1",
       "front": "What makes magnetic fields, and what makes an induced voltage?",
       "back": "Current makes magnetic fields; a changing flux makes voltage (Faraday).",
-      "from": "Engineering Lab · Magnetism, motors and generators"
+      "from": "Engineering Lab · Magnetism, motors and generators",
+      "wrong": [
+        "Voltage makes magnetic fields; a steady flux makes current (Faraday).",
+        "Current makes magnetic fields; a large steady flux makes voltage (Faraday).",
+        "Resistance makes magnetic fields; a changing charge makes voltage (Faraday)."
+      ]
     },
     {
       "id": "eng-ee6-key2",
       "front": "What voltage does a spinning coil produce?",
       "back": "A spinning coil gives a sine wave of peak N B A ω.",
-      "from": "Engineering Lab · Magnetism, motors and generators"
+      "from": "Engineering Lab · Magnetism, motors and generators",
+      "wrong": [
+        "A spinning coil gives a sine wave of peak N B A / ω.",
+        "A spinning coil gives a steady voltage of size N B A ω.",
+        "A spinning coil gives a sine wave of peak N B ω / A."
+      ]
     },
     {
       "id": "eng-ee6-key3",
       "front": "What energy does an inductor store, and what does it resist?",
       "back": "An inductor stores ½LI² and resists changes in current.",
-      "from": "Engineering Lab · Magnetism, motors and generators"
+      "from": "Engineering Lab · Magnetism, motors and generators",
+      "wrong": [
+        "An inductor stores ½LI² and resists changes in voltage.",
+        "An inductor stores ½LV² and resists changes in current.",
+        "An inductor stores ½I²/L and resists steady current."
+      ]
     },
     {
       "id": "eng-ee7-hook",
@@ -1140,19 +1680,35 @@
       "id": "eng-ee7-key1",
       "front": "Is wall voltage quoted as peak or RMS?",
       "back": "Wall voltage is RMS; the peak is √2 times higher.",
-      "from": "Engineering Lab · AC and the grid: transformers and high voltage"
+      "from": "Engineering Lab · AC and the grid: transformers and high voltage",
+      "wrong": [
+        "Wall voltage is peak; the RMS is √2 times lower.",
+        "Wall voltage is RMS; the peak is 2 times higher.",
+        "Wall voltage is the average; the RMS is √2 times higher."
+      ]
     },
     {
       "id": "eng-ee7-key2",
       "front": "What does a transformer trade, and what does it conserve?",
       "back": "A transformer trades voltage for current by its turns ratio; power is conserved.",
-      "from": "Engineering Lab · AC and the grid: transformers and high voltage"
+      "from": "Engineering Lab · AC and the grid: transformers and high voltage",
+      "wrong": [
+        "A transformer trades voltage for power by its turns ratio; current is conserved.",
+        "A transformer trades voltage for frequency by its turns ratio; power is conserved.",
+        "A transformer raises voltage and current by its turns ratio; charge is conserved."
+      ]
     },
     {
       "id": "eng-ee7-key3",
       "front": "How does transmission line loss depend on voltage?",
-      "back": "Line loss is P R / V²: double the voltage, a quarter of the loss.",
-      "from": "Engineering Lab · AC and the grid: transformers and high voltage"
+      "back": "Line loss is P² R / V²: double the voltage, a quarter of the loss.",
+      "from": "Engineering Lab · AC and the grid: transformers and high voltage",
+      "right": "Line loss falls as 1/V²: double the voltage, a quarter of the loss.",
+      "wrong": [
+        "Line loss falls as 1/V: double the voltage, half the loss.",
+        "Line loss rises as V²: double the voltage, four times the loss.",
+        "Line loss falls as 1/V³: double the voltage, an eighth of the loss."
+      ]
     },
     {
       "id": "eng-ee8-hook",
@@ -1171,19 +1727,34 @@
       "id": "eng-ee8-key1",
       "front": "What do n-type and p-type doping make?",
       "back": "Doping makes n-type (free electrons) and p-type (holes) silicon.",
-      "from": "Engineering Lab · Semiconductors and the diode"
+      "from": "Engineering Lab · Semiconductors and the diode",
+      "wrong": [
+        "Doping makes n-type (holes) and p-type (free electrons) silicon.",
+        "Doping makes n-type (free neutrons) and p-type (free protons) silicon.",
+        "Doping makes n-type (negative ions) and p-type (neutral atoms) silicon."
+      ]
     },
     {
       "id": "eng-ee8-key2",
       "front": "What does a p-n junction do, and at what voltage does silicon conduct?",
       "back": "A p-n junction conducts one way, past about 0.6 V for silicon.",
-      "from": "Engineering Lab · Semiconductors and the diode"
+      "from": "Engineering Lab · Semiconductors and the diode",
+      "wrong": [
+        "A p-n junction conducts both ways, past about 0.6 V for silicon.",
+        "A p-n junction conducts one way, past about 6 V for silicon.",
+        "A p-n junction conducts one way, past about 0.06 V for silicon."
+      ]
     },
     {
       "id": "eng-ee8-key3",
       "front": "How do you size an LED’s series resistor?",
       "back": "An LED needs a series resistor: R = (Vs − Vf)/I.",
-      "from": "Engineering Lab · Semiconductors and the diode"
+      "from": "Engineering Lab · Semiconductors and the diode",
+      "wrong": [
+        "An LED needs a series resistor: R = Vs/I.",
+        "An LED needs a series resistor: R = (Vs + Vf)/I.",
+        "An LED needs a series resistor: R = (Vs − Vf) × I."
+      ]
     },
     {
       "id": "eng-ee9-hook",
@@ -1202,19 +1773,34 @@
       "id": "eng-ee9-key1",
       "front": "How does a MOSFET work as a switch?",
       "back": "A MOSFET is a voltage-controlled switch: gate above threshold, channel on.",
-      "from": "Engineering Lab · The transistor: a switch with no moving parts"
+      "from": "Engineering Lab · The transistor: a switch with no moving parts",
+      "wrong": [
+        "A MOSFET is a current-controlled switch: base current flows, channel on.",
+        "A MOSFET is a voltage-controlled switch: drain above threshold, gate on.",
+        "A MOSFET is a heat-controlled switch: channel above threshold, gate on."
+      ]
     },
     {
       "id": "eng-ee9-key2",
       "front": "What logic gate does a transistor with a pull-up resistor make?",
       "back": "Transistor plus pull-up resistor = NOT gate (the NMOS inverter, as in the 6502).",
-      "from": "Engineering Lab · The transistor: a switch with no moving parts"
+      "from": "Engineering Lab · The transistor: a switch with no moving parts",
+      "wrong": [
+        "Transistor plus pull-up resistor = AND gate (the NMOS follower, as in the 6502).",
+        "Transistor plus pull-up resistor = OR gate (the wired OR, as in the 6502).",
+        "Transistor plus pull-up resistor = buffer (output follows input, as in the 6502)."
+      ]
     },
     {
       "id": "eng-ee9-key3",
       "front": "Why does logic keep its inputs at the ends of the transfer curve?",
       "back": "Logic keeps inputs at the ends of the transfer curve, away from the undefined middle.",
-      "from": "Engineering Lab · The transistor: a switch with no moving parts"
+      "from": "Engineering Lab · The transistor: a switch with no moving parts",
+      "wrong": [
+        "Logic keeps inputs at the middle of the transfer curve, where the gain is highest.",
+        "Logic keeps inputs at the ends of the transfer curve, where the gain is highest.",
+        "Logic keeps inputs at the ends of the transfer curve, where the output tracks small changes."
+      ]
     },
     {
       "id": "eng-ee10-hook",
@@ -1233,19 +1819,34 @@
       "id": "eng-ee10-key1",
       "front": "What does “digital” mean for reading a voltage?",
       "back": "Digital means reading only which side of a line the voltage is on.",
-      "from": "Engineering Lab · Why two levels: noise and the digital idea"
+      "from": "Engineering Lab · Why two levels: noise and the digital idea",
+      "wrong": [
+        "Digital means reading the voltage to as many decimals as possible.",
+        "Digital means reading only how fast the voltage is changing.",
+        "Digital means reading the voltage as a ratio to the supply current."
+      ]
     },
     {
       "id": "eng-ee10-key2",
       "front": "Why do fewer voltage levels mean fewer errors?",
       "back": "Fewer levels, wider margins: errors fall off extremely fast with margin.",
-      "from": "Engineering Lab · Why two levels: noise and the digital idea"
+      "from": "Engineering Lab · Why two levels: noise and the digital idea",
+      "wrong": [
+        "Fewer levels, narrower margins: errors fall off slowly with margin.",
+        "Fewer levels, fewer readings: errors fall off in proportion to the count.",
+        "Fewer levels, lower current: errors fall off extremely fast with resistance."
+      ]
     },
     {
       "id": "eng-ee10-key3",
       "front": "Why doesn’t noise pile up through a chain of digital gates?",
       "back": "Each gate restores clean levels, so noise does not pile up.",
-      "from": "Engineering Lab · Why two levels: noise and the digital idea"
+      "from": "Engineering Lab · Why two levels: noise and the digital idea",
+      "wrong": [
+        "Each gate averages its inputs, so noise halves at every step.",
+        "Each gate runs too slowly to notice noise, so it does not pile up.",
+        "Each gate amplifies signal and noise alike, so their ratio stays fixed."
+      ]
     },
     {
       "id": "eng-ce1-hook",
@@ -1264,19 +1865,34 @@
       "id": "eng-ce1-key1",
       "front": "When do p-channel and n-channel transistors conduct, and how does CMOS pair them?",
       "back": "p-channel conducts on 0, n-channel on 1; CMOS pairs them so one side is always off.",
-      "from": "Engineering Lab · CMOS: building gates from transistors"
+      "from": "Engineering Lab · CMOS: building gates from transistors",
+      "wrong": [
+        "p-channel conducts on 1, n-channel on 0; CMOS pairs them so one side is always off.",
+        "p-channel conducts on 0, n-channel on 1; CMOS pairs them so both sides are always on.",
+        "p-channel and n-channel both conduct on 1; CMOS pairs them so the current is doubled."
+      ]
     },
     {
       "id": "eng-ce1-key2",
       "front": "In a CMOS NAND gate, how are the n and p transistors arranged?",
       "back": "Series = AND, parallel = OR: NAND has n in series, p in parallel.",
-      "from": "Engineering Lab · CMOS: building gates from transistors"
+      "from": "Engineering Lab · CMOS: building gates from transistors",
+      "wrong": [
+        "Series = OR, parallel = AND: NAND has n in parallel, p in series.",
+        "Series = AND, parallel = OR: NAND has n in series, p in series.",
+        "Series = AND, parallel = OR: NAND has n in parallel, p in parallel."
+      ]
     },
     {
       "id": "eng-ce1-key3",
       "front": "What is the dynamic power of a CMOS chip, and when is it spent?",
       "back": "Power ≈ αCV²f, spent only when values change.",
-      "from": "Engineering Lab · CMOS: building gates from transistors"
+      "from": "Engineering Lab · CMOS: building gates from transistors",
+      "wrong": [
+        "Power ≈ αCV²f, spent only while values stay constant.",
+        "Power ≈ αCVf², spent only when values change.",
+        "Power ≈ αV²/(Cf), spent only when values change."
+      ]
     },
     {
       "id": "eng-ce2-hook",
@@ -1295,19 +1911,34 @@
       "id": "eng-ce2-key1",
       "front": "How many Boolean functions are there of n inputs?",
       "back": "There are 2^(2^n) functions of n inputs: 16 for two.",
-      "from": "Engineering Lab · Universal logic: anything from NAND"
+      "from": "Engineering Lab · Universal logic: anything from NAND",
+      "wrong": [
+        "There are 2^n functions of n inputs: 4 for two.",
+        "There are 2^(2n + 1) functions of n inputs: 32 for two.",
+        "There are (2^n)! functions of n inputs: 24 for two."
+      ]
     },
     {
       "id": "eng-ce2-key2",
       "front": "Which single gate type is universal?",
       "back": "NAND (or NOR) alone is universal.",
-      "from": "Engineering Lab · Universal logic: anything from NAND"
+      "from": "Engineering Lab · Universal logic: anything from NAND",
+      "wrong": [
+        "AND (or OR) alone is universal.",
+        "XOR (or XNOR) alone is universal.",
+        "NOT (or a buffer) alone is universal."
+      ]
     },
     {
       "id": "eng-ce2-key3",
       "front": "What are De Morgan’s laws?",
       "back": "De Morgan: NOT(AB) = NOT A + NOT B, and NOT(A + B) = NOT A · NOT B.",
-      "from": "Engineering Lab · Universal logic: anything from NAND"
+      "from": "Engineering Lab · Universal logic: anything from NAND",
+      "wrong": [
+        "De Morgan: NOT(AB) = NOT A · NOT B, and NOT(A + B) = NOT A + NOT B.",
+        "De Morgan: NOT(AB) = NOT A + B, and NOT(A + B) = NOT A · B.",
+        "De Morgan: NOT(AB) = A + B, and NOT(A + B) = A · B."
+      ]
     },
     {
       "id": "eng-ce3-hook",
@@ -1326,19 +1957,34 @@
       "id": "eng-ce3-key1",
       "front": "How does 8-bit two’s complement work, and how do you negate a number?",
       "back": "Two’s complement: top bit worth −128; negate by flipping bits and adding 1.",
-      "from": "Engineering Lab · Binary arithmetic: negative numbers and overflow"
+      "from": "Engineering Lab · Binary arithmetic: negative numbers and overflow",
+      "wrong": [
+        "Two’s complement: top bit worth −128; negate by flipping only the top bit.",
+        "Two’s complement: top bit worth −127; negate by flipping all the bits.",
+        "Two’s complement: top bit worth +128; negate by flipping bits and subtracting 1."
+      ]
     },
     {
       "id": "eng-ce3-key2",
       "front": "How does one adder do signed and unsigned arithmetic, and subtraction?",
       "back": "One adder does signed and unsigned; subtraction is adding the negation.",
-      "from": "Engineering Lab · Binary arithmetic: negative numbers and overflow"
+      "from": "Engineering Lab · Binary arithmetic: negative numbers and overflow",
+      "wrong": [
+        "Signed and unsigned need separate adders; subtraction is adding the negation.",
+        "One adder does unsigned only; subtraction needs a borrow circuit of its own.",
+        "One adder does signed and unsigned; subtraction is adding the plain complement, without 1."
+      ]
     },
     {
       "id": "eng-ce3-key3",
       "front": "What do the carry (C) and overflow (V) flags mean?",
       "back": "C = unsigned carry out; V = signed result has the wrong sign.",
-      "from": "Engineering Lab · Binary arithmetic: negative numbers and overflow"
+      "from": "Engineering Lab · Binary arithmetic: negative numbers and overflow",
+      "wrong": [
+        "C = signed result has the wrong sign; V = unsigned carry out.",
+        "C = result is zero; V = signed result is negative.",
+        "C = unsigned carry out; V = result is exactly zero."
+      ]
     },
     {
       "id": "eng-ce4-hook",
@@ -1357,19 +2003,34 @@
       "id": "eng-ce4-key1",
       "front": "How does an ALU choose which operation’s result to output?",
       "back": "The ALU computes all operations and a multiplexer picks one.",
-      "from": "Engineering Lab · The ALU and the flags: how a computer decides"
+      "from": "Engineering Lab · The ALU and the flags: how a computer decides",
+      "wrong": [
+        "The ALU powers up one operation and the rest stay unclocked.",
+        "The ALU computes all operations and an adder sums them.",
+        "The ALU looks up each result in a table held in ROM."
+      ]
     },
     {
       "id": "eng-ce4-key2",
       "front": "What do the flags N, Z, C and V describe?",
       "back": "Flags N, Z, C, V describe the last result.",
-      "from": "Engineering Lab · The ALU and the flags: how a computer decides"
+      "from": "Engineering Lab · The ALU and the flags: how a computer decides",
+      "wrong": [
+        "Flags N, Z, C, V describe the next opcode.",
+        "Flags N, Z, C, V describe the current address.",
+        "Flags N, Z, C, V describe the state of the stack."
+      ]
     },
     {
       "id": "eng-ce4-key3",
       "front": "How is every “if” done in machine code?",
       "back": "Every “if” is compare (subtract) then branch on a flag.",
-      "from": "Engineering Lab · The ALU and the flags: how a computer decides"
+      "from": "Engineering Lab · The ALU and the flags: how a computer decides",
+      "wrong": [
+        "Every “if” is jump first, then compare at the target.",
+        "Every “if” is load (copy) then branch on the opcode.",
+        "Every “if” is compare (multiply) then branch on the address."
+      ]
     },
     {
       "id": "eng-ce5-hook",
@@ -1388,19 +2049,34 @@
       "id": "eng-ce5-key1",
       "front": "What does a flip-flop store, and when does it change?",
       "back": "A flip-flop stores one bit and changes only on the clock edge.",
-      "from": "Engineering Lab · Flip-flops and the clock: why speed has a limit"
+      "from": "Engineering Lab · Flip-flops and the clock: why speed has a limit",
+      "wrong": [
+        "A flip-flop stores one byte and changes only on the clock edge.",
+        "A flip-flop stores one bit and changes whenever its input does.",
+        "A flip-flop stores no state and passes its input on the clock edge."
+      ]
     },
     {
       "id": "eng-ce5-key2",
       "front": "What must a chip’s clock period cover?",
       "back": "Clock period must cover the slowest path plus setup time.",
-      "from": "Engineering Lab · Flip-flops and the clock: why speed has a limit"
+      "from": "Engineering Lab · Flip-flops and the clock: why speed has a limit",
+      "wrong": [
+        "Clock period must cover the average path plus setup time.",
+        "Clock period must cover the fastest path plus hold time.",
+        "Clock period must cover every path added together, end to end."
+      ]
     },
     {
       "id": "eng-ce5-key3",
       "front": "How does an adder’s delay grow with width for ripple carry versus carry lookahead?",
       "back": "Ripple carry grows with n; lookahead grows with log n.",
-      "from": "Engineering Lab · Flip-flops and the clock: why speed has a limit"
+      "from": "Engineering Lab · Flip-flops and the clock: why speed has a limit",
+      "wrong": [
+        "Ripple carry grows with log n; lookahead grows with n.",
+        "Ripple carry grows with n²; lookahead grows with n.",
+        "Ripple carry grows with n; lookahead grows with 2ⁿ."
+      ]
     },
     {
       "id": "eng-ce6-hook",
@@ -1419,19 +2095,34 @@
       "id": "eng-ce6-key1",
       "front": "How many bytes can n address wires reach, and how much can the 6502 address?",
       "back": "n address wires reach 2ⁿ bytes; the 6502’s 16 reach 64 KB.",
-      "from": "Engineering Lab · Memory and addresses: finding one box among thousands"
+      "from": "Engineering Lab · Memory and addresses: finding one box among thousands",
+      "wrong": [
+        "n address wires reach 2ⁿ bytes; the 6502’s 8 reach 256 bytes.",
+        "n address wires reach n² bytes; the 6502’s 16 reach 256 bytes.",
+        "n address wires reach 2ⁿ bytes; the 6502’s 20 reach 1 MB."
+      ]
     },
     {
       "id": "eng-ce6-key2",
       "front": "What does an address decoder do?",
       "back": "A decoder turns the address into one selected row.",
-      "from": "Engineering Lab · Memory and addresses: finding one box among thousands"
+      "from": "Engineering Lab · Memory and addresses: finding one box among thousands",
+      "wrong": [
+        "A decoder turns the opcode into one stored address.",
+        "A decoder turns the selected row into its address.",
+        "A decoder turns the address into the data byte itself."
+      ]
     },
     {
       "id": "eng-ce6-key3",
       "front": "How do registers, SRAM, DRAM and ROM differ?",
       "back": "Registers, SRAM, DRAM and ROM trade speed, density and permanence.",
-      "from": "Engineering Lab · Memory and addresses: finding one box among thousands"
+      "from": "Engineering Lab · Memory and addresses: finding one box among thousands",
+      "wrong": [
+        "Registers, SRAM, DRAM and ROM differ in word length but share speed and density.",
+        "Registers, SRAM, DRAM and ROM all lose their data without power, at equal density.",
+        "Registers, SRAM, DRAM and ROM run at one speed but trade voltage and permanence."
+      ]
     },
     {
       "id": "eng-ce7-hook",
@@ -1450,19 +2141,34 @@
       "id": "eng-ce7-key1",
       "front": "What is the fetch–decode–execute cycle?",
       "back": "Fetch, decode, execute: the PC points at the next opcode.",
-      "from": "Engineering Lab · Machine code: fetch, decode, execute"
+      "from": "Engineering Lab · Machine code: fetch, decode, execute",
+      "wrong": [
+        "Fetch, decode, execute: the PC holds the last result.",
+        "Decode, fetch, execute: the stack points at the next opcode.",
+        "Fetch, decode, execute: the PC counts the clock cycles."
+      ]
     },
     {
       "id": "eng-ce7-key2",
       "front": "What is assembly language, and what does an assembler do?",
       "back": "Assembly is names for opcodes; an assembler makes the bytes.",
-      "from": "Engineering Lab · Machine code: fetch, decode, execute"
+      "from": "Engineering Lab · Machine code: fetch, decode, execute",
+      "wrong": [
+        "Assembly is names for bytes of data; an assembler runs the program.",
+        "Assembly is names for variables; an assembler makes the opcodes’ names.",
+        "Assembly is names for opcodes; an assembler checks them at run time."
+      ]
     },
     {
       "id": "eng-ce7-key3",
       "front": "In what byte order does the 6502 store addresses?",
       "back": "6502 addresses are stored low byte first.",
-      "from": "Engineering Lab · Machine code: fetch, decode, execute"
+      "from": "Engineering Lab · Machine code: fetch, decode, execute",
+      "wrong": [
+        "6502 addresses are stored high byte first.",
+        "6502 addresses are stored in zero page order.",
+        "6502 addresses are stored as one 16-bit word."
+      ]
     },
     {
       "id": "eng-ce8-hook",
@@ -1481,31 +2187,56 @@
       "id": "eng-ce8-key1",
       "front": "What registers does the 6502 have?",
       "back": "Registers: A, X, Y (8-bit), S (stack), PC (16-bit), P (flags).",
-      "from": "Engineering Lab · Inside the 6502: registers, the stack and subroutines"
+      "from": "Engineering Lab · Inside the 6502: registers, the stack and subroutines",
+      "wrong": [
+        "Registers: A, B, C, D (8-bit), S (stack), PC (16-bit), P (flags).",
+        "Registers: A, X, Y (16-bit), S (stack), PC (8-bit), P (flags).",
+        "Registers: R0 to R7 (8-bit), S (stack), PC (16-bit), P (flags)."
+      ]
     },
     {
       "id": "eng-ce8-key2",
       "front": "Where is the 6502 stack, and what do JSR and RTS do with it?",
       "back": "The stack is page one, growing down; JSR pushes 2 bytes, RTS pulls them.",
-      "from": "Engineering Lab · Inside the 6502: registers, the stack and subroutines"
+      "from": "Engineering Lab · Inside the 6502: registers, the stack and subroutines",
+      "wrong": [
+        "The stack is page zero, growing up; JSR pushes 2 bytes, RTS pulls them.",
+        "The stack is page one, growing up; JSR pushes 1 byte, RTS pulls it.",
+        "The stack is page one, growing down; JSR pulls 2 bytes, RTS pushes them."
+      ]
     },
     {
       "id": "eng-ce8-key3",
       "front": "What exactly does JSR push, and how does RTS correct it?",
       "back": "JSR pushes return address − 1; RTS adds 1.",
-      "from": "Engineering Lab · Inside the 6502: registers, the stack and subroutines"
+      "from": "Engineering Lab · Inside the 6502: registers, the stack and subroutines",
+      "wrong": [
+        "JSR pushes return address + 1; RTS subtracts 1.",
+        "JSR pushes the return address; RTS uses it as is.",
+        "JSR pushes the target address − 1; RTS adds 1."
+      ]
     },
     {
       "id": "eng-ce9-key1",
       "front": "What does the 6502 do on every clock cycle?",
       "back": "Every cycle the 6502 puts an address out and reads or writes one byte.",
-      "from": "Engineering Lab · Capstone: watch a 6502 think, cycle by cycle"
+      "from": "Engineering Lab · Capstone: watch a 6502 think, cycle by cycle",
+      "wrong": [
+        "Every cycle the 6502 finishes one whole instruction and fetches the next.",
+        "Every cycle the 6502 puts an address out and reads or writes two bytes.",
+        "Every cycle the 6502 updates its registers, touching memory only on loads and stores."
+      ]
     },
     {
       "id": "eng-ce9-key2",
       "front": "How many clock cycles does a 6502 instruction take?",
       "back": "2 to 7 cycles.",
-      "from": "Engineering Lab · Capstone: watch a 6502 think, cycle by cycle"
+      "from": "Engineering Lab · Capstone: watch a 6502 think, cycle by cycle",
+      "wrong": [
+        "1 to 4 cycles.",
+        "4 to 12 cycles.",
+        "1 cycle each."
+      ]
     }
   ]
 }

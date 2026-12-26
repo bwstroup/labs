@@ -468,6 +468,17 @@ h1,h2,h3{font-family:var(--display);font-weight:400;letter-spacing:1.5px;margin:
 @media (max-width:640px){.sd-moves{flex-wrap:wrap}.sd-moves .tilt{flex:1 0 100%;order:-1}.sd-moves .btn{min-width:0;flex:1}}
 .sd-note{margin:0;font-size:16px;color:var(--muted)}
 .sd-result p{margin:0;font-size:18px}.sd-result p+p{margin-top:6px}
+/* ---------- Two Waves (Mission Control); shares Stardust's .sd-side, .sd-count, .sd-mass and .sd-note ---------- */
+.tw-stage{display:grid;grid-template-columns:minmax(0,1fr);gap:14px 20px}
+.tw-box{position:relative;height:28vh;min-height:260px;touch-action:pan-y;cursor:pointer}
+.tw-under{display:flex;flex-direction:column;gap:8px;min-width:0}
+.tw-sum{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;font-size:17px;font-weight:700;font-variant-numeric:tabular-nums}.tw-sum b{display:inline-block;min-width:2.7em;font-size:20px}
+.tw-stage .tw-high{flex:0 1 auto}.tw-stage .tw-high b{font-size:24px}
+.tw-row,.tw-chips{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px}.tw-row .btn{min-width:110px}
+.tw-nudge{flex:none;width:48px;min-width:48px;padding:0;font-family:var(--body);font-size:28px;font-weight:800}
+@media (orientation:landscape) and (min-width:900px){
+  .tw-stage{grid-template-columns:minmax(0,1.7fr) minmax(280px,1fr)}.tw-box{height:44vh}.tw-run{grid-column:1/-1}
+}
 /* ---------- batch 11: Space Science labs ---------- */
 .sky.lab{flex-direction:column;align-items:center}
 .sky.lab svg{max-width:620px}
@@ -1036,7 +1047,7 @@ function lazyStart(files,fn){return ()=>{
     .then(()=>{if(Z===z&&!$('#v-zone').hidden)window[fn]();})
     .catch(()=>{if(Z!==z)return;st.textContent='';st.append(el('div',{class:'panel',style:'padding:20px'},'This zone could not load. Check the connection, then go back to the star map and open it again.'));});
 };}
-const NT_FILES=['number-telescope-data.js','number-facts-data.js','number-telescope.js'],SPACE_FILES=['space-zones.js'],STARDUST_FILES=['stardust-data.js','stardust.js'];
+const NT_FILES=['number-telescope-data.js','number-facts-data.js','number-telescope.js'],SPACE_FILES=['space-zones.js'],STARDUST_FILES=['stardust-data.js','stardust.js'],WAVES_FILES=['two-waves-data.js','two-waves.js'];
 
 /* ---------- zones ---------- */
 const LEVEL_LABELS=['4','4+','5','5+','6★'];
@@ -1184,7 +1195,7 @@ function sciLoop(box,fn){cancelAnimationFrame(sciRaf);let last=0;const f=t=>{if(
 let timers=[];
 function later(fn,ms){const t=setTimeout(fn,ms);timers.push(t);return t;}
 let tickId=null;
-function stopTimers(){timers.forEach(clearTimeout);timers=[];if(tickId){clearInterval(tickId);tickId=null;}if(typeof stopSpin==='function')stopSpin();cancelAnimationFrame(sciRaf);if(typeof sdStop==='function')sdStop();}
+function stopTimers(){timers.forEach(clearTimeout);timers=[];if(tickId){clearInterval(tickId);tickId=null;}if(typeof stopSpin==='function')stopSpin();cancelAnimationFrame(sciRaf);if(typeof sdStop==='function')sdStop();if(typeof twStop==='function')twStop();}
 function closeOverlay(){$('#overlay').hidden=true;$('#overlay').textContent='';}
 function award(n){S.stars+=n;save();}
 function showWin({title='Mission complete!',lines=[],stars=1,again,up=false}){
@@ -2415,7 +2426,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#overlay').hidd
 
 <!-- app-version: start -->
 <!-- Kept in step with BATON.md. To change it, change BATON.md and run tools/sync_versions.py. -->
-<script>window.APP_VERSION={"app": "Orbit Lab", "code": "WGT-109", "version": "v21", "date": "2026-12-25"};</script>
+<script>window.APP_VERSION={"app": "Orbit Lab", "code": "WGT-109", "version": "v22", "date": "2026-12-26"};</script>
 <!-- app-version: end -->
 </body>
 </html>

@@ -36,13 +36,23 @@
       "front": "How many transpositions does Messiaen's mode 1 have?",
       "back": "2",
       "why": "The cell repeats every 2 semitones, so after 2 steps up you are back on the same notes.",
-      "from": "Messiaen's Seven Modes · The seven at a glance"
+      "from": "Messiaen's Seven Modes · The seven at a glance",
+      "wrong": [
+        "1",
+        "3",
+        "4"
+      ]
     },
     {
       "id": "mode1-size",
       "front": "How many notes are in Messiaen's mode 1?",
       "back": "6",
-      "from": "Messiaen's Seven Modes · The seven at a glance"
+      "from": "Messiaen's Seven Modes · The seven at a glance",
+      "wrong": [
+        "5",
+        "7",
+        "8"
+      ]
     },
     {
       "id": "mode2-notes",
@@ -73,13 +83,23 @@
       "front": "How many transpositions does Messiaen's mode 2 have?",
       "back": "3",
       "why": "The cell repeats every 3 semitones, so after 3 steps up you are back on the same notes.",
-      "from": "Messiaen's Seven Modes · The seven at a glance"
+      "from": "Messiaen's Seven Modes · The seven at a glance",
+      "wrong": [
+        "2",
+        "4",
+        "6"
+      ]
     },
     {
       "id": "mode2-size",
       "front": "How many notes are in Messiaen's mode 2?",
       "back": "8",
-      "from": "Messiaen's Seven Modes · The seven at a glance"
+      "from": "Messiaen's Seven Modes · The seven at a glance",
+      "wrong": [
+        "6",
+        "7",
+        "9"
+      ]
     },
     {
       "id": "mode3-notes",
@@ -110,13 +130,23 @@
       "front": "How many transpositions does Messiaen's mode 3 have?",
       "back": "4",
       "why": "The cell repeats every 4 semitones, so after 4 steps up you are back on the same notes.",
-      "from": "Messiaen's Seven Modes · The seven at a glance"
+      "from": "Messiaen's Seven Modes · The seven at a glance",
+      "wrong": [
+        "2",
+        "3",
+        "6"
+      ]
     },
     {
       "id": "mode3-size",
       "front": "How many notes are in Messiaen's mode 3?",
       "back": "9",
-      "from": "Messiaen's Seven Modes · The seven at a glance"
+      "from": "Messiaen's Seven Modes · The seven at a glance",
+      "wrong": [
+        "6",
+        "8",
+        "10"
+      ]
     },
     {
       "id": "mode4-notes",
@@ -147,13 +177,23 @@
       "front": "How many transpositions does Messiaen's mode 4 have?",
       "back": "6",
       "why": "The cell repeats every 6 semitones, so after 6 steps up you are back on the same notes.",
-      "from": "Messiaen's Seven Modes · The seven at a glance"
+      "from": "Messiaen's Seven Modes · The seven at a glance",
+      "wrong": [
+        "3",
+        "4",
+        "12"
+      ]
     },
     {
       "id": "mode4-size",
       "front": "How many notes are in Messiaen's mode 4?",
       "back": "8",
-      "from": "Messiaen's Seven Modes · The seven at a glance"
+      "from": "Messiaen's Seven Modes · The seven at a glance",
+      "wrong": [
+        "6",
+        "9",
+        "10"
+      ]
     },
     {
       "id": "mode5-notes",
@@ -184,13 +224,23 @@
       "front": "How many transpositions does Messiaen's mode 5 have?",
       "back": "6",
       "why": "The cell repeats every 6 semitones, so after 6 steps up you are back on the same notes.",
-      "from": "Messiaen's Seven Modes · The seven at a glance"
+      "from": "Messiaen's Seven Modes · The seven at a glance",
+      "wrong": [
+        "2",
+        "5",
+        "8"
+      ]
     },
     {
       "id": "mode5-size",
       "front": "How many notes are in Messiaen's mode 5?",
       "back": "6",
-      "from": "Messiaen's Seven Modes · The seven at a glance"
+      "from": "Messiaen's Seven Modes · The seven at a glance",
+      "wrong": [
+        "7",
+        "8",
+        "9"
+      ]
     },
     {
       "id": "mode6-notes",
@@ -221,13 +271,23 @@
       "front": "How many transpositions does Messiaen's mode 6 have?",
       "back": "6",
       "why": "The cell repeats every 6 semitones, so after 6 steps up you are back on the same notes.",
-      "from": "Messiaen's Seven Modes · The seven at a glance"
+      "from": "Messiaen's Seven Modes · The seven at a glance",
+      "wrong": [
+        "4",
+        "8",
+        "12"
+      ]
     },
     {
       "id": "mode6-size",
       "front": "How many notes are in Messiaen's mode 6?",
       "back": "8",
-      "from": "Messiaen's Seven Modes · The seven at a glance"
+      "from": "Messiaen's Seven Modes · The seven at a glance",
+      "wrong": [
+        "6",
+        "7",
+        "10"
+      ]
     },
     {
       "id": "mode7-notes",
@@ -258,13 +318,23 @@
       "front": "How many transpositions does Messiaen's mode 7 have?",
       "back": "6",
       "why": "The cell repeats every 6 semitones, so after 6 steps up you are back on the same notes.",
-      "from": "Messiaen's Seven Modes · The seven at a glance"
+      "from": "Messiaen's Seven Modes · The seven at a glance",
+      "wrong": [
+        "3",
+        "5",
+        "7"
+      ]
     },
     {
       "id": "mode7-size",
       "front": "How many notes are in Messiaen's mode 7?",
       "back": "10",
-      "from": "Messiaen's Seven Modes · The seven at a glance"
+      "from": "Messiaen's Seven Modes · The seven at a glance",
+      "wrong": [
+        "7",
+        "8",
+        "9"
+      ]
     },
     {
       "id": "octatonic",
@@ -284,52 +354,92 @@
       "id": "limited-transposition",
       "front": "Why is a mode 'of limited transposition'?",
       "back": "It is built from a cell that repeats inside the octave, so moving it up a semitone soon lands back on the same notes.",
-      "from": "Messiaen's Seven Modes · Introduction"
+      "from": "Messiaen's Seven Modes · Introduction",
+      "wrong": [
+        "It is written for instruments of fixed range, so moving it up more than a few steps takes it off the keyboard.",
+        "It is tied to a fixed tonic and color, so Messiaen's own rules forbid starting it on any other note.",
+        "It is built from a cell that never repeats inside the octave, so each move up gives a new set of notes."
+      ]
     },
     {
       "id": "charm",
       "front": "What did Messiaen call the limited transposition of his modes?",
       "back": "“The charm of impossibilities”",
-      "from": "Messiaen's Seven Modes · Introduction"
+      "from": "Messiaen's Seven Modes · Introduction",
+      "wrong": [
+        "“The theology of the rainbow”",
+        "“The language of the birds”",
+        "“The end of time”"
+      ]
     },
     {
       "id": "ex-final",
       "front": "Which mode does the whole orchestra play in the Final of <i>Turangalîla</i> (movement X)?",
       "back": "Mode 2 (first transposition)",
       "why": "Every family is above 99% in the mode.",
-      "from": "Messiaen's Seven Modes · Hear them in your scores"
+      "from": "Messiaen's Seven Modes · Hear them in your scores",
+      "wrong": [
+        "Mode 2 (third transposition)",
+        "Mode 3 (first transposition)",
+        "Mode 6 (second transposition)"
+      ]
     },
     {
       "id": "ex-joie",
       "front": "Which mode opens up in <i>Joie du sang des étoiles</i> (<i>Turangalîla</i> V), compared with the Final?",
       "back": "Mode 2, shifted up one semitone to its second transposition",
-      "from": "Messiaen's Seven Modes · Hear them in your scores"
+      "from": "Messiaen's Seven Modes · Hear them in your scores",
+      "wrong": [
+        "Mode 3, shifted up one semitone to its second transposition",
+        "Mode 2, shifted up two semitones to its third transposition",
+        "Mode 4, shifted down one semitone to its sixth transposition"
+      ]
     },
     {
       "id": "ex-asc",
       "front": "Which two modes do the excerpts of <i>L'Ascension</i> I (organ version) use, in order?",
       "back": "Mode 3 (second transposition), then mode 2",
-      "from": "Messiaen's Seven Modes · Hear them in your scores"
+      "from": "Messiaen's Seven Modes · Hear them in your scores",
+      "wrong": [
+        "Mode 2 (second transposition), then mode 3",
+        "Mode 3 (first transposition), then mode 6",
+        "Mode 7 (second transposition), then mode 1"
+      ]
     },
     {
       "id": "ex-intro6",
       "front": "Which mode does the solo piano play in the <i>Turangalîla</i> Introduction excerpt?",
       "back": "Mode 6",
       "why": "Whole-tone stretches broken by pairs of half steps.",
-      "from": "Messiaen's Seven Modes · Hear them in your scores"
+      "from": "Messiaen's Seven Modes · Hear them in your scores",
+      "wrong": [
+        "Mode 2",
+        "Mode 3",
+        "Mode 5"
+      ]
     },
     {
       "id": "ex-joie4",
       "front": "Which mode do piano and keyboard percussion play in the <i>Joie du sang des étoiles</i> excerpt?",
       "back": "Mode 4",
       "why": "Listen for the three-note chromatic clusters.",
-      "from": "Messiaen's Seven Modes · Hear them in your scores"
+      "from": "Messiaen's Seven Modes · Hear them in your scores",
+      "wrong": [
+        "Mode 1",
+        "Mode 3",
+        "Mode 6"
+      ]
     },
     {
       "id": "ex-poly",
       "front": "In the <i>Turangalîla</i> Introduction, which modes sound at once in strings, woodwinds, and brass with piano?",
       "back": "Strings mode 4, woodwinds mode 6, brass and piano mode 3",
-      "from": "Messiaen's Seven Modes · Hear them in your scores"
+      "from": "Messiaen's Seven Modes · Hear them in your scores",
+      "wrong": [
+        "Strings mode 6, woodwinds mode 3, brass and piano mode 4",
+        "Strings mode 3, woodwinds mode 4, brass and piano mode 6",
+        "Strings mode 2, woodwinds mode 6, brass and piano mode 1"
+      ]
     }
   ]
 }

@@ -131,6 +131,34 @@ async function stardustTen(browser, base, size) {
   const st = await page.evaluate(() => [SD_STATS.made, SD_STATS.freed, !!sdLive]); if (st[0] !== st[1] || st[2]) fail(W, `made ${st[0]}, freed ${st[1]}`);
   if (errs.length) fail(W, errs.join(' | ')); await ctx.close();
 }
+/* Two Waves (Mission Control): the guess, the four jobs, then Mix your own with Run; and once with reduced motion */
+async function twoWaves(browser, base, size) {
+  const W = size.name + ' / Two Waves';
+  for (const calm of [false, true]) {
+    const ctx = await browser.newContext({ viewport: size.viewport, hasTouch: true, isMobile: true, reducedMotion: calm ? 'reduce' : 'no-preference' }), page = await ctx.newPage(), errs = []; page.on('pageerror', e => errs.push(e.message));
+    const slide = (v, n = 0) => page.evaluate(([v, n]) => { const r = document.querySelectorAll('.sd-side input[type=range]')[n]; r.value = v; r.dispatchEvent(new Event('input', { bubbles: true })); }, [v, n]);
+    const fits = async (sel, what) => { const low = await page.evaluate(sel => { scrollTo(0, 0); return sel.filter(q => { const b = document.querySelector(q).getBoundingClientRect(); return b.top < 0 || b.bottom > innerHeight; }); }, sel); if (low.length) fail(W, `${what} should fit without scrolling: ${low.join()}`); };
+    const adds = async () => { const v = await page.$$eval('.tw-sum b', b => b.map(e => parseFloat(e.textContent.replace(/[()]/g, '').replace('−', '-')))); if (v.some(isNaN) || Math.abs(v[0] + v[1] - v[2]) > .051) fail(W, 'the sum on screen does not add up: ' + v.join()); if (await page.$eval('.tw-sum', e => e.offsetHeight) > 40) fail(W, 'the sum should stay on one line'); };
+    await page.goto(base + '/orbit-lab/'); await page.click('.planet:has-text("Mission Control")'); await page.click('.mode-tabs button:text-is("Two Waves")'); await page.waitForSelector('#stage .pad'); if (!calm) await audit(page, W + ' guess');
+    for (const k of '15') await page.click(`#stage .pad button:text-is("${k}")`); await page.click('#stage .pad .go'); await page.waitForSelector('.tw-box'); await page.waitForTimeout(200);
+    if (!calm) { await fits(['.tw-box', '.sd-side .btn.teal', '.tw-sum'], 'picture, button and sum'); await audit(page, W); await shot(page, size, '21-waves-start');
+      const n = await page.evaluate(() => TW_STATS.draws); await page.waitForTimeout(500); if (await page.evaluate(() => TW_STATS.draws) !== n) fail(W, 'nothing should be drawn at rest');
+      await page.click('text="This is it"'); if (!/high right now/.test(await page.textContent('#hostSay'))) fail(W, 'a wrong slide should say the height'); await adds();
+      for (const [i, v] of [0, .5, .33, .5].entries()) { await slide(v); if (i === 2) await page.click('[aria-label="Slide dish 2: a little more"]'); await page.waitForTimeout(60); await page.click('text="This is it"');
+        if (await page.isHidden('.sd-side .factbox')) fail(W, `job ${i + 1} should be done at ${v}`); if (i === 0 && !(await page.textContent('.sd-side .factbox')).includes('Your guess: 15.')) fail(W, 'the guess should be shown');
+        await adds(); await fits(['.tw-box', '.sd-side .btn.teal'], 'picture and Next button'); await shot(page, size, '22-waves-job' + (i + 1)); await page.click('.sd-side .btn.teal'); }
+      await page.waitForSelector('#overlay:not([hidden])'); if (!(await page.textContent('#overlay')).includes('3 of 4 on the first try')) fail(W, 'win: ' + await page.textContent('#overlay')); await audit(page, W + ' win'); await page.evaluate(() => closeOverlay()); }
+    await page.click('.mode-tabs button:text-is("Mix your own")'); await page.waitForSelector('.tw-row'); await page.waitForTimeout(150);
+    if (!calm) { await fits(['.tw-box', '.tw-row .btn', '.sd-side'], 'picture, sliders and Run'); await audit(page, W + ' free'); }
+    for (const name of ['Still points', 'Loud and soft', 'Silence']) { await page.click(`button:text-is("${name}")`); await page.waitForTimeout(60); if ((await page.evaluate(() => twLive.at())).t !== 0) fail(W, name + ' should start at time 0');
+      await page.click('.tw-row .btn'); await page.waitForTimeout(700); const a = await page.evaluate(() => twLive.at()); if (a.running === calm || !(a.t > 0) || (calm && a.t !== .25)) fail(W, `${name}, Run: ${JSON.stringify(a)}`);
+      if (!calm) { await adds(); await page.click('text="Stop"'); if (await page.evaluate(() => twLive.at().running)) fail(W, 'Stop should stop'); await shot(page, size, '23-waves-' + name.split(' ')[0]); } }
+    if (!calm) { await slide(4, 1); await page.click('button:text-is("Toward each other")'); await page.click('.tw-row .btn'); await page.waitForTimeout(8400); if (await page.evaluate(() => twLive.at().running)) fail(W, 'Run should stop by itself');
+      const b = await (await page.$('.tw-box')).boundingBox(); await page.touchscreen.tap(b.x + b.width * .75, b.y + 60); await page.waitForTimeout(80); if (Math.abs((await page.evaluate(() => twLive.at().spot)) - 4.5) > .05) fail(W, 'a tap should move the marker'); await adds(); }
+    await page.click('#homeBtn'); if (await page.evaluate(() => twLive)) fail(W, 'leaving should stop the picture');
+    if (errs.length) fail(W, errs.join(' | ')); await ctx.close();
+  }
+}
 async function run(browser, base, size) {
   const ctx = await browser.newContext({ viewport: size.viewport, hasTouch: true, isMobile: true });
   const page = await ctx.newPage(); const errors = [];
@@ -302,6 +330,7 @@ async function run(browser, base, size) {
   }
   await stardust(browser, base, size, page);
   await stardustTen(browser, base, size);
+  await twoWaves(browser, base, size);
   await page.click('.planet.moved:has-text("Pi Vault") button:has-text("Open Pattern Lab")'); await page.waitForURL('**/pattern-lab/');
   if (!(await page.title()).includes('Pattern Lab')) fail(W, 'Open Pattern Lab should open Pattern Lab, got ' + await page.title());
   if (errors.length) fail(W, 'errors: ' + errors.join(' | '));
@@ -314,7 +343,7 @@ async function run(browser, base, size) {
   for (const size of SIZES.filter(s => !process.env.ONLY || s.name.includes(process.env.ONLY))) { const before = fails; try { await run(browser, base, size); } catch (e) { fail(size.name, 'stopped: ' + e.message.split('\n').slice(0, 3).join(' ')); } console.log(`${size.name}: ${fails === before ? 'ok' : 'problems above'}`); }
   await browser.close(); srv.close();
   const kb = f => (fs.statSync(path.join(ROOT, 'orbit-lab', f)).size / 1024).toFixed(0) + ' KB';
-  console.log(`Sizes: index.html ${kb('index.html')} (opens first), number-telescope.js ${kb('number-telescope.js')} space-zones.js ${kb('space-zones.js')} and stardust.js ${kb('stardust.js')} (load when their zone opens).`);
+  console.log(`Sizes: index.html ${kb('index.html')} (opens first), number-telescope.js ${kb('number-telescope.js')} space-zones.js ${kb('space-zones.js')} stardust.js ${kb('stardust.js')} and two-waves.js ${kb('two-waves.js')} (load when their zone opens).`);
   console.log(`Timings with the CPU slowed 4x (last size): tap on Even to every even number starting its fade ${timings.gate} ms, top-window fire ${timings.fire} ms, full spiral draw ${timings.spiral} ms.`);
   console.log(fails ? `${fails} problem(s).` : 'All device checks passed.');
   process.exit(fails ? 1 : 0);

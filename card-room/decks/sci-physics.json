@@ -11,588 +11,1087 @@
       "id": "phys-p1-newton-try",
       "front": "Thrown at 20 m/s, which angle lands furthest, and does a heavier ball land further?",
       "back": "45 degrees: the range depends on the sine of twice the angle, which is largest at 90 degrees, so at a launch of 45. It lands 40.8 m away.<br>Mass makes no difference. Weight grows with mass, and so does the resistance to speeding up; they cancel. (Air drag, left out here, does favour the heavier ball.)",
-      "from": "Matter and Motion · Newton's laws"
+      "from": "Matter and Motion · Newton's laws",
+      "right": "45 degrees; the heavier ball lands at the same distance, because mass cancels.",
+      "wrong": [
+        "45 degrees; the heavier ball lands shorter, because its weight pulls harder.",
+        "60 degrees; the heavier ball lands at the same distance, because mass cancels.",
+        "30 degrees; the heavier ball lands shorter, because it takes longer to speed up."
+      ]
     },
     {
       "id": "phys-p1-newton-k1",
       "front": "What does a force do to motion, and what happens with no force?",
       "back": "A force changes motion; it does not keep it going. With no force, speed and direction stay as they are.",
-      "from": "Matter and Motion · Newton's laws"
+      "from": "Matter and Motion · Newton's laws",
+      "wrong": [
+        "A force keeps motion going; it does not change it. With no force, a moving body slows to a stop.",
+        "A force changes motion; it does not keep it going. With no force, speed stays but direction drifts.",
+        "A force sets speed in proportion to its size. With no force, a body returns to rest by itself."
+      ]
     },
     {
       "id": "phys-p1-newton-k2",
       "front": "Why does a thrown ball keep its sideways speed but steadily lose upward speed?",
       "back": "Gravity pulls straight down, so a thrown ball keeps its sideways speed and loses upward speed at a steady rate.",
       "from": "Matter and Motion · Newton's laws",
-      "why": "\\(\\vec F = m\\,\\vec a = m\\,\\frac{d^2\\vec x}{dt^2}\\) Force equals mass times acceleration: the second rate of change of position."
+      "why": "\\(\\vec F = m\\,\\vec a = m\\,\\frac{d^2\\vec x}{dt^2}\\) Force equals mass times acceleration: the second rate of change of position.",
+      "wrong": [
+        "Gravity pulls straight down, so a thrown ball trades sideways speed for upward speed at a steady rate.",
+        "Gravity pulls along the path, so a thrown ball keeps its sideways speed and loses upward speed.",
+        "The throw’s force keeps pushing sideways, while its upward part is used up at a steady rate."
+      ]
     },
     {
       "id": "phys-p1-least-action-try",
       "front": "A ball’s real path is bent up a little, or down by the same amount. Why does its action grow by the same amount both ways?",
       "back": "Because there is no first-order change. The extra action grows as the bend squared, and a square does not care about the sign.",
-      "from": "Matter and Motion · The principle of least action"
+      "from": "Matter and Motion · The principle of least action",
+      "right": "There is no first-order change: the extra action grows as the bend squared, whatever the sign.",
+      "wrong": [
+        "There is no second-order change: the extra action grows as the size of the bend.",
+        "Gravity acts equally on both bent paths, so their height energies are exactly the same.",
+        "Both bent paths are longer by the same amount, and action is simply path length."
+      ]
     },
     {
       "id": "phys-p1-least-action-k1",
       "front": "What does the principle of least action say?",
       "back": "Of all the paths a ball could take between a throw and a catch, it takes the one with the least action.",
       "from": "Matter and Motion · The principle of least action",
-      "why": "Pick a start, an end and the times of both. Every possible path between them has a number, its action. The real path is the one where a small bend changes the action by nothing to first order, like the bottom of a valley."
+      "why": "Pick a start, an end and the times of both. Every possible path between them has a number, its action. The real path is the one where a small bend changes the action by nothing to first order, like the bottom of a valley.",
+      "wrong": [
+        "Of all the paths a ball could take between a throw and a catch, it takes the one with the least length.",
+        "Of all the paths a ball could take between a throw and a catch, it takes the one with the least time.",
+        "Of all the paths a ball could take between a throw and a catch, it takes the one with the least total energy."
+      ]
     },
     {
       "id": "phys-p1-least-action-k2",
       "front": "What is the action of a path?",
       "back": "Action adds up motion energy minus height energy over the trip. Bend the path either way and the action only grows.",
       "from": "Matter and Motion · The principle of least action",
-      "why": "\\(S = \\int_{t_1}^{t_2} \\big(K - V\\big)\\,dt,\\quad \\delta S = 0\\) The action adds motion energy minus height energy over time; the real path does not change it to first order."
+      "why": "\\(S = \\int_{t_1}^{t_2} \\big(K - V\\big)\\,dt,\\quad \\delta S = 0\\) The action adds motion energy minus height energy over time; the real path does not change it to first order.",
+      "wrong": [
+        "Action adds up motion energy plus height energy over the trip. Bend the path either way and the action stays the same.",
+        "Action adds up height energy minus motion energy over the trip. Bend the path either way and the action only grows.",
+        "Action adds up force times distance over the trip. Bend the path upward and the action grows; downward and it shrinks."
+      ]
     },
     {
       "id": "phys-p1-lagrangian-try",
       "front": "A grandfather clock's pendulum ticks once a second, so a full swing there and back takes 2 s. About how long is it?",
       "back": "Period 2 s means 2 pi times the square root of L over g is 2, so L is g over pi squared: 9.81 / 9.87, about 0.994 m. Just under a metre.",
-      "from": "Matter and Motion · The Lagrangian"
+      "from": "Matter and Motion · The Lagrangian",
+      "right": "About 0.99 m",
+      "wrong": [
+        "About 0.25 m",
+        "About 1.56 m",
+        "About 3.98 m"
+      ]
     },
     {
       "id": "phys-p1-lagrangian-k1",
       "front": "What is the Lagrangian?",
       "back": "Write motion energy minus height energy in whatever coordinate suits the problem; that is the Lagrangian.",
       "from": "Matter and Motion · The Lagrangian",
-      "why": "\\(\\mathcal L = \\tfrac12 m L^2\\dot\\theta^2 + m g L\\cos\\theta,\\quad \\Rightarrow\\; \\ddot\\theta = -\\frac{g}{L}\\sin\\theta\\) The pendulum's Lagrangian, and the equation of motion it gives through Euler-Lagrange."
+      "why": "\\(\\mathcal L = \\tfrac12 m L^2\\dot\\theta^2 + m g L\\cos\\theta,\\quad \\Rightarrow\\; \\ddot\\theta = -\\frac{g}{L}\\sin\\theta\\) The pendulum's Lagrangian, and the equation of motion it gives through Euler-Lagrange.",
+      "wrong": [
+        "Write motion energy plus height energy in whatever coordinate suits the problem; that is the Lagrangian.",
+        "Write height energy minus motion energy in terms of momentum and position; that is the Lagrangian.",
+        "Write force times distance in whatever coordinate suits the problem; that is the Lagrangian."
+      ]
     },
     {
       "id": "phys-p1-lagrangian-k2",
       "front": "What does the Euler–Lagrange equation give you?",
       "back": "The Euler-Lagrange equation then gives the equation of motion directly, with no forces drawn. For a pendulum the natural coordinate is the angle.",
       "from": "Matter and Motion · The Lagrangian",
-      "why": "For a bob on a string of length L, the speed is L times the rate of change of the angle and the height is L times one minus the cosine of the angle. The string's pull never appears, because it does no work."
+      "why": "For a bob on a string of length L, the speed is L times the rate of change of the angle and the height is L times one minus the cosine of the angle. The string's pull never appears, because it does no work.",
+      "right": "It gives the equation of motion directly, with no forces drawn.",
+      "wrong": [
+        "It gives the total energy directly, with no motion worked out.",
+        "It gives the force in the string first, then the motion from it.",
+        "It gives the path length directly, with no times specified."
+      ]
     },
     {
       "id": "phys-p1-noether-try",
       "front": "A pendulum bob is released from 1 m above its lowest point. How fast is it going at the bottom? Does the length of the string matter?",
       "back": "All the height energy becomes motion energy: half v squared equals 9.81 times 1, so v is the square root of 19.62, about 4.43 m/s.<br>The string length does not matter, only the height dropped. Neither does the mass: it cancels from both sides.",
-      "from": "Matter and Motion · Conservation and Noether's theorem"
+      "from": "Matter and Motion · Conservation and Noether's theorem",
+      "right": "About 4.43 m/s; the string length makes no difference.",
+      "wrong": [
+        "About 3.13 m/s; the string length makes no difference.",
+        "About 4.43 m/s; a longer string makes the bob faster.",
+        "About 19.6 m/s; a longer string makes the bob slower."
+      ]
     },
     {
       "id": "phys-p1-noether-k1",
       "front": "What happens to a swinging pendulum’s total energy?",
       "back": "As the bob swings, height turns into speed and back again, but the total energy never changes.",
       "from": "Matter and Motion · Conservation and Noether's theorem",
-      "why": "\\(\\tfrac12 m v^2 + m g h = E = \\text{constant}\\) Motion energy plus height energy stays the same at every point of the swing."
+      "why": "\\(\\tfrac12 m v^2 + m g h = E = \\text{constant}\\) Motion energy plus height energy stays the same at every point of the swing.",
+      "wrong": [
+        "As the bob swings, height turns into speed and back again, and the total energy peaks at the bottom.",
+        "As the bob swings, speed stays the same and height changes, so the total energy rises and falls.",
+        "As the bob swings, the string’s pull adds energy on the way down and removes it on the way up."
+      ]
     },
     {
       "id": "phys-p1-noether-k2",
       "front": "What did Emmy Noether show about conservation laws?",
       "back": "Emmy Noether showed why: every symmetry of the laws gives a quantity that is conserved. Energy is conserved because the laws are the same today as tomorrow.",
-      "from": "Matter and Motion · Conservation and Noether's theorem"
+      "from": "Matter and Motion · Conservation and Noether's theorem",
+      "right": "Every symmetry of the laws gives a conserved quantity; energy goes with laws that do not change in time.",
+      "wrong": [
+        "Every conserved quantity breaks a symmetry of the laws; energy goes with laws that change in time.",
+        "Every symmetry of the laws gives a conserved quantity; energy goes with laws the same in every place.",
+        "Every force in the laws gives a conserved quantity; energy goes with forces that act at a distance."
+      ]
     },
     {
       "id": "phys-p1-orbits-try",
       "front": "Mars orbits at about 1.52 AU. Using Kepler's third law, how long is a Martian year?",
       "back": "Years squared equals AU cubed: 1.52 cubed is 3.51, and its square root is 1.87. A Martian year is about 1.87 Earth years, close to the measured 1.88.",
-      "from": "Matter and Motion · Orbits"
+      "from": "Matter and Motion · Orbits",
+      "right": "About 1.87 Earth years",
+      "wrong": [
+        "About 1.32 Earth years",
+        "About 2.31 Earth years",
+        "About 3.51 Earth years"
+      ]
     },
     {
       "id": "phys-p1-orbits-k1",
       "front": "What is an orbit, in Newton’s picture?",
       "back": "An orbit is falling sideways fast enough to keep missing. Launch at just the right speed and the path is a circle.",
       "from": "Matter and Motion · Orbits",
-      "why": "\\(\\frac{GMm}{r^2} = \\frac{m v^2}{r},\\quad \\Rightarrow\\; v = \\sqrt{\\frac{GM}{r}}\\) Gravity supplies exactly the inward pull a circle needs, which fixes the speed."
+      "why": "\\(\\frac{GMm}{r^2} = \\frac{m v^2}{r},\\quad \\Rightarrow\\; v = \\sqrt{\\frac{GM}{r}}\\) Gravity supplies exactly the inward pull a circle needs, which fixes the speed.",
+      "wrong": [
+        "An orbit is moving fast enough that gravity stops acting. Launch at just the right speed and the path is a circle.",
+        "An orbit is gravity balanced by an outward push. Launch at any speed and the path is a circle.",
+        "An orbit is falling straight down fast enough to keep missing. Launch at any height and the path is a circle."
+      ]
     },
     {
       "id": "phys-p1-orbits-k2",
       "front": "What happens if a planet goes faster than circle speed, and when does it escape?",
       "back": "Go faster and the path stretches into an ellipse; at about 1.41 times circle speed the planet escapes for good.",
-      "from": "Matter and Motion · Orbits"
+      "from": "Matter and Motion · Orbits",
+      "wrong": [
+        "Go faster and the path stays a wider circle; at about 2 times circle speed the planet escapes for good.",
+        "Go faster and the path stretches into an ellipse; at about 2 times circle speed the planet escapes for good.",
+        "Go faster and the path shrinks into an ellipse; at about 1.41 times circle speed the planet falls in."
+      ]
     },
     {
       "id": "phys-p1-oscillators-try",
       "front": "A 1 kg mass on a spring of stiffness 4π² N/m oscillates. What is its period? What happens to it with a 4 kg mass?",
       "back": "2 pi times the square root of 1 over 4 pi squared is exactly 1 s.<br>Four times the mass gives twice the period, 2 s: the period goes as the square root of the mass.",
-      "from": "Matter and Motion · Oscillators and resonance"
+      "from": "Matter and Motion · Oscillators and resonance",
+      "right": "1 s; with 4 kg it doubles to 2 s.",
+      "wrong": [
+        "1 s; with 4 kg it grows to 4 s.",
+        "1 s; with 4 kg it halves to 0.5 s.",
+        "6.28 s; with 4 kg it stays 6.28 s."
+      ]
     },
     {
       "id": "phys-p1-oscillators-k1",
       "front": "What sets the natural rate at which a spring and mass swing?",
       "back": "A spring and a mass swing at their own rate, set by stiffness and mass alone.",
       "from": "Matter and Motion · Oscillators and resonance",
-      "why": "\\(m\\ddot x = -k x \\;\\Rightarrow\\; T = 2\\pi\\sqrt{\\frac{m}{k}}\\) The spring's pull gives an oscillation whose period depends only on mass and stiffness."
+      "why": "\\(m\\ddot x = -k x \\;\\Rightarrow\\; T = 2\\pi\\sqrt{\\frac{m}{k}}\\) The spring's pull gives an oscillation whose period depends only on mass and stiffness.",
+      "wrong": [
+        "A spring and a mass swing at their own rate, set by stiffness, mass and gravity.",
+        "A spring and a mass swing at their own rate, set by how far they are first pulled.",
+        "A spring and a mass swing at their own rate, set by the mass and the size of the push."
+      ]
     },
     {
       "id": "phys-p1-oscillators-k2",
       "front": "What is resonance?",
       "back": "Push in step with that rate and each push adds to the last: the swing grows until damping takes away as much as you put in.",
-      "from": "Matter and Motion · Oscillators and resonance"
+      "from": "Matter and Motion · Oscillators and resonance",
+      "wrong": [
+        "Push faster than that rate and each push adds to the last: the swing grows for as long as you keep pushing faster.",
+        "Push in step with that rate and each push cancels the last: the swing shrinks until damping stops it altogether.",
+        "Push steadily in one direction and the push adds to the swing: it grows until the spring takes away as much as you put in."
+      ]
     },
     {
       "id": "phys-p2-first-law-try",
       "front": "1000 J of heat goes into one mole of argon with the piston free to rise. How much does it warm, how much work does it do, and how much energy does it keep?",
       "back": "At constant pressure argon needs five halves R, 20.8 J per kelvin, so it warms by 1000 over 20.8, about 48 K.<br>The work is R times 48, about 400 J. The gas keeps three halves R times 48, about 600 J. Check: 400 plus 600 is 1000.",
-      "from": "Matter and Motion · The first law: heat, work and internal energy"
+      "from": "Matter and Motion · The first law: heat, work and internal energy",
+      "right": "Warms about 48 K, does about 400 J of work, keeps about 600 J.",
+      "wrong": [
+        "Warms about 48 K, does about 600 J of work, keeps about 400 J.",
+        "Warms about 80 K, does no work at all, keeps the full 1000 J.",
+        "Warms about 34 K, does about 290 J of work, keeps about 710 J."
+      ]
     },
     {
       "id": "phys-p2-first-law-k1",
       "front": "What does the first law of thermodynamics say?",
       "back": "Heat and work are two ways of moving energy in or out of a gas. What the gas keeps is its internal energy.",
       "from": "Matter and Motion · The first law: heat, work and internal energy",
-      "why": "\\(\\Delta U = Q - W,\\quad C_P = C_V + R\\) Energy kept is heat in minus work out; at constant pressure each mole needs R more heat per kelvin."
+      "why": "\\(\\Delta U = Q - W,\\quad C_P = C_V + R\\) Energy kept is heat in minus work out; at constant pressure each mole needs R more heat per kelvin.",
+      "wrong": [
+        "Heat and temperature are two ways of measuring the energy of a gas. What the gas loses is its internal energy.",
+        "Heat and work are two ways of moving entropy in or out of a gas. What the gas keeps is its free energy.",
+        "Heat turns fully into work in any gas that expands. What the gas keeps is its latent heat."
+      ]
     },
     {
       "id": "phys-p2-first-law-k2",
       "front": "Why does the same heat warm a gas less when its piston is free to rise?",
       "back": "With the piston free, part of the heat goes into lifting it, so the same heat warms the gas less.",
       "from": "Matter and Motion · The first law: heat, work and internal energy",
-      "why": "The first law is conservation of energy, with heat counted as energy. An ideal gas's internal energy depends on temperature alone. With the piston free, each mole also does work R per kelvin it warms."
+      "why": "The first law is conservation of energy, with heat counted as energy. An ideal gas's internal energy depends on temperature alone. With the piston free, each mole also does work R per kelvin it warms.",
+      "wrong": [
+        "With the piston free, part of the heat leaks out past it, so the same heat warms the gas less.",
+        "With the piston free, the pressure falls, so each molecule needs more heat to warm up.",
+        "With the piston free, the gas has more room, so its heat capacity at constant volume rises."
+      ]
     },
     {
       "id": "phys-p2-pv-work-try",
       "front": "One mole at 300 K doubles its volume from 10 L to 20 L at constant temperature. How much work does it do? Which gives most work for that expansion: constant temperature, constant pressure or no heat flow?",
       "back": "W = n R T ln 2 = 8.314 times 300 times 0.693, about 1729 J.<br>Same pressure gives the most, 2494 J: heat must flow in to hold the pressure up, and the gas ends hotter. No heat in gives the least: the gas pays for its work out of its own energy and cools.",
-      "from": "Matter and Motion · Work is the area under the pressure curve"
+      "from": "Matter and Motion · Work is the area under the pressure curve",
+      "right": "About 1729 J; constant pressure gives the most work.",
+      "wrong": [
+        "About 1729 J; constant temperature gives the most work.",
+        "About 2494 J; constant temperature gives the most work.",
+        "About 1729 J; no heat flow gives the most work."
+      ]
     },
     {
       "id": "phys-p2-pv-work-k1",
       "front": "How much work does a gas do pushing a piston out?",
       "back": "A gas pushing a piston out does work: pressure times the change in volume, added up step by step as the pressure changes.",
       "from": "Matter and Motion · Work is the area under the pressure curve",
-      "why": "\\(W = \\int_{V_1}^{V_2} P\\,dV\\) Work done by the gas: the area under pressure against volume."
+      "why": "\\(W = \\int_{V_1}^{V_2} P\\,dV\\) Work done by the gas: the area under pressure against volume.",
+      "wrong": [
+        "A gas pushing a piston out does work: volume times the change in pressure, added up step by step as the volume changes.",
+        "A gas pushing a piston out does work: its final pressure times its final volume, whatever happens on the way.",
+        "A gas pushing a piston out does work: pressure times the change in temperature, added up step by step as it cools."
+      ]
     },
     {
       "id": "phys-p2-pv-work-k2",
       "front": "Does the work done by an expanding gas depend on the path?",
       "back": "So the work is the area under the curve of pressure against volume, and the curve depends on the path. The same start and end can give very different work.",
-      "from": "Matter and Motion · Work is the area under the pressure curve"
+      "from": "Matter and Motion · Work is the area under the pressure curve",
+      "right": "Yes: work is the area under the pressure–volume curve, and that curve depends on the path.",
+      "wrong": [
+        "No: work is the area under the pressure–volume curve, and only the end points set that area.",
+        "No: work equals the drop in internal energy, and internal energy ignores the path taken.",
+        "Yes: work is the slope of the pressure–volume curve, and that slope depends on the path."
+      ]
     },
     {
       "id": "phys-p2-kinetic-try",
       "front": "Nitrogen at 300 K has a root-mean-square speed of 517 m/s. What is it for helium at the same temperature, and for nitrogen at 1200 K?",
       "back": "Speed goes as one over the square root of the molar mass. Helium (4 g/mol) is 7 times lighter than nitrogen (28 g/mol), so it is the square root of 7, about 2.65 times faster: about 1370 m/s.<br>Speed goes as the square root of the temperature. Four times hotter is twice as fast: about 1034 m/s.",
-      "from": "Matter and Motion · Temperature is molecular motion"
+      "from": "Matter and Motion · Temperature is molecular motion",
+      "right": "Helium about 1370 m/s; nitrogen at 1200 K about 1034 m/s.",
+      "wrong": [
+        "Helium about 3620 m/s; nitrogen at 1200 K about 1034 m/s.",
+        "Helium about 1370 m/s; nitrogen at 1200 K about 2068 m/s.",
+        "Helium about 195 m/s; nitrogen at 1200 K about 1034 m/s."
+      ]
     },
     {
       "id": "phys-p2-kinetic-k1",
       "front": "What does temperature measure in a gas?",
       "back": "Temperature measures the average motion energy per molecule. At the same temperature light molecules move fast and heavy ones slowly, so each carries the same energy on average.",
       "from": "Matter and Motion · Temperature is molecular motion",
-      "why": "Add up the pushes of molecules bouncing off a wall and you get the pressure. Set that equal to the ideal gas law: the average motion energy per molecule is three halves of k T."
+      "why": "Add up the pushes of molecules bouncing off a wall and you get the pressure. Set that equal to the ideal gas law: the average motion energy per molecule is three halves of k T.",
+      "right": "Temperature measures the average motion energy per molecule, the same for light and heavy gases.",
+      "wrong": [
+        "Temperature measures the average speed per molecule, the same for light and heavy gases.",
+        "Temperature measures the total motion energy of the gas, larger when there is more of it.",
+        "Temperature measures the average momentum per molecule, larger for heavier gases."
+      ]
     },
     {
       "id": "phys-p2-kinetic-k2",
       "front": "What is the root-mean-square speed of gas molecules?",
       "back": "\\(v_{\\text{rms}} = \\sqrt{3RT/M}\\)",
       "from": "Matter and Motion · Temperature is molecular motion",
-      "why": "\\(\\tfrac12 m\\langle v^2\\rangle = \\tfrac32 k_B T,\\quad \\Rightarrow\\; v_{\\text{rms}} = \\sqrt{\\frac{3RT}{M}}\\) Average motion energy per molecule is set by temperature alone; dividing by the mass gives the typical speed."
+      "why": "\\(\\tfrac12 m\\langle v^2\\rangle = \\tfrac32 k_B T,\\quad \\Rightarrow\\; v_{\\text{rms}} = \\sqrt{\\frac{3RT}{M}}\\) Average motion energy per molecule is set by temperature alone; dividing by the mass gives the typical speed.",
+      "wrong": [
+        "\\(v_{\\text{rms}} = \\sqrt{2RT/M}\\)",
+        "\\(v_{\\text{rms}} = \\sqrt{3RM/T}\\)",
+        "\\(v_{\\text{rms}} = 3RT/M\\)"
+      ]
     },
     {
       "id": "phys-p2-entropy-try",
       "front": "Three oscillators share three units of energy. How many ways are there? And why does the total entropy of two blocks sharing energy peak where their temperatures are equal?",
       "back": "Line up 3 balls and 2 dividers: 5 choose 3 is 10 ways.<br>The total peaks where moving one unit from B to A gains A as much entropy as B loses. Each slope is one over that block's temperature, so the peak is where the temperatures are equal.",
-      "from": "Matter and Motion · Entropy counts the ways"
+      "from": "Matter and Motion · Entropy counts the ways",
+      "right": "10 ways; at equal temperatures, a unit moved gains one block as much entropy as the other loses.",
+      "wrong": [
+        "27 ways; at equal temperatures, a unit moved gains one block as much entropy as the other loses.",
+        "10 ways; at equal temperatures, both blocks hold the same energy, whatever their sizes.",
+        "6 ways; at equal temperatures, each block’s own entropy is at its highest possible value."
+      ]
     },
     {
       "id": "phys-p2-entropy-k1",
       "front": "What is entropy, in Boltzmann’s counting?",
       "back": "Entropy is the log of that number of ways. Heat flows from hot to cold because that raises the total, and once the temperatures match it can rise no further.",
       "from": "Matter and Motion · Entropy counts the ways",
-      "why": "\\(S = k_B \\ln \\Omega,\\quad \\frac{1}{T} = \\frac{\\partial S}{\\partial U}\\) Entropy is the log of the number of ways; one over temperature is how much the entropy grows per unit of energy added."
+      "why": "\\(S = k_B \\ln \\Omega,\\quad \\frac{1}{T} = \\frac{\\partial S}{\\partial U}\\) Entropy is the log of the number of ways; one over temperature is how much the entropy grows per unit of energy added.",
+      "right": "Entropy is the log of the number of ways the energy can be arranged.",
+      "wrong": [
+        "Entropy is the square of the number of ways the energy can be arranged.",
+        "Entropy is the log of the total energy shared among the molecules.",
+        "Entropy is the number of ways divided by the temperature of the gas."
+      ]
     },
     {
       "id": "phys-p2-entropy-k2",
       "front": "Why does energy shared between two blocks settle into one particular split?",
       "back": "Energy shared between two blocks settles into the split that can happen in the most ways, simply because there are overwhelmingly more of them.",
-      "from": "Matter and Motion · Entropy counts the ways"
+      "from": "Matter and Motion · Entropy counts the ways",
+      "wrong": [
+        "Energy shared between two blocks settles into the split that has the lowest total energy, because systems run downhill.",
+        "Energy shared between two blocks settles into the split that gives each block half, because energy spreads evenly.",
+        "Energy shared between two blocks settles into the split that can happen in the fewest ways, because order is stable."
+      ]
     },
     {
       "id": "phys-p2-engines-try",
       "front": "A steam plant heats steam to 820 K and gives heat to a river at 300 K. What is the most it can turn into work? Real plants reach about 40%. Where does the gap come from?",
       "back": "1 minus 300 over 820 is 0.634: at most about 63%.<br>Heat flowing across a temperature difference, friction and turbulence all create entropy. Every bit created must also leave as heat at the cold side, and that heat is work lost.",
-      "from": "Matter and Motion · Heat engines and the Carnot limit"
+      "from": "Matter and Motion · Heat engines and the Carnot limit",
+      "right": "At most about 63%; the gap comes from entropy made by friction and heat flowing across temperature gaps.",
+      "wrong": [
+        "At most about 63%; the gap comes from energy destroyed by friction and turbulence inside the turbine.",
+        "At most about 37%; the gap comes from measuring temperature in kelvin and not in degrees Celsius.",
+        "At most about 73%; the gap comes from entropy that work carries away with it to the generator."
+      ]
     },
     {
       "id": "phys-p2-engines-k1",
       "front": "Why must a heat engine throw some heat away?",
       "back": "It must throw some away because heat carries entropy and work carries none: the entropy taken in has to leave as heat at the cold side.",
       "from": "Matter and Motion · Heat engines and the Carnot limit",
-      "why": "Heat Q taken in at temperature T brings entropy Q over T. After a cycle that entropy must leave as heat at the cold side. What is left over is the work."
+      "why": "Heat Q taken in at temperature T brings entropy Q over T. After a cycle that entropy must leave as heat at the cold side. What is left over is the work.",
+      "right": "Heat carries entropy and work carries none, so the entropy taken in must leave as heat.",
+      "wrong": [
+        "Work carries entropy and heat carries none, so some heat must leave to balance it.",
+        "Friction turns some work back into heat, so a frictionless engine would throw none away.",
+        "Energy is lost whenever heat becomes work, so the lost part must leave as heat."
+      ]
     },
     {
       "id": "phys-p2-engines-k2",
       "front": "What is the most efficient a heat engine can be, working between T<sub>h</sub> and T<sub>c</sub>?",
       "back": "\\(\\eta_{\\max} = 1 - T_c/T_h\\) (the Carnot limit)",
       "from": "Matter and Motion · Heat engines and the Carnot limit",
-      "why": "\\(\\frac{Q_h}{T_h} = \\frac{Q_c}{T_c},\\quad \\Rightarrow\\; \\eta_{\\max} = 1 - \\frac{T_c}{T_h}\\) Entropy in equals entropy out, which caps the share of the heat that becomes work."
+      "why": "\\(\\frac{Q_h}{T_h} = \\frac{Q_c}{T_c},\\quad \\Rightarrow\\; \\eta_{\\max} = 1 - \\frac{T_c}{T_h}\\) Entropy in equals entropy out, which caps the share of the heat that becomes work.",
+      "wrong": [
+        "\\(\\eta_{\\max} = 1 - T_h/T_c\\) (the Carnot limit)",
+        "\\(\\eta_{\\max} = T_c/T_h\\) (the Carnot limit)",
+        "\\(\\eta_{\\max} = T_h/T_c - 1\\) (the Carnot limit)"
+      ]
     },
     {
       "id": "phys-p2-boltzmann-try",
       "front": "A reaction with an activation energy of 50 kJ/mol runs at 298 K. How much faster does it run at 308 K? What activation energy fits the old rule of thumb, twice as fast for every 10 K?",
       "back": "50 000 over 8.314, times (1 over 298 minus 1 over 308), is 0.655; e to the 0.655 is 1.93 times as fast.<br>Set the ratio to 2: the activation energy is 8.314 times ln 2, divided by (1 over 298 minus 1 over 308), about 53 kJ/mol. The rule holds only near that value.",
-      "from": "Matter and Motion · The Boltzmann factor and reaction rates"
+      "from": "Matter and Motion · The Boltzmann factor and reaction rates",
+      "right": "About 1.93 times as fast; about 53 kJ/mol.",
+      "wrong": [
+        "About 1.93 times as fast; about 23 kJ/mol.",
+        "About 1.03 times as fast; about 53 kJ/mol.",
+        "About 6.55 times as fast; about 15 kJ/mol."
+      ]
     },
     {
       "id": "phys-p2-boltzmann-k1",
       "front": "What is the Boltzmann factor?",
       "back": "At temperature T, a state with extra energy E is occupied less often, by a factor of e to the minus E over k T.",
       "from": "Matter and Motion · The Boltzmann factor and reaction rates",
-      "why": "\\(\\frac{p_2}{p_1} = e^{-(E_2 - E_1)/k_BT},\\quad k = A\\,e^{-E_a/RT}\\) Boltzmann's weighting of each state, and the Arrhenius rate law that follows from it."
+      "why": "\\(\\frac{p_2}{p_1} = e^{-(E_2 - E_1)/k_BT},\\quad k = A\\,e^{-E_a/RT}\\) Boltzmann's weighting of each state, and the Arrhenius rate law that follows from it.",
+      "wrong": [
+        "At temperature T, a state with extra energy E is occupied less often, by a factor of e to the minus k T over E.",
+        "At temperature T, a state with extra energy E is occupied more often, by a factor of e to the E over k T.",
+        "At temperature T, a state with extra energy E is occupied less often, by a factor of k T over E."
+      ]
     },
     {
       "id": "phys-p2-boltzmann-k2",
       "front": "Why are reaction rates so sensitive to temperature?",
       "back": "A reaction needs molecules with at least the activation energy. That fraction is tiny and grows steeply with temperature, which is why rates are so sensitive to heat.",
-      "from": "Matter and Motion · The Boltzmann factor and reaction rates"
+      "from": "Matter and Motion · The Boltzmann factor and reaction rates",
+      "right": "The fraction of molecules with at least the activation energy is tiny and grows steeply with temperature.",
+      "wrong": [
+        "The activation energy itself falls steeply with temperature, so many more molecules can get over it.",
+        "The number of collisions per second doubles for every 10 K, and each collision leads to reaction.",
+        "The average energy per molecule is close to the activation energy, so a little heat tips them all over."
+      ]
     },
     {
       "id": "phys-p3-waves-try",
       "front": "Middle A on a piano is 440 Hz, and sound travels at 343 m/s in air. How long is the wave? What happens to it one octave up?",
       "back": "343 divided by 440 is 0.78 m.<br>One octave up doubles the frequency to 880 Hz. The speed of sound stays the same, so the wavelength halves, to 0.39 m.",
-      "from": "Matter and Motion · Waves: a shape that travels"
+      "from": "Matter and Motion · Waves: a shape that travels",
+      "right": "About 0.78 m; one octave up it halves to 0.39 m.",
+      "wrong": [
+        "About 0.78 m; one octave up it doubles to 1.56 m.",
+        "About 1.28 m; one octave up it halves to 0.64 m.",
+        "About 0.78 m; one octave up it stays 0.78 m, only faster."
+      ]
     },
     {
       "id": "phys-p3-waves-k1",
       "front": "What is a wave?",
       "back": "A wave is a shape that travels, while the rope itself only moves up and down in place.",
       "from": "Matter and Motion · Waves: a shape that travels",
-      "why": "Each bit of rope is an oscillator tied to its neighbours. It swings because the bit before it pulls on it, a little later. That delay along the rope is what moves the shape."
+      "why": "Each bit of rope is an oscillator tied to its neighbours. It swings because the bit before it pulls on it, a little later. That delay along the rope is what moves the shape.",
+      "wrong": [
+        "A wave is a shape that stays put, while the rope itself moves along from one end to the other.",
+        "A wave is a length of rope that travels, carrying its up and down motion along with it.",
+        "A wave is a shape that travels, while the rope itself drifts along slowly behind it."
+      ]
     },
     {
       "id": "phys-p3-waves-k2",
       "front": "How is a wave’s speed related to its frequency and wavelength?",
       "back": "In one swing of the source the wave moves on by one wavelength, so its speed is the frequency times the wavelength.",
       "from": "Matter and Motion · Waves: a shape that travels",
-      "why": "\\(y = A\\sin\\Big(\\frac{2\\pi}{\\lambda}(x - vt)\\Big),\\quad v = f\\lambda\\) The shape at time t is the starting shape moved v t to the right."
+      "why": "\\(y = A\\sin\\Big(\\frac{2\\pi}{\\lambda}(x - vt)\\Big),\\quad v = f\\lambda\\) The shape at time t is the starting shape moved v t to the right.",
+      "wrong": [
+        "In one swing of the source the wave moves on by one wavelength, so its speed is the wavelength divided by the frequency.",
+        "In one second the source makes one wavelength, so the wave’s speed is the frequency divided by the wavelength.",
+        "In one swing of the source the wave moves on by one amplitude, so its speed is the frequency times the amplitude."
+      ]
     },
     {
       "id": "phys-p3-spectra-try",
       "front": "Touch a 110 Hz guitar string lightly at its middle and pluck it. Which harmonics survive, and what note do you hear?",
       "back": "Only patterns with a still point at the middle: harmonics 2, 4, 6 and so on.<br>The lowest of these is 220 Hz, an octave above the open string. Guitarists call this a harmonic.",
-      "from": "Matter and Motion · Standing waves, harmonics and spectra"
+      "from": "Matter and Motion · Standing waves, harmonics and spectra",
+      "right": "Harmonics 2, 4, 6 and so on; you hear 220 Hz.",
+      "wrong": [
+        "Harmonics 1, 3, 5 and so on; you hear 110 Hz.",
+        "Harmonics 2, 4, 6 and so on; you hear 55 Hz.",
+        "Harmonics 3, 6, 9 and so on; you hear 330 Hz."
+      ]
     },
     {
       "id": "phys-p3-spectra-k1",
       "front": "Why can a string held at both ends vibrate only in certain patterns?",
       "back": "A string held at both ends can only swing in patterns that fit a whole number of half waves between the ends.",
       "from": "Matter and Motion · Standing waves, harmonics and spectra",
-      "why": "\\(L = n\\,\\frac{\\lambda_n}{2},\\quad f_n = \\frac{n v}{2L}\\) A whole number of half waves fits the string, which fixes the allowed frequencies."
+      "why": "\\(L = n\\,\\frac{\\lambda_n}{2},\\quad f_n = \\frac{n v}{2L}\\) A whole number of half waves fits the string, which fixes the allowed frequencies.",
+      "wrong": [
+        "A string held at both ends can only swing in patterns that fit a whole number of full waves between the ends.",
+        "A string held at both ends can only swing in patterns that fit an odd number of quarter waves between the ends.",
+        "A string held at both ends can only swing at the one rate set by its tension, however it is plucked."
+      ]
     },
     {
       "id": "phys-p3-spectra-k2",
       "front": "Why do a guitar and a flute sound different on the same note?",
       "back": "So it sounds at 1, 2, 3 and more times its lowest frequency. The mix of these harmonics is why a guitar and a flute sound different on the same note.",
-      "from": "Matter and Motion · Standing waves, harmonics and spectra"
+      "from": "Matter and Motion · Standing waves, harmonics and spectra",
+      "right": "They mix the harmonics of that note in different proportions.",
+      "wrong": [
+        "They sound at slightly different lowest frequencies for that note.",
+        "They send that note through the air at different wave speeds.",
+        "They play that note with only one harmonic each, a different one."
+      ]
     },
     {
       "id": "phys-p3-fermat-try",
       "front": "A lifeguard runs at 7 m/s and swims at 2 m/s. Why is the best route to a swimmer not straight at them, and which way does it bend?",
       "back": "Swimming is slow, so the best route runs further along the beach and swims less, just as light spends less of its path in water.<br>It obeys Snell's law with n equal to 7 over 2: the sine of the running angle is 3.5 times the sine of the swimming angle.",
-      "from": "Matter and Motion · Fermat's least time and refraction"
+      "from": "Matter and Motion · Fermat's least time and refraction",
+      "right": "Swimming is slow, so the best route runs further along the beach and swims less.",
+      "wrong": [
+        "Running is fast, so the best route runs less along the beach and swims further.",
+        "Swimming is slow, so the best route enters the water at once and swims it all.",
+        "Turning costs time, so the best route swims at the same angle as it runs."
+      ]
     },
     {
       "id": "phys-p3-fermat-k1",
       "front": "Why does light bend when it passes into water or glass (Fermat’s principle)?",
       "back": "Light is slower in water and glass, so the quickest path from A to B is not straight: it spends less of its trip in the slow part.",
       "from": "Matter and Motion · Fermat's least time and refraction",
-      "why": "In a material with refractive index n, light travels at c over n: 1.33 for water, about 1.5 for glass. Near the quickest path the time hardly changes, the same flat valley floor as in least action."
+      "why": "In a material with refractive index n, light travels at c over n: 1.33 for water, about 1.5 for glass. Near the quickest path the time hardly changes, the same flat valley floor as in least action.",
+      "wrong": [
+        "Light is slower in water and glass, so the shortest path from A to B is not straight: it spends more of its trip in the slow part.",
+        "Light is faster in water and glass, so the quickest path from A to B is not straight: it spends more of its trip in the fast part.",
+        "Light loses energy in water and glass, so its frequency drops there and the path from A to B bends toward the surface."
+      ]
     },
     {
       "id": "phys-p3-fermat-k2",
       "front": "What law does light’s quickest path obey at a surface?",
       "back": "Snell’s law: \\(\\sin\\theta_1 = n\\sin\\theta_2\\)",
       "from": "Matter and Motion · Fermat's least time and refraction",
-      "why": "\\(t = \\frac{L_1}{c} + \\frac{n L_2}{c},\\quad \\frac{dt}{dx} = 0,\\quad \\Rightarrow\\; \\sin\\theta_1 = n\\sin\\theta_2\\) Set the slope of the travel time to zero and Snell's law comes out."
+      "why": "\\(t = \\frac{L_1}{c} + \\frac{n L_2}{c},\\quad \\frac{dt}{dx} = 0,\\quad \\Rightarrow\\; \\sin\\theta_1 = n\\sin\\theta_2\\) Set the slope of the travel time to zero and Snell's law comes out.",
+      "wrong": [
+        "Snell’s law: \\(\\cos\\theta_1 = n\\cos\\theta_2\\)",
+        "Snell’s law: \\(n\\sin\\theta_1 = \\sin\\theta_2\\)",
+        "Snell’s law: \\(\\theta_1 = n\\,\\theta_2\\)"
+      ]
     },
     {
       "id": "phys-p3-fields-try",
       "front": "In a hydrogen atom the electron and proton are about 0.053 nm apart. Compare their electric pull with their gravitational pull.",
       "back": "Electric: 8.99 times 10 to the 9, times the electron's charge squared, over the distance squared: about 8.2 times 10 to the minus 8 N.<br>Gravitational: about 3.6 times 10 to the minus 47 N. The electric pull is about 2 times 10 to the 39 times stronger.",
-      "from": "Matter and Motion · Electric charge and the field"
+      "from": "Matter and Motion · Electric charge and the field",
+      "right": "The electric pull is about 2 × 10<sup>39</sup> times stronger.",
+      "wrong": [
+        "The electric pull is about 2 × 10<sup>19</sup> times stronger.",
+        "The gravitational pull is about 2 × 10<sup>39</sup> times stronger.",
+        "The electric pull is about 2 × 10<sup>9</sup> times stronger."
+      ]
     },
     {
       "id": "phys-p3-fields-k1",
       "front": "What is Coulomb’s law?",
       "back": "Like charges push apart and unlike charges pull together, with a force that falls as one over the distance squared.",
       "from": "Matter and Motion · Electric charge and the field",
-      "why": "\\(F = \\frac{k q_1 q_2}{r^2},\\quad E = \\frac{F}{q},\\quad k = 8.99\\times10^{9}\\ \\text{N m}^2/\\text{C}^2\\) Coulomb's law, and the field as force per unit of charge."
+      "why": "\\(F = \\frac{k q_1 q_2}{r^2},\\quad E = \\frac{F}{q},\\quad k = 8.99\\times10^{9}\\ \\text{N m}^2/\\text{C}^2\\) Coulomb's law, and the field as force per unit of charge.",
+      "wrong": [
+        "Like charges push apart and unlike charges pull together, with a force that falls as one over the distance.",
+        "Like charges pull together and unlike charges push apart, with a force that falls as one over the distance squared.",
+        "Like charges push apart and unlike charges pull together, with a force that falls as one over the distance cubed."
+      ]
     },
     {
       "id": "phys-p3-fields-k2",
       "front": "What is an electric field, in Faraday’s picture?",
       "back": "Faraday's picture: each charge fills the space around it with a field, and the field at a place pushes on any charge put there.",
       "from": "Matter and Motion · Electric charge and the field",
-      "why": "Coulomb's law has the shape of Newton's gravity but is vastly stronger and comes in two signs. The field is the force per unit of charge, and the fields of several charges simply add, arrow by arrow."
+      "why": "Coulomb's law has the shape of Newton's gravity but is vastly stronger and comes in two signs. The field is the force per unit of charge, and the fields of several charges simply add, arrow by arrow.",
+      "wrong": [
+        "Faraday's picture: each charge acts on every other directly and at once, and the space between them plays no part at all.",
+        "Faraday's picture: each charge gives off a stream of smaller charges, and these push on any charge they happen to hit.",
+        "Faraday's picture: a field appears only once two charges are present, and it lives on the line that joins the pair."
+      ]
     },
     {
       "id": "phys-p3-light-try",
       "front": "A coil of 100 turns and 0.01 square metres turns 50 times a second in a 0.1 T field. What is the peak voltage? What changes if it turns twice as fast?",
       "back": "N B A times 2 pi f: 100 times 0.1 times 0.01 times 314, about 31.4 V.<br>Twice as fast doubles both the frequency, to 100 Hz, and the peak voltage, to 62.8 V.",
-      "from": "Matter and Motion · Induction, and light as a wave of fields"
+      "from": "Matter and Motion · Induction, and light as a wave of fields",
+      "right": "About 31.4 V; twice as fast doubles both the frequency and the peak voltage.",
+      "wrong": [
+        "About 31.4 V; twice as fast doubles the frequency and leaves the peak voltage alone.",
+        "About 5.0 V; twice as fast doubles both the frequency and the peak voltage.",
+        "About 31.4 V; twice as fast doubles the frequency and quadruples the peak voltage."
+      ]
     },
     {
       "id": "phys-p3-light-k1",
       "front": "What is electromagnetic induction?",
       "back": "A changing magnetic field makes an electric field: turn a coil near a magnet and a voltage appears. Every power station runs on this.",
       "from": "Matter and Motion · Induction, and light as a wave of fields",
-      "why": "\\(\\mathcal{E} = -N\\frac{d\\Phi}{dt},\\quad c = \\frac{1}{\\sqrt{\\mu_0\\varepsilon_0}},\\quad = 3.00\\times10^{8}\\ \\text{m/s}\\) Faraday's law, and the speed Maxwell found for waves of electric and magnetic field."
+      "why": "\\(\\mathcal{E} = -N\\frac{d\\Phi}{dt},\\quad c = \\frac{1}{\\sqrt{\\mu_0\\varepsilon_0}},\\quad = 3.00\\times10^{8}\\ \\text{m/s}\\) Faraday's law, and the speed Maxwell found for waves of electric and magnetic field.",
+      "right": "A changing magnetic field makes an electric field, so a voltage appears in a coil.",
+      "wrong": [
+        "A strong steady magnetic field makes an electric field, so a voltage appears in a coil.",
+        "A steady electric field makes a magnetic field, so a magnet forms inside a coil.",
+        "A changing magnetic field makes new charges, so a coil gains a net charge."
+      ]
     },
     {
       "id": "phys-p3-light-k2",
       "front": "What did Maxwell add to induction, and what follows from it?",
       "back": "Maxwell added that a changing electric field makes a magnetic one. Together they can keep each other going through empty space: that wave is light.",
       "from": "Matter and Motion · Induction, and light as a wave of fields",
-      "why": "The voltage is set by how fast the magnetic field through the coil changes. Maxwell's equations predict a wave of linked fields, its speed fixed by two constants measured on a lab bench."
+      "why": "The voltage is set by how fast the magnetic field through the coil changes. Maxwell's equations predict a wave of linked fields, its speed fixed by two constants measured on a lab bench.",
+      "right": "A changing electric field makes a magnetic one, so the two together travel as light.",
+      "wrong": [
+        "A steady electric field makes a magnetic one, so every charge at rest gives off light.",
+        "A changing magnetic field makes a stronger magnetic one, so the field grows into light.",
+        "A changing electric field makes moving charges, so light needs a medium to carry it."
+      ]
     },
     {
       "id": "phys-p3-interference-try",
       "front": "A red laser pointer at 650 nm shines through slits 0.2 mm apart onto a wall 3 m away. How far apart are the bright bands?",
       "back": "650 nm times 3 m, divided by 0.2 mm, is 9.75 mm: nearly a centimetre.<br>The experiment needs a long throw and close slits because a wavelength of light is under a thousandth of a millimetre.",
-      "from": "Matter and Motion · Interference: light through two slits"
+      "from": "Matter and Motion · Interference: light through two slits",
+      "right": "About 9.75 mm",
+      "wrong": [
+        "About 0.98 mm",
+        "About 4.33 mm",
+        "About 97.5 mm"
+      ]
     },
     {
       "id": "phys-p3-interference-k1",
       "front": "Why does light through two slits make bright and dark bands?",
       "back": "Light through two slits makes bright and dark bands: where the two waves arrive in step they add, and where they arrive half a wave apart they cancel.",
       "from": "Matter and Motion · Interference: light through two slits",
-      "why": "\\(d\\sin\\theta = m\\lambda,\\quad \\Delta y = \\frac{\\lambda D}{d}\\) Bright where the extra path is a whole number of wavelengths; on a far screen the bands are evenly spaced."
+      "why": "\\(d\\sin\\theta = m\\lambda,\\quad \\Delta y = \\frac{\\lambda D}{d}\\) Bright where the extra path is a whole number of wavelengths; on a far screen the bands are evenly spaced.",
+      "right": "Where the two waves arrive in step they add; half a wave apart, they cancel.",
+      "wrong": [
+        "Where the two waves arrive half a wave apart they add; in step, they cancel.",
+        "Where the two slits cast overlapping shadows it is dark; elsewhere, it is bright.",
+        "Where photons from the two slits collide they scatter; elsewhere, they arrive intact."
+      ]
     },
     {
       "id": "phys-p3-interference-k2",
       "front": "Who used two-slit interference to measure the wavelength of light, and when?",
       "back": "Thomas Young, around 1801.",
       "from": "Matter and Motion · Interference: light through two slits",
-      "why": "Only a wave can do this. Thomas Young used it around 1801 to measure the wavelength of light."
+      "why": "Only a wave can do this. Thomas Young used it around 1801 to measure the wavelength of light.",
+      "wrong": [
+        "Isaac Newton, around 1704.",
+        "Augustin Fresnel, around 1818.",
+        "Christiaan Huygens, around 1678."
+      ]
     },
     {
       "id": "phys-p4-quanta-try",
       "front": "A dim ultraviolet lamp at 250 nm and a bright red laser at 650 nm both shine on zinc, which needs 4.33 eV. Which one frees electrons, and how fast are the fastest?",
       "back": "Only the lamp. Its photons carry 4.96 eV, so electrons leave with up to 0.63 eV, about 470 km/s.<br>A red photon carries 1.91 eV. A brighter laser sends more of them, but none is big enough on its own.",
-      "from": "Matter and Motion · Energy in whole units: Planck and Einstein"
+      "from": "Matter and Motion · Energy in whole units: Planck and Einstein",
+      "right": "Only the lamp; its fastest electrons leave with 0.63 eV, about 470 km/s.",
+      "wrong": [
+        "Only the laser; its fastest electrons leave with 1.91 eV, about 820 km/s.",
+        "Only the lamp; its fastest electrons leave with 4.96 eV, about 1320 km/s.",
+        "Both of them; the brighter laser’s electrons leave with the most energy."
+      ]
     },
     {
       "id": "phys-p4-quanta-k1",
       "front": "What did Planck and Einstein find about how light carries energy?",
       "back": "Light arrives in lumps, photons, and each one carries an energy fixed by its frequency alone.",
-      "from": "Matter and Motion · Energy in whole units: Planck and Einstein"
+      "from": "Matter and Motion · Energy in whole units: Planck and Einstein",
+      "wrong": [
+        "Light arrives in lumps, photons, and each one carries an energy fixed by the brightness alone.",
+        "Light arrives in lumps, photons, and each one carries the same energy whatever its colour.",
+        "Light arrives as a smooth flow, and its energy is fixed by the square of its frequency."
+      ]
     },
     {
       "id": "phys-p4-quanta-k2",
       "front": "What is the photoelectric equation?",
       "back": "\\(K_{\\max} = hf - W\\)",
       "from": "Matter and Motion · Energy in whole units: Planck and Einstein",
-      "why": "One photon gives all its energy to one electron. The electron spends a fixed amount, the work function, to get out of the metal and keeps the rest as motion energy. Below that amount nothing comes out, whatever the brightness."
+      "why": "One photon gives all its energy to one electron. The electron spends a fixed amount, the work function, to get out of the metal and keeps the rest as motion energy. Below that amount nothing comes out, whatever the brightness.",
+      "wrong": [
+        "\\(K_{\\max} = hf + W\\)",
+        "\\(K_{\\max} = W - hf\\)",
+        "\\(K_{\\max} = h\\lambda - W\\)"
+      ]
     },
     {
       "id": "phys-p4-atoms-try",
       "front": "Hydrogen's visible lines are at 656, 486, 434 and 410 nm. Which falls make them, and why does no fall to level 1 give visible light?",
       "back": "All four end on level 2: from levels 3, 4, 5 and 6.<br>Any fall to level 1 releases at least 10.2 eV, which is ultraviolet at 122 nm or shorter.",
-      "from": "Matter and Motion · Standing waves in the atom"
+      "from": "Matter and Motion · Standing waves in the atom",
+      "right": "Falls to level 2, from levels 3 to 6; falls to level 1 are ultraviolet.",
+      "wrong": [
+        "Falls to level 1, from levels 2 to 5; falls to level 2 are ultraviolet.",
+        "Falls to level 3, from levels 4 to 7; falls to level 1 are infrared.",
+        "Falls to level 2, from levels 3 to 6; falls to level 1 give off no photon."
+      ]
     },
     {
       "id": "phys-p4-atoms-k1",
       "front": "Why can an electron bound in an atom have only certain energies?",
       "back": "An electron bound in an atom behaves like a wave that must fit round on itself, so only certain energies are allowed.",
       "from": "Matter and Motion · Standing waves in the atom",
-      "why": "In Niels Bohr's 1913 picture, a whole number of electron wavelengths fits round each orbit. With the pull of the nucleus, that fixes the levels; the full wave equation agrees for hydrogen."
+      "why": "In Niels Bohr's 1913 picture, a whole number of electron wavelengths fits round each orbit. With the pull of the nucleus, that fixes the levels; the full wave equation agrees for hydrogen.",
+      "wrong": [
+        "An electron bound in an atom behaves like a planet that must balance its pull, so only certain energies are allowed.",
+        "An electron bound in an atom is hit by photons of certain sizes, so only certain energies are ever reached.",
+        "An electron bound in an atom is pushed by the other electrons, so in hydrogen every energy is allowed."
+      ]
     },
     {
       "id": "phys-p4-atoms-k2",
       "front": "Why does each element glow in its own set of colours?",
       "back": "When it falls from one level to a lower one, it gives off one photon carrying exactly the difference. That is why each element glows in its own set of colours.",
       "from": "Matter and Motion · Standing waves in the atom",
-      "why": "\\(E_n = -\\frac{13.6\\ \\text{eV}}{n^2},\\quad hf = E_{\\text{upper}} - E_{\\text{lower}}\\) Level energies of hydrogen, and the photon from one fall."
+      "why": "\\(E_n = -\\frac{13.6\\ \\text{eV}}{n^2},\\quad hf = E_{\\text{upper}} - E_{\\text{lower}}\\) Level energies of hydrogen, and the photon from one fall.",
+      "right": "Each fall gives off one photon carrying exactly the gap between levels, and each element has its own levels.",
+      "wrong": [
+        "Each fall gives off many photons sharing the gap between levels, and each element shares it out its own way.",
+        "Each climb gives off one photon carrying exactly the gap between levels, and each element climbs its own way.",
+        "Each fall gives off one photon carrying the lower level’s energy, and each element has its own lowest level."
+      ]
     },
     {
       "id": "phys-p4-double-slit-try",
       "front": "In the double-slit experiment, electrons are sent a second or more apart, so only one is ever in the apparatus. Could the bands come from electrons getting in each other’s way?",
       "back": "No. There is never a second electron to interfere with.<br>Each electron's amplitude goes through both slits and interferes with itself; the bands only show once many single dots are added up.",
-      "from": "Matter and Motion · One electron at a time through two slits"
+      "from": "Matter and Motion · One electron at a time through two slits",
+      "right": "No: only one electron is ever there, and its amplitude goes through both slits and interferes with itself.",
+      "wrong": [
+        "Yes: each electron leaves a trace in the slits, and the next one is pushed aside by it a second later.",
+        "No: only one electron is ever there, and it splits into two halves that each make a separate dot.",
+        "Yes: electrons repel at any distance, so those still in the source steer the one in the apparatus."
+      ]
     },
     {
       "id": "phys-p4-double-slit-k1",
       "front": "What happens when electrons are sent one at a time through two slits?",
       "back": "Each electron arrives at one spot, like a particle. Yet thousands of them, sent one at a time, build up the bands of a wave.",
       "from": "Matter and Motion · One electron at a time through two slits",
-      "why": "Each possible route has a number, its amplitude. The chance of landing at a place is the size of the summed amplitudes, squared. With two routes the cross term makes bands; finding out the route removes it."
+      "why": "Each possible route has a number, its amplitude. The chance of landing at a place is the size of the summed amplitudes, squared. With two routes the cross term makes bands; finding out the route removes it.",
+      "wrong": [
+        "Each electron arrives as a faint set of bands, like a wave. Thousands of them, sent one at a time, make the bands brighter.",
+        "Each electron arrives at one spot, like a particle. Thousands of them, sent one at a time, build up two plain stripes.",
+        "Each electron arrives at two spots, one per slit. Thousands of them, sent one at a time, build up the bands of a wave."
+      ]
     },
     {
       "id": "phys-p4-double-slit-k2",
       "front": "What happens to the electron bands if you look to see which slit each one uses?",
       "back": "Look to see which slit each one uses, and the bands vanish.",
       "from": "Matter and Motion · One electron at a time through two slits",
-      "why": "\\(P = |\\psi_1 + \\psi_2|^2,\\quad \\text{seen: } P = |\\psi_1|^2 + |\\psi_2|^2\\) Add the amplitudes, then square, when nothing records the route; add the chances when something does."
+      "why": "\\(P = |\\psi_1 + \\psi_2|^2,\\quad \\text{seen: } P = |\\psi_1|^2 + |\\psi_2|^2\\) Add the amplitudes, then square, when nothing records the route; add the chances when something does.",
+      "wrong": [
+        "Look to see which slit each one uses, and the bands get sharper.",
+        "Look to see which slit each one uses, and the bands stay as they were.",
+        "Look to see which slit each one uses, and the bands shift by half a width."
+      ]
     },
     {
       "id": "phys-p4-uncertainty-try",
       "front": "An electron held inside a hydrogen atom is known to within about 0.05 nm. How large is its speed spread, and how does that compare with 2190 km/s, the speed in Bohr's smallest orbit?",
       "back": "About 1160 km/s: the same size as the orbit speed.<br>Squeezing the electron closer to the nucleus would raise this speed and its energy. That balance is why atoms have a size and do not collapse.",
-      "from": "Matter and Motion · Position and momentum as a Fourier pair"
+      "from": "Matter and Motion · Position and momentum as a Fourier pair",
+      "right": "About 1160 km/s: the same size as the orbit speed.",
+      "wrong": [
+        "About 1.2 km/s: far smaller than the orbit speed.",
+        "About 116 000 km/s: far larger than the orbit speed.",
+        "About 22 km/s: a hundredth of the orbit speed."
+      ]
     },
     {
       "id": "phys-p4-uncertainty-k1",
       "front": "Why does pinning down where a particle is spread out how fast it moves?",
       "back": "So pinning down where a particle is spreads out how fast it moves. This is a fact about waves, not about clumsy measuring.",
       "from": "Matter and Motion · Position and momentum as a Fourier pair",
-      "why": "A wave confined to a small region has to be built from many wavelengths, and each wavelength is a momentum."
+      "why": "A wave confined to a small region has to be built from many wavelengths, and each wavelength is a momentum.",
+      "right": "A wave confined to a small region is built from many wavelengths, and each is a different momentum.",
+      "wrong": [
+        "Any measurement of position has to hit the particle, and a gentler instrument would avoid the spread.",
+        "A wave confined to a small region has one short wavelength, and a short wavelength is a high speed.",
+        "A particle held in a small region collides with the walls more often, and each collision changes its speed."
+      ]
     },
     {
       "id": "phys-p4-uncertainty-k2",
       "front": "What is Heisenberg’s uncertainty relation?",
       "back": "\\(\\sigma_x\\,\\sigma_p \\ge \\hbar/2\\)",
       "from": "Matter and Motion · Position and momentum as a Fourier pair",
-      "why": "The packet in space and its mix of wavelengths are Fourier transforms of each other. Narrow one and the other widens; their spreads multiply to at least one half. With momentum equal to h-bar times the wave number, that becomes Heisenberg's rule."
+      "why": "The packet in space and its mix of wavelengths are Fourier transforms of each other. Narrow one and the other widens; their spreads multiply to at least one half. With momentum equal to h-bar times the wave number, that becomes Heisenberg's rule.",
+      "wrong": [
+        "\\(\\sigma_x\\,\\sigma_p \\le \\hbar/2\\)",
+        "\\(\\sigma_x/\\sigma_p \\ge \\hbar/2\\)",
+        "\\(\\sigma_x + \\sigma_p \\ge \\hbar/2\\)"
+      ]
     },
     {
       "id": "phys-p4-path-integral-try",
       "front": "A 1 g ball moves 1 m in 1 s. Its action is about 4.7 times 10 to the 30 in units of h-bar. Why do we never see it take other paths?",
       "back": "A tiny change of path changes the action by a huge number of h-bars, so the arrows spin round and cancel everywhere except right next to the path of least action.<br>Only that path survives: classical mechanics. An electron's action is a few h-bar, so many paths take part and it interferes.",
-      "from": "Matter and Motion · Feynman's sum over paths"
+      "from": "Matter and Motion · Feynman's sum over paths",
+      "right": "Off the path of least action, a tiny change of path turns the arrows many times and they cancel.",
+      "wrong": [
+        "Off the path of least action, the arrows shrink to nothing because the ball lacks the energy.",
+        "The ball is watched all the way by light and air, and watching forces it to choose the shortest path.",
+        "The ball is too heavy to have an amplitude, so quantum rules stop applying above a certain mass."
+      ]
     },
     {
       "id": "phys-p4-path-integral-k1",
       "front": "In Feynman’s sum over paths, which paths does a particle take?",
       "back": "Light, and every particle, takes all paths at once. Each path adds a small arrow that turns with the path's length, or its action.",
       "from": "Matter and Motion · Feynman's sum over paths",
-      "why": "\\(\\text{amplitude} = \\sum_{\\text{paths}} e^{iS/\\hbar},\\quad \\text{light: } \\frac{S}{\\hbar} = \\frac{2\\pi\\,\\ell}{\\lambda}\\) Each arrow turns with the path's action; for light, with its length in wavelengths."
+      "why": "\\(\\text{amplitude} = \\sum_{\\text{paths}} e^{iS/\\hbar},\\quad \\text{light: } \\frac{S}{\\hbar} = \\frac{2\\pi\\,\\ell}{\\lambda}\\) Each arrow turns with the path's action; for light, with its length in wavelengths.",
+      "right": "All of them: each path adds a small arrow that turns with its length or action.",
+      "wrong": [
+        "All of them: each path adds a plain probability that falls with its length or action.",
+        "Only one of them: a particle picks a path at random, and longer ones are less likely.",
+        "Only the two nearest the straight line: their arrows add, and the others are forbidden."
+      ]
     },
     {
       "id": "phys-p4-path-integral-k2",
       "front": "Why do least time and least action seem to rule, in the sum over paths?",
       "back": "Near the quickest path the arrows line up; far from it they curl round and cancel. That is why least time and least action seem to rule.",
-      "from": "Matter and Motion · Feynman's sum over paths"
+      "from": "Matter and Motion · Feynman's sum over paths",
+      "right": "Near the quickest path the arrows line up; far from it they curl round and cancel.",
+      "wrong": [
+        "Near the quickest path the arrows are longest; far from it they shrink away to nothing.",
+        "Near the quickest path the arrows curl round; far from it they line up and cancel.",
+        "Near the quickest path the arrows are fewest; far from it they crowd and block each other."
+      ]
     },
     {
       "id": "phys-p4-hamiltonian-try",
       "front": "An electron is confined in a box 1 nm wide. Squeeze the box to 0.5 nm. What happens to its lowest energy?",
       "back": "It goes up four times, from 0.38 eV to 1.50 eV.<br>Confinement costs energy. Quantum dots use this: the same material glows red in larger dots and blue in smaller ones.",
-      "from": "Matter and Motion · From the Lagrangian to the Hamiltonian of quantum physics"
+      "from": "Matter and Motion · From the Lagrangian to the Hamiltonian of quantum physics",
+      "right": "It goes up four times, from 0.38 eV to 1.50 eV.",
+      "wrong": [
+        "It goes up two times, from 0.38 eV to 0.75 eV.",
+        "It goes down four times, from 0.38 eV to 0.09 eV.",
+        "It goes up eight times, from 0.38 eV to 3.01 eV."
+      ]
     },
     {
       "id": "phys-p4-hamiltonian-k1",
       "front": "What is the Hamiltonian?",
       "back": "The Hamiltonian is the total energy written in terms of position and momentum. In quantum physics it becomes an instruction for acting on a wave.",
       "from": "Matter and Motion · From the Lagrangian to the Hamiltonian of quantum physics",
-      "why": "\\(H = \\frac{p^2}{2m} + V,\\quad p \\to -i\\hbar\\frac{d}{dx},\\quad E_n = \\frac{n^2h^2}{8mL^2}\\) Momentum becomes a slope of the wave."
+      "why": "\\(H = \\frac{p^2}{2m} + V,\\quad p \\to -i\\hbar\\frac{d}{dx},\\quad E_n = \\frac{n^2h^2}{8mL^2}\\) Momentum becomes a slope of the wave.",
+      "right": "The total energy written in terms of position and momentum.",
+      "wrong": [
+        "The motion energy minus height energy, written with position and speed.",
+        "The total momentum written in terms of position and time.",
+        "The total action written in terms of energy and time."
+      ]
     },
     {
       "id": "phys-p4-hamiltonian-k2",
       "front": "In quantum physics, which waves are the allowed states, and what is their energy?",
       "back": "The waves it leaves unchanged except for a number are the allowed states, and that number is their energy.",
-      "from": "Matter and Motion · From the Lagrangian to the Hamiltonian of quantum physics"
+      "from": "Matter and Motion · From the Lagrangian to the Hamiltonian of quantum physics",
+      "wrong": [
+        "The waves it reduces to zero everywhere are the allowed states, and their frequency is their energy.",
+        "The waves it turns into their own slope are the allowed states, and that slope is their energy.",
+        "The waves it leaves with the largest amplitude are the allowed states, and that amplitude is their energy."
+      ]
     },
     {
       "id": "phys-p5-light-speed-try",
       "front": "Cosmic rays make muons about 15 km up. A muon lives 2.2 microseconds and moves at 0.995 of light speed. Why do so many reach the ground?",
       "back": "Without relativity a muon would go only 0.66 km before decaying, and about 1 in 9 billion would reach the ground.<br>Its clock runs 10 times slow, so it goes 6.6 km per lifetime and about 1 in 10 arrives, as measured.",
-      "from": "Matter and Motion · Why light's speed is the same for everyone"
+      "from": "Matter and Motion · Why light's speed is the same for everyone",
+      "right": "Their clocks run about 10 times slow, so they go 6.6 km per lifetime and about 1 in 10 arrives.",
+      "wrong": [
+        "Their clocks run about 10 times fast, so they decay later and about 1 in 10 arrives.",
+        "They speed up past light as they fall, so they cover all 15 km within one 2.2 microsecond lifetime.",
+        "They are made in such huge numbers that the 1 in 9 billion expected without relativity is plenty."
+      ]
     },
     {
       "id": "phys-p5-light-speed-k1",
       "front": "What is special about the measured speed of light?",
       "back": "Every measurement of light's speed gives 299 792 km/s, however fast the lamp or the person measuring moves.",
-      "from": "Matter and Motion · Why light's speed is the same for everyone"
+      "from": "Matter and Motion · Why light's speed is the same for everyone",
+      "wrong": [
+        "Every measurement of light's speed gives 299 792 km/s, but only if the lamp is at rest with the person measuring.",
+        "Every measurement of light's speed gives 299 792 km/s plus the speed at which the lamp is moving.",
+        "Every measurement of light's speed gives a slightly different value, depending on how fast the person measuring moves."
+      ]
     },
     {
       "id": "phys-p5-light-speed-k2",
       "front": "If light’s speed is the same for everyone, what has to give?",
       "back": "If that speed is fixed, time has to give way: a moving clock runs slow, and a moving ruler is short.",
       "from": "Matter and Motion · Why light's speed is the same for everyone",
-      "why": "\\((ct)^2 = (ct_0)^2 + (vt)^2,\\quad t = \\gamma t_0,\\quad \\gamma = \\frac{1}{\\sqrt{1 - v^2/c^2}}\\) The slanted path is the long side of a right triangle."
+      "why": "\\((ct)^2 = (ct_0)^2 + (vt)^2,\\quad t = \\gamma t_0,\\quad \\gamma = \\frac{1}{\\sqrt{1 - v^2/c^2}}\\) The slanted path is the long side of a right triangle.",
+      "wrong": [
+        "If that speed is fixed, time has to give way: a moving clock runs fast, and a moving ruler is long.",
+        "If that speed is fixed, distance alone gives way: a moving ruler is short, and moving clocks keep time.",
+        "If that speed is fixed, mass has to give way: a moving body loses mass, and time stays the same for all."
+      ]
     },
     {
       "id": "phys-p5-spacetime-try",
       "front": "If the order of events can change for a moving observer, could an effect ever come before its cause?",
       "back": "Only for events no signal could link: they are further apart in space than light can cross in the time between, and their interval is negative.<br>For events light could link, every observer agrees on the order. Causes come first for everyone.",
-      "from": "Matter and Motion · Spacetime and the relativity of now"
+      "from": "Matter and Motion · Spacetime and the relativity of now",
+      "right": "No: the order can change only for events that no signal could link.",
+      "wrong": [
+        "No: the order of any two events is the same for every observer.",
+        "Yes: a fast enough observer sees any effect come before its cause.",
+        "Yes: but only for events close enough together for light to link them."
+      ]
     },
     {
       "id": "phys-p5-spacetime-k1",
       "front": "Do two events at the same moment for one observer happen at the same moment for another moving past?",
       "back": "Two events at the same moment for one observer happen at different moments for another moving past.",
       "from": "Matter and Motion · Spacetime and the relativity of now",
-      "why": "A moving observer's time axis tilts toward the light line, and their line of now tilts the same amount. Events on the platform's line of now fall above or below the train's."
+      "why": "A moving observer's time axis tilts toward the light line, and their line of now tilts the same amount. Events on the platform's line of now fall above or below the train's.",
+      "wrong": [
+        "Two events at the same moment for one observer happen at the same moment for everyone, once light delay is allowed for.",
+        "Two events at the same moment for one observer happen at different moments only if they are at the same place.",
+        "Two events at the same moment for one observer happen at the same moment for another, but at different distances."
+      ]
     },
     {
       "id": "phys-p5-spacetime-k2",
       "front": "What do all observers agree on about two events?",
       "back": "What everyone agrees on is the interval between events, a distance in spacetime that mixes time and space.",
       "from": "Matter and Motion · Spacetime and the relativity of now",
-      "why": "\\(t' = \\gamma\\,(t - vx/c^2),\\quad s^2 = (ct)^2 - x^2 = (ct')^2 - x'^2\\) Times mix with places; the interval does not change."
+      "why": "\\(t' = \\gamma\\,(t - vx/c^2),\\quad s^2 = (ct)^2 - x^2 = (ct')^2 - x'^2\\) Times mix with places; the interval does not change.",
+      "wrong": [
+        "What everyone agrees on is the time between events, which passes at one rate in all of spacetime.",
+        "What everyone agrees on is the distance between events, measured in space with any ruler.",
+        "What everyone agrees on is the order of events, whatever their distance apart in space and time."
+      ]
     },
     {
       "id": "phys-p5-mass-energy-try",
       "front": "The Sun shines with 3.83 times 10 to the 26 watts. How much mass does it lose each second?",
       "back": "Divide by c squared: 4.3 billion kg a second, about 4 million tonnes.<br>Fusion turns 0.7% of the hydrogen's mass into energy, so the Sun burns about 600 million tonnes of hydrogen a second.",
-      "from": "Matter and Motion · Mass is energy"
+      "from": "Matter and Motion · Mass is energy",
+      "right": "About 4 million tonnes a second",
+      "wrong": [
+        "About 4 thousand tonnes a second",
+        "About 600 million tonnes a second",
+        "About 4 billion tonnes a second"
+      ]
     },
     {
       "id": "phys-p5-mass-energy-k1",
       "front": "How much energy does one gram of mass hold?",
       "back": "A body's mass is energy at rest: one gram holds 90 trillion joules, about 21 kilotons of TNT.",
       "from": "Matter and Motion · Mass is energy",
-      "why": "\\(E = \\gamma mc^2,\\quad E^2 = (pc)^2 + (mc^2)^2\\) Total energy; and the rule every observer agrees on."
+      "why": "\\(E = \\gamma mc^2,\\quad E^2 = (pc)^2 + (mc^2)^2\\) Total energy; and the rule every observer agrees on.",
+      "wrong": [
+        "A body's mass is energy at rest: one gram holds 90 billion joules, about 21 tons of TNT.",
+        "A body's mass is energy at rest: one gram holds 300 million joules, about 70 kilograms of TNT.",
+        "A body's mass is energy at rest: one gram holds 45 trillion joules, about 11 kilotons of TNT."
+      ]
     },
     {
       "id": "phys-p5-mass-energy-k2",
       "front": "Why can nothing with mass reach the speed of light?",
       "back": "Pushing a body toward light's speed takes energy without limit, so nothing with mass ever reaches it.",
-      "from": "Matter and Motion · Mass is energy"
+      "from": "Matter and Motion · Mass is energy",
+      "wrong": [
+        "Pushing a body toward light's speed makes its clock stop, so no force can act on it at half light's speed.",
+        "Pushing a body toward light's speed meets a growing drag from space, so nothing with mass ever reaches it.",
+        "Pushing a body toward light's speed turns its mass into light, so nothing with mass is left to reach it."
+      ]
     },
     {
       "id": "phys-p5-gravity-clocks-try",
       "front": "A clock sits on a shelf 1 m higher than another for 80 years. How far ahead is it?",
       "back": "g h over c squared is 1.1 times 10 to the minus 16. Over 80 years that is about 0.28 microseconds.<br>In 2010 optical atomic clocks measured the difference for a height of just 33 cm.",
-      "from": "Matter and Motion · Gravity slows time: clocks in orbit"
+      "from": "Matter and Motion · Gravity slows time: clocks in orbit",
+      "right": "About 0.28 microseconds ahead",
+      "wrong": [
+        "About 0.28 milliseconds ahead",
+        "About 0.28 nanoseconds ahead",
+        "About 28 microseconds ahead"
+      ]
     },
     {
       "id": "phys-p5-gravity-clocks-k1",
       "front": "How does gravity affect the rate of clocks?",
       "back": "Clocks run slower deeper in gravity: a clock on the floor loses to one on a shelf.",
       "from": "Matter and Motion · Gravity slows time: clocks in orbit",
-      "why": "\\(\\frac{\\Delta t}{t} \\approx \\frac{gh}{c^2},\\quad \\text{(near the ground)}\\) Fractional gain of a clock h higher up."
+      "why": "\\(\\frac{\\Delta t}{t} \\approx \\frac{gh}{c^2},\\quad \\text{(near the ground)}\\) Fractional gain of a clock h higher up.",
+      "wrong": [
+        "Clocks run faster deeper in gravity: a clock on the floor gains on one on a shelf.",
+        "Clocks run at one rate at any height: a clock on the floor keeps pace with one on a shelf.",
+        "Clocks slow down only while falling: at rest, floor and shelf clocks agree."
+      ]
     },
     {
       "id": "phys-p5-gravity-clocks-k2",
       "front": "How much do GPS satellite clocks gain per day, and what if it were not corrected?",
       "back": "GPS satellites gain 38 microseconds a day on clocks on the ground. Left uncorrected, positions would drift about 11 km a day.",
       "from": "Matter and Motion · Gravity slows time: clocks in orbit",
-      "why": "Two effects pull apart. Higher up, gravity slows a clock less, so it runs fast. Moving at orbital speed, it runs slow. Low orbits lose; above about 3200 km, gravity wins."
+      "why": "Two effects pull apart. Higher up, gravity slows a clock less, so it runs fast. Moving at orbital speed, it runs slow. Low orbits lose; above about 3200 km, gravity wins.",
+      "right": "They gain 38 microseconds a day; uncorrected, positions would drift about 11 km a day.",
+      "wrong": [
+        "They gain 38 nanoseconds a day; uncorrected, positions would drift about 11 m a day.",
+        "They lose 38 microseconds a day; uncorrected, positions would drift about 11 km a day.",
+        "They gain 7 microseconds a day; uncorrected, positions would drift about 2 km a day."
+      ]
     },
     {
       "id": "phys-p5-geodesics-try",
       "front": "Mercury's orbit turns about 575 arcseconds a century, and the pulls of the other planets explain about 532. What explains the rest?",
       "back": "Curved spacetime near the Sun. General relativity predicts an extra 43 arcseconds a century, exactly the gap.<br>Einstein found this in November 1915. He wrote that he was beside himself with joy for days.",
-      "from": "Matter and Motion · Geodesics: the straightest paths in curved spacetime"
+      "from": "Matter and Motion · Geodesics: the straightest paths in curved spacetime",
+      "right": "Curved spacetime near the Sun: general relativity predicts the extra 43 arcseconds.",
+      "wrong": [
+        "An unseen planet inside Mercury’s orbit: its pull supplies the extra 43 arcseconds.",
+        "The Sun’s flattened shape: its bulging equator supplies the extra 43 arcseconds.",
+        "Drag from gas near the Sun: the slowing of Mercury supplies the extra 43 arcseconds."
+      ]
     },
     {
       "id": "phys-p5-geodesics-k1",
       "front": "What is gravity, in general relativity?",
       "back": "In general relativity gravity is not a force. Mass curves spacetime, and a falling body follows the straightest path through it, a geodesic.",
       "from": "Matter and Motion · Geodesics: the straightest paths in curved spacetime",
-      "why": "A geodesic makes the time a falling clock records as long as possible: least action again. Half of light's bending comes from curved time, the slowing of clocks; half from curved space."
+      "why": "A geodesic makes the time a falling clock records as long as possible: least action again. Half of light's bending comes from curved time, the slowing of clocks; half from curved space.",
+      "right": "Not a force: mass curves spacetime, and falling bodies follow the straightest path through it.",
+      "wrong": [
+        "A force: mass pulls on spacetime, and falling bodies are dragged along the steepest path in it.",
+        "Not a force: mass heats spacetime, and falling bodies drift toward the slowest region of it.",
+        "A force: masses swap gravitons in flat spacetime, and falling bodies recoil along straight lines."
+      ]
     },
     {
       "id": "phys-p5-geodesics-k2",
       "front": "How much does the Sun bend passing light, compared with Newton’s gravity?",
       "back": "Light follows geodesics too, so it bends past the Sun: twice as much as Newton's gravity would bend it.",
       "from": "Matter and Motion · Geodesics: the straightest paths in curved spacetime",
-      "why": "\\(\\delta \\int d\\tau = 0,\\quad \\delta = \\frac{4GM}{c^2 b}\\) Falling bodies make their own time stationary; light passing at distance b bends by this angle."
+      "why": "\\(\\delta \\int d\\tau = 0,\\quad \\delta = \\frac{4GM}{c^2 b}\\) Falling bodies make their own time stationary; light passing at distance b bends by this angle.",
+      "wrong": [
+        "Light follows geodesics too, so it bends past the Sun: exactly as much as Newton's gravity would bend it.",
+        "Light follows geodesics too, so it bends past the Sun: half as much as Newton's gravity would bend it.",
+        "Light has no mass, so it passes the Sun in a straight line: only Newton's gravity would bend it."
+      ]
     },
     {
       "id": "phys-p5-limits-try",
       "front": "How small would Earth have to be squeezed to become a black hole?",
       "back": "To a radius of 8.9 mm: the size of a marble.<br>The Sun would have to shrink to 3 km. Only far heavier dying stars collapse that far on their own.",
-      "from": "Matter and Motion · The limits of nature: black holes and the Planck scale"
+      "from": "Matter and Motion · The limits of nature: black holes and the Planck scale",
+      "right": "To a radius of about 8.9 mm",
+      "wrong": [
+        "To a radius of about 8.9 m",
+        "To a radius of about 3 km",
+        "To a radius of about 0.089 mm"
+      ]
     },
     {
       "id": "phys-p5-limits-k1",
       "front": "What is the Planck scale?",
       "back": "Together they set a floor on how small anything can be: the Planck scale, near 10 to the minus 35 m, where neither theory works alone.",
       "from": "Matter and Motion · The limits of nature: black holes and the Planck scale",
-      "why": "The black-hole size grows with mass; the quantum blur shrinks with it. The two lines cross at a few hundredths of a milligram, at a size built from G, h and c alone."
+      "why": "The black-hole size grows with mass; the quantum blur shrinks with it. The two lines cross at a few hundredths of a milligram, at a size built from G, h and c alone.",
+      "right": "The smallest meaningful size, near 10<sup>−35</sup> m, where quantum theory and gravity both matter.",
+      "wrong": [
+        "The size of an atomic nucleus, near 10<sup>−15</sup> m, where the strong force and gravity balance.",
+        "The smallest size yet measured, near 10<sup>−19</sup> m, where colliders run out of energy.",
+        "The largest quantum size, near 10<sup>−6</sup> m, where wave behaviour gives way to gravity."
+      ]
     },
     {
       "id": "phys-p5-limits-k2",
       "front": "What is the black-hole (Schwarzschild) radius of a mass M?",
       "back": "\\(r_s = 2GM/c^2\\)",
       "from": "Matter and Motion · The limits of nature: black holes and the Planck scale",
-      "why": "\\(r_s = \\frac{2GM}{c^2},\\quad \\lambda = \\frac{h}{Mc},\\quad \\ell_P = \\sqrt{\\frac{\\hbar G}{c^3}} = 1.6\\times10^{-35}\\ \\text{m}\\) Black-hole size, quantum blur, and the Planck length."
+      "why": "\\(r_s = \\frac{2GM}{c^2},\\quad \\lambda = \\frac{h}{Mc},\\quad \\ell_P = \\sqrt{\\frac{\\hbar G}{c^3}} = 1.6\\times10^{-35}\\ \\text{m}\\) Black-hole size, quantum blur, and the Planck length.",
+      "wrong": [
+        "\\(r_s = GM/c^2\\)",
+        "\\(r_s = 2GM/c\\)",
+        "\\(r_s = 2Gc^2/M\\)"
+      ]
     }
   ]
 }

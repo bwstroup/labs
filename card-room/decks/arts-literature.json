@@ -11,7 +11,12 @@
       "id": "era-ancient-years",
       "front": "What years does Literature Lab give the Ancient era?",
       "back": "800 BCE–400 CE",
-      "from": "Literature Lab · Eras"
+      "from": "Literature Lab · Eras",
+      "wrong": [
+        "1500 BCE–1 CE",
+        "500 BCE–800 CE",
+        "300 BCE–600 CE"
+      ]
     },
     {
       "id": "era-ancient-traits",
@@ -69,7 +74,12 @@
       "id": "era-medieval-years",
       "front": "What years does Literature Lab give the Medieval era?",
       "back": "500–1450",
-      "from": "Literature Lab · Eras"
+      "from": "Literature Lab · Eras",
+      "wrong": [
+        "400–1200",
+        "800–1550",
+        "1000–1500"
+      ]
     },
     {
       "id": "era-medieval-traits",
@@ -127,7 +137,12 @@
       "id": "era-renaissance-years",
       "front": "What years does Literature Lab give the Renaissance era?",
       "back": "1450–1650",
-      "from": "Literature Lab · Eras"
+      "from": "Literature Lab · Eras",
+      "wrong": [
+        "1300–1500",
+        "1400–1550",
+        "1550–1700"
+      ]
     },
     {
       "id": "era-renaissance-traits",
@@ -170,7 +185,12 @@
       "id": "era-rise-of-the-novel-years",
       "front": "What years does Literature Lab give the Rise of the novel era?",
       "back": "1650–1800",
-      "from": "Literature Lab · Eras"
+      "from": "Literature Lab · Eras",
+      "wrong": [
+        "1550–1700",
+        "1600–1750",
+        "1750–1850"
+      ]
     },
     {
       "id": "era-rise-of-the-novel-traits",
@@ -243,7 +263,12 @@
       "id": "era-romantic-years",
       "front": "What years does Literature Lab give the Romantic era?",
       "back": "1790–1850",
-      "from": "Literature Lab · Eras"
+      "from": "Literature Lab · Eras",
+      "wrong": [
+        "1750–1800",
+        "1770–1820",
+        "1820–1880"
+      ]
     },
     {
       "id": "era-romantic-traits",
@@ -301,7 +326,12 @@
       "id": "era-realism-naturalism-years",
       "front": "What years does Literature Lab give the Realism & Naturalism era?",
       "back": "1830–1900",
-      "from": "Literature Lab · Eras"
+      "from": "Literature Lab · Eras",
+      "wrong": [
+        "1800–1850",
+        "1860–1920",
+        "1870–1930"
+      ]
     },
     {
       "id": "era-realism-naturalism-traits",
@@ -389,7 +419,12 @@
       "id": "era-modernism-years",
       "front": "What years does Literature Lab give the Modernism era?",
       "back": "1900–1945",
-      "from": "Literature Lab · Eras"
+      "from": "Literature Lab · Eras",
+      "wrong": [
+        "1870–1914",
+        "1880–1930",
+        "1918–1960"
+      ]
     },
     {
       "id": "era-modernism-traits",
@@ -462,7 +497,12 @@
       "id": "era-postwar-postmodern-years",
       "front": "What years does Literature Lab give the Postwar & Postmodern era?",
       "back": "1945–1990",
-      "from": "Literature Lab · Eras"
+      "from": "Literature Lab · Eras",
+      "wrong": [
+        "1930–1970",
+        "1939–1965",
+        "1960–2000"
+      ]
     },
     {
       "id": "era-postwar-postmodern-traits",
@@ -535,7 +575,12 @@
       "id": "era-contemporary-years",
       "front": "What years does Literature Lab give the Contemporary era?",
       "back": "1990–now",
-      "from": "Literature Lab · Eras"
+      "from": "Literature Lab · Eras",
+      "wrong": [
+        "1968–now",
+        "1980–now",
+        "2001–now"
+      ]
     },
     {
       "id": "era-contemporary-traits",
@@ -712,80 +757,145 @@
       "id": "param-groups",
       "front": "The four groups of Literature Lab's thirteen parameters?",
       "back": "Meaning, People, Structure, Voice",
-      "from": "Literature Lab · Parameters"
+      "from": "Literature Lab · Parameters",
+      "wrong": [
+        "Meaning, Context, Genre, Sound",
+        "People, Place, Time, Structure",
+        "Structure, Voice, History, Reader"
+      ]
     },
     {
       "id": "style-anchors",
       "front": "Which authors anchor the two ends of the style-signature scale?",
       "back": "Hemingway (spare and plain) and Faulkner or Hardy (ornate and elaborate)",
-      "from": "Literature Lab · Parameters"
+      "from": "Literature Lab · Parameters",
+      "wrong": [
+        "Chekhov (spare and plain) and Dickens or Melville (ornate and elaborate)",
+        "Camus (spare and plain) and Proust or Nabokov (ornate and elaborate)",
+        "Orwell (spare and plain) and Joyce or Woolf (ornate and elaborate)"
+      ]
     },
     {
       "id": "irony-types",
       "front": "Three types of irony to record?",
       "back": "Dramatic, situational, verbal",
-      "from": "Literature Lab · Parameters"
+      "from": "Literature Lab · Parameters",
+      "wrong": [
+        "Dramatic, cosmic, Socratic",
+        "Verbal, romantic, structural",
+        "Situational, tragic, historical"
+      ]
     },
     {
       "id": "free-indirect",
       "front": "Which technique did Austen refine: slipping into a character's thoughts without quotation?",
       "back": "Free indirect style",
-      "from": "Literature Lab · Eras"
+      "from": "Literature Lab · Eras",
+      "wrong": [
+        "Interior monologue",
+        "Stream of consciousness",
+        "Unreliable narration"
+      ]
     },
     {
       "id": "modern-novel",
       "front": "Who does Literature Lab credit with inventing the modern novel?",
       "back": "Cervantes",
       "why": "<i>Don Quixote</i> (1605–15).",
-      "from": "Literature Lab · Eras"
+      "from": "Literature Lab · Eras",
+      "wrong": [
+        "Defoe",
+        "Rabelais",
+        "Flaubert"
+      ]
     },
     {
       "id": "sight-insight",
       "front": "The likely unifying idea of the 'eyes' semester (Oedipus Rex, Romeo and Juliet, Equus, The Mayor of Casterbridge)?",
       "back": "Sight versus insight: seeing with the eyes against understanding the truth.",
-      "from": "Literature Lab · Case file"
+      "from": "Literature Lab · Case file",
+      "wrong": [
+        "Fate versus free will: the plans people make against the ends the gods decree.",
+        "Love versus duty: private passion against the claims of family.",
+        "Nature versus society: instinct in the individual against the rules of the town."
+      ]
     },
     {
       "id": "tiresias",
       "front": "In <i>Oedipus Rex</i>, who sees the truth while the sighted king does not?",
       "back": "Tiresias, the blind prophet",
-      "from": "Literature Lab · Case file"
+      "from": "Literature Lab · Case file",
+      "wrong": [
+        "Creon, the queen's brother",
+        "The aged priest of Zeus",
+        "The Corinthian messenger"
+      ]
     },
     {
       "id": "equus",
       "front": "In <i>Equus</i>, why does Alan blind the horses?",
       "back": "He feels watched and judged by them.",
-      "from": "Literature Lab · Case file"
+      "from": "Literature Lab · Case file",
+      "wrong": [
+        "He blames them for his father's death.",
+        "He wants revenge on the stable's owner.",
+        "He is told to do it by his mother."
+      ]
     },
     {
       "id": "oedipus-irony",
       "front": "Why is <i>Oedipus Rex</i> the textbook case of dramatic irony?",
       "back": "The audience knows from the start the hidden relationships that Oedipus does not.",
-      "from": "Literature Lab · Character map"
+      "from": "Literature Lab · Character map",
+      "wrong": [
+        "Oedipus says the opposite of what he means whenever he questions the shepherd and Creon.",
+        "The chorus knows the ending from the start but hides it from the audience.",
+        "Oedipus knows from the start the hidden crime that the audience does not."
+      ]
     },
     {
       "id": "canon-bokklubben",
       "front": "Which work did the 2002 Bokklubben World Library vote name the best?",
       "back": "<i>Don Quixote</i>",
-      "from": "Literature Lab · Canon"
+      "from": "Literature Lab · Canon",
+      "wrong": [
+        "<i>War and Peace</i>",
+        "<i>Hamlet</i>",
+        "<i>The Odyssey</i>"
+      ]
     },
     {
       "id": "canon-modernlib",
       "front": "Which novel tops the Modern Library board's 100 Best Novels list (1998)?",
       "back": "<i>Ulysses</i>",
-      "from": "Literature Lab · Canon"
+      "from": "Literature Lab · Canon",
+      "wrong": [
+        "<i>The Great Gatsby</i>",
+        "<i>Lolita</i>",
+        "<i>Brave New World</i>"
+      ]
     },
     {
       "id": "canon-lemonde",
       "front": "Which book came first in Le Monde's 100 Books of the Century (1999)?",
       "back": "Camus, <i>The Stranger</i>",
-      "from": "Literature Lab · Canon"
+      "from": "Literature Lab · Canon",
+      "wrong": [
+        "Proust, <i>Swann's Way</i>",
+        "Kafka, <i>The Trial</i>",
+        "Malraux, <i>Man's Fate</i>"
+      ]
     },
     {
       "id": "canon-bloom",
       "front": "Who sits at the center of Harold Bloom's <i>The Western Canon</i> (1994)?",
       "back": "Shakespeare",
-      "from": "Literature Lab · Canon"
+      "from": "Literature Lab · Canon",
+      "wrong": [
+        "Dante",
+        "Milton",
+        "Homer"
+      ]
     }
   ]
 }

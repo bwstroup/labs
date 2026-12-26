@@ -40,23 +40,41 @@ function keep(map, key, make, max) {
   while (map.size > max) { const [k, old] = map.entries().next().value; map.delete(k); old.remove(); freeCanvas(old); }
   return c;
 }
-/* Grain is black or white at a very low opacity, so one picture works over any color. */
-function grainPicture(stone) {
-  return keep(grainCache, stone, () => {
-    const c = makeCanvas(GRAIN_PX, GRAIN_PX), g = c.getContext('2d'), im = g.createImageData(GRAIN_PX, GRAIN_PX), px = im.data, f = GRAIN[stone], k = 800 / GRAIN_PX;
-    for (let j = 0, i = 0; j < GRAIN_PX; j++) for (let n = 0; n < GRAIN_PX; n++, i += 4) {
-      const x = n * k, y = j * k, v = Math.max(-1, Math.min(1, f(x, y, (Math.floor(x / 100) + Math.floor(y / 100)) & 1)));
-      if (v > 0) px[i] = px[i + 1] = px[i + 2] = 255;
-      px[i + 3] = Math.round(Math.abs(v) * GRAIN_MAX);
-    }
-    g.putImageData(im, 0, 0);
-    return c;
-  }, 2);
+/* Grain is black or white at a very low opacity, so one picture works over any color.
+   px: picture size; units: how much of the board it covers; strength: 1 on boards. */
+function paintGrain(stone, px, units, strength = 1) {
+  const c = makeCanvas(px, px), g = c.getContext('2d'), im = g.createImageData(px, px), d = im.data, f = GRAIN[stone], k = units / px;
+  for (let j = 0, i = 0; j < px; j++) for (let n = 0; n < px; n++, i += 4) {
+    const x = n * k, y = j * k, v = Math.max(-1, Math.min(1, f(x, y, (Math.floor(x / 100) + Math.floor(y / 100)) & 1)));
+    if (v > 0) d[i] = d[i + 1] = d[i + 2] = 255;
+    d[i + 3] = Math.round(Math.abs(v) * GRAIN_MAX * strength);
+  }
+  g.putImageData(im, 0, 0);
+  return c;
+}
+const grainPicture = stone => keep(grainCache, stone, () => paintGrain(stone, GRAIN_PX, 800), 2);
+const STAR_FLECKS = 150;
+function paintStars(g, n, size, strength = 1) {
+  for (let i = 0; i < n; i++) {
+    g.fillStyle = `rgba(255,255,255,${(.14 + hash2(i, 3) * .2) * strength})`;
+    g.beginPath(); g.arc(hash2(i, 1) * size, hash2(i, 2) * size, .9 + hash2(i, 4) * 1.3, 0, 7); g.fill();
+  }
+}
+/* A sample of four squares for the Stone step. The grain is drawn stronger here, so it can be seen at this size. */
+function stoneSample(theme, stone) {
+  const c = makeCanvas(160, 160), g = c.getContext('2d');
+  g.scale(.8, .8);
+  g.fillStyle = theme.light; g.fillRect(0, 0, 200, 200);
+  g.fillStyle = theme.dark; g.fillRect(100, 0, 100, 100); g.fillRect(0, 100, 100, 100);
+  if (stone !== 'plain') { const gr = paintGrain(stone, 160, 200, 2.5); g.drawImage(gr, 0, 0, 200, 200); freeCanvas(gr); }
+  if (stone === 'stars') paintStars(g, 24, 200, 2.5);
+  return c;
 }
 
 /* ---------- Board picture ---------- */
-function paintBoard(theme, size, thin) {
-  const F = thin ? FRAME_THIN : FRAME_FULL, all = 800 + 2 * F, c = makeCanvas(size, size), g = c.getContext('2d');
+function paintBoard(theme, size, thin, into) { // into: repaint this canvas instead of making a new one
+  const F = thin ? FRAME_THIN : FRAME_FULL, all = 800 + 2 * F, c = into || makeCanvas(size, size), g = c.getContext('2d');
+  g.setTransform(1, 0, 0, 1, 0, 0);
   g.scale(size / all, size / all);
   g.fillStyle = theme.frame; g.fillRect(0, 0, all, all);
   if (!thin) {
@@ -76,10 +94,7 @@ function paintBoard(theme, size, thin) {
   g.fillStyle = theme.dark;
   for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) if ((x + y) % 2) g.fillRect(x * 100, y * 100, 100, 100);
   if (theme.stone !== 'plain') { g.imageSmoothingQuality = 'high'; g.drawImage(grainPicture(theme.stone), 0, 0, 800, 800); }
-  if (theme.stone === 'stars') for (let i = 0; i < 150; i++) {
-    g.fillStyle = `rgba(255,255,255,${.14 + hash2(i, 3) * .2})`;
-    g.beginPath(); g.arc(hash2(i, 1) * 800, hash2(i, 2) * 800, .9 + hash2(i, 4) * 1.3, 0, 7); g.fill();
-  }
+  if (theme.stone === 'stars') paintStars(g, STAR_FLECKS, 800);
   return c;
 }
 const themeKey = (t, thin) => [t.light, t.dark, t.stone, t.frame, t.trim, t.emblem, thin].join();
@@ -91,6 +106,12 @@ function smallPicture(t, thin) {
   const src = keep(smallCache, themeKey(t, thin), () => paintBoard(t, SMALL_PX, thin), 12), c = makeCanvas(SMALL_PX, SMALL_PX);
   c.getContext('2d').drawImage(src, 0, 0);
   return c;
+}
+
+/* Safari keeps a canvas's memory after it leaves the page. Call this before replacing a screen. */
+function freePictures(root) {
+  const kept = new Set(fullCache.values());
+  root.querySelectorAll('canvas').forEach(c => { if (!kept.has(c)) freeCanvas(c); });
 }
 
 /* ---------- Marks ----------

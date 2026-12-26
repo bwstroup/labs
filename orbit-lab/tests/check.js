@@ -251,6 +251,25 @@ function mr(n) { if (n < 2) return false; for (const p of [2, 3, 5, 7, 11, 13]) 
     ok('Stardust: no color clue until the ending', !sd.clue.length && sd.endColors, sd.clue.join());
     ok('Stardust: about 1 MB of positions, stardust.js under 40 KB', sd.bytes <= 1048576 && fs.statSync(path.join(dir, 'stardust.js')).size < 40960, String(sd.bytes));
   }
+  /* 10. Two Waves */
+  { const tw = await page.evaluate(async () => {
+      await loadPart('two-waves-data.js'); await loadPart('two-waves.js'); const D = TW_DATA, r = { sum: 0, height: 0, one: [] };
+      const W = (two, slide, long = 1, dir = 'same') => ({ two, slide, long, dir });
+      for (const two of [0, 6, 10]) for (let s = 0; s <= 100; s++) { const w = W(two, s / 100); r.height = Math.max(r.height, Math.abs(twHeight(w) - twTallest(w, 0)));
+        for (const x of [.1, 2.7, 5.9]) { const v = twAt(w, x, 1.3), a = 10 * Math.sin(2 * Math.PI * (x - .65)), b = two * Math.sin(2 * Math.PI * (x - .65 - s / 100)); r.sum = Math.max(r.sum, Math.abs(v[0] - a), Math.abs(v[1] - b), Math.abs(v[2] - a - b)); } }
+      // every place on the slider that is accepted gives the height the job asks for, every other place does not
+      const want = [h => h > 19.95, h => h < .7, h => Math.abs(h - 10) < 1, h => h < 4.1];
+      r.jobs = D.tasks.map((T, n) => { let bad = 0, hit = 0; for (let s = 0; s <= 100; s++) { const ok = twSlid(T, s / 100); if (ok) hit++; if (ok !== want[n](twHeight(W(T.two, s / 100)))) bad++; } return { bad, hit, best: twHeight(W(T.two, T.show)), start: T.from != null && twSlid(T, T.from) }; });
+      const T = D.tries.map(q => q.set), still = [], moves = []; for (let t = 0; t < 8; t += .1) { still.push(Math.abs(twAt(T[0], 0, t)[2] - 0) + Math.abs(twAt(T[0], 2.5, t)[2])); moves.push(Math.abs(twAt(T[0], .25, t)[2])); }
+      r.still = Math.max(...still); r.moves = Math.max(...moves); r.flat = Math.max(...[0, 1, 2.3, 7].map(t => twTallest(T[2], t)));
+      const env = []; for (let k = 0; k < 6; k++) { let m = 0; for (let i = 0; i <= 200; i++) m = Math.max(m, Math.abs(twAt(T[1], k + i / 200, 0)[2])); env.push(m); } r.beat = [Math.max(...env), Math.min(...env)];
+      return r; });
+    ok('Two Waves: the yellow wave is always the plain sum of the other two', tw.sum < 1e-9, String(tw.sum));
+    ok('Two Waves: the height shown matches the tallest point of the added wave', tw.height < .01, String(tw.height));
+    ok('Two Waves: each job accepts exactly the slides that give its height', tw.jobs.every(j => !j.bad && j.hit && !j.start), JSON.stringify(tw.jobs));
+    ok('Two Waves: the four jobs come to 20, 0, 10 and 4', tw.jobs.map(j => j.best.toFixed(3)).join() === '20.000,0.000,10.000,4.000');
+    ok('Two Waves: Still points stand still while others swing 20 high; Silence stays flat; Loud and soft swells and fades', tw.still < 1e-9 && tw.moves > 19.9 && tw.flat < 1e-9 && tw.beat[0] > 19 && tw.beat[1] < 11, JSON.stringify(tw));
+  }
   ok('no errors on the page', !errors.length, errors.join(' | '));
   await browser.close();
   console.log(`Orbit Lab checks: ${passes} passed, ${fails} failed.`);

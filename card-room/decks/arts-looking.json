@@ -83,7 +83,12 @@
       "id": "f1-question",
       "front": "What is the first question of the Ways of Looking module?",
       "back": "Before you know what it shows, what is it made of?",
-      "from": "Art Room · F1 Ways of Looking"
+      "from": "Art Room · F1 Ways of Looking",
+      "wrong": [
+        "Before you know who made it, what story does it tell?",
+        "Before you know what it is worth, who paid for it?",
+        "Before you know when it was made, where does your eye go first?"
+      ]
     },
     {
       "id": "tech-encaustic",
@@ -210,7 +215,12 @@
       "front": "In fresco, what is a giornata?",
       "back": "One day's patch of fresh lime plaster.",
       "why": "A mistake means chipping the plaster off.",
-      "from": "Art Room · F3 Painting Techniques"
+      "from": "Art Room · F3 Painting Techniques",
+      "wrong": [
+        "The full-size drawing for a wall.",
+        "The rough underlayer of the plaster.",
+        "The red underdrawing on the wall."
+      ]
     },
     {
       "id": "media-metalpoint",
@@ -312,126 +322,226 @@
       "id": "relief-vs-intaglio-relief",
       "front": "In printmaking, what is relief?",
       "back": "Ink sits on the raised surface of the block.",
-      "from": "Art Room · F4 Other Media"
+      "from": "Art Room · F4 Other Media",
+      "wrong": [
+        "Ink sits in grooves cut below the surface.",
+        "Ink sits on a flat, chemically treated stone.",
+        "Ink is pushed through the open parts of a mesh."
+      ]
     },
     {
       "id": "relief-vs-intaglio-intaglio",
       "front": "In printmaking, what is intaglio?",
       "back": "Ink sits in the grooves; the surface is wiped clean and printed under heavy pressure.",
-      "from": "Art Room · F4 Other Media"
+      "from": "Art Room · F4 Other Media",
+      "wrong": [
+        "Ink sits on the raised surface; the hollows stay clean and the paper is rubbed by hand.",
+        "Ink sits on greasy areas; the damp stone repels it and prints under a scraper.",
+        "Ink passes through a mesh; the stencil blocks it and a squeegee prints it."
+      ]
     },
     {
       "id": "sculpture-two-ways",
       "front": "What are the two ways of making sculpture in F4?",
       "back": "Subtractive (carve away, never put back) or additive then cast (model, mould, pour).",
-      "from": "Art Room · F4 Other Media"
+      "from": "Art Room · F4 Other Media",
+      "wrong": [
+        "Subtractive (model, mould, pour) or additive (carve away, then polish).",
+        "Direct (cast in bronze, never retouched) or indirect (carve, sand, then paint).",
+        "Relief (attached to a ground, seen from the front) or in the round (freestanding)."
+      ]
     },
     {
       "id": "drawing-parameters",
       "front": "What three parameters describe a drawing medium?",
       "back": "Hardness of the material, tooth of the support, and whether it erases.",
-      "from": "Art Room · F4 Other Media"
+      "from": "Art Room · F4 Other Media",
+      "wrong": [
+        "Hue of the material, weight of the support, and whether it fades.",
+        "Hardness of the support, gloss of the material, and how fast it dries.",
+        "Grain of the material, size of the support, and whether it needs a fixative."
+      ]
     },
     {
       "id": "marble-tools",
       "front": "Which marks do the point, claw and flat chisel leave in marble?",
       "back": "Point: deep pocks. Claw: parallel grooves. Flat: smooth planes.",
       "why": "Michelangelo's unfinished Awakening Slave shows all three on one figure.",
-      "from": "Art Room · F4 Other Media"
+      "from": "Art Room · F4 Other Media",
+      "wrong": [
+        "Point: smooth planes. Claw: deep pocks. Flat: parallel grooves.",
+        "Point: parallel grooves. Claw: smooth planes. Flat: deep pocks.",
+        "Point: deep pocks. Claw: smooth planes. Flat: parallel grooves."
+      ]
     },
     {
       "id": "aquatint-how",
       "front": "How does aquatint make tone?",
       "back": "Rosin dust fused on the plate lets acid bite a field of tiny pits that hold ink.",
       "why": "Fine dust gives a smooth grey, coarse dust a sandy one.",
-      "from": "Art Room · F4 Other Media"
+      "from": "Art Room · F4 Other Media",
+      "wrong": [
+        "A spiked rocker roughens the whole plate, and scraping it smooth brings back the lights.",
+        "Dense crossed lines cut with a burin hold ink and merge into grey at a distance.",
+        "A soft wax ground lifts off under a pencil, so acid bites the grain of the paper."
+      ]
     },
     {
       "id": "drypoint-burr",
       "front": "Why do drypoint lines print soft and velvety?",
       "back": "The raised burr scratched up from the copper catches ink.",
       "why": "The burr wears quickly, so later impressions are weaker.",
-      "from": "Art Room · F4 Other Media"
+      "from": "Art Room · F4 Other Media",
+      "wrong": [
+        "The acid spreads sideways under the wax ground.",
+        "The rosin dust on the plate scatters the ink.",
+        "The burin's clean V-shaped groove holds extra ink."
+      ]
     },
     {
       "id": "kento",
       "front": "In Japanese woodblock printing, what is the kentō?",
       "back": "An L-shaped notch and a straight notch cut in every block so the paper drops into the same place each time.",
-      "from": "Art Room · F4 Other Media"
+      "from": "Art Room · F4 Other Media",
+      "wrong": [
+        "A flat bamboo-wrapped pad rubbed over the back of the sheet so the ink transfers evenly each time.",
+        "A red seal and a signature box cut in the last block so the publisher can be identified each time.",
+        "A pair of pins set in the bench so the carver can clamp each block in the same place."
+      ]
     },
     {
       "id": "baren",
       "front": "What is a baren?",
       "back": "A flat pad rubbed on the back of the paper to print a woodblock.",
-      "from": "Art Room · F4 Other Media"
+      "from": "Art Room · F4 Other Media",
+      "wrong": [
+        "A curved knife pushed along the grain to carve a woodblock.",
+        "A wide brush drawn over the block to spread the ink evenly.",
+        "A notch cut in the block to register the paper."
+      ]
     },
     {
       "id": "silverpoint-brown",
       "front": "Why do old silverpoint drawings look warm brown?",
       "back": "The silver tarnishes to silver sulfide over years.",
       "why": "Ag + H₂S forms Ag₂S. The grey you see is not the grey the artist drew.",
-      "from": "Art Room · F4 Other Media"
+      "from": "Art Room · F4 Other Media",
+      "wrong": [
+        "The silver oxidizes to black silver oxide in light.",
+        "The bone ground yellows as its glue breaks down.",
+        "The iron in the stylus slowly rusts through the ground."
+      ]
     },
     {
       "id": "chartres-blue",
       "front": "Where does the Chartres stained-glass blue come from?",
       "back": "Cobalt oxide melted into the glass.",
       "why": "The color is in the glass, not on it. Red is so dark it is flashed: a thin red layer on clear glass.",
-      "from": "Art Room · F4 Other Media"
+      "from": "Art Room · F4 Other Media",
+      "wrong": [
+        "Copper carbonate painted onto the glass.",
+        "Ground lapis lazuli fired onto the glass.",
+        "Iron and tin oxides fused between two layers."
+      ]
     },
     {
       "id": "grisaille",
       "front": "In stained glass, what is grisaille?",
       "back": "An iron-oxide glass paint for details such as faces and folds, fired so it fuses.",
-      "from": "Art Room · F4 Other Media"
+      "from": "Art Room · F4 Other Media",
+      "wrong": [
+        "A silver compound for yellows such as hair and crowns, fired so it stains the glass.",
+        "A thin red layer over clear glass, abraded away to make patterns.",
+        "A lead strip for joins such as outlines and folds, soldered so it holds."
+      ]
     },
     {
       "id": "came",
       "front": "In stained glass, what are cames?",
       "back": "H-section lead strips that join the pieces of glass.",
-      "from": "Art Room · F4 Other Media"
+      "from": "Art Room · F4 Other Media",
+      "wrong": [
+        "Iron bars that brace the window against wind.",
+        "Clear sheets coated with a thin layer of colored glass.",
+        "Wooden pegs that hold the glass during assembly."
+      ]
     },
     {
       "id": "tesserae",
       "front": "In mosaic, what are tesserae?",
       "back": "Small cubes cut from cakes of colored glass (smalti), pressed into a wet lime mortar bed.",
-      "from": "Art Room · F4 Other Media"
+      "from": "Art Room · F4 Other Media",
+      "wrong": [
+        "Thin slices of colored marble (pietra dura), fitted edge to edge in a stone panel.",
+        "Threads of glass (millefiori), fused in bundles and sliced across to show a flower.",
+        "Smooth river pebbles of two or three colors, laid in rows on packed earth."
+      ]
     },
     {
       "id": "gold-tesserae",
       "front": "How is a gold mosaic tessera made?",
       "back": "Gold leaf laid on glass and sealed under a thin glass cap.",
-      "from": "Art Room · F4 Other Media"
+      "from": "Art Room · F4 Other Media",
+      "wrong": [
+        "Gold powder stirred into molten glass and cut when cool.",
+        "Gold leaf glued to the top of a marble cube and burnished.",
+        "Gold wire bent into cells and filled with clear enamel."
+      ]
     },
     {
       "id": "bole",
       "front": "In water gilding, what is bole?",
       "back": "A fine red, iron-rich clay in glue that warms the gold and cushions the burnisher.",
-      "from": "Art Room · F4 Other Media"
+      "from": "Art Room · F4 Other Media",
+      "wrong": [
+        "A smooth white chalk in glue that fills the wood grain and hides the joints.",
+        "A thin, slow-drying oil size that stays tacky and grips the leaf without burnishing.",
+        "A clear shellac in alcohol that seals the gold and tones down its shine."
+      ]
     },
     {
       "id": "pastiglia",
       "front": "In gilding, what is pastiglia?",
       "back": "Raised designs or words built up in extra gesso.",
-      "from": "Art Room · F4 Other Media"
+      "from": "Art Room · F4 Other Media",
+      "wrong": [
+        "Dots or patterns punched into the finished gold.",
+        "Lines scratched through paint to reveal gold.",
+        "Loose gold powder painted on in a gum binder."
+      ]
     },
     {
       "id": "lost-wax-degas",
       "front": "Why is Degas's wax, not the bronze, the object he made of the Little Dancer?",
       "back": "The bronzes were cast after his death.",
-      "from": "Art Room · F4 Other Media"
+      "from": "Art Room · F4 Other Media",
+      "wrong": [
+        "The bronzes were cast from a rival's copy.",
+        "The wax was carved after the bronzes.",
+        "The bronzes were sold as reductions."
+      ]
     },
     {
       "id": "stumping",
       "front": "In red chalk drawing, what is stumping?",
       "back": "Rubbing with a paper stump or finger to blend the half-tones.",
-      "from": "Art Room · F4 Other Media"
+      "from": "Art Room · F4 Other Media",
+      "wrong": [
+        "Wetting the chalk with a brush to spread the darkest tones.",
+        "Laying crossed strokes of chalk to build up the shadows.",
+        "Pressing damp paper on the drawing to take a reversed copy."
+      ]
     },
     {
       "id": "bronze-alloy",
       "front": "What is bronze, as cast in F4?",
       "back": "Copper with roughly 10% tin, poured at about 1,100–1,200 °C.",
-      "from": "Art Room · F4 Other Media"
+      "from": "Art Room · F4 Other Media",
+      "wrong": [
+        "Copper with roughly 30% zinc, poured at about 900–950 °C.",
+        "Copper with roughly 50% tin, poured at about 600–700 °C.",
+        "Tin with roughly 10% lead, poured at about 250–300 °C."
+      ]
     },
     {
       "id": "binder-beeswax",
@@ -477,7 +587,12 @@
       "id": "pigment-yellow-and-red-ochre-formula",
       "front": "Chemical formula of yellow and red ochre?",
       "back": "α-FeO(OH) and α-Fe<sub>2</sub>O<sub>3</sub>",
-      "from": "Art Room · F5 Pigments and Chemistry"
+      "from": "Art Room · F5 Pigments and Chemistry",
+      "wrong": [
+        "Fe<sub>3</sub>O<sub>4</sub> and α-FeO(OH)",
+        "As<sub>2</sub>S<sub>3</sub> and As<sub>4</sub>S<sub>4</sub>",
+        "PbO and Pb<sub>3</sub>O<sub>4</sub>"
+      ]
     },
     {
       "id": "pigment-yellow-and-red-ochre-why",
@@ -499,7 +614,12 @@
       "id": "pigment-carbon-and-bone-black-formula",
       "front": "Chemical formula of carbon and bone black?",
       "back": "C (amorphous), sometimes with Ca<sub>5</sub>(PO<sub>4</sub>)<sub>3</sub>(OH)",
-      "from": "Art Room · F5 Pigments and Chemistry"
+      "from": "Art Room · F5 Pigments and Chemistry",
+      "wrong": [
+        "MnO<sub>2</sub> (pyrolusite), sometimes with FeO(OH)",
+        "Fe<sub>3</sub>O<sub>4</sub> (magnetite), sometimes with α-Fe<sub>2</sub>O<sub>3</sub>",
+        "C (graphite), sometimes with Al<sub>2</sub>Si<sub>2</sub>O<sub>5</sub>(OH)<sub>4</sub>"
+      ]
     },
     {
       "id": "pigment-carbon-and-bone-black-why",
@@ -521,7 +641,12 @@
       "id": "pigment-lead-white-formula",
       "front": "Chemical formula of lead white?",
       "back": "2PbCO<sub>3</sub>·Pb(OH)<sub>2</sub>",
-      "from": "Art Room · F5 Pigments and Chemistry"
+      "from": "Art Room · F5 Pigments and Chemistry",
+      "wrong": [
+        "PbCrO<sub>4</sub>·PbO",
+        "Pb<sub>2</sub>SnO<sub>4</sub>",
+        "2CuCO<sub>3</sub>·Cu(OH)<sub>2</sub>"
+      ]
     },
     {
       "id": "pigment-lead-white-why",
@@ -543,7 +668,12 @@
       "id": "pigment-titanium-white-formula",
       "front": "Chemical formula of titanium white?",
       "back": "TiO<sub>2</sub> (rutile), Eg ≈ 3.0 eV",
-      "from": "Art Room · F5 Pigments and Chemistry"
+      "from": "Art Room · F5 Pigments and Chemistry",
+      "wrong": [
+        "ZnO (wurtzite), Eg ≈ 3.3 eV",
+        "SnO<sub>2</sub> (cassiterite), Eg ≈ 3.6 eV",
+        "SrTiO<sub>3</sub> (perovskite), Eg ≈ 3.2 eV"
+      ]
     },
     {
       "id": "pigment-titanium-white-why",
@@ -557,7 +687,12 @@
       "id": "pigment-azurite-formula",
       "front": "Chemical formula of azurite?",
       "back": "Cu<sub>3</sub>(CO<sub>3</sub>)<sub>2</sub>(OH)<sub>2</sub>",
-      "from": "Art Room · F5 Pigments and Chemistry"
+      "from": "Art Room · F5 Pigments and Chemistry",
+      "wrong": [
+        "Cu<sub>2</sub>(CO<sub>3</sub>)(OH)<sub>2</sub>",
+        "Cu<sub>4</sub>(SO<sub>4</sub>)(OH)<sub>6</sub>",
+        "CaCuSi<sub>4</sub>O<sub>10</sub>"
+      ]
     },
     {
       "id": "pigment-azurite-why",
@@ -579,7 +714,12 @@
       "id": "pigment-natural-ultramarine-formula",
       "front": "Chemical formula of natural ultramarine?",
       "back": "Na<sub>7</sub>Al<sub>6</sub>Si<sub>6</sub>O<sub>24</sub>S<sub>3</sub>",
-      "from": "Art Room · F5 Pigments and Chemistry"
+      "from": "Art Room · F5 Pigments and Chemistry",
+      "wrong": [
+        "Na<sub>8</sub>Al<sub>6</sub>Si<sub>6</sub>O<sub>24</sub>Cl<sub>2</sub>",
+        "CaCuSi<sub>4</sub>O<sub>10</sub>",
+        "Na<sub>2</sub>Al<sub>2</sub>Si<sub>3</sub>O<sub>10</sub>·2H<sub>2</sub>O"
+      ]
     },
     {
       "id": "pigment-natural-ultramarine-why",
@@ -601,7 +741,12 @@
       "id": "pigment-prussian-blue-formula",
       "front": "Chemical formula of Prussian blue?",
       "back": "Fe<sub>4</sub>[Fe(CN)<sub>6</sub>]<sub>3</sub>",
-      "from": "Art Room · F5 Pigments and Chemistry"
+      "from": "Art Room · F5 Pigments and Chemistry",
+      "wrong": [
+        "K<sub>3</sub>[Fe(CN)<sub>6</sub>]",
+        "Cu<sub>2</sub>[Fe(CN)<sub>6</sub>]",
+        "Fe<sub>3</sub>[Co(CN)<sub>6</sub>]<sub>2</sub>"
+      ]
     },
     {
       "id": "pigment-prussian-blue-why",
@@ -623,7 +768,12 @@
       "id": "pigment-cobalt-blue-formula",
       "front": "Chemical formula of cobalt blue?",
       "back": "CoAl<sub>2</sub>O<sub>4</sub> (spinel)",
-      "from": "Art Room · F5 Pigments and Chemistry"
+      "from": "Art Room · F5 Pigments and Chemistry",
+      "wrong": [
+        "Co<sub>3</sub>O<sub>4</sub> (spinel)",
+        "Co<sub>2</sub>SnO<sub>4</sub> (spinel)",
+        "Co<sub>2</sub>SiO<sub>4</sub> (olivine)"
+      ]
     },
     {
       "id": "pigment-cobalt-blue-why",
@@ -645,7 +795,12 @@
       "id": "pigment-vermilion-formula",
       "front": "Chemical formula of vermilion?",
       "back": "HgS, Eg ≈ 2.0 eV",
-      "from": "Art Room · F5 Pigments and Chemistry"
+      "from": "Art Room · F5 Pigments and Chemistry",
+      "wrong": [
+        "CdSe, Eg ≈ 1.7 eV",
+        "Pb<sub>3</sub>O<sub>4</sub>, Eg ≈ 2.1 eV",
+        "Sb<sub>2</sub>S<sub>3</sub>, Eg ≈ 1.7 eV"
+      ]
     },
     {
       "id": "pigment-vermilion-why",
@@ -667,7 +822,12 @@
       "id": "pigment-red-lake-formula",
       "front": "Chemical formula of red lake?",
       "back": "Al<sup>3+</sup> complex of 1,2-dihydroxyanthraquinone (or carminic acid)",
-      "from": "Art Room · F5 Pigments and Chemistry"
+      "from": "Art Room · F5 Pigments and Chemistry",
+      "wrong": [
+        "Cu<sup>2+</sup> complex of phthalocyanine (or its chlorinated form)",
+        "Fe<sup>3+</sup> complex of 1,2,3-trihydroxybenzoic acid (or gallic acid)",
+        "Fe<sup>2+</sup> complex of 1,10-phenanthroline (or 2,2'-bipyridine)"
+      ]
     },
     {
       "id": "pigment-red-lake-why",
@@ -689,7 +849,13 @@
       "id": "pigment-lead-tin-yellow-formula",
       "front": "Chemical formula of lead-tin yellow?",
       "back": "Pb<sub>2</sub>SnO<sub>4</sub> (type I)",
-      "from": "Art Room · F5 Pigments and Chemistry"
+      "from": "Art Room · F5 Pigments and Chemistry",
+      "right": "Pb<sub>2</sub>SnO<sub>4</sub>",
+      "wrong": [
+        "Pb<sub>2</sub>Sb<sub>2</sub>O<sub>7</sub>",
+        "PbCrO<sub>4</sub>",
+        "SnS<sub>2</sub>"
+      ]
     },
     {
       "id": "pigment-lead-tin-yellow-why",
@@ -711,7 +877,12 @@
       "id": "pigment-chrome-yellow-formula",
       "front": "Chemical formula of chrome yellow?",
       "back": "PbCrO<sub>4</sub> (often with PbSO<sub>4</sub>)",
-      "from": "Art Room · F5 Pigments and Chemistry"
+      "from": "Art Room · F5 Pigments and Chemistry",
+      "wrong": [
+        "CdS (often with ZnS)",
+        "BaCrO<sub>4</sub> (often with BaSO<sub>4</sub>)",
+        "PbO (often with Pb<sub>3</sub>O<sub>4</sub>)"
+      ]
     },
     {
       "id": "pigment-chrome-yellow-why",
@@ -733,7 +904,12 @@
       "id": "pigment-cadmium-yellow-formula",
       "front": "Chemical formula of cadmium yellow?",
       "back": "CdS, Eg ≈ 2.42 eV",
-      "from": "Art Room · F5 Pigments and Chemistry"
+      "from": "Art Room · F5 Pigments and Chemistry",
+      "wrong": [
+        "ZnS, Eg ≈ 3.6 eV",
+        "CdSe, Eg ≈ 1.74 eV",
+        "CdTe, Eg ≈ 1.5 eV"
+      ]
     },
     {
       "id": "pigment-cadmium-yellow-why",
@@ -755,7 +931,12 @@
       "id": "pigment-verdigris-formula",
       "front": "Chemical formula of verdigris?",
       "back": "Cu(CH<sub>3</sub>COO)<sub>2</sub> with Cu(OH)<sub>2</sub>",
-      "from": "Art Room · F5 Pigments and Chemistry"
+      "from": "Art Room · F5 Pigments and Chemistry",
+      "wrong": [
+        "CuCO<sub>3</sub> with Cu(OH)<sub>2</sub>",
+        "CuSO<sub>4</sub> with 3Cu(OH)<sub>2</sub>",
+        "Cu(AsO<sub>2</sub>)<sub>2</sub> with Cu(CH<sub>3</sub>COO)<sub>2</sub>"
+      ]
     },
     {
       "id": "pigment-verdigris-why",
@@ -778,47 +959,83 @@
       "front": "How do you get a semiconductor pigment's cutoff wavelength from its band gap?",
       "back": "Cutoff (nm) = 1240 ÷ band gap (eV).",
       "why": "Vermilion: 1240 ÷ 2.0 = 620 nm, so it reflects only orange-red and red.",
-      "from": "Art Room · F5 Pigments and Chemistry"
+      "from": "Art Room · F5 Pigments and Chemistry",
+      "wrong": [
+        "Cutoff (nm) = 1240 × band gap (eV).",
+        "Cutoff (nm) = band gap (eV) ÷ 1240.",
+        "Cutoff (nm) = 1240 − 100 × band gap (eV)."
+      ]
     },
     {
       "id": "oil-weak-point",
       "front": "Where does linseed oil start to dry?",
       "back": "At the bis-allylic C–H, about 75 kcal/mol (an ordinary CH<sub>2</sub> is about 98).",
       "why": "Autoxidation takes that hydrogen first, then O<sub>2</sub> adds and radicals cross-link into a solid film.",
-      "from": "Art Room · F5 Pigments and Chemistry"
+      "from": "Art Room · F5 Pigments and Chemistry",
+      "right": "At the bis-allylic C–H, about 75 kcal/mol",
+      "wrong": [
+        "At the vinylic C–H, about 111 kcal/mol",
+        "At the terminal methyl C–H, about 101 kcal/mol",
+        "At the acyl C–O of the ester, about 100 kcal/mol"
+      ]
     },
     {
       "id": "hexanal",
       "front": "What gives drying oil paint its smell?",
       "back": "Hexanal, a by-product of autoxidation.",
-      "from": "Art Room · F5 Pigments and Chemistry"
+      "from": "Art Room · F5 Pigments and Chemistry",
+      "wrong": [
+        "Turpentine, a remnant of the resin.",
+        "Glycerol, a by-product of hydrolysis.",
+        "Acetic acid, a by-product of curing."
+      ]
     },
     {
       "id": "fresco-chemistry",
       "front": "What reaction sets fresco?",
       "back": "Ca(OH)<sub>2</sub> + CO<sub>2</sub> → CaCO<sub>3</sub> + H<sub>2</sub>O",
       "why": "Wet lime takes CO<sub>2</sub> from the air and turns to calcium carbonate, trapping the pigment grains.",
-      "from": "Art Room · F5 Pigments and Chemistry"
+      "from": "Art Room · F5 Pigments and Chemistry",
+      "wrong": [
+        "CaCO<sub>3</sub> + heat → CaO + CO<sub>2</sub>",
+        "CaO + H<sub>2</sub>O → Ca(OH)<sub>2</sub>",
+        "2CaSO<sub>4</sub>·½H<sub>2</sub>O + 3H<sub>2</sub>O → 2CaSO<sub>4</sub>·2H<sub>2</sub>O"
+      ]
     },
     {
       "id": "a-secco",
       "front": "What does a secco mean?",
       "back": "Painted dry on top of the finished fresco.",
       "why": "Giotto's azurite sky was painted a secco, and much of it has flaked.",
-      "from": "Art Room · F5 Pigments and Chemistry"
+      "from": "Art Room · F5 Pigments and Chemistry",
+      "wrong": [
+        "Painted wet into the fresh lime plaster.",
+        "Scratched through a dark upper coat of plaster.",
+        "Painted in hot wax on a wooden panel."
+      ]
     },
     {
       "id": "lake-pigment",
       "front": "What is a lake pigment, such as red lake?",
       "back": "A dye fixed as a pigment by binding it to aluminum and precipitating it on alumina.",
       "why": "It gives a transparent color, ideal for glazes.",
-      "from": "Art Room · F5 Pigments and Chemistry"
+      "from": "Art Room · F5 Pigments and Chemistry",
+      "wrong": [
+        "A mineral purified by grinding it in water and settling out the finest grains.",
+        "A dye used in solution by dissolving it in oil and leaving out any solid particles.",
+        "A metal salt made into a glass by melting it with sand and grinding it to powder."
+      ]
     },
     {
       "id": "lead-tin-rediscovered",
       "front": "When was lead-tin yellow rediscovered after falling out of use around 1750?",
       "back": "In the 1940s, by analysis.",
-      "from": "Art Room · F5 Pigments and Chemistry"
+      "from": "Art Room · F5 Pigments and Chemistry",
+      "wrong": [
+        "In the 1840s, by a recipe book.",
+        "In the 1890s, by accident.",
+        "In the 1980s, by laser."
+      ]
     },
     {
       "id": "ct-contrast-of-hue",
@@ -881,63 +1098,108 @@
       "front": "Which Albers exercise makes one color look like two by changing its grounds?",
       "back": "One color as two",
       "pool": "albers",
-      "from": "Art Room · CT Color Theory"
+      "from": "Art Room · CT Color Theory",
+      "wrong": [
+        "Two colors as one",
+        "The middle mixture",
+        "Vanishing boundaries"
+      ]
     },
     {
       "id": "albers-b",
       "front": "Which Albers exercise asks you to make two different colors look the same?",
       "back": "Two colors as one",
       "pool": "albers",
-      "from": "Art Room · CT Color Theory"
+      "from": "Art Room · CT Color Theory",
+      "wrong": [
+        "One color as two",
+        "Color intervals",
+        "The middle mixture"
+      ]
     },
     {
       "id": "albers-c",
       "front": "Which Albers exercise has you choose the overlap color that makes two squares look like transparent films?",
       "back": "The middle mixture",
       "pool": "albers",
-      "from": "Art Room · CT Color Theory"
+      "from": "Art Room · CT Color Theory",
+      "wrong": [
+        "Vanishing boundaries",
+        "Two colors as one",
+        "Optical mixture"
+      ]
     },
     {
       "id": "delta-e",
       "front": "How is the color difference ΔE worked out in CIE Lab?",
       "back": "ΔE = √((L₂ − L₁)² + (a₂ − a₁)² + (b₂ − b₁)²)",
       "why": "L* is lightness 0–100, a* runs green (−) to red (+), b* blue (−) to yellow (+).",
-      "from": "Art Room · CT Color Theory"
+      "from": "Art Room · CT Color Theory",
+      "wrong": [
+        "ΔE = |L₂ − L₁| + |a₂ − a₁| + |b₂ − b₁|",
+        "ΔE = √((L₂ + L₁)² − (a₂ + a₁)² − (b₂ + b₁)²)",
+        "ΔE = ((L₂ − L₁)² + (a₂ − a₁)² + (b₂ − b₁)²) ÷ 3"
+      ]
     },
     {
       "id": "jnd",
       "front": "What ΔE is about the just-noticeable difference?",
       "back": "About 2.3.",
       "why": "Below 1 nobody sees it; above 5 nearly everyone does.",
-      "from": "Art Room · CT Color Theory"
+      "from": "Art Room · CT Color Theory",
+      "wrong": [
+        "About 0.2.",
+        "About 7.5.",
+        "About 12."
+      ]
     },
     {
       "id": "goethe-light-values",
       "front": "What are Goethe's light values for the six hues?",
       "back": "Yellow 9, orange 8, red 6, green 6, blue 4, violet 3.",
       "why": "Contrast of extension: area A ÷ area B = light value B ÷ light value A. A bright color needs less area to balance a dark one.",
-      "from": "Art Room · CT Color Theory"
+      "from": "Art Room · CT Color Theory",
+      "wrong": [
+        "Yellow 9, orange 6, red 8, green 4, blue 6, violet 3.",
+        "Yellow 3, orange 4, red 6, green 6, blue 8, violet 9.",
+        "Yellow 8, orange 9, red 6, green 3, blue 6, violet 4."
+      ]
     },
     {
       "id": "klee-color-circle",
       "front": "What is Klee's color circle, his 'color totality'?",
       "back": "A circle crossed by three diameters joining complements, with white and black as the poles.",
       "why": "Red–green, yellow–violet, blue–orange. From his Bauhaus lectures of 1922–23, published in <i>The Nature of Nature</i>.",
-      "from": "Art Room · CT Color Theory"
+      "from": "Art Room · CT Color Theory",
+      "wrong": [
+        "A circle cut into twelve equal wedges around a triangle of primaries, with grey at the rim.",
+        "A sphere with the pure hues round its equator, and light and dark tints as the poles.",
+        "A circle split into a warm half and a cool half, with yellow and blue as the poles."
+      ]
     },
     {
       "id": "tpq",
       "front": "What is the terminus post quem?",
       "back": "The earliest possible date.",
       "pool": "glossary",
-      "from": "Art Room · F2 Timeline Survey (glossary)"
+      "from": "Art Room · F2 Timeline Survey (glossary)",
+      "wrong": [
+        "The latest possible date.",
+        "The date on the signature.",
+        "The most probable date."
+      ]
     },
     {
       "id": "taq",
       "front": "What is the terminus ante quem?",
       "back": "The latest possible date.",
       "pool": "glossary",
-      "from": "Art Room · F2 Timeline Survey (glossary)"
+      "from": "Art Room · F2 Timeline Survey (glossary)",
+      "wrong": [
+        "The earliest possible date.",
+        "The date of the first sale.",
+        "The most probable date."
+      ]
     },
     {
       "id": "gesamtkunstwerk",
@@ -945,7 +1207,12 @@
       "back": "Total artwork.",
       "why": "The Vienna Secession's ideal: every surface designed, as in the Secession Building.",
       "pool": "glossary",
-      "from": "Art Room · F2 Timeline Survey (glossary)"
+      "from": "Art Room · F2 Timeline Survey (glossary)",
+      "wrong": [
+        "Art for art's sake.",
+        "New objectivity.",
+        "Youth style."
+      ]
     }
   ]
 }

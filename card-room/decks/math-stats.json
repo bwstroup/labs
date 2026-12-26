@@ -14,26 +14,46 @@
       "front": "What is the mean of a set of numbers?",
       "back": "Add them all, then divide by how many there are.",
       "why": "Picture it as levelling towers of blocks until all are the same height: the fair share.",
-      "from": "Data Lab · Crunch It"
+      "from": "Data Lab · Crunch It",
+      "wrong": [
+        "Put them in order, then take the one in the middle.",
+        "Add the biggest and the smallest, then divide by two.",
+        "Add them all, then divide by the biggest one."
+      ]
     },
     {
       "id": "dl-median",
       "front": "What is the median, and how do you find it?",
       "back": "The middle value: put the numbers in order and take the middle one.",
       "why": "With an even count, take the average of the two middle values.",
-      "from": "Data Lab · Crunch It"
+      "from": "Data Lab · Crunch It",
+      "wrong": [
+        "The most common value: count how often each number appears and take the top one.",
+        "The fair share: add the numbers up and divide by how many there are.",
+        "The halfway value: add the biggest and smallest numbers and divide by two."
+      ]
     },
     {
       "id": "dl-mode",
       "front": "What is the mode?",
       "back": "The most common value.",
-      "from": "Data Lab · Crunch It"
+      "from": "Data Lab · Crunch It",
+      "wrong": [
+        "The middle value.",
+        "The average value.",
+        "The biggest value."
+      ]
     },
     {
       "id": "dl-range",
       "front": "What is the range?",
       "back": "Biggest minus smallest.",
-      "from": "Data Lab · Crunch It"
+      "from": "Data Lab · Crunch It",
+      "wrong": [
+        "Biggest plus smallest.",
+        "Biggest minus average.",
+        "Average minus smallest."
+      ]
     },
     {
       "id": "dl-outlier",
@@ -52,7 +72,12 @@
       "id": "el-mean-sd",
       "front": "Formulas for the mean and the sample standard deviation of n readings?",
       "back": "\\(\\bar x=\\frac1n\\sum x_i\\), \\(s=\\sqrt{\\frac{\\sum(x_i-\\bar x)^2}{n-1}}\\)",
-      "from": "Engineering Lab · Probability and statistics for engineers"
+      "from": "Engineering Lab · Probability and statistics for engineers",
+      "wrong": [
+        "\\(\\bar x=\\frac1n\\sum x_i\\), \\(s=\\sqrt{\\frac{\\sum(x_i-\\bar x)}{n-1}}\\)",
+        "\\(\\bar x=\\frac1n\\sum x_i\\), \\(s=\\frac{\\sum(x_i-\\bar x)^2}{n-1}\\)",
+        "\\(\\bar x=\\frac1{n-1}\\sum x_i\\), \\(s=\\sqrt{\\frac{\\sum(x_i-\\bar x)^2}{n}}\\)"
+      ]
     },
     {
       "id": "dl-gamblers",
@@ -126,7 +151,12 @@
       "id": "el-68-95",
       "front": "In a normal distribution, what share of values lie within 1, 2 and 3 standard deviations of the mean?",
       "back": "About 68%, 95% and 99.7%.",
-      "from": "Engineering Lab · Probability and statistics for engineers"
+      "from": "Engineering Lab · Probability and statistics for engineers",
+      "wrong": [
+        "About 50%, 95% and 99.7%.",
+        "About 68%, 90% and 95%.",
+        "About 34%, 47.5% and 49.9%."
+      ]
     },
     {
       "id": "el-fill-spec",
@@ -145,53 +175,93 @@
       "id": "el-why-normal",
       "front": "When does data tend to follow the normal (bell) distribution?",
       "back": "When many small independent effects add up.",
-      "from": "Engineering Lab · Probability and statistics for engineers"
+      "from": "Engineering Lab · Probability and statistics for engineers",
+      "wrong": [
+        "When a few large effects multiply together.",
+        "When every value is equally likely.",
+        "When events are rare and are counted one by one."
+      ]
     },
     {
       "id": "el-z",
       "front": "What is a z-score?",
       "back": "The distance from the mean in standard deviations: \\(z=\\frac{x-\\mu}{\\sigma}\\).",
-      "from": "Engineering Lab · Probability and statistics for engineers"
+      "from": "Engineering Lab · Probability and statistics for engineers",
+      "wrong": [
+        "The distance from the mean in variances: \\(z=\\frac{x-\\mu}{\\sigma^2}\\).",
+        "The distance from the mean in ranges: \\(z=\\frac{x-\\mu}{\\max-\\min}\\).",
+        "The distance from the mean as a fraction of it: \\(z=\\frac{x-\\mu}{\\mu}\\)."
+      ]
     },
     {
       "id": "el-se",
       "front": "How does the uncertainty of an average shrink as you take more readings?",
       "back": "As \\(1/\\sqrt n\\): standard error \\(\\sigma_{\\bar x}=\\sigma/\\sqrt n\\).",
       "why": "Four times the data halves the uncertainty.",
-      "from": "Engineering Lab · Probability and statistics for engineers"
+      "from": "Engineering Lab · Probability and statistics for engineers",
+      "wrong": [
+        "As \\(1/n\\): standard error \\(\\sigma_{\\bar x}=\\sigma/n\\).",
+        "As \\(1/n^2\\): standard error \\(\\sigma_{\\bar x}=\\sigma/n^2\\).",
+        "As \\(1/\\ln n\\): standard error \\(\\sigma_{\\bar x}=\\sigma/\\ln n\\)."
+      ]
     },
     {
       "id": "el-95-interval",
       "front": "Approximate 95% interval for a true mean, from a sample mean and its standard error SE?",
       "back": "Sample mean ± 1.96 SE.",
       "why": "About 95% of a normal distribution lies within 1.96 standard deviations. Example: σ = 2.0 mg, n = 25 gives SE 0.40 mg and 250.6 ± 0.8 mg.",
-      "from": "Engineering Lab · Probability and statistics for engineers"
+      "from": "Engineering Lab · Probability and statistics for engineers",
+      "wrong": [
+        "Sample mean ± 1.00 SE.",
+        "Sample mean ± 1.64 SE.",
+        "Sample mean ± 2.58 SE."
+      ]
     },
     {
       "id": "el-cp-cpk",
       "front": "Define the capability indices Cp and Cpk.",
       "back": "\\(C_p=\\frac{\\text{USL}-\\text{LSL}}{6\\sigma}\\), \\(C_{pk}=\\frac{\\min(\\text{USL}-\\mu,\\ \\mu-\\text{LSL})}{3\\sigma}\\)",
       "why": "Cp asks whether the process could fit the spec; Cpk asks whether it does, given where it is centred.",
-      "from": "Engineering Lab · Probability and statistics for engineers"
+      "from": "Engineering Lab · Probability and statistics for engineers",
+      "wrong": [
+        "\\(C_p=\\frac{\\min(\\text{USL}-\\mu,\\ \\mu-\\text{LSL})}{3\\sigma}\\), \\(C_{pk}=\\frac{\\text{USL}-\\text{LSL}}{6\\sigma}\\)",
+        "\\(C_p=\\frac{\\text{USL}-\\text{LSL}}{3\\sigma}\\), \\(C_{pk}=\\frac{\\min(\\text{USL}-\\mu,\\ \\mu-\\text{LSL})}{6\\sigma}\\)",
+        "\\(C_p=\\frac{\\text{USL}-\\text{LSL}}{6\\sigma}\\), \\(C_{pk}=\\frac{\\max(\\text{USL}-\\mu,\\ \\mu-\\text{LSL})}{3\\sigma}\\)"
+      ]
     },
     {
       "id": "el-cpk-target",
       "front": "What Cpk is a common target for a capable process, and what does Cpk reward?",
       "back": "Cpk ≥ 1.33; it rewards both small spread and good centring.",
-      "from": "Engineering Lab · Probability and statistics for engineers"
+      "from": "Engineering Lab · Probability and statistics for engineers",
+      "wrong": [
+        "Cpk ≥ 1.33; it rewards small spread and ignores centring.",
+        "Cpk ≤ 0.67; it rewards both small spread and good centring.",
+        "Cpk ≥ 0.33; it rewards good centring and ignores spread."
+      ]
     },
     {
       "id": "gate-uncertainty-notation",
       "front": "What does a result written 6.674 30(15) mean?",
       "back": "6.674 30 with a standard uncertainty of ±0.000 15.",
       "why": "Relative uncertainty = uncertainty ÷ value.",
-      "from": "Number Lab · Glossary: measurement uncertainty"
+      "from": "Number Lab · Glossary: measurement uncertainty",
+      "wrong": [
+        "6.674 30 with a standard uncertainty of ±0.15.",
+        "6.674 30 with a standard uncertainty of ±0.000 015.",
+        "6.674 30, averaged over 15 separate measurements."
+      ]
     },
     {
       "id": "gate-systematic",
       "front": "Two careful measurements disagree by more than their stated uncertainties. What does that signal?",
       "back": "An unknown systematic error.",
-      "from": "Number Lab · Glossary: measurement uncertainty"
+      "from": "Number Lab · Glossary: measurement uncertainty",
+      "wrong": [
+        "Ordinary random error.",
+        "Too few significant figures.",
+        "Overestimated uncertainties."
+      ]
     },
     {
       "id": "dl-icecream",
@@ -262,19 +332,34 @@
       "id": "dl-truncated",
       "front": "A bar graph's vertical axis does not start at 0. What is the trick?",
       "back": "Small differences look huge.",
-      "from": "Data Lab · Tricky Graphs"
+      "from": "Data Lab · Tricky Graphs",
+      "wrong": [
+        "Big differences look tiny.",
+        "The bars are put in the wrong order.",
+        "Every bar looks the same height."
+      ]
     },
     {
       "id": "dl-uneven",
       "front": "A graph's axis numbers jump by different amounts. What goes wrong?",
       "back": "The bars end up the wrong size.",
-      "from": "Data Lab · Tricky Graphs"
+      "from": "Data Lab · Tricky Graphs",
+      "wrong": [
+        "The bars end up in the wrong order.",
+        "The graph has no zero.",
+        "The bars end up with the wrong labels."
+      ]
     },
     {
       "id": "dl-bigpics",
       "front": "A picture graph draws \"twice as many\" as a picture twice as tall and wide. What is the trick?",
       "back": "The pictures grow too fast: twice as many looks much more than twice as big.",
-      "from": "Data Lab · Tricky Graphs"
+      "from": "Data Lab · Tricky Graphs",
+      "wrong": [
+        "The pictures grow too slowly: twice as many looks like hardly any more at all.",
+        "The pictures change shape: twice as tall and wide makes the picture look stretched.",
+        "The pictures grow by the right amount: the trick is that the axis does not start at 0."
+      ]
     },
     {
       "id": "dl-library",
@@ -320,14 +405,24 @@
       "front": "\"Don't you agree that summer is the best season?\" What is wrong with this survey question?",
       "back": "It is leading (tilted): it pushes people toward yes.",
       "why": "A fair version: \"What is your favourite season?\"",
-      "from": "Data Lab · Ask It"
+      "from": "Data Lab · Ask It",
+      "wrong": [
+        "It is double: it asks about two things at the same time.",
+        "It is overlapping: one person could fit two of the answers.",
+        "It is too open: it gives people no idea what to answer."
+      ]
     },
     {
       "id": "dl-overlap",
       "front": "Survey choices \"5 to 8, 8 to 10, 10 to 12\" for age: what is wrong?",
       "back": "They overlap: an 8-year-old fits in two boxes.",
       "why": "Choices should not overlap: try 5 to 7, 8 to 9, 10 to 12.",
-      "from": "Data Lab · Ask It"
+      "from": "Data Lab · Ask It",
+      "wrong": [
+        "They leave a gap: a 9-year-old fits in no box.",
+        "They are leading: they push children toward the oldest box.",
+        "They are uneven: the first box covers fewer ages than the last."
+      ]
     }
   ]
 }

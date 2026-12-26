@@ -529,7 +529,12 @@
       "id": "textures",
       "front": "Name the four musical textures in Unit 7.",
       "back": "Monophony, homophony, polyphony, heterophony",
-      "from": "Theory Lab · Unit 7"
+      "from": "Theory Lab · Unit 7",
+      "wrong": [
+        "Monophony, homophony, antiphony, heterophony",
+        "Homophony, polyphony, micropolyphony, antiphony",
+        "Monophony, homophony, polyphony, polytonality"
+      ]
     },
     {
       "id": "period-forms-medieval",
@@ -551,7 +556,12 @@
       "id": "period-dates-medieval",
       "front": "Rough dates of the Medieval period in music?",
       "back": "c. 500–1400",
-      "from": "Theory Lab · Unit 6 Forms and genres by period"
+      "from": "Theory Lab · Unit 6 Forms and genres by period",
+      "wrong": [
+        "c. 300–1100",
+        "c. 800–1250",
+        "c. 1000–1600"
+      ]
     },
     {
       "id": "period-forms-renaissance",
@@ -573,7 +583,12 @@
       "id": "period-dates-renaissance",
       "front": "Rough dates of the Renaissance period in music?",
       "back": "c. 1400–1600",
-      "from": "Theory Lab · Unit 6 Forms and genres by period"
+      "from": "Theory Lab · Unit 6 Forms and genres by period",
+      "wrong": [
+        "c. 1200–1400",
+        "c. 1300–1500",
+        "c. 1500–1700"
+      ]
     },
     {
       "id": "period-forms-baroque",
@@ -595,7 +610,12 @@
       "id": "period-dates-baroque",
       "front": "Rough dates of the Baroque period in music?",
       "back": "c. 1600–1750",
-      "from": "Theory Lab · Unit 6 Forms and genres by period"
+      "from": "Theory Lab · Unit 6 Forms and genres by period",
+      "wrong": [
+        "c. 1500–1650",
+        "c. 1650–1800",
+        "c. 1700–1820"
+      ]
     },
     {
       "id": "period-forms-classical",
@@ -617,7 +637,12 @@
       "id": "period-dates-classical",
       "front": "Rough dates of the Classical period in music?",
       "back": "c. 1750–1820",
-      "from": "Theory Lab · Unit 6 Forms and genres by period"
+      "from": "Theory Lab · Unit 6 Forms and genres by period",
+      "wrong": [
+        "c. 1650–1750",
+        "c. 1700–1780",
+        "c. 1800–1870"
+      ]
     },
     {
       "id": "period-forms-romantic",
@@ -639,7 +664,12 @@
       "id": "period-dates-romantic",
       "front": "Rough dates of the Romantic period in music?",
       "back": "c. 1820–1900",
-      "from": "Theory Lab · Unit 6 Forms and genres by period"
+      "from": "Theory Lab · Unit 6 Forms and genres by period",
+      "wrong": [
+        "c. 1750–1830",
+        "c. 1780–1850",
+        "c. 1860–1940"
+      ]
     },
     {
       "id": "period-forms-20th-century-to-now",
@@ -661,265 +691,485 @@
       "id": "period-dates-20th-century-to-now",
       "front": "Rough dates of the 20th century to now period in music?",
       "back": "c. 1900–",
-      "from": "Theory Lab · Unit 6 Forms and genres by period"
+      "from": "Theory Lab · Unit 6 Forms and genres by period",
+      "wrong": [
+        "c. 1850–",
+        "c. 1870–",
+        "c. 1945–"
+      ]
     },
     {
       "id": "fugue-process",
       "front": "In Theory Lab, is fugue a form?",
       "back": "No: a process, not a form.",
-      "from": "Theory Lab · Unit 6"
+      "from": "Theory Lab · Unit 6",
+      "wrong": [
+        "Yes: a form, not a process.",
+        "No: a genre, not a technique.",
+        "Yes: a form, like rondo."
+      ]
     },
     {
       "id": "sonata-form-parts",
       "front": "Name the sections of sonata form.",
       "back": "Exposition, development, recapitulation, coda",
-      "from": "Theory Lab · Unit 6"
+      "from": "Theory Lab · Unit 6",
+      "wrong": [
+        "Prelude, exposition, episode, recapitulation",
+        "Exposition, trio, development, da capo",
+        "Subject, countersubject, development, finale"
+      ]
     },
     {
       "id": "fugue-parts",
       "front": "Name the parts of a fugue in Unit 5.",
       "back": "Subject, answer, countersubject, episode, stretto",
-      "from": "Theory Lab · Unit 5"
+      "from": "Theory Lab · Unit 5",
+      "wrong": [
+        "Subject, refrain, bridge, episode, coda",
+        "Theme, answer, development, cadenza, stretto",
+        "Exposition, answer, trio, countersubject, da capo"
+      ]
     },
     {
       "id": "species-fux",
       "front": "Species counterpoint, first to fifth species, follows which teacher?",
       "back": "Fux",
-      "from": "Theory Lab · Unit 5"
+      "from": "Theory Lab · Unit 5",
+      "wrong": [
+        "Rameau",
+        "Zarlino",
+        "Schenker"
+      ]
     },
     {
       "id": "a440",
       "front": "Standard tuning pitch for A?",
       "back": "A = 440 Hz",
-      "from": "Theory Lab · Unit 1"
+      "from": "Theory Lab · Unit 1",
+      "wrong": [
+        "A = 415 Hz",
+        "A = 432 Hz",
+        "A = 435 Hz"
+      ]
     },
     {
       "id": "octave-ratio",
       "front": "Frequency ratio of an octave?",
       "back": "2:1",
-      "from": "Theory Lab · Unit 1"
+      "from": "Theory Lab · Unit 1",
+      "wrong": [
+        "3:2",
+        "4:3",
+        "5:4"
+      ]
     },
     {
       "id": "middle-c",
       "front": "Octave name of middle C?",
       "back": "C4",
-      "from": "Theory Lab · Unit 1"
+      "from": "Theory Lab · Unit 1",
+      "wrong": [
+        "C3",
+        "C5",
+        "C2"
+      ]
     },
     {
       "id": "four-clefs",
       "front": "Name the four clefs in Unit 1.",
       "back": "Treble, bass, alto, tenor",
-      "from": "Theory Lab · Unit 1"
+      "from": "Theory Lab · Unit 1",
+      "wrong": [
+        "Treble, bass, soprano, baritone",
+        "Treble, alto, mezzo-soprano, percussion",
+        "Bass, tenor, baritone, soprano"
+      ]
     },
     {
       "id": "major-scale",
       "front": "Step pattern of the major scale?",
       "back": "W W H W W W H",
-      "from": "Theory Lab · Unit 2"
+      "from": "Theory Lab · Unit 2",
+      "wrong": [
+        "W H W W H W W",
+        "W W W H W W H",
+        "W W H W W H W"
+      ]
     },
     {
       "id": "interval-qualities",
       "front": "The five interval qualities?",
       "back": "Perfect, major, minor, augmented, diminished",
-      "from": "Theory Lab · Unit 2"
+      "from": "Theory Lab · Unit 2",
+      "wrong": [
+        "Perfect, major, minor, dominant, suspended",
+        "Major, minor, neutral, augmented, compound",
+        "Perfect, imperfect, open, augmented, diminished"
+      ]
     },
     {
       "id": "minor-three",
       "front": "The three forms of the minor scale?",
       "back": "Natural, harmonic, melodic",
-      "from": "Theory Lab · Unit 2"
+      "from": "Theory Lab · Unit 2",
+      "wrong": [
+        "Natural, relative, parallel",
+        "Harmonic, melodic, Phrygian",
+        "Natural, Dorian, harmonic"
+      ]
     },
     {
       "id": "intervals-count",
       "front": "How many intervals within an octave does the Unit 2 interval table hold?",
       "back": "13",
-      "from": "Theory Lab · Unit 2"
+      "from": "Theory Lab · Unit 2",
+      "wrong": [
+        "8",
+        "11",
+        "12"
+      ]
     },
     {
       "id": "triad-types",
       "front": "The four triad types?",
       "back": "Major, minor, diminished, augmented",
-      "from": "Theory Lab · Unit 4"
+      "from": "Theory Lab · Unit 4",
+      "wrong": [
+        "Major, minor, dominant, suspended",
+        "Major, minor, diminished, half-diminished",
+        "Perfect, major, minor, augmented"
+      ]
     },
     {
       "id": "functions",
       "front": "The three harmonic functions?",
       "back": "Tonic, predominant, dominant",
-      "from": "Theory Lab · Unit 4"
+      "from": "Theory Lab · Unit 4",
+      "wrong": [
+        "Tonic, mediant, submediant",
+        "Tonic, leading tone, dominant",
+        "Supertonic, subtonic, predominant"
+      ]
     },
     {
       "id": "cadences",
       "front": "The four cadences in Unit 4?",
       "back": "Authentic, half, plagal, deceptive",
-      "from": "Theory Lab · Unit 4"
+      "from": "Theory Lab · Unit 4",
+      "wrong": [
+        "Authentic, half, modal, inverted",
+        "Plagal, deceptive, secondary, diminished",
+        "Authentic, relative, plagal, chromatic"
+      ]
     },
     {
       "id": "non-chord",
       "front": "Four non-chord tones named in Unit 4?",
       "back": "Passing, neighbour, suspension, appoggiatura",
-      "from": "Theory Lab · Unit 4"
+      "from": "Theory Lab · Unit 4",
+      "wrong": [
+        "Passing, leading, suspension, mediant",
+        "Neighbour, subtonic, dominant, appoggiatura",
+        "Passing, neighbour, tonic, supertonic"
+      ]
     },
     {
       "id": "chromatic-harmony",
       "front": "Three kinds of chromatic harmony in Unit 4?",
       "back": "Modal mixture, Neapolitan, augmented sixths",
-      "from": "Theory Lab · Unit 4"
+      "from": "Theory Lab · Unit 4",
+      "wrong": [
+        "Modal mixture, plagal cadences, open fifths",
+        "Picardy thirds, organum, diatonic sevenths",
+        "Pentatonicism, Neapolitan, cadential six-fours"
+      ]
     },
     {
       "id": "jazz-harmony",
       "front": "Three jazz-harmony tools in Unit 4?",
       "back": "ii–V–I, extensions, tritone substitution",
-      "from": "Theory Lab · Unit 4"
+      "from": "Theory Lab · Unit 4",
+      "wrong": [
+        "I–IV–V, figured bass, augmented sixths",
+        "ii–V–I, organum, Alberti bass",
+        "Extensions, parallel fifths, Picardy third"
+      ]
     },
     {
       "id": "adi-tala",
       "front": "What is Adi tala?",
       "back": "The Carnatic counting cycle, kept with hand claps and waves.",
-      "from": "Theory Lab · Unit 3"
+      "from": "Theory Lab · Unit 3",
+      "wrong": [
+        "The Hindustani scale framework, kept with a drone and ornaments.",
+        "The Balinese gong cycle, kept with gongs and metallophones.",
+        "The Carnatic double-headed drum, played with palms and fingers."
+      ]
     },
     {
       "id": "ewe-bell",
       "front": "Which West African timeline does Unit 3 use for cross-rhythm?",
       "back": "The 12/8 bell pattern (Ewe Agbekor drumming, Ghana).",
-      "from": "Theory Lab · Unit 3"
+      "from": "Theory Lab · Unit 3",
+      "wrong": [
+        "The 4/4 clave pattern (Yoruba Bata drumming, Nigeria).",
+        "The 7/8 rattle pattern (Shona mbira music, Zimbabwe).",
+        "The 9/8 drum pattern (Mandinka djembe playing, Mali)."
+      ]
     },
     {
       "id": "counting",
       "front": "Two systems for counting subdivisions in Unit 3?",
       "back": "1-e-&-a and Takadimi syllables",
-      "from": "Theory Lab · Unit 3"
+      "from": "Theory Lab · Unit 3",
+      "wrong": [
+        "Solfège and shape-note syllables",
+        "1-e-&-a and Nashville numbers",
+        "Figured bass and Takadimi syllables"
+      ]
     },
     {
       "id": "listen-dorian-mode",
       "front": "What does Theory Lab ask you to listen for in Miles Davis, “So What”?",
       "back": "Dorian mode",
-      "from": "Theory Lab · Listen for it"
+      "from": "Theory Lab · Listen for it",
+      "wrong": [
+        "Lydian mode",
+        "Phrygian mode",
+        "Locrian mode"
+      ]
     },
     {
       "id": "listen-whole-tone-scale",
       "front": "What does Theory Lab ask you to listen for in Debussy, <i>Voiles</i> (Préludes, Book 1)?",
       "back": "Whole-tone scale",
-      "from": "Theory Lab · Listen for it"
+      "from": "Theory Lab · Listen for it",
+      "wrong": [
+        "Octatonic scale",
+        "Harmonic minor scale",
+        "Phrygian mode"
+      ]
     },
     {
       "id": "listen-pentatonic-melody",
       "front": "What does Theory Lab ask you to listen for in Dvořák, Symphony No. 9, Largo?",
       "back": "Pentatonic melody",
-      "from": "Theory Lab · Listen for it"
+      "from": "Theory Lab · Listen for it",
+      "wrong": [
+        "Whole-tone melody",
+        "Octatonic melody",
+        "Twelve-tone melody"
+      ]
     },
     {
       "id": "listen-octatonic-colour",
       "front": "What does Theory Lab ask you to listen for in Stravinsky, <i>Petrushka</i>, second tableau?",
       "back": "Octatonic colour",
-      "from": "Theory Lab · Listen for it"
+      "from": "Theory Lab · Listen for it",
+      "wrong": [
+        "Whole-tone colour",
+        "Phrygian colour",
+        "Twelve-tone colour"
+      ]
     },
     {
       "id": "listen-5-4-meter",
       "front": "What does Theory Lab ask you to listen for in Dave Brubeck Quartet, “Take Five”?",
       "back": "5/4 meter",
-      "from": "Theory Lab · Listen for it"
+      "from": "Theory Lab · Listen for it",
+      "wrong": [
+        "7/4 meter",
+        "9/8 meter",
+        "7/8 meter"
+      ]
     },
     {
       "id": "listen-2-2-2-3-additive-meter",
       "front": "What does Theory Lab ask you to listen for in Dave Brubeck Quartet, “Blue Rondo à la Turk”?",
       "back": "2+2+2+3 additive meter",
-      "from": "Theory Lab · Listen for it"
+      "from": "Theory Lab · Listen for it",
+      "wrong": [
+        "2+2+3 additive meter",
+        "3+2+3+2 additive meter",
+        "2+3+3+3 additive meter"
+      ]
     },
     {
       "id": "listen-hemiola",
       "front": "What does Theory Lab ask you to listen for in Brahms, Symphony No. 3, opening?",
       "back": "Hemiola",
-      "from": "Theory Lab · Listen for it"
+      "from": "Theory Lab · Listen for it",
+      "wrong": [
+        "Isorhythm",
+        "Ground bass",
+        "Bitonality"
+      ]
     },
     {
       "id": "listen-a-rhythm-as-the-theme",
       "front": "What does Theory Lab ask you to listen for in Beethoven, Symphony No. 7, II?",
       "back": "A rhythm as the theme",
-      "from": "Theory Lab · Listen for it"
+      "from": "Theory Lab · Listen for it",
+      "wrong": [
+        "A fanfare as the theme",
+        "A folk dance as the theme",
+        "A bird call as the theme"
+      ]
     },
     {
       "id": "listen-shifting-meters",
       "front": "What does Theory Lab ask you to listen for in Stravinsky, <i>The Rite of Spring</i>, “Sacrificial Dance”?",
       "back": "Shifting meters",
-      "from": "Theory Lab · Listen for it"
+      "from": "Theory Lab · Listen for it",
+      "wrong": [
+        "Steady waltz meter",
+        "Unmeasured chant",
+        "Constant 5/4 meter"
+      ]
     },
     {
       "id": "listen-one-pattern-against-itself",
       "front": "What does Theory Lab ask you to listen for in Steve Reich, <i>Clapping Music</i>?",
       "back": "One pattern against itself",
-      "from": "Theory Lab · Listen for it"
+      "from": "Theory Lab · Listen for it",
+      "wrong": [
+        "Two patterns in different tempos",
+        "One pattern played backwards",
+        "Many patterns chosen by chance"
+      ]
     },
     {
       "id": "listen-one-progression-repeated",
       "front": "What does Theory Lab ask you to listen for in Pachelbel, Canon in D?",
       "back": "One progression, repeated",
-      "from": "Theory Lab · Listen for it"
+      "from": "Theory Lab · Listen for it",
+      "wrong": [
+        "One drone, sustained",
+        "One theme, inverted",
+        "One cadence, avoided"
+      ]
     },
     {
       "id": "listen-the-tristan-chord-and-delayed-resolution",
       "front": "What does Theory Lab ask you to listen for in Wagner, <i>Tristan und Isolde</i>, Prelude?",
       "back": "The Tristan chord and delayed resolution",
-      "from": "Theory Lab · Listen for it"
+      "from": "Theory Lab · Listen for it",
+      "wrong": [
+        "The mystic chord and stacked fourths",
+        "The Petrushka chord and clashing keys",
+        "The long E♭ drone and slowly rising arpeggios"
+      ]
     },
     {
       "id": "listen-rapid-key-changes",
       "front": "What does Theory Lab ask you to listen for in John Coltrane, “Giant Steps”?",
       "back": "Rapid key changes",
-      "from": "Theory Lab · Listen for it"
+      "from": "Theory Lab · Listen for it",
+      "wrong": [
+        "Static modal harmony",
+        "Twelve-bar blues changes",
+        "Free atonal playing"
+      ]
     },
     {
       "id": "listen-five-themes-combined-at-once",
       "front": "What does Theory Lab ask you to listen for in Mozart, Symphony No. 41 “Jupiter”, finale?",
       "back": "Five themes combined at once",
-      "from": "Theory Lab · Listen for it"
+      "from": "Theory Lab · Listen for it",
+      "wrong": [
+        "Two themes in strict alternation",
+        "One theme over a ground bass",
+        "Three themes in separate variations"
+      ]
     },
     {
       "id": "listen-smooth-renaissance-voice-leading",
       "front": "What does Theory Lab ask you to listen for in Palestrina, <i>Missa Papae Marcelli</i>?",
       "back": "Smooth Renaissance voice leading",
-      "from": "Theory Lab · Listen for it"
+      "from": "Theory Lab · Listen for it",
+      "wrong": [
+        "Parallel medieval organum",
+        "Ornate Baroque solo lines over continuo",
+        "Abrupt late-madrigal chromaticism"
+      ]
     },
     {
       "id": "listen-theme-and-variations",
       "front": "What does Theory Lab ask you to listen for in Mozart, Piano Sonata K. 331, I?",
       "back": "Theme and variations",
-      "from": "Theory Lab · Listen for it"
+      "from": "Theory Lab · Listen for it",
+      "wrong": [
+        "Sonata form",
+        "Rondo",
+        "Minuet and trio"
+      ]
     },
     {
       "id": "listen-rondo",
       "front": "What does Theory Lab ask you to listen for in Beethoven, “Pathétique” Sonata, III?",
       "back": "Rondo",
-      "from": "Theory Lab · Listen for it"
+      "from": "Theory Lab · Listen for it",
+      "wrong": [
+        "Fugue",
+        "Theme and variations",
+        "Minuet and trio"
+      ]
     },
     {
       "id": "listen-sonata-form",
       "front": "What does Theory Lab ask you to listen for in Haydn, Symphony No. 104 “London”, I?",
       "back": "Sonata form",
-      "from": "Theory Lab · Listen for it"
+      "from": "Theory Lab · Listen for it",
+      "wrong": [
+        "Theme and variations",
+        "Minuet and trio",
+        "Ground bass"
+      ]
     },
     {
       "id": "listen-tone-poem",
       "front": "What does Theory Lab ask you to listen for in Liszt, <i>Les préludes</i>?",
       "back": "Tone poem",
-      "from": "Theory Lab · Listen for it"
+      "from": "Theory Lab · Listen for it",
+      "wrong": [
+        "Song cycle",
+        "Concerto grosso",
+        "Ballet suite"
+      ]
     },
     {
       "id": "listen-string-harmonics-over-an-a",
       "front": "What does Theory Lab ask you to listen for in Mahler, Symphony No. 1, opening?",
       "back": "String harmonics over an A",
-      "from": "Theory Lab · Listen for it"
+      "from": "Theory Lab · Listen for it",
+      "wrong": [
+        "Horn arpeggios over an E♭",
+        "String tremolo over a D",
+        "Timpani strokes over a C"
+      ]
     },
     {
       "id": "listen-col-legno-bells-and-e-clarinet",
       "front": "What does Theory Lab ask you to listen for in Berlioz, <i>Symphonie fantastique</i>, V?",
       "back": "Col legno, bells and E♭ clarinet",
-      "from": "Theory Lab · Listen for it"
+      "from": "Theory Lab · Listen for it",
+      "wrong": [
+        "Harps, celesta and offstage oboe",
+        "Glockenspiel, cowbells and flugelhorn",
+        "Sul ponticello, castanets and alto saxophone"
+      ]
     },
     {
       "id": "listen-one-melody-passed-through-many-timbres",
       "front": "What does Theory Lab ask you to listen for in Ravel, <i>Boléro</i>?",
       "back": "One melody passed through many timbres",
-      "from": "Theory Lab · Listen for it"
+      "from": "Theory Lab · Listen for it",
+      "wrong": [
+        "Many melodies over one sustained drone",
+        "One melody developed through many keys",
+        "One melody treated as a strict fugue subject"
+      ]
     }
   ]
 }

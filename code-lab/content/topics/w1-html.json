@@ -1,0 +1,183 @@
+{
+  "id": "w1-html",
+  "module": "W1",
+  "title": "A page is a text file",
+  "level": "L1",
+  "prereqs": [
+    {
+      "id": "f0-what-is-a-file",
+      "label": "What a file is"
+    }
+  ],
+  "predict": {
+    "q": "A web page's file says <b>Hello</b>. What does the reader see?",
+    "opts": [
+      "<b>Hello</b>",
+      "Hello, in bold",
+      "b Hello b",
+      "Nothing"
+    ],
+    "a": 1,
+    "why": "The angle-bracket parts are tags: instructions to the browser, never shown. <b> means bold, </b> ends it."
+  },
+  "interactive": {
+    "tool": "web",
+    "goal": "Add a list and a link to a real page, and watch it change.",
+    "caption": "Fig. 1 · The whole page is the text on the left. The browser turns it into what you see on the right.",
+    "code": "<!DOCTYPE html>\n<html>\n<head>\n  <title>The Moon</title>\n</head>\n<body>\n  <h1>The Moon</h1>\n  <p>The Moon is about 384,000 km away.</p>\n</body>\n</html>\n",
+    "solution": "<!DOCTYPE html>\n<html>\n<head>\n  <title>The Moon</title>\n</head>\n<body>\n  <h1>The Moon</h1>\n  <p>The Moon is about 384,000 km away.</p>\n  <ul>\n    <li>It has no air.</li>\n    <li>Its day lasts about a month.</li>\n    <li>Twelve people have walked on it.</li>\n  </ul>\n  <a href=\"https://bwstroup.github.io/labs/\">My Labs</a>\n</body>\n</html>\n",
+    "tasks": [
+      {
+        "text": "Press Show the page: a heading and a paragraph.",
+        "check": {
+          "test": "document.querySelector('h1') !== null"
+        }
+      },
+      {
+        "text": "Under the paragraph, add a list: <ul>, then three <li> lines with one fact each, then </ul>.",
+        "check": {
+          "test": "document.querySelectorAll('ul > li').length >= 3"
+        }
+      },
+      {
+        "text": "Add a link to your Labs site: <a href=\"https://bwstroup.github.io/labs/\">My Labs</a>.",
+        "check": {
+          "test": "!!document.querySelector('a[href=\"https://bwstroup.github.io/labs/\"]')"
+        }
+      }
+    ]
+  },
+  "idea": [
+    "A web page is a plain text file, usually called index.html. Tags in angle brackets say what each part is: a heading, a paragraph, a list, a link.",
+    "Tags nest inside each other, so the browser builds a tree from the file, like folders inside folders. Styles and scripts work on that tree."
+  ],
+  "mechanism": {
+    "text": [
+      "Most tags come in pairs: <p> opens a paragraph and </p>, with a slash, closes it. <h1> is the main heading, <ul> a list with <li> items, <a> a link, <img> a picture.",
+      "The file has two parts: <head> holds facts about the page, such as the <title> shown on the browser tab; <body> holds what the reader sees.",
+      "The browser reads the file into a tree called the DOM (Document Object Model): html holds head and body, body holds h1, p and ul, ul holds each li. It is the same idea as the folder tree in Unit 0.",
+      "Attributes add details inside an opening tag: href says where a link goes, src which image file to show, alt describes the image for someone who cannot see it. Browsers forgive mistakes: a missing closing tag rarely stops the page, it just may come out oddly."
+    ],
+    "equation": {
+      "code": "<a href=\"https://bwstroup.github.io/labs/\">My Labs</a>\n\n<a href=\"...\">   opening tag, with the attribute href: where it goes\nMy Labs          what the reader sees and taps\n</a>             closing tag: the slash ends the link",
+      "caption": "One link taken apart: tag, attribute, text, closing tag."
+    },
+    "figure": {
+      "tool": "web",
+      "code": "<p>Plain, <b>bold</b> and <i>slanted</i>.</p>\n<ul>\n  <li>first</li>\n  <li>second</li>\n</ul>",
+      "height": 130,
+      "caption": "The same tags, and what the browser makes of them."
+    }
+  },
+  "try": {
+    "q": "The file never says how big a heading is. Why does <h1> still come out large and bold?",
+    "a": [
+      "Every browser has built-in styles: an h1 is bold and twice the size of normal text.",
+      "HTML says what a part is. How it looks is the job of CSS, the next card."
+    ]
+  },
+  "practice": {
+    "need": 3,
+    "bank": [
+      {
+        "q": "Which tag makes a link?",
+        "opts": [
+          "<a>",
+          "<link>",
+          "<href>",
+          "<p>"
+        ],
+        "a": 0,
+        "why": "<a> is a link you tap. <link> connects a style file, in the head."
+      },
+      {
+        "q": "What does the slash in </p> mean?",
+        "opts": [
+          "A new paragraph",
+          "The paragraph ends here",
+          "A comment",
+          "Division"
+        ],
+        "a": 1,
+        "why": "Closing tags start with a slash."
+      },
+      {
+        "q": "Which attribute describes a picture for someone who cannot see it?",
+        "opts": [
+          "src",
+          "alt",
+          "href",
+          "title"
+        ],
+        "a": 1,
+        "why": "Screen readers read the alt text aloud."
+      },
+      {
+        "q": "What is the DOM?",
+        "opts": [
+          "A file type",
+          "The tree the browser builds from the page",
+          "A web server",
+          "A style sheet"
+        ],
+        "a": 1,
+        "why": "Styles and scripts work on the DOM, not on the text file."
+      },
+      {
+        "q": "Where does the text in <title> appear?",
+        "opts": [
+          "As the biggest heading",
+          "On the browser tab and in bookmarks",
+          "Nowhere",
+          "At the bottom of the page"
+        ],
+        "a": 1,
+        "why": "It lives in <head>, so it is not part of the page body."
+      },
+      {
+        "q": "An <li> item belongs inside...",
+        "opts": [
+          "<ul> or <ol>",
+          "<a>",
+          "<title>",
+          "<img>"
+        ],
+        "a": 0,
+        "why": "ul is a bulleted list, ol a numbered one."
+      }
+    ]
+  },
+  "mission": {
+    "heading": "Pencil mission",
+    "task": "Draw the tree for your finished Moon page: html at the top, then head and body, and everything inside each, down to every li and the link.",
+    "solution": [
+      {
+        "t": "html → head → title; html → body → h1, p, ul, a."
+      },
+      {
+        "t": "ul → three li. Each box sits inside the one above it, exactly as the tags are nested in the file."
+      }
+    ]
+  },
+  "threads": [
+    {
+      "id": "f0-folders-are-a-tree",
+      "label": "Folders are a tree too"
+    },
+    {
+      "id": "w1-css",
+      "label": "How it looks: CSS"
+    }
+  ],
+  "reading": [
+    {
+      "cite": "MDN Web Docs, \"HTML: HyperText Markup Language\".",
+      "note": "Mozilla's reference and guides for every tag.",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTML"
+    },
+    {
+      "cite": "Jon Duckett, HTML and CSS: Design and Build Websites (Wiley, 2011).",
+      "note": "A picture book of a manual: one idea per spread."
+    }
+  ]
+}

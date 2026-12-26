@@ -27,20 +27,35 @@
       "front": "In base b, what is a digit worth?",
       "back": "The digit times b raised to its column number (columns counted from 0 on the right).",
       "why": "A numeral is a sum of digits times powers of the base: \\(d_k\\cdots d_1d_0=\\sum d_i\\,b^{\\,i}\\), with \\(0\\le d_i<b\\).",
-      "from": "Math Lab · Place value: where a digit sits"
+      "from": "Math Lab · Place value: where a digit sits",
+      "wrong": [
+        "The digit times b raised to its column number (columns counted from 1 on the right).",
+        "The digit times b multiplied by its column number (columns counted from 0 on the right).",
+        "The digit times its column number raised to b (columns counted from 0 on the right)."
+      ]
     },
     {
       "id": "n1-100-base",
       "front": "In any base b, what does the numeral 100 equal?",
       "back": "\\(b^2\\)",
       "why": "\\(100_b=1\\cdot b^2+0\\cdot b+0=b^2\\). In base 10 that is 100; in base 2 it is 4.",
-      "from": "Math Lab · Place value: where a digit sits"
+      "from": "Math Lab · Place value: where a digit sits",
+      "wrong": [
+        "\\(2b\\)",
+        "\\(b^3\\)",
+        "\\(10b\\)"
+      ]
     },
     {
       "id": "n1-zero-job",
       "front": "What job does the digit 0 do in place-value notation?",
       "back": "It holds an empty column open, so the other digits stay in their places.",
-      "from": "Math Lab · Place value: where a digit sits"
+      "from": "Math Lab · Place value: where a digit sits",
+      "wrong": [
+        "It marks where the number ends, so the other digits can be read in order.",
+        "It cancels the digit on its left, so that column counts for nothing.",
+        "It splits the whole part from the fraction, so neither is misread."
+      ]
     },
     {
       "id": "pl-num-base2",
@@ -60,7 +75,12 @@
       "front": "Can one real number have two different decimal expansions?",
       "back": "Yes: for example 0.4999… = 0.5.",
       "why": "Cantor's diagonal argument has to dodge this.",
-      "from": "Number Lab · Glossary: decimal expansions"
+      "from": "Number Lab · Glossary: decimal expansions",
+      "wrong": [
+        "Yes: for example 0.3333… = 0.34.",
+        "No: 0.4999… is just below 0.5.",
+        "No: rounding always picks one of them."
+      ]
     },
     {
       "id": "n2-distributive",
@@ -80,21 +100,36 @@
       "front": "Picture a product as the area of a rectangle. Which law of arithmetic is \"cut the rectangle in two\"?",
       "back": "The distributive law: \\(a(b+c)=ab+ac\\).",
       "why": "It is the bridge between adding and multiplying.",
-      "from": "Math Lab · The four operations as one picture"
+      "from": "Math Lab · The four operations as one picture",
+      "wrong": [
+        "The associative law: \\(a(bc)=(ab)c\\).",
+        "The commutative law: \\(a\\times b=b\\times a\\).",
+        "The distributive law: \\(a+bc=(a+b)(a+c)\\)."
+      ]
     },
     {
       "id": "n2-remainder",
       "front": "Division with remainder: how is n written in terms of a divisor d?",
       "back": "\\(n=qd+r\\), with \\(0\\le r\\lt d\\).",
       "why": "q is the quotient and r the remainder, always smaller than d.",
-      "from": "Math Lab · The four operations as one picture"
+      "from": "Math Lab · The four operations as one picture",
+      "wrong": [
+        "\\(n=qd+r\\), with \\(0\\le r\\lt q\\).",
+        "\\(n=qd+r\\), with \\(0\\le r\\le d\\).",
+        "\\(n=q(d+r)\\), with \\(0\\le r\\lt d\\)."
+      ]
     },
     {
       "id": "n2-div-zero",
       "front": "Why is division by zero undefined?",
       "back": "Because a/0 has no answer when a ≠ 0, and 0/0 has every answer.",
       "why": "\\(a/b\\) means \"the x with \\(b\\cdot x=a\\)\". With b = 0, \\(0\\cdot x=a\\) has no solution if a ≠ 0 and every x is a solution if a = 0.",
-      "from": "Math Lab · The four operations as one picture"
+      "from": "Math Lab · The four operations as one picture",
+      "wrong": [
+        "Because a/0 has every answer when a ≠ 0, and 0/0 has no answer.",
+        "Because a/0 is infinite when a ≠ 0, and 0/0 is exactly 1.",
+        "Because a/0 has two answers when a ≠ 0, and 0/0 has only one."
+      ]
     },
     {
       "id": "n3-half-third",
@@ -113,20 +148,35 @@
       "id": "n3-top-bottom",
       "front": "In a fraction, what do the bottom and the top tell you?",
       "back": "The bottom names the piece size; the top counts the pieces.",
-      "from": "Math Lab · Fractions: cutting the same whole"
+      "from": "Math Lab · Fractions: cutting the same whole",
+      "wrong": [
+        "The bottom counts the pieces; the top names the piece size.",
+        "The bottom counts the wholes; the top counts the pieces.",
+        "The bottom counts pieces taken; the top counts pieces left over."
+      ]
     },
     {
       "id": "n3-add-rule",
       "front": "What is the general rule for \\(\\frac ab+\\frac cd\\)?",
       "back": "\\(\\frac ab+\\frac cd=\\frac{ad+bc}{bd}\\)",
       "why": "Multiply tops and bottoms only when multiplying: \\(\\frac ab\\cdot\\frac cd=\\frac{ac}{bd}\\).",
-      "from": "Math Lab · Fractions: cutting the same whole"
+      "from": "Math Lab · Fractions: cutting the same whole",
+      "wrong": [
+        "\\(\\frac ab+\\frac cd=\\frac{a+c}{b+d}\\)",
+        "\\(\\frac ab+\\frac cd=\\frac{ac+bd}{bd}\\)",
+        "\\(\\frac ab+\\frac cd=\\frac{ad+bc}{b+d}\\)"
+      ]
     },
     {
       "id": "n3-equal",
       "front": "How can you tell whether \\(\\frac ab=\\frac cd\\) without dividing?",
       "back": "Check whether \\(ad=bc\\).",
-      "from": "Math Lab · Fractions: cutting the same whole"
+      "from": "Math Lab · Fractions: cutting the same whole",
+      "wrong": [
+        "Check whether \\(ac=bd\\).",
+        "Check whether \\(ab=cd\\).",
+        "Check whether \\(a+d=b+c\\)."
+      ]
     },
     {
       "id": "pl-num-frac",
@@ -158,13 +208,23 @@
       "id": "n4-flip",
       "front": "What does multiplying by a negative number do to the number line?",
       "back": "It flips the line over, about 0.",
-      "from": "Math Lab · Negatives: why minus times minus is plus"
+      "from": "Math Lab · Negatives: why minus times minus is plus",
+      "wrong": [
+        "It slides the line left, past 0.",
+        "It flips the line over, about 1.",
+        "It stretches the line, with no flip."
+      ]
     },
     {
       "id": "n4-inequality",
       "front": "What happens to an inequality when you multiply both sides by a negative number?",
       "back": "It reverses: \"less than\" becomes \"greater than\".",
-      "from": "Math Lab · Negatives: why minus times minus is plus"
+      "from": "Math Lab · Negatives: why minus times minus is plus",
+      "wrong": [
+        "It holds: \"less than\" stays \"less than\".",
+        "It softens: \"less than\" becomes \"at most\".",
+        "It collapses: \"less than\" becomes \"equal to\"."
+      ]
     },
     {
       "id": "pl-num-neg",
@@ -196,20 +256,35 @@
       "id": "n5-master-rule",
       "front": "Which one exponent rule decides what zero, negative and fractional powers must mean?",
       "back": "\\(a^ma^n=a^{m+n}\\)",
-      "from": "Math Lab · Exponents: repeated multiplying, then beyond"
+      "from": "Math Lab · Exponents: repeated multiplying, then beyond",
+      "wrong": [
+        "\\(a^ma^n=a^{mn}\\)",
+        "\\(a^m+a^n=a^{m+n}\\)",
+        "\\(a^nb^n=(ab)^n\\)"
+      ]
     },
     {
       "id": "n5-neg-frac",
       "front": "What do \\(a^{-n}\\) and \\(a^{1/n}\\) mean?",
       "back": "\\(a^{-n}=1/a^n\\) and \\(a^{1/n}=\\sqrt[n]{a}\\).",
       "why": "Together: \\(a^{m/n}=(\\sqrt[n]{a})^m\\). All of it is forced by \\(a^ma^n=a^{m+n}\\).",
-      "from": "Math Lab · Exponents: repeated multiplying, then beyond"
+      "from": "Math Lab · Exponents: repeated multiplying, then beyond",
+      "wrong": [
+        "\\(a^{-n}=-a^n\\) and \\(a^{1/n}=\\sqrt[n]{a}\\).",
+        "\\(a^{-n}=1/a^n\\) and \\(a^{1/n}=a/n\\).",
+        "\\(a^{-n}=\\sqrt[n]{a}\\) and \\(a^{1/n}=1/a^n\\)."
+      ]
     },
     {
       "id": "n5-positive-base",
       "front": "For fractional powers such as \\(a^{1/2}\\), what should be true of the base?",
       "back": "Keep it positive.",
-      "from": "Math Lab · Exponents: repeated multiplying, then beyond"
+      "from": "Math Lab · Exponents: repeated multiplying, then beyond",
+      "wrong": [
+        "Keep it rational.",
+        "Keep it below one.",
+        "Keep it whole."
+      ]
     },
     {
       "id": "pl-num-exp",
@@ -242,14 +317,24 @@
       "front": "The decimal of p/q repeats. At most how long is the repeating block?",
       "back": "q − 1 digits.",
       "why": "In long division the remainders can only be 1 to q − 1, so one must come back within q − 1 steps.",
-      "from": "Math Lab · Rational and irrational: decimals that repeat"
+      "from": "Math Lab · Rational and irrational: decimals that repeat",
+      "wrong": [
+        "p − 1 digits.",
+        "p digits.",
+        "q ÷ 2 digits."
+      ]
     },
     {
       "id": "n6-repeat-to-fraction",
       "front": "How do you turn a repeating decimal into a fraction?",
       "back": "Multiply by \\(10^k\\) (k = length of the repeating block) and subtract the original.",
       "why": "Example: \\(0.\\overline{27}\\): 100x − x = 27, so x = 27/99 = 3/11.",
-      "from": "Math Lab · Rational and irrational: decimals that repeat"
+      "from": "Math Lab · Rational and irrational: decimals that repeat",
+      "wrong": [
+        "Multiply by \\(10^k\\) (k = length of the repeating block) and add the original.",
+        "Multiply by \\(10k\\) (k = length of the repeating block) and subtract the original.",
+        "Multiply by \\(10^k\\) (k = first digit of the repeating block) and subtract the original."
+      ]
     },
     {
       "id": "pl-num-repeat",
@@ -269,14 +354,24 @@
       "front": "Which kind of proof shows that √2 is irrational?",
       "back": "Proof by contradiction.",
       "why": "Assume √2 = p/q in lowest terms and derive something impossible.",
-      "from": "Math Lab · Rational and irrational: decimals that repeat"
+      "from": "Math Lab · Rational and irrational: decimals that repeat",
+      "wrong": [
+        "Proof by exhaustion.",
+        "Proof by construction.",
+        "Proof by counterexample."
+      ]
     },
     {
       "id": "gate-irrational",
       "front": "What is an irrational number?",
       "back": "A real number that is not a ratio of two integers.",
       "why": "Its decimal never ends and never repeats.",
-      "from": "Number Lab · Glossary: irrational numbers"
+      "from": "Number Lab · Glossary: irrational numbers",
+      "wrong": [
+        "A real number whose decimal expansion never ends.",
+        "A real number that is not a root of any integer.",
+        "A real number that solves no polynomial equation."
+      ]
     },
     {
       "id": "n7-quarter-turn",
@@ -296,19 +391,34 @@
       "front": "When you multiply two complex numbers, what happens to their lengths and angles?",
       "back": "Lengths multiply, angles add.",
       "why": "\\(r_1e^{i\\theta_1}\\cdot r_2e^{i\\theta_2}=r_1r_2\\,e^{i(\\theta_1+\\theta_2)}\\)",
-      "from": "Math Lab · Complex numbers: the quarter turn"
+      "from": "Math Lab · Complex numbers: the quarter turn",
+      "wrong": [
+        "Lengths add, angles multiply.",
+        "Lengths multiply, angles multiply.",
+        "Lengths add, angles add."
+      ]
     },
     {
       "id": "n7-parts",
       "front": "Multiply out \\((a+bi)(c+di)\\).",
       "back": "\\((ac-bd)+(ad+bc)\\,i\\)",
-      "from": "Math Lab · Complex numbers: the quarter turn"
+      "from": "Math Lab · Complex numbers: the quarter turn",
+      "wrong": [
+        "\\((ac+bd)+(ad+bc)\\,i\\)",
+        "\\((ac-bd)+(ad-bc)\\,i\\)",
+        "\\((ac-bd)+(ab+cd)\\,i\\)"
+      ]
     },
     {
       "id": "n7-no-order",
       "front": "What do the complex numbers give up compared with the real numbers?",
       "back": "Order: there is no consistent \"less than\" for them.",
-      "from": "Math Lab · Complex numbers: the quarter turn"
+      "from": "Math Lab · Complex numbers: the quarter turn",
+      "wrong": [
+        "Division: some nonzero ones have no reciprocal.",
+        "Commutativity: zw and wz can be different numbers.",
+        "Completeness: some Cauchy sequences have no limit."
+      ]
     },
     {
       "id": "pl-num-complex",
@@ -327,13 +437,23 @@
       "id": "m4-two-forms",
       "front": "What are the two ways of describing the same complex number?",
       "back": "Rectangular, a + bi, and polar, r∠θ (a length and an angle).",
-      "from": "Engineering Lab · Complex numbers and phasors"
+      "from": "Engineering Lab · Complex numbers and phasors",
+      "wrong": [
+        "Rectangular, a + bi, and polar, a∠b (a real part and an angle).",
+        "Rectangular, a + bi, and conjugate, a − bi (its mirror image).",
+        "Rectangular, r + θi, and polar, a∠b (a length and an angle)."
+      ]
     },
     {
       "id": "m4-phasor",
       "front": "What is a phasor?",
       "back": "A snapshot of a spinning arrow: its length is the amplitude, its angle the phase.",
-      "from": "Engineering Lab · Complex numbers and phasors"
+      "from": "Engineering Lab · Complex numbers and phasors",
+      "wrong": [
+        "A snapshot of a spinning arrow: its length is the phase, its angle the amplitude.",
+        "A snapshot of a spinning arrow: its length is the frequency, its angle the phase.",
+        "A snapshot of a travelling wave: its height is the phase, its width the amplitude."
+      ]
     },
     {
       "id": "n8-clock",
@@ -353,13 +473,23 @@
       "front": "What does \\(a\\equiv b\\pmod n\\) mean?",
       "back": "n divides a − b.",
       "why": "Arithmetic with remainders: numbers on a clock with n hours.",
-      "from": "Math Lab · Modular arithmetic: numbers on a clock"
+      "from": "Math Lab · Modular arithmetic: numbers on a clock",
+      "wrong": [
+        "n divides a + b.",
+        "a − b divides n.",
+        "n divides ab."
+      ]
     },
     {
       "id": "n8-partner",
       "front": "When does a have a multiplicative partner (inverse) modulo n?",
       "back": "Exactly when \\(\\gcd(a,n)=1\\).",
-      "from": "Math Lab · Modular arithmetic: numbers on a clock"
+      "from": "Math Lab · Modular arithmetic: numbers on a clock",
+      "wrong": [
+        "Exactly when \\(\\gcd(a,n)=a\\).",
+        "Exactly when \\(\\gcd(a,n)>1\\).",
+        "Exactly when \\(1\\lt a\\lt n\\)."
+      ]
     },
     {
       "id": "pl-num-mod12",
@@ -378,27 +508,47 @@
       "id": "n8-prime-clock",
       "front": "On a prime clock (arithmetic mod p), which numbers can you divide by?",
       "back": "Every nonzero number.",
-      "from": "Math Lab · Modular arithmetic: numbers on a clock"
+      "from": "Math Lab · Modular arithmetic: numbers on a clock",
+      "wrong": [
+        "Every odd number.",
+        "Only 1 and p − 1.",
+        "Only the primes below p."
+      ]
     },
     {
       "id": "n8-fermat",
       "front": "State Fermat's little theorem.",
       "back": "\\(a^{p-1}\\equiv1\\pmod p\\) for p prime and p not dividing a.",
-      "from": "Math Lab · Modular arithmetic: numbers on a clock"
+      "from": "Math Lab · Modular arithmetic: numbers on a clock",
+      "wrong": [
+        "\\(a^{p}\\equiv1\\pmod p\\) for p prime and p not dividing a.",
+        "\\(a^{p-1}\\equiv0\\pmod p\\) for p prime and p not dividing a.",
+        "\\(a^{p-1}\\equiv a\\pmod p\\) for p prime and p not dividing a."
+      ]
     },
     {
       "id": "gate-fta",
       "front": "What does the fundamental theorem of arithmetic say?",
       "back": "Every integer above 1 factors into primes in exactly one way, apart from order.",
       "why": "So, for example, the number of 2s in a factorization is well defined.",
-      "from": "Number Lab · Glossary: fundamental theorem of arithmetic"
+      "from": "Number Lab · Glossary: fundamental theorem of arithmetic",
+      "wrong": [
+        "Every integer above 1 factors into distinct primes, with no prime used twice.",
+        "Every integer above 1 is a sum of primes in exactly one way, apart from order.",
+        "Every integer above 1 factors into primes, sometimes in more than one way."
+      ]
     },
     {
       "id": "f5-divisor-count",
       "front": "How many divisors does \\(n=2^a3^b5^c\\) have?",
       "back": "\\((a+1)(b+1)(c+1)\\)",
       "why": "Each prime can appear 0 to a times, 0 to b times, 0 to c times, independently.",
-      "from": "Math Lab · Orders: before, after, and incomparable"
+      "from": "Math Lab · Orders: before, after, and incomparable",
+      "wrong": [
+        "\\(abc\\)",
+        "\\((a+1)+(b+1)+(c+1)\\)",
+        "\\((2a+1)(2b+1)(2c+1)\\)"
+      ]
     },
     {
       "id": "pl-sets-divisors36",
@@ -431,13 +581,23 @@
       "front": "Name the ladder of number systems, from counting numbers to the complex numbers.",
       "back": "\\(\\mathbb N\\subset\\mathbb Z\\subset\\mathbb Q\\subset\\mathbb R\\subset\\mathbb C\\)",
       "why": "Naturals, integers, rationals, reals, complex numbers.",
-      "from": "Math Lab · The ladder: from counting to the complex numbers"
+      "from": "Math Lab · The ladder: from counting to the complex numbers",
+      "wrong": [
+        "\\(\\mathbb N\\subset\\mathbb Q\\subset\\mathbb Z\\subset\\mathbb R\\subset\\mathbb C\\)",
+        "\\(\\mathbb N\\subset\\mathbb Z\\subset\\mathbb R\\subset\\mathbb Q\\subset\\mathbb C\\)",
+        "\\(\\mathbb Z\\subset\\mathbb N\\subset\\mathbb Q\\subset\\mathbb R\\subset\\mathbb C\\)"
+      ]
     },
     {
       "id": "n9-equations",
       "front": "Which equation does each step up the number ladder make solvable?",
       "back": "\\(x+5=2\\) (integers), \\(3x=2\\) (rationals), \\(x^2=2\\) (reals), \\(x^2=-1\\) (complex).",
-      "from": "Math Lab · The ladder: from counting to the complex numbers"
+      "from": "Math Lab · The ladder: from counting to the complex numbers",
+      "wrong": [
+        "\\(x+5=2\\) (integers), \\(x^2=2\\) (rationals), \\(3x=2\\) (reals), \\(x^2=-1\\) (complex).",
+        "\\(x+2=5\\) (integers), \\(3x=6\\) (rationals), \\(x^2=4\\) (reals), \\(x^2=2\\) (complex).",
+        "\\(3x=2\\) (integers), \\(x+5=2\\) (rationals), \\(x^2=-1\\) (reals), \\(x^2=2\\) (complex)."
+      ]
     },
     {
       "id": "pl-num-ladder",
@@ -457,7 +617,12 @@
       "front": "Each step up ℕ → ℤ → ℚ → ℝ → ℂ costs something. What, in order?",
       "back": "A smallest element, next-ness, countability, then order.",
       "why": "The integers have no smallest member; between two rationals there is no \"next\" one; the reals cannot be listed; the complex numbers cannot be ordered.",
-      "from": "Math Lab · The ladder: from counting to the complex numbers"
+      "from": "Math Lab · The ladder: from counting to the complex numbers",
+      "wrong": [
+        "A smallest element, countability, next-ness, then order.",
+        "Next-ness, a smallest element, order, then countability.",
+        "A smallest element, next-ness, order, then countability."
+      ]
     }
   ]
 }

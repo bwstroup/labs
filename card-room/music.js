@@ -45,16 +45,23 @@
     const lit = new Set(on);
     let s = `<svg class="kb" viewBox="0 0 ${whites.length * W + 4} ${H + 4}" role="img" aria-label="${label}">`;
     whites.forEach(m => {
-      s += `<rect x="${xOf[m]}" y="2" width="${W}" height="${H}" style="fill:${lit.has(m) ? 'var(--t-patina)' : 'var(--t-paper)'};stroke:var(--t-ink);stroke-width:1"/>`;
+      s += `<rect x="${xOf[m]}" y="2" width="${W}" height="${H}" style="fill:${lit.has(m) ? 'var(--t-patina)' : 'var(--kb-white)'};stroke:var(--kb-black);stroke-width:1"/>`;
     });
     blacks.forEach(m => {
-      s += `<rect x="${xOf[m]}" y="2" width="${BW}" height="${BH}" style="fill:${lit.has(m) ? 'var(--t-patina)' : 'var(--t-ink)'};stroke:var(--t-ink);stroke-width:1"/>`;
+      s += `<rect x="${xOf[m]}" y="2" width="${BW}" height="${BH}" style="fill:${lit.has(m) ? 'var(--t-patina)' : 'var(--kb-black)'};stroke:var(--kb-black);stroke-width:1"/>`;
     });
     // A copper dot on the root key.
     const black = [1, 3, 6, 8, 10].includes(root % 12);
     const cx = xOf[root] + (black ? BW : W) / 2, cy = black ? BH - 12 : H - 14;
     s += `<circle cx="${cx}" cy="${cy}" r="6" style="fill:var(--t-copper);stroke:var(--t-paper);stroke-width:1.5"/>`;
     return s + '</svg>';
+  }
+
+  // Wrong notes for "which notes?": other chords on the same root with as many notes.
+  const HALF_DIM = ['R', 'm3', 'd5', 'm7'];
+  function otherNotes(ti, rl, ra) {
+    const own = TYPES[ti][3], same = [...TYPES.map(t => t[3]), HALF_DIM].filter(iv => iv !== own && iv.length === own.length);
+    return same.map((_, i) => same[(i + ti) % same.length]).slice(0, 3).map(iv => iv.map(x => spell(rl, ra, x).name).join(' · '));
   }
 
   const chords = [];
@@ -69,7 +76,7 @@
       chords.push({
         id: 'play-' + id, rank: rank * 2,
         front: `Play <b>${short}</b> (${long}). Which notes?`,
-        back: names,
+        back: names, wrong: otherNotes(ti, rl, ra),
         backSvg: keyboard(midis, midis[0], `Keyboard with ${long} pressed`),
         why: `Root position, root marked with the copper dot. Built as ${ivs.join(' + ').replace('R + ', 'root + ')} above ${rname}.`,
         from: 'Piano chords · ' + full

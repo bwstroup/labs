@@ -13,7 +13,7 @@ Code copies Version and Date into each app with `python3 tools/sync_versions.py`
 | Front page | — | `/` (top level) | free | v1 | 2026-12-02 |
 | Word Lab | WGT-124 | `word-lab` | free | v2 | 2026-12-02 |
 | Build Lab | WGT-118 | `build-lab` | free | v1 | 2026-11-08 |
-| Orbit Lab | WGT-109 | `orbit-lab` | free | v21 | 2026-12-25 |
+| Orbit Lab | WGT-109 | `orbit-lab` | free | v22 | 2026-12-26 |
 | Logic Lab | WGT-125 | `logic-lab` | free | v1 | 2026-10-31 |
 | Gizmo Lab | WGT-117 | `gizmo-lab` | free | v5 | 2026-11-04 |
 | Culture Lab | WGT-122 | `culture-lab` | free | v2 | 2026-12-24 |
@@ -23,7 +23,7 @@ Code copies Version and Date into each app with `python3 tools/sync_versions.py`
 | Wild Lab | WGT-119 | `wild-lab` | free | v11 | 2026-11-18 |
 | Science Lab | WGT-114 | `science-exploration` | free | v1 | 2026-11-18 |
 | Body Lab | WGT-120 | `body-lab` | free | v14 | 2026-11-15 |
-| Chess Lab | WGT-126 | `chess-lab` | free | v2 | 2026-12-25 |
+| Chess Lab | WGT-126 | `chess-lab` | free | v5 | 2026-12-26 |
 | Energy Lab | WGT-115 | `energy-lab` | free | v1 | 2026-11-23 |
 | Earth Lab | WGT-116 | `earth-lab` | free | v4 | 2026-12-26 |
 | Behavior Lab | WGT-123 | `behavior-lab` | free | v1 | 2026-11-23 |
@@ -37,13 +37,13 @@ Code copies Version and Date into each app with `python3 tools/sync_versions.py`
 | Matter and Motion | WGT-128 | `matter-and-motion` | free | v12 | 2026-12-22 |
 | Shared engine | ENG-01 | `shared/engine` | free | v5 | 2026-12-08 |
 | Sound Atlas | WGT-135 | `sound-atlas` | free | v5 | 2026-12-09 |
-| Code Lab | WGT-129 | `code-lab` | free | v7 | 2026-12-23 |
+| Code Lab | WGT-129 | `code-lab` | free | v8 | 2026-12-23 |
 | Relationships Lab | WGT-108 | `relationships-lab` | free | v5 | 2026-12-20 |
 | Wellness Lab | WGT-107 | `wellness-lab` | free | v7 | 2026-12-20 |
 | Engineering Lab | WGT-127 | `engineering-lab` | free | v3 | 2026-12-10 |
 | Life Lab | WGT-145 | `life-lab` | free | v4 | 2026-12-20 |
 | Pattern Lab | WGT-146 | `pattern-lab` | free | v2 | 2026-12-20 |
-| Card Room | WGT-147 | `card-room` | free | v5 | 2026-12-23 |
+| Card Room | WGT-147 | `card-room` | free | v7 | 2026-12-26 |
 
 ## Where the starting versions came from (December 2, 2026)
 
