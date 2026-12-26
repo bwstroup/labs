@@ -45,10 +45,10 @@
     const lit = new Set(on);
     let s = `<svg class="kb" viewBox="0 0 ${whites.length * W + 4} ${H + 4}" role="img" aria-label="${label}">`;
     whites.forEach(m => {
-      s += `<rect x="${xOf[m]}" y="2" width="${W}" height="${H}" style="fill:${lit.has(m) ? 'var(--t-patina)' : 'var(--t-paper)'};stroke:var(--t-ink);stroke-width:1"/>`;
+      s += `<rect x="${xOf[m]}" y="2" width="${W}" height="${H}" style="fill:${lit.has(m) ? 'var(--t-patina)' : 'var(--kb-white)'};stroke:var(--kb-black);stroke-width:1"/>`;
     });
     blacks.forEach(m => {
-      s += `<rect x="${xOf[m]}" y="2" width="${BW}" height="${BH}" style="fill:${lit.has(m) ? 'var(--t-patina)' : 'var(--t-ink)'};stroke:var(--t-ink);stroke-width:1"/>`;
+      s += `<rect x="${xOf[m]}" y="2" width="${BW}" height="${BH}" style="fill:${lit.has(m) ? 'var(--t-patina)' : 'var(--kb-black)'};stroke:var(--kb-black);stroke-width:1"/>`;
     });
     // A copper dot on the root key.
     const black = [1, 3, 6, 8, 10].includes(root % 12);

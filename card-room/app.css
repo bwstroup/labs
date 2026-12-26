@@ -90,6 +90,9 @@ button[disabled] { opacity: .5; cursor: default; }
 .lang-big .front { font-size: 64px; line-height: 76px; }
 .pic { margin: 0 0 12px; text-align: center; }
 .pic img { max-width: 100%; max-height: 52vh; border: 1px solid var(--t-ink); }
+/* Piano keys keep their real colours in both themes: white keys light, black keys dark. */
+:root { --kb-white: var(--t-paper); --kb-black: var(--t-ink); }
+:root[data-theme=dusk] { --kb-white: var(--t-ink); --kb-black: var(--t-paper); }
 .pic svg { width: 100%; max-width: 520px; height: auto; }
 .staff-label { font: 700 13px var(--plate); fill: var(--t-ink-muted); }
 .back { font-size: 22px; line-height: 32px; padding: 12px 16px; border-left: 4px solid var(--t-patina); background: color-mix(in srgb, var(--t-patina) 7%, transparent); }

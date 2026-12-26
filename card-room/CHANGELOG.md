@@ -2,6 +2,7 @@
 
 Grown-up study app: flashcards from the other apps, in four tiles. Newest first.
 
+- 2026-12-26 · Code · v6: the piano keyboard keeps its real colors in the Dusk theme (Bryan): white keys light, black keys dark. They were reversed. Day is unchanged.
 - 2026-12-23 · Code · v5: Name the painting now draws new cards at random from the whole deck (Bryan), with a different picture on each card where possible. They used to come in deck order, so all the Klees came first.
 - 2026-12-22 · Code · v4: two new Language modules (Bryan), recall only. Famous acronyms: 1,035 cards, best known first, with a second meaning only when it is also famous. First letters: 300 famous phrases shown by the first letter of each word, in three levels of 100.
 - 2026-12-22 · Code · v3: named reactions redone as an exam (Bryan). Every card shows the reaction, drawn in the style of the Named Reactions Notebook, with a "?" box where the answer goes; the box fills in once answered. The deck is always five choices, A to E. New cards ask for the product, with drawings as the choices (415 cards, was 272); older cards keep their progress. The drawings are in `reaction-drawings.json`; each card's four wrong answers are listed with it in `decks/sci-reactions.json`.
