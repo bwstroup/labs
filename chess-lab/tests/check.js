@@ -177,6 +177,15 @@ const SIZES = [['ipad-landscape', 1180, 820], ['ipad-portrait', 820, 1180], ['ip
     await pg.click('#step-next'); await pg.click('#clear'); for (const n of [3, 10, 11, 18, 19, 27, 33, 34, 35, 40, 43, 49, 51]) await pg.click(`[data-cell="${n}"]`); await look('design4');
     await pg.click('#step-next'); await pg.fill('#board-name', 'Rocket Harbor'); await look('design5');
     await pg.click('#hang'); await look('wall'); await pg.click('[data-board=b1]'); await pg.click('[data-set=Voyage]'); await look('one-board');
+    // no text under 16 px on the home screen or on any step of any lesson (star rows are pictures)
+    const tiny = await pg.evaluate(() => {
+      const out = new Set(), wide = [];
+      const scan = where => { app.querySelectorAll('*').forEach(e => { if (!e.closest('svg, .stars') && [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()) && parseFloat(getComputedStyle(e).fontSize) < 16) out.add(e.textContent.trim().slice(0, 24)); }); if (document.documentElement.scrollWidth > innerWidth) wide.push(where); };
+      showHome(); document.querySelector('.grownups').open = true; scan('home');
+      for (const l of lessons) { openLesson(l.id); V.steps.forEach((st, i) => { if (st === 'done') return; V.step = i; renderStep(); scan(l.id + ' ' + st); }); }
+      showRoom(); showBoard('b1'); return { small: [...out], wide };
+    });
+    ok(`text sizes on every lesson screen ${name}`, !tiny.small.length && !tiny.wide.length, JSON.stringify(tiny));
     await pg.click('#play'); await pg.click('.next-card .btn');
     ok(`letters button in a lesson ${name}`, await pg.evaluate(() => { const b = $('#letters').getBoundingClientRect(); return b.height >= 43.5 && b.right <= innerWidth && document.documentElement.scrollWidth <= innerWidth; }));
     if (SHOTS) await pg.screenshot({ path: path.join(SHOTS, `${name}-lesson-letters.png`), fullPage: true });
