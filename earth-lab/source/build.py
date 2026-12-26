@@ -143,6 +143,6 @@ console.log(JSON.stringify(bad));
 assert chk.returncode == 0, chk.stderr
 bad = json.loads(chk.stdout); assert not bad, bad
 
-for f in set(re.findall(r'art/[a-z0-9-]+\.(?:jpg|webp)', out)) | {f'art/clock-{i}.jpg' for i in range(1, 8)} | {'art/soil-core.jpg', 'art/soil-core-4.jpg', 'art/spoon-10.jpg', 'art/spoon-100.jpg', 'art/spoon-1000.jpg'}: assert os.path.exists(os.path.join(APP, f)), f
+for f in set(re.findall(r'art/[a-z0-9-]+\.(?:jpg|webp)', out)) | {f'art/clock-{i}.jpg' for i in range(1, 8)} | {f'art/obj-{o}.webp' for o in 'barn bee land sprout bulb clipboard tree-open tree-buds tree-fallen tree-apples air leaf you rabbit fossil engine ocean'.split()} | {f'art/zoom-{o}.webp' for o in 'open closed gone microbes'.split()} | {'art/soil-core.jpg', 'art/soil-core-4.jpg', 'art/spoon-10.jpg', 'art/spoon-100.jpg', 'art/spoon-1000.jpg'}: assert os.path.exists(os.path.join(APP, f)), f
 open(os.path.join(APP, 'index.html'), 'w', encoding='utf-8').write(out)
 print('ok', len(out) // 1024, 'KB')

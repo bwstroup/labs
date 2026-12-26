@@ -2,7 +2,7 @@
 
 Newest first. One line per change: date, who (Code or Chat), what changed.
 
-- 2026-12-26 · Code · v4: new deck, Food and Farming with Kai in the Flyover Gallery: Ohio Flyover, Bee Delivery, How Much Land?, Ways to Farm, a quiz and the Dinner Map paper mission, each at three levels. Soft 3D pictures for the Soil Clock and the farm.
+- 2026-12-26 · Code · v4: new deck, Food and Farming with Kai in the Flyover Gallery: Ohio Flyover, Bee Delivery, How Much Land?, Ways to Farm, a quiz and the Dinner Map paper mission, each at three levels. Soft 3D pictures for the Soil Clock, the farm, the apple trees and bee, the Carbon Trail stops and the deck 4, quiz and mission icons.
 - 2026-12-25 · Code · v3: soft 3D pictures for Bean Root Bumps, the Greenhouse Blanket, the Soil Core and Life in a Spoonful. Labels, arrows, gas dots and tap numbers are still drawn by the app; a few numbers moved so they no longer cover what they point to.
 - 2026-12-25 · Code · v2: soft 3D look from Bryan's Playground art: crew, Skyship map, water cycle scene, 12 station pictures and app icon. Whole rooms on the map are tappable, top-bar buttons are at least 44px, and the version shows under Grown-ups.
 - 2026-12-23 · Code · v1: added to the repository with a version stamp and a button on Felix's launcher.
