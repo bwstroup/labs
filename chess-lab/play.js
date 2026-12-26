@@ -213,8 +213,8 @@ function computerTurn() {
     else if (r.done && !best) return again();
     if (r.done || Date.now() - start > TIME_LIMIT) { if (!r.done) closeWorker(); play(best); }
   }, again);
-  const known = openingMove(c);
-  if (known) { const m = c.moves({ verbose: true }).find(x => x.san === known); return play({ from: m.from, to: m.to }); }
+  const known = openingMove(c), book = known && c.moves({ verbose: true }).find(x => x.san === known);
+  if (book) return play({ from: book.from, to: book.to });
   ask();
   setTimeout(() => { if (!settled && live() && best) { closeWorker(); play(best); } }, TIME_LIMIT);
   setTimeout(() => { if (!settled && live()) { closeWorker(); if (best) play(best); else anyMove(); } }, GIVE_UP);
