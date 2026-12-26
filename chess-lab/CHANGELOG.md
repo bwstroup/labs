@@ -2,6 +2,7 @@
 
 Newest first. One line per change: date, who (Code or Chat), what changed.
 
+- 2026-12-26 · Code · v5, no change to the app: a copy for sharing by link now lives in chess-lab-share, made by tools/share_copies.py.
 - 2026-12-26 · Code · v5: real games. Play the computer at five levels, or two players on one iPad, with a choice of piece for promotion, undo, resign, draws, a move list, and games saved after every move. The computer opponent is js-chess-engine 2.4.6 (MIT), stored in chess-lab/engine.
 - 2026-12-26 · Code · v4: six new piece sets (Pharaoh, Dig, Sky, Voyage, Works, Symbols) beside Classic, chosen for each board in The Board Room, and a Letters switch that starts on for every new set. DejaVu Sans credit added for Symbols. Small labels on the home screen and in lessons are now 16px, up from 13px.
 - 2026-12-25 · Code · v3: The Board Room. A wall of boards, and five steps for designing your own: squares, stone, frame, emblem and name. His boards stay on the iPad, apart from the stars. It replaces the row of six boards on the home screen.
