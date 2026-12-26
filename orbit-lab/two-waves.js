@@ -1,4 +1,4 @@
-/* Two Waves tab (Mission Control): two waves and the wave they make when added. Loads when the tab opens; words are in two-waves-data.js.
+/* Two Waves tab (Mission Control): two waves and the wave they make when added. Loads when the tab opens; words are in two-waves-data.js, and Hear it is in two-waves-sound.js.
    Here the waves themselves are the moving things, not specks. A wave is one formula, twWave(): height at place x and time t.
    The yellow wave is always the plain sum of the other two, point by point, so the picture cannot disagree with the numbers.
    x is counted in lengths of wave 1. Both waves travel at the same speed, as radio waves do.
@@ -21,7 +21,7 @@ function twStop(){if(twLive){const s=twLive;twLive=null;s.stop();}}
 function startTwoWaves(work){
   twStop();work.textContent='';keyHandler=null;const D=TW_DATA,again=()=>startTwoWaves(work),body=el('div',{class:'sd-body'});
   work.append(modeTabs(D.modes,TWMODE,k=>{TWMODE=k;again();}),body);
-  if(TWMODE==='free')return twFree(body);
+  if(TWMODE==='free')return twFree(body);if(TWMODE==='hear')return twHear(body);
   const inp=numInput({max:2,goLabel:'My guess',onCheck:v=>{const g=parseInt(v,10);if(!(g>=0&&g<=99)){inp.clear();say('enc',D.askTooBig);return;}keyHandler=null;SFX.ok();twLine(body,g,again);}});
   body.append(el('div',{class:'prompt'},D.ask),el('div',{class:'row'},inp.box,el('span',{class:'sd-unit'},'high')),inp.pad);
   say('hero',D.askHost);
@@ -36,9 +36,10 @@ function twPicture(W,names,opt={}){
   /* the sum under the picture is also its key: each name is in its wave's color */
   const parts=[0,1,2].map(()=>el('b',{})),term=i=>el('span',{style:`color:${[C.one,C.two,C.both][i]}`},[...names,D.names.both][i]+' ',parts[i]);
   sum.append(term(0),el('span',{},'+'),term(1),el('span',{},'='),term(2));
-  let t=0,spot=1.25,raf=0,runTill=0,runFrom=0,t0=0,off=false,w=0,h=0,r=1;
+  const span=opt.span||(()=>D.waves); // how many of wave 1 fit across the picture
+  let t=0,part=1.25/D.waves,raf=0,runTill=0,runFrom=0,t0=0,off=false,w=0,h=0,r=1;
   const TOP=16,LOW=49,ALL=72; // in steps of height: middle of the top band, middle of the bottom band, whole picture
-  function curve(i,mid){g.beginPath();const u=h/ALL,n=Math.max(200,Math.round(w/2));for(let k=0;k<=n;k++){const y=(mid-twAt(W,k/n*D.waves,t)[i])*u;k?g.lineTo(k/n*w,y):g.moveTo(0,y);}}
+  function curve(i,mid){g.beginPath();const u=h/ALL,n=Math.max(200,Math.round(w/2)),wide0=span();for(let k=0;k<=n;k++){const y=(mid-twAt(W,k/n*wide0,t)[i])*u;k?g.lineTo(k/n*w,y):g.moveTo(0,y);}}
   function ribbon(i,mid,col,wide){
     const u=h/ALL,a=i===2?20:10,G=g.createLinearGradient(0,(mid-a)*u,0,(mid+a)*u);G.addColorStop(0,col+'66');G.addColorStop(.5,col+'08');G.addColorStop(1,col+'66');
     curve(i,mid);g.lineTo(w,mid*u);g.lineTo(0,mid*u);g.closePath();g.fillStyle=G;g.fill();
@@ -51,7 +52,8 @@ function twPicture(W,names,opt={}){
     ribbon(0,TOP,C.one,7);ribbon(1,TOP,C.two,3); // the thin one on top, so both show when they lie on each other
     ribbon(2,LOW,C.both,5);
     for(const v of [10,20]){const y=(LOW-v)*u;g.fillStyle='#070A1Fcc';g.fillRect(w-32,y-10,32,20);g.fillStyle='#C3CBEE';g.fillText(String(v),w-6,y);}
-    const x=spot/D.waves*w,v=twAt(W,spot,t);g.strokeStyle='#F4F1E8';g.lineWidth=2;g.setLineDash([5,5]);g.beginPath();g.moveTo(x,0);g.lineTo(x,h);g.stroke();g.setLineDash([]);
+    if(opt.plain){if(opt.onDraw)opt.onDraw(t);return;}
+    const x=part*w,v=twAt(W,part*span(),t);g.strokeStyle='#F4F1E8';g.lineWidth=2;g.setLineDash([5,5]);g.beginPath();g.moveTo(x,0);g.lineTo(x,h);g.stroke();g.setLineDash([]);
     [[v[0],TOP,C.one],[v[1],TOP,C.two],[v[2],LOW,C.both]].forEach(([q,mid,c],i)=>{g.beginPath();g.arc(x,(mid-q)*u,i===1?6:9,0,7);g.fillStyle=c;g.fill();g.strokeStyle='#05060F';g.lineWidth=2.5;g.stroke();});
     /* the sum is shown from the two rounded numbers, so it always adds up on screen */
     const A=Math.round(v[0]*10)/10,B=Math.round(v[1]*10)/10;put(parts[0],twNum(A));put(parts[1],B<0?`(${twNum(B)})`:twNum(B));put(parts[2],twNum(A+B));
@@ -63,11 +65,11 @@ function twPicture(W,names,opt={}){
     draw();if(runTill)paint();}
   function halt(){runTill=0;if(opt.onRun)opt.onRun(false);}
   const fit=()=>{const W2=box.clientWidth,H2=box.clientHeight;if(off||!W2)return;w=W2;h=H2;r=Math.min(2,window.devicePixelRatio||1);const cw=Math.round(w*r),ch=Math.round(h*r);if(canvas.width!==cw||canvas.height!==ch){canvas.width=cw;canvas.height=ch;}paint();};
-  const touch=e=>{const q=box.getBoundingClientRect();spot=Math.max(0,Math.min(1,(e.clientX-q.left-box.clientLeft)/box.clientWidth))*D.waves;paint();};
+  const touch=e=>{const q=box.getBoundingClientRect();part=Math.max(0,Math.min(1,(e.clientX-q.left-box.clientLeft)/box.clientWidth));paint();};
   box.addEventListener('pointerdown',touch);box.addEventListener('pointermove',e=>{if(e.buttons)touch(e);});
   const hid=()=>{if(document.hidden){if(runTill)halt();}else paint();};document.addEventListener('visibilitychange',hid);
   const watch=new ResizeObserver(fit);watch.observe(box);
-  const me={box,sum,paint,fit,at:()=>({t,spot,running:!!runTill,W:{...W},v:twAt(W,spot,t)}),reset(){if(runTill)halt();t=0;paint();},
+  const me={box,sum,paint,fit,at:()=>({t,spot:part*span(),running:!!runTill,W:{...W},v:twAt(W,part*span(),t)}),reset(){if(runTill)halt();t=0;paint();},
     run(){if(runTill)return halt();if(SCI_CALM()){t+=.25;return paint();}t0=t;runFrom=0;runTill=1;opt.onRun(true);paint();},
     stop(){off=true;cancelAnimationFrame(raf);raf=0;runTill=0;watch.disconnect();document.removeEventListener('visibilitychange',hid);canvas.width=canvas.height=1;}};
   twLive=me;return me;
@@ -77,7 +79,7 @@ function twSlider(label,min,max,step,val,show,onPick){
   const out=el('b',{}),set=(v,quiet)=>{v=Math.round(Math.max(min,Math.min(max,v))/step)*step;v=Math.round(v*100)/100;val=v;s.value=v;out.textContent=show(v);s.setAttribute('aria-valuetext',show(v));if(!quiet)onPick(v);};
   const s=slider(min,max,step,val,label,v=>set(v)),nud=(d,t,a)=>el('button',{class:'btn alt tw-nudge',type:'button','aria-label':a,onclick:()=>{SFX.tap();set(val+d*step);}},t);
   const minus=nud(-1,'−',label+': a little less'),plus=nud(1,'+',label+': a little more');set(val,true);
-  return {node:el('div',{class:'sd-mass'},el('div',{},label+': ',out),el('div',{class:'slider-row'},minus,s,plus)),set,lock(on){s.disabled=minus.disabled=plus.disabled=on;}};
+  return {node:el('div',{class:'sd-mass'},el('div',{},label+': ',out),el('div',{class:'slider-row'},minus,s,plus)),set,lock(on,why){s.disabled=minus.disabled=plus.disabled=on;out.textContent=on&&why||show(val);}};
 }
 const twPart=v=>v===0||v===1?`${v} (lined up)`:`${v.toFixed(2)} of a wave`;
 

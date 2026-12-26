@@ -475,9 +475,18 @@ h1,h2,h3{font-family:var(--display);font-weight:400;letter-spacing:1.5px;margin:
 .tw-sum{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;font-size:17px;font-weight:700;font-variant-numeric:tabular-nums}.tw-sum b{display:inline-block;min-width:2.7em;font-size:20px}
 .tw-stage .tw-high{flex:0 1 auto}.tw-stage .tw-high b{font-size:24px}
 .tw-row,.tw-chips{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px}.tw-row .btn{min-width:110px}
+.tw-key-line b{min-width:1.9em}
+.tw-play{display:flex;align-items:stretch;gap:14px}
+.tw-key,.tw-strip{position:relative;height:104px;border:3px solid var(--ink);border-radius:8px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:pointer}
+.tw-key{flex:none;width:112px;padding:0;overflow:hidden;background:#F4F1E8;color:var(--ink-text);font-family:var(--display);font-size:26px;letter-spacing:1px;box-shadow:4px 4px 0 var(--ink)}
+.tw-key i{position:absolute;left:0;right:0;bottom:0;height:0;background:var(--yellow)}.tw-key span{position:relative}.tw-key.down{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.tw-strip{flex:1;min-width:0;padding:0;background:#070A1F;border-left-width:27px;border-right-width:27px;border-color:var(--navy);background-clip:padding-box;box-shadow:0 0 0 3px var(--ink)}
+.tw-wire{position:absolute;left:0;right:0;top:36px;height:4px;border-radius:2px;background:var(--muted)}
+.tw-note{position:absolute;top:66px;transform:translateX(-50%);font-size:16px;font-weight:700;color:var(--muted)}.tw-note::before{content:"";position:absolute;left:50%;top:-20px;width:2px;height:14px;background:var(--muted)}
+.tw-ring{position:absolute;top:38px;width:44px;height:44px;margin:-22px 0 0 -22px;border:8px solid var(--yellow);border-radius:50%;box-shadow:0 0 0 3px var(--ink),inset 0 0 0 3px var(--ink)}
 .tw-nudge{flex:none;width:48px;min-width:48px;padding:0;font-family:var(--body);font-size:28px;font-weight:800}
 @media (orientation:landscape) and (min-width:900px){
-  .tw-stage{grid-template-columns:minmax(0,1.7fr) minmax(280px,1fr)}.tw-box{height:44vh}.tw-run{grid-column:1/-1}
+  .tw-stage{grid-template-columns:minmax(0,1.7fr) minmax(280px,1fr)}.tw-box{height:44vh}.tw-run{grid-column:1/-1}.tw-play{order:3}.tw-hear .tw-box{height:34vh}
 }
 /* ---------- batch 11: Space Science labs ---------- */
 .sky.lab{flex-direction:column;align-items:center}
@@ -1047,7 +1056,7 @@ function lazyStart(files,fn){return ()=>{
     .then(()=>{if(Z===z&&!$('#v-zone').hidden)window[fn]();})
     .catch(()=>{if(Z!==z)return;st.textContent='';st.append(el('div',{class:'panel',style:'padding:20px'},'This zone could not load. Check the connection, then go back to the star map and open it again.'));});
 };}
-const NT_FILES=['number-telescope-data.js','number-facts-data.js','number-telescope.js'],SPACE_FILES=['space-zones.js'],STARDUST_FILES=['stardust-data.js','stardust.js'],WAVES_FILES=['two-waves-data.js','two-waves.js'];
+const NT_FILES=['number-telescope-data.js','number-facts-data.js','number-telescope.js'],SPACE_FILES=['space-zones.js'],STARDUST_FILES=['stardust-data.js','stardust.js'],WAVES_FILES=['two-waves-data.js','two-waves.js','two-waves-sound.js'];
 
 /* ---------- zones ---------- */
 const LEVEL_LABELS=['4','4+','5','5+','6★'];
@@ -2426,7 +2435,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#overlay').hidd
 
 <!-- app-version: start -->
 <!-- Kept in step with BATON.md. To change it, change BATON.md and run tools/sync_versions.py. -->
-<script>window.APP_VERSION={"app": "Orbit Lab", "code": "WGT-109", "version": "v22", "date": "2026-12-26"};</script>
+<script>window.APP_VERSION={"app": "Orbit Lab", "code": "WGT-109", "version": "v23", "date": "2026-12-26"};</script>
 <!-- app-version: end -->
 </body>
 </html>

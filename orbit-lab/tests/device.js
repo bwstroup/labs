@@ -155,7 +155,21 @@ async function twoWaves(browser, base, size) {
       if (!calm) { await adds(); await page.click('text="Stop"'); if (await page.evaluate(() => twLive.at().running)) fail(W, 'Stop should stop'); await shot(page, size, '23-waves-' + name.split(' ')[0]); } }
     if (!calm) { await slide(4, 1); await page.click('button:text-is("Toward each other")'); await page.click('.tw-row .btn'); await page.waitForTimeout(8400); if (await page.evaluate(() => twLive.at().running)) fail(W, 'Run should stop by itself');
       const b = await (await page.$('.tw-box')).boundingBox(); await page.touchscreen.tap(b.x + b.width * .75, b.y + 60); await page.waitForTimeout(80); if (Math.abs((await page.evaluate(() => twLive.at().spot)) - 4.5) > .05) fail(W, 'a tap should move the marker'); await adds(); }
+    /* Hear it: two fingers at once, the sound comes and goes with the key, and nothing is left running */
+    await page.click('.mode-tabs button:text-is("Hear it")'); await page.waitForSelector('.tw-key'); await page.waitForTimeout(150); const see = () => page.evaluate(() => twLive.sound());
+    if (!calm) { await fits(['.tw-box', '.tw-key', '.tw-strip', '.sd-side'], 'picture, key, strip and sliders'); await audit(page, W + ' hear'); }
+    const K = await (await page.$('.tw-key')).boundingBox(), R = await (await page.$('.tw-strip')).boundingBox(), cdp = await ctx.newCDPSession(page), kx = K.x + 50, at = p => R.x + 27 + p * (R.width - 54), ry = R.y + 40;
+    const touch = async (type, ...pts) => { await cdp.send('Input.dispatchTouchEvent', { type, touchPoints: pts.map(([id, x, y]) => ({ id, x, y })) }); await page.waitForTimeout(80); };
+    await touch('touchStart', [1, kx, K.y + K.height - 6]); const soft = await see(); await touch('touchMove', [1, kx, K.y + 6]); const strong = await see(); if (!soft.on || !(strong.level > soft.level + .4)) fail(W, `higher on the key should be louder: ${soft.level} ${strong.level}`);
+    await touch('touchStart', [1, kx, K.y + 6], [2, at(.5), ry]); await touch('touchMove', [1, kx, K.y + 6], [2, at(1), ry]); const high = await see(); if (Math.abs(high.f - 880) > 4 || !high.level) fail(W, 'two fingers: the ring should glide while the key is held: ' + JSON.stringify(high));
+    await touch('touchMove', [1, kx, K.y + 6], [2, at(.5), ry]); if (Math.abs((await see()).f - 440) > 3) fail(W, 'the middle of the strip should be 440'); if (!calm) await shot(page, size, '24-waves-hear');
+    await touch('touchEnd'); if ((await see()).level) fail(W, 'letting go of the key should stop the sound');
+    await page.click('button:text-is("Throb")'); await page.click('button:text-is("Hold the key for me")'); const seen = []; for (let i = 0; i < 6; i++) { await page.waitForTimeout(90); seen.push((await see()).slide); } if ((new Set(seen).size > 1) === calm) fail(W, 'the picture should drift with the throb, and stay still with reduced motion: ' + seen.join());
+    if (!(await page.textContent('.tw-key-line')).includes('442 a second')) fail(W, 'wave 2 should read 442'); if (!(await page.textContent('.sd-side')).includes('drifting by itself')) fail(W, 'Slide should say it is drifting'); if (!calm) await shot(page, size, '25-waves-throb');
+    await page.evaluate(() => { S.sound = false; }); await page.waitForTimeout(150); if ((await see()).on) fail(W, 'turning sound off should silence it'); await page.click('button:text-is("Hold the key for me")'); if (!/Sound is off/.test(await page.textContent('#hostSay')) || (await see()).on) fail(W, 'with sound off it should say so'); await page.click('button:text-is("Hold the key for me")'); await page.evaluate(() => { S.sound = true; });
+    await page.click('button:text-is("Hold the key for me")'); await page.waitForTimeout(100);
     await page.click('#homeBtn'); if (await page.evaluate(() => twLive)) fail(W, 'leaving should stop the picture');
+    const left = await page.evaluate(() => [TW_SOUND.made, TW_SOUND.freed]); if (!left[0] || left[0] !== left[1]) fail(W, `sounds made ${left[0]}, freed ${left[1]}`);
     if (errs.length) fail(W, errs.join(' | ')); await ctx.close();
   }
 }
@@ -343,7 +357,7 @@ async function run(browser, base, size) {
   for (const size of SIZES.filter(s => !process.env.ONLY || s.name.includes(process.env.ONLY))) { const before = fails; try { await run(browser, base, size); } catch (e) { fail(size.name, 'stopped: ' + e.message.split('\n').slice(0, 3).join(' ')); } console.log(`${size.name}: ${fails === before ? 'ok' : 'problems above'}`); }
   await browser.close(); srv.close();
   const kb = f => (fs.statSync(path.join(ROOT, 'orbit-lab', f)).size / 1024).toFixed(0) + ' KB';
-  console.log(`Sizes: index.html ${kb('index.html')} (opens first), number-telescope.js ${kb('number-telescope.js')} space-zones.js ${kb('space-zones.js')} stardust.js ${kb('stardust.js')} and two-waves.js ${kb('two-waves.js')} (load when their zone opens).`);
+  console.log(`Sizes: index.html ${kb('index.html')} (opens first), number-telescope.js ${kb('number-telescope.js')} space-zones.js ${kb('space-zones.js')} stardust.js ${kb('stardust.js')} two-waves.js ${kb('two-waves.js')} and two-waves-sound.js ${kb('two-waves-sound.js')} (load when their zone opens).`);
   console.log(`Timings with the CPU slowed 4x (last size): tap on Even to every even number starting its fade ${timings.gate} ms, top-window fire ${timings.fire} ms, full spiral draw ${timings.spiral} ms.`);
   console.log(fails ? `${fails} problem(s).` : 'All device checks passed.');
   process.exit(fails ? 1 : 0);
