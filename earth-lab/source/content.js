@@ -1,4 +1,4 @@
-/* Earth Lab content. Batch 1: the app frame and Zone 1, Cycles (Mei, the Cloud Deck). Batch 2: Zone 2, Weather and Climate (Mei, the Weather Bridge). Batch 3: Zone 3, Soil (Kai, the Sample Winch).
+/* Earth Lab content. Batch 1: the app frame and Zone 1, Cycles (Mei, the Cloud Deck). Batch 2: Zone 2, Weather and Climate (Mei, the Weather Bridge). Batch 3: Zone 3, Soil (Kai, the Sample Winch). Then Zone 4, Food and Farming (Kai, the Flyover Gallery) and Zone 5, Energy (Tomás, the Engine Room).
    Levels: 1 Deckhand (what happens), 2 Navigator (how it works), 3 Officer (the whole system, with numbers).
    Text per level is written as [L1, L2, L3]. Animals are dropped from Earth Lab; living things appear only as words. */
 window.EARTH = {
@@ -12,13 +12,13 @@ window.EARTH = {
     { id: 'cycles', n: 1, name: 'Cycles', place: 'Cloud Deck', guide: 'mei', open: true },
     { id: 'weather', n: 2, name: 'Weather and Climate', place: 'Weather Bridge', guide: 'mei', open: true },
     { id: 'soil', n: 3, name: 'Soil', place: 'Sample Winch', guide: 'kai', open: true },
-    { id: 'farming', n: 4, name: 'Food and Farming', place: 'Flyover Gallery', guide: 'kai' },
-    { id: 'energy', n: 5, name: 'Energy', place: 'Engine Room', guide: 'tomas' },
+    { id: 'farming', n: 4, name: 'Food and Farming', place: 'Flyover Gallery', guide: 'kai', open: true },
+    { id: 'energy', n: 5, name: 'Energy', place: 'Engine Room', guide: 'tomas', open: true },
     { id: 'water', n: 6, name: 'Water', place: 'Map Room', guide: 'amara' },
     { id: 'waste', n: 7, name: 'Waste and Recycling', place: 'Cargo Hold', guide: 'tomas' },
     { id: 'conservation', n: 8, name: 'Conservation', place: 'Rescue Log', guide: 'amara' },
   ],
-  welcome: 'Welcome aboard the Skyship Earthwatch! The Cloud Deck, the Weather Bridge and the Sample Winch are open. The other decks open one by one.',
+  welcome: 'Welcome aboard the Skyship Earthwatch! The Cloud Deck, the Weather Bridge, the Sample Winch, the Flyover Gallery and the Engine Room are open. The other decks open one by one.',
 
   /* ================= Zone 1: Cycles ================= */
   cycles: {
@@ -746,10 +746,507 @@ window.EARTH = {
     },
   },
 
+  /* ================= Zone 4: Food and Farming =================
+     Sources (checked Dec 25, 2026): land per food, Poore & Nemecek 2018 via Our World in Data; Ohio farms, USDA 2022 Census of Agriculture;
+     egg, soybean and Swiss cheese ranks, Ohio Legislative Service Commission and Ohio Dept. of Agriculture; organic rules, 7 CFR 205;
+     organic yields, Ponisio 2015; living things, Tuck 2014; biodynamic preparations, Chalker-Scott 2013; feed, Mottet 2017 (FAO);
+     corn, Purdue and Iowa State Extension; soybeans and apples, Ohio State Extension. */
+  farming: {
+    hello: [
+      'Welcome to the Flyover Gallery! From up here you can see where dinner starts. Can you guess what grows in the most Ohio fields?',
+      'Every meal starts on a farm, and farms need sun, soil, water and often bees. Let’s fly over and see how it all fits together.',
+      'Growing food uses more land than anything else people do. Let’s look at real numbers and see how farmers make every field count.',
+    ],
+    stations: [
+      { id: 'flyover', title: 'Ohio Flyover', blurb: 'Look down on a farm. What is each part for?', badge: 'Farm Spotter' },
+      { id: 'pollen', title: 'Bee Delivery', blurb: 'Be the bee. Carry pollen so apples can grow.', badge: 'Pollen Pilot' },
+      { id: 'land', title: 'How Much Land?', blurb: 'Guess which foods need the most room.', badge: 'Land Measurer' },
+      { id: 'ways', title: 'Ways to Farm', blurb: 'Sort what farmers do. Then see what tests found.', badge: 'Farm Fact Checker' },
+      { id: 'quiz', title: 'Quick Quiz', blurb: 'Eight questions at your level.', badge: 'Flyover Expert' },
+      { id: 'mission', title: 'Paper Mission: Dinner Map', blurb: 'Find out where one dinner came from.', badge: 'Dinner Detective', paper: true },
+    ],
+
+    /* 1. Ohio Flyover: tap each numbered part. say[L-1] null = not shown at that level. The picture is September, so apples and pumpkins are ripe. */
+    flyover: {
+      spots: [
+        { id: 'corn', name: 'Corn', say: [
+          'This is corn, but not the kind you eat off the cob. It’s field corn. Most of it feeds animals or gets made into fuel.',
+          'About 99 out of 100 Ohio corn plants are field corn, not sweet corn. It becomes animal feed, fuel for cars, and a little of our food.',
+          'Field corn becomes livestock feed, ethanol fuel and ingredients like corn meal. Each corn silk catches pollen on the wind and can grow one kernel.',
+        ] },
+        { id: 'soy', name: 'Soybeans', say: [
+          'These low, bushy plants are soybeans. Ohio farmers plant more of them than any other crop!',
+          'Soybeans fill the most Ohio fields. They’re pressed into cooking oil, and what’s left feeds animals. Some become tofu and soy milk.',
+          'Ohio planted about 4.9 million acres of soybeans in 2025, more than corn. They’re legumes, so root bumps full of bacteria help feed them nitrogen.',
+        ] },
+        { id: 'dairy', name: 'Dairy barn', say: [
+          'Cows live here. They eat grass, hay and corn, and they make milk. Milk becomes cheese, butter and ice cream.',
+          'A cow’s stomach has four parts, so it can eat grass that people can’t. It turns grass and grain into milk.',
+          'Ohio makes more Swiss cheese than any other state. Cows can live on grass, hay and leftovers from other crops that people can’t eat.',
+        ] },
+        { id: 'hens', name: 'Hen house', say: [
+          'Hens live here and lay eggs. A good hen lays an egg most days.',
+          'Ohio is one of the top egg states. Hens eat mostly corn and soybean meal, so those big fields feed them too.',
+          'Ohio ranked second in the country for eggs in 2022. Most hens eat ground corn and soybean meal, so an egg starts in a crop field.',
+        ] },
+        { id: 'orchard', name: 'Orchard and beehives', say: [
+          'Apples ripen here in the fall. In spring, bees from those little boxes visited the flowers. No bees, hardly any apples!',
+          'Bees carry pollen from tree to tree in spring. By fall, the flowers they visited have turned into apples.',
+          'Most apple trees need pollen from a different kind of apple that blooms at the same time. Hives near the trees help get the job done.',
+        ] },
+        { id: 'pumpkins', name: 'Pumpkin patch', say: [
+          'Pumpkins grow on long vines on the ground. Their big yellow flowers need bees too.',
+          'A pumpkin vine has two kinds of flowers. Bees have to carry pollen from one kind to the other before a pumpkin can grow.',
+          'Pumpkins need insects to pollinate them. Wild squash bees, which nest in the ground, do much of the work early in the morning.',
+        ] },
+        { id: 'cover', name: 'Green winter field', say: [
+          null,
+          'The crop here is already picked, but the field isn’t bare. The farmer planted a cover crop so roots hold the soil all winter.',
+          'This is a cover crop, like rye or clover. It holds soil against wind and rain. You met cover crops on the Soil Clock!',
+        ] },
+        { id: 'stream', name: 'Trees by the stream', say: [
+          null,
+          'Farmers leave a strip of trees and grass beside a stream. It catches soil and fertilizer before they wash into the water.',
+          'This strip is called a buffer. It slows rain running off the field, so less soil and fertilizer reach the stream. Extra fertilizer in Lake Erie feeds harmful algae.',
+        ] },
+        { id: 'house', name: 'Farmhouse', say: [
+          null,
+          null,
+          'In 2022 Ohio had 76,009 farms. The average was 180 acres, and plenty are much smaller. An acre is a bit smaller than a football field.',
+        ] },
+      ],
+      tasks: [
+        [ { q: 'What do most Ohio corn fields grow?', a: 'Corn for animals and fuel', w: ['Corn on the cob', 'Popcorn'], why: 'Almost all of it is field corn.' },
+          { q: 'Which two need bees?', a: 'Apples and pumpkins', w: ['Corn and grass', 'Eggs and milk'], why: 'Bees carry pollen between their flowers.' } ],
+        [ { q: 'How do soybean fields help make eggs?', a: 'Hens eat soybean meal', w: ['Hens nest in soybeans', 'Eggs grow on the plants'], why: 'Many foods from animals start in a crop field.' },
+          { q: 'Why leave trees beside a stream?', a: 'They catch soil and fertilizer', w: ['They make it rain', 'They warm the water'], why: 'Cleaner water flows out of the farm.' } ],
+        [ { q: 'What can cows eat that people can’t?', a: 'Grass and hay', w: ['Apples', 'Corn meal'], why: 'That lets farms make food from land that is hard to plant.' },
+          { q: 'What happens if extra fertilizer reaches Lake Erie?', a: 'It feeds harmful algae', w: ['The lake freezes sooner', 'Fish stop needing food'], why: 'That’s one big reason farmers plant buffer strips.' } ],
+      ],
+      done: [
+        'You know what every part of the farm is for!',
+        'Crops feed animals, bees feed orchards, and plants guard the soil. It’s all connected.',
+        'You read a whole farm from the air, right down to the stream.',
+      ],
+    },
+
+    /* 2. Bee Delivery. Each round: goal tree g, and trees left to right [kind, state]. state: open, closed (still buds), gone (petals dropped).
+       A delivery works from an open tree of a different kind that isn't Jonagold (a triploid: its pollen hardly works; Stark Bro's chart, WSU Extension). */
+    pollen: {
+      ask: [
+        'You’re the bee! Tap a tree to pick up its pollen. Then tap the tree with the gold sign.',
+        'You’re the bee! Look closely at the flowers. Which tree has pollen that will work for the gold sign tree?',
+        'You’re the bee! Three things can go wrong: same kind, wrong time, or pollen that doesn’t work. Pick well.',
+      ],
+      rounds: [
+        [ { g: 1, trees: [['Gala', 'open'], ['Gala', 'open'], ['Honeycrisp', 'open']] },
+          { g: 0, trees: [['Honeycrisp', 'open'], ['Honeycrisp', 'open'], ['Gala', 'open']] },
+          { g: 2, trees: [['Golden Delicious', 'open'], ['Gala', 'open'], ['Gala', 'open']] } ],
+        [ { g: 1, trees: [['Honeycrisp', 'closed'], ['Gala', 'open'], ['Gala', 'open'], ['Golden Delicious', 'open']] },
+          { g: 3, trees: [['Golden Delicious', 'gone'], ['Honeycrisp', 'open'], ['Gala', 'open'], ['Gala', 'open']] },
+          { g: 0, trees: [['Honeycrisp', 'open'], ['Gala', 'gone'], ['Crabapple', 'open'], ['Golden Delicious', 'closed']] } ],
+        [ { g: 2, trees: [['Jonagold', 'open'], ['Gala', 'open'], ['Honeycrisp', 'open'], ['Golden Delicious', 'closed']] },
+          { g: 0, trees: [['Gala', 'open'], ['Jonagold', 'open'], ['Honeycrisp', 'gone'], ['Crabapple', 'open']] },
+          { g: 1, trees: [['Gala', 'open'], ['Jonagold', 'open'], ['Golden Delicious', 'gone'], ['Jonagold', 'open']] } ],
+      ],
+      no: {
+        same: 'Those two trees are the same kind. Most apples need pollen from a different kind.',
+        closed: 'Those flowers are still closed, so there’s no pollen yet. Find a tree with open flowers.',
+        gone: 'Those petals have already dropped. The pollen is gone. Find a tree with open flowers.',
+        weak: 'Jonagold makes lovely apples, but its pollen hardly works for other trees. Try another kind.',
+      },
+      yes: 'It worked! Now the flower can grow into an apple.',
+      tasks: [
+        [ { q: 'Why does a bee visit flowers?', a: 'To get food', w: ['To hide from rain', 'To water them'], why: 'Bees come for sweet nectar and pollen. Moving pollen around is a lucky accident!' },
+          { q: 'What do most apple trees need to make apples?', a: 'Pollen from a different kind of apple', w: ['Pollen from corn', 'Snow in summer'], why: 'That’s what you just delivered.' } ],
+        [ { q: 'Corn doesn’t need bees. What moves its pollen?', a: 'Wind', w: ['Worms', 'Rivers'], why: 'Light corn pollen blows from the tassels to the silks.' },
+          { q: 'Why plant two kinds of apples that bloom at the same time?', a: 'So bees can carry pollen between them', w: ['So they get the same sunshine', 'So the apples look alike'], why: 'If one blooms too late, there’s no pollen to share.' } ],
+        [ { q: 'About how much of the food people grow comes from crops that pollinators help?', a: 'About a third', w: ['Almost none', 'All of it'], why: 'Wheat, rice and corn use wind or pollinate themselves. Many fruits, nuts and vegetables need animals.' },
+          { q: 'How do soybeans get pollinated?', a: 'Each flower mostly pollinates itself', w: ['Only by bats', 'Only by wind'], why: 'Soybeans don’t need insects, but their flowers still feed bees.' } ],
+      ],
+      done: [
+        'Special delivery! You helped apples grow.',
+        'Right kind, right time. You think like an orchard bee!',
+        'Kind, timing and good pollen: you could help plan an orchard.',
+      ],
+    },
+
+    /* 3. How Much Land? Square meters of land, for one year, to make food with 100 grams of protein. World averages, Poore & Nemecek 2018.
+       The picture draws each food as a square of land, all at one scale. */
+    land: {
+      foods: [
+        { id: 'tofu', name: 'Tofu', m2: 2.2, kind: 'plant', lv: [2, 3] },
+        { id: 'beans', name: 'Beans', m2: 7.3, kind: 'plant', lv: [1, 3] },
+        { id: 'chicken', name: 'Chicken', m2: 7.1, kind: 'animal', lv: [2] },
+        { id: 'pork', name: 'Pork', m2: 10.7, kind: 'animal', lv: [1, 2, 3] },
+        { id: 'milk', name: 'Milk', m2: 27.1, kind: 'animal', lv: [2, 3] },
+        { id: 'cheese', name: 'Cheese', m2: 39.8, kind: 'animal', lv: [1, 3] },
+        { id: 'beef', name: 'Beef', m2: 163.6, kind: 'animal', lv: [1, 2, 3] },
+      ],
+      ask: [
+        'Some foods need a tiny patch of land. Some need a lot. Guess! Tap the foods in order, from the least land to the most.',
+        'Each food here gives the same amount of protein, the stuff that builds muscles. Tap them in order, from the least land to the most.',
+        'Same protein, very different land. Predict the order from least to most, then check it against real measurements.',
+      ],
+      fair: [
+        'Beef needs the most land because cattle eat lots of grass before they grow up. Some of that grass grows where crops can’t.',
+        'Animals have to eat plants first, and that takes extra land. But a lot of grazing land is too steep, dry or rocky for crops, and cattle can use it. Beef from dairy herds needs much less land than the beef shown here, about 22.',
+        'These are world averages, and farms differ a lot. Worldwide, about 86% of what farm animals eat is stuff people don’t eat now, like grass and stalks. But some pasture and feed fields could grow food for people instead. The beef here is from cattle raised just for beef. Beef from dairy herds needs much less land, about 22.',
+      ],
+      tasks: [
+        [ { q: 'Which needs the most land?', a: 'Beef', w: ['Beans', 'Pork'], why: 'Look at the biggest square!' },
+          { q: 'Why do foods from animals often need more land?', a: 'The animals eat plants first', w: ['Animals plant the seeds', 'Barns are as big as cities'], why: 'You need land for the animal and for its food.' } ],
+        [ { q: 'The beef in this picture needs about how many times as much land as chicken?', a: 'About 23 times', w: ['About 2 times', 'About the same'], why: '163.6 divided by 7.1 is about 23.' },
+          { q: 'How can steep, rocky land still make food?', a: 'Cattle or sheep can graze on it', w: ['It can’t make any food', 'Plant wheat on the rocks'], why: 'They turn grass into milk and meat.' } ],
+        [ { q: 'Chicken isn’t in this picture. It needs 7.1 square meters, and beans need 7.3. What’s the fairest thing to say?', a: 'They need about the same land', w: ['Beans need far more land', 'Chicken needs no land'], why: 'The gap is tiny, and farms differ much more than that. Numbers this close are a tie.' },
+          { q: 'Why do scientists compare foods by protein, not by weight?', a: 'So it’s a fair match of what the food gives you', w: ['Protein is easier to spell', 'Weight can’t be measured'], why: 'A pound of milk is mostly water, so comparing pounds could fool you.' } ],
+      ],
+      done: [
+        'You measured dinner in squares of land!',
+        'Same protein, different land. Now you can explain why.',
+        'You checked a prediction against real data, and you kept it fair.',
+      ],
+    },
+
+    /* 4. Ways to Farm: what farmers do (sort), kept apart from what tests found (cards after the sort). */
+    ways: {
+      bins: [
+        { id: 'conv', name: 'Conventional', color: '#C9862A' },
+        { id: 'org', name: 'Organic', color: '#6FAE5A' },
+        { id: 'bio', name: 'Biodynamic', color: '#7A5AA0' },
+        { id: 'any', name: 'Any of them', color: '#3E86B8' },
+      ],
+      key: [
+        '<b>Conventional:</b> the most common way. It can use lab-made fertilizer and sprays. <b>Organic:</b> follows the government’s organic rules. <b>Biodynamic:</b> like organic, plus some special steps of its own.',
+        '<b>Conventional:</b> the most common way, with the most tools allowed. <b>Organic:</b> follows the USDA’s organic rules. <b>Biodynamic:</b> starts like organic, then adds its own special steps.',
+        '<b>Conventional:</b> the most common system. <b>Organic:</b> certified under USDA rules. <b>Biodynamic:</b> organic-style rules plus its own preparations, checked by a private group.',
+      ],
+      hint: { conv: 'Is it something lab-made that the others mostly can’t use?', org: 'Is it about the government’s label or rules?', bio: 'Is it one of the special extra steps?', any: 'Could every farmer do this?' },
+      cards: [
+        { t: 'Can use most lab-made (synthetic) fertilizers', a: 'conv', lv: 1, why: 'The other two mostly use things like compost and manure.' },
+        { t: 'Can use most lab-made weed killers, if they follow the label', a: 'conv', lv: 1, why: 'Organic and biodynamic rules don’t allow most of these.' },
+        { t: 'The green and white USDA seal has this word on it', a: 'org', lv: 1, why: 'The seal says “USDA Organic”.' },
+        { t: 'Buries cow horns packed with manure, then uses it on the fields', a: 'bio', lv: 1, why: 'That’s a special biodynamic step.' },
+        { t: 'Has its own special planting calendar, based on the Moon and stars', a: 'bio', lv: 1, why: 'Some other farmers plant by the Moon too, but this calendar was made for biodynamic farming.' },
+        { t: 'Checks the weather before planting', a: 'any', lv: 1, why: 'Every farmer watches the weather!' },
+        { t: 'Can grow corn one year and beans the next', a: 'any', lv: 1, why: 'Taking turns with crops helps any field.' },
+        { t: 'Can plant GMO seeds (seeds with genes changed in a lab)', a: 'conv', lv: 2, why: 'Organic and biodynamic farms can’t use them.' },
+        { t: 'Must follow the government’s National List of sprays to use the USDA seal', a: 'org', lv: 2, why: 'Organic farms can spray, but only with things the rules allow.' },
+        { t: 'Mixes herbs like yarrow and chamomile into compost in a special way', a: 'bio', lv: 2, why: 'These are called biodynamic preparations.' },
+        { t: 'Can plant cover crops to protect the soil', a: 'any', lv: 2, why: 'Roots hold soil no matter who planted them.' },
+        { t: 'The most common way to farm in the United States', a: 'conv', lv: 3, why: 'Most U.S. farmland is farmed this way.' },
+        { t: 'Must go 3 years without banned sprays to earn the green and white USDA seal', a: 'org', lv: 3, why: 'That’s in the USDA organic rules.' },
+        { t: 'Its label comes from a private group called Demeter', a: 'bio', lv: 3, why: 'The USDA seal and the Demeter label are different things.' },
+        { t: 'Can use a tractor steered by satellites', a: 'any', lv: 3, why: 'No farming rules ban a clever tractor.' },
+        { t: 'Tries to see the whole farm as one living thing', a: 'bio', lv: 3, why: 'That’s a main idea of biodynamic farming.' },
+      ],
+      /* what tests found: shown only after the sort, so practice and evidence stay apart */
+      found: [
+        ['Organic fields usually grow about one-fifth less food than conventional fields the same size.', 'Organic fields usually have more kinds of wild plants and bugs.', 'When scientists tested the cow horn mixes, they didn’t find good proof that they help.'],
+        ['In 115 studies, organic fields grew about one-fifth less food on the same land.', 'Organic fields had about 30% more kinds of living things, on average.', 'A review of tests found that biodynamic farms and organic farms usually do about the same. The special mixes rarely made a difference.'],
+        ['Across 115 studies, organic yields averaged about 19% lower. The gap shrank when organic farms rotated crops or grew several together and the conventional farms didn’t.', 'Organic fields had about 30% more kinds of living things on average. The cost is needing more land to grow the same food.', 'A 2013 review found the biodynamic preparations rarely improved anything beyond organic. Good compost and crop rotation help either way.'],
+      ],
+      tasks: [
+        [ { q: 'What did tests find about organic fields?', a: 'More kinds of plants and bugs, but less food', w: ['They grow twice as much', 'Nothing can live there'], why: 'Each way has something it does well.' } ],
+        [ { q: 'A label says a farm buries cow horns. What does that tell you?', a: 'What the farmer does, not whether it works', w: ['That it’s proven to work', 'That the food is unsafe'], why: 'To know if something works, you need a fair test.' } ],
+        [ { q: 'Organic fields have more wildlife but grow less food per acre. What’s the trade-off?', a: 'You may need more land for the same food', w: ['There isn’t one', 'You need fewer farms'], why: 'Good choices mean looking at both sides.' } ],
+      ],
+      done: [
+        'You can tell what farmers do from what tests found!',
+        'Doing something and proving it works are two different things. Nice work!',
+        'That’s real science: ask what’s done, then ask what’s been tested.',
+      ],
+    },
+
+    /* 5. Quick Quiz: 8 per level; the last one in each level looks back at an earlier deck */
+    quiz: [
+      [ // Level 1
+        { q: 'Which crop fills the most Ohio fields?', a: 'Soybeans', w: ['Pumpkins', 'Bananas'], why: 'Soybeans first, then corn.' },
+        { q: 'Most Ohio corn is grown for…', a: 'Animals and fuel', w: ['Corn on the cob', 'Decorations'], why: 'It’s called field corn.' },
+        { q: 'What do bees carry from flower to flower?', a: 'Pollen', w: ['Seeds', 'Water'], why: 'Pollen helps the flower grow into fruit.' },
+        { q: 'Which food comes from an animal?', a: 'Cheese', w: ['Tofu', 'Bread'], why: 'Cheese is made from milk. Tofu is made from soybeans.' },
+        { q: 'Which needs the most land?', a: 'Beef', w: ['Beans', 'Pork'], why: 'Cattle eat lots of grass while they grow.' },
+        { q: 'The green and white USDA seal says…', a: 'Organic', w: ['Delicious', 'Homemade'], why: 'It means the farm followed the organic rules.' },
+        { q: 'Most apple trees need pollen from…', a: 'A different kind of apple tree', w: ['A corn plant', 'Its own roots'], why: 'Bees do the delivering.' },
+        { q: 'Look back: which soil layer is best for growing food?', a: 'Topsoil', w: ['Bedrock', 'Subsoil'], why: 'Dark, soft and full of life.' },
+      ],
+      [ // Level 2
+        { q: 'What moves corn pollen?', a: 'Wind', w: ['Bees', 'Tractors'], why: 'It blows from the tassel to the silks.' },
+        { q: 'Hens eat mostly…', a: 'Corn and soybean meal', w: ['Apples and cheese', 'Grass and leaves'], why: 'So eggs start in crop fields.' },
+        { q: 'What does a buffer strip beside a stream do?', a: 'Catches soil and fertilizer', w: ['Keeps cows warm', 'Makes the stream faster'], why: 'It helps keep the water clean.' },
+        { q: 'Two apple trees bloom three weeks apart. Can they share pollen?', a: 'No, their flowers aren’t open together', w: ['Yes, any time', 'Only if it snows'], why: 'They need to bloom at the same time.' },
+        { q: 'Why does beef need so much land?', a: 'Cattle eat a lot of plants as they grow', w: ['Cattle need big houses', 'Beef grows on trees'], why: 'You need land for the animal and for its food.' },
+        { q: 'Can organic farmers use any sprays?', a: 'Yes, but only ones the rules allow', w: ['No, never', 'Yes, anything they like'], why: 'The National List says what’s allowed.' },
+        { q: 'Which could any farmer do?', a: 'Plant a cover crop', w: ['Use every lab-made spray and still be organic', 'Skip the soil'], why: 'Cover crops protect any field.' },
+        { q: 'Look back: how do soybeans get help with nitrogen?', a: 'Bacteria in their root bumps', w: ['Bees bring it', 'Worms carry it up the stem'], why: 'Remember Bean Root Bumps on the Cloud Deck?' },
+      ],
+      [ // Level 3
+        { q: 'Each silk on an ear of corn can become…', a: 'One kernel', w: ['One whole ear', 'One leaf'], why: 'A missed silk leaves a gap on the cob.' },
+        { q: 'Why won’t Jonagold pollinate a Gala tree well?', a: 'Its pollen hardly works', w: ['It has no flowers', 'Bees are scared of it'], why: 'Growers plant another kind nearby to do that job.' },
+        { q: 'Organic fields averaged about how much less food in 115 studies?', a: 'About 19% less', w: ['About 90% less', 'No less at all'], why: 'The gap was smaller when only the organic farms rotated their crops.' },
+        { q: 'Farm A gives 7.1 and Farm B gives 7.3. Farms usually differ by much more than that. So…', a: 'Call it a tie', w: ['Farm B is far bigger', 'Farm A is broken'], why: 'A tiny gap may not mean anything.' },
+        { q: 'Worldwide, about how much of what farm animals eat is stuff people don’t eat?', a: 'About 86%', w: ['About 5%', 'All of it'], why: 'It’s mostly grass, leaves, stalks and leftovers from crops.' },
+        { q: 'How do we know if a farming step really works?', a: 'Compare fields with and without it', w: ['Ask who shouts loudest', 'Read the label'], why: 'That’s a fair test.' },
+        { q: 'Extra fertilizer washing into Lake Erie can cause…', a: 'Harmful algae', w: ['Earthquakes', 'Saltier water'], why: 'Algae grow fast when they get extra plant food.' },
+        { q: 'Look back: which gas do plants take from the air to make food?', a: 'Carbon dioxide', w: ['Helium', 'Nitrogen gas'], why: 'Remember the Carbon Trail? Every crop starts that way.' },
+      ],
+    ],
+
+    /* 6. Paper Mission: Dinner Map (from the look book) */
+    mission: {
+      title: 'Dinner Map',
+      time: 'About 30 minutes, around dinner time',
+      where: 'The kitchen, with a grown-up',
+      supplies: ['One family dinner', 'The packages the food came in', 'A big sheet of paper', 'Colored pencils', 'A map or globe, if you have one'],
+      steps: [
+        ['Do this with a grown-up. Let them handle knives, the hot stove, raw meat and raw-meat packages. They can read those labels to you. Wash your hands before you start and again after touching packages.',
+         'Draw your dinner plate in the middle of the paper.',
+         'Ask what’s in the food. Draw each thing around the plate, like tomatoes, cheese or noodles.',
+         'Circle foods from plants in green. Circle foods from animals in orange. Leave things like salt, water and mushrooms plain. They’re neither!',
+         'Pick one package. With your grown-up, look for words like “Product of” or “Grown in”. Write down the place. “Distributed by” only tells you about the company.',
+         'Show your map at dinner and tell everyone one thing you found.'],
+        ['Do this with a grown-up. Let them handle knives, the hot stove, raw meat and raw-meat packages. They can read those labels to you. Wash your hands before you start and again after touching packages.',
+         'List every ingredient in one dinner. Look on the packages, too. Some foods hide a lot of ingredients!',
+         'Sort your list into two columns: plants and animals. Some foods, like pizza, need splitting up. Make a third column for things like salt, water and mushrooms.',
+         'Find where three of the foods came from. Look for “Product of” or “Grown in”. If the label doesn’t say, write “doesn’t say”. That counts as a finding! “Distributed by” tells you about the company, not where the food grew.',
+         'Mark the places on a map, or list them from closest to farthest.',
+         'Which food needed bees? Which one started in a corn or soybean field? Put a star by them.'],
+        ['Do this with a grown-up. Let them handle knives, the hot stove, raw meat and raw-meat packages. They can read those labels to you. Wash your hands before you start and again after touching packages.',
+         'List every ingredient in one dinner and sort it: plant, animal or neither (like salt, water and mushrooms).',
+         'Find where at least three came from. Count how many labels don’t say, and work out the fraction. “Distributed by” doesn’t count: that’s the company, not the farm.',
+         'Use a map’s scale to estimate how far each one traveled.',
+         'Pick one animal food and trace it back: what did the animal eat, and where did that grow? Draw the chain back to the Sun.',
+         'Plan one swap for next time, like something grown in Ohio or something in season. Share your reason at dinner.'],
+      ],
+      why: 'Almost every food goes back to plants, and plants run on sunlight. A dinner can link farms in lots of places. Labels tell part of the story, and noticing what they leave out is good detective work.',
+    },
+  },
+
+  /* ================= Zone 5: Energy (Tomás, the Engine Room) =================
+     Energy Lab teaches forms of energy, circuits and running a town through a day. This deck is about what making electricity does to Earth. */
+  energy: {
+    hello: [
+      'Welcome to the Engine Room! Flip a switch and a light comes on. But where did that electricity come from? Let’s look.',
+      'Electricity has to be made somewhere, every second of the day. Let’s find out how, and what it leaves behind.',
+      'Every way of making electricity has a cost. Bring your number brain. We’re going to compare them fairly.',
+    ],
+    stations: [
+      { id: 'grid', title: 'Power Map', blurb: 'Tap each part. See how electricity gets made.', badge: 'Power Mapper' },
+      { id: 'swap', title: 'Swap the Grid', blurb: 'Trade power blocks to cut the carbon.', badge: 'Carbon Cutter' },
+      { id: 'fuels', title: 'Will It Run Out?', blurb: 'Sort energy sources. Then weigh the good and the tricky.', badge: 'Source Sorter' },
+      { id: 'watts', title: 'Watt Watch', blurb: 'Guess what uses the most electricity at home.', badge: 'Watt Watcher' },
+      { id: 'quiz', title: 'Quick Quiz', blurb: 'Eight questions at your level.', badge: 'Engine Room Expert' },
+      { id: 'mission', title: 'Paper Mission: Standby Hunt', blurb: 'Find the things that are never really off.', badge: 'Standby Sleuth', paper: true },
+    ],
+
+    /* 1. Power Map. Shares: EIA, U.S. utility-scale generation, 2025 (preliminary, rounded). */
+    grid: {
+      spots: [
+        { id: 'wind', name: 'Wind turbines', say: ['Wind pushes the blades around. The spinning makes electricity. No wind, no power.', 'Wind turns the blades, and the blades turn a generator inside the box at the top. Nothing burns.', 'The blades spin a generator, where magnets and coils of wire move past each other and push electricity along. Wind made about 11% of U.S. electricity in 2025.'] },
+        { id: 'sun', name: 'Solar panels', say: ['Sunlight hits the panels and turns into electricity. At night they rest.', 'Solar panels turn light straight into electricity. They’re the odd one out here: nothing spins!', 'Solar cells turn light straight into electricity, with no spinning generator. Solar power plants made about 7% of U.S. electricity in 2025.'] },
+        { id: 'dam', name: 'Dam', say: ['Water rushes down through the dam and spins a big wheel. The spinning makes electricity.', 'Falling water spins a wheel called a turbine, and the turbine spins a generator. A dam can also change a river for its fish.', 'The Ohio River makes power too. The city of Hamilton, Ohio, runs a plant at Meldahl Dam that can make 105 megawatts.'] },
+        { id: 'plant', name: 'Power plant', say: ['This plant burns fuel to boil water. The steam spins a big wheel to make electricity. Smoke and gases go up the chimney.', 'Heat boils water, and steam spins a turbine. Many plants burn coal or gas for the heat. That lets carbon dioxide out through the chimney.', 'Coal plants boil water to spin a turbine with steam. Many gas plants also spin one with the hot gas itself. Nuclear plants boil water too, but they split atoms instead of burning anything.'] },
+        { id: 'tower', name: 'Cooling tower', say: [null, 'Surprise: the white puff from this wide tower isn’t smoke. It’s a cloud of tiny water drops, because the tower cools hot water.', 'This tower cools the plant’s water, so its white puff is water, not smoke. The gases from burning fuel leave by the tall, thin chimney.'] },
+        { id: 'wires', name: 'Power lines', say: ['Tall towers hold up the wires that carry electricity to homes. Never climb one or play near it.', 'Wires join the power plants and homes in one big network called the grid. Stay far away from power lines, and tell a grown-up if one is down.', 'The grid has to make almost exactly as much electricity as people use, every second. About 5% is lost as heat along the way.'] },
+        { id: 'homes', name: 'Homes', say: ['The electricity ends up here. It runs lights, the fridge and the TV.', 'Homes use electricity from many places at once. You can’t tell which plant made the bit in your lamp.', 'More than half of the energy a typical U.S. home uses, counting gas and oil too, goes to heating and cooling the air. Small savings there can beat big savings on lights.'] },
+      ],
+      mix: [ // percent, largest first
+        { name: 'Natural gas', pct: 41, kind: 'fossil' }, { name: 'Nuclear', pct: 18, kind: 'nuke' }, { name: 'Coal', pct: 17, kind: 'fossil' },
+        { name: 'Wind', pct: 11, kind: 'renew' }, { name: 'Solar', pct: 7, kind: 'renew' }, { name: 'Hydro (dams)', pct: 6, kind: 'renew' },
+      ],
+      mixNote: 'About how the United States made its electricity in 2025. This counts power plants, not panels on roofs. The numbers are rounded, and a few tiny sources are left out.',
+      tasks: [
+        [{ q: 'What spins to make electricity at a dam?', a: 'A wheel pushed by falling water', w: ['A fish', 'A solar panel'], why: 'It’s called a turbine.' },
+         { q: 'Look at the bars. What makes the most electricity in the United States?', a: 'Natural gas', w: ['Solar', 'Dams'], why: 'It has the longest bar by far.' }],
+        [{ q: 'Which one makes electricity without spinning anything?', a: 'Solar panels', w: ['Wind turbines', 'Dam'], why: 'Light turns straight into electricity in a solar panel.' },
+         { q: 'What is the white puff from the wide cooling tower?', a: 'Tiny water drops', w: ['Smoke', 'Dust'], why: 'The tower cools hot water. The thin chimney is the one that lets out gases.' }],
+        [{ q: 'Add up natural gas and coal. About how much of U.S. electricity came from them?', a: '58%', w: ['35%', '80%'], why: '41 + 17 = 58, so more than half.' },
+         { q: 'What do a coal plant and a nuclear plant have in common?', a: 'Both boil water to spin a turbine', w: ['Both burn fuel', 'Both need wind'], why: 'Only the source of the heat is different.' }],
+      ],
+      done: ['You followed electricity all the way home!', 'Spinning, steam and sunlight. You know how the grid works.', 'You can read a whole power grid, and the data behind it.'],
+    },
+
+    /* 2. Swap the Grid: ten blocks set out like the U.S. mix. Carbon points: IPCC 2014 life-cycle medians, rounded to the nearest 100 g per kWh (coal 820, gas 490, the rest under 50). */
+    swap: {
+      kinds: {
+        coal: { name: 'Coal', c: 8, steady: true }, gas: { name: 'Gas', c: 5, steady: true }, nuke: { name: 'Nuclear', c: 0, steady: true },
+        hydro: { name: 'Dam', c: 0, steady: true }, wind: { name: 'Wind', c: 0 }, sun: { name: 'Solar', c: 0 },
+      },
+      start: ['gas', 'gas', 'gas', 'gas', 'coal', 'coal', 'nuke', 'nuke', 'wind', 'sun'],
+      rules: [
+        { swaps: 3, goal: 18, steady: 0, hydro: 10, add: ['wind', 'sun', 'hydro'] },
+        { swaps: 4, goal: 15, steady: 5, hydro: 10, add: ['wind', 'sun', 'gas'] },
+        { swaps: 5, goal: 10, steady: 5, hydro: 1, add: ['wind', 'sun', 'hydro', 'gas'] },
+      ],
+      ask: [
+        'These ten blocks are the country’s power. Some let out carbon. Tap a block, then pick a new one. You get 3 swaps to cut the carbon in half!',
+        'Cut the carbon to 15 or less with up to 4 swaps. But wind can stop and the Sun sets, so keep at least 5 blocks that work on a still, dark night.',
+        'Get the carbon to 10 or less with up to 5 swaps, and keep 5 blocks that work on a still, dark night. There’s only one good spot left for a new dam.',
+      ],
+      note: 'Carbon points come from scientists’ estimates, counting the fuel and the building. Coal lets out the most carbon, and gas a bit over half as much. The others let out so little that they round to 0. This is a simple model. Real swaps take years, cost money and need new wires. Batteries help too.',
+      hint: 'Hint: which kind of block has the most carbon points? Start there.',
+      tasks: [
+        [{ q: 'Which swap cuts the most carbon?', a: 'Coal to wind', w: ['Gas to wind', 'Solar to wind'], why: 'Coal has the most carbon points, so taking it away helps most.' }],
+        [{ q: 'Why not swap every block for wind and solar in this game?', a: 'You still need power on a still, dark night', w: ['Wind costs too many points', 'The Sun is too hot'], why: 'Batteries, dams and other steady sources help fill the gap.' },
+         { q: 'Swap one coal block for a gas block. What happens to the carbon?', a: 'It drops by 3', w: ['It goes to 0', 'It goes up by 3'], why: '8 − 5 = 3. It’s better, but not zero.' }],
+        [{ q: 'Coal lets out about 820 grams per unit of electricity, and gas about 490. About what fraction of coal’s carbon is gas?', a: 'Three fifths', w: ['One tenth', 'Nine tenths'], why: '490 ÷ 820 is about 0.6.' },
+         { q: 'Building a wind turbine takes steel and concrete. Is its carbon really zero?', a: 'No, but it’s tiny next to coal', w: ['Yes, exactly zero', 'No, it’s more than coal'], why: 'Counting the building, wind is about 11 grams and coal is about 820.' }],
+      ],
+      done: ['You cut the carbon in half!', 'Less carbon, and the lights stay on at night. That’s the real puzzle engineers work on.', 'You solved it with real limits: steady power, few rivers and only a handful of swaps.'],
+    },
+
+    /* 3. Will It Run Out? EIA's grouping: renewable, fossil fuels, and uranium (nonrenewable, not a fossil fuel). */
+    fuels: {
+      bins: [
+        { id: 'renew', name: 'Renewable', color: '#3F9A5F' }, { id: 'fossil', name: 'Fossil fuel', color: '#B4562A' }, { id: 'nuke', name: 'Nuclear fuel', color: '#7A5AA0' },
+      ],
+      key: [
+        '<b>Renewable:</b> nature keeps making more. <b>Fossil fuel:</b> made from living things buried long, long ago. It can run out. <b>Nuclear fuel:</b> a special metal from the ground. It can run out too.',
+        '<b>Renewable:</b> nature refills it quickly. <b>Fossil fuel:</b> made from living things buried for millions of years. People burn it for energy. <b>Nuclear fuel:</b> uranium, a metal that gives heat when its atoms split.',
+        '<b>Renewable:</b> refilled within a human lifetime. <b>Fossil fuel:</b> ancient carbon, millions of years old. <b>Nuclear fuel:</b> nonrenewable, but with no ancient carbon to burn.',
+      ],
+      hint: { renew: 'Does nature make more of it all the time?', fossil: 'Did it come from living things buried long ago?', nuke: 'Is it about uranium or splitting atoms?' },
+      ask: 'Where does each one belong? Tap the best fit.',
+      cards: [
+        { t: 'Sunlight', a: 'renew', lv: 1, why: 'The Sun will keep shining for billions of years.' },
+        { t: 'Wind', a: 'renew', lv: 1, why: 'The Sun warms the air unevenly, and that keeps wind blowing.' },
+        { t: 'A rushing river', a: 'renew', lv: 1, why: 'The water cycle refills rivers with rain and snow.' },
+        { t: 'Coal', a: 'fossil', lv: 1, why: 'Coal is made from swamp plants that were buried long ago.' },
+        { t: 'Natural gas', a: 'fossil', lv: 1, why: 'It formed deep underground from tiny buried living things.' },
+        { t: 'Gasoline for a car', a: 'fossil', lv: 1, why: 'Gasoline is made from oil, and oil is a fossil fuel.' },
+        { t: 'Uranium, a metal that can give off lots of heat', a: 'nuke', lv: 1, why: 'Nuclear power plants use it.' },
+        { t: 'Heat from deep inside the Earth', a: 'renew', lv: 2, why: 'It’s called geothermal energy. The Earth keeps making more heat.' },
+        { t: 'Firewood, when new trees are planted', a: 'renew', lv: 2, why: 'New trees can grow back in a few decades. Burning wood does make smoke, though.' },
+        { t: 'Oil pumped from deep underground', a: 'fossil', lv: 2, why: 'It took millions of years to form.' },
+        { t: 'Heats water by splitting tiny atoms', a: 'nuke', lv: 2, why: 'Nothing burns in a nuclear reactor.' },
+        { t: 'Made from swamp plants buried for millions of years', a: 'fossil', lv: 2, why: 'That’s how coal forms.' },
+        { t: 'Car fuel called ethanol, made from corn', a: 'renew', lv: 3, why: 'Farmers can grow more corn next year. You saw it on the Ohio Flyover!' },
+        { t: 'Gas that rotting food makes in a landfill', a: 'renew', lv: 3, why: 'People keep making food scraps, so it counts as renewable.' },
+        { t: 'Can run out, but was never alive', a: 'nuke', lv: 3, why: 'Uranium is a metal in rocks. It isn’t a fossil fuel.' },
+        { t: 'Propane for a grill', a: 'fossil', lv: 3, why: 'Propane comes from natural gas and oil.' },
+        { t: 'Formed from tiny sea life buried under mud', a: 'fossil', lv: 3, why: 'That’s how most oil and natural gas began.' },
+        { t: 'Leaves used fuel that must be stored safely for thousands of years', a: 'nuke', lv: 3, why: 'There isn’t much of it, but it has to be guarded for a very long time.' },
+      ],
+      found: [ // renewable, fossil, nuclear: what it does well, and what is tricky
+        ['Good: it won’t run out, and sun, wind and water power don’t make smoke. Tricky: the wind can stop, and the Sun sets.', 'Good: it works day and night. Tricky: burning it makes dirty air and carbon dioxide, which warms the Earth.', 'Good: it works day and night without smoke. Tricky: its used fuel stays dangerous for a very long time.'],
+        ['Good: it won’t run out, and most kinds add very little carbon. Tricky: wind and sun come and go, and big projects need land or change rivers.', 'Good: it’s easy to store and use any time. Tricky: burning it pollutes the air and adds carbon dioxide to the Greenhouse Blanket.', 'Good: steady power with very little carbon. Tricky: plants cost a lot to build, and used fuel must be guarded.'],
+        ['Good: very low carbon, and sun and wind cost nothing as fuel. Tricky: output rises and falls, so grids need storage, long wires or backup.', 'Good: stored energy you can call on in minutes or hours. Tricky: it moves carbon buried for millions of years into the air, and dirty air harms people’s lungs.', 'Good: steady, and about as low in carbon as wind. Tricky: it’s slow and costly to build, and used fuel must be stored safely for thousands of years.'],
+      ],
+      foundTitles: ['Renewable', 'Fossil fuels', 'Nuclear'],
+      tasks: [
+        [{ q: 'Which of these could run out one day?', a: 'Coal', w: ['Wind', 'Sunlight'], why: 'Nature takes millions of years to make more coal.' }],
+        [{ q: 'Someone says, “Nuclear isn’t renewable, so it must be a fossil fuel.” Is that right?', a: 'No, uranium was never alive', w: ['Yes, they’re the same thing', 'Yes, because it burns'], why: 'It can run out, but it’s a metal from rocks.' }],
+        [{ q: 'Which sentence is the fairest?', a: 'Every source does something well and has a cost', w: ['Renewables have no downsides', 'Fossil fuels do nothing well'], why: 'Good choices compare the whole picture. The size of each cost matters, too.' }],
+      ],
+      done: ['You know what can run out and what keeps coming!', 'You can sort the sources and say what’s tricky about each one.', 'Fair comparing is what real energy planners do.'],
+    },
+
+    /* 4. Watt Watch: typical wattages (Penn State appliance table, within its range); LED 9 W and old bulb 60 W give about the same light. Level 3 uses watt-hours = watts x hours. */
+    watts: {
+      items: [
+        { id: 'led', name: 'LED bulb', w: 9 }, { id: 'laptop', name: 'Laptop', w: 50 }, { id: 'old', name: 'Old-style bulb', w: 60 },
+        { id: 'micro', name: 'Microwave', w: 1000 }, { id: 'hair', name: 'Hair dryer', w: 1500 }, { id: 'dryer', name: 'Electric clothes dryer', w: 3000 },
+      ],
+      sets: [
+        { unit: 'watts', list: [['led'], ['laptop'], ['hair'], ['dryer']] },
+        { unit: 'watts', list: [['led'], ['old'], ['micro'], ['hair'], ['dryer']] },
+        { unit: 'watt-hours', list: [['led', 8, '8 hours'], ['laptop', 2, '2 hours'], ['hair', 1 / 6, '10 minutes'], ['old', 8, '8 hours'], ['dryer', 1, '1 hour']] },
+      ],
+      ask: [
+        'All of these use electricity. Some sip it and some gulp it! Tap them in order, from the one that uses the least to the one that uses the most.',
+        'A watt tells how fast something uses energy. Predict the order, from the fewest watts to the most.',
+        'Now time counts too! Watts times hours gives watt-hours, the energy used. Predict the order, from the least energy to the most.',
+      ],
+      note: [
+        'Things that make heat use the most. An electric clothes dryer makes heat and spins, too.',
+        'Things that make heat use the most watts. An LED bulb gives about as much light as the old bulb with much less energy, because the old bulb wastes most of its energy as heat.',
+        'A small thing left on for hours can use more than a big thing used for minutes. The old bulb beat the hair dryer!',
+      ],
+      small: 'These are typical numbers. Yours at home may be higher or lower. The label on each thing tells you.',
+      tasks: [
+        [{ q: 'What do the biggest users have in common?', a: 'They make heat', w: ['They are blue', 'They are quiet'], why: 'Making heat takes a lot of energy.' },
+         { q: 'What’s an easy way to use less?', a: 'Turn off lights when you leave', w: ['Leave the fridge open', 'Run a half-empty dryer'], why: 'Little savings add up when everyone helps.' }],
+        [{ q: 'An old bulb uses 60 watts and an LED uses 9. How many watts do you save by switching?', a: '51', w: ['69', '6'], why: '60 − 9 = 51, for about the same light.' },
+         { q: 'Which saves the most energy?', a: 'Hanging one load of clothes to dry', w: ['Closing a laptop for a minute', 'Turning off one LED for a minute'], why: 'The dryer has the longest bar by far.' }],
+        [{ q: 'A 1,500-watt heater runs for 2 hours. How much energy does it use?', a: '3,000 watt-hours', w: ['750 watt-hours', '1,502 watt-hours'], why: '1,500 × 2 = 3,000. That’s 3 kilowatt-hours.' },
+         { q: 'Heating and cooling use more than half of a typical home’s energy. What helps most?', a: 'Turning the heat down a few degrees at night', w: ['Unplugging one phone charger', 'Using a smaller night light'], why: 'Work on the biggest user first.' }],
+      ],
+      done: ['You know what sips and what gulps!', 'Watch the heat makers. That’s where the big savings are.', 'Watts times time: now you can work out the energy of anything.'],
+    },
+
+    /* 5. Quick Quiz: 8 per level; the last one in each level looks back at an earlier deck */
+    quiz: [
+      [
+        { q: 'What pushes the blades of a wind turbine?', a: 'Moving air', w: ['Falling water', 'Steam'], why: 'Wind is moving air.' },
+        { q: 'When do solar panels rest?', a: 'At night', w: ['At noon', 'On Mondays'], why: 'They need light.' },
+        { q: 'Which one is a fossil fuel?', a: 'Coal', w: ['Wind', 'Sunlight'], why: 'Coal is made from plants buried long ago.' },
+        { q: 'Which one won’t run out?', a: 'Wind', w: ['Oil', 'Coal'], why: 'The Sun keeps the air moving.' },
+        { q: 'How does electricity get to your home?', a: 'Through wires', w: ['In trucks', 'In water pipes'], why: 'The wires and power plants together are called the grid.' },
+        { q: 'Which uses the most electricity?', a: 'An electric clothes dryer', w: ['An LED bulb', 'A laptop'], why: 'Making heat takes lots of energy.' },
+        { q: 'You see a power line on the ground. What do you do?', a: 'Stay far away and tell a grown-up', w: ['Move it with a stick', 'Step over it'], why: 'A line on the ground can still be dangerous.' },
+        { q: 'Look back at the Flyover Gallery. What do bees carry between flowers?', a: 'Pollen', w: ['Seeds', 'Rain'], why: 'That’s how apples get their start.' },
+      ],
+      [
+        { q: 'What does a generator use to make electricity?', a: 'Spinning', w: ['Smoke', 'Sound'], why: 'Wind, water or steam can do the spinning.' },
+        { q: 'What does a cooling tower’s white puff contain?', a: 'Tiny water drops', w: ['Black smoke', 'Sand'], why: 'It’s a little cloud, not smoke.' },
+        { q: 'What makes most of Ohio’s electricity?', a: 'Natural gas', w: ['Dams', 'Wind'], why: 'Gas comes first in Ohio, and coal is second.' },
+        { q: 'Burning which fuel lets out the most carbon for the same electricity?', a: 'Coal', w: ['Natural gas', 'Uranium'], why: 'Gas is a bit over half of coal, and uranium isn’t burned.' },
+        { q: 'Is uranium a fossil fuel?', a: 'No, it’s a metal from rocks', w: ['Yes, it’s made of dead plants', 'Yes, it’s a kind of oil'], why: 'It can run out, but it was never alive.' },
+        { q: 'What can save solar power for the evening?', a: 'A battery', w: ['A mirror', 'A cooling tower'], why: 'It fills up in the day and empties after dark.' },
+        { q: 'Why does an LED bulb save energy?', a: 'It wastes less as heat', w: ['It makes no light', 'It uses sunlight'], why: 'LEDs use at least 75% less than old-style bulbs.' },
+        { q: 'Look back at the Greenhouse Blanket. What does extra carbon dioxide do?', a: 'Holds in more heat', w: ['Blocks the wind', 'Makes the Sun brighter'], why: 'It makes the blanket thicker.' },
+      ],
+      [
+        { q: 'About how much U.S. electricity came from wind, solar and dams together in 2025?', a: 'About one quarter', w: ['About one tenth', 'About three quarters'], why: '11 + 7 + 6 = 24%.' },
+        { q: 'Why is solar different from almost every other power source?', a: 'It needs no turbine', w: ['It makes the most carbon', 'It works best at night'], why: 'Light turns straight into electricity.' },
+        { q: 'What must a grid balance every second?', a: 'Electricity made and electricity used', w: ['Coal and gas', 'Wind and rain'], why: 'If they don’t match, the power can fail.' },
+        { q: 'Coal is about 820 grams of carbon dioxide per kilowatt-hour, and wind is about 11. About how many times more is coal?', a: '75 times', w: ['8 times', '800 times'], why: '820 ÷ 11 is about 75.' },
+        { q: 'A 50-watt laptop runs for 4 hours. How many watt-hours is that?', a: '200', w: ['54', '12.5'], why: '50 × 4 = 200.' },
+        { q: 'Which is nonrenewable but not a fossil fuel?', a: 'Uranium', w: ['Natural gas', 'Geothermal heat'], why: 'It’s a metal, and only so much can be mined.' },
+        { q: 'About how much of a home’s electricity can standby power use?', a: 'About 5 to 10%', w: ['About 50%', 'Exactly 0%'], why: 'That’s the usual range scientists give for homes.' },
+        { q: 'Look back at the Carbon Trail. Why does burning coal add carbon to today’s air?', a: 'Its carbon was buried for millions of years', w: ['Coal eats oxygen forever', 'It makes brand-new atoms'], why: 'It moves old carbon out of the ground and into the air.' },
+      ],
+    ],
+
+    /* 6. Paper Mission */
+    mission: {
+      title: 'Standby Hunt',
+      time: 'About 20 minutes, after dark if you can',
+      where: 'One room at home, with a grown-up',
+      supplies: ['Paper on a clipboard or a hard book', 'A pencil', 'A flashlight', 'A grown-up to do any unplugging'],
+      steps: [
+        ['Do this with a grown-up. Look, but don’t touch plugs, outlets or cords. Only the grown-up unplugs things. Don’t turn off or unplug the fridge, the internet box, alarms or anything medical.',
+         'Pick one room. Turn everything off the normal way.',
+         'Clear the floor. Turn off the lights and use a flashlight if you walk. Look for little lights and glowing clocks. Those things are still sipping electricity! Skip anything that runs on batteries.',
+         'Turn the lights back on. Draw each thing you found.',
+         'Count them. Write the number big at the top of your page.',
+         'Ask your grown-up which ones could be switched all the way off. Put a star by those.'],
+        ['Do this with a grown-up. Look, but don’t touch plugs, outlets or cords. Only the grown-up unplugs things. Don’t turn off or unplug the fridge, the internet box, alarms or anything medical.',
+         'Pick one room. Before you look, write down your guess: how many things use electricity while they’re “off”?',
+         'Clear the floor. Turn everything off, then the lights, and use a flashlight if you walk. Skip anything that runs on batteries. Hunt for little lights, clocks and warm chargers. Let the grown-up check if a charger is warm.',
+         'Make a table: the thing, the clue you saw, and whether it needs to stay on.',
+         'Compare your count to your guess.',
+         'Choose one thing with your grown-up to switch off fully every night. A power strip with a switch can turn off several at once.'],
+        ['Do this with a grown-up. Look, but don’t touch plugs, outlets or cords. Only the grown-up unplugs things. Don’t turn off or unplug the fridge, the internet box, alarms or anything medical.',
+         'Pick one room and predict how many things draw power while they’re “off”.',
+         'Clear the floor. Hunt with the lights out, and use a flashlight if you walk. Count only things that plug in. Make a table: the thing, the clue, and whether it needs to stay on.',
+         'Estimate: say each one uses 2 watts all day. Multiply your count by 2, then by 24. That’s watt-hours in one day.',
+         'Multiply by 365, then divide by 1,000. That’s kilowatt-hours in a year. With your grown-up, find the price of 1 kilowatt-hour on the electric bill and work out the cost.',
+         'Some things have no light but still use power. What does that mean for your count? Write one sentence about what your method might miss.'],
+      ],
+      why: 'Many machines keep sipping electricity while they wait for a remote, a button or a clock. In many homes it adds up to about 5 to 10% of the electricity. Finding it is the first step to saving it.',
+    },
+  },
+
   credits: [
-    'Crew, Skyship map, water cycle, bean root, greenhouse, soil layer and spoonful scenes, and station pictures: Bryan’s Image Playground art, made from the Earth Lab drawings.',
+    'Crew, Skyship map, water cycle, bean root, greenhouse, soil layer, spoonful, soil clock, farm and power scenes, apple trees, bee, power sources, carbon trail stops and station pictures: Bryan’s Image Playground art, made from the Earth Lab drawings.',
     'All other pictures drawn in code; no photos.',
     'Carbon dioxide: NOAA Global Monitoring Laboratory, Mauna Loa Observatory yearly averages, 1959 to 2025.',
+    'Land for each food: Poore and Nemecek, Science, 2018 (world averages), as charted by Our World in Data.',
+    'Ohio farms: USDA 2022 Census of Agriculture, USDA crop reports for 2025, and the Ohio Department of Agriculture.',
+    'Organic yields: Ponisio and others, 2015. Living things on organic farms: Tuck and others, 2014. Biodynamic preparations: Chalker-Scott, 2013. Animal feed: Mottet and others (FAO), 2017.',
+    'U.S. electricity: U.S. Energy Information Administration, 2025 (preliminary). Carbon for each source: IPCC, 2014, middle values, counting building and fuel, and other warming gases as carbon dioxide. Heating and cooling share: EIA home energy survey, 2020.',
+    'Appliance watts: Penn State EGEE 102 table. LED savings: U.S. Department of Energy. Standby power: Lawrence Berkeley National Laboratory. Meldahl Dam: American Municipal Power.',
     'Cincinnati temperatures: NOAA NCEI Global Summary of the Year for the Cincinnati/Northern Kentucky airport, decade averages as listed by Current Results.',
   ],
 };

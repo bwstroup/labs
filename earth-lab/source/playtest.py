@@ -5,7 +5,8 @@ HERE = os.path.dirname(os.path.abspath(__file__)); URL = 'file://' + os.path.joi
 SHOT = sys.argv[1] if len(sys.argv) > 1 else None
 SIZES = {'ipad-land': (1180, 820), 'ipad-port': (820, 1180), 'phone': (390, 844)}
 if os.environ.get('SIZE'): SIZES = {os.environ['SIZE']: SIZES[os.environ['SIZE']]}  # run one size, so the three can run side by side
-ZONES = [('cycles', 1, ['loop', 'carbon', 'roots', 'sort', 'quiz', 'mission']), ('weather', 2, ['wvc', 'blanket', 'curve', 'stripes', 'quiz', 'mission']), ('soil', 3, ['core', 'spoon', 'grains', 'clock', 'quiz', 'mission'])]
+ZONES = [('cycles', 1, ['loop', 'carbon', 'roots', 'sort', 'quiz', 'mission']), ('weather', 2, ['wvc', 'blanket', 'curve', 'stripes', 'quiz', 'mission']), ('soil', 3, ['core', 'spoon', 'grains', 'clock', 'quiz', 'mission']), ('farming', 4, ['flyover', 'pollen', 'land', 'ways', 'quiz', 'mission']), ('energy', 5, ['grid', 'swap', 'fuels', 'watts', 'quiz', 'mission'])]
+if os.environ.get('DECKS'): ZONES = [z for z in ZONES if str(z[1]) in os.environ['DECKS']]  # e.g. DECKS=45 runs only decks 4 and 5
 problems = []
 def hscroll(pg, where):
     w = pg.evaluate('[document.documentElement.scrollWidth, window.innerWidth]')
@@ -14,24 +15,31 @@ def solve(pg, name, where):
     # finish a station by always picking the right answer (one wrong tap first, to check the oops path)
     for _ in range(60):
         done = pg.evaluate('''(name) => {
-          const Z = EARTH.cycles, X = EARTH.weather, O = EARTH.soil, $ = s => document.querySelector(s), L = JSON.parse(localStorage.getItem('earthlab.v1') || '{"level":1}').level || 1;
-          const next = $('#snext,#cnext,#qnext,#tnext'); if (next) { next.click(); return 'next'; }
+          const Z = EARTH.cycles, X = EARTH.weather, O = EARTH.soil, F = EARTH.farming, N = EARTH.energy, $ = s => document.querySelector(s), L = JSON.parse(localStorage.getItem('earthlab.v1') || '{"level":1}').level || 1;
+          const next = $('#snext,#cnext,#qnext,#tnext,#pnext'); if (next) { next.click(); return 'next'; }
           const th = $('#tbox h3');
-          if (th) { const all = [...X.curve.tasks.flat(), ...X.stripes.tasks.flat(), ...X.blanket.check, ...O.core.tasks.flat(), ...O.clock.tasks.flat()], t = all.find(t => t.q === th.textContent); if (!t) return 'nocard:' + th.textContent;
+          if (th) { const all = [...X.curve.tasks.flat(), ...X.stripes.tasks.flat(), ...X.blanket.check, ...O.core.tasks.flat(), ...O.clock.tasks.flat(), ...F.flyover.tasks.flat(), ...F.pollen.tasks.flat(), ...F.land.tasks.flat(), ...F.ways.tasks.flat(), ...N.grid.tasks.flat(), ...N.swap.tasks.flat(), ...N.fuels.tasks.flat(), ...N.watts.tasks.flat()], t = all.find(t => t.q === th.textContent); if (!t) return 'nocard:' + th.textContent;
             [...document.querySelectorAll('#tbox [data-a]')].find(b => b.dataset.a === t.a).click(); return 'pick'; }
           if (name === 'blanket') { const b = document.querySelector('.segbtn[aria-pressed="false"]:not([data-seen])'); if (b) { b.dataset.seen = 1; b.click(); return 'pick'; } return 'end'; }
           if (name === 'curve' || name === 'stripes') { if (name === 'stripes' && !document.querySelector('.stripe.sel')) { document.querySelector('.stripe[data-i="6"]').dispatchEvent(new MouseEvent('click', {bubbles: true})); return 'pick'; } return 'end'; }
           if (name === 'loop') { const J = Z.loop.journeys[L - 1], k = document.querySelectorAll('#loopArt .node.done').length; if (k >= J.stops.length) return 'end';
             document.querySelector(`#loopArt .node[data-s="${J.stops[k].at}"]`).dispatchEvent(new MouseEvent('click', {bubbles: true})); return 'pick'; }
-          if (name === 'core' || name === 'spoon') { const n = [...document.querySelectorAll(`#${name}Art .node:not(.seen)`)]; if (!n.length) { const z = name === 'spoon' && document.querySelector('#zseg .segbtn[aria-pressed="false"]:not([data-seen])'); if (z) { z.dataset.seen = 1; z.click(); return 'pick'; } return 'end'; } n[0].dispatchEvent(new MouseEvent('click', {bubbles: true})); return 'pick'; }
+          if (name === 'core' || name === 'spoon' || name === 'flyover' || name === 'grid') { const n = [...document.querySelectorAll(`#${name}Art .node:not(.seen)`)]; if (!n.length) { const z = name === 'spoon' && document.querySelector('#zseg .segbtn[aria-pressed="false"]:not([data-seen])'); if (z) { z.dataset.seen = 1; z.click(); return 'pick'; } return 'end'; } n[0].dispatchEvent(new MouseEvent('click', {bubbles: true})); return 'pick'; }
+          if (name === 'pollen') { if (/All 3/.test($('#polNo').textContent)) return 'end'; const k = +$('#polNo').textContent.match(/\\d+/)[0] - 1, r = F.pollen.rounds[L - 1][k], goal = r.trees[r.g][0];
+            const i = r.trees.findIndex(([t, s], j) => j !== r.g && s === 'open' && t !== goal && t !== 'Jonagold'); $(`.treebtn[data-i="${i}"]`).click(); $(`.treebtn[data-i="${r.g}"]`).click(); return $('#pnext') ? 'pick' : 'nocard:pollen ' + k; }
+          if (name === 'land') { const go = $('#landGo'); if (!go) return 'end'; F.land.foods.filter(f => f.lv.includes(L)).sort((a, b) => a.m2 - b.m2).forEach(f => $(`.rankbtn[data-f="${f.id}"]`).click()); go.click(); return /whole order/.test($('#landBox').textContent) ? 'pick' : 'nocard:land'; }
+          if (name === 'swap') { if (document.querySelector('.blk:disabled')) return 'end'; const plan = [['wind', 'sun', 'wind'], ['wind', 'sun', 'wind', 'sun'], ['wind', 'sun', 'hydro', 'wind']][L - 1], i = [4, 5, 0, 1].find(i => !document.querySelector(`.blk[data-i="${i}"]`).classList.contains('new')), n = document.querySelectorAll('.blk.new').length;
+            $(`.blk[data-i="${i}"]`).click(); const b = $(`#swPick [data-k="${plan[n]}"]`); if (!b) return 'nocard:swap ' + n; b.click(); return 'pick'; }
+          if (name === 'watts') { const go = $('#wattGo'); if (!go) return 'end'; N.watts.sets[L - 1].list.map(([id, h]) => [id, N.watts.items.find(x => x.id === id).w * (h || 1)]).sort((a, b) => a[1] - b[1]).forEach(([id]) => $(`.rankbtn[data-f="${id}"]`).click()); go.click(); return /whole order/.test($('#wattBox').textContent) ? 'pick' : 'nocard:watts'; }
+          if ((name === 'ways' || name === 'fuels') && $('.found')) return 'end';
           if (name === 'clock') { const b = $('#clkNext'); if (b && b.style.display !== 'none') { b.click(); return 'pick'; } return 'end'; }
           if (name === 'roots') { const n = [...document.querySelectorAll('#rootArt .node:not(.seen)')]; if (!n.length) return 'end'; n[0].dispatchEvent(new MouseEvent('click', {bubbles: true})); return 'pick'; }
           if (name === 'carbon') { const q = $('#cq').textContent; if (/complete/.test(q)) return 'end'; const s = Z.carbon.trips[L - 1].find(s => s.q === q); if (!s) return 'nocard:' + q;
             document.querySelector(`#cch [data-a="${s.a}"]`).click(); return 'pick'; }
-          if (name === 'sort' || name === 'wvc' || name === 'grains') { const t = $('#scard .wordcard'); if (!t || /sorted/.test(t.textContent)) return 'end';
-            const c = [...Z.sort.cards, ...X.wvc.cards, ...O.grains.cards].find(c => c.t === t.textContent.trim()); if (!c) return 'nocard:' + t.textContent; document.querySelector(`.binbtn[data-b="${c.a}"]`).click(); return 'pick'; }
+          if (name === 'sort' || name === 'wvc' || name === 'grains' || name === 'ways' || name === 'fuels') { const t = $('#scard .wordcard'); if (!t || /sorted/.test(t.textContent)) return 'end';
+            const c = [...Z.sort.cards, ...X.wvc.cards, ...O.grains.cards, ...F.ways.cards, ...N.fuels.cards].find(c => c.t === t.textContent.trim()); if (!c) return 'nocard:' + t.textContent; document.querySelector(`.binbtn[data-b="${c.a}"]`).click(); return 'pick'; }
           if (name === 'quiz') { if ($('#qagain')) return 'end'; const h = $('#qbox h3').textContent.replace(/^\\d+\\. /, '');
-            const q = [...Z.quiz.flat(), ...X.quiz.flat(), ...O.quiz.flat()].find(q => q.q === h); [...document.querySelectorAll('#qbox [data-a]')].find(b => b.dataset.a === q.a).click(); return 'pick'; }
+            const q = [...Z.quiz.flat(), ...X.quiz.flat(), ...O.quiz.flat(), ...F.quiz.flat(), ...N.quiz.flat()].find(q => q.q === h); [...document.querySelectorAll('#qbox [data-a]')].find(b => b.dataset.a === q.a).click(); return 'pick'; }
           return 'end'; }''', name)
         if done == 'end': return
         if done.startswith('nocard'): problems.append(f'{where}: {done}'); return
@@ -48,7 +56,7 @@ with sync_playwright() as p:
         errs = []; pg.on('pageerror', lambda e: errs.append(str(e))); pg.on('console', lambda m: m.type == 'error' and 'ERR_' not in m.text and errs.append(m.text))
         pg.goto(URL); pg.wait_for_timeout(300)
         # locked zone wiggles, crew quarters opens badges, open zone opens from the map pin
-        pg.click('.stop[data-zone="farming"]'); pg.wait_for_timeout(100)
+        pg.click('.stop[data-zone="water"]'); pg.wait_for_timeout(100)
         pg.click('.pin.home'); pg.wait_for_timeout(100)
         if not pg.locator('.over').count(): problems.append(f'{sz}: crew quarters pin did not open badges')
         pg.evaluate("document.querySelectorAll('.over,.toast').forEach(o=>o.remove())")
@@ -75,8 +83,21 @@ with sync_playwright() as p:
                     if st == 'curve':  # tap the graph: the readout should show a year
                         b = pg.locator('#cvHit').bounding_box(); pg.mouse.click(b['x'] + b['width'] * .5, b['y'] + b['height'] * .5)
                         if not pg.locator('#cvTxt').text_content().startswith(('199', '198')): problems.append(f'{where}: graph readout {pg.locator("#cvTxt").text_content()}')
+                    if st == 'pollen':  # wrong ways first: no pollen yet, then (level 1) pollen from the same kind
+                        r0 = pg.evaluate(f'EARTH.farming.pollen.rounds[{L - 1}][0]')
+                        pg.click(f'.treebtn[data-i="{r0["g"]}"]')
+                        if not pg.locator('#polFb .oops').count(): problems.append(f'{where}: no message without pollen')
+                        if L == 1:
+                            pg.click('.treebtn[data-i="0"]'); pg.click(f'.treebtn[data-i="{r0["g"]}"]')
+                            if 'same kind' not in pg.locator('#polFb').text_content(): problems.append(f'{where}: same-kind message missing')
+                    if st == 'swap':  # wrong ways first: three gas swaps are not enough, a fourth is refused (level 1), losing steady power warns (level 2)
+                        for i, k in ([(0, 'wind'), (1, 'sun'), (2, 'wind'), (3, 'sun')] if L == 1 else [(6, 'wind'), (7, 'wind'), (0, 'sun'), (1, 'sun')] if L == 2 else [(0, 'hydro'), (1, 'hydro')]):
+                            pg.click(f'.blk[data-i="{i}"]'); pg.click(f'#swPick [data-k="{k}"]')
+                        want = {1: 'used all 3', 2: 'still, dark night', 3: 'spot for a dam'}[L]
+                        if want not in pg.locator('#swFb').text_content(): problems.append(f'{where}: message missing: {want}')
+                        pg.click('#swReset')
                     solve(pg, st, where)
-                    if SHOT and L == 3 and st in ('loop', 'carbon', 'roots', 'blanket', 'curve', 'stripes', 'core', 'spoon', 'clock'):
+                    if SHOT and L == 3 and st in ('loop', 'carbon', 'roots', 'blanket', 'curve', 'stripes', 'core', 'spoon', 'clock', 'flyover', 'land', 'ways', 'grid', 'swap', 'fuels', 'watts'):
                         pg.screenshot(path=f'{SHOT}/{sz}-{st}-done.png', full_page=True)
                 hscroll(pg, where)
                 # the star pop-up must wait for the Finish button, so the last card stays readable
@@ -88,7 +109,7 @@ with sync_playwright() as p:
                 pg.evaluate("document.querySelectorAll('.over').forEach(o=>o.remove())")
                 pg.click('.back')  # back to zone
         stars = pg.evaluate("JSON.parse(localStorage.getItem('earthlab.v1')).stars")
-        if len(stars) != 54: problems.append(f'{sz}: stars {len(stars)}')
+        if len(stars) != 18 * len(ZONES): problems.append(f'{sz}: stars {len(stars)}')
         pg.click('#starBtn'); hscroll(pg, f'{sz} badges')
         if SHOT: pg.screenshot(path=f'{SHOT}/{sz}-badges.png')
         pg.evaluate("document.querySelectorAll('.over').forEach(o=>o.remove())")
@@ -99,4 +120,4 @@ with sync_playwright() as p:
         if errs: problems.append(f'{sz}: errors {errs[:3]}')
         pg.close()
     br.close()
-print(json.dumps(problems, indent=1) if problems else 'all stations pass at 3 levels x 3 sizes')
+print(json.dumps(problems, indent=1) if problems else f'all stations pass at 3 levels: {", ".join(SIZES)}; {", ".join(z[0] for z in ZONES)}')

@@ -131,7 +131,7 @@ Open it at https://bwstroup.github.io/labs/energy-lab/
 
 # Earth Lab
 
-Felix's lab for how Earth works, aboard Skyship Earthwatch with Captain Amara, Mei, Kai and Tomás. Three of eight decks open: Cycles, Weather and Climate, and Soil. 18 stations at three levels, 54 stars, a paper mission in every deck and a press-and-hold grown-ups reset.
+Felix's lab for how Earth works, aboard Skyship Earthwatch with Captain Amara, Mei, Kai and Tomás. Five of eight decks open: Cycles, Weather and Climate, Soil, Food and Farming, and Energy. 30 stations at three levels, 90 stars, a paper mission in every deck and a press-and-hold grown-ups reset.
 
 Open it at https://bwstroup.github.io/labs/earth-lab/
 
