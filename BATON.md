@@ -5,6 +5,7 @@ One row per app. Only the holder edits that app. **Code** is the app's permanent
 - **Taking the baton:** set Holder to `Code` or `Chat` and Date to today, then commit (Chat: ask Bryan to pass the change to Code, or note it in the hand-off).
 - **Handing it back:** bump Version by one, set Date to the day of the change, set Holder to `free`.
 - **Version** is the number shown on the grown-ups screen. If two copies disagree, the higher version is newer. If they have the same version but different content, someone forgot to bump: merge, never overwrite.
+- **`chess-lab-share`** is a copy of Chess Lab for sharing by link. `tools/share_copies.py` makes it. Never edit it: change Chess Lab, and the copy follows when `sync_versions.py` runs.
 
 Code copies Version and Date into each app with `python3 tools/sync_versions.py`. That script also rebuilds the launchers, whose Grown-ups sheet lists every app's version.
 
@@ -19,13 +20,13 @@ Code copies Version and Date into each app with `python3 tools/sync_versions.py`
 | Culture Lab | WGT-122 | `culture-lab` | free | v2 | 2026-12-24 |
 | History Lab | WGT-121 | `history-lab` | free | v9 | 2026-12-25 |
 | Data Lab | WGT-110 | `data-lab` | free | v2 | 2026-12-17 |
-| Time Lab | WGT-111 | `time-lab` | free | v3 | 2026-12-23 |
+| Time Lab | WGT-111 | `time-lab` | free | v4 | 2026-12-27 |
 | Wild Lab | WGT-119 | `wild-lab` | free | v11 | 2026-11-18 |
 | Science Lab | WGT-114 | `science-exploration` | free | v1 | 2026-11-18 |
 | Body Lab | WGT-120 | `body-lab` | free | v14 | 2026-11-15 |
 | Chess Lab | WGT-126 | `chess-lab` | free | v5 | 2026-12-26 |
 | Energy Lab | WGT-115 | `energy-lab` | free | v1 | 2026-11-23 |
-| Earth Lab | WGT-116 | `earth-lab` | free | v3 | 2026-12-25 |
+| Earth Lab | WGT-116 | `earth-lab` | free | v6 | 2026-12-27 |
 | Behavior Lab | WGT-123 | `behavior-lab` | free | v1 | 2026-11-23 |
 | Money Lab | WGT-112 | `money-lab` | free | v2 | 2026-12-13 |
 | Vroom Garage | WGT-103 | `vroom-garage` | free | v5 | 2026-12-20 |

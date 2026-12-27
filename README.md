@@ -91,6 +91,8 @@ Felix's guided chess training on a cream-and-brown marble board: Think Like a Pl
 
 Open it at https://bwstroup.github.io/labs/chess-lab/
 
+A copy for sharing by link is at https://bwstroup.github.io/labs/chess-lab-share/. It is made from Chess Lab every time `tools/sync_versions.py` runs, so never edit it by hand. Check it with `node chess-lab/tests/share.js`.
+
 # Data Lab
 
 Spectrum Works, a rainbow robot workshop for data. Seven bays, one robot each: Tally's Count It, Zola's Ask It (fair surveys), Grid's Table It, Fern's Chart It (with the Chart Studio, Letter Counter and My Charts), Ari's Track It (line graphs and scatter plots), Nia's Crunch It (mean, median, mode, range, outliers) and Vio's Make Sense of It (tricky graphs, chance, cause or coincidence, claim checks). Each bay has three levels and a paper mission. Chief Prism posts a new Data Case every day, and the rainbow meter fills as stamps come in.
@@ -129,7 +131,7 @@ Open it at https://bwstroup.github.io/labs/energy-lab/
 
 # Earth Lab
 
-Felix's lab for how Earth works, aboard Skyship Earthwatch with Captain Amara, Mei, Kai and Tomás. Three of eight decks open: Cycles, Weather and Climate, and Soil. 18 stations at three levels, 54 stars, a paper mission in every deck and a press-and-hold grown-ups reset.
+Felix's lab for how Earth works, aboard Skyship Earthwatch with Captain Amara, Mei, Kai and Tomás. Six of eight decks open: Cycles, Weather and Climate, Soil, Food and Farming, Energy, and Water. 36 stations at three levels, 108 stars, a paper mission in every deck and a press-and-hold grown-ups reset.
 
 Open it at https://bwstroup.github.io/labs/earth-lab/
 
