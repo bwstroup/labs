@@ -2566,9 +2566,9 @@ Object.assign(window.WILD.photos, {
 },
 "pl_whitepine": {
 "what": "Eastern white pine",
-"file": "Pinus parviflora PAN male cones.jpg",
-"credit": "Crusier",
-"license": "CC BY-SA 4.0",
+"file": "Pinus strobus foliage.jpg",
+"credit": "Paul J. Morris",
+"license": "CC BY-SA 2.0",
 "status": "ok",
 "guide": true
 },
@@ -2774,9 +2774,9 @@ Object.assign(window.WILD.photos, {
 },
 "pl_columbine": {
 "what": "Wild columbine",
-"file": "Aquilegia formosa 1.jpg",
-"credit": "Daniel Schwen",
-"license": "CC BY-SA 4.0",
+"file": "Wild columbine flower (Ripple Rock) 1.JPG",
+"credit": "Fungus Guy",
+"license": "CC BY-SA 3.0",
 "status": "ok",
 "guide": true
 },
@@ -5194,7 +5194,7 @@ function showAdults() {
     <div style="display:grid;gap:6px"><b>Levels</b><span>${W.levels.map(l => `${l.n} ${esc(l.name)}: ${esc(l.says.toLowerCase())}.`).join(' ')} Felix picks the level in the top bar. Each station gives one star per level. A quiz gives its star at 6 out of 8 and its badge at 7.</span></div>
     <div style="display:grid;gap:6px"><b>Zones</b><span>Built: ${esc(openZ.map(z => z.name).join(', '))}.${shutZ.length ? ' Coming: ' + esc(shutZ.map(z => z.name).join(', ')) + '.' : ''} Night episodes will use the Moonlit Domes colors.</span></div>
     <div style="display:grid;gap:6px"><b>Photos (${have} of ${Object.keys(PH).length} in)</b><ul class="credits">${Object.entries(PH).filter(([, p]) => !p.guide && !p.id).map(([id, p]) => `<li><b>${esc(p.what)}</b>: ${esc(p.file)} · ${esc(p.credit)} · ${esc(p.license)}${IMG[id] ? '' : ' · not added yet'}</li>`).join('')}</ul><details><summary><b>Field Guide photos (${Object.values(PH).filter(p => p.guide).length})</b></summary><ul class="credits">${Object.entries(PH).filter(([, p]) => p.guide).map(([id, p]) => `<li><b>${esc(p.what)}</b>: ${esc(p.file)} · ${esc(p.credit)} · ${esc(p.license)}${IMG[id] ? '' : ' · not added yet'}</li>`).join('')}</ul></details><details class="pid-credits"><summary><b>What Plant Is This? photos (${Object.values(PH).filter(p => p.id).length})</b></summary><ul class="credits">${Object.entries(PH).filter(([, p]) => p.id).map(([id, p]) => `<li><b>${esc(p.what)}</b>: ${esc(p.file)} · ${esc(p.credit)} · ${esc(p.license)}${IMG[id] ? '' : ' · not added yet'}</li>`).join('')}</ul></details>
-      <span class="muted">All photos are from Wikimedia Commons, resized. Our resized copies of the CC BY-SA photos are shared under the same license.</span></div>
+      <span class="muted">All photos are from Wikimedia Commons, resized, and some are cropped. Our resized copies of the CC BY-SA photos are shared under the same license.</span></div>
     <div style="display:grid;gap:6px"><b>Reset progress</b><span class="muted">Press and hold for 3 seconds. This clears stars, badges, the Plant List and mission photos on this device.</span>
       <button class="holdreset" id="resetBtn"><i></i><span style="position:relative">Hold to reset</span></button></div>
     <div style="display:grid;gap:6px"><b>Credits</b><ul class="credits">${W.credits.map(c => `<li>${esc(c)}</li>`).join('')}</ul></div>

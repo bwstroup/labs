@@ -184,7 +184,7 @@ if (self.WILD_API) (function () {
       const n = E.next(P.ans, lv(), P.wide); if (n.end) { P.screen = 'compare'; return SCREENS.compare(); }
       const q = n.ask, k = Object.keys(P.ans).length + (P.winter ? -1 : 1);   // the winter button has already answered two
       const opts = n.groups
-        ? n.groups.map(x => `<button class="pid-o ph" data-ans="${esc(x.v)}">${x.plant.danger ? `<span class="pid-tag">${STOP} Don’t touch</span>` : ''}${photo(P.ans.leaf === 'bare' ? x.plant.photos[x.plant.photos.length - 1] : x.plant.photos[0], false)}<b>${esc(groupLabel(x.plant, q.id))}</b></button>`)
+        ? n.groups.map(x => `<button class="pid-o ph" data-ans="${esc(x.v)}">${x.plant.danger ? `<span class="pid-tag">${STOP} Don’t touch</span>` : ''}${photo(P.ans.leaf === 'bare' || Array.isArray(x.plant.a.blade) ? x.plant.photos[x.plant.photos.length - 1] : x.plant.photos[0], false)}<b>${esc(groupLabel(x.plant, q.id))}</b></button>`)
         : n.opts.map(o => `<button class="pid-o ${o.photo ? 'ph' : ''}" data-ans="${o.v}">${o.photo ? photo(o.photo, false) : draw(o.pic)}<b>${esc(o.t)}</b>${o.s ? `<small>${esc(o.s)}</small>` : ''}</button>`);
       return `<p class="muted">Question ${k}</p>${head(q.ask)}<p class="muted">${esc(q.hint)}</p>
         ${P.unsafe ? '<p class="pid-care">' + CARE + '<span>You weren’t sure about the warning pictures, so stay a step back.</span></p>' : ''}
