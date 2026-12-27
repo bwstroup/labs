@@ -680,7 +680,7 @@ function winOverlay(msg,onNext,badge){
   sWin(); refreshStars();
   const o=document.createElement('div'); o.className='overlay';
   const b=badge?BADGES.find(x=>x[0]===badge):null;
-  o.innerHTML=`<div class="box" role="dialog" aria-label="Well done">${ICON.star.replace('<svg','<svg width="72" height="72"')}<h2>Star earned!</h2><p>${msg}</p>${b?`<p><b>New badge: ${esc(b[1])}</b></p>`:''}<div class="row"><button class="big" id="ovNext">Play again</button><button class="big alt" id="ovBack">Back</button></div></div>`;
+  o.innerHTML=`<div class="box" role="dialog" aria-label="Well done">${castSVG(ZONES[VIEW.zone].guide,'happy',150)}<h2>Star earned!</h2><p>${msg}</p>${b?`<p><b>New badge: ${esc(b[1])}</b></p>`:''}<div class="row"><button class="big" id="ovNext">Play again</button><button class="big alt" id="ovBack">Back</button></div></div>`;
   document.body.appendChild(o);
   $('#ovNext',o).onclick=()=>{o.remove();onNext();};
   $('#ovBack',o).onclick=()=>{o.remove();go({name:'zone',zone:VIEW.zone});};
@@ -791,7 +791,7 @@ function renderHome(app){
     <div class="hero"><h2>Portal Mesa</h2><p>Out here in the desert, the sky is a clock. Explore the mesa, earn stars, and step through the portal into deep time.</p></div>
     <div class="scene">${sceneSVG(phase,hh)}<button class="skychip" id="skyBtn">${SKY_OVERRIDE?'Showing '+SKY[phase].label.toLowerCase()+'. Tap for real time':SKY[phase].label+' at '+tstr+'. The sky matches your real time'}</button></div>
     <div class="grid" id="zones"></div>
-    ${guideBlock('dash','Beep beep! Every place on the mesa is open now: the Radio Tower’s world clocks, Calendar Rock, the Portal and all the rest. Where to first?')}
+    ${guideBlock('dash','Beep beep! Every place on the mesa is open now: the Radio Tower’s world clocks, Calendar Rock, the Portal and all the rest. Where to first?','think')}
     <section class="panel"><h2 style="color:var(--dusk);font-size:24px">Badges</h2><div class="badges">${BADGES.map(b=>`<div class="badge ${ST.badges.includes(b[0])?'on':''}" title="${esc(b[2])}">${ICON.star}<span>${esc(b[1])}<br><small style="font-weight:400;color:var(--ink2)">${esc(b[2])}</small></span></div>`).join('')}</div></section>
     <div class="foot"><span>Meet the crew: Old Tula, Dash, Saguaro Sam and Pip.</span><button class="link" id="grownups">Grown-ups</button></div>`;
   wireBar();
@@ -1248,7 +1248,7 @@ GAMES.sundial=(host,lv)=>{
 GAMES.guess=(host,lv)=>{
   const target=[5,10,30][lv]; let t0=0, raf=null, state='ready'; const hist=(ST.best['g'+lv]=ST.best['g'+lv]||[]);
   function draw(msg){
-    host.innerHTML=guideBlock('dash',lv===2?`Thirty seconds, no peeking! Try counting "one-Mississippi, two-Mississippi..."`:`Tap Start, then tap Stop when you think ${target} seconds have passed. The numbers hide while you count!`)+
+    host.innerHTML=guideBlock('dash',lv===2?`Thirty seconds, no peeking! Try counting "one-Mississippi, two-Mississippi..."`:`Tap Start, then tap Stop when you think ${target} seconds have passed. The numbers hide while you count!`,msg?'rest':'think')+
       `<div class="timer" id="tm" aria-live="off">${state==='run'?'? ? ?':'0.00'}</div><button class="biground" id="go">${state==='run'?'Stop':'Start'}</button>
       <div id="res">${msg||''}</div>${hist.length?`<div class="scroll"><table class="t"><tr><th>Try</th><th>Your time</th><th>Off by</th></tr>${hist.slice(-5).map((v,k)=>`<tr><td>${k+1}</td><td>${v.toFixed(2)} s</td><td>${Math.abs(v-target).toFixed(2)} s</td></tr>`).join('')}</table></div>`:''}`;
     $('#go',host).onclick=()=>{ if(state!=='run'){ state='run'; t0=performance.now(); tone(880,.08,'square',.06); draw(); } else { const v=(performance.now()-t0)/1000; state='ready'; tone(440,.12,'square',.06); hist.push(v); if(hist.length>20) hist.shift(); save(); result(v); } };
@@ -1369,7 +1369,7 @@ GAMES.doubling=(host,lv)=>{
   function table(){ let t='<table class="t"><tr><th>Time</th><th>Bacteria</th></tr>'; for(let j=0;j<=k;j++) t+=`<tr><td>${j*20<60?j*20+' min':Math.floor(j*20/60)+' h'+(j*20%60?' '+(j*20%60)+' min':'')}</td><td>${fmtN(2**j)}</td></tr>`; return t+'</table>'; }
   function draw(){
     const time=k*20; const lbl=time<60?`${time} minutes`:`${Math.floor(time/60)} h ${time%60} min`;
-    if(guess===null){ host.innerHTML=guideBlock('sam',`One bacterium in a warm dish splits in two about every 20 minutes. Then each of those splits... Make a guess before we watch.`)+
+    if(guess===null){ host.innerHTML=guideBlock('sam',`One bacterium in a warm dish splits in two about every 20 minutes. Then each of those splits... Make a guess before we watch.`,'think')+
       `<p class="q">Starting with 1, how many bacteria will there be after <b>${hrs} hour${hrs>1?'s':''}</b>?</p><div class="answers">${opts.map(v=>`<button class="ans" data-v="${v}">${fmtN(v)}</button>`).join('')}</div>`;
       host.querySelectorAll('.ans').forEach(b=>b.onclick=()=>{ guess=+b.dataset.v; draw(); }); return; }
     host.innerHTML=`<p class="q">Time: <span class="mono">${lbl}</span>. Bacteria: <span class="mono">${fmtN(n)}</span></p><div class="row" style="align-items:flex-start;gap:20px"><div class="stage" style="max-width:360px;flex:1 1 260px">${dish()}</div><div class="scroll" style="flex:1 1 200px">${table()}</div></div>
@@ -1690,7 +1690,7 @@ GAMES.dayyear=(host,lv)=>{
 GAMES.myage=(P)=>{
   let age=ST.checks.myage||8, claimed=false;
   function draw(){ const rows=PLANETS.map(p=>{ const a=age*365.25/p.yearD; return {p,a}; }), max=Math.max(...rows.map(r=>r.a));
-    P.innerHTML=guideBlock('pip','How old would you be on other planets? You’d still be you, but you’d count your birthdays differently. One birthday on a planet = one trip around the Sun there.')+
+    P.innerHTML=guideBlock('pip','How old would you be on other planets? You’d still be you, but you’d count your birthdays differently. One birthday on a planet = one trip around the Sun there.','think')+
       `<div class="row" style="justify-content:center;align-items:center"><button class="chip" id="am" aria-label="Younger">−</button><span class="timer" style="font-size:56px;min-width:3ch">${age}</span><button class="chip" id="ap" aria-label="Older">+</button></div><p class="sub" style="text-align:center">Your age in Earth years</p>
       <div style="display:grid;gap:8px">${rows.map(({p,a})=>{ const whole=Math.floor(a), frac=a-whole;
         return `<div style="display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:center">${planetSVG(p,40)}<div><b style="color:var(--dusk)">${esc(p.name)}</b> <span class="mono">${a>=10?fmtN(Math.floor(a)):a.toFixed(a<1?2:1)}</span><div style="height:16px;border-radius:99px;background:var(--sand2);overflow:hidden"><div style="height:100%;width:${Math.max(1,a/max*100).toFixed(1)}%;background:${p.col};border-radius:99px"></div></div><small class="sub">${whole>=1?`${fmtN(whole)} ${whole===1?'birthday':'birthdays'} so far`:'No birthdays yet'}, and ${Math.round(frac*100)}% of the way to the next one</small></div></div>`; }).join('')}</div>
