@@ -1,4 +1,4 @@
-/* Earth Lab content. Batch 1: the app frame and Zone 1, Cycles (Mei, the Cloud Deck). Batch 2: Zone 2, Weather and Climate (Mei, the Weather Bridge). Batch 3: Zone 3, Soil (Kai, the Sample Winch). Then Zone 4, Food and Farming (Kai, the Flyover Gallery), Zone 5, Energy (Tomás, the Engine Room) and Zone 6, Water (Captain Amara, the Map Room).
+/* Earth Lab content. Batch 1: the app frame and Zone 1, Cycles (Mei, the Cloud Deck). Batch 2: Zone 2, Weather and Climate (Mei, the Weather Bridge). Batch 3: Zone 3, Soil (Kai, the Sample Winch). Then Zone 4, Food and Farming (Kai, the Flyover Gallery), Zone 5, Energy (Tomás, the Engine Room), Zone 6, Water (Captain Amara, the Map Room) and Zone 7, Waste and Recycling (Tomás, the Cargo Hold).
    Levels: 1 Deckhand (what happens), 2 Navigator (how it works), 3 Officer (the whole system, with numbers).
    Text per level is written as [L1, L2, L3]. Animals are dropped from Earth Lab; living things appear only as words. */
 window.EARTH = {
@@ -15,10 +15,10 @@ window.EARTH = {
     { id: 'farming', n: 4, name: 'Food and Farming', place: 'Flyover Gallery', guide: 'kai', open: true },
     { id: 'energy', n: 5, name: 'Energy', place: 'Engine Room', guide: 'tomas', open: true },
     { id: 'water', n: 6, name: 'Water', place: 'Map Room', guide: 'amara', open: true },
-    { id: 'waste', n: 7, name: 'Waste and Recycling', place: 'Cargo Hold', guide: 'tomas' },
+    { id: 'waste', n: 7, name: 'Waste and Recycling', place: 'Cargo Hold', guide: 'tomas', open: true },
     { id: 'conservation', n: 8, name: 'Conservation', place: 'Rescue Log', guide: 'amara' },
   ],
-  welcome: 'Welcome aboard the Skyship Earthwatch! The Cloud Deck, the Weather Bridge, the Sample Winch, the Flyover Gallery, the Engine Room and the Map Room are open. The other decks open one by one.',
+  welcome: 'Welcome aboard the Skyship Earthwatch! The Cloud Deck, the Weather Bridge, the Sample Winch, the Flyover Gallery, the Engine Room, the Map Room and the Cargo Hold are open. The other decks open one by one.',
 
   /* ================= Zone 1: Cycles ================= */
   cycles: {
@@ -1433,8 +1433,237 @@ window.EARTH = {
     },
   },
 
+  /* ================= Zone 7: Waste and Recycling (Tomás, the Cargo Hold) =================
+     Seven stations: Bryan's look book asks for the trash, recycling, composting, food waste and an ocean patrol with Albi. */
+  waste: {
+    hello: [
+      'Welcome to the Cargo Hold! I sort everything on this ship. Nothing really goes “away.” Let’s see where it goes.',
+      'Every bin leads somewhere. Let’s follow the recycling, the compost and the trash.',
+      'The average American makes nearly 5 pounds of trash and recycling a day. Let’s find out where it goes, and how to shrink it.',
+    ],
+    stations: [
+      { id: 'bins', title: 'Which Bin?', blurb: 'Recycle, compost or trash? Sort the ship’s cargo.', badge: 'Bin Boss' },
+      { id: 'line', title: 'The Sorting Line', blurb: 'Put the machines in an order that works. Then press Run.', badge: 'Line Engineer' },
+      { id: 'compost', title: 'Compost Chef', blurb: 'Mix browns and greens. Cook up some soil.', badge: 'Compost Chef' },
+      { id: 'dig', title: 'Inside a Landfill', blurb: 'Look under the grass. It’s more than a hole.', badge: 'Landfill Inspector' },
+      { id: 'patrol', title: 'Ocean Patrol', blurb: 'Help Albi stop trash before it reaches the sea.', badge: 'Sea Guard' },
+      { id: 'quiz', title: 'Quick Quiz', blurb: 'Eight questions at your level.', badge: 'Cargo Hold Expert' },
+      { id: 'mission', title: 'Paper Mission: Trash Audit', blurb: 'Sort one day of trash. Then graph it.', badge: 'Trash Detective', paper: true },
+    ],
+
+    /* 1. Which Bin? Items follow EPA's common-recyclables pages and Greater Cincinnati lists; towns differ, so the card says so. */
+    bins: {
+      bins: [
+        { id: 'recycle', name: 'Recycle', color: '#2F6FB4' },
+        { id: 'compost', name: 'Compost', color: '#5E8C3A' },
+        { id: 'trash', name: 'Trash', color: '#6B6F73' },
+        { id: 'drop', name: 'Special drop-off', color: '#B4562A', lv: 2 },
+      ],
+      note: ['Towns have different rules. These work in many places. Check yours with a grown-up.', 'Towns have different rules. These work in many places. “Special drop-off” means a store or a collection day, with a grown-up.', 'Towns have different rules, and your town’s list always wins. The compost bin here is a small backyard pile.'],
+      ask: ['The cargo’s all mixed up! Where does each thing go?', 'Now there’s a fourth choice: things that need a special drop-off.', 'These are the tricky ones. The triangle on a package doesn’t always mean your town takes it.'],
+      hint: { recycle: 'Is it a clean can, bottle, jar, box or paper?', compost: 'Did it grow? Will it rot nicely in a pile?', trash: 'It won’t rot nicely, and the sorting plant can’t use it.', drop: 'It could start a fire, leak or tangle a machine. It needs its own place.' },
+      cards: [
+        { t: 'Empty soda can', a: 'recycle', lv: 1, why: 'Metal can be melted and used again and again.' },
+        { t: 'Cereal box, flattened', a: 'recycle', lv: 1, why: 'Thin cardboard gets mashed into new paper and boxes.' },
+        { t: 'Empty water bottle', a: 'recycle', lv: 1, why: 'Plastic bottles and jugs are taken almost everywhere.' },
+        { t: 'Cardboard box', a: 'recycle', lv: 1, why: 'Flatten it so it fits. Its fibers can be used several times.' },
+        { t: 'Banana peel', a: 'compost', lv: 1, why: 'It rots into food for soil.' },
+        { t: 'Apple core', a: 'compost', lv: 1, why: 'Fruit scraps are great compost “greens.”' },
+        { t: 'Dry fall leaves', a: 'compost', lv: 1, why: 'They’re perfect compost “browns.”' },
+        { t: 'Candy wrapper', a: 'trash', lv: 1, why: 'It’s small, and it’s often layers of plastic and metal stuck together.' },
+        { t: 'Foam cup', a: 'trash', lv: 1, why: 'Most towns can’t recycle foam, and it doesn’t rot.' },
+        { t: 'Dried-out marker', a: 'trash', lv: 1, why: 'It’s small and made of mixed parts, so the plant can’t sort it.' },
+        { t: 'Soup can, rinsed', a: 'recycle', lv: 2, why: 'It’s steel, so a magnet can grab it.' },
+        { t: 'Milk jug, empty', a: 'recycle', lv: 2, why: 'Jugs are one of the easiest plastics to recycle.' },
+        { t: 'Coffee grounds', a: 'compost', lv: 2, why: 'They look brown, but they count as a “green” because they’re full of nitrogen.' },
+        { t: 'Potato peels', a: 'compost', lv: 2, why: 'Vegetable scraps break down fast.' },
+        { t: 'Chip bag', a: 'trash', lv: 2, why: 'It’s plastic and a thin metal coating stuck together. They’re too hard to pull apart.' },
+        { t: 'Plastic fork', a: 'trash', lv: 2, why: 'It’s too small and thin for most sorting plants.' },
+        { t: 'Old phone battery', a: 'drop', lv: 2, why: 'A crushed battery can start a fire in a truck. Hand it to a grown-up.' },
+        { t: 'Plastic grocery bag', a: 'drop', lv: 2, why: 'Bags wrap around the machines at the plant. Many stores have a bin for them.' },
+        { t: 'Old tablet', a: 'drop', lv: 2, why: 'It has a battery and useful metals inside. Electronics collections take it.' },
+        { t: 'Broken garden hose', a: 'trash', lv: 3, why: 'Hoses tangle the machines. Workers call things like this “tanglers.”' },
+        { t: 'Broken drinking glass', a: 'trash', lv: 3, why: 'It melts at a different heat than jars. A grown-up should wrap it first.' },
+        { t: 'Chicken bones', a: 'trash', lv: 3, why: 'Meat and bones smell and bring animals to a backyard pile. Some big city compost sites can take them.' },
+        { t: 'Leftover oil paint', a: 'drop', lv: 3, why: 'It can burn and it’s harmful. Grown-ups take it to a hazardous waste collection.' },
+        { t: 'Glass jar, rinsed', a: 'recycle', lv: 3, why: 'Glass jars can be melted into new ones over and over. A few towns collect glass separately.' },
+        { t: 'Crushed eggshells', a: 'compost', lv: 3, why: 'They break down slowly and add calcium.' },
+      ],
+      done: ['Every piece has a place! You sorted the whole load.', 'You even caught the batteries. My machines thank you.', 'When in doubt, look it up. Guessing wrong can spoil a whole load.'],
+    },
+
+    /* 2. The Sorting Line: put machines in order. Rules live in the app: hand first; roller jams on bags; magnet before kicker; roller before the camera. */
+    line: {
+      machines: {
+        hand: { name: 'Helping hands', does: 'Workers pull out bags and batteries' },
+        roller: { name: 'Big rollers', does: 'Big cardboard rides over the top' },
+        magnet: { name: 'Magnet', does: 'Grabs steel cans' },
+        kicker: { name: 'Metal kicker', does: 'Flings aluminum off the belt' },
+        eye: { name: 'Camera and air jets', does: 'Spots plastic, then puffs it off' },
+      },
+      items: { steel: 'steel cans', alu: 'aluminum cans', plastic: 'plastic bottles', box: 'cardboard', glass: 'glass jars', bag: 'plastic bags', batt: 'batteries' },
+      levels: [
+        { use: ['magnet', 'kicker', 'eye'], load: ['steel', 'alu', 'plastic', 'glass'] },
+        { use: ['hand', 'roller', 'magnet', 'kicker'], load: ['bag', 'box', 'steel', 'alu', 'glass'] },
+        { use: ['hand', 'roller', 'magnet', 'kicker', 'eye'], load: ['bag', 'batt', 'box', 'steel', 'alu', 'plastic', 'glass'] },
+      ],
+      ask: ['Three machines, one belt. Tap them in the order you want. We need steel in one pile and aluminum in another.', 'Four stops now. Bags are on the belt, and bags love to wrap around things. What should come first?', 'Five stops, and a battery is hiding in the load. More than one order works. Can you find one?'],
+      oops: {
+        bag: 'Jam! Plastic bags wrapped around the rollers. Who could pull the bags out before they get there?',
+        batt: 'Stop the belt! A battery went into a machine. Crushed batteries can start fires, so somebody should take them out first.',
+        metal: 'Trouble! Steel cans stuck near the kicker and got mixed in with the aluminum. The kicker is only made for aluminum. What if something grabbed the steel first?',
+        hidden: 'Big cardboard covered up some bottles, so the camera missed them. Clear the cardboard first.',
+      },
+      win: ['Clean piles! The magnet took the steel, so only aluminum was left for the kicker.', 'No jams, clean piles! Real plants start with people, too.', 'No jams, no fires and clean piles. That’s real engineering: the order matters as much as the machines.'],
+      note: 'Clean piles get squeezed into big blocks called bales. Factories buy them to make new things. Glass has its own machines in a real plant. Here it’s what’s left at the end.',
+      tasks: [
+        [{ q: 'Which can does a magnet grab?', a: 'A steel soup can', w: ['An aluminum soda can', 'Both kinds'], why: 'Magnets don’t stick to aluminum.' }],
+        [{ q: 'Why keep plastic bags out of the recycling bin?', a: 'They wrap around the machines', w: ['They’re too heavy', 'They’re magnetic'], why: 'Workers have to stop the belt and cut them out.' },
+         { q: 'Which part of the job do people still do?', a: 'Pull out things that don’t belong', w: ['Lift steel with their bare hands', 'Nothing at all'], why: 'People spot surprises that machines miss.' }],
+        [{ q: 'Making a can from recycled aluminum uses about 5% of the energy of making new aluminum. How much is saved?', a: 'About 95%', w: ['About 5%', 'About 50%'], why: '100% minus 5% is 95%.' },
+         { q: 'A load of clean paper gets soaked with soup. What’s likely to happen?', a: 'It may have to be thrown away', w: ['It gets easier to recycle', 'The magnet cleans it'], why: 'Food and grease spoil paper. That’s why we empty and rinse things.' }],
+      ],
+      done: ['Order matters. You got it!', 'You built a line that doesn’t jam. Welcome to the crew!', 'You tested, found the problem and fixed it. That’s how engineers work.'],
+    },
+
+    /* 3. Compost Chef: EPA suggests about two to three parts browns for each part greens */
+    compost: {
+      scoops: [6, 9, 12],
+      ask: ['A good pile needs dry browns and fresh greens. Fill the box with 6 scoops. Use 2 browns for every green.', 'Fill the box with 9 scoops. You want 2 to 3 browns for every green. Then add some water.', 'Fill 12 scoops with 2 to 3 browns for every green. Set the water, and decide how often to turn it.'],
+      browns: 'Dry leaves, twigs and torn cardboard', greens: 'Fruit and veggie scraps, coffee grounds and fresh grass',
+      water: [['dry', 'Dry as crackers'], ['damp', 'Damp like a wrung-out sponge'], ['wet', 'Soaking wet']],
+      turn: [['never', 'Never'], ['week', 'Every week or so'], ['often', 'Ten times a day']],
+      no: {
+        green: 'Phew, it stinks! Too many greens pack down wet and squeeze out the air. Add more browns.',
+        brown: 'Hardly anything’s happening. That’s too many browns, so the microbes don’t have enough nitrogen. Add more greens.',
+        dry: 'The microbes are thirsty. They slow way down in a dry pile.',
+        wet: 'It’s a swamp! Water filled the air spaces, and the helpful microbes need to breathe.',
+        never: 'It’s going, but slowly. The middle ran out of air. Turning lets fresh air in.',
+        often: 'You keep letting the heat out! The pile needs some time to warm up.',
+      },
+      yes: ['It’s warm in the middle! Tiny microbes are eating, and that makes heat. In a few months you’ll have dark, crumbly compost.', 'Perfect mix! The pile heats up as microbes eat. In a few months it will be dark and crumbly and smell like a forest.', 'Browns, greens, water and air: all four are right. A well-kept pile can be ready in a few months. One left alone can take a year or more.'],
+      tasks: [
+        [{ q: 'Who turns scraps into compost?', a: 'Tiny living things', w: ['The Sun alone', 'A machine in the box'], why: 'Bacteria, fungi and worms do the eating.' }],
+        [{ q: 'You have 3 buckets of greens. What’s the smallest number of brown buckets you need?', a: '6', w: ['3', '1'], why: '2 browns for each green: 2 × 3 = 6.' },
+         { q: 'What’s even better than composting food?', a: 'Eating it before it spoils', w: ['Putting it in the trash', 'Buying more'], why: 'Then all the water, fuel and work that grew it counts.' }],
+        [{ q: 'Rotting food in a landfill makes methane. Why does a good compost pile make much less?', a: 'It has air in it', w: ['It’s colder', 'It has no microbes'], why: 'Most methane-making microbes live where there’s no oxygen.' },
+         { q: 'About a third of the U.S. food supply is never eaten. Out of 12 bags of groceries, about how many is that?', a: '4', w: ['3', '6'], why: '12 ÷ 3 = 4. That’s why a food plan saves money, too.' }],
+      ],
+      done: ['You made food for soil! Plants will love it.', 'From scraps to soil. That’s a loop!', 'You ran a pile like a scientist: change one thing, then check.'],
+    },
+
+    /* 4. Inside a Landfill. Shares are EPA's figures for what was landfilled in 2018, by weight. */
+    dig: {
+      spots: [
+        { id: 'dozer', name: 'Bulldozer', say: ['This big machine squishes trash so it takes up less room.', 'It packs the trash tightly. At the end of the day, workers cover it with soil or another cover.', 'Heavy machines press trash into thin layers. Cover goes on at the end of each day to hold down smells, blowing litter and pests.'] },
+        { id: 'layers', name: 'Layers of trash', say: ['Trash, dirt, trash, dirt. It’s like a giant layer cake. Don’t eat it!', 'Trash and cover are stacked in layers. With little air, even paper and food break down slowly.', 'It’s packed so tightly that little air or water gets in. Diggers have found newspapers people could still read after decades.'] },
+        { id: 'liner', name: 'Liner', say: ['A strong plastic sheet and clay go under the trash. They keep dirty water out of the ground.', 'The liner is thick plastic on top of packed clay. It protects the groundwater below.', 'New U.S. landfills usually need a plastic liner over at least 2 feet of packed clay soil. Wells nearby are tested to catch leaks.'] },
+        { id: 'drain', name: 'Drain pipes', say: ['Rain gets dirty as it drips through trash. These pipes catch it so it can be cleaned.', 'Rain that drips through trash turns into dirty “leachate” (LEE-chate). Pipes collect it for cleaning.', 'Leachate (LEE-chate) runs to pipes above the liner. It’s pumped out and treated, often at a wastewater plant.'] },
+        { id: 'gas', name: 'Gas pipe', say: ['Rotting trash makes gas. This pipe catches it.', 'Rotting food and paper make methane. Pipes collect it, and some landfills burn it to make electricity.', 'With no air, microbes make methane, a strong greenhouse gas. Large landfills must collect it. Many burn it off or use it for power.'] },
+        { id: 'cap', name: 'Grass on top', say: ['When a landfill is full, it gets covered and planted. Some even become parks!', 'A full landfill gets a cover of clay or plastic, soil and grass. Then people keep checking it for years.', 'The owner usually has to watch a closed landfill for 30 years, checking water and gas.'] },
+      ],
+      guess: 'One more thing. By weight, what do you think fills U.S. landfills the most?',
+      mix: [['Food', 24], ['Plastic', 18], ['Paper and cardboard', 12], ['Cloth, rubber and leather', 11], ['Metal', 10], ['Wood', 8], ['Yard waste', 7], ['Glass', 5]],
+      mixNote: ['It’s food! That means the food we save really counts.', 'Food is number one. Wasted food also wastes the water, land and fuel that grew it.', 'About half of what Americans throw out ends up in landfills. About a third is recycled or composted. Most of the rest is burned for energy.'],
+      tasks: [
+        [{ q: 'What does the liner do?', a: 'Keeps dirty water out of the ground', w: ['Makes trash rot faster', 'Keeps trash warm'], why: 'It’s like a giant raincoat turned upside down.' }],
+        [{ q: 'Why doesn’t a banana peel rot quickly in a landfill?', a: 'There’s very little air', w: ['It’s too sunny', 'Bananas never rot'], why: 'Fast rotting needs air and water.' },
+         { q: 'Food is 24 pounds of every 100 in a landfill, and plastic is 18. How many pounds more is food?', a: '6', w: ['42', '8'], why: '24 − 18 = 6.' }],
+        [{ q: 'Why catch landfill methane?', a: 'It traps heat in the air, and it can be used as fuel', w: ['It makes the grass grow', 'It’s heavier than rock'], why: 'It’s the same gas that’s in natural gas.' },
+         { q: 'Food, plastic and paper are 24%, 18% and 12% of landfill trash. What’s the total?', a: '54%', w: ['44%', '64%'], why: '24 + 18 + 12 = 54. That’s more than half.' }],
+      ],
+      done: ['You looked under the grass and found a whole machine!', 'A landfill isn’t just a hole. It’s built in layers to protect water and air.', 'It’s good engineering. The best trash is still the trash we never make.'],
+    },
+
+    /* 5. Ocean Patrol: made-up numbers, real idea: it's easiest to stop trash near where it starts */
+    patrol: {
+      places: [
+        { id: 'street', name: 'Street and storm drain', rate: 10, max: 20, say: 'Easy to reach' },
+        { id: 'creek', name: 'Creek', rate: 6, max: 18, say: 'Muddy and slow' },
+        { id: 'beach', name: 'Beach', rate: 4, max: 16, say: 'Spread out in the sand' },
+        { id: 'sea', name: 'Open ocean', rate: 1, max: 30, say: 'Tiny bits, far apart' },
+      ],
+      levels: [{ hours: 3, goal: 26 }, { hours: 6, goal: 42 }, { hours: 8, goal: 48, need: { beach: 16 } }],
+      ask: ['Albi the albatross sees trash heading for the sea! You have 3 hours of help. Where should the crew go?', 'You have 6 hours of help. Each place runs out of trash at some point. Plan it out!', 'Baby sea turtles hatch on this beach tonight, so the beach must be clear. You have 8 hours. Plan around it.'],
+      albi: ['I fly over the waves. Floating plastic can look like food to a bird like me!', 'Rain washes litter from a street into a storm drain. In many towns that water goes to a creek with no cleaning.', 'People talk about an “island of trash” out here. Most of the pieces are tiny bits spread through the water, like pepper in soup. There are big old nets, too.'],
+      note: 'The numbers are made up for the game. The idea is real: it’s easiest to stop trash near where it starts.',
+      no: { goal: 'Good try! You picked up N pieces. Where does one hour pick up the most?', need: 'The beach still has trash on it, and the baby turtles need a clear path. Send enough help there first.', over: 'That spot was already clean, so some of the crew had nothing to do. Move those hours.' },
+      tasks: [
+        [{ q: 'A juice pouch is on the sidewalk. What’s the best time to pick it up?', a: 'Now, before it rains', w: ['After it reaches the beach', 'When it’s in the ocean'], why: 'It’s only a few steps away now. Ask a grown-up, then wash your hands.' }],
+        [{ q: 'Where does water in a street storm drain usually go?', a: 'To a creek or river', w: ['To your kitchen tap', 'Nowhere'], why: 'So only rain should go down the drain. Some older cities send it to a treatment plant.' },
+         { q: 'What’s the best fix of all?', a: 'Use fewer throwaway things', w: ['Buy more bags', 'Wait for a robot'], why: 'Trash that’s never made can’t blow away.' }],
+        [{ q: 'Why is it so hard for ships to scoop up the garbage patches?', a: 'Most pieces are tiny, spread out and mixed with sea life', w: ['The patches are too hard to break', 'The patches are on land'], why: 'A fine net would catch tiny animals, too.' },
+         { q: 'A big plastic bottle floats in the sun for years. What happens?', a: 'It breaks into smaller and smaller bits', w: ['It turns back into sand', 'It vanishes'], why: 'Those bits are called microplastics.' }],
+      ],
+      done: ['The sea is cleaner, and Albi’s happy!', 'You stopped it upstream. That’s the smart place to work.', 'You cleared the beach and still met the goal. That’s the best score there is!'],
+    },
+
+    /* 6. Quick Quiz: 8 per level; the last one in each level looks back at an earlier deck */
+    quiz: [
+      [
+        { q: 'Where does an empty soda can go?', a: 'Recycling', w: ['Compost', 'Trash'], why: 'Metal can be used again and again.' },
+        { q: 'Where does an apple core belong?', a: 'Compost', w: ['Recycling', 'The storm drain'], why: 'It rots into food for soil.' },
+        { q: 'What should you do with an old battery?', a: 'Give it to a grown-up for a special drop-off', w: ['Put it in the recycling bin', 'Put it in the compost'], why: 'Crushed batteries can start fires.' },
+        { q: 'What does a magnet pull out of the recycling?', a: 'Steel cans', w: ['Plastic bottles', 'Cardboard'], why: 'Steel sticks to magnets.' },
+        { q: 'What are dry leaves in a compost pile?', a: 'Browns', w: ['Greens', 'Blues'], why: 'A good pile has more browns than greens.' },
+        { q: 'What’s under the trash in a landfill?', a: 'A liner', w: ['A swimming pool', 'A train'], why: 'It keeps dirty water out of the ground.' },
+        { q: 'Which makes the least trash?', a: 'A lunch box you use every day', w: ['A new paper bag every day', 'A new plastic bag every day'], why: 'Using things again beats throwing them out.' },
+        { q: 'Look back at the Soil deck. Who helps break down dead leaves?', a: 'Worms and microbes', w: ['Clouds', 'Rocks'], why: 'They work in your compost pile, too!' },
+      ],
+      [
+        { q: 'Which comes first in “reduce, reuse, recycle”?', a: 'Reduce', w: ['Reuse', 'Recycle'], why: 'The best trash is the kind you never make.' },
+        { q: 'Why do plastic bags cause trouble at a sorting plant?', a: 'They wrap around the machines', w: ['They’re magnetic', 'They melt the glass'], why: 'The belt has to stop so workers can cut them out.' },
+        { q: 'Which is a compost “green”?', a: 'Coffee grounds', w: ['Dry leaves', 'Torn cardboard'], why: 'They’re brown in color but full of nitrogen.' },
+        { q: 'Your compost pile stinks. What should you add?', a: 'Dry leaves', w: ['More fruit', 'More water'], why: 'Browns soak up water and let air in.' },
+        { q: 'What’s the biggest part of landfill trash, by weight?', a: 'Food', w: ['Glass', 'Yard waste'], why: 'About 24 pounds out of every 100.' },
+        { q: 'What is leachate?', a: 'Dirty water that drips through trash', w: ['A kind of truck', 'Finished compost'], why: 'Pipes above the liner collect it.' },
+        { q: 'Where’s it easiest to stop ocean trash?', a: 'On land, before it washes away', w: ['In the deep sea', 'In the clouds'], why: 'It’s all close together there.' },
+        { q: 'Look back at the Map Room. What should never be flushed?', a: 'Wipes', w: ['Toilet paper', 'Pee'], why: 'They clog pipes and screens.' },
+      ],
+      [
+        { q: 'Why does the magnet go before the metal kicker?', a: 'So steel and aluminum end up in separate piles', w: ['Because magnets need warm belts', 'So the glass gets magnetic'], why: 'The magnet takes the steel. Then the kicker flings off the aluminum.' },
+        { q: 'Recycling aluminum saves about how much of the energy?', a: '95%', w: ['5%', '20%'], why: 'Getting aluminum out of rock takes a lot of electricity.' },
+        { q: 'A pile has 10 scoops of browns. What’s a good number of greens?', a: '4 or 5', w: ['10 or 12', '20'], why: '2 to 3 browns per green: 10 ÷ 2 = 5, and 10 ÷ 2.5 = 4.' },
+        { q: 'Which gas forms when food rots with no air?', a: 'Methane', w: ['Oxygen', 'Helium'], why: 'It’s a strong greenhouse gas, so landfills collect it.' },
+        { q: 'A person makes about 5 pounds of trash and recycling a day. About how much is that in a week?', a: '35 pounds', w: ['12 pounds', '50 pounds'], why: '5 × 7 = 35.' },
+        { q: 'A package has a triangle with a number on it. What does the number tell you?', a: 'What kind of plastic it is', w: ['That every town recycles it', 'How many times it was recycled'], why: 'Check your town’s list to see if they take it.' },
+        { q: 'What are most pieces in the ocean garbage patches like?', a: 'Tiny bits spread through the water', w: ['One solid island', 'Sunken ships'], why: 'They’re called microplastics.' },
+        { q: 'Look back at the Engine Room. Which kind of fuel is coal?', a: 'A fossil fuel', w: ['A renewable fuel', 'A nuclear fuel'], why: 'It formed from ancient plants over millions of years.' },
+      ],
+    ],
+
+    /* 7. Paper Mission (from the look book) */
+    mission: {
+      title: 'Trash Audit',
+      time: 'About 30 minutes',
+      where: 'Outside or on a floor covered with newspaper, with a grown-up',
+      supplies: ['Gloves for everyone', 'One day of kitchen and paper trash', 'Old newspaper or a sheet to cover the ground', 'Paper, pencil and crayons', 'Soap and water for after'],
+      steps: [
+        ['Do this with a grown-up, and wear gloves. Your grown-up looks first and takes out anything sharp or yucky. Skip bathroom trash, medicine, batteries, cleaning bottles, spray cans, broken glass and meat packages.',
+         'Spread out the newspaper. Put the trash on it.',
+         'Make three piles: recycle, compost and trash. Ask if you’re not sure.',
+         'Count the things in each pile.',
+         'Draw a bar for each pile. Color one box for each thing. Which bar is the tallest?',
+         'Put everything in the right bin. Wash your hands with soap.'],
+        ['Do this with a grown-up, and wear gloves. Your grown-up looks first and takes out anything sharp or yucky. Skip bathroom trash, medicine, batteries, cleaning bottles, spray cans, broken glass and meat packages.',
+         'Guess first: which pile will be the biggest?',
+         'Sort the trash into recycle, compost and trash. Check your town’s list if you’re not sure. Give anything that needs a special drop-off to your grown-up.',
+         'Count each pile and make a bar chart. Give it a title and label the bars.',
+         'Find one thing your family could use less of, or use again.',
+         'Put everything in the right bin. Wash your hands with soap. Show your chart to your family.'],
+        ['Do this with a grown-up, and wear gloves. Your grown-up looks first and takes out anything sharp or yucky. Skip bathroom trash, medicine, batteries, cleaning bottles, spray cans, broken glass and meat packages.',
+         'Sort the trash into recycle, compost and trash, using your town’s list. Give anything that needs a special drop-off to your grown-up. Count each pile.',
+         'If you have a scale, weigh each pile in a bag. Is the pile with the most things also the heaviest?',
+         'Make a bar chart. Then work out what fraction of the things could stay out of a landfill.',
+         'Multiply your count by 7 to guess a whole week. Why might that guess be off?',
+         'Put everything in the right bin and wash your hands with soap. Pick one change, then do the audit again next week.'],
+      ],
+      why: 'Cities and schools do trash audits, too. You can’t fix what you haven’t counted. Once you see what’s in the bin, you know what to change.',
+    },
+  },
+
   credits: [
-    'Crew, Skyship map, water cycle, bean root, greenhouse, soil layer, spoonful, soil clock, farm, power and town water scenes, apple trees, bee, power sources, water objects, carbon trail stops and station pictures: Bryan’s Image Playground art, made from the Earth Lab drawings.',
+    'Crew, Skyship map, water cycle, bean root, greenhouse, soil layer, spoonful, soil clock, farm, power, town water and landfill scenes, apple trees, bee, power sources, water and recycling objects, carbon trail stops and station pictures: Bryan’s Image Playground art, made from the Earth Lab drawings.',
     'All other pictures drawn in code; no photos.',
     'Carbon dioxide: NOAA Global Monitoring Laboratory, Mauna Loa Observatory yearly averages, 1959 to 2025.',
     'Land for each food: Poore and Nemecek, Science, 2018 (world averages), as charted by Our World in Data.',
@@ -1443,6 +1672,7 @@ window.EARTH = {
     'U.S. electricity: U.S. Energy Information Administration, 2025 (preliminary). Carbon for each source: IPCC, 2014, middle values, counting building and fuel, and other warming gases as carbon dioxide. Heating and cooling share: EIA home energy survey, 2020.',
     'Appliance watts: Penn State EGEE 102 table. LED savings: U.S. Department of Energy. Standby power: Lawrence Berkeley National Laboratory. Meldahl Dam: American Municipal Power.',
     'Earth’s water: U.S. Geological Survey. Cleaning steps: CDC and EPA. Home water use and leaks: EPA WaterSense. Ohio River: ORSANCO. Cincinnati’s water: Greater Cincinnati Water Works.',
+    'Trash, recycling, compost and landfills: U.S. EPA (2018 figures). Aluminum: The Aluminum Association. Food waste: USDA. Garbage patches: NOAA Marine Debris Program.',
     'Cincinnati temperatures: NOAA NCEI Global Summary of the Year for the Cincinnati/Northern Kentucky airport, decade averages as listed by Current Results.',
   ],
 };
