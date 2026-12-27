@@ -28,7 +28,7 @@ Code copies Version and Date into each app with `python3 tools/sync_versions.py`
 | Energy Lab | WGT-115 | `energy-lab` | free | v1 | 2026-11-23 |
 | Earth Lab | WGT-116 | `earth-lab` | free | v7 | 2026-12-27 |
 | Behavior Lab | WGT-123 | `behavior-lab` | free | v1 | 2026-11-23 |
-| Money Lab | WGT-112 | `money-lab` | Code | v2 | 2026-12-27 |
+| Money Lab | WGT-112 | `money-lab` | free | v3 | 2026-12-27 |
 | Vroom Garage | WGT-103 | `vroom-garage` | free | v5 | 2026-12-20 |
 | Dino World | WGT-104 | `dino-world` | free | v6 | 2026-12-12 |
 | Observatory forward page | WGT-102 | `everetts-observatory` | free | v2 | 2026-12-12 |
@@ -59,4 +59,4 @@ These numbers start the stamps; they do not reset any work.
 ## Design sheet
 
 - `design/tokens.json`: Lab Design Sheet version 1, received from Chat on 2026-12-03 (with its `README.md`). Chat holds the master; replace both files when Chat sends a newer version.
-- First Lab to get the new look: **Money Lab** (Bryan's choice, 2026-12-03). Not started yet; Money Lab's baton is still free.
+- First Lab to get the new look: **Money Lab** (Bryan's choice, 2026-12-03). Done in Money Lab v3 (2026-12-27): frame, label plates, 8px controls, mosaic counter, quieter motion, no text under 16px. Day only; Dusk not yet.
