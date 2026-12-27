@@ -1,4 +1,4 @@
-/* Earth Lab content. Batch 1: the app frame and Zone 1, Cycles (Mei, the Cloud Deck). Batch 2: Zone 2, Weather and Climate (Mei, the Weather Bridge). Batch 3: Zone 3, Soil (Kai, the Sample Winch). Then Zone 4, Food and Farming (Kai, the Flyover Gallery) and Zone 5, Energy (Tomás, the Engine Room).
+/* Earth Lab content. Batch 1: the app frame and Zone 1, Cycles (Mei, the Cloud Deck). Batch 2: Zone 2, Weather and Climate (Mei, the Weather Bridge). Batch 3: Zone 3, Soil (Kai, the Sample Winch). Then Zone 4, Food and Farming (Kai, the Flyover Gallery), Zone 5, Energy (Tomás, the Engine Room) and Zone 6, Water (Captain Amara, the Map Room).
    Levels: 1 Deckhand (what happens), 2 Navigator (how it works), 3 Officer (the whole system, with numbers).
    Text per level is written as [L1, L2, L3]. Animals are dropped from Earth Lab; living things appear only as words. */
 window.EARTH = {
@@ -14,11 +14,11 @@ window.EARTH = {
     { id: 'soil', n: 3, name: 'Soil', place: 'Sample Winch', guide: 'kai', open: true },
     { id: 'farming', n: 4, name: 'Food and Farming', place: 'Flyover Gallery', guide: 'kai', open: true },
     { id: 'energy', n: 5, name: 'Energy', place: 'Engine Room', guide: 'tomas', open: true },
-    { id: 'water', n: 6, name: 'Water', place: 'Map Room', guide: 'amara' },
+    { id: 'water', n: 6, name: 'Water', place: 'Map Room', guide: 'amara', open: true },
     { id: 'waste', n: 7, name: 'Waste and Recycling', place: 'Cargo Hold', guide: 'tomas' },
     { id: 'conservation', n: 8, name: 'Conservation', place: 'Rescue Log', guide: 'amara' },
   ],
-  welcome: 'Welcome aboard the Skyship Earthwatch! The Cloud Deck, the Weather Bridge, the Sample Winch, the Flyover Gallery and the Engine Room are open. The other decks open one by one.',
+  welcome: 'Welcome aboard the Skyship Earthwatch! The Cloud Deck, the Weather Bridge, the Sample Winch, the Flyover Gallery, the Engine Room and the Map Room are open. The other decks open one by one.',
 
   /* ================= Zone 1: Cycles ================= */
   cycles: {
@@ -1238,8 +1238,203 @@ window.EARTH = {
     },
   },
 
+  /* ================= Zone 6: Water (Captain Amara, the Map Room) =================
+     Station 1 of deck 1 follows water through nature. This deck follows it through a town. */
+  water: {
+    hello: [
+      'Welcome to the Map Room! Turn on a tap and water comes out. Where was it yesterday? Let’s follow it.',
+      'Rivers, pipes and towers all work together to fill one glass. Let’s trace the route on the map.',
+      'Very little of Earth’s water is ready to drink. Let’s measure how little, and see how a town cleans it and sends it on.',
+    ],
+    stations: [
+      { id: 'tap', title: 'Tap Water Trip', blurb: 'Follow water from the river to your glass and back.', badge: 'Pipe Navigator' },
+      { id: 'clean', title: 'Clean It Up', blurb: 'Pick the right step. Watch murky water clear.', badge: 'Water Cleaner' },
+      { id: 'cups', title: '100 Cups', blurb: 'If Earth’s water filled 100 cups, how many could you drink?', badge: 'Cup Counter' },
+      { id: 'drip', title: 'Beat the Drip', blurb: 'Work the tap. Don’t waste a drop.', badge: 'Drip Stopper' },
+      { id: 'quiz', title: 'Quick Quiz', blurb: 'Eight questions at your level.', badge: 'Map Room Expert' },
+      { id: 'mission', title: 'Paper Mission: Faucet Test', blurb: 'Measure how fast your tap runs.', badge: 'Faucet Tester', paper: true },
+    ],
+
+    /* 1. Tap Water Trip: the first stop is where the drop starts; the rest are found in order */
+    tap: {
+      ask: 'I’ll mark where the water starts. You find where it goes next.',
+      stops: [
+        { id: 'source', name: 'River or lake', find: ['', '', ''],
+          say: ['The trip starts here. A big pipe pulls in water from a river or lake.', 'Many towns take water from a river or lake. Others pump it up from wells in the ground.', 'This is the source. Cincinnati gets about 88% of its water from the Ohio River and about 12% from wells. Some towns use only wells.'] },
+        { id: 'plant', name: 'Cleaning plant', find: ['River water has mud and germs. Find the round tanks where it gets cleaned first.', 'River water isn’t safe to drink yet. Where does it go?', 'Where does it go next?'],
+          say: ['Here the mud sinks, and germs are killed. Now it’s safe to drink.', 'It’s called a treatment plant. Dirt settles out, sand filters the water and the last germs are killed.', 'Workers test the water again and again, because it has to meet safety rules before it leaves.'] },
+        { id: 'tower', name: 'Water tower', find: ['Clean water gets pumped up high. Find the tall tower.', 'Now it’s clean. Where is it stored up high?', 'Where does it go next?'],
+          say: ['The tower holds water up high. The weight of the water helps push it down through the pipes to homes.', 'Because the tower is high, gravity pushes the water into the pipes. That push is called water pressure.', 'Pumps often fill it at night, when people use less. In the morning rush it helps keep the pressure steady. Not every town needs a tower.'] },
+        { id: 'home', name: 'Home', find: ['Down the pipes it goes. Who’s thirsty? Find the house.', 'Pressure pushes it through pipes under the street. To where?', 'Where does it go next?'],
+          say: ['Splash! You drink it, wash with it and flush it. Then it goes down the drain.', 'You use it for a moment, and then it leaves by a different pipe. Clean water and used water never share a pipe.', 'Used water is called wastewater. It leaves by sewer pipes, kept apart from the clean ones. Some homes use a septic tank in the yard instead.'] },
+        { id: 'waste', name: 'Used-water plant', find: ['Used water is dirty. Find the other round tanks, where it gets cleaned again.', 'Used water can’t go straight to the river. Where does it stop?', 'Where does it go next?'],
+          say: ['Used water gets cleaned here. Tiny living things help by eating the mess!', 'Heavy bits sink. Then helpful bacteria eat what’s left. It’s a busy place!', 'Bacteria eat the waste, then they’re settled out too. The water is usually disinfected before it leaves.'] },
+        { id: 'river', name: 'Back to the river', find: ['It’s clean enough to go back to nature. Find the river on the other side.', 'Cleaned again. Where can it go now?', 'Where does the trip end?'],
+          say: ['Back to the river! Fish and plants use it, and the trip can start again.', 'It flows away downstream. The next town may pull it in, clean it and use it again.', 'The Ohio River runs 981 miles to the Mississippi, and about 5 million people get drinking water from it. One town’s river is the next town’s tap.'] },
+      ],
+      no: { source: 'We’ve been there already. Follow the pipes forward.', plant: 'We’ve been there already. Follow the pipes forward.', tower: 'Not yet. Only clean water goes up in the tower.', home: 'Not yet! It needs to be clean and ready first.', waste: 'Not yet. That plant is for water people have used.', river: 'Not yet. That’s the very end of the trip.', back: 'We’ve been there already. Follow the pipes forward.' },
+      tasks: [
+        [{ q: 'Why is a water tower so tall?', a: 'So gravity can push water to homes', w: ['So birds can drink', 'So it can catch rain'], why: 'High-up water pushes down through the pipes.' },
+         { q: 'What cleans water after you use it?', a: 'The used-water plant', w: ['The water tower', 'The kitchen sink'], why: 'It gets cleaned before it goes back to the river.' }],
+        [{ q: 'Why do towns use two sets of pipes?', a: 'To keep clean water apart from used water', w: ['One is for hot water and one is for cold', 'One is for winter'], why: 'Mixing them could make people sick.' },
+         { q: 'What helps eat the mess in used water?', a: 'Bacteria', w: ['Fish', 'Sand'], why: 'The right bacteria are a big help.' }],
+        [{ q: 'A town upstream spills something in the river. Who should be warned?', a: 'Towns downstream that drink from it', w: ['Towns upstream', 'Nobody, rivers clean themselves at once'], why: 'Water carries the spill down to them. The Ohio River has stations that watch for spills.' },
+         { q: 'The power goes out for an hour. How can a water tower keep taps running?', a: 'Gravity still pushes the water down', w: ['The tower makes its own power', 'It can’t'], why: 'The pumps stop, but water stored up high still pushes.' }],
+      ],
+      done: ['You followed water all the way through town!', 'River to tap to river. You know the whole route.', 'You can explain why everyone along a river shares the same water.'],
+    },
+
+    /* 2. Clean It Up: steps in order (CDC: coagulation and flocculation, sedimentation, filtration, disinfection; EPA for wastewater) */
+    clean: {
+      tools: {
+        screen: { name: 'Screen', does: 'Catches big things like sticks' },
+        clump: { name: 'Clumper', does: 'Makes tiny dirt stick together' },
+        settle: { name: 'Settling tank', does: 'Lets heavy bits sink' },
+        filter: { name: 'Sand filter', does: 'Traps small bits' },
+        air: { name: 'Air and helpful bacteria', does: 'Bacteria eat the waste' },
+        kill: { name: 'Germ killer', does: 'Kills germs that are left' },
+      },
+      jobs: {
+        easy: { title: 'River water, on its way to your tap', order: ['screen', 'filter', 'kill'], show: ['screen', 'filter', 'kill'] },
+        river: { title: 'River water, on its way to your tap', order: ['screen', 'clump', 'settle', 'filter', 'kill'], show: ['screen', 'clump', 'settle', 'filter', 'kill'] },
+        used: { title: 'Used water, on its way to the river', order: ['screen', 'settle', 'air', 'settle', 'kill'], show: ['screen', 'settle', 'air', 'kill'] },
+      },
+      levels: [['easy'], ['river'], ['river', 'used']],
+      ask: [
+        'This river water has sticks, mud and germs. What should we do first? Tap a cleaning step.',
+        'Five steps turn river water into tap water. Pick them in an order that works.',
+        'Two jobs today: clean river water for the tap, then clean used water for the river. One tank gets used twice!',
+      ],
+      yes: {
+        easy: ['The screen caught the sticks and leaves.', 'The sand trapped the mud. It looks clear now! But some germs are too small to see.', 'The germs are gone. Now it’s safe to drink!'],
+        river: ['The screen caught the sticks and leaves.', 'A bit of mineral salt made the tiny dirt stick together in clumps.', 'The clumps were heavy, so they sank to the bottom.', 'Sand trapped the last small bits. It looks clear! But some germs are too small to see.', 'The germs are gone. A little germ killer stays in to protect the water in the pipes.'],
+        used: ['The screen caught rags, wipes and other trash that should never be flushed.', 'Heavy bits sank to the bottom and were taken away.', 'Air bubbles keep the good bacteria alive, and they ate the waste.', 'The bacteria clumped up and sank. Same kind of tank, second job!', 'Now it’s clean enough for the river. It isn’t for drinking.'],
+      },
+      no: {
+        again: 'That step is done already. What’s still in the water?',
+        clump: 'Sticks and leaves would jam the mixer. Catch the big things first.',
+        settle: 'Look for what’s in the way first. Is the water ready for a rest?',
+        filter: 'That would clog the sand right away. Take out more dirt first.',
+        air: 'Take out the big, heavy stuff first. Then the bacteria can do their job.',
+        kill: 'Germs can hide in dirty water. Get it clearer first, then kill the germs.',
+        settle_river: 'Some mud would sink, but the tiniest dirt would stay floating. Make it stick together first.',
+        settle_air: 'The heavy bits already sank. What’s left is too light. What could eat it?',
+      },
+      safe: 'Never drink from a river, lake or stream, even if it looks clear. Clear isn’t the same as clean.',
+      tasks: [
+        [{ q: 'The water looked clear after the sand. Was it safe yet?', a: 'No, it could still have germs', w: ['Yes, clear means clean', 'Yes, sand kills germs'], why: 'Germs are too small to see.' }],
+        [{ q: 'Why clump the dirt before letting it sink?', a: 'Big clumps are heavy enough to sink', w: ['Clumps float better', 'It makes the water taste sweet'], why: 'Tiny bits can stay floating for days.' }],
+        [{ q: 'Which living things do useful work at a used-water plant?', a: 'Bacteria', w: ['Frogs', 'Seaweed'], why: 'They eat the waste, and air keeps them alive.' },
+         { q: 'What should go down a toilet?', a: 'Only pee, poop and toilet paper', w: ['Wipes that say “flushable”', 'Paper towels'], why: 'Wipes and towels don’t fall apart well, and they clog pipes and screens.' }],
+      ],
+      done: ['You made muddy water safe to drink!', 'Screen, clump, settle, filter, kill. That’s how many towns do it.', 'You cleaned it coming in and going out. That’s the whole job.'],
+    },
+
+    /* 3. 100 Cups. USGS: about 97% of Earth's water is salty; of the fresh water, about 68.7% is ice, 30.1% is underground and the rest is about 1.2%, over half of it frozen ground (0.86%); lakes, rivers, swamps, soil and air together are about 0.4%. */
+    cups: {
+      rounds: [
+        { id: 'salt', lv: [1, 2, 3], n: 97, color: '#2F6F9E', name: 'salty', other: 'fresh', q: 'Pour all the water on Earth into 100 cups. How many cups would be salty?', why: ['97 cups are salty. Only 3 are fresh!', '97 are salty, mostly in the oceans. That leaves only 3 cups of fresh water.', 'About 97%. Most is ocean, and a little is in salty lakes and salty groundwater.'] },
+        { id: 'ice', lv: [1, 2, 3], n: 69, color: '#3E9BC8', name: 'frozen', other: 'not frozen', q: 'Now take just the fresh water and pour it into 100 new cups. How many would be frozen?', why: ['69 cups are ice! Most of it is in Antarctica and Greenland.', '69 are locked up in ice and snow, mostly in Antarctica and Greenland.', 'About 69% is in glaciers, ice sheets and lasting snow, mostly in Antarctica and Greenland.'] },
+        { id: 'ground', lv: [2, 3], n: 30, color: '#A8704F', name: 'underground', other: 'everywhere else', q: 'Same 100 cups of fresh water. How many would be underground?', why: ['', '30 are underground, filling the tiny gaps in soil and rock. Wells reach some of it.', 'About 30% is groundwater. A layer that holds a lot of it is called an aquifer.'] },
+        { id: 'top', lv: [3], n: 1, color: '#2F7A4A', name: 'for everything else', other: 'ice, snow and underground', q: 'Last one. Of those 100 cups of fresh water, how many are left for everything else: rivers, lakes, clouds, wet soil and frozen ground?', why: ['', '', 'About 1 cup! More than half of it is frozen ground. All the rivers and freshwater lakes on Earth fill less than half a cup, and we share them with nature.'] },
+      ],
+      ask: ['Let’s guess how much of Earth’s water you could drink. Slide to your guess, then lock it in.', 'Earth looks blue from up here. But how much of that water could you drink? Make your guesses.', 'Estimate first, then check it against the science. Being off is fine. Being surprised is better.'],
+      tasks: [
+        [{ q: 'Why can’t we just drink ocean water?', a: 'It’s too salty', w: ['It’s too blue', 'It’s too cold'], why: 'Drinking salty water makes you even thirstier.' }],
+        [{ q: 'Where is most of the fresh water that isn’t frozen?', a: 'Underground', w: ['In rivers', 'In clouds'], why: 'There’s far more under your feet than in all the rivers.' }],
+        [{ q: 'Out of 10,000 cups of ALL Earth’s water, about 300 are fresh. About 30% of the fresh water is underground. How many cups is that?', a: '90', w: ['30', '9'], why: '10% of 300 is 30, and 3 × 30 = 90.' },
+         { q: 'People pump groundwater faster than rain refills it. What happens?', a: 'Wells can run dry', w: ['The ocean gets fresher', 'It turns to ice'], why: 'Some groundwater took thousands of years to collect.' }],
+      ],
+      done: ['Now you know why fresh water is special!', 'A blue planet, but only about 1 cup in 100 is fresh and not frozen. Good estimating!', 'You put real numbers on something most people only guess at.'],
+    },
+
+    /* 4. Beat the Drip. Flow: 2 gallons a minute (EPA's figure for a typical bathroom faucet). Seconds are story seconds; speed is how many pass in one real second. */
+    drip: {
+      gpm: 2,
+      jobs: [
+        { id: 'teeth', lv: [1, 2, 3], name: 'Brush your teeth', speed: 12, goal: 1, steps: [['Wet the brush', 5, 1], ['Brush, brush, brush', 110, 0], ['Rinse', 8, 1]] },
+        { id: 'hands', lv: [2, 3], name: 'Wash your hands', speed: 5, goal: 1, steps: [['Wet your hands', 5, 1], ['Rub in the soap', 20, 0], ['Rinse', 10, 1]] },
+        { id: 'pots', lv: [3], name: 'Wash the pots', speed: 30, goal: 4, steps: [['Wet the pots', 30, 1], ['Scrub them', 200, 0], ['Rinse', 45, 1]] },
+      ],
+      ask: ['You’re in charge of the tap! Turn it on when water is needed. Turn it off when it isn’t.', 'Two jobs, one tap. Only run the water when the job needs it.', 'Three jobs. Watch the gallons, and beat the goal on each one.'],
+      note: ['Turning off the tap while you brush can save about 4 gallons each time. That’s a lot of pitchers!', 'This tap runs at 2 gallons a minute. Brushing twice a day, you could save over 200 gallons a month!', 'This tap runs at 2 gallons a minute. Yours may be different, so the paper mission shows you how to test it.'],
+      tasks: [
+        [{ q: 'When should the tap be off?', a: 'While you’re brushing', w: ['While you’re rinsing', 'Never'], why: 'The water would just run down the drain.' },
+         { q: 'You see a tap dripping. What should you do?', a: 'Tell a grown-up', w: ['Leave it', 'Put a sticker on it'], why: 'Drips add up all day and night.' }],
+        [{ q: 'A tap runs at 2 gallons a minute. You leave it on for 3 minutes. How much water is that?', a: '6 gallons', w: ['5 gallons', '1 gallon'], why: '2 × 3 = 6.' },
+         { q: 'Which room uses the most water in most homes?', a: 'The bathroom', w: ['The bedroom', 'The living room'], why: 'Toilets, showers and sinks use more than half of a home’s indoor water.' }],
+        [{ q: 'A shower runs at 2.5 gallons a minute. How much do you save by going from 10 minutes to 6?', a: '10 gallons', w: ['15 gallons', '4 gallons'], why: '4 minutes × 2.5 = 10.' },
+         { q: 'A family’s leaks waste about 180 gallons a week. About how much is that in a year?', a: 'About 9,400 gallons', w: ['About 940 gallons', 'About 94,000 gallons'], why: '180 × 52 = 9,360. Fixing leaks is one of the best ways to save.' }],
+      ],
+      done: ['You’re the boss of the tap!', 'On when you need it, off when you don’t. Easy savings!', 'You can turn minutes into gallons. That’s how engineers find waste.'],
+    },
+
+    /* 5. Quick Quiz: 8 per level; the last one in each level looks back at an earlier deck */
+    quiz: [
+      [
+        { q: 'Where might a town’s tap water come from?', a: 'A river, a lake or a well', w: ['The ocean, with no cleaning', 'A cloud pipe'], why: 'Then it gets cleaned.' },
+        { q: 'River water looks clear. Can you drink it?', a: 'No, it can have germs', w: ['Yes, clear means safe', 'Only on sunny days'], why: 'Germs are too small to see.' },
+        { q: 'What holds water up high for a town?', a: 'A water tower', w: ['A lighthouse', 'A windmill'], why: 'High water pushes down through pipes.' },
+        { q: 'Is most of the water on Earth salty or fresh?', a: 'Salty', w: ['Fresh', 'Half and half'], why: '97 cups out of 100.' },
+        { q: 'Most of Earth’s fresh water is…', a: 'Frozen', w: ['In rivers', 'In bottles'], why: 'It’s ice in Antarctica and Greenland.' },
+        { q: 'What saves water when you brush your teeth?', a: 'Turning off the tap', w: ['Brushing in the dark', 'Using a bigger cup'], why: 'It can save about 4 gallons.' },
+        { q: 'Where does water go after the drain?', a: 'To a place that cleans it', w: ['Straight to your neighbor', 'It disappears'], why: 'Then it goes back to nature.' },
+        { q: 'Look back at the Engine Room. What spins when water falls through a dam?', a: 'A turbine', w: ['A solar panel', 'A battery'], why: 'It’s a wheel that helps make electricity.' },
+      ],
+      [
+        { q: 'What pushes water from a tower to your tap?', a: 'Gravity', w: ['Wind', 'Sunlight'], why: 'The water is up high, and gravity pulls it down.' },
+        { q: 'Which cleaning step comes last?', a: 'Killing the germs', w: ['Catching sticks', 'Letting dirt sink'], why: 'Germs can hide in dirty water, so clear it first.' },
+        { q: 'Water stored underground in soil and rock is called…', a: 'Groundwater', w: ['Rainwater', 'Seawater'], why: 'Wells bring it up.' },
+        { q: 'Out of 100 cups of Earth’s water, about how many are fresh?', a: '3', w: ['30', '50'], why: 'And most of that is ice.' },
+        { q: 'What do helpful bacteria do for used water?', a: 'Eat the waste', w: ['Make it salty', 'Freeze it'], why: 'Air bubbles keep them alive.' },
+        { q: 'A tap runs at 2 gallons a minute for 5 minutes. How much is that?', a: '10 gallons', w: ['7 gallons', '2.5 gallons'], why: '2 × 5 = 10.' },
+        { q: 'Why shouldn’t wipes go in the toilet?', a: 'They clog pipes and screens', w: ['They turn the water green', 'They float to the tower'], why: 'Most of them don’t fall apart like toilet paper.' },
+        { q: 'Look back at the Flyover Gallery. Why do farmers leave trees beside a stream?', a: 'To catch soil and fertilizer', w: ['To make the stream faster', 'To block the Sun from corn'], why: 'Cleaner streams mean cleaner rivers.' },
+      ],
+      [
+        { q: 'About what share of Earth’s fresh water is ice and snow?', a: 'A bit over two thirds', w: ['About one tenth', 'Almost all of it'], why: 'About 69%.' },
+        { q: 'An underground layer that holds lots of water is an…', a: 'Aquifer', w: ['Estuary', 'Altitude'], why: 'Wells reach down into it.' },
+        { q: 'Why add clumping minerals before settling?', a: 'Tiny dirt is too light to sink on its own', w: ['They kill every germ', 'They make water flow uphill'], why: 'Clumps are heavier, so they sink.' },
+        { q: 'Why does the same water help many towns along a river?', a: 'Each cleans it, uses it, cleans it again and sends it on', w: ['Each town makes new water', 'Rivers flow in circles'], why: 'Downstream towns depend on upstream ones.' },
+        { q: 'A toilet uses 1.6 gallons a flush. About how much do 5 flushes use?', a: '8 gallons', w: ['6.6 gallons', '16 gallons'], why: '1.6 × 5 = 8.' },
+        { q: 'Which river does the Ohio River flow into?', a: 'The Mississippi', w: ['The Amazon', 'The Colorado'], why: 'They meet at Cairo, Illinois.' },
+        { q: 'You catch 5 cups of water in 10 seconds. How many cups is that in a minute?', a: '30', w: ['50', '15'], why: 'A minute has six 10-second parts, and 5 × 6 = 30.' },
+        { q: 'Look back at the Soil deck. Which ground lets rain soak in fastest?', a: 'Sandy soil', w: ['Packed clay', 'A parking lot'], why: 'Big grains leave big gaps.' },
+      ],
+    ],
+
+    /* 6. Paper Mission */
+    mission: {
+      title: 'Faucet Test',
+      time: 'About 20 minutes',
+      where: 'The sink where you brush your teeth, with a grown-up',
+      supplies: ['A big, light bowl or plastic pitcher', 'A measuring cup', 'A clock or timer that shows seconds', 'Paper and pencil', 'A thirsty plant, inside or out'],
+      steps: [
+        ['Do this with a grown-up. Use cold water only. Use a bowl that won’t break, and wipe up spills so nobody slips.',
+         'Put the bowl under the tap. Your grown-up says “go” and counts 10 seconds. Run the tap, then stop.',
+         'Scoop the water out with the measuring cup. Count the cups. Draw one cup for each one you count.',
+         'A minute is six times as long. Draw your cups six times. That’s how much runs in one minute!',
+         'Now brush your teeth with the tap off. High five! You just saved about two of those minutes.',
+         'Give your test water to a plant.'],
+        ['Do this with a grown-up. Use cold water only. Use a bowl that won’t break, and wipe up spills so nobody slips.',
+         'Guess first: how many cups will run out in 10 seconds?',
+         'Run the tap into the bowl for exactly 10 seconds. Measure the water in cups.',
+         'Multiply by 6. That’s cups in one minute. There are 16 cups in a gallon. Is it more or less than a gallon?',
+         'Brushing takes 2 minutes. Double your number to find how much you save each time you turn the tap off.',
+         'Pour your test water on a plant. Put a note by the sink for your family.'],
+        ['Do this with a grown-up. Use cold water only. Use a bowl that won’t break, and wipe up spills so nobody slips.',
+         'Run the tap for 10 seconds and measure the water. Do it 3 times and find the average. (Add them up, then divide by 3.)',
+         'Multiply the average by 6, then divide by 16. That’s gallons per minute. Compare it with the 2 in Beat the Drip.',
+         'Work out one year: gallons per minute × 2 minutes × 2 brushings × 365 days. That’s what turning off the tap can save for one person.',
+         'With your grown-up, look up your town’s water quality report. Does your water come from a river, a lake, wells or a mix?',
+         'Use your test water on plants. Share your best number at dinner.'],
+      ],
+      why: 'You measured for 10 seconds and scaled it up to a minute. Engineers do the same thing, because a short test done carefully can tell you about a whole year.',
+    },
+  },
+
   credits: [
-    'Crew, Skyship map, water cycle, bean root, greenhouse, soil layer, spoonful, soil clock, farm and power scenes, apple trees, bee, power sources, carbon trail stops and station pictures: Bryan’s Image Playground art, made from the Earth Lab drawings.',
+    'Crew, Skyship map, water cycle, bean root, greenhouse, soil layer, spoonful, soil clock, farm, power and town water scenes, apple trees, bee, power sources, water objects, carbon trail stops and station pictures: Bryan’s Image Playground art, made from the Earth Lab drawings.',
     'All other pictures drawn in code; no photos.',
     'Carbon dioxide: NOAA Global Monitoring Laboratory, Mauna Loa Observatory yearly averages, 1959 to 2025.',
     'Land for each food: Poore and Nemecek, Science, 2018 (world averages), as charted by Our World in Data.',
@@ -1247,6 +1442,7 @@ window.EARTH = {
     'Organic yields: Ponisio and others, 2015. Living things on organic farms: Tuck and others, 2014. Biodynamic preparations: Chalker-Scott, 2013. Animal feed: Mottet and others (FAO), 2017.',
     'U.S. electricity: U.S. Energy Information Administration, 2025 (preliminary). Carbon for each source: IPCC, 2014, middle values, counting building and fuel, and other warming gases as carbon dioxide. Heating and cooling share: EIA home energy survey, 2020.',
     'Appliance watts: Penn State EGEE 102 table. LED savings: U.S. Department of Energy. Standby power: Lawrence Berkeley National Laboratory. Meldahl Dam: American Municipal Power.',
+    'Earth’s water: U.S. Geological Survey. Cleaning steps: CDC and EPA. Home water use and leaks: EPA WaterSense. Ohio River: ORSANCO. Cincinnati’s water: Greater Cincinnati Water Works.',
     'Cincinnati temperatures: NOAA NCEI Global Summary of the Year for the Cincinnati/Northern Kentucky airport, decade averages as listed by Current Results.',
   ],
 };

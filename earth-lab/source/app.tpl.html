@@ -180,6 +180,9 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .blocks{display:grid;gap:10px;grid-template-columns:repeat(5,minmax(0,1fr))}
 .blk{border:3px solid var(--line);background:#EAF4F8;color:#2A2620;border-radius:12px;padding:8px 4px;display:grid;gap:2px;justify-items:center;min-width:0}.blk img{width:64px;height:64px}.blk b{font:400 19px/1.1 var(--display)}.blk span{font-size:16px;color:#55645D}
 .blk.new{border-color:#2F7A4A;background:#E2F2E8}.blk.sel{border-color:#2A2620;background:#FFF6DC}.blk:focus-visible{outline:3px solid var(--macaw);outline-offset:2px}
+.tools{display:grid;gap:10px}.tool{border:2px solid var(--line);background:var(--sheet);border-radius:12px;min-height:60px;padding:8px 12px;display:flex;gap:12px;align-items:center;text-align:left}.tool i{min-width:36px;height:36px;padding:0 6px;flex:none;border-radius:18px;border:2px dashed var(--muted);display:grid;place-items:center;font:700 18px/1 var(--body)}
+.tool.used i{background:var(--leaf);border:0;color:#fff}.tool:focus-visible{outline:3px solid var(--macaw);outline-offset:2px}
+.cupart{background:#FBF3E1;max-width:440px}input[type=range]{width:100%;height:44px;accent-color:#2F6F9E;margin:0}.bigtap{min-height:76px;font-size:22px}.trail{display:none}@media(max-width:600px){.trail{display:block}#tapArt .lbl{display:none}}
 .station{scroll-margin-top:90px}
 .found{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
 .sortcard{display:grid;gap:10px;justify-items:center;text-align:center}
@@ -412,7 +415,7 @@ main.addEventListener('keydown', e => { if (view.name !== 'home' || (e.key !== '
 /* ---------- zone hub ---------- */
 const ICONS = {};
 const objPic = (id, x, y, w) => `<image href="art/obj-${id}.webp" x="${x}" y="${y}" width="${w}" height="${w}"/>`;
-Object.entries({ flyover: 'barn', pollen: 'bee', land: 'land', ways: 'sprout', grid: 'plant', swap: 'turbine', fuels: 'solar', watts: 'plug', quiz: 'bulb', mission: 'clipboard' }).forEach(([id, o]) => { ICONS[id] = `<img src="art/obj-${o}.webp" alt="" width="50" height="50">`; });
+Object.entries({ flyover: 'barn', pollen: 'bee', land: 'land', ways: 'sprout', grid: 'plant', swap: 'turbine', fuels: 'solar', watts: 'plug', tap: 'faucet', clean: 'tank', cups: 'ocean', drip: 'brush', quiz: 'bulb', mission: 'clipboard' }).forEach(([id, o]) => { ICONS[id] = `<img src="art/obj-${o}.webp" alt="" width="50" height="50">`; });
 'loop carbon roots sort wvc blanket curve stripes core spoon grains clock'.split(' ').forEach(id => { ICONS[id] = `<img src="art/station-${id}.webp" alt="" width="50" height="50">`; });
 function zone() {
   const zm = ZM(), meta = META(), done = id => S.stars[`${ZONE}.${id}.${lv()}`];
@@ -1175,8 +1178,175 @@ STATIONS.watts = function () {
   };
 };
 
+/* ================= Zone 6: Water (Captain Amara, Map Room) ================= */
+const WA = () => W.water;
+
+/* 1. Tap Water Trip: find each stop in order, from the river to the tap and back */
+const TAP_AT = { source: [62, 288], plant: [272, 300], tower: [461, 190], home: [545, 312], waste: [688, 303], river: [838, 292] };
+STATIONS.tap = function () {
+  const L = lv(), T = WA().tap, stops = T.stops; let k = 1;
+  const st = stationShell('tap', `
+    ${guide(GID(), 'think', `${g()} ${esc(T.ask)}`)}
+    <div class="two">
+      <div class="art" id="tapArt"><svg viewBox="0 0 900 410" role="group" aria-label="A river, round cleaning tanks, a water tower, a house, more round tanks and a river, joined by pipes"><image href="art/tapwater.jpg" width="900" height="410"/>
+        ${stops.map((s, i) => { const [x, y] = TAP_AT[s.id]; return `<g class="node" data-s="${s.id}" tabindex="0" role="button" aria-label="${['Water on the left', 'Round tanks on the left', 'Tall tower', 'House', 'Round tanks on the right', 'Water on the right'][i]}"><circle cx="${x}" cy="${y}" r="62" fill="transparent"/>
+          <circle class="ring" cx="${x}" cy="${y}" r="25" fill="#FFFFFF" stroke="#2F6F9E" stroke-width="5"/><text class="num" x="${x}" y="${y + 8}" text-anchor="middle" font-family="Young Serif,Georgia,serif" font-size="24" fill="#2A2620"></text><g class="lbl"></g></g>`; }).join('')}
+        <path id="tapDrop" d="M0,-19 C10,-6 14,1 14,8 A14,14 0 0 1 -14,8 C-14,1 -10,-6 0,-19z" fill="#4FB3E8" stroke="#fff" stroke-width="3"/>
+      </svg></div>
+      <div style="display:grid;gap:12px;align-content:start">
+        <div class="card" id="tapCard" style="display:grid;gap:8px"></div>
+        <div id="tapFind" class="card" style="background:var(--chip);color:var(--ink)"></div>
+        <div id="tapFb" role="status"></div><div id="tbox"></div><div id="tapDone"></div>
+      </div>
+    </div>`);
+  const art = $('#tapArt', st);
+  const show = i => {
+    const s = stops[i], [x, y] = TAP_AT[s.id], n = $(`.node[data-s="${s.id}"]`, art);
+    n.classList.add('done'); $('.num', n).textContent = i + 1; $('.lbl', n).innerHTML = svgText(Math.min(Math.max(x, 78), 818), y + 50, s.name, { size: 21 }); n.setAttribute('aria-label', `Stop ${i + 1}: ${s.name}`);
+    $('#tapDrop').setAttribute('transform', `translate(${x} ${y - 46})`);
+    $('#tapCard').innerHTML = `<h3>${i + 1}. ${esc(s.name)}</h3><p>${esc(s.say[L - 1])}</p>${i ? `<p class="trail">So far: ${stops.slice(0, i + 1).map((x, n) => `${n + 1} ${esc(x.name)}`).join(' → ')}</p>` : ''}`; $('#tapFb').innerHTML = '';
+    if (stops[i + 1]) { $('#tapFind').innerHTML = `<b>${esc(stops[i + 1].find[L - 1])}</b>`; return; }
+    $('#tapFind').remove(); st.dataset.look = 'Look at the picture again';
+    taskPanel(st, T.tasks[L - 1], () => {}, () => { $('#tapDone').innerHTML = `<div class="fb good">${esc(T.done[L - 1])}</div>`; setGuide(st, GID(), 'happy', `${g()} ${esc(T.done[L - 1])}`); award('tap', badgeOf('tap')); });
+  };
+  const tap = id => {
+    if (k >= stops.length) return; const i = stops.findIndex(s => s.id === id);
+    if (i === k) { sfx.good(); show(k++); return; }
+    sfx.oops(); bump($('#tapFind'), 'wiggle'); $('#tapFb').innerHTML = `<div class="fb oops">${esc(i < k ? T.no.back : T.no[id])}</div>`;
+  };
+  art.addEventListener('click', e => { const n = e.target.closest('.node'); if (n) tap(n.dataset.s); });
+  art.addEventListener('keydown', e => { const n = e.target.closest('.node'); if (n && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); tap(n.dataset.s); } });
+  show(0);
+};
+
+/* 2. Clean It Up: choose steps in order; the tank shows what is still in the water */
+// what is in the tank before step k of each job
+const CLEAN_VIEW = {
+  easy: [['big', 'mud', 'germ'], ['mud', 'germ'], ['germ'], []],
+  river: [['big', 'mud', 'germ'], ['mud', 'germ'], ['clump', 'germ'], ['fine', 'germ'], ['germ'], []],
+  used: [['big', 'mud', 'fine', 'germ'], ['mud', 'fine', 'germ'], ['fine', 'germ'], ['clump', 'germ'], ['germ'], []],
+};
+const TINT = { mud: '#A98A5C', clump: '#B9C3A6', fine: '#A9C9C4' };
+function tankSvg(view, label) {
+  const spot = (n, seed) => Array.from({ length: n }, (_, i) => [70 + ((i * 97 + seed * 53) % 460), 92 + ((i * 61 + seed * 37) % 190)]), has = x => view.includes(x);
+  const tint = has('mud') ? TINT.mud : has('clump') ? TINT.clump : has('fine') ? TINT.fine : '#8FD0EE';
+  return `<svg viewBox="0 0 600 330" role="img" aria-label="${esc(label)}"><rect width="600" height="330" fill="#EAF4F8"/><path d="M40,30 V300 Q40,312 52,312 H548 Q560,312 560,300 V30" fill="none" stroke="#5B6770" stroke-width="10" stroke-linecap="round"/>
+    <rect x="46" y="66" width="508" height="240" rx="8" fill="${tint}"/><path d="M46,68 Q110,58 173,68 T300,68 T427,68 T554,68" fill="none" stroke="#FFFFFF" stroke-width="4" opacity=".7"/>
+    ${has('fine') ? spot(34, 3).map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2.6" fill="#7A6A45"/>`).join('') : ''}
+    ${has('mud') ? spot(46, 1).map(([x, y]) => `<circle cx="${x}" cy="${y}" r="4" fill="#6B4E2A"/>`).join('') : ''}
+    ${has('clump') ? spot(9, 5).map(([x, y]) => `<g fill="#7A5C36" stroke="#5B4326" stroke-width="1.5"><circle cx="${x}" cy="${y}" r="11"/><circle cx="${x + 12}" cy="${y + 5}" r="9"/><circle cx="${x + 3}" cy="${y + 12}" r="9"/></g>`).join('') : ''}
+    ${has('germ') ? spot(8, 8).map(([x, y], i) => `<g transform="translate(${x} ${y}) rotate(${i * 40})"><rect x="-9" y="-5" width="18" height="10" rx="5" fill="#7DBB4C" stroke="#3F6B22" stroke-width="2"/></g>`).join('') : ''}
+    ${has('big') ? `<g stroke-linecap="round"><path d="M110,96 L205,112 M168,106 l14,-18" stroke="#5B3F22" stroke-width="9"/><path d="M360,88 L452,76 M400,83 l12,17" stroke="#5B3F22" stroke-width="8"/><path d="M262,112 q26,-30 52,0 q-26,26 -52,0z M478,130 q22,-26 44,0 q-22,22 -44,0z M88,150 q22,-24 44,0 q-22,22 -44,0z" fill="#6FAE5A" stroke="#3F6B2E" stroke-width="3"/></g>` : ''}</svg>`;
+}
+const IN_WATER = { big: 'big things', mud: 'mud', clump: 'clumps', fine: 'tiny bits', germ: 'germs (drawn huge so you can see them)' };
+STATIONS.clean = function () {
+  const L = lv(), D = WA().clean, jobs = D.levels[L - 1]; let j = 0, k = 0;
+  const st = stationShell('clean', `
+    ${guide(GID(), 'think', `${g()} ${esc(D.ask[L - 1])}`)}
+    <div class="two">
+      <div style="display:grid;gap:10px;align-content:start"><h3 id="clTitle"></h3><div class="art" id="clTank"></div><p class="muted" id="clIn"></p><div id="clFb" role="status" style="min-height:86px"></div></div>
+      <div style="display:grid;gap:12px;align-content:start"><div class="tools" id="clTools"></div><div id="tbox"></div><div id="clDone"></div></div>
+    </div>`);
+  const job = () => D.jobs[jobs[j]], say = (cls, t) => { $('#clFb').innerHTML = `<div class="fb ${cls}">${esc(t)}</div>`; };
+  const draw = () => {
+    const view = CLEAN_VIEW[jobs[j]][k], left = view.length ? 'Still in the water: ' + view.map(v => IN_WATER[v]).join(', ') + '.' : 'Nothing left to take out.';
+    $('#clTitle').textContent = job().title; $('#clTank').innerHTML = tankSvg(view, left); $('#clIn').textContent = left;
+    $('#clTools').querySelectorAll('.tool').forEach(b => { const n = job().order.slice(0, k).reduce((a, t, i) => t === b.dataset.t ? a.concat(i + 1) : a, []); b.classList.toggle('used', n.length > 0); $('i', b).textContent = n.join(', '); });
+  };
+  const start = () => { k = 0; $('#clFb').innerHTML = ''; $('#clTools').innerHTML = shuffle(job().show).map(t => `<button class="tool" data-t="${t}"><i></i><span><b>${esc(D.tools[t].name)}</b><br>${esc(D.tools[t].does)}</span></button>`).join(''); draw(); };
+  $('#clTools').addEventListener('click', e => {
+    const b = e.target.closest('.tool'), J = job(); if (!b || k >= J.order.length) return; const t = b.dataset.t, id = jobs[j];
+    if (t !== J.order[k]) {
+      sfx.oops(); bump(b, 'wiggle'); const before = J.order.slice(0, k).includes(t), later = J.order.slice(k).includes(t);
+      return say('oops', before && !later ? D.no.again : t === 'settle' && id === 'river' && k === 1 ? D.no.settle_river : t === 'settle' && id === 'used' && k === 2 ? D.no.settle_air : D.no[t]);
+    }
+    sfx.good(); k++; draw(); say('good', D.yes[id][k - 1]);
+    if (k < J.order.length) return;
+    if (j + 1 < jobs.length) { $('#clFb').insertAdjacentHTML('beforeend', '<button class="btn" id="clNext" style="margin-top:10px">Next job</button>'); $('#clNext').focus(); $('#clNext').onclick = () => { j++; start(); $('#clTitle').scrollIntoView({ block: 'nearest' }); }; return; }
+    $('#clFb').insertAdjacentHTML('beforeend', `<div class="card" style="margin-top:10px"><b>Stay safe:</b> ${esc(D.safe)}</div>`); $('#clTools').remove(); st.dataset.look = 'Think about each step again';
+    taskPanel(st, D.tasks[L - 1], () => {}, () => { $('#clDone').innerHTML = `<div class="fb good">${esc(D.done[L - 1])}</div>`; setGuide(st, GID(), 'happy', `${g()} ${esc(D.done[L - 1])}`); award('clean', badgeOf('clean')); });
+  });
+  start();
+};
+
+/* 3. 100 Cups: estimate with a slider, then count the cups */
+const cupGrid = (n, color, label) => `<svg viewBox="0 0 440 340" role="img" aria-label="${esc(label)}">${Array.from({ length: 100 }, (_, i) => { const x = 14 + (i % 10) * 42, y = 8 + Math.floor(i / 10) * 33, on = i < n; return `<path d="M${x},${y} h32 l-5,26 h-22z" fill="${on ? color : '#FFFFFF'}" stroke="${on ? color : '#8A8470'}" stroke-width="2.5" stroke-linejoin="round"/>`; }).join('')}</svg>`;
+STATIONS.cups = function () {
+  const L = lv(), D = WA().cups, R = D.rounds.filter(r => r.lv.includes(L)); let k = 0;
+  const st = stationShell('cups', `${guide(GID(), 'think', `${g()} ${esc(D.ask[L - 1])}`)}<div id="cupBox" style="display:grid;gap:12px"></div><div id="tbox"></div><div id="cupDone"></div>`);
+  const ask = () => {
+    const r = R[k];
+    $('#cupBox').innerHTML = `<p class="muted">Guess ${k + 1} of ${R.length}</p><h3>${esc(r.q)}</h3>
+      <div class="two"><div class="art cupart" id="cupArt"></div><div style="display:grid;gap:12px;align-content:start"><label class="card" style="display:grid;gap:8px"><span>My guess: <b id="cupN" style="font:400 32px/1 var(--display)">50</b> cups ${esc(r.name)}</span><input type="range" id="cupR" min="0" max="100" value="50" aria-label="Number of cups"></label>
+      <div class="row"><button class="btn alt" data-d="-1" aria-label="One less">− 1</button><button class="btn alt" data-d="1" aria-label="One more">+ 1</button><button class="btn" id="cupGo">Lock in my guess</button></div></div></div>`;
+    const s = $('#cupR'), paint = () => { $('#cupN').textContent = s.value; $('#cupArt').innerHTML = cupGrid(+s.value, r.color, `${s.value} of 100 cups filled`); };
+    s.addEventListener('input', paint); $('#cupBox').querySelectorAll('[data-d]').forEach(b => { b.onclick = () => { s.value = +s.value + +b.dataset.d; sfx.tap(); paint(); }; }); paint();
+    $('#cupGo').onclick = () => {
+      const off = Math.abs(+s.value - r.n); sfx.good();
+      $('#cupBox').innerHTML = `<h3>${esc(r.q)}</h3><div class="two"><div class="art cupart">${cupGrid(r.n, r.color, `${r.n} of 100 cups are ${r.name}`)}</div><div style="display:grid;gap:12px;align-content:start">
+        <div class="fb ${off <= 5 ? 'good' : 'note'}"><b>${off === 0 ? 'Exactly right!' : off <= 5 ? `So close! You were off by just ${off}.` : `You guessed ${s.value}. It’s ${r.n}.`}</b></div>
+        <div class="key"><span><i style="background:${r.color}"></i>${r.n} ${esc(r.name)}</span><span><i style="background:#fff;border:2px solid #8A8470"></i>${100 - r.n} ${esc(r.other)}</span></div>
+        <div class="card"${r.id === 'ground' ? ' style="display:flex;gap:12px;align-items:center"' : ''}>${r.id === 'ground' ? '<img src="art/obj-well.webp" alt="A water well" width="84" height="84">' : ''}<span>${esc(r.why[L - 1])}</span></div>
+        <button class="btn" id="enext" style="justify-self:start">${k + 1 < R.length ? 'Next guess' : 'On to the questions'}</button></div></div>`;
+      $('#enext').focus({ preventScroll: true }); $('#enext').onclick = () => {
+        if (++k < R.length) return ask();
+        $('#enext').remove(); st.dataset.look = 'Think about the cups again';
+        taskPanel(st, D.tasks[L - 1], () => {}, () => { $('#cupDone').innerHTML = `<div class="fb good">${esc(D.done[L - 1])}</div>`; setGuide(st, GID(), 'happy', `${g()} ${esc(D.done[L - 1])}`); award('cups', badgeOf('cups')); });
+      };
+    };
+  };
+  ask();
+};
+
+/* 4. Beat the Drip: run the tap only when the job needs it. The story clock waits if water is needed and the tap is off, so slow is fine; only waste counts. */
+STATIONS.drip = function () {
+  const L = lv(), D = WA().drip, jobs = D.jobs.filter(x => x.lv.includes(L)); let k = 0, on = false, step = 0, t = 0, gal = 0, timer = 0;
+  const st = stationShell('drip', `${guide(GID(), 'think', `${g()} ${esc(D.ask[L - 1])}`)}<div id="drBox" style="display:grid;gap:12px"></div><div id="tbox"></div><div id="drDone"></div>`);
+  const all = J => J.steps.reduce((n, s) => n + s[1], 0) * D.gpm / 60, f = x => x.toFixed(1);
+  const paint = () => {
+    const J = jobs[k], s = J.steps[step], b = $('#drTap');
+    b.textContent = on ? 'Turn the tap OFF' : 'Turn the tap ON'; b.setAttribute('aria-pressed', String(on)); b.dataset.want = s[2]; b.classList.toggle('alt', on);
+    $('#drFlow').style.display = on ? '' : 'none';
+    $('#drNow').textContent = s[0]; $('#drTip').textContent = s[2] && !on ? 'Needs water. The clock is waiting for you.' : s[2] ? 'Water is helping.' : on ? 'No water needed now!' : 'Nice, no waste.';
+    $('#drJug').setAttribute('y', 300 - 220 * Math.min(1, gal / all(J))); $('#drJug').setAttribute('height', 220 * Math.min(1, gal / all(J)));
+    $('#drGal').textContent = f(gal); $('#drBar').style.width = 100 * (J.steps.slice(0, step).reduce((n, x) => n + x[1], 0) + t) / J.steps.reduce((n, x) => n + x[1], 0) + '%';
+  };
+  const stop = () => { clearInterval(timer); timer = 0; };
+  const tick = () => {
+    if (!st.isConnected) return stop(); if (document.hidden) return;
+    const J = jobs[k], s = J.steps[step], d = J.speed / 10; if (on) gal += d * D.gpm / 60;
+    if (!s[2] || on) t += d;
+    if (t >= s[1]) { t = 0; if (++step >= J.steps.length) { stop(); return end(); } }
+    paint();
+  };
+  const begin = () => {
+    const J = jobs[k]; on = false; step = 0; t = 0; gal = 0; stop();
+    const mark = 300 - 220 * J.goal / all(J);
+    $('#drBox').innerHTML = `<h3>${esc(J.name)}</h3><div class="two"><div class="art"><svg viewBox="0 0 600 330" role="img" aria-label="A tap over a pitcher. The line shows the goal: ${J.goal} gallon${J.goal > 1 ? 's' : ''}."><rect width="600" height="330" fill="#EAF4F8"/>
+        <image href="art/obj-${J.id === 'teeth' ? 'brush' : 'faucet'}.webp" x="${J.id === 'teeth' ? 14 : 24}" y="110" width="170" height="170"/><path id="drFlow" d="M352,62 V300" stroke="#4FB3E8" stroke-width="16" stroke-linecap="round"/><path d="M200,22 H330 Q362,22 362,52 V64 H342 V54 Q342,44 330,44 H200z" fill="#A9B4BC" stroke="#5B6770" stroke-width="4"/>
+        <rect id="drJug" x="266" width="172" y="300" height="0" fill="#4FB3E8" opacity=".85"/><path d="M262,76 L262,304 H442 V76" fill="none" stroke="#5B6770" stroke-width="8" stroke-linejoin="round"/>
+        <path d="M256,${mark} H452" stroke="#2A2620" stroke-width="4" stroke-dasharray="9 6"/>${svgText(520, mark + 7, 'Goal', { size: 22 })}</svg></div>
+      <div style="display:grid;gap:12px;align-content:start"><div class="card" style="display:grid;gap:6px"><b id="drNow" style="font:400 26px/1.2 var(--display)"></b><span id="drTip"></span><div class="progress" aria-hidden="true"><i id="drBar"></i></div></div>
+        <button class="btn bigtap" id="drTap"></button><p><b id="drGal" style="font:400 28px/1 var(--display)"></b> gallons used. Goal: ${J.goal} or less.</p><p class="muted">The clock runs fast here. The numbers are for real time.</p></div></div>`;
+    $('#drTap').onclick = () => { on = !on; sfx.tap(); if (!timer) timer = setInterval(tick, 100); paint(); }; paint();
+  };
+  const end = () => {
+    const J = jobs[k], ok = +f(gal) <= J.goal; (ok ? sfx.good : sfx.tap)();
+    $('#drBox').innerHTML = `<h3>${esc(J.name)}</h3><div class="fb ${ok ? 'good' : 'note'}">${ok ? 'You beat the goal!' : 'Done! But some water got away. Want another go?'}</div>
+      <div class="card" style="display:grid;gap:10px">${bars([['You used', +f(gal), '#2F6F9E', ' gal'], ['Tap left on', +f(all(J)), '#B4562A', ' gal']], 'Gallons used.')}</div>
+      <div class="row">${ok ? '' : '<button class="btn" id="drAgain">Try again</button>'}<button class="btn${ok ? '' : ' alt'}" id="enext">${k + 1 < jobs.length ? 'Next job' : 'On to the questions'}</button></div>`;
+    if (!ok) $('#drAgain').onclick = begin;
+    $('#enext').onclick = () => {
+      if (++k < jobs.length) return begin();
+      $('#drBox').innerHTML = `<div class="card">${esc(D.note[L - 1])}</div>`; st.dataset.look = 'Think about gallons and minutes';
+      taskPanel(st, D.tasks[L - 1], () => {}, () => { $('#drDone').innerHTML = `<div class="fb good">${esc(D.done[L - 1])}</div>`; setGuide(st, GID(), 'happy', `${g()} ${esc(D.done[L - 1])}`); award('drip', badgeOf('drip')); });
+    };
+  };
+  begin();
+};
+
 /* 5. Quick Quiz */
-const QUIZ_DONE = { cycles: 'You really know your cycles!', weather: 'You really know your weather and climate!', soil: 'You really dig soil!', farming: 'You really know your farms!', energy: 'You really know your energy!' };
+const QUIZ_DONE = { cycles: 'You really know your cycles!', weather: 'You really know your weather and climate!', soil: 'You really dig soil!', farming: 'You really know your farms!', energy: 'You really know your energy!', water: 'You really know your water!' };
 STATIONS.quiz = function () {
   const L = lv(), qs = shuffle(ZM().quiz[L - 1]), QK = ZONE + L; let k = 0, score = 0;
   const st = stationShell('quiz', `${guide(GID(), 'think', `${g()} Eight questions at Level ${L}. Get 6 right for a star, 7 for the badge. Take your time.`)}<div id="qbox" style="display:grid;gap:12px;max-width:760px"></div>`);

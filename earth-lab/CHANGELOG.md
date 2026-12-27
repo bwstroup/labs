@@ -2,6 +2,7 @@
 
 Newest first. One line per change: date, who (Code or Chat), what changed.
 
+- 2026-12-27 · Code · v6: new deck, Water with Captain Amara in the Map Room: Tap Water Trip, Clean It Up, 100 Cups, Beat the Drip, a quiz and the Faucet Test paper mission, each at three levels, with Bryan's soft 3D water pictures.
 - 2026-12-26 · Code · v5: new deck, Energy with Tomás in the Engine Room: Power Map, Swap the Grid, Will It Run Out?, Watt Watch, a quiz and the Standby Hunt paper mission, each at three levels, with Bryan's soft 3D energy pictures. Small gray text on white cards is easier to read in dark mode.
 - 2026-12-26 · Code · v4: new deck, Food and Farming with Kai in the Flyover Gallery: Ohio Flyover, Bee Delivery, How Much Land?, Ways to Farm, a quiz and the Dinner Map paper mission, each at three levels. Soft 3D pictures for the Soil Clock, the farm, the apple trees and bee, the Carbon Trail stops and the deck 4, quiz and mission icons.
 - 2026-12-25 · Code · v3: soft 3D pictures for Bean Root Bumps, the Greenhouse Blanket, the Soil Core and Life in a Spoonful. Labels, arrows, gas dots and tap numbers are still drawn by the app; a few numbers moved so they no longer cover what they point to.

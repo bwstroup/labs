@@ -180,6 +180,9 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .blocks{display:grid;gap:10px;grid-template-columns:repeat(5,minmax(0,1fr))}
 .blk{border:3px solid var(--line);background:#EAF4F8;color:#2A2620;border-radius:12px;padding:8px 4px;display:grid;gap:2px;justify-items:center;min-width:0}.blk img{width:64px;height:64px}.blk b{font:400 19px/1.1 var(--display)}.blk span{font-size:16px;color:#55645D}
 .blk.new{border-color:#2F7A4A;background:#E2F2E8}.blk.sel{border-color:#2A2620;background:#FFF6DC}.blk:focus-visible{outline:3px solid var(--macaw);outline-offset:2px}
+.tools{display:grid;gap:10px}.tool{border:2px solid var(--line);background:var(--sheet);border-radius:12px;min-height:60px;padding:8px 12px;display:flex;gap:12px;align-items:center;text-align:left}.tool i{min-width:36px;height:36px;padding:0 6px;flex:none;border-radius:18px;border:2px dashed var(--muted);display:grid;place-items:center;font:700 18px/1 var(--body)}
+.tool.used i{background:var(--leaf);border:0;color:#fff}.tool:focus-visible{outline:3px solid var(--macaw);outline-offset:2px}
+.cupart{background:#FBF3E1;max-width:440px}input[type=range]{width:100%;height:44px;accent-color:#2F6F9E;margin:0}.bigtap{min-height:76px;font-size:22px}.trail{display:none}@media(max-width:600px){.trail{display:block}#tapArt .lbl{display:none}}
 .station{scroll-margin-top:90px}
 .found{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
 .sortcard{display:grid;gap:10px;justify-items:center;text-align:center}
@@ -609,7 +612,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   };
 })(typeof window !== 'undefined' ? window : globalThis);
 </script>
-<script>/* Earth Lab content. Batch 1: the app frame and Zone 1, Cycles (Mei, the Cloud Deck). Batch 2: Zone 2, Weather and Climate (Mei, the Weather Bridge). Batch 3: Zone 3, Soil (Kai, the Sample Winch). Then Zone 4, Food and Farming (Kai, the Flyover Gallery) and Zone 5, Energy (Tomás, the Engine Room).
+<script>/* Earth Lab content. Batch 1: the app frame and Zone 1, Cycles (Mei, the Cloud Deck). Batch 2: Zone 2, Weather and Climate (Mei, the Weather Bridge). Batch 3: Zone 3, Soil (Kai, the Sample Winch). Then Zone 4, Food and Farming (Kai, the Flyover Gallery), Zone 5, Energy (Tomás, the Engine Room) and Zone 6, Water (Captain Amara, the Map Room).
    Levels: 1 Deckhand (what happens), 2 Navigator (how it works), 3 Officer (the whole system, with numbers).
    Text per level is written as [L1, L2, L3]. Animals are dropped from Earth Lab; living things appear only as words. */
 window.EARTH = {
@@ -625,11 +628,11 @@ window.EARTH = {
     { id: 'soil', n: 3, name: 'Soil', place: 'Sample Winch', guide: 'kai', open: true },
     { id: 'farming', n: 4, name: 'Food and Farming', place: 'Flyover Gallery', guide: 'kai', open: true },
     { id: 'energy', n: 5, name: 'Energy', place: 'Engine Room', guide: 'tomas', open: true },
-    { id: 'water', n: 6, name: 'Water', place: 'Map Room', guide: 'amara' },
+    { id: 'water', n: 6, name: 'Water', place: 'Map Room', guide: 'amara', open: true },
     { id: 'waste', n: 7, name: 'Waste and Recycling', place: 'Cargo Hold', guide: 'tomas' },
     { id: 'conservation', n: 8, name: 'Conservation', place: 'Rescue Log', guide: 'amara' },
   ],
-  welcome: 'Welcome aboard the Skyship Earthwatch! The Cloud Deck, the Weather Bridge, the Sample Winch, the Flyover Gallery and the Engine Room are open. The other decks open one by one.',
+  welcome: 'Welcome aboard the Skyship Earthwatch! The Cloud Deck, the Weather Bridge, the Sample Winch, the Flyover Gallery, the Engine Room and the Map Room are open. The other decks open one by one.',
 
   /* ================= Zone 1: Cycles ================= */
   cycles: {
@@ -1849,8 +1852,203 @@ window.EARTH = {
     },
   },
 
+  /* ================= Zone 6: Water (Captain Amara, the Map Room) =================
+     Station 1 of deck 1 follows water through nature. This deck follows it through a town. */
+  water: {
+    hello: [
+      'Welcome to the Map Room! Turn on a tap and water comes out. Where was it yesterday? Let’s follow it.',
+      'Rivers, pipes and towers all work together to fill one glass. Let’s trace the route on the map.',
+      'Very little of Earth’s water is ready to drink. Let’s measure how little, and see how a town cleans it and sends it on.',
+    ],
+    stations: [
+      { id: 'tap', title: 'Tap Water Trip', blurb: 'Follow water from the river to your glass and back.', badge: 'Pipe Navigator' },
+      { id: 'clean', title: 'Clean It Up', blurb: 'Pick the right step. Watch murky water clear.', badge: 'Water Cleaner' },
+      { id: 'cups', title: '100 Cups', blurb: 'If Earth’s water filled 100 cups, how many could you drink?', badge: 'Cup Counter' },
+      { id: 'drip', title: 'Beat the Drip', blurb: 'Work the tap. Don’t waste a drop.', badge: 'Drip Stopper' },
+      { id: 'quiz', title: 'Quick Quiz', blurb: 'Eight questions at your level.', badge: 'Map Room Expert' },
+      { id: 'mission', title: 'Paper Mission: Faucet Test', blurb: 'Measure how fast your tap runs.', badge: 'Faucet Tester', paper: true },
+    ],
+
+    /* 1. Tap Water Trip: the first stop is where the drop starts; the rest are found in order */
+    tap: {
+      ask: 'I’ll mark where the water starts. You find where it goes next.',
+      stops: [
+        { id: 'source', name: 'River or lake', find: ['', '', ''],
+          say: ['The trip starts here. A big pipe pulls in water from a river or lake.', 'Many towns take water from a river or lake. Others pump it up from wells in the ground.', 'This is the source. Cincinnati gets about 88% of its water from the Ohio River and about 12% from wells. Some towns use only wells.'] },
+        { id: 'plant', name: 'Cleaning plant', find: ['River water has mud and germs. Find the round tanks where it gets cleaned first.', 'River water isn’t safe to drink yet. Where does it go?', 'Where does it go next?'],
+          say: ['Here the mud sinks, and germs are killed. Now it’s safe to drink.', 'It’s called a treatment plant. Dirt settles out, sand filters the water and the last germs are killed.', 'Workers test the water again and again, because it has to meet safety rules before it leaves.'] },
+        { id: 'tower', name: 'Water tower', find: ['Clean water gets pumped up high. Find the tall tower.', 'Now it’s clean. Where is it stored up high?', 'Where does it go next?'],
+          say: ['The tower holds water up high. The weight of the water helps push it down through the pipes to homes.', 'Because the tower is high, gravity pushes the water into the pipes. That push is called water pressure.', 'Pumps often fill it at night, when people use less. In the morning rush it helps keep the pressure steady. Not every town needs a tower.'] },
+        { id: 'home', name: 'Home', find: ['Down the pipes it goes. Who’s thirsty? Find the house.', 'Pressure pushes it through pipes under the street. To where?', 'Where does it go next?'],
+          say: ['Splash! You drink it, wash with it and flush it. Then it goes down the drain.', 'You use it for a moment, and then it leaves by a different pipe. Clean water and used water never share a pipe.', 'Used water is called wastewater. It leaves by sewer pipes, kept apart from the clean ones. Some homes use a septic tank in the yard instead.'] },
+        { id: 'waste', name: 'Used-water plant', find: ['Used water is dirty. Find the other round tanks, where it gets cleaned again.', 'Used water can’t go straight to the river. Where does it stop?', 'Where does it go next?'],
+          say: ['Used water gets cleaned here. Tiny living things help by eating the mess!', 'Heavy bits sink. Then helpful bacteria eat what’s left. It’s a busy place!', 'Bacteria eat the waste, then they’re settled out too. The water is usually disinfected before it leaves.'] },
+        { id: 'river', name: 'Back to the river', find: ['It’s clean enough to go back to nature. Find the river on the other side.', 'Cleaned again. Where can it go now?', 'Where does the trip end?'],
+          say: ['Back to the river! Fish and plants use it, and the trip can start again.', 'It flows away downstream. The next town may pull it in, clean it and use it again.', 'The Ohio River runs 981 miles to the Mississippi, and about 5 million people get drinking water from it. One town’s river is the next town’s tap.'] },
+      ],
+      no: { source: 'We’ve been there already. Follow the pipes forward.', plant: 'We’ve been there already. Follow the pipes forward.', tower: 'Not yet. Only clean water goes up in the tower.', home: 'Not yet! It needs to be clean and ready first.', waste: 'Not yet. That plant is for water people have used.', river: 'Not yet. That’s the very end of the trip.', back: 'We’ve been there already. Follow the pipes forward.' },
+      tasks: [
+        [{ q: 'Why is a water tower so tall?', a: 'So gravity can push water to homes', w: ['So birds can drink', 'So it can catch rain'], why: 'High-up water pushes down through the pipes.' },
+         { q: 'What cleans water after you use it?', a: 'The used-water plant', w: ['The water tower', 'The kitchen sink'], why: 'It gets cleaned before it goes back to the river.' }],
+        [{ q: 'Why do towns use two sets of pipes?', a: 'To keep clean water apart from used water', w: ['One is for hot water and one is for cold', 'One is for winter'], why: 'Mixing them could make people sick.' },
+         { q: 'What helps eat the mess in used water?', a: 'Bacteria', w: ['Fish', 'Sand'], why: 'The right bacteria are a big help.' }],
+        [{ q: 'A town upstream spills something in the river. Who should be warned?', a: 'Towns downstream that drink from it', w: ['Towns upstream', 'Nobody, rivers clean themselves at once'], why: 'Water carries the spill down to them. The Ohio River has stations that watch for spills.' },
+         { q: 'The power goes out for an hour. How can a water tower keep taps running?', a: 'Gravity still pushes the water down', w: ['The tower makes its own power', 'It can’t'], why: 'The pumps stop, but water stored up high still pushes.' }],
+      ],
+      done: ['You followed water all the way through town!', 'River to tap to river. You know the whole route.', 'You can explain why everyone along a river shares the same water.'],
+    },
+
+    /* 2. Clean It Up: steps in order (CDC: coagulation and flocculation, sedimentation, filtration, disinfection; EPA for wastewater) */
+    clean: {
+      tools: {
+        screen: { name: 'Screen', does: 'Catches big things like sticks' },
+        clump: { name: 'Clumper', does: 'Makes tiny dirt stick together' },
+        settle: { name: 'Settling tank', does: 'Lets heavy bits sink' },
+        filter: { name: 'Sand filter', does: 'Traps small bits' },
+        air: { name: 'Air and helpful bacteria', does: 'Bacteria eat the waste' },
+        kill: { name: 'Germ killer', does: 'Kills germs that are left' },
+      },
+      jobs: {
+        easy: { title: 'River water, on its way to your tap', order: ['screen', 'filter', 'kill'], show: ['screen', 'filter', 'kill'] },
+        river: { title: 'River water, on its way to your tap', order: ['screen', 'clump', 'settle', 'filter', 'kill'], show: ['screen', 'clump', 'settle', 'filter', 'kill'] },
+        used: { title: 'Used water, on its way to the river', order: ['screen', 'settle', 'air', 'settle', 'kill'], show: ['screen', 'settle', 'air', 'kill'] },
+      },
+      levels: [['easy'], ['river'], ['river', 'used']],
+      ask: [
+        'This river water has sticks, mud and germs. What should we do first? Tap a cleaning step.',
+        'Five steps turn river water into tap water. Pick them in an order that works.',
+        'Two jobs today: clean river water for the tap, then clean used water for the river. One tank gets used twice!',
+      ],
+      yes: {
+        easy: ['The screen caught the sticks and leaves.', 'The sand trapped the mud. It looks clear now! But some germs are too small to see.', 'The germs are gone. Now it’s safe to drink!'],
+        river: ['The screen caught the sticks and leaves.', 'A bit of mineral salt made the tiny dirt stick together in clumps.', 'The clumps were heavy, so they sank to the bottom.', 'Sand trapped the last small bits. It looks clear! But some germs are too small to see.', 'The germs are gone. A little germ killer stays in to protect the water in the pipes.'],
+        used: ['The screen caught rags, wipes and other trash that should never be flushed.', 'Heavy bits sank to the bottom and were taken away.', 'Air bubbles keep the good bacteria alive, and they ate the waste.', 'The bacteria clumped up and sank. Same kind of tank, second job!', 'Now it’s clean enough for the river. It isn’t for drinking.'],
+      },
+      no: {
+        again: 'That step is done already. What’s still in the water?',
+        clump: 'Sticks and leaves would jam the mixer. Catch the big things first.',
+        settle: 'Look for what’s in the way first. Is the water ready for a rest?',
+        filter: 'That would clog the sand right away. Take out more dirt first.',
+        air: 'Take out the big, heavy stuff first. Then the bacteria can do their job.',
+        kill: 'Germs can hide in dirty water. Get it clearer first, then kill the germs.',
+        settle_river: 'Some mud would sink, but the tiniest dirt would stay floating. Make it stick together first.',
+        settle_air: 'The heavy bits already sank. What’s left is too light. What could eat it?',
+      },
+      safe: 'Never drink from a river, lake or stream, even if it looks clear. Clear isn’t the same as clean.',
+      tasks: [
+        [{ q: 'The water looked clear after the sand. Was it safe yet?', a: 'No, it could still have germs', w: ['Yes, clear means clean', 'Yes, sand kills germs'], why: 'Germs are too small to see.' }],
+        [{ q: 'Why clump the dirt before letting it sink?', a: 'Big clumps are heavy enough to sink', w: ['Clumps float better', 'It makes the water taste sweet'], why: 'Tiny bits can stay floating for days.' }],
+        [{ q: 'Which living things do useful work at a used-water plant?', a: 'Bacteria', w: ['Frogs', 'Seaweed'], why: 'They eat the waste, and air keeps them alive.' },
+         { q: 'What should go down a toilet?', a: 'Only pee, poop and toilet paper', w: ['Wipes that say “flushable”', 'Paper towels'], why: 'Wipes and towels don’t fall apart well, and they clog pipes and screens.' }],
+      ],
+      done: ['You made muddy water safe to drink!', 'Screen, clump, settle, filter, kill. That’s how many towns do it.', 'You cleaned it coming in and going out. That’s the whole job.'],
+    },
+
+    /* 3. 100 Cups. USGS: about 97% of Earth's water is salty; of the fresh water, about 68.7% is ice, 30.1% is underground and the rest is about 1.2%, over half of it frozen ground (0.86%); lakes, rivers, swamps, soil and air together are about 0.4%. */
+    cups: {
+      rounds: [
+        { id: 'salt', lv: [1, 2, 3], n: 97, color: '#2F6F9E', name: 'salty', other: 'fresh', q: 'Pour all the water on Earth into 100 cups. How many cups would be salty?', why: ['97 cups are salty. Only 3 are fresh!', '97 are salty, mostly in the oceans. That leaves only 3 cups of fresh water.', 'About 97%. Most is ocean, and a little is in salty lakes and salty groundwater.'] },
+        { id: 'ice', lv: [1, 2, 3], n: 69, color: '#3E9BC8', name: 'frozen', other: 'not frozen', q: 'Now take just the fresh water and pour it into 100 new cups. How many would be frozen?', why: ['69 cups are ice! Most of it is in Antarctica and Greenland.', '69 are locked up in ice and snow, mostly in Antarctica and Greenland.', 'About 69% is in glaciers, ice sheets and lasting snow, mostly in Antarctica and Greenland.'] },
+        { id: 'ground', lv: [2, 3], n: 30, color: '#A8704F', name: 'underground', other: 'everywhere else', q: 'Same 100 cups of fresh water. How many would be underground?', why: ['', '30 are underground, filling the tiny gaps in soil and rock. Wells reach some of it.', 'About 30% is groundwater. A layer that holds a lot of it is called an aquifer.'] },
+        { id: 'top', lv: [3], n: 1, color: '#2F7A4A', name: 'for everything else', other: 'ice, snow and underground', q: 'Last one. Of those 100 cups of fresh water, how many are left for everything else: rivers, lakes, clouds, wet soil and frozen ground?', why: ['', '', 'About 1 cup! More than half of it is frozen ground. All the rivers and freshwater lakes on Earth fill less than half a cup, and we share them with nature.'] },
+      ],
+      ask: ['Let’s guess how much of Earth’s water you could drink. Slide to your guess, then lock it in.', 'Earth looks blue from up here. But how much of that water could you drink? Make your guesses.', 'Estimate first, then check it against the science. Being off is fine. Being surprised is better.'],
+      tasks: [
+        [{ q: 'Why can’t we just drink ocean water?', a: 'It’s too salty', w: ['It’s too blue', 'It’s too cold'], why: 'Drinking salty water makes you even thirstier.' }],
+        [{ q: 'Where is most of the fresh water that isn’t frozen?', a: 'Underground', w: ['In rivers', 'In clouds'], why: 'There’s far more under your feet than in all the rivers.' }],
+        [{ q: 'Out of 10,000 cups of ALL Earth’s water, about 300 are fresh. About 30% of the fresh water is underground. How many cups is that?', a: '90', w: ['30', '9'], why: '10% of 300 is 30, and 3 × 30 = 90.' },
+         { q: 'People pump groundwater faster than rain refills it. What happens?', a: 'Wells can run dry', w: ['The ocean gets fresher', 'It turns to ice'], why: 'Some groundwater took thousands of years to collect.' }],
+      ],
+      done: ['Now you know why fresh water is special!', 'A blue planet, but only about 1 cup in 100 is fresh and not frozen. Good estimating!', 'You put real numbers on something most people only guess at.'],
+    },
+
+    /* 4. Beat the Drip. Flow: 2 gallons a minute (EPA's figure for a typical bathroom faucet). Seconds are story seconds; speed is how many pass in one real second. */
+    drip: {
+      gpm: 2,
+      jobs: [
+        { id: 'teeth', lv: [1, 2, 3], name: 'Brush your teeth', speed: 12, goal: 1, steps: [['Wet the brush', 5, 1], ['Brush, brush, brush', 110, 0], ['Rinse', 8, 1]] },
+        { id: 'hands', lv: [2, 3], name: 'Wash your hands', speed: 5, goal: 1, steps: [['Wet your hands', 5, 1], ['Rub in the soap', 20, 0], ['Rinse', 10, 1]] },
+        { id: 'pots', lv: [3], name: 'Wash the pots', speed: 30, goal: 4, steps: [['Wet the pots', 30, 1], ['Scrub them', 200, 0], ['Rinse', 45, 1]] },
+      ],
+      ask: ['You’re in charge of the tap! Turn it on when water is needed. Turn it off when it isn’t.', 'Two jobs, one tap. Only run the water when the job needs it.', 'Three jobs. Watch the gallons, and beat the goal on each one.'],
+      note: ['Turning off the tap while you brush can save about 4 gallons each time. That’s a lot of pitchers!', 'This tap runs at 2 gallons a minute. Brushing twice a day, you could save over 200 gallons a month!', 'This tap runs at 2 gallons a minute. Yours may be different, so the paper mission shows you how to test it.'],
+      tasks: [
+        [{ q: 'When should the tap be off?', a: 'While you’re brushing', w: ['While you’re rinsing', 'Never'], why: 'The water would just run down the drain.' },
+         { q: 'You see a tap dripping. What should you do?', a: 'Tell a grown-up', w: ['Leave it', 'Put a sticker on it'], why: 'Drips add up all day and night.' }],
+        [{ q: 'A tap runs at 2 gallons a minute. You leave it on for 3 minutes. How much water is that?', a: '6 gallons', w: ['5 gallons', '1 gallon'], why: '2 × 3 = 6.' },
+         { q: 'Which room uses the most water in most homes?', a: 'The bathroom', w: ['The bedroom', 'The living room'], why: 'Toilets, showers and sinks use more than half of a home’s indoor water.' }],
+        [{ q: 'A shower runs at 2.5 gallons a minute. How much do you save by going from 10 minutes to 6?', a: '10 gallons', w: ['15 gallons', '4 gallons'], why: '4 minutes × 2.5 = 10.' },
+         { q: 'A family’s leaks waste about 180 gallons a week. About how much is that in a year?', a: 'About 9,400 gallons', w: ['About 940 gallons', 'About 94,000 gallons'], why: '180 × 52 = 9,360. Fixing leaks is one of the best ways to save.' }],
+      ],
+      done: ['You’re the boss of the tap!', 'On when you need it, off when you don’t. Easy savings!', 'You can turn minutes into gallons. That’s how engineers find waste.'],
+    },
+
+    /* 5. Quick Quiz: 8 per level; the last one in each level looks back at an earlier deck */
+    quiz: [
+      [
+        { q: 'Where might a town’s tap water come from?', a: 'A river, a lake or a well', w: ['The ocean, with no cleaning', 'A cloud pipe'], why: 'Then it gets cleaned.' },
+        { q: 'River water looks clear. Can you drink it?', a: 'No, it can have germs', w: ['Yes, clear means safe', 'Only on sunny days'], why: 'Germs are too small to see.' },
+        { q: 'What holds water up high for a town?', a: 'A water tower', w: ['A lighthouse', 'A windmill'], why: 'High water pushes down through pipes.' },
+        { q: 'Is most of the water on Earth salty or fresh?', a: 'Salty', w: ['Fresh', 'Half and half'], why: '97 cups out of 100.' },
+        { q: 'Most of Earth’s fresh water is…', a: 'Frozen', w: ['In rivers', 'In bottles'], why: 'It’s ice in Antarctica and Greenland.' },
+        { q: 'What saves water when you brush your teeth?', a: 'Turning off the tap', w: ['Brushing in the dark', 'Using a bigger cup'], why: 'It can save about 4 gallons.' },
+        { q: 'Where does water go after the drain?', a: 'To a place that cleans it', w: ['Straight to your neighbor', 'It disappears'], why: 'Then it goes back to nature.' },
+        { q: 'Look back at the Engine Room. What spins when water falls through a dam?', a: 'A turbine', w: ['A solar panel', 'A battery'], why: 'It’s a wheel that helps make electricity.' },
+      ],
+      [
+        { q: 'What pushes water from a tower to your tap?', a: 'Gravity', w: ['Wind', 'Sunlight'], why: 'The water is up high, and gravity pulls it down.' },
+        { q: 'Which cleaning step comes last?', a: 'Killing the germs', w: ['Catching sticks', 'Letting dirt sink'], why: 'Germs can hide in dirty water, so clear it first.' },
+        { q: 'Water stored underground in soil and rock is called…', a: 'Groundwater', w: ['Rainwater', 'Seawater'], why: 'Wells bring it up.' },
+        { q: 'Out of 100 cups of Earth’s water, about how many are fresh?', a: '3', w: ['30', '50'], why: 'And most of that is ice.' },
+        { q: 'What do helpful bacteria do for used water?', a: 'Eat the waste', w: ['Make it salty', 'Freeze it'], why: 'Air bubbles keep them alive.' },
+        { q: 'A tap runs at 2 gallons a minute for 5 minutes. How much is that?', a: '10 gallons', w: ['7 gallons', '2.5 gallons'], why: '2 × 5 = 10.' },
+        { q: 'Why shouldn’t wipes go in the toilet?', a: 'They clog pipes and screens', w: ['They turn the water green', 'They float to the tower'], why: 'Most of them don’t fall apart like toilet paper.' },
+        { q: 'Look back at the Flyover Gallery. Why do farmers leave trees beside a stream?', a: 'To catch soil and fertilizer', w: ['To make the stream faster', 'To block the Sun from corn'], why: 'Cleaner streams mean cleaner rivers.' },
+      ],
+      [
+        { q: 'About what share of Earth’s fresh water is ice and snow?', a: 'A bit over two thirds', w: ['About one tenth', 'Almost all of it'], why: 'About 69%.' },
+        { q: 'An underground layer that holds lots of water is an…', a: 'Aquifer', w: ['Estuary', 'Altitude'], why: 'Wells reach down into it.' },
+        { q: 'Why add clumping minerals before settling?', a: 'Tiny dirt is too light to sink on its own', w: ['They kill every germ', 'They make water flow uphill'], why: 'Clumps are heavier, so they sink.' },
+        { q: 'Why does the same water help many towns along a river?', a: 'Each cleans it, uses it, cleans it again and sends it on', w: ['Each town makes new water', 'Rivers flow in circles'], why: 'Downstream towns depend on upstream ones.' },
+        { q: 'A toilet uses 1.6 gallons a flush. About how much do 5 flushes use?', a: '8 gallons', w: ['6.6 gallons', '16 gallons'], why: '1.6 × 5 = 8.' },
+        { q: 'Which river does the Ohio River flow into?', a: 'The Mississippi', w: ['The Amazon', 'The Colorado'], why: 'They meet at Cairo, Illinois.' },
+        { q: 'You catch 5 cups of water in 10 seconds. How many cups is that in a minute?', a: '30', w: ['50', '15'], why: 'A minute has six 10-second parts, and 5 × 6 = 30.' },
+        { q: 'Look back at the Soil deck. Which ground lets rain soak in fastest?', a: 'Sandy soil', w: ['Packed clay', 'A parking lot'], why: 'Big grains leave big gaps.' },
+      ],
+    ],
+
+    /* 6. Paper Mission */
+    mission: {
+      title: 'Faucet Test',
+      time: 'About 20 minutes',
+      where: 'The sink where you brush your teeth, with a grown-up',
+      supplies: ['A big, light bowl or plastic pitcher', 'A measuring cup', 'A clock or timer that shows seconds', 'Paper and pencil', 'A thirsty plant, inside or out'],
+      steps: [
+        ['Do this with a grown-up. Use cold water only. Use a bowl that won’t break, and wipe up spills so nobody slips.',
+         'Put the bowl under the tap. Your grown-up says “go” and counts 10 seconds. Run the tap, then stop.',
+         'Scoop the water out with the measuring cup. Count the cups. Draw one cup for each one you count.',
+         'A minute is six times as long. Draw your cups six times. That’s how much runs in one minute!',
+         'Now brush your teeth with the tap off. High five! You just saved about two of those minutes.',
+         'Give your test water to a plant.'],
+        ['Do this with a grown-up. Use cold water only. Use a bowl that won’t break, and wipe up spills so nobody slips.',
+         'Guess first: how many cups will run out in 10 seconds?',
+         'Run the tap into the bowl for exactly 10 seconds. Measure the water in cups.',
+         'Multiply by 6. That’s cups in one minute. There are 16 cups in a gallon. Is it more or less than a gallon?',
+         'Brushing takes 2 minutes. Double your number to find how much you save each time you turn the tap off.',
+         'Pour your test water on a plant. Put a note by the sink for your family.'],
+        ['Do this with a grown-up. Use cold water only. Use a bowl that won’t break, and wipe up spills so nobody slips.',
+         'Run the tap for 10 seconds and measure the water. Do it 3 times and find the average. (Add them up, then divide by 3.)',
+         'Multiply the average by 6, then divide by 16. That’s gallons per minute. Compare it with the 2 in Beat the Drip.',
+         'Work out one year: gallons per minute × 2 minutes × 2 brushings × 365 days. That’s what turning off the tap can save for one person.',
+         'With your grown-up, look up your town’s water quality report. Does your water come from a river, a lake, wells or a mix?',
+         'Use your test water on plants. Share your best number at dinner.'],
+      ],
+      why: 'You measured for 10 seconds and scaled it up to a minute. Engineers do the same thing, because a short test done carefully can tell you about a whole year.',
+    },
+  },
+
   credits: [
-    'Crew, Skyship map, water cycle, bean root, greenhouse, soil layer, spoonful, soil clock, farm and power scenes, apple trees, bee, power sources, carbon trail stops and station pictures: Bryan’s Image Playground art, made from the Earth Lab drawings.',
+    'Crew, Skyship map, water cycle, bean root, greenhouse, soil layer, spoonful, soil clock, farm, power and town water scenes, apple trees, bee, power sources, water objects, carbon trail stops and station pictures: Bryan’s Image Playground art, made from the Earth Lab drawings.',
     'All other pictures drawn in code; no photos.',
     'Carbon dioxide: NOAA Global Monitoring Laboratory, Mauna Loa Observatory yearly averages, 1959 to 2025.',
     'Land for each food: Poore and Nemecek, Science, 2018 (world averages), as charted by Our World in Data.',
@@ -1858,6 +2056,7 @@ window.EARTH = {
     'Organic yields: Ponisio and others, 2015. Living things on organic farms: Tuck and others, 2014. Biodynamic preparations: Chalker-Scott, 2013. Animal feed: Mottet and others (FAO), 2017.',
     'U.S. electricity: U.S. Energy Information Administration, 2025 (preliminary). Carbon for each source: IPCC, 2014, middle values, counting building and fuel, and other warming gases as carbon dioxide. Heating and cooling share: EIA home energy survey, 2020.',
     'Appliance watts: Penn State EGEE 102 table. LED savings: U.S. Department of Energy. Standby power: Lawrence Berkeley National Laboratory. Meldahl Dam: American Municipal Power.',
+    'Earth’s water: U.S. Geological Survey. Cleaning steps: CDC and EPA. Home water use and leaks: EPA WaterSense. Ohio River: ORSANCO. Cincinnati’s water: Greater Cincinnati Water Works.',
     'Cincinnati temperatures: NOAA NCEI Global Summary of the Year for the Cincinnati/Northern Kentucky airport, decade averages as listed by Current Results.',
   ],
 };
@@ -2025,7 +2224,7 @@ main.addEventListener('keydown', e => { if (view.name !== 'home' || (e.key !== '
 /* ---------- zone hub ---------- */
 const ICONS = {};
 const objPic = (id, x, y, w) => `<image href="art/obj-${id}.webp" x="${x}" y="${y}" width="${w}" height="${w}"/>`;
-Object.entries({ flyover: 'barn', pollen: 'bee', land: 'land', ways: 'sprout', grid: 'plant', swap: 'turbine', fuels: 'solar', watts: 'plug', quiz: 'bulb', mission: 'clipboard' }).forEach(([id, o]) => { ICONS[id] = `<img src="art/obj-${o}.webp" alt="" width="50" height="50">`; });
+Object.entries({ flyover: 'barn', pollen: 'bee', land: 'land', ways: 'sprout', grid: 'plant', swap: 'turbine', fuels: 'solar', watts: 'plug', tap: 'faucet', clean: 'tank', cups: 'ocean', drip: 'brush', quiz: 'bulb', mission: 'clipboard' }).forEach(([id, o]) => { ICONS[id] = `<img src="art/obj-${o}.webp" alt="" width="50" height="50">`; });
 'loop carbon roots sort wvc blanket curve stripes core spoon grains clock'.split(' ').forEach(id => { ICONS[id] = `<img src="art/station-${id}.webp" alt="" width="50" height="50">`; });
 function zone() {
   const zm = ZM(), meta = META(), done = id => S.stars[`${ZONE}.${id}.${lv()}`];
@@ -2788,8 +2987,175 @@ STATIONS.watts = function () {
   };
 };
 
+/* ================= Zone 6: Water (Captain Amara, Map Room) ================= */
+const WA = () => W.water;
+
+/* 1. Tap Water Trip: find each stop in order, from the river to the tap and back */
+const TAP_AT = { source: [62, 288], plant: [272, 300], tower: [461, 190], home: [545, 312], waste: [688, 303], river: [838, 292] };
+STATIONS.tap = function () {
+  const L = lv(), T = WA().tap, stops = T.stops; let k = 1;
+  const st = stationShell('tap', `
+    ${guide(GID(), 'think', `${g()} ${esc(T.ask)}`)}
+    <div class="two">
+      <div class="art" id="tapArt"><svg viewBox="0 0 900 410" role="group" aria-label="A river, round cleaning tanks, a water tower, a house, more round tanks and a river, joined by pipes"><image href="art/tapwater.jpg" width="900" height="410"/>
+        ${stops.map((s, i) => { const [x, y] = TAP_AT[s.id]; return `<g class="node" data-s="${s.id}" tabindex="0" role="button" aria-label="${['Water on the left', 'Round tanks on the left', 'Tall tower', 'House', 'Round tanks on the right', 'Water on the right'][i]}"><circle cx="${x}" cy="${y}" r="62" fill="transparent"/>
+          <circle class="ring" cx="${x}" cy="${y}" r="25" fill="#FFFFFF" stroke="#2F6F9E" stroke-width="5"/><text class="num" x="${x}" y="${y + 8}" text-anchor="middle" font-family="Young Serif,Georgia,serif" font-size="24" fill="#2A2620"></text><g class="lbl"></g></g>`; }).join('')}
+        <path id="tapDrop" d="M0,-19 C10,-6 14,1 14,8 A14,14 0 0 1 -14,8 C-14,1 -10,-6 0,-19z" fill="#4FB3E8" stroke="#fff" stroke-width="3"/>
+      </svg></div>
+      <div style="display:grid;gap:12px;align-content:start">
+        <div class="card" id="tapCard" style="display:grid;gap:8px"></div>
+        <div id="tapFind" class="card" style="background:var(--chip);color:var(--ink)"></div>
+        <div id="tapFb" role="status"></div><div id="tbox"></div><div id="tapDone"></div>
+      </div>
+    </div>`);
+  const art = $('#tapArt', st);
+  const show = i => {
+    const s = stops[i], [x, y] = TAP_AT[s.id], n = $(`.node[data-s="${s.id}"]`, art);
+    n.classList.add('done'); $('.num', n).textContent = i + 1; $('.lbl', n).innerHTML = svgText(Math.min(Math.max(x, 78), 818), y + 50, s.name, { size: 21 }); n.setAttribute('aria-label', `Stop ${i + 1}: ${s.name}`);
+    $('#tapDrop').setAttribute('transform', `translate(${x} ${y - 46})`);
+    $('#tapCard').innerHTML = `<h3>${i + 1}. ${esc(s.name)}</h3><p>${esc(s.say[L - 1])}</p>${i ? `<p class="trail">So far: ${stops.slice(0, i + 1).map((x, n) => `${n + 1} ${esc(x.name)}`).join(' → ')}</p>` : ''}`; $('#tapFb').innerHTML = '';
+    if (stops[i + 1]) { $('#tapFind').innerHTML = `<b>${esc(stops[i + 1].find[L - 1])}</b>`; return; }
+    $('#tapFind').remove(); st.dataset.look = 'Look at the picture again';
+    taskPanel(st, T.tasks[L - 1], () => {}, () => { $('#tapDone').innerHTML = `<div class="fb good">${esc(T.done[L - 1])}</div>`; setGuide(st, GID(), 'happy', `${g()} ${esc(T.done[L - 1])}`); award('tap', badgeOf('tap')); });
+  };
+  const tap = id => {
+    if (k >= stops.length) return; const i = stops.findIndex(s => s.id === id);
+    if (i === k) { sfx.good(); show(k++); return; }
+    sfx.oops(); bump($('#tapFind'), 'wiggle'); $('#tapFb').innerHTML = `<div class="fb oops">${esc(i < k ? T.no.back : T.no[id])}</div>`;
+  };
+  art.addEventListener('click', e => { const n = e.target.closest('.node'); if (n) tap(n.dataset.s); });
+  art.addEventListener('keydown', e => { const n = e.target.closest('.node'); if (n && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); tap(n.dataset.s); } });
+  show(0);
+};
+
+/* 2. Clean It Up: choose steps in order; the tank shows what is still in the water */
+// what is in the tank before step k of each job
+const CLEAN_VIEW = {
+  easy: [['big', 'mud', 'germ'], ['mud', 'germ'], ['germ'], []],
+  river: [['big', 'mud', 'germ'], ['mud', 'germ'], ['clump', 'germ'], ['fine', 'germ'], ['germ'], []],
+  used: [['big', 'mud', 'fine', 'germ'], ['mud', 'fine', 'germ'], ['fine', 'germ'], ['clump', 'germ'], ['germ'], []],
+};
+const TINT = { mud: '#A98A5C', clump: '#B9C3A6', fine: '#A9C9C4' };
+function tankSvg(view, label) {
+  const spot = (n, seed) => Array.from({ length: n }, (_, i) => [70 + ((i * 97 + seed * 53) % 460), 92 + ((i * 61 + seed * 37) % 190)]), has = x => view.includes(x);
+  const tint = has('mud') ? TINT.mud : has('clump') ? TINT.clump : has('fine') ? TINT.fine : '#8FD0EE';
+  return `<svg viewBox="0 0 600 330" role="img" aria-label="${esc(label)}"><rect width="600" height="330" fill="#EAF4F8"/><path d="M40,30 V300 Q40,312 52,312 H548 Q560,312 560,300 V30" fill="none" stroke="#5B6770" stroke-width="10" stroke-linecap="round"/>
+    <rect x="46" y="66" width="508" height="240" rx="8" fill="${tint}"/><path d="M46,68 Q110,58 173,68 T300,68 T427,68 T554,68" fill="none" stroke="#FFFFFF" stroke-width="4" opacity=".7"/>
+    ${has('fine') ? spot(34, 3).map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2.6" fill="#7A6A45"/>`).join('') : ''}
+    ${has('mud') ? spot(46, 1).map(([x, y]) => `<circle cx="${x}" cy="${y}" r="4" fill="#6B4E2A"/>`).join('') : ''}
+    ${has('clump') ? spot(9, 5).map(([x, y]) => `<g fill="#7A5C36" stroke="#5B4326" stroke-width="1.5"><circle cx="${x}" cy="${y}" r="11"/><circle cx="${x + 12}" cy="${y + 5}" r="9"/><circle cx="${x + 3}" cy="${y + 12}" r="9"/></g>`).join('') : ''}
+    ${has('germ') ? spot(8, 8).map(([x, y], i) => `<g transform="translate(${x} ${y}) rotate(${i * 40})"><rect x="-9" y="-5" width="18" height="10" rx="5" fill="#7DBB4C" stroke="#3F6B22" stroke-width="2"/></g>`).join('') : ''}
+    ${has('big') ? `<g stroke-linecap="round"><path d="M110,96 L205,112 M168,106 l14,-18" stroke="#5B3F22" stroke-width="9"/><path d="M360,88 L452,76 M400,83 l12,17" stroke="#5B3F22" stroke-width="8"/><path d="M262,112 q26,-30 52,0 q-26,26 -52,0z M478,130 q22,-26 44,0 q-22,22 -44,0z M88,150 q22,-24 44,0 q-22,22 -44,0z" fill="#6FAE5A" stroke="#3F6B2E" stroke-width="3"/></g>` : ''}</svg>`;
+}
+const IN_WATER = { big: 'big things', mud: 'mud', clump: 'clumps', fine: 'tiny bits', germ: 'germs (drawn huge so you can see them)' };
+STATIONS.clean = function () {
+  const L = lv(), D = WA().clean, jobs = D.levels[L - 1]; let j = 0, k = 0;
+  const st = stationShell('clean', `
+    ${guide(GID(), 'think', `${g()} ${esc(D.ask[L - 1])}`)}
+    <div class="two">
+      <div style="display:grid;gap:10px;align-content:start"><h3 id="clTitle"></h3><div class="art" id="clTank"></div><p class="muted" id="clIn"></p><div id="clFb" role="status" style="min-height:86px"></div></div>
+      <div style="display:grid;gap:12px;align-content:start"><div class="tools" id="clTools"></div><div id="tbox"></div><div id="clDone"></div></div>
+    </div>`);
+  const job = () => D.jobs[jobs[j]], say = (cls, t) => { $('#clFb').innerHTML = `<div class="fb ${cls}">${esc(t)}</div>`; };
+  const draw = () => {
+    const view = CLEAN_VIEW[jobs[j]][k], left = view.length ? 'Still in the water: ' + view.map(v => IN_WATER[v]).join(', ') + '.' : 'Nothing left to take out.';
+    $('#clTitle').textContent = job().title; $('#clTank').innerHTML = tankSvg(view, left); $('#clIn').textContent = left;
+    $('#clTools').querySelectorAll('.tool').forEach(b => { const n = job().order.slice(0, k).reduce((a, t, i) => t === b.dataset.t ? a.concat(i + 1) : a, []); b.classList.toggle('used', n.length > 0); $('i', b).textContent = n.join(', '); });
+  };
+  const start = () => { k = 0; $('#clFb').innerHTML = ''; $('#clTools').innerHTML = shuffle(job().show).map(t => `<button class="tool" data-t="${t}"><i></i><span><b>${esc(D.tools[t].name)}</b><br>${esc(D.tools[t].does)}</span></button>`).join(''); draw(); };
+  $('#clTools').addEventListener('click', e => {
+    const b = e.target.closest('.tool'), J = job(); if (!b || k >= J.order.length) return; const t = b.dataset.t, id = jobs[j];
+    if (t !== J.order[k]) {
+      sfx.oops(); bump(b, 'wiggle'); const before = J.order.slice(0, k).includes(t), later = J.order.slice(k).includes(t);
+      return say('oops', before && !later ? D.no.again : t === 'settle' && id === 'river' && k === 1 ? D.no.settle_river : t === 'settle' && id === 'used' && k === 2 ? D.no.settle_air : D.no[t]);
+    }
+    sfx.good(); k++; draw(); say('good', D.yes[id][k - 1]);
+    if (k < J.order.length) return;
+    if (j + 1 < jobs.length) { $('#clFb').insertAdjacentHTML('beforeend', '<button class="btn" id="clNext" style="margin-top:10px">Next job</button>'); $('#clNext').focus(); $('#clNext').onclick = () => { j++; start(); $('#clTitle').scrollIntoView({ block: 'nearest' }); }; return; }
+    $('#clFb').insertAdjacentHTML('beforeend', `<div class="card" style="margin-top:10px"><b>Stay safe:</b> ${esc(D.safe)}</div>`); $('#clTools').remove(); st.dataset.look = 'Think about each step again';
+    taskPanel(st, D.tasks[L - 1], () => {}, () => { $('#clDone').innerHTML = `<div class="fb good">${esc(D.done[L - 1])}</div>`; setGuide(st, GID(), 'happy', `${g()} ${esc(D.done[L - 1])}`); award('clean', badgeOf('clean')); });
+  });
+  start();
+};
+
+/* 3. 100 Cups: estimate with a slider, then count the cups */
+const cupGrid = (n, color, label) => `<svg viewBox="0 0 440 340" role="img" aria-label="${esc(label)}">${Array.from({ length: 100 }, (_, i) => { const x = 14 + (i % 10) * 42, y = 8 + Math.floor(i / 10) * 33, on = i < n; return `<path d="M${x},${y} h32 l-5,26 h-22z" fill="${on ? color : '#FFFFFF'}" stroke="${on ? color : '#8A8470'}" stroke-width="2.5" stroke-linejoin="round"/>`; }).join('')}</svg>`;
+STATIONS.cups = function () {
+  const L = lv(), D = WA().cups, R = D.rounds.filter(r => r.lv.includes(L)); let k = 0;
+  const st = stationShell('cups', `${guide(GID(), 'think', `${g()} ${esc(D.ask[L - 1])}`)}<div id="cupBox" style="display:grid;gap:12px"></div><div id="tbox"></div><div id="cupDone"></div>`);
+  const ask = () => {
+    const r = R[k];
+    $('#cupBox').innerHTML = `<p class="muted">Guess ${k + 1} of ${R.length}</p><h3>${esc(r.q)}</h3>
+      <div class="two"><div class="art cupart" id="cupArt"></div><div style="display:grid;gap:12px;align-content:start"><label class="card" style="display:grid;gap:8px"><span>My guess: <b id="cupN" style="font:400 32px/1 var(--display)">50</b> cups ${esc(r.name)}</span><input type="range" id="cupR" min="0" max="100" value="50" aria-label="Number of cups"></label>
+      <div class="row"><button class="btn alt" data-d="-1" aria-label="One less">− 1</button><button class="btn alt" data-d="1" aria-label="One more">+ 1</button><button class="btn" id="cupGo">Lock in my guess</button></div></div></div>`;
+    const s = $('#cupR'), paint = () => { $('#cupN').textContent = s.value; $('#cupArt').innerHTML = cupGrid(+s.value, r.color, `${s.value} of 100 cups filled`); };
+    s.addEventListener('input', paint); $('#cupBox').querySelectorAll('[data-d]').forEach(b => { b.onclick = () => { s.value = +s.value + +b.dataset.d; sfx.tap(); paint(); }; }); paint();
+    $('#cupGo').onclick = () => {
+      const off = Math.abs(+s.value - r.n); sfx.good();
+      $('#cupBox').innerHTML = `<h3>${esc(r.q)}</h3><div class="two"><div class="art cupart">${cupGrid(r.n, r.color, `${r.n} of 100 cups are ${r.name}`)}</div><div style="display:grid;gap:12px;align-content:start">
+        <div class="fb ${off <= 5 ? 'good' : 'note'}"><b>${off === 0 ? 'Exactly right!' : off <= 5 ? `So close! You were off by just ${off}.` : `You guessed ${s.value}. It’s ${r.n}.`}</b></div>
+        <div class="key"><span><i style="background:${r.color}"></i>${r.n} ${esc(r.name)}</span><span><i style="background:#fff;border:2px solid #8A8470"></i>${100 - r.n} ${esc(r.other)}</span></div>
+        <div class="card"${r.id === 'ground' ? ' style="display:flex;gap:12px;align-items:center"' : ''}>${r.id === 'ground' ? '<img src="art/obj-well.webp" alt="A water well" width="84" height="84">' : ''}<span>${esc(r.why[L - 1])}</span></div>
+        <button class="btn" id="enext" style="justify-self:start">${k + 1 < R.length ? 'Next guess' : 'On to the questions'}</button></div></div>`;
+      $('#enext').focus({ preventScroll: true }); $('#enext').onclick = () => {
+        if (++k < R.length) return ask();
+        $('#enext').remove(); st.dataset.look = 'Think about the cups again';
+        taskPanel(st, D.tasks[L - 1], () => {}, () => { $('#cupDone').innerHTML = `<div class="fb good">${esc(D.done[L - 1])}</div>`; setGuide(st, GID(), 'happy', `${g()} ${esc(D.done[L - 1])}`); award('cups', badgeOf('cups')); });
+      };
+    };
+  };
+  ask();
+};
+
+/* 4. Beat the Drip: run the tap only when the job needs it. The story clock waits if water is needed and the tap is off, so slow is fine; only waste counts. */
+STATIONS.drip = function () {
+  const L = lv(), D = WA().drip, jobs = D.jobs.filter(x => x.lv.includes(L)); let k = 0, on = false, step = 0, t = 0, gal = 0, timer = 0;
+  const st = stationShell('drip', `${guide(GID(), 'think', `${g()} ${esc(D.ask[L - 1])}`)}<div id="drBox" style="display:grid;gap:12px"></div><div id="tbox"></div><div id="drDone"></div>`);
+  const all = J => J.steps.reduce((n, s) => n + s[1], 0) * D.gpm / 60, f = x => x.toFixed(1);
+  const paint = () => {
+    const J = jobs[k], s = J.steps[step], b = $('#drTap');
+    b.textContent = on ? 'Turn the tap OFF' : 'Turn the tap ON'; b.setAttribute('aria-pressed', String(on)); b.dataset.want = s[2]; b.classList.toggle('alt', on);
+    $('#drFlow').style.display = on ? '' : 'none';
+    $('#drNow').textContent = s[0]; $('#drTip').textContent = s[2] && !on ? 'Needs water. The clock is waiting for you.' : s[2] ? 'Water is helping.' : on ? 'No water needed now!' : 'Nice, no waste.';
+    $('#drJug').setAttribute('y', 300 - 220 * Math.min(1, gal / all(J))); $('#drJug').setAttribute('height', 220 * Math.min(1, gal / all(J)));
+    $('#drGal').textContent = f(gal); $('#drBar').style.width = 100 * (J.steps.slice(0, step).reduce((n, x) => n + x[1], 0) + t) / J.steps.reduce((n, x) => n + x[1], 0) + '%';
+  };
+  const stop = () => { clearInterval(timer); timer = 0; };
+  const tick = () => {
+    if (!st.isConnected) return stop(); if (document.hidden) return;
+    const J = jobs[k], s = J.steps[step], d = J.speed / 10; if (on) gal += d * D.gpm / 60;
+    if (!s[2] || on) t += d;
+    if (t >= s[1]) { t = 0; if (++step >= J.steps.length) { stop(); return end(); } }
+    paint();
+  };
+  const begin = () => {
+    const J = jobs[k]; on = false; step = 0; t = 0; gal = 0; stop();
+    const mark = 300 - 220 * J.goal / all(J);
+    $('#drBox').innerHTML = `<h3>${esc(J.name)}</h3><div class="two"><div class="art"><svg viewBox="0 0 600 330" role="img" aria-label="A tap over a pitcher. The line shows the goal: ${J.goal} gallon${J.goal > 1 ? 's' : ''}."><rect width="600" height="330" fill="#EAF4F8"/>
+        <image href="art/obj-${J.id === 'teeth' ? 'brush' : 'faucet'}.webp" x="${J.id === 'teeth' ? 14 : 24}" y="110" width="170" height="170"/><path id="drFlow" d="M352,62 V300" stroke="#4FB3E8" stroke-width="16" stroke-linecap="round"/><path d="M200,22 H330 Q362,22 362,52 V64 H342 V54 Q342,44 330,44 H200z" fill="#A9B4BC" stroke="#5B6770" stroke-width="4"/>
+        <rect id="drJug" x="266" width="172" y="300" height="0" fill="#4FB3E8" opacity=".85"/><path d="M262,76 L262,304 H442 V76" fill="none" stroke="#5B6770" stroke-width="8" stroke-linejoin="round"/>
+        <path d="M256,${mark} H452" stroke="#2A2620" stroke-width="4" stroke-dasharray="9 6"/>${svgText(520, mark + 7, 'Goal', { size: 22 })}</svg></div>
+      <div style="display:grid;gap:12px;align-content:start"><div class="card" style="display:grid;gap:6px"><b id="drNow" style="font:400 26px/1.2 var(--display)"></b><span id="drTip"></span><div class="progress" aria-hidden="true"><i id="drBar"></i></div></div>
+        <button class="btn bigtap" id="drTap"></button><p><b id="drGal" style="font:400 28px/1 var(--display)"></b> gallons used. Goal: ${J.goal} or less.</p><p class="muted">The clock runs fast here. The numbers are for real time.</p></div></div>`;
+    $('#drTap').onclick = () => { on = !on; sfx.tap(); if (!timer) timer = setInterval(tick, 100); paint(); }; paint();
+  };
+  const end = () => {
+    const J = jobs[k], ok = +f(gal) <= J.goal; (ok ? sfx.good : sfx.tap)();
+    $('#drBox').innerHTML = `<h3>${esc(J.name)}</h3><div class="fb ${ok ? 'good' : 'note'}">${ok ? 'You beat the goal!' : 'Done! But some water got away. Want another go?'}</div>
+      <div class="card" style="display:grid;gap:10px">${bars([['You used', +f(gal), '#2F6F9E', ' gal'], ['Tap left on', +f(all(J)), '#B4562A', ' gal']], 'Gallons used.')}</div>
+      <div class="row">${ok ? '' : '<button class="btn" id="drAgain">Try again</button>'}<button class="btn${ok ? '' : ' alt'}" id="enext">${k + 1 < jobs.length ? 'Next job' : 'On to the questions'}</button></div>`;
+    if (!ok) $('#drAgain').onclick = begin;
+    $('#enext').onclick = () => {
+      if (++k < jobs.length) return begin();
+      $('#drBox').innerHTML = `<div class="card">${esc(D.note[L - 1])}</div>`; st.dataset.look = 'Think about gallons and minutes';
+      taskPanel(st, D.tasks[L - 1], () => {}, () => { $('#drDone').innerHTML = `<div class="fb good">${esc(D.done[L - 1])}</div>`; setGuide(st, GID(), 'happy', `${g()} ${esc(D.done[L - 1])}`); award('drip', badgeOf('drip')); });
+    };
+  };
+  begin();
+};
+
 /* 5. Quick Quiz */
-const QUIZ_DONE = { cycles: 'You really know your cycles!', weather: 'You really know your weather and climate!', soil: 'You really dig soil!', farming: 'You really know your farms!', energy: 'You really know your energy!' };
+const QUIZ_DONE = { cycles: 'You really know your cycles!', weather: 'You really know your weather and climate!', soil: 'You really dig soil!', farming: 'You really know your farms!', energy: 'You really know your energy!', water: 'You really know your water!' };
 STATIONS.quiz = function () {
   const L = lv(), qs = shuffle(ZM().quiz[L - 1]), QK = ZONE + L; let k = 0, score = 0;
   const st = stationShell('quiz', `${guide(GID(), 'think', `${g()} Eight questions at Level ${L}. Get 6 right for a star, 7 for the badge. Take your time.`)}<div id="qbox" style="display:grid;gap:12px;max-width:760px"></div>`);
@@ -2896,5 +3262,5 @@ paintBar(); render();
 </script>
 <!-- app-version: start -->
 <!-- Kept in step with BATON.md. To change it, change BATON.md and run tools/sync_versions.py. -->
-<script>window.APP_VERSION={"app": "Earth Lab", "code": "WGT-116", "version": "v5", "date": "2026-12-26"};</script>
+<script>window.APP_VERSION={"app": "Earth Lab", "code": "WGT-116", "version": "v6", "date": "2026-12-27"};</script>
 <!-- app-version: end -->

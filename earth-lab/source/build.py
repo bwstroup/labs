@@ -163,12 +163,30 @@ if(1-9/60<.75) bad.push('LED 75% less');
 N.quiz.forEach((lv,i)=>{ if(lv.length!==8) bad.push('energy quiz len '+i); lv.forEach(q=>{ if(q.w.includes(q.a)||new Set(q.w).size!==q.w.length||!q.why) bad.push('energy quiz '+q.q); }); });
 N.mission.steps.forEach((s,i)=>{ if(!/Only the grown-up unplugs/.test(s[0])||!/medical/.test(s[0])) bad.push('energy mission safety L'+(i+1)); });
 
+// ===== Zone 6: Water
+const H2=E.water;
+if(H2.stations.map(s=>s.id).join()!=='tap,clean,cups,drip,quiz,mission') bad.push('water stations');
+if(new Set(H2.stations.map(s=>s.badge)).size!==6||H2.hello.length!==3) bad.push('water badges/hello');
+if(H2.tap.stops.map(s=>s.id).join()!=='source,plant,tower,home,waste,river') bad.push('tap order');
+H2.tap.stops.forEach((s,i)=>{ if(s.say.length!==3||s.find.length!==3||(i&&s.find.some(x=>!x))||!H2.tap.no[s.id]) bad.push('tap stop '+s.id); });
+Object.entries(H2.clean.jobs).forEach(([id,J])=>{ if(J.order.some(t=>!J.show.includes(t))||J.show.some(t=>!J.order.includes(t)||!H2.clean.tools[t])) bad.push('clean tools '+id); if(H2.clean.yes[id].length!==J.order.length) bad.push('clean words '+id); if(J.order[0]!=='screen'||J.order[J.order.length-1]!=='kill') bad.push('clean order '+id); });
+if(!/Never drink from a river/.test(H2.clean.safe)) bad.push('clean safety');
+const cp=id=>H2.cups.rounds.find(r=>r.id===id).n; if(cp('salt')!==97||cp('ice')+cp('ground')+cp('top')!==100||Math.round(68.7)!==cp('ice')||Math.round(30.1)!==cp('ground')) bad.push('cups');
+H2.cups.rounds.forEach(r=>r.lv.forEach(L=>{ if(!r.why[L-1]) bad.push('cups why '+r.id+L); }));
+H2.drip.jobs.forEach(J=>{ const need=J.steps.reduce((n,s)=>n+s[1]*s[2],0)*2/60, all=J.steps.reduce((n,s)=>n+s[1],0)*2/60, slack=(J.goal-need)*60/2/J.speed;   // slack: real seconds of slow tapping allowed
+  if(all<=J.goal||slack<1.2) bad.push('drip '+J.id+' slack '+slack.toFixed(2)); });
+if(110*2/60<3.5||110*2/60>4||4*2*30<200) bad.push('teeth savings');
+if(180*52!==9360||(10-6)*2.5!==10||1.6*5!==8||Math.round(300*.3)!==90) bad.push('water sums');
+[H2.tap,H2.clean,H2.cups,H2.drip].forEach(x=>{ if(x.tasks.length!==3||x.done.length!==3) bad.push('water tasks/done'); x.tasks.flat().forEach(q=>{ if(q.w.includes(q.a)||q.w.length!==2||!q.why) bad.push('water task '+q.q); }); });
+H2.quiz.forEach((lv,i)=>{ if(lv.length!==8) bad.push('water quiz len '+i); lv.forEach(q=>{ if(q.w.includes(q.a)||new Set(q.w).size!==q.w.length||!q.why) bad.push('water quiz '+q.q); }); });
+H2.mission.steps.forEach((s,i)=>{ if(!/cold water only/.test(s[0])||!/wipe up spills/.test(s[0])) bad.push('water mission safety L'+(i+1)); });
+
 if(Z.mission.steps.length!==3) bad.push('mission levels');
 console.log(JSON.stringify(bad));
 ''', os.path.join(HERE, 'content.js'), os.path.join(ROOT, 'earthkids.js')], capture_output=True, text=True)
 assert chk.returncode == 0, chk.stderr
 bad = json.loads(chk.stdout); assert not bad, bad
 
-for f in set(re.findall(r'art/[a-z0-9-]+\.(?:jpg|webp)', out)) | {f'art/clock-{i}.jpg' for i in range(1, 8)} | {f'art/obj-{o}.webp' for o in 'turbine solar dam plant tower plug coal barn bee land sprout bulb clipboard tree-open tree-buds tree-fallen tree-apples air leaf you rabbit fossil engine ocean'.split()} | {f'art/zoom-{o}.webp' for o in 'open closed gone microbes'.split()} | {'art/energy.jpg', 'art/soil-core.jpg', 'art/soil-core-4.jpg', 'art/spoon-10.jpg', 'art/spoon-100.jpg', 'art/spoon-1000.jpg'}: assert os.path.exists(os.path.join(APP, f)), f
+for f in set(re.findall(r'art/[a-z0-9-]+\.(?:jpg|webp)', out)) | {f'art/clock-{i}.jpg' for i in range(1, 8)} | {f'art/obj-{o}.webp' for o in 'faucet tank brush well turbine solar dam plant tower plug coal barn bee land sprout bulb clipboard tree-open tree-buds tree-fallen tree-apples air leaf you rabbit fossil engine ocean'.split()} | {f'art/zoom-{o}.webp' for o in 'open closed gone microbes'.split()} | {'art/energy.jpg', 'art/tapwater.jpg', 'art/soil-core.jpg', 'art/soil-core-4.jpg', 'art/spoon-10.jpg', 'art/spoon-100.jpg', 'art/spoon-1000.jpg'}: assert os.path.exists(os.path.join(APP, f)), f
 open(os.path.join(APP, 'index.html'), 'w', encoding='utf-8').write(out)
 print('ok', len(out) // 1024, 'KB')
