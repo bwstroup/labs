@@ -5,6 +5,7 @@ One row per app. Only the holder edits that app. **Code** is the app's permanent
 - **Taking the baton:** set Holder to `Code` or `Chat` and Date to today, then commit (Chat: ask Bryan to pass the change to Code, or note it in the hand-off).
 - **Handing it back:** bump Version by one, set Date to the day of the change, set Holder to `free`.
 - **Version** is the number shown on the grown-ups screen. If two copies disagree, the higher version is newer. If they have the same version but different content, someone forgot to bump: merge, never overwrite.
+- **`chess-lab-share`** is a copy of Chess Lab for sharing by link. `tools/share_copies.py` makes it. Never edit it: change Chess Lab, and the copy follows when `sync_versions.py` runs.
 
 Code copies Version and Date into each app with `python3 tools/sync_versions.py`. That script also rebuilds the launchers, whose Grown-ups sheet lists every app's version.
 
