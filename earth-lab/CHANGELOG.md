@@ -2,6 +2,7 @@
 
 Newest first. One line per change: date, who (Code or Chat), what changed.
 
+- 2026-12-27 · Code · v7: new deck, Waste and Recycling with Tomás in the Cargo Hold: Which Bin?, The Sorting Line, Compost Chef, Inside a Landfill, Ocean Patrol with Albi the albatross, a quiz and the Trash Audit paper mission, each at three levels, with Bryan's soft 3D recycling pictures. The recycling symbol is redrawn with three arrows and the landfill's gas pipe now stops above the liner.
 - 2026-12-27 · Code · v6: new deck, Water with Captain Amara in the Map Room: Tap Water Trip, Clean It Up, 100 Cups, Beat the Drip, a quiz and the Faucet Test paper mission, each at three levels, with Bryan's soft 3D water pictures.
 - 2026-12-26 · Code · v5: new deck, Energy with Tomás in the Engine Room: Power Map, Swap the Grid, Will It Run Out?, Watt Watch, a quiz and the Standby Hunt paper mission, each at three levels, with Bryan's soft 3D energy pictures. Small gray text on white cards is easier to read in dark mode.
 - 2026-12-26 · Code · v4: new deck, Food and Farming with Kai in the Flyover Gallery: Ohio Flyover, Bee Delivery, How Much Land?, Ways to Farm, a quiz and the Dinner Map paper mission, each at three levels. Soft 3D pictures for the Soil Clock, the farm, the apple trees and bee, the Carbon Trail stops and the deck 4, quiz and mission icons.
