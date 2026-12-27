@@ -14,7 +14,7 @@ function roomScreen(html) {
   const note = $('#room-note'); if (note) { note.textContent = roomNote; roomNote = ''; }
   window.scrollTo(0, 0);
 }
-const roomTop = (backId, back, title) => `<div class="lesson-top"><button class="btn small" id="${backId}">← ${back}</button><h1>${esc(title)}</h1></div><p class="room-note" id="room-note" role="status"></p>`;
+const roomTop = (backId, back, title) => `<div class="lesson-top"><button class="btn small" id="${backId}">← ${esc(back)}</button><h1>${esc(title)}</h1></div><p class="room-note" id="room-note" role="status"></p>`;
 const plate = t => `<span class="plate"><b>${esc(t.name)}</b>${esc(t.look)}${t.id === activeTheme().id ? '<span class="in-use">In use</span>' : ''}</span>`;
 function hangPicture(el, t) { const c = smallPicture(t); c.className = 'pic'; c.setAttribute('aria-hidden', 'true'); el.prepend(c); }
 
@@ -44,8 +44,8 @@ function showBoard(id) {
     <div class="stage room"><div class="board-col"><div class="board-holder"><div id="board"></div></div></div>
       <div class="panel">${plate(t)}
         <div class="actions"><button class="btn primary" id="play">Play on this board</button></div>
-        <div><h3>Pieces</h3><div class="sets">${Object.values(PIECE_SETS).map(x => `<button class="swatch" data-set="${x.name}" aria-pressed="${x.name === setFor(id)}">${setSample(x.name, t)}<span class="name">${x.name}</span>${x.board === id && x.name !== 'Classic' ? '<span class="made">Made for this board</span>' : ''}</button>`).join('')}</div></div>
-        <div class="actions"><button class="btn" id="letters"></button></div>
+        <div><h3>Pieces</h3><div class="sets">${Object.entries(PIECE_SETS).map(([key, x]) => `<button class="swatch" data-set="${key}" aria-pressed="${key === setFor(id)}">${setSample(key, t)}<span class="name">${esc(x.name)}</span>${x.own ? '<span class="mine">You drew this</span>' : ''}${x.board === id && x.name !== 'Classic' ? '<span class="made">Made for this board</span>' : ''}</button>`).join('')}</div></div>
+        <div class="actions"><button class="btn" id="letters"></button><button class="btn" id="draw-own">Draw your own pieces</button></div>
         <p class="sub">Letters put K, Q, B, N, R or P beside each piece. N is the knight, because K is taken.</p>
         ${t.own ? '<div class="actions"><button class="btn" id="change">Change this board</button><button class="btn" id="remove">Remove this board</button><span id="remove-msg" role="status"></span></div>' : ''}
       </div></div>`);
@@ -60,6 +60,7 @@ function showBoard(id) {
   }));
   $('#to-room').addEventListener('click', showRoom);
   $('#play').addEventListener('click', () => playOn(id));
+  $('#draw-own').addEventListener('click', showPieceWork);
   if (!t.own) return;
   $('#change').addEventListener('click', () => { ROOM = { b: repair(BOARDS.boards.find(b => b.id === id)), step: 0, isNew: false, undo: [], mirror: true }; showDesigner(); });
   let armed = 0;
