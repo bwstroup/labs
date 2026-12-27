@@ -14,7 +14,7 @@ Code copies Version and Date into each app with `python3 tools/sync_versions.py`
 | Front page | — | `/` (top level) | free | v1 | 2026-12-02 |
 | Word Lab | WGT-124 | `word-lab` | free | v2 | 2026-12-02 |
 | Build Lab | WGT-118 | `build-lab` | free | v1 | 2026-11-08 |
-| Orbit Lab | WGT-109 | `orbit-lab` | free | v22 | 2026-12-26 |
+| Orbit Lab | WGT-109 | `orbit-lab` | free | v23 | 2026-12-26 |
 | Logic Lab | WGT-125 | `logic-lab` | free | v1 | 2026-10-31 |
 | Gizmo Lab | WGT-117 | `gizmo-lab` | free | v5 | 2026-11-04 |
 | Culture Lab | WGT-122 | `culture-lab` | free | v2 | 2026-12-24 |
@@ -44,7 +44,7 @@ Code copies Version and Date into each app with `python3 tools/sync_versions.py`
 | Engineering Lab | WGT-127 | `engineering-lab` | free | v3 | 2026-12-10 |
 | Life Lab | WGT-145 | `life-lab` | free | v4 | 2026-12-20 |
 | Pattern Lab | WGT-146 | `pattern-lab` | free | v2 | 2026-12-20 |
-| Card Room | WGT-147 | `card-room` | free | v7 | 2026-12-26 |
+| Card Room | WGT-147 | `card-room` | free | v8 | 2026-12-27 |
 
 ## Where the starting versions came from (December 2, 2026)
 

@@ -4,9 +4,11 @@
    - Voyager 2 at Neptune, 1989: the 27 dishes of the Very Large Array (New Mexico) were joined with NASA's Goldstone
      station (California). NASA/JPL reports, ntrs.nasa.gov/citations/19910002669 and 19900003480.
    - The heights are ordinary wave addition, worked out again in tests/check.js.
+   - Ondes Martenot: shown in 1928 by Maurice Martenot, a French cellist and radio operator; two high-frequency oscillators,
+     and the ear gets the difference. en.wikipedia.org/wiki/Ondes_Martenot and perfectcircuit.com/signal/ondes-martenot-history
    A simple picture: real dishes also pick up hiss, which does not line up, so real teams gain less than the full double. */
 const TW_DATA={
-  modes:[['line','Line them up'],['free','Mix your own']],
+  modes:[['line','Line them up'],['free','Mix your own'],['hear','Hear it']],
   high:10,waves:6,          // each dish's wave, and how many of them fit across the picture
   colors:{one:'#7FE9FF',two:'#F9A66C',both:'#FFD23F'},
   names:{line:['Dish 1','Dish 2'],free:['Wave 1','Wave 2'],both:'Both added'},
@@ -39,6 +41,19 @@ const TW_DATA={
   tryTitle:'Three to try',
   tries:[
     {name:'Still points',set:{slide:0,two:10,long:1,dir:'toward'},text:'Press Run. Two equal waves pass through each other. The yellow wave stops travelling, and some spots never move at all. A guitar string does this.'},
-    {name:'Loud and soft',set:{slide:0,two:10,long:.85,dir:'same'},text:'Wave 2 is a little shorter, so the two drift in and out of step. With sound, you hear loud, soft, loud, soft. Piano tuners listen for it.'},
-    {name:'Silence',set:{slide:.5,two:10,long:1,dir:'same'},text:'Press Run. Both waves keep going, and together they stay flat. Noise-cancelling headphones make a wave like this to quiet the noise around you.'}]
+    {name:'Loud and soft',set:{slide:0,two:10,long:.85,dir:'same'},text:'Wave 2 is a little shorter, so the two drift in and out of step. Two sounds like this throb: loud, soft, loud, soft. Try it in Hear it.'},
+    {name:'Silence',set:{slide:.5,two:10,long:1,dir:'same'},text:'Press Run. Both waves keep going, and together they stay flat. Noise-cancelling headphones make a wave like this to quiet the noise around you.'}],
+  /* Hear it. The strip runs from A3 (220 waves a second) to A5 (880). notes: [letter, half steps above A3]. edge: width of the strip's end pieces, px */
+  hear:{low:220,octaves:2,edge:27,most:5,each:'a second',high:'high',drifting:'drifting by itself',
+    notes:[['A',0],['B',2],['C',3],['D',5],['E',7],['F',8],['G',10],['A',12],['B',14],['C',15],['D',17],['E',19],['F',20],['G',22],['A',24]],
+    key:'Hold',keyLabel:'Key: hold for sound. Higher on the key is louder.',stripLabel:'Ring: slide to change the pitch',stay:'Hold the key for me',
+    fasterLabel:'Wave 2 is faster by',
+    host:'Hold the key with one hand. Slide the ring with the other. Wiggle it for a wobbly, singing sound.',
+    muted:'Sound is off. Go back to the star map and tap the speaker button, then come back.',
+    about:'This plays like an ondes Martenot, a French instrument from 1928. The real one mixes two electric waves too fast to hear, and you hear the difference between them.',
+    safe:'Start with the iPad\'s volume low.',
+    tries:[
+      {name:'Together',slide:0,apart:0,text:'Lined up: 10 + 10 = 20. Hold the key and listen to how strong it is.'},
+      {name:'Silence',slide:.5,apart:0,text:'Hold the key. Both waves are playing, but every top meets a dip. Slide wave 2 a little and the sound comes back.'},
+      {name:'Throb',slide:0,apart:2,text:'Wave 2 makes 2 more waves every second, so twice a second they line up. Hold the key and count the throbs. Now try 1, then 5. Piano tuners listen for this.'}]}
 };
