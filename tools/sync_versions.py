@@ -67,5 +67,6 @@ for folder, info in rows.items():
     changed = stamp_assets(page, info) or changed
     print(("stamped " if changed else "already up to date ") + f"{info['app']} {info['version']} {info['date']}")
 
+runpy.run_path(str(ROOT / "tools" / "share_copies.py"), run_name="__main__")
 runpy.run_path(str(ROOT / "launcher" / "build_launchers.py"), run_name="__main__")
 runpy.run_path(str(ROOT / "tools" / "build_register.py"), run_name="__main__")
