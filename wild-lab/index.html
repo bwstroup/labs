@@ -6,6 +6,8 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Wild Lab">
+<script>/* The direct link ?station=whatplant gets its own name and home-screen icon. */
+if(/[?&]station=whatplant\b/.test(location.search)){document.title='What Plant Is This?';document.querySelector('meta[name="apple-mobile-web-app-title"]').content='What Plant?';document.querySelectorAll('link[rel$="icon"]').forEach(function(l){l.href='plant-icon.png'})}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
 <style>
@@ -268,6 +270,10 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   .vs .or{justify-self:center}
 }
 </style>
+
+<link rel="stylesheet" href="plantid.css?v=v12-2026-12-27">
+<script src="plant-data.js?v=v12-2026-12-27"></script>
+<script src="plant-photos.js?v=v12-2026-12-27"></script>
 
 <header class="bar"><div class="bar-in">
   <button class="logo" id="homeBtn" aria-label="Wild Lab home">
@@ -1198,6 +1204,7 @@ window.WILD = {
       { id: 'apple', title: 'An Apple Tree’s Year', blurb: 'Put an apple tree’s year in order, starting in winter.', badge: 'Orchard Keeper' },
       { id: 'quiz', title: 'Quick Quiz', blurb: 'Eight questions at your level.', badge: 'Plant Expert' },
       { id: 'mission', title: 'Paper Mission: Bean in a Bag', blurb: 'Grow a bean on a window and measure it every day.', badge: 'Bean Grower', paper: true },
+      { id: 'whatplant', title: 'What Plant Is This?', blurb: 'Found a plant? Answer a few questions, compare the photos and name it.', badge: 'Plant Detective' },
       { id: 'fieldguide', title: 'Seed Vault Field Guide', blurb: '100 plants worth knowing, from oaks to flytraps. Look through every group.', badge: 'Field Guide Reader' },
       { id: 'nametree', title: 'Name That Plant', blurb: 'A real photo and three names. Which one is it?', badge: 'Plant Namer' },
       { id: 'notouch', title: 'Look, Don’t Touch', blurb: 'Spot the plant that stings, makes a rash, or is poisonous.', badge: 'Safe Explorer' },
@@ -4057,7 +4064,7 @@ const main = $('#main');
 
 /* ---------- state ---------- */
 const KEY = 'wildlab.v1';
-const fresh = () => ({ level: 1, stars: {}, badges: {}, sound: true, quiz: {}, mission: {}, seen: {} });
+const fresh = () => ({ level: 1, stars: {}, badges: {}, sound: true, quiz: {}, mission: {}, seen: {}, plants: [] });
 let S;
 try { S = Object.assign(fresh(), JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { S = fresh(); }
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
@@ -4108,14 +4115,14 @@ function guide(id, mood, text) {
 }
 function setGuide(root, id, mood, html) { const g = $('.guide', root); if (!g) return; $('.pic', g).innerHTML = CREW.svg(id, mood, 96); $('.bubble', g).innerHTML = html; }
 const g = () => `<b>${esc(GNAME())}:</b>`;
-function award(station, badge) {
+function award(station, badge, stay) {
   const k = `${ZONE}.${station}.${lv()}`, first = !S.stars[k];
   S.stars[k] = 1; let newBadge = false;
   if (badge && !S.badges[badge]) { S.badges[badge] = Date.now(); newBadge = true; }
   save(); paintBar();
-  if (first || newBadge) win(first, newBadge ? badge : null);
+  if (first || newBadge) win(first, newBadge ? badge : null, stay);
 }
-function win(star, badge) {
+function win(star, badge, stay) {   // stay: keep the station open behind the star (What Plant Is This?)
   sfx.star();
   const o = document.createElement('div'); o.className = 'over';
   o.innerHTML = `<div class="box win" role="dialog" aria-modal="true" aria-label="Well done">
@@ -4123,8 +4130,8 @@ function win(star, badge) {
     <div class="big">${star ? '+1 star' : 'Nice!'}</div>
     ${badge ? `<div class="bdg" style="background:var(--good-bg)">${badgeSvg(badge)}<span>New badge: ${esc(badge)}</span></div>` : ''}
     <p class="muted">${starCount()} stars so far.</p>
-    <button class="btn" data-close>Back to ${esc(META().name)}</button></div>`;
-  o.addEventListener('click', e => { if (e.target.closest('[data-close]') || e.target === o) { o.remove(); go('zone'); } });
+    <button class="btn" data-close>${stay ? 'Keep going' : 'Back to ' + esc(META().name)}</button></div>`;
+  o.addEventListener('click', e => { if (e.target.closest('[data-close]') || e.target === o) { o.remove(); if (!stay) go('zone'); } });
   document.body.appendChild(o); $('[data-close]', o).focus();
 }
 function badgeSvg(name) {
@@ -4221,6 +4228,7 @@ const ICONS = {
   nametree: '<svg viewBox="0 0 40 40"><path d="M20 6c7 0 11 5 11 11s-5 9-11 9-11-3-11-9S13 6 20 6z" fill="#5E9E45" stroke="#2F7A3A" stroke-width="2"/><path d="M20 26v10" stroke="#6B4F2E" stroke-width="4"/><text x="20" y="21" text-anchor="middle" font-size="12" font-weight="700" fill="#fff" font-family="sans-serif">?</text></svg>',
   notouch: '<svg viewBox="0 0 40 40"><g fill="#4E8A3A" stroke="#2F5A22" stroke-width="1.6"><path d="M20 20c-2-6 0-12 0-14 3 3 4 9 0 14z"/><path d="M19 22c-6 0-10-4-12-5 4-2 9-1 12 5z"/><path d="M21 22c6 0 10-4 12-5-4-2-9-1-12 5z"/></g><circle cx="20" cy="20" r="17" fill="none" stroke="#C8323C" stroke-width="3"/><path d="M8 32L32 8" stroke="#C8323C" stroke-width="3"/></svg>',
   where: '<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" fill="#8FC4E8" stroke="#3E86B8" stroke-width="2"/><path d="M10 14c4-2 7 0 8 3s-2 5-1 8-3 4-5 2-3-8-2-13zM24 10c4 0 7 3 8 7-3 1-5 3-6 6s-4 2-4-2 0-8 2-11z" fill="#5E9E45"/></svg>',
+  whatplant: '<svg viewBox="0 0 40 40"><circle cx="17" cy="17" r="13" fill="#EAF5E4" stroke="#3E5A48" stroke-width="3"/><path d="M27 27l9 9" stroke="#3E5A48" stroke-width="4.4" stroke-linecap="round"/><path d="M17 27C9 23 9 12 17 7c8 5 8 16 0 20z" fill="#6FAE5A" stroke="#2F7A3A" stroke-width="2"/><path d="M17 26V12" stroke="#2F7A3A" stroke-width="1.8"/></svg>',
   hunt: '<svg viewBox="0 0 40 40"><rect x="8" y="5" width="22" height="30" rx="3" fill="#F4E9D2" stroke="#6B4F2E" stroke-width="2"/><path d="M12 12h14M12 17h14M12 22h9" stroke="#6B4F2E" stroke-width="2"/><circle cx="27" cy="28" r="6" fill="none" stroke="#3E5A48" stroke-width="2.6"/><path d="M31 32l5 5" stroke="#3E5A48" stroke-width="3" stroke-linecap="round"/></svg>',
   mushroom: '<svg viewBox="0 0 40 40"><rect x="2" y="24" width="36" height="14" rx="2" fill="#6E4E32"/><path d="M17 25c0-5 0-8 1-11h4c1 3 1 6 1 11z" fill="#F1E3C8" stroke="#A88A5E" stroke-width="1.6"/><path d="M6 15c0-7 6-11 14-11s14 4 14 11c-9-2-19-2-28 0z" fill="#C46A2E" stroke="#7A3A12" stroke-width="1.8"/><path d="M20 26c-4 4-9 5-13 8M20 26c4 4 9 6 13 8M20 26v9" stroke="#F4F1E6" stroke-width="1.6" fill="none"/></svg>',
   fmy: '<svg viewBox="0 0 40 40"><path d="M4 16c0-6 4-9 9-9s9 3 9 9c-6-1-12-1-18 0z" fill="#C46A2E"/><rect x="11" y="16" width="4" height="9" fill="#F1E3C8"/><g stroke="#4F8A6E" stroke-width="1.6"><path d="M24 30v-6M28 30v-8M32 30v-5M26 30v-4"/></g><circle cx="24" cy="23" r="1.6" fill="#4F8A6E"/><circle cx="28" cy="21" r="1.6" fill="#4F8A6E"/><circle cx="32" cy="24" r="1.6" fill="#4F8A6E"/><circle cx="10" cy="33" r="3.4" fill="#E8D49A" stroke="#C9A24A"/><circle cx="14" cy="31" r="1.8" fill="#E8D49A" stroke="#C9A24A"/></svg>',
@@ -4939,7 +4947,10 @@ STATIONS.notouch = function () {
 };
 
 /* Plant Hunt paper mission */
-STATIONS.hunt = function () { missionStation('hunt', PL().hunt); };
+STATIONS.hunt = function () {
+  missionStation('hunt', PL().hunt);
+  $('.mission', main).insertAdjacentHTML('beforebegin', '<button class="btn sun" data-go="whatplant" style="min-height:60px;line-height:1.25;padding:10px 20px">Found a plant you can’t name? Open What Plant Is This?</button>');
+};
 
 /* ================= Zone 4: Fungi and Microbes ================= */
 const FU = () => W.fungi;
@@ -5169,6 +5180,7 @@ function showBadges() {
 
 /* ---------- grown-ups ---------- */
 function showAdults() {
+  const WP = window.WILD_PLANTS;
   const o = document.createElement('div'); o.className = 'over';
   const openZ = W.zones.filter(z => z.open), shutZ = W.zones.filter(z => !z.open);
   const qz = openZ.map(z => `${z.name} quiz best ` + [1, 2, 3].map(l => S.quiz[z.id + l] != null ? `L${l}: ${S.quiz[z.id + l]}/8` : `L${l}: —`).join(' · ')).join('<br>');
@@ -5176,11 +5188,14 @@ function showAdults() {
   o.innerHTML = `<div class="box" role="dialog" aria-modal="true" aria-label="Grown-ups">
     <div class="row" style="justify-content:space-between"><h2>Grown-ups</h2><button class="btn alt" data-close>Close</button></div>
     <div class="card" style="display:grid;gap:4px"><b>Progress on this device</b><span>${starCount()} stars · ${Object.keys(S.badges).length} badges</span><span class="muted" style="font-size:15px">${qz}</span></div>
+    <div class="card" style="display:grid;gap:4px"><b>If someone eats or touches a poisonous plant</b><span>Call Poison Help at <a class="pid-tel" href="tel:${WP.help.tel}">${WP.help.number}</a> right away. Don’t wait for symptoms. The call is free, day and night. If someone has trouble breathing or won’t wake up, call 911.</span>
+      <span>What Plant Is This? knows ${WP.plants.length} plants. It can be wrong, and it is never a reason to eat or touch a plant. No warning on a card means only that the pages we read list none. Find it at <a class="pid-tel" href="?station=whatplant" target="_blank" rel="noopener">its own link</a>, then Share, Add to Home Screen. Open the new icon once on Wi-Fi so it saves its photos.</span>
+      <span class="muted">${(S.plants || []).length} on the Plant List on this device.</span></div>
     <div style="display:grid;gap:6px"><b>Levels</b><span>${W.levels.map(l => `${l.n} ${esc(l.name)}: ${esc(l.says.toLowerCase())}.`).join(' ')} Felix picks the level in the top bar. Each station gives one star per level. A quiz gives its star at 6 out of 8 and its badge at 7.</span></div>
     <div style="display:grid;gap:6px"><b>Zones</b><span>Built: ${esc(openZ.map(z => z.name).join(', '))}.${shutZ.length ? ' Coming: ' + esc(shutZ.map(z => z.name).join(', ')) + '.' : ''} Night episodes will use the Moonlit Domes colors.</span></div>
-    <div style="display:grid;gap:6px"><b>Photos (${have} of ${Object.keys(PH).length} in)</b><ul class="credits">${Object.entries(PH).filter(([, p]) => !p.guide).map(([id, p]) => `<li><b>${esc(p.what)}</b>: ${esc(p.file)} · ${esc(p.credit)} · ${esc(p.license)}${IMG[id] ? '' : ' · not added yet'}</li>`).join('')}</ul><details><summary><b>Field Guide photos (${Object.values(PH).filter(p => p.guide).length})</b></summary><ul class="credits">${Object.entries(PH).filter(([, p]) => p.guide).map(([id, p]) => `<li><b>${esc(p.what)}</b>: ${esc(p.file)} · ${esc(p.credit)} · ${esc(p.license)}${IMG[id] ? '' : ' · not added yet'}</li>`).join('')}</ul></details>
-      <span class="muted">All photos are from Wikimedia Commons.</span></div>
-    <div style="display:grid;gap:6px"><b>Reset progress</b><span class="muted">Press and hold for 3 seconds. This clears stars, badges and mission photos on this device.</span>
+    <div style="display:grid;gap:6px"><b>Photos (${have} of ${Object.keys(PH).length} in)</b><ul class="credits">${Object.entries(PH).filter(([, p]) => !p.guide && !p.id).map(([id, p]) => `<li><b>${esc(p.what)}</b>: ${esc(p.file)} · ${esc(p.credit)} · ${esc(p.license)}${IMG[id] ? '' : ' · not added yet'}</li>`).join('')}</ul><details><summary><b>Field Guide photos (${Object.values(PH).filter(p => p.guide).length})</b></summary><ul class="credits">${Object.entries(PH).filter(([, p]) => p.guide).map(([id, p]) => `<li><b>${esc(p.what)}</b>: ${esc(p.file)} · ${esc(p.credit)} · ${esc(p.license)}${IMG[id] ? '' : ' · not added yet'}</li>`).join('')}</ul></details><details class="pid-credits"><summary><b>What Plant Is This? photos (${Object.values(PH).filter(p => p.id).length})</b></summary><ul class="credits">${Object.entries(PH).filter(([, p]) => p.id).map(([id, p]) => `<li><b>${esc(p.what)}</b>: ${esc(p.file)} · ${esc(p.credit)} · ${esc(p.license)}${IMG[id] ? '' : ' · not added yet'}</li>`).join('')}</ul></details>
+      <span class="muted">All photos are from Wikimedia Commons, resized. Our resized copies of the CC BY-SA photos are shared under the same license.</span></div>
+    <div style="display:grid;gap:6px"><b>Reset progress</b><span class="muted">Press and hold for 3 seconds. This clears stars, badges, the Plant List and mission photos on this device.</span>
       <button class="holdreset" id="resetBtn"><i></i><span style="position:relative">Hold to reset</span></button></div>
     <div style="display:grid;gap:6px"><b>Credits</b><ul class="credits">${W.credits.map(c => `<li>${esc(c)}</li>`).join('')}</ul></div>
   </div>`;
@@ -5195,10 +5210,14 @@ function showAdults() {
   $('[data-close]', o).focus();
 }
 
+/* What Plant Is This? lives in its own files (plantid.js and its data), which use these. */
+window.WILD_API = { W, $, esc, photo, sfx, STATIONS, guide, g, award, badgeOf, bump, shuffle, save, stationShell, S: () => S, view: () => view,
+  open(zone, station) { ZONE = zone; go(station); } };
 paintBar(); render();
 })();
 </script>
 <!-- app-version: start -->
 <!-- Kept in step with BATON.md. To change it, change BATON.md and run tools/sync_versions.py. -->
-<script>window.APP_VERSION={"app": "Wild Lab", "code": "WGT-119", "version": "v11", "date": "2026-11-18"};</script>
+<script>window.APP_VERSION={"app": "Wild Lab", "code": "WGT-119", "version": "v12", "date": "2026-12-27"};</script>
 <!-- app-version: end -->
+<script src="plantid.js?v=v12-2026-12-27"></script>

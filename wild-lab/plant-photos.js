@@ -1,0 +1,1 @@
+self.WILD_PLANT_PHOTOS={};
