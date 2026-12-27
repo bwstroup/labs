@@ -2,6 +2,7 @@
 
 Newest first. One line per change: date, who (Code or Chat), what changed.
 
+- 2026-12-27 · Code · v8: the last deck, Conservation with Captain Amara in the Rescue Log: The Eagle Mystery, Fix the Shield, River Rescue, Help or Oops?, a quiz and the Backyard Count paper mission, each at three levels, with Bryan's soft 3D wildlife pictures. All eight decks are now open. The river scene's floating fish are painted out and now swim under the water.
 - 2026-12-27 · Code · v7: new deck, Waste and Recycling with Tomás in the Cargo Hold: Which Bin?, The Sorting Line, Compost Chef, Inside a Landfill, Ocean Patrol with Albi the albatross, a quiz and the Trash Audit paper mission, each at three levels, with Bryan's soft 3D recycling pictures. The recycling symbol is redrawn with three arrows and the landfill's gas pipe now stops above the liner.
 - 2026-12-27 · Code · v6: new deck, Water with Captain Amara in the Map Room: Tap Water Trip, Clean It Up, 100 Cups, Beat the Drip, a quiz and the Faucet Test paper mission, each at three levels, with Bryan's soft 3D water pictures.
 - 2026-12-26 · Code · v5: new deck, Energy with Tomás in the Engine Room: Power Map, Swap the Grid, Will It Run Out?, Watt Watch, a quiz and the Standby Hunt paper mission, each at three levels, with Bryan's soft 3D energy pictures. Small gray text on white cards is easier to read in dark mode.

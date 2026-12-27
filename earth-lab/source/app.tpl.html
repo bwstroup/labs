@@ -186,6 +186,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .belt{display:flex;flex-wrap:wrap;gap:8px 18px}.belt span{display:grid;justify-items:center;gap:2px}.belt small{font-size:16px}.lnlog{list-style:none;margin:0;padding:0;display:grid;gap:6px}.lnlog li{background:var(--chip);border-radius:12px;padding:8px 14px;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;min-height:52px}.lnlog li>span{display:flex;gap:8px;align-items:center}.lnlog li.bad{outline:3px dashed #B4562A;outline-offset:-3px}
 .steprow{display:grid;grid-template-columns:16px 1fr auto;gap:12px;align-items:center}.steprow .sw{width:16px;height:44px;border-radius:5px}.pm{display:flex;gap:8px;align-items:center}.pm .btn{min-width:48px;padding:0;justify-content:center;font-size:24px}.pm .n{min-width:30px;text-align:center;font:400 26px/1 var(--display)}
 .bins:has(> :nth-child(4):last-child){grid-template-columns:1fr 1fr}.opt[aria-pressed="true"]{background:var(--leaf);color:#fff}.albi,.binnote{display:flex;gap:12px;align-items:center}.albi svg{flex:none}@media(min-width:760px){.lntools{grid-template-columns:1fr 1fr}}@media(max-width:600px){.albi,.binnote{flex-wrap:wrap}.steprow{grid-template-columns:12px 1fr auto;gap:8px}.steprow .sw{width:12px}.pm{gap:4px}.pm .btn{min-width:44px}}
+.chain{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.link{display:grid;justify-items:center;align-content:start;gap:6px;text-align:center;padding:12px 8px}.link.wait{opacity:.6}.link .pic{height:88px;display:grid;place-items:center}.link .cnt{font:400 24px/1.1 var(--display)}.dots{display:flex;flex-wrap:wrap;gap:3px;justify-content:center;max-width:150px}.dots i{width:8px;height:8px;border-radius:50%;background:#C2452D}
+.num{min-width:84px;justify-content:center;font-size:22px}.shieldpic{width:min(100%,320px);height:auto}.tool.ok{border-color:#3F9A5F}@media(max-width:600px){.chain{grid-template-columns:1fr 1fr}.shieldpic{width:180px}}
 .station{scroll-margin-top:90px}
 .found{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
 .sortcard{display:grid;gap:10px;justify-items:center;text-align:center}
@@ -418,7 +420,7 @@ main.addEventListener('keydown', e => { if (view.name !== 'home' || (e.key !== '
 /* ---------- zone hub ---------- */
 const ICONS = {};
 const objPic = (id, x, y, w) => `<image href="art/obj-${id}.webp" x="${x}" y="${y}" width="${w}" height="${w}"/>`;
-Object.entries({ flyover: 'barn', pollen: 'bee', land: 'land', ways: 'sprout', grid: 'plant', swap: 'turbine', fuels: 'solar', watts: 'plug', tap: 'faucet', clean: 'tank', cups: 'ocean', drip: 'brush', bins: 'recycle', line: 'bottle', compost: 'compost', dig: 'trash', patrol: 'ocean', quiz: 'bulb', mission: 'clipboard' }).forEach(([id, o]) => { ICONS[id] = `<img src="art/obj-${o}.webp" alt="" width="50" height="50">`; });
+Object.entries({ flyover: 'barn', pollen: 'bee', land: 'land', ways: 'sprout', grid: 'plant', swap: 'turbine', fuels: 'solar', watts: 'plug', tap: 'faucet', clean: 'tank', cups: 'ocean', drip: 'brush', bins: 'recycle', line: 'bottle', compost: 'compost', dig: 'trash', patrol: 'ocean', eagle: 'eagle', shield: 'ozone', rescue: 'fish', helper: 'seedling', quiz: 'bulb', mission: 'clipboard' }).forEach(([id, o]) => { ICONS[id] = `<img src="art/obj-${o}.webp" alt="" width="50" height="50">`; });
 'loop carbon roots sort wvc blanket curve stripes core spoon grains clock'.split(' ').forEach(id => { ICONS[id] = `<img src="art/station-${id}.webp" alt="" width="50" height="50">`; });
 function zone() {
   const zm = ZM(), meta = META(), done = id => S.stars[`${ZONE}.${id}.${lv()}`];
@@ -1492,8 +1494,101 @@ STATIONS.patrol = function () {
   paint();
 };
 
+/* ================= Zone 8: Conservation (Captain Amara, Rescue Log) ================= */
+const CO = () => W.conservation;
+
+/* 1. The Eagle Mystery: work out how the dots add up, one link at a time */
+const CHAIN_PIC = { plant: s => `<svg viewBox="0 0 100 100" width="${s}" height="${s}" aria-hidden="true"><path d="M4,20 q11,-9 23,0 t23,0 t23,0 t23,0" fill="none" stroke="#5FA8D3" stroke-width="5" stroke-linecap="round"/><g fill="none" stroke-linecap="round" stroke-width="8"><path d="M50,94 C38,76 62,62 49,34" stroke="#3F8A4E"/><path d="M40,94 C22,80 40,66 26,44" stroke="#5FB36B"/><path d="M60,94 C78,80 60,66 75,42" stroke="#5FB36B"/></g><ellipse cx="50" cy="95" rx="30" ry="5" fill="#B08A5A"/></svg>`,
+  small: s => `<img src="art/obj-fish.webp" alt="" width="${s * .62}" height="${s * .62}">`, big: s => `<img src="art/obj-fish.webp" alt="" width="${s}" height="${s}">`, eagle: s => `<img src="art/obj-eagle.webp" alt="" width="${s}" height="${s}">` };
+STATIONS.eagle = function () {
+  const L = lv(), D = CO().eagle, N = D.times[L - 1]; let k = 1;
+  const st = stationShell('eagle', `
+    ${guide(GID(), 'think', `${g()} ${esc(D.ask[L - 1])}`)}
+    <div class="chain" id="egChain"></div><div id="egBox" style="display:grid;gap:12px"></div><div id="tbox"></div><div id="egDone"></div>`);
+  const dotsArt = n => n > 125 ? '<span class="muted">Too many to draw!</span>' : `<span class="dots" aria-hidden="true">${'<i></i>'.repeat(n)}</span>`;
+  const draw = () => { $('#egChain').innerHTML = D.chain.map((c, i) => `<div class="card link${i < k ? '' : ' wait'}"><span class="pic">${CHAIN_PIC[c.id](84)}</span><b>${esc(c.name)}</b>${i < k ? `<span class="cnt">${(N ** i).toLocaleString('en-US')} dot${i ? 's' : ''}</span>${dotsArt(N ** i)}` : '<span class="cnt">?</span>'}</div>`).join(''); };
+  const ask = () => {
+    const c = D.chain[k], a = N ** k, wrong = k === 1 ? [1, N + 2] : k === 2 ? [N * 2 === a ? a + 2 : N * 2, a + N * 2] : [N * 3, N * N];
+    $('#egBox').innerHTML = `<h3>${esc(c.q.replace('N', N))}</h3><div class="row">${shuffle([a, ...wrong]).map(v => `<button class="btn alt num" data-v="${v}">${v.toLocaleString('en-US')}</button>`).join('')}</div><div id="egFb" role="status"></div>`;
+    $('#egBox .row').onclick = e => {
+      const b = e.target.closest('[data-v]'); if (!b) return;
+      if (+b.dataset.v !== a) { sfx.oops(); bump(b, 'wiggle'); $('#egFb').innerHTML = `<div class="fb oops">Not quite. It eats ${N}, and each one has ${(N ** (k - 1)).toLocaleString('en-US')} dot${k > 1 ? 's' : ''} inside. ${N} × ${(N ** (k - 1)).toLocaleString('en-US')} is…</div>`; return; }
+      sfx.good(); k++; draw(); if (k < D.chain.length) return ask();
+      $('#egBox').innerHTML = `<div class="fb good">${esc(D.solved[L - 1])}</div><div class="two"><div class="card" style="display:flex;gap:14px;align-items:center"><img src="art/obj-nest.webp" alt="A nest with three eggs" width="104" height="104"><span>${esc(D.then[L - 1])}</span></div>
+        <div class="card" style="display:grid;gap:10px"><b>Bald eagle nests in Ohio</b>${bars(D.nests.map(n => [n[0], n[1], '#2F6F9E', '']), 'Bald eagle nests in Ohio.')}<p class="muted">${esc(D.note)}</p></div></div>`;
+      st.dataset.look = 'Look at the food chain and the bars again'; taskPanel(st, D.tasks[L - 1], () => {}, () => finish(st, 'eagle', D, '#egDone'));
+    };
+  };
+  draw(); ask();
+};
+
+/* 2. Fix the Shield: tap events in order */
+STATIONS.shield = function () {
+  const L = lv(), D = CO().shield, ev = D.events.filter(e => e.lv.includes(L)); let deck = shuffle(ev), pick = []; while (deck.every((e, i) => e === ev[i])) deck = shuffle(ev);
+  const st = stationShell('shield', `
+    ${guide(GID(), 'think', `${g()} ${esc(D.ask[L - 1])}`)}
+    <div class="two"><div style="display:grid;justify-items:center;align-content:start"><img src="art/obj-ozone.webp" alt="Earth inside a thin, clear shell, like a shield" class="shieldpic"></div>
+      <div id="shBox" style="display:grid;gap:12px;align-content:start"><p class="muted">Changed your mind? Tap one again to take it back.</p><div class="tools" id="shTools">${deck.map(e => `<button class="tool" data-e="${e.id}" aria-pressed="false"><i></i><span>${esc(e.t)}</span></button>`).join('')}</div>
+        <div id="shFb" role="status"></div><button class="btn" id="shGo" disabled style="justify-self:start">Check the story</button></div></div>
+    <div id="tbox"></div><div id="shDone"></div>`);
+  const paint = () => { st.querySelectorAll('.tool').forEach(b => { const i = pick.indexOf(b.dataset.e); b.classList.toggle('used', i >= 0); b.classList.remove('ok'); b.setAttribute('aria-pressed', String(i >= 0)); $('i', b).textContent = i < 0 ? '' : i + 1; }); $('#shGo').disabled = pick.length < ev.length; };
+  $('#shTools').onclick = e => { const b = e.target.closest('.tool'); if (!b) return; const id = b.dataset.e; sfx.tap(); pick = pick.includes(id) ? pick.filter(x => x !== id) : pick.concat(id); $('#shFb').innerHTML = ''; paint(); };
+  $('#shGo').onclick = () => {
+    const good = ev.map((e, i) => pick[i] === e.id);
+    if (good.includes(false)) { sfx.oops(); ev.forEach((e, i) => { if (good[i]) { const b = $(`.tool[data-e="${e.id}"]`, st); b.classList.add('ok'); $('i', b).textContent = '✓'; } }); $('#shFb').innerHTML = `<div class="fb oops">${esc(good.includes(true) ? D.again : D.again.replace(' The ones with a check are in the right spot.', ''))}</div>`; return; }
+    sfx.good(); st.dataset.look = 'Look at the story again';
+    $('#shBox').innerHTML = `<div class="fb good">${esc(D.yes[L - 1])}</div><ol class="lnlog">${ev.map(e => `<li><b>${esc(e.y)}</b><span style="display:block"><b>${esc(e.t)}.</b> ${esc(e.why)}</span></li>`).join('')}</ol><div class="card"><b>${esc(D.think)}</b></div>`;
+    taskPanel(st, D.tasks[L - 1], () => {}, () => finish(st, 'shield', D, '#shDone'));
+  };
+};
+
+/* 3. River Rescue: fixes meet needs, and animals come back to the picture */
+function riverBack(fix) {
+  const has = x => fix.includes(x), clean = has('pipe'), air = has('sewage'), fish = clean && air;
+  return { fish, heron: fish && has('marsh'), eagle: fish && has('trees'), travel: fish && (has('dam') || has('ladder')), why: a => !clean ? 'pipe' : !air ? 'sewage' : a };
+}
+const damSvg = fix => { const lad = fix.includes('ladder');                     // the old dam across the far bend; it goes when it's taken out
+  return `<path d="M518,446 L690,446 L716,496 L558,496Z" fill="#8E8A83"/><path d="M514,438 L686,438 L692,450 L520,450Z" fill="#B7B2A8"/><g stroke="#DDF0F8" stroke-width="5" stroke-linecap="round" opacity=".85"><path d="M600,452 l10,42 M622,452 l10,42"/></g>${lad ? `<g fill="#6FB4DB" stroke="#E9E4D8" stroke-width="3">${[0, 1, 2, 3].map(i => `<rect x="${644 + i * 13}" y="${446 + i * 14}" width="26" height="14"/>`).join('')}</g>` : ''}`; };
+const riverSvg = (fix, back, shown) => {
+  const f = (x, y, w, flip) => `<g opacity=".78"><image href="art/obj-fish.webp" x="${flip ? -x - w : x}" y="${y}" width="${w}" height="${w}"${flip ? ' transform="scale(-1,1)"' : ''}/></g>`, dirty = !fix.includes('pipe'), dull = !fix.includes('sewage'), who = Object.keys(back).filter(k => back[k] === true);
+  return `<svg viewBox="0 0 1024 860" role="img" aria-label="A river. ${shown ? (who.length ? 'Back again: ' + who.map(k => CO().rescue.animals[k].name).join(', ') : 'No animals have come back yet') : 'No animals live here now'}."><image href="art/river.jpg" width="1024" height="860"/>
+    ${shown && back.fish ? f(700, 560, 84) + f(520, 660, 104, 1) + f(640, 716, 128) : ''}${shown && back.travel ? f(552, 399, 36) + f(602, 402, 38, 1) + f(745, 610, 74, 1) : ''}
+    ${!shown || dirty || dull ? `<path d="M522,400 L622,400 L704,450 L806,508 L905,574 L948,650 L942,720 L928,775 L890,770 L905,810 L925,860 L278,860 L292,820 L330,742 L420,694 L520,646 L600,596 L627,548 L618,520 L588,498 L540,474 L514,432Z" fill="${!shown || dirty ? '#6B5A34' : '#7C8A4A'}" opacity="${!shown || dirty ? .72 : .5}"/>` : ''}
+    ${lv() === 3 && !(shown && fix.includes('dam')) ? damSvg(shown ? fix : []) : ''}
+    ${fix.includes('marsh') && shown ? `<g stroke="#4C8A3A" stroke-width="7" stroke-linecap="round">${[[520, 640], [540, 628], [558, 622], [578, 606], [470, 664], [486, 660], [594, 590]].map(([x, y], i) => `<path d="M${x},${y} v-${40 + (i % 3) * 12}"/>`).join('')}</g>` : ''}
+    ${shown && back.heron ? '<image href="art/river-heron.webp" x="362" y="460" width="144" height="194"/>' : ''}${shown && back.eagle ? '<image href="art/river-eggs.webp" x="268" y="242" width="82" height="40"/><image href="art/river-fly.webp" x="440" y="0" width="480" height="328"/>' : ''}</svg>`;
+};
+STATIONS.rescue = function () {
+  const L = lv(), D = CO().rescue, V = D.levels[L - 1], fixes = shuffle(D.fixes.filter(f => f.lv.includes(L))); let pick = [];
+  const st = stationShell('rescue', `
+    ${guide(GID(), 'think', `${g()} ${esc(D.ask[L - 1])}`)}
+    <div class="two"><div style="display:grid;gap:10px;align-content:start"><div class="art" id="rvArt">${riverSvg([], {}, false)}</div><div id="rvFb" role="status"></div></div>
+      <div style="display:grid;gap:12px;align-content:start"><div class="card" style="display:grid;gap:6px"><b>Who needs what?</b>${V.want.map(a => `<span id="rv-${a}"><b>${esc(D.animals[a].name)}:</b> ${esc(D.animals[a].needs)}</span>`).join('')}</div>
+        <div id="rvBox" style="display:grid;gap:12px"><div class="tools" id="rvTools">${fixes.map(f => `<button class="tool" data-f="${f.id}" aria-pressed="false"><i></i><span><b>${esc(f.name)}</b>${V.coins ? ` · ${f.cost} coin${f.cost > 1 ? 's' : ''}` : ''}<br>${esc(f.does)}</span></button>`).join('')}</div><p id="rvN"></p><button class="btn" id="rvGo" style="justify-self:start">See the river in 10 years</button></div>
+        <div id="tbox"></div><div id="rvDone"></div></div></div>`);
+  const spent = () => pick.reduce((n, id) => n + D.fixes.find(f => f.id === id).cost, 0);
+  const paint = () => { st.querySelectorAll('.tool').forEach(b => { const on = pick.includes(b.dataset.f); b.classList.toggle('used', on); b.setAttribute('aria-pressed', String(on)); $('i', b).textContent = on ? '✓' : ''; });
+    $('#rvN').innerHTML = V.coins ? `<b>${V.coins - spent()}</b> of ${V.coins} coins left.` : `<b>${pick.length}</b> of ${V.pick} picked.`; $('#rvGo').disabled = V.coins ? !pick.length : pick.length < V.pick; };
+  $('#rvTools').onclick = e => { const b = e.target.closest('.tool'); if (!b) return; const id = b.dataset.f;
+    if (pick.includes(id)) pick = pick.filter(x => x !== id); else if (V.coins ? spent() + D.fixes.find(f => f.id === id).cost > V.coins : pick.length >= V.pick) { bump($('#rvN'), 'wiggle'); sfx.oops(); return; } else pick = pick.concat(id);
+    sfx.tap(); paint(); };
+  $('#rvGo').onclick = () => {
+    const back = riverBack(pick), miss = V.want.find(a => !back[a]); $('#rvArt').innerHTML = riverSvg(pick, back, true);
+    if (miss) { sfx.oops(); const why = back.why(miss); $('#rvFb').innerHTML = `<div class="fb oops">${pick.includes('stock') && !back.fish ? esc(D.no.stock) + ' ' : ''}${esc(D.no[why])}</div>`; $('#rvArt').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); return; }
+    sfx.good(); $('#rvFb').innerHTML = `<div class="fb good">${esc(D.yes[L - 1])}</div><div class="card" style="margin-top:10px">${esc(D.real[L - 1])}</div><p class="muted" style="margin-top:10px">${esc(D.note)}</p>`; $('#rvBox').remove(); $('#rvArt').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    st.dataset.look = 'Think about what each animal needed'; taskPanel(st, D.tasks[L - 1], () => {}, () => finish(st, 'rescue', D, '#rvDone'));
+  };
+  paint();
+};
+
+/* 4. Help or Oops? */
+STATIONS.helper = function () {
+  const L = lv(), D = CO().helper, of = n => shuffle(D.cards.filter(c => c.lv === n));
+  binSort('helper', D.bins, shuffle(L === 1 ? of(1) : L === 2 ? of(1).slice(0, 4).concat(of(2)) : of(3).concat(of(2))), D.hint, D.ask[L - 1], D.done[L - 1]);
+};
+
 /* 5. Quick Quiz */
-const QUIZ_DONE = { cycles: 'You really know your cycles!', weather: 'You really know your weather and climate!', soil: 'You really dig soil!', farming: 'You really know your farms!', energy: 'You really know your energy!', water: 'You really know your water!', waste: 'You really know your trash! (That’s a compliment.)' };
+const QUIZ_DONE = { cycles: 'You really know your cycles!', weather: 'You really know your weather and climate!', soil: 'You really dig soil!', farming: 'You really know your farms!', energy: 'You really know your energy!', water: 'You really know your water!', waste: 'You really know your trash! (That’s a compliment.)', conservation: 'You really know your comebacks!' };
 STATIONS.quiz = function () {
   const L = lv(), qs = shuffle(ZM().quiz[L - 1]), QK = ZONE + L; let k = 0, score = 0;
   const st = stationShell('quiz', `${guide(GID(), 'think', `${g()} Eight questions at Level ${L}. Get 6 right for a star, 7 for the badge. Take your time.`)}<div id="qbox" style="display:grid;gap:12px;max-width:760px"></div>`);
