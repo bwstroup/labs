@@ -270,6 +270,25 @@ function mr(n) { if (n < 2) return false; for (const p of [2, 3, 5, 7, 11, 13]) 
     ok('Two Waves: the four jobs come to 20, 0, 10 and 4', tw.jobs.map(j => j.best.toFixed(3)).join() === '20.000,0.000,10.000,4.000');
     ok('Two Waves: Still points stand still while others swing 20 high; Silence stays flat; Loud and soft swells and fades', tw.still < 1e-9 && tw.moves > 19.9 && tw.flat < 1e-9 && tw.beat[0] > 19 && tw.beat[1] < 11, JSON.stringify(tw));
   }
+  /* 11. Hear it: the real sound, worked out without a speaker and measured */
+  { const h = await page.evaluate(async () => {
+      await loadPart('two-waves-sound.js'); const R = 44100;
+      const play = async o => { const c = new OfflineAudioContext(2, R * 3, R), v = twVoice(c, c.destination, o); v.key(1); const b = (await c.startRendering()).getChannelData(0);
+        const rms = (a, z) => { let q = 0; for (let i = a * R | 0; i < (z * R | 0); i++) q += b[i] * b[i]; return Math.sqrt(q / ((z - a) * R)); };
+        let up = 0, peak = 0; for (let i = R; i < 2 * R; i++) { if (b[i - 1] < 0 && b[i] >= 0) up++; } for (const x of b) peak = Math.max(peak, Math.abs(x));
+        const env = []; for (let t = 1; t < 2.99; t += .02) env.push(rms(t, t + .02)); const top = Math.max(...env), low = Math.min(...env); let dips = 0, was = false; for (const e of env) { const d = e < top * .5; if (d && !was) dips++; was = d; }
+        return { loud: rms(1, 2), up, peak, dips, low: low / top }; };
+      const r = { ends: [twPitch(0), twPitch(.5), twPitch(1)], silent: [], pitch: [], throb: [] }; r.full = await play({ f: 440 }); r.third = await play({ f: 440, slide: 1 / 3 });
+      for (const f of [220, 440, 880, 317]) { r.silent.push((await play({ f, slide: .5 })).loud); r.pitch.push(Math.abs((await play({ f })).up - f)); }
+      for (const d of [1, 2, 5]) { const q = await play({ f: 440, apart: d }); r.throb.push([d, q.dips, q.low]); }
+      r.stats = TW_SOUND.made; return r; });
+    ok('Hear it: the strip runs from A 220 to A 440 to A 880', h.ends.map(Math.round).join() === '220,440,880');
+    ok('Hear it: the pitch you hear is the pitch shown', h.pitch.every(e => e <= 1), h.pitch.join());
+    ok('Hear it: lined up is loud, half a wave out is true silence at every pitch', h.full.loud > .05 && h.silent.every(x => x < h.full.loud / 1000), JSON.stringify([h.full.loud, h.silent]));
+    ok('Hear it: a third of a wave out is quieter than lined up, but still heard', h.third.loud < h.full.loud * .8 && h.third.loud > h.full.loud * .3, `${h.third.loud} of ${h.full.loud}`);
+    ok('Hear it: 1, 2 and 5 faster throb 1, 2 and 5 times a second', h.throb.every(([d, n]) => Math.abs(n - 2 * d) <= 1), JSON.stringify(h.throb));
+    ok('Hear it: never louder than about a third of full volume', h.full.peak < .45, String(h.full.peak));
+  }
   ok('no errors on the page', !errors.length, errors.join(' | '));
   await browser.close();
   console.log(`Orbit Lab checks: ${passes} passed, ${fails} failed.`);

@@ -2,6 +2,7 @@
 
 Grown-up study app: flashcards from the other apps, in four tiles. Newest first.
 
+- 2026-12-27 · Code · v8: two calculus cards made exact (Bryan). A graph also has no derivative where its tangent is vertical, and the size of one wave in a Fourier sum is twice the average.
 - 2026-12-26 · Code · v7: pace (Bryan's answers in the Card Room interview). The app checks every answer, so "Got it" and "Not yet" are gone. Hiragana, katakana and the First letters phrases are typed (a phrase needs its first four words); kanji and plants can be typed or chosen; everything else is multiple choice, with three wrong answers written for each of about 2,200 cards that had none. In the fast buckets (kana, kanji, Japanese words, paintings, plants, piano chords, notes on the staff) a right answer shows for half a second and the next card follows; a miss waits for a tap. All other buckets wait for a tap. Timed arithmetic is unchanged. Corrected the power-line loss card: the loss is P² R / V².
 - 2026-12-26 · Code · v6: the piano keyboard keeps its real colors in the Dusk theme (Bryan): white keys light, black keys dark. They were reversed. Day is unchanged.
 - 2026-12-23 · Code · v5: Name the painting now draws new cards at random from the whole deck (Bryan), with a different picture on each card where possible. They used to come in deck order, so all the Klees came first.

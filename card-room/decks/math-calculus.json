@@ -185,13 +185,14 @@
     {
       "id": "c4-corners",
       "front": "Where does a continuous graph have no derivative?",
-      "back": "At a corner.",
+      "back": "At a corner, or where its tangent is vertical.",
       "from": "Math Lab · The derivative: secant to tangent",
       "wrong": [
-        "At a smooth peak.",
-        "At a level spot.",
-        "At a zero."
-      ]
+        "At a smooth peak, or where its tangent is level.",
+        "At a zero, or where its slope is negative.",
+        "At a smooth valley, or where it crosses the y-axis."
+      ],
+      "why": "For example, |x| has a corner at 0, and the cube root of x has a vertical tangent there."
     },
     {
       "id": "m5-max-min",
@@ -700,13 +701,13 @@
     {
       "id": "mm-fourier-coeff",
       "front": "How do you find the size of one sine wave inside a repeating shape?",
-      "back": "Multiply the shape by that wave and average over one period.",
-      "why": "Every other wave averages out to zero, so only its own size survives.",
+      "back": "Multiply the shape by that wave, average over one period, and double it.",
+      "why": "Every other wave averages out to zero. A sine wave times itself averages one half, so doubling gives its full size.",
       "from": "Matter and Motion · Fourier series and transform",
       "wrong": [
-        "Divide the shape by that wave and average over one period.",
-        "Subtract that wave from the shape and average over one period.",
-        "Multiply the shape by that wave and take the peak over one period."
+        "Divide the shape by that wave, average over one period, and double it.",
+        "Multiply the shape by that wave, average over one period, and halve it.",
+        "Multiply the shape by that wave, take the peak over one period, and double it."
       ]
     },
     {
