@@ -8,7 +8,7 @@
      and the ear gets the difference. en.wikipedia.org/wiki/Ondes_Martenot and perfectcircuit.com/signal/ondes-martenot-history
    A simple picture: real dishes also pick up hiss, which does not line up, so real teams gain less than the full double. */
 const TW_DATA={
-  modes:[['line','Line them up'],['free','Mix your own'],['hear','Hear it']],
+  modes:[['line','Line them up'],['free','Mix your own'],['hear','Hear it'],['pond','Pond']],
   high:10,waves:6,          // each dish's wave, and how many of them fit across the picture
   colors:{one:'#7FE9FF',two:'#F9A66C',both:'#FFD23F'},
   names:{line:['Dish 1','Dish 2'],free:['Wave 1','Wave 2'],both:'Both added'},

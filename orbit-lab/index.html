@@ -487,6 +487,8 @@ h1,h2,h3{font-family:var(--display);font-weight:400;letter-spacing:1.5px;margin:
 .se-row b{padding:6px 0;border:2px solid var(--ink);border-radius:8px;background:var(--navy);color:var(--muted)}
 .se-row b.se-caught{background:var(--yellow);color:var(--ink-text)}.se-row b.se-around{color:var(--cyan,#7FE9FF)}.se-row b.se-away{color:var(--lav)}
 .se-found{display:flex;flex-wrap:wrap;gap:8px}.se-el{display:flex;align-items:center;gap:8px;min-height:36px;padding:0 12px;border:3px solid var(--ink);border-radius:8px;background:var(--navy);font-size:16px;font-weight:700}.se-el i{width:14px;height:14px;border-radius:50%}
+.pd-strip{display:block;width:100%;height:76px;border:3px solid var(--ink);border-radius:8px;background:#070A1F} /* Pond: the leaf's height */
+@media (min-width:700px) and (orientation:portrait){.pd-side{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:start}}
 /* ---------- Two Waves (Mission Control); shares Stardust's .sd-side, .sd-count, .sd-mass and .sd-note ---------- */
 .tw-stage{display:grid;grid-template-columns:minmax(0,1fr);gap:14px 20px}
 .tw-box{position:relative;height:28vh;min-height:260px;touch-action:pan-y;cursor:pointer}
@@ -1075,7 +1077,7 @@ function lazyStart(files,fn){return ()=>{
     .then(()=>{if(Z===z&&!$('#v-zone').hidden)window[fn]();})
     .catch(()=>{if(Z!==z)return;st.textContent='';st.append(el('div',{class:'panel',style:'padding:20px'},'This zone could not load. Check the connection, then go back to the star map and open it again.'));});
 };}
-const NT_FILES=['number-telescope-data.js','number-facts-data.js','number-telescope.js'],SPACE_FILES=['space-zones.js'],STARDUST_FILES=['stardust-data.js','stardust.js'],ENDS_FILES=['star-ends-data.js','star-ends.js'],BANG_FILES=[...STARDUST_FILES,'big-bang-data.js','big-bang.js'],WAVES_FILES=['two-waves-data.js','two-waves.js','two-waves-sound.js'];
+const NT_FILES=['number-telescope-data.js','number-facts-data.js','number-telescope.js'],SPACE_FILES=['space-zones.js'],STARDUST_FILES=['stardust-data.js','stardust.js'],ENDS_FILES=['star-ends-data.js','star-ends.js'],BANG_FILES=[...STARDUST_FILES,'big-bang-data.js','big-bang.js'],WAVES_FILES=['two-waves-data.js','two-waves.js','two-waves-sound.js','pond-data.js','pond.js'];
 
 /* ---------- zones ---------- */
 const LEVEL_LABELS=['4','4+','5','5+','6★'];
@@ -2454,7 +2456,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#overlay').hidd
 
 <!-- app-version: start -->
 <!-- Kept in step with BATON.md. To change it, change BATON.md and run tools/sync_versions.py. -->
-<script>window.APP_VERSION={"app": "Orbit Lab", "code": "WGT-109", "version": "v25", "date": "2026-12-28"};</script>
+<script>window.APP_VERSION={"app": "Orbit Lab", "code": "WGT-109", "version": "v26", "date": "2026-12-28"};</script>
 <!-- app-version: end -->
 </body>
 </html>
