@@ -131,6 +131,29 @@ async function stardustTen(browser, base, size) {
   const st = await page.evaluate(() => [SD_STATS.made, SD_STATS.freed, !!sdLive]); if (st[0] !== st[1] || st[2]) fail(W, `made ${st[0]}, freed ${st[1]}`);
   if (errs.length) fail(W, errs.join(' | ')); await ctx.close();
 }
+/* Big Bang (Stars and Galaxies): the question, two rides, the answer; then with reduced motion and without WebGL2 */
+async function bigBang(browser, base, size) {
+  for (const way of ['', 'reduced motion', 'no WebGL2']) {
+    const W = `${size.name} / Big Bang${way && ` (${way})`}`, ctx = await browser.newContext({ viewport: size.viewport, hasTouch: true, isMobile: true, reducedMotion: way === 'reduced motion' ? 'reduce' : 'no-preference' }), page = await ctx.newPage(), errs = []; page.on('pageerror', e => errs.push(e.message));
+    if (way === 'no WebGL2') await page.addInitScript(() => { const g = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (k, ...a) { return k === 'webgl2' ? null : g.call(this, k, ...a); }; });
+    const fits = async sel => { const low = await page.evaluate(sel => { scrollTo(0, 0); return sel.filter(q => { const b = document.querySelector(q).getBoundingClientRect(); return b.top < 0 || b.bottom > innerHeight; }); }, sel); if (low.length) fail(W, 'should fit without scrolling: ' + low.join()); };
+    const see = () => page.evaluate(() => { const { P, ...q } = sdLive.at(); return { ...q, task: document.querySelector('.sd-result').textContent, mode: SD_STATS.mode, draws: SD_STATS.draws, stars: S.stars }; }), rest = () => page.waitForFunction(() => sdLive.at().still);
+    const tap = async (x, y) => { const b = await page.locator('.sd-box').boundingBox(); await page.touchscreen.tap(b.x + b.width * x, b.y + b.height * y); await page.waitForTimeout(60); };
+    await page.goto(base + '/orbit-lab/'); await page.click('.planet:has-text("Stars and Galaxies")'); await page.click('.mode-tabs button:text-is("Big Bang")'); await page.waitForSelector('.bb-choices'); if (!way) { await audit(page, W + ' question'); await shot(page, size, '30-bang-question'); }
+    await page.click('.bb-choices button >> nth=0'); await page.waitForSelector('.sd-box'); await page.waitForTimeout(200); let q = await see(); if (q.v !== -1 || q.t !== 0 || q.mode !== (way === 'no WebGL2' ? 'svg' : 'webgl')) fail(W, 'start: ' + JSON.stringify(q));
+    await sdTo(page, 100); await sdTo(page, 0); if ((await see()).rides) fail(W, 'time without a speck should not count as a ride');
+    await tap(.7, .3); await rest(); const one = (await see()).v; if (one < 0) fail(W, 'a tap should start a ride'); if (!way) { await fits(['.sd-box', '.sd-moves', '.sd-result']); await audit(page, W); await shot(page, size, '31-bang-start'); }
+    for (const [i, v] of [25, 50, 75, 100].entries()) { await sdTo(page, v); await page.waitForTimeout(80); if (!way) { await fits(['.sd-box', '.sd-moves', '.sd-cap', '.sd-result']); await shot(page, size, '32-bang-stop' + (i + 1)); } }
+    q = await see(); if (q.rides !== 1 || q.over || !q.task.includes('Ride a different speck')) fail(W, 'after one ride: ' + JSON.stringify(q)); const stars = q.stars;
+    await page.waitForTimeout(400); const d = (await see()).draws; await page.waitForTimeout(400); if ((await see()).draws !== d) fail(W, 'nothing should be drawn at rest');
+    await tap(.2, .7); await page.waitForTimeout(500); await rest(); q = await see(); if (q.v === one || q.t !== 0) fail(W, 'the second ride should start at the start: ' + JSON.stringify(q));
+    for (let i = 1; i <= 4; i++) { await page.click('.sd-moves button:text-is("Next")'); await page.waitForTimeout(40); await rest(); if ((await see()).t !== i) fail(W, 'Next should reach stop ' + i); }
+    q = await see(); if (!q.over || q.stars !== stars + 1 || !q.task.includes('In one spot') || !q.task.includes('everywhere at once')) fail(W, 'after two rides: ' + JSON.stringify(q)); await audit(page, W + ' answer'); if (!way) await fits(['.sd-box', '.sd-moves', '.sd-result']); if (await page.$eval('#stage .mode-tabs', e => e.offsetHeight) > 60) fail(W, 'the tabs should fit on one row'); await shot(page, size, '33-bang-answer' + way.replace(/ /g, '-'));
+    if (!way) { await tap(.4, .4); await rest(); await sdTo(page, 0); await sdTo(page, 100); if ((await see()).stars !== stars + 1) fail(W, 'the star is given once'); }
+    await page.click('.mode-tabs button:text-is("Stardust")'); await page.waitForSelector('#stage .pad'); await page.click('#homeBtn'); const z = await page.evaluate(() => [SD_STATS.made, SD_STATS.freed, !!sdLive]); if (z[0] !== z[1] || z[2]) fail(W, `made ${z[0]}, freed ${z[1]}`);
+    if (errs.length) fail(W, errs.join(' | ')); await ctx.close();
+  }
+}
 /* Two Waves (Mission Control): the guess, the four jobs, then Mix your own with Run; and once with reduced motion */
 async function twoWaves(browser, base, size) {
   const W = size.name + ' / Two Waves';
@@ -173,6 +196,8 @@ async function twoWaves(browser, base, size) {
     if (errs.length) fail(W, errs.join(' | ')); await ctx.close();
   }
 }
+/* these open their own page, so each can run by itself: PART=ten, bang or waves; PART=main is everything else; no PART runs it all */
+const PARTS = { ten: stardustTen, bang: bigBang, waves: twoWaves };
 async function run(browser, base, size) {
   const ctx = await browser.newContext({ viewport: size.viewport, hasTouch: true, isMobile: true });
   const page = await ctx.newPage(); const errors = [];
@@ -343,8 +368,7 @@ async function run(browser, base, size) {
     await page.click('#homeBtn'); await page.waitForSelector('#v-home:not([hidden])');
   }
   await stardust(browser, base, size, page);
-  await stardustTen(browser, base, size);
-  await twoWaves(browser, base, size);
+  if (!process.env.PART) for (const f of Object.values(PARTS)) await f(browser, base, size);
   await page.click('.planet.moved:has-text("Pi Vault") button:has-text("Open Pattern Lab")'); await page.waitForURL('**/pattern-lab/');
   if (!(await page.title()).includes('Pattern Lab')) fail(W, 'Open Pattern Lab should open Pattern Lab, got ' + await page.title());
   if (errors.length) fail(W, 'errors: ' + errors.join(' | '));
@@ -352,12 +376,13 @@ async function run(browser, base, size) {
 }
 
 (async () => {
+  if (process.env.PART && process.env.PART !== 'main' && !PARTS[process.env.PART]) throw new Error('no such PART: ' + process.env.PART);
   const srv = await serve(), base = `http://127.0.0.1:${srv.address().port}`;
   const browser = await chromium.launch();
-  for (const size of SIZES.filter(s => !process.env.ONLY || s.name.includes(process.env.ONLY))) { const before = fails; try { await run(browser, base, size); } catch (e) { fail(size.name, 'stopped: ' + e.message.split('\n').slice(0, 3).join(' ')); } console.log(`${size.name}: ${fails === before ? 'ok' : 'problems above'}`); }
+  for (const size of SIZES.filter(s => !process.env.ONLY || s.name.includes(process.env.ONLY))) { const before = fails; try { await (PARTS[process.env.PART] || run)(browser, base, size); } catch (e) { fail(size.name, 'stopped: ' + e.message.split('\n').slice(0, 3).join(' ')); } console.log(`${size.name}: ${fails === before ? 'ok' : 'problems above'}`); }
   await browser.close(); srv.close();
   const kb = f => (fs.statSync(path.join(ROOT, 'orbit-lab', f)).size / 1024).toFixed(0) + ' KB';
-  console.log(`Sizes: index.html ${kb('index.html')} (opens first), number-telescope.js ${kb('number-telescope.js')} space-zones.js ${kb('space-zones.js')} stardust.js ${kb('stardust.js')} two-waves.js ${kb('two-waves.js')} and two-waves-sound.js ${kb('two-waves-sound.js')} (load when their zone opens).`);
+  console.log(`Sizes: index.html ${kb('index.html')} (opens first), number-telescope.js ${kb('number-telescope.js')} space-zones.js ${kb('space-zones.js')} stardust.js ${kb('stardust.js')} big-bang.js ${kb('big-bang.js')} two-waves.js ${kb('two-waves.js')} and two-waves-sound.js ${kb('two-waves-sound.js')} (load when their zone opens).`);
   console.log(`Timings with the CPU slowed 4x (last size): tap on Even to every even number starting its fade ${timings.gate} ms, top-window fire ${timings.fire} ms, full spiral draw ${timings.spiral} ms.`);
   console.log(fails ? `${fails} problem(s).` : 'All device checks passed.');
   process.exit(fails ? 1 : 0);

@@ -251,6 +251,30 @@ function mr(n) { if (n < 2) return false; for (const p of [2, 3, 5, 7, 11, 13]) 
     ok('Stardust: no color clue until the ending', !sd.clue.length && sd.endColors, sd.clue.join());
     ok('Stardust: about 1 MB of positions, stardust.js under 40 KB', sd.bytes <= 1048576 && fs.statSync(path.join(dir, 'stardust.js')).size < 40960, String(sd.bytes));
   }
+  /* 9b. Big Bang */
+  { const bb = await page.evaluate(async () => {
+      await loadPart('big-bang-data.js'); await loadPart('big-bang.js'); const D = BB_DATA, P = bbBuild(20000), r = { nan: P.some(x => !Number.isFinite(x)), same: bbBuild(20000).every((x, i) => x === P[i]), toward: 0, far: 0, size: 0, ratio: 0, mid: 0, jump: 0, find: 0, gap: 0 };
+      const len = p => Math.hypot(...p), riders = [5, 1234, 7777, 15003, 19999], T = Array.from({ length: 81 }, (_, i) => i / 20);
+      for (const v of riders) { for (const t of T) r.mid = Math.max(r.mid, len(bbPlace(P, v, t, v)));
+        for (let i = 0; i < 20000; i += 17) { if (i === v) continue; const d = T.map(t => len(bbPlace(P, i, t, v)));
+          for (let k = 1; k <= 40; k++) if (d[k] <= d[k - 1]) r.toward++;                       // before anything gathers, everything moves away
+          if (d[0] > .6) { r.far++; if (d[80] <= d[0] * 1.3) r.near = (r.near || 0) + 1; }          // the faraway ones always end farther
+          r.ratio = Math.max(r.ratio, Math.abs(d[40] / d[0] - 1.7)); }                               // all by the same factor
+        for (const t of [1, 2, 3]) for (let i = 0; i < 20000; i += 97) { const a = bbPlace(P, i, t - 1e-6, v), b = bbPlace(P, i, t, v); r.jump = Math.max(r.jump, Math.hypot(a[0] - b[0], a[1] - b[1])); } }
+      for (const t of [0, 2, 4]) for (const i of [11, 4040, 19000]) { const p = bbPlace(P, i, t, 5); if (len(bbPlace(P, bbNearest(P, 20000, t, 5, ...p), t, 5).map((x, k) => x - p[k])) > 1e-9) r.find++; }
+      // no edge: every part of the picture has specks in it until they gather, whoever he rides; and there are galaxies in view now
+      for (const v of [-1, ...riders]) for (const t of [0, 1, 2]) { const c = Array(24).fill(0); for (let i = 0; i < 5000; i++) { const p = bbPlace(P, i, t, v), x = Math.floor((p[0] + 1.5) * 2), y = Math.floor((p[1] + 1) * 2); if (x >= 0 && x < 6 && y >= 0 && y < 4) c[y * 6 + x]++; } if (c.some(n => n < 8)) r.gap++; }
+      const he = D.helium, h = D.shares - he; r.weight = 4 * he / (4 * he + h); r.he = P.length / 12 && Array.from({ length: 20000 }, (_, i) => bbHelium(i)).filter(Boolean).length / 200;
+      r.inside = 0; for (let i = 0; i < 20000; i++) r.inside = Math.max(r.inside, Math.hypot(P[i * 12 + 6], P[i * 12 + 7]));
+      r.stops = D.stops.map(s => s.stretch); r.K = D.stops.length; return r; });
+    ok('Big Bang: from any speck, every other speck moves away until gas starts to gather', !bb.toward && !bb.nan, String(bb.toward));
+    ok('Big Bang: every distance stretches by the same factor, so no speck is special', bb.ratio < 1e-4, String(bb.ratio));
+    ok('Big Bang: from any speck, every faraway speck ends farther off', bb.far > 1000 && !bb.near, `${bb.near} of ${bb.far}`);
+    ok('Big Bang: the ridden speck stays in the middle, nothing jumps, a tap finds the right speck, same picture every time', bb.mid < 1e-9 && bb.jump < 1e-4 && !bb.find && bb.same, JSON.stringify(bb));
+    ok('Big Bang: no edge or gap in view, even with 5,000 specks', !bb.gap, String(bb.gap));
+    ok('Big Bang: 8 heliums in 100 make about a quarter of the weight', bb.he === 8 && Math.abs(bb.weight - .247) < .015, String(bb.weight));
+    ok('Big Bang: galaxies stay their own size, smaller than the space between them', bb.inside < .2, String(bb.inside));
+  }
   /* 10. Two Waves */
   { const tw = await page.evaluate(async () => {
       await loadPart('two-waves-data.js'); await loadPart('two-waves.js'); const D = TW_DATA, r = { sum: 0, height: 0, one: [] };
