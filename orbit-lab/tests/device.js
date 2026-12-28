@@ -224,8 +224,31 @@ async function starEnds(browser, base, size) {
     await page.click('#homeBtn'); const z = await page.evaluate(() => [SD_STATS.made, SD_STATS.freed, !!sdLive]); if (z[0] !== z[1] || z[2]) fail(W, `made ${z[0]}, freed ${z[1]}`); if (errs.length) fail(W, errs.join(' | ')); await ctx.close();
   }));
 }
-/* these open their own page, so each can run by itself: PART=ten, bang, waves or ends; PART=main is everything else; no PART runs it all */
-const PARTS = { ten: stardustTen, bang: bigBang, waves: twoWaves, ends: starEnds };
+/* Pond (inside Two Waves): leaf, two rings, quiet spot, free play; then with reduced motion and without WebGL2 */
+async function pond(browser, base, size) {
+  await Promise.all(['', 'reduced motion', 'no WebGL2'].map(async way => {
+    const W = `${size.name} / Pond${way && ` (${way})`}`, calm = way === 'reduced motion', tag = way.replace(/ /g, '-'), ctx = await browser.newContext({ viewport: size.viewport, hasTouch: true, isMobile: true, reducedMotion: calm ? 'reduce' : 'no-preference' }), page = await ctx.newPage(), errs = []; page.on('pageerror', e => errs.push(e.message));
+    if (way === 'no WebGL2') await page.addInitScript(() => { const g = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (k, ...a) { return k === 'webgl2' ? null : g.call(this, k, ...a); }; });
+    const see = () => page.evaluate(() => ({ ...twLive.at(), task: document.querySelector('.sd-result').textContent, host: document.querySelector('#hostSay').textContent, mode: PD_STATS.mode, draws: PD_STATS.draws, stars: S.stars })), btn = t => page.click(`#stage button:text-is("${t}")`);
+    const until = async (f, arg) => { if (!calm) return page.waitForFunction(f, arg, { timeout: 30000 }); for (let i = 0; i < 60; i++) { if (await page.evaluate(f, arg)) return; await btn('One step'); } fail(W, 'never got there: ' + f); };
+    const tap = async (x, y) => { const p = await page.evaluate(([x, y]) => pdSeen(x, y, 0), [x, y]), b = await page.locator('.sd-box').boundingBox(); await page.touchscreen.tap(b.x + b.width * (p[0] / 1.5 + 1) / 2, b.y + b.height * (1 - p[1]) / 2); await page.waitForTimeout(60); };
+    const fits = async sel => { const low = await page.evaluate(sel => { scrollTo(0, 0); return sel.filter(q => { const b = document.querySelector(q).getBoundingClientRect(); return b.top < 0 || b.bottom > innerHeight; }); }, sel); if (low.length) fail(W, 'should fit without scrolling: ' + low.join()); }, all = ['.sd-box', '.se-ctl', '.sd-cap', '.sd-result', '.pd-strip'];
+    await page.goto(base + '/orbit-lab/'); await page.click('.planet:has-text("Mission Control")'); await page.click('.mode-tabs button:text-is("Two Waves")'); await page.waitForSelector('#stage .pad'); await btn('Pond'); await page.waitForSelector('.bb-choices');
+    if (!way) { await audit(page, W + ' question'); if (await page.$('button:text-is("Just play")')) fail(W, 'Just play should wait until he has done the jobs'); await shot(page, size, '50-pond-question'); }
+    await btn('Carries it to the edge'); await page.waitForSelector('.sd-box'); await page.waitForTimeout(150); let q = await see(); const s0 = q.stars; if (q.mode !== (way === 'no WebGL2' ? 'flat' : 'webgl') || q.running) fail(W, 'start ' + JSON.stringify(q)); if (!way) { await fits(all); await audit(page, W); }
+    await tap(-.5, 0); if (!way) { await page.waitForTimeout(1300); await shot(page, size, '51-pond-leaf'); } if (calm) await btn('One step'); await until(() => twLive.at().told); q = await see(); if (!q.task.includes('bobs up and down') || q.leaf[0] !== .55) fail(W, 'leaf ' + JSON.stringify(q)); if (!way) { await fits(all); await shot(page, size, '52-pond-leaf-done'); await page.waitForFunction(() => !twLive.at().running, null, { timeout: 15000 }); const d = (await see()).draws; await page.waitForTimeout(300); if ((await see()).draws !== d) fail(W, 'nothing should be drawn at rest'); }
+    await btn('Next'); await btn('Bounce off'); await btn('Drop both'); if (!way) { await page.waitForTimeout(1250); await shot(page, size, '53-pond-rings'); } await until(() => twLive.at().told); if (!(await see()).task.includes('pass right through')) fail(W, 'rings'); await btn('Drop both again'); if (calm) await btn('One step'); await page.waitForTimeout(100); if (!way) await fits(all);
+    await btn('Next'); await btn('This spot'); if (!(await see()).host.includes('spread out')) fail(W, 'too early to check: ' + (await see()).host); await until(() => twLive.at().t > 4.5);
+    await tap(0, -.6); await btn('This spot'); q = await see(); if (q.told || !/bob/.test(q.host)) fail(W, 'the middle line is loud: ' + JSON.stringify(q));
+    /* half a wave farther from one dipper: the same place he would find by eye */
+    const spot = await page.evaluate(() => { let b = null; for (let x = .1; x < .9; x += .01) { const d = Math.hypot(x + .35, -.6) - Math.hypot(x - .35, -.6); if (!b || Math.abs(d - PD_LONG / 2) < b[1]) b = [x, Math.abs(d - PD_LONG / 2)]; } return b[0]; });
+    await tap(spot, -.6); if (!way) { await page.waitForTimeout(1500); await shot(page, size, '54-pond-quiet'); } await btn('This spot'); q = await see(); if (!q.told || q.stars !== s0 + 1) fail(W, 'quiet spot ' + JSON.stringify(q)); if (!way) await fits(all); await audit(page, W + ' quiet'); await shot(page, size, '55-pond-found' + tag);
+    await btn('Play'); await btn('Walls'); await tap(-1, .6); await tap(.8, -.5); if (calm) for (let i = 0; i < 3; i++) await btn('One step'); else await page.waitForTimeout(900); await audit(page, W + ' play'); await shot(page, size, '56-pond-play' + tag); if (!way) await fits(all); await btn('Calm water'); await page.waitForTimeout(100);
+    await btn('Hear it'); await btn('Pond'); if (!(await page.$('button:text-is("Just play")'))) fail(W, 'Just play should be there now'); await btn('Just play'); await page.waitForSelector('.sd-box'); await page.click('#homeBtn'); const z = await page.evaluate(() => [PD_STATS.made, PD_STATS.freed, !!twLive]); if (z[0] !== z[1] || z[2]) fail(W, `made ${z[0]}, freed ${z[1]}`); if (errs.length) fail(W, errs.join(' | ')); await ctx.close();
+  }));
+}
+/* these open their own page, so each can run by itself: PART=ten, bang, waves, ends or pond; PART=main is everything else; no PART runs it all */
+const PARTS = { ten: stardustTen, bang: bigBang, waves: twoWaves, ends: starEnds, pond };
 async function run(browser, base, size) {
   const ctx = await browser.newContext({ viewport: size.viewport, hasTouch: true, isMobile: true });
   const page = await ctx.newPage(); const errors = [];
@@ -410,7 +433,7 @@ async function run(browser, base, size) {
   for (const size of SIZES.filter(s => !process.env.ONLY || s.name.includes(process.env.ONLY))) { const before = fails; try { await (PARTS[process.env.PART] || run)(browser, base, size); } catch (e) { fail(size.name, 'stopped: ' + e.message.split('\n').slice(0, 3).join(' ')); } console.log(`${size.name}: ${fails === before ? 'ok' : 'problems above'}`); }
   await browser.close(); srv.close();
   const kb = f => (fs.statSync(path.join(ROOT, 'orbit-lab', f)).size / 1024).toFixed(0) + ' KB';
-  console.log(`Sizes: index.html ${kb('index.html')} (opens first), number-telescope.js ${kb('number-telescope.js')} space-zones.js ${kb('space-zones.js')} stardust.js ${kb('stardust.js')} big-bang.js ${kb('big-bang.js')} star-ends.js ${kb('star-ends.js')} two-waves.js ${kb('two-waves.js')} and two-waves-sound.js ${kb('two-waves-sound.js')} (load when their zone opens).`);
+  console.log(`Sizes: index.html ${kb('index.html')} (opens first), number-telescope.js ${kb('number-telescope.js')} space-zones.js ${kb('space-zones.js')} stardust.js ${kb('stardust.js')} big-bang.js ${kb('big-bang.js')} star-ends.js ${kb('star-ends.js')} pond.js ${kb('pond.js')} two-waves.js ${kb('two-waves.js')} and two-waves-sound.js ${kb('two-waves-sound.js')} (load when their zone opens).`);
   console.log(`Timings with the CPU slowed 4x (last size): tap on Even to every even number starting its fade ${timings.gate} ms, top-window fire ${timings.fire} ms, full spiral draw ${timings.spiral} ms.`);
   console.log(fails ? `${fails} problem(s).` : 'All device checks passed.');
   process.exit(fails ? 1 : 0);

@@ -293,6 +293,23 @@ function mr(n) { if (n < 2) return false; for (const p of [2, 3, 5, 7, 11, 13]) 
     ok('Supernova: five layers in order, core stays, nothing jumps, light stuff to the sun and heavy stuff to the planet', !e.layers && !e.nan && !e.back && !e.place && e.jump < 1e-4 && e.kinds.every(n => n > 500), JSON.stringify(e));
     ok('Nebula: in 60 clouds, the three star clumps are plainly the thickest, in view and apart', !e.clump && !e.out && !e.close, `${e.clump} ${e.out} ${e.close}`);
   }
+  /* 9d. Pond: measured in the water itself */
+  { const w = await page.evaluate(async () => { for (const f of WAVES_FILES) await loadPart(f); const r = {};
+      let q = pdPool(); q.pebble(0, 0); r.sum = Math.abs(q.u.reduce((a, b) => a + b, 0)) / q.u.reduce((a, b) => a + Math.abs(b), 0);
+      const best = [[0, 0], [0, 0]]; r.round = 0; for (let i = 0; i < 200; i++) { q.step(); [.4, .8].forEach((x, k) => { const h = -q.height(x, 0); if (h > best[k][0]) best[k] = [h, q.t]; }); if (i === 100) { const e = 1 / 128, a = q.height(.5 + e, e); r.round = Math.abs(a - q.height(e, .5 + e)) + Math.abs(a - q.height(-.5 - e, -e)); } }
+      r.speed = .4 / (best[1][1] - best[0][1]); while (!q.still() && q.t < 40) q.step(); r.still = q.t;
+      // two rings pass through each other: two at once is exactly one plus the other
+      const A = pdPool(), B = pdPool(), C = pdPool(); A.pebble(-.7, 0); B.pebble(.7, 0); C.pebble(-.7, 0); C.pebble(.7, 0); for (let i = 0; i < 300; i++) for (const p of [A, B, C]) p.step(); r.pass = 0; for (let k = 0; k < C.u.length; k++) r.pass = Math.max(r.pass, Math.abs(C.u[k] - A.u[k] - B.u[k]));
+      q = pdPool(); q.dip = true; for (let i = 0; i < 600; i++) q.step(); r.quiet = r.loud = r.nq = r.nl = r.share = r.n = 0;
+      for (let x = -1.1; x <= 1.1; x += .05) for (let y = -.7; y <= .7; y += .05) { const a = Math.hypot(x + .35, y), c = Math.hypot(x - .35, y); if (Math.min(a, c) < .2) continue; const d = Math.abs(a - c) / PD_LONG, f = Math.abs(d - Math.round(d)), b = pdBusy(q, x, y); r.n++; if (b <= .38) r.share++; if (f > .47) { r.nq++; if (b <= .38) r.quiet++; } if (f < .05 && d < 1.5) { r.nl++; if (b > .38) r.loud++; } }
+      r.share /= r.n; for (let i = 0; i < 6000; i++) q.step(); r.max = Math.max(...q.u); q = pdPool(); q.edges(true); q.dip = true; for (let i = 0; i < 6000; i++) q.step(); r.wall = Math.max(...q.u);
+      r.tap = 0; for (const [x, y] of [[0, 0], [1.4, .9], [-1.4, -.9], [.3, -.6]]) { const p = pdUnder(...pdSeen(x, y, 0)); r.tap = Math.max(r.tap, Math.hypot(p[0] - x, p[1] - y)); } return r; });
+    ok('Pond: rings are round, travel at the set speed, and the water comes to rest', w.round < 1e-3 && Math.abs(w.speed - .6) < .04 && w.sum < .01 && w.still < 12, JSON.stringify(w));
+    ok('Pond: two rings pass through each other and come out unchanged', w.pass < 1e-5, String(w.pass));
+    ok('Pond: spots half a wave out of step are quiet, spots in step are not', w.quiet === w.nq && w.loud === w.nl && w.nq > 20 && w.nl > 20, `${w.quiet}/${w.nq} ${w.loud}/${w.nl}`);
+    ok('Pond: quiet spots are findable but not everywhere, and the water never runs away', w.share > .12 && w.share < .3 && w.max < .15 && w.wall < .5, `${w.share} ${w.max} ${w.wall}`);
+    ok('Pond: a tap lands where the finger is', w.tap < 1e-9, String(w.tap));
+  }
   /* 10. Two Waves */
   { const tw = await page.evaluate(async () => {
       await loadPart('two-waves-data.js'); await loadPart('two-waves.js'); const D = TW_DATA, r = { sum: 0, height: 0, one: [] };
