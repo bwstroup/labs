@@ -1,0 +1,73 @@
+{
+ "id": "b11-molecular-clock",
+ "module": "B11",
+ "title": "The molecular clock",
+ "level": "L1",
+ "prereqs": [
+  {
+   "id": "b11-drift",
+   "label": "Drift"
+  }
+ ],
+ "interactive": {
+  "tool": "graph",
+  "model": "molecular-clock",
+  "caption": "Fig. 1 · Two species split from one ancestor. Set the time since and the rate of change. The grey line marks 1.2%, the human-chimp difference.",
+  "eqCaption": "Both branches change, so the difference grows twice as fast."
+ },
+ "idea": [
+  "Most changes in DNA make no difference to the body, so they pile up at a fairly steady rate, like ticks of a clock.",
+  "Count the differences between two species and divide by the rate, and you can date their split."
+ ],
+ "mechanism": {
+  "text": [
+   "After a split, each branch gathers its own changes. The share of sites that differ is twice the rate times the time, because both branches change.",
+   "The rate is set from fossils of known age, or from counting new mutations in families. Rates differ between genes and between groups, so clock dates carry wide error bars.",
+   "The clock only works for small differences: given long enough, one site can change twice, and the count falls behind."
+  ],
+  "equation": {
+   "tex": "\\begin{gathered}d = 2ut\\\\ t = \\frac{d}{2u}\\end{gathered}",
+   "caption": "Difference d, rate u per site per year."
+  }
+ },
+ "try": {
+  "q": "Recent counts of new mutations in families suggest a slower rate, about 0.5 per site per billion years. How old does that make the human-chimp split?",
+  "a": [
+   "0.012 / (2 × 0.5 × 10⁻⁹) = 12 million years, twice as old. The fossil record and other genes are used to narrow it down; most recent estimates fall between about 6 and 10 million years."
+  ]
+ },
+ "mission": {
+  "task": "Human and chimp DNA differ at about 1.2% of sites. At 1 change per site per billion years, when did they split? Draw the tree and show why the rate counts twice. Then check.",
+  "answer": {
+   "src": "figures/molecular-clock-answer.svg",
+   "alt": "A two-branch tree, human and chimp, with changes on both branches, and the working d = 2ut, t = 0.012 / (2 × 10⁻⁹) = 6 million years",
+   "caption": "Both branches change: t = d / 2u = 6 million years.",
+   "credit": "Hand-built SVG for Life Lab · Code"
+  }
+ },
+ "threads": [
+  {
+   "id": "b11-drift",
+   "label": "Drift, the clock's engine"
+  },
+  {
+   "id": "b11-coalescent",
+   "label": "The coalescent"
+  },
+  {
+   "id": "b2-mutation-and-repair",
+   "label": "Where the changes come from"
+  }
+ ],
+ "reading": [
+  {
+   "cite": "Chimpanzee Sequencing and Analysis Consortium, Initial sequence of the chimpanzee genome and comparison with the human genome, Nature 437 (2005) 69–87.",
+   "url": "https://doi.org/10.1038/nature04072",
+   "note": "Where the 1.2% comes from."
+  },
+  {
+   "cite": "Douglas Futuyma and Mark Kirkpatrick, Evolution, 4th edition (Sinauer, 2017).",
+   "note": "Molecular clocks and how they are set."
+  }
+ ]
+}

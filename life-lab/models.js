@@ -469,4 +469,115 @@
       ['the average child is always worth 1', 0.3 * FSR.son(0.3) + 0.7 * FSR.daughter(0.3), 1, 1e-12]
     ]
   };
+
+  /* ======================= B11 Evolutionary biology, Batch B ======================= */
+  /* ---------- B11 Molecular clock: neutral changes pile up at a steady rate on both branches after a split, so the share
+     of sites that differ is d = 2 u t (u per site per year, t years). Human and chimpanzee DNA differ at about 1.2% of
+     sites (Chimpanzee Sequencing and Analysis Consortium 2005); at about 1 change per site per billion years that is
+     about 6 million years. Good for small d only: at large d one site can change twice. ---------- */
+  const CLK = { d: (u, t) => 2 * u * t, t: (d, u) => d / (2 * u) };
+  MODELS['molecular-clock'] = {
+    init: cfg => ({ u: String(cfg.u ?? 1), t: cfg.t ?? 6 }),
+    controls: () => [
+      { key: 'u', label: 'Changes per site per billion years', choices: [['0.5', '0.5'], ['1', '1'], ['2', '2']] },
+      { key: 't', label: 'Time since the split', min: 0, max: 20, step: 0.5, d: 1, unit: 'million years' }],
+    scene(cfg, s) {
+      const u = +s.u * 1e-9, t = s.t * 1e6, d = CLK.d(u, t), bot = 190;
+      // left: a tree. The split sits higher the longer ago it was; each branch carries its marks of change
+      const yS = bot - (s.t / 20) * 140, marks = Math.round(d * 1000);
+      let tree = `<line x1="105" y1="${(yS - 18).toFixed(1)}" x2="105" y2="${yS.toFixed(1)}" ${st('--ink-2', 2)}/>`;
+      tree += `<path d="M105,${yS.toFixed(1)} L50,${bot} M105,${yS.toFixed(1)} L160,${bot}" ${st('--ink', 3)}/>`;
+      const nm = Math.min(marks, 24), per = Math.ceil(nm / 2);
+      for (let i = 0; i < nm; i++) { const f = (Math.floor(i / 2) + 0.5) / per, left = i % 2 === 0; const x = 105 + (left ? -55 : 55) * f, y = yS + (bot - yS) * f; tree += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.5" ${fill(left ? '--a1' : '--a2')}/>`; }
+      tree += small(50, 210, 'species 1', 'text-anchor="middle"') + small(160, 210, 'species 2', 'text-anchor="middle"') + small(112, Math.max(yS - 4, 20).toFixed(1), fmt(s.t, 1) + ' My ago');
+      // right: difference against time, a straight line
+      const X = tt => 210 + (tt / 20) * 140, Y = dd => 180 - (dd / 0.08) * 150;
+      const line = `<path d="M${X(0)},${Y(0)} L${X(20)},${Y(CLK.d(u, 20e6)).toFixed(1)}" ${st('--a1', 2.5)}/>`;
+      return {
+        viewBox: '0 0 360 220',
+        svg: tree + axes(210, 180, 352, 24) + `<line x1="210" y1="${Y(0.012).toFixed(1)}" x2="352" y2="${Y(0.012).toFixed(1)}" ${st('--rule', 1)}/>` + small(352, Y(0.012) + 16, '1.2%', 'text-anchor="end"') + line +
+          `<circle cx="${X(s.t).toFixed(1)}" cy="${Y(d).toFixed(1)}" r="6" style="fill:var(--a2);stroke:var(--card);stroke-width:2"/>` + small(352, 16, 'sites that differ', 'text-anchor="end"') + small(352, 200, '20 My', 'text-anchor="end"') + small(210, 200, '0', 'text-anchor="middle"'),
+        readout: `Split ${fmt(s.t, 1)} million years ago, ${s.u} change per site per billion years: <b>${pct(d, 2)} of sites differ</b>.`,
+        tex: `\\begin{gathered}d = 2ut\\\\ = 2 \\times ${s.u}\\times10^{-9} \\times ${fmt(s.t, 1)}\\times10^{6}\\\\ = ${pct(d, 2).replace('%', '\\%')}\\end{gathered}`,
+        eq: `d = 2ut = ${pct(d, 2)}`
+      };
+    },
+    drag(cfg, s, x) { return x < 200 ? s : { ...s, t: clamp(Math.round(((x - 210) / 140) * 40) / 2, 0, 20) }; },
+    checks: [
+      ['1.2% at 1 change per site per billion years gives 6 million years', CLK.t(0.012, 1e-9) / 1e6, 6, 1e-9],
+      ['6 million years at that rate gives 1.2%', CLK.d(1e-9, 6e6), 0.012, 1e-12],
+      ['twice the rate, twice the difference', CLK.d(2e-9, 6e6) / CLK.d(1e-9, 6e6), 2, 1e-12],
+      ['no time, no difference', CLK.d(1e-9, 0), 0, 0]
+    ]
+  };
+
+  /* ---------- B11 The coalescent (Kingman 1982). Trace n gene copies back in time: while k lineages remain, two of them
+     share an ancestor after about 4N / (k(k - 1)) generations (N people, 2N copies). Adding up, the common ancestor of
+     all n lies 4N (1 - 1/n) generations back, and the last two take half of the most it can be. ---------- */
+  const COA = { wait: (k, N) => (4 * N) / (k * (k - 1)), total: (n, N) => 4 * N * (1 - 1 / n), N: 10000 };
+  MODELS['coalescent'] = {
+    init: cfg => ({ n: cfg.n ?? 6 }),
+    controls: () => [{ key: 'n', label: 'Gene copies sampled', min: 2, max: 12, step: 1, d: 0 }],
+    scene(cfg, s) {
+      const n = Math.round(s.n), N = COA.N, H = 4 * N, Y = g => 190 - (g / H) * 160;
+      // expected tree: lineages sit in a row; at each merge the two rightmost join (a drawing, not a single history)
+      let xs = Array.from({ length: n }, (_, i) => 30 + (i * 200) / (n - 1)), ys = xs.map(() => 0), g = 0, o = '';
+      for (let k = n; k >= 2; k--) {
+        g += COA.wait(k, N);
+        const a = xs.length - 2, b = xs.length - 1, xm = (xs[a] + xs[b]) / 2;
+        for (const i of [a, b]) o += `<path d="M${xs[i].toFixed(1)},${Y(ys[i]).toFixed(1)} L${xs[i].toFixed(1)},${Y(g).toFixed(1)} L${xm.toFixed(1)},${Y(g).toFixed(1)}" ${st(k === 2 ? '--a2' : '--a1', 2.5)}/>`;
+        xs.splice(a, 2, xm); ys.splice(a, 2, g);
+      }
+      o += `<line x1="${xs[0].toFixed(1)}" y1="${Y(g).toFixed(1)}" x2="${xs[0].toFixed(1)}" y2="${(Y(g) - 10).toFixed(1)}" ${st('--a2', 2.5)}/>`;
+      for (let i = 0; i < n; i++) o += `<circle cx="${(30 + (i * 200) / (n - 1)).toFixed(1)}" cy="190" r="4.5" ${fill('--ink')}/>`;
+      const T = COA.total(n, N), last = COA.wait(2, N);
+      return {
+        viewBox: '0 0 360 220',
+        svg: o + `<line x1="250" y1="190" x2="250" y2="${Y(H)}" ${st('--rule', 1.5)}/>` + [0, 1, 2, 3, 4].map(k => small(256, Y(k * N) + 4, k ? `${k * 10} 000` : 'now')).join('') + small(256, 210, 'generations back') +
+          `<line x1="246" y1="${Y(T).toFixed(1)}" x2="254" y2="${Y(T).toFixed(1)}" ${st('--a2', 3)}/>` + small(30, 210, `${n} copies today`),
+        readout: `${n} copies, N = 10 000 people: the common ancestor lies about <b>${big(T)} generations</b> back. The last two lineages alone take ${big(last)}, ${pct(last / T)} of it.`,
+        tex: `\\begin{gathered}T = 4N\\left(1-\\tfrac{1}{n}\\right)\\\\ = 4 \\times 10^4 \\times \\left(1-\\tfrac{1}{${n}}\\right) = ${Math.round(T)}\\end{gathered}`,
+        eq: `T = 4N(1 − 1/n) = ${big(T)} generations`
+      };
+    },
+    drag(cfg, s, x) { return x > 240 ? s : { ...s, n: clamp(Math.round(2 + ((x - 30) / 200) * 10), 2, 12) }; },
+    checks: [
+      ['two copies: about 2N generations back', COA.total(2, 1), 2, 1e-12],
+      ['the waits add up to 4N(1 - 1/n) (n = 10)', [...Array(9)].reduce((a, _, i) => a + COA.wait(i + 2, 1), 0), 3.6, 1e-12],
+      ['many copies: never more than 4N', COA.total(1e6, 1), 4, 1e-5],
+      ['the last two lineages take at least half of it (n = 12)', COA.wait(2, 1) / COA.total(12, 1) >= 0.5 ? 1 : 0, 1, 0],
+      ['four copies, N = 10 000: 30 000 generations', COA.total(4, 1e4), 30000, 1e-9]
+    ]
+  };
+
+  /* ---------- B11 Counting trees. Each new species can join any branch of the tree so far, so the counts multiply:
+     rooted trees for n species (2n - 3)!! = 1 x 3 x 5 x ... x (2n - 3), unrooted (2n - 5)!! (Felsenstein 1978). ---------- */
+  const TREES = { dfact: k => { let p = 1; for (let i = k; i > 1; i -= 2) p *= i; return p; }, rooted: n => TREES.dfact(2 * n - 3), unrooted: n => TREES.dfact(2 * n - 5) };
+  const sci = v => { const e = Math.floor(Math.log10(v)); return `${fmt(v / 10 ** e, 1)} × 10<sup>${e}</sup>`; };
+  MODELS['counting-trees'] = {
+    init: cfg => ({ n: cfg.n ?? 10 }),
+    controls: () => [{ key: 'n', label: 'Species', min: 3, max: 20, step: 1, d: 0 }],
+    scene(cfg, s) {
+      const n = Math.round(s.n), R = TREES.rooted(n), X = k => 40 + ((k - 3) / 17) * 300, Y = v => 180 - (Math.log10(v) / 22) * 150;
+      let bars = '';
+      for (let k = 3; k <= 20; k++) bars += `<rect x="${(X(k) - 6).toFixed(1)}" y="${Y(TREES.rooted(k)).toFixed(1)}" width="12" height="${(180 - Y(TREES.rooted(k))).toFixed(1)}" ${fill(k === n ? '--a2' : '--a1', k === n ? 0.9 : 0.35)}/>`;
+      const ticks = [[1, '1'], [1e6, 'a million'], [1e12, '10¹²'], [1e18, '10¹⁸']].map(([v, l]) => `<line x1="36" y1="${Y(v).toFixed(1)}" x2="40" y2="${Y(v).toFixed(1)}" ${st('--ink-2', 1)}/>` + small(44, (Y(v) - 3).toFixed(1), l)).join('');
+      const exact = v => (v < 1e9 ? Math.round(v).toLocaleString('en-US') : sci(v)), say = exact(R);
+      return {
+        viewBox: '0 0 360 220',
+        svg: axes(40, 180, 350, 24) + bars + ticks + [3, 10, 20].map(k => small(X(k), 198, k, 'text-anchor="middle"')).join('') + small(350, 214, 'species', 'text-anchor="end"') + small(40, 16, 'possible rooted trees, on a scale of powers of ten'),
+        readout: `${n} species: <b>${say} rooted trees</b> and ${exact(TREES.unrooted(n))} unrooted. One more species multiplies the rooted count by ${2 * n - 1}.`,
+        tex: `(2n-3)!! = 1 \\times 3 \\times \\dots \\times ${2 * n - 3}`,
+        eq: `rooted trees = 1 × 3 × 5 × … × ${2 * n - 3}`
+      };
+    },
+    drag(cfg, s, x) { return { ...s, n: clamp(Math.round(3 + ((x - 40) / 300) * 17), 3, 20) }; },
+    checks: [
+      ['3 species: 3 rooted trees', TREES.rooted(3), 3, 0],
+      ['4 species: 15 rooted trees', TREES.rooted(4), 15, 0],
+      ['4 species: 3 unrooted trees', TREES.unrooted(4), 3, 0],
+      ['10 species: 34 459 425 rooted trees', TREES.rooted(10), 34459425, 0],
+      ['20 species: about 8.2 x 10^21 rooted trees', TREES.rooted(20) / 1e21, 8.2, 0.05]
+    ]
+  };
 })(typeof window !== 'undefined' ? window : globalThis);

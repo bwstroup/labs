@@ -1,0 +1,72 @@
+{
+ "id": "b11-coalescent",
+ "module": "B11",
+ "title": "The coalescent",
+ "level": "L3",
+ "prereqs": [
+  {
+   "id": "b11-drift",
+   "label": "Drift"
+  }
+ ],
+ "interactive": {
+  "tool": "graph",
+  "model": "coalescent",
+  "caption": "Fig. 1 · Gene copies sampled today, traced back until all meet in one ancestor. Each merge is drawn at its expected time.",
+  "eqCaption": "Expected generations back to the common ancestor."
+ },
+ "idea": [
+  "Take a few copies of one gene from people alive today and trace them back: pairs meet in shared ancestors until one copy is the parent of all.",
+  "The waits are short while many lineages remain and long at the end, so the last two take about half the time or more."
+ ],
+ "mechanism": {
+  "text": [
+   "In a population of N people there are 2N copies of a gene. Any two copies have a 1 in 2N chance each generation of coming from the same parent copy, so two take about 2N generations to meet.",
+   "With k lineages there are k(k − 1)/2 pairs, so a merge comes sooner: after about 4N / k(k − 1) generations. Adding the waits gives the total.",
+   "This is drift seen backward. It is how geneticists read population size and history from DNA."
+  ],
+  "equation": {
+   "tex": "\\begin{gathered}T_k = \\frac{4N}{k(k-1)}\\\\ T = 4N\\left(1 - \\frac{1}{n}\\right)\\end{gathered}",
+   "caption": "One wait, and the total for n copies."
+  }
+ },
+ "try": {
+  "q": "Why does sampling many more people barely move the common ancestor further back?",
+  "a": [
+   "The total is 4N(1 − 1/n): 2N for two copies, 3N for four, and never more than 4N. Extra copies merge quickly near the present; the long last wait is the same."
+  ]
+ },
+ "mission": {
+  "task": "Draw a gene tree for four copies traced back to their common ancestor. Mark the expected wait at each merge, in units of N, and the total. Then check.",
+  "answer": {
+   "src": "figures/coalescent-answer.svg",
+   "alt": "A gene tree for four copies: merges after N/3, then 2N/3, then 2N, total 3N",
+   "caption": "Waits N/3, 2N/3 and 2N: total 3N.",
+   "credit": "Hand-built SVG for Life Lab · Code"
+  }
+ },
+ "threads": [
+  {
+   "id": "b11-drift",
+   "label": "Drift forward"
+  },
+  {
+   "id": "b11-molecular-clock",
+   "label": "Dating with DNA"
+  },
+  {
+   "id": "b11-counting-trees",
+   "label": "Counting trees"
+  }
+ ],
+ "reading": [
+  {
+   "cite": "J. F. C. Kingman, The coalescent, Stochastic Processes and their Applications 13 (1982) 235–248.",
+   "note": "The paper that named it."
+  },
+  {
+   "cite": "Jotun Hein, Mikkel Schierup and Carsten Wiuf, Gene Genealogies, Variation and Evolution (Oxford University Press, 2005).",
+   "note": "A gentle book-length introduction."
+  }
+ ]
+}

@@ -430,6 +430,203 @@ def fisher_draw():
 figure("sex-ratio-answer", 600, 410, "Fisher's sex ratio: whichever sex is rarer is worth more, which pulls the ratio back to 1 to 1", fisher_draw)
 
 
+# ======================= B11 Evolutionary biology, Batch B =======================
+# ---------- 15. Molecular clock: dating the human-chimp split (answer figure) ----------
+def clock_draw():
+    o = text(20, 34, "Dating the human-chimp split", 20, INK, "start", 700)
+    # tree
+    o += path("M150,110 L70,300 M150,110 L230,300", INK, 3) + ln(150, 80, 150, 110, INK2, 2)
+    for i in range(6):
+        f = (i + 0.7) / 6.5
+        o += circ(150 - 80 * f, 110 + 190 * f, 5, INK, 0, A1) + circ(150 + 80 * f, 110 + 190 * f, 5, INK, 0, A2)
+    o += text(70, 330, "human", 20, INK) + text(230, 330, "chimp", 20, INK) + text(162, 104, "split", 18, INK2, "start")
+    o += text(150, 368, "dots: changes on each branch", 18, INK2)
+    steps = ["d = 1.2% of sites differ", "u = 1 change per site", "     per billion years", "both branches change:", "d = 2ut", "t = d / 2u", "= 0.012 / (2 × 10⁻⁹)", "= 6 million years"]
+    for i, s in enumerate(steps):
+        o += text(300, 92 + i * 34, s, 20, A2 if i == 7 else INK, "start", 700 if i == 7 else 400)
+    return o
+
+
+figure("molecular-clock-answer", 600, 400, "Molecular clock: 1.2% difference at 1 change per site per billion years gives 6 million years", clock_draw)
+
+
+# ---------- 16. The coalescent: a gene tree for four copies (answer figure) ----------
+def coal_draw():
+    N = 1.0
+    Y = lambda g: 330 - g * 85          # one unit of N generations = 85
+    xs = [290, 350, 410, 470]
+    o = text(20, 34, "Four copies traced back: expected waits", 20, INK, "start", 700)
+    o += ln(500, 330, 500, Y(4), RULE, 1.5)
+    for k in range(5):
+        o += ln(494, Y(k), 506, Y(k), INK2, 1.5) + text(512, Y(k) + 6, "now" if k == 0 else f"{k}N", 18, INK2, "start")
+    waits = [(4, 1 / 3, "4 copies: wait 4N/12 = N/3"), (3, 2 / 3, "3 copies: wait 4N/6 = 2N/3"), (2, 2, "2 copies: wait 4N/2 = 2N")]
+    g, ys = 0, [0, 0, 0, 0]
+    for k, w, s in waits:
+        g += w
+        a, b = len(xs) - 2, len(xs) - 1
+        xm = (xs[a] + xs[b]) / 2
+        for i in (a, b):
+            o += path(f"M{xs[i]},{Y(ys[i]):.1f} L{xs[i]},{Y(g):.1f} L{xm},{Y(g):.1f}", A2 if k == 2 else A1, 3)
+        xs[a:b + 1], ys[a:b + 1] = [xm], [g]
+        o += text(20, Y(g) + 6, s, 18, INK, "start")
+    o += ln(xs[0], Y(g), xs[0], Y(g) - 14, A2, 3)
+    for x in (290, 350, 410, 470):
+        o += circ(x, 330, 7, INK, 0, INK)
+    o += text(20, 372, "Total 3N = 4N(1 − 1/4). The last two lineages take 2N, two thirds of it.", 18, INK2, "start")
+    return o
+
+
+figure("coalescent-answer", 600, 390, "The coalescent for four copies: waits of N/3, 2N/3 and 2N, total 3N", coal_draw)
+
+
+# ---------- 17. Counting trees: the three unrooted trees for four species (answer figure) ----------
+def trees_draw():
+    o = text(300, 34, "Four species, three unrooted trees", 20, INK, "middle", 700)
+    pairs = [("A", "B", "C", "D"), ("A", "C", "B", "D"), ("A", "D", "B", "C")]
+    for i, (p, q, r, t) in enumerate(pairs):
+        cx = 105 + i * 195
+        y = 170
+        o += ln(cx - 30, y, cx + 30, y, A1, 4)
+        for (sx, sy, lab) in [(-1, -1, p), (-1, 1, q), (1, -1, r), (1, 1, t)]:
+            x2, y2 = cx + sx * 62, y + sy * 62
+            o += ln(cx + sx * 30, y, x2, y2, INK, 3) + text(x2 + sx * 14, y2 + 7 + sy * 8, lab, 22, INK, "middle", 700)
+        o += text(cx, 290, f"{p}{q} | {r}{t}", 20, A2, "middle", 700)
+    o += text(300, 340, "Each tree says which pair is closest; the middle branch splits them.", 18, INK2)
+    o += text(300, 368, "Rooted, there are 15: a root can sit on any of the 5 branches of each.", 18, INK2)
+    return o
+
+
+figure("counting-trees-answer", 600, 390, "The three unrooted trees for four species: AB|CD, AC|BD and AD|BC", trees_draw)
+
+
+# ---------- 18. The Red Queen: hosts and parasites chase each other ----------
+def rq_cycle_draw():
+    cx, cy, rx, ry = 320, 205, 215, 120
+    o = text(20, 34, "Hosts of two types, A and B; each parasite type can infect only one", 18, INK2, "start")
+    spots = [(-90, "A hosts common"), (0, "A-parasites spread"), (90, "A hosts fall, B hosts rise"), (180, "B-parasites spread")]
+    for deg, s in spots:
+        a = math.radians(deg)
+        x, y = cx + rx * math.cos(a), cy + ry * math.sin(a)
+        w = box_w(s) + 6
+        x = min(max(x, w / 2 + 6), 640 - w / 2 - 6)
+        o += rect(x - w / 2, y - 20, w, 40, INK, 2, A1 if "host" in s else A2, 0.15, 8) + text(x, y + 7, s, 19, INK)
+    for d0 in (-45, 45, 135, 225):
+        a0, a1 = math.radians(d0 - 14), math.radians(d0 + 14)
+        x0, y0, x1, y1 = cx + rx * math.cos(a0), cy + ry * math.sin(a0), cx + rx * math.cos(a1), cy + ry * math.sin(a1)
+        o += path(f"M{x0:.1f},{y0:.1f} A{rx},{ry} 0 0 1 {x1:.1f},{y1:.1f}", INK2, 2.5) + arrowhead(x1, y1, a1 + math.pi / 2, INK2)
+    o += text(cx, cy - 4, "then B hosts fall", 19, INK, "middle", 700) + text(cx, cy + 22, "and A comes back", 19, INK, "middle", 700)
+    o += text(20, 382, "Neither side ever wins for good: each keeps changing just to keep up.", 18, INK, "start")
+    return o
+
+
+figure("red-queen", 640, 400, "The Red Queen: common host types are hit by the parasites that match them, so the two cycle", rq_cycle_draw)
+
+
+def rq_waves_draw():
+    X = lambda t: 70 + 480 * t / 2.0
+    Y = lambda v: 300 - 220 * v
+    o = ln(70, 300, 560, 300, INK, 2) + ln(70, 70, 70, 300, INK, 2)
+    o += text(62, Y(1) + 6, "1", 18, INK2, "end") + text(62, Y(0) + 6, "0", 18, INK2, "end")
+    host = " ".join(f"{'M' if i == 0 else 'L'}{X(i / 100):.1f},{Y(0.5 + 0.38 * math.cos(2 * math.pi * i / 100)):.1f}" for i in range(201))
+    para = " ".join(f"{'M' if i == 0 else 'L'}{X(i / 100):.1f},{Y(0.5 + 0.38 * math.cos(2 * math.pi * (i / 100 - 0.25))):.1f}" for i in range(201))
+    o += path(host, A1, 3.5) + path(para, A2, 3.5)
+    o += text(80, 40, "share of hosts of type A", 18, A1, "start", 700) + text(330, 40, "parasites matching A", 18, A2, "start", 700)
+    o += ln(X(0), Y(0.88) - 8, X(0.25), Y(0.88) - 8, INK, 2) + text(X(0.125), Y(0.88) - 16, "lag", 18, INK)
+    o += text(315, 334, "time, many generations", 18, INK2)
+    o += text(20, 372, "The parasite wave follows the host wave a quarter turn behind:", 18, INK, "start")
+    o += text(20, 396, "a host type is hit hardest just after it has been commonest.", 18, INK, "start")
+    return o
+
+
+figure("red-queen-answer", 600, 410, "The Red Queen as two waves: parasites follow the commonest host type, a quarter cycle behind", rq_waves_draw)
+
+
+# ---------- 19. The RNA world: one molecule, two jobs ----------
+def rna_draw():
+    bases = "GCAUGCUAGCAU"
+    o = text(20, 30, "Information", 20, INK, "start", 700) + text(330, 30, "Catalysis", 20, INK, "start", 700)
+    # a straight strand: the sequence carries information
+    for i, b in enumerate(bases):
+        x = 40 + i * 21
+        o += circ(x, 80, 9, INK, 2, A1, 0.25) + text(x, 87, b, 16, INK)
+        if i:
+            o += ln(x - 12, 80, x - 9, 80, INK, 2)
+    # an RNA copied from it, below, by base pairing
+    for i, b in enumerate(bases[:8]):
+        x = 40 + i * 21
+        comp = {"G": "C", "C": "G", "A": "U", "U": "A"}[b]
+        o += ln(x, 90, x, 112, INK2, 1.5) + circ(x, 122, 9, INK, 2, A2, 0.25) + text(x, 129, comp, 16, INK)
+    # a folded strand: a hairpin that speeds a reaction
+    o += path("M360,210 C360,140 380,90 420,80 C460,90 480,140 480,210", INK, 4)
+    for k in range(5):
+        y = 200 - k * 22
+        o += ln(366 + k * 3, y, 474 - k * 3, y, INK2, 2)
+    o += circ(420, 74, 22, INK, 2.5, A2, 0.35)
+    o += path("M486,230 l40,0 m-10,-8 l10,8 l-10,8", INK2, 2.5) + text(548, 236, "bond cut", 16, INK2, "start")
+    # the ribosome: RNA core, proteins on the outside, a new protein chain leaving
+    o += ell(170, 300, 120, 64, INK, 2.5, A2, 0.25) + ell(170, 300, 62, 34, INK, 2, A2, 0.55)
+    for (x, y) in [(70, 270), (95, 345), (250, 262), (272, 320), (200, 356)]:
+        o += circ(x, y, 13, INK, 2, A1, 0.6)
+    o += path("M232,300 q40,-10 60,-40 q20,-30 60,-30", INK, 3)
+    for i in range(5):
+        o += circ(292 + i * 15, 252 - i * 6, 6, INK, 1.5, A1, 0.4)
+    return o
+
+
+figure("rna-world", 640, 410, "RNA does two jobs: it stores information in its sequence and, folded, speeds reactions", rna_draw, [
+    ("sequence: information", 160, 165, 150, 128),
+    ("base pairs", 572, 120, 474, 156),
+    ("folded RNA: a catalyst", 470, 290, 432, 200),
+    ("ribosomal RNA core", 170, 375, 170, 312),
+    ("ribosomal proteins", 118, 212, 70, 260),
+    ("new protein chain", 520, 360, 355, 232),
+], "RNA's two jobs with empty label boxes")
+
+
+# ---------- 20. Convergent evolution: three wings, two camera eyes ----------
+def conv_draw():
+    o = text(20, 30, "Wings", 20, INK, "start", 700) + text(20, 250, "Camera eyes", 20, INK, "start", 700)
+    # bird wing: arm bones (purple) with feathers
+    o += path("M40,120 L90,100 L130,110 L150,100", A2, 5)
+    for i in range(7):
+        o += path(f"M{90 + i * 9},{102 + (i % 2)} l{-8 + i * 4},{58 - i * 3}", INK, 2)
+    # bat wing: long finger bones with skin between
+    bx = 230
+    o += path(f"M{bx},120 L{bx + 40},100 L{bx + 70},104", A2, 5)
+    tips = [(bx + 150, 70), (bx + 160, 120), (bx + 140, 165), (bx + 100, 185)]
+    for tx, ty in tips:
+        o += ln(bx + 70, 104, tx, ty, A2, 3)
+    o += path(f"M{bx},124 Q{bx + 50},175 {bx + 100},185 Q{bx + 120},168 {bx + 140},165 Q{bx + 155},140 {bx + 160},120 Q{bx + 160},95 {bx + 150},70 L{bx + 70},104 Z", INK, 2, A1, 0.18)
+    # insect wing: a membrane with veins, no bones
+    ix = 450
+    o += path(f"M{ix},120 Q{ix + 80},60 {ix + 160},90 Q{ix + 120},140 {ix},124 Z", INK, 2, A1, 0.12)
+    for k in range(3):
+        o += path(f"M{ix + 4},122 Q{ix + 60 + k * 20},{96 + k * 8} {ix + 120 + k * 12},{100 + k * 10}", INK2, 1.5)
+    # eyes: the human retina has its nerve fibres in front, leaving a blind spot; the octopus retina has them behind
+    for j, (ex, human) in enumerate([(150, True), (450, False)]):
+        ey = 320
+        o += circ(ex, ey, 48, INK, 2.5, CARD) + ell(ex - 50, ey, 8, 20, INK, 2, A1, 0.35)  # eyeball and lens
+        o += path(f"M{ex + 14},{ey - 46} A48,48 0 0 1 {ex + 14},{ey + 46}", A2, 5)  # retina at the back
+        if human:
+            o += path(f"M{ex + 10},{ey - 36} Q{ex + 30},{ey} {ex + 48},{ey}", INK, 2) + path(f"M{ex + 10},{ey + 36} Q{ex + 30},{ey} {ex + 48},{ey}", INK, 2)
+            o += path(f"M{ex + 48},{ey} l52,0", INK, 4)
+        else:
+            o += path(f"M{ex + 52},{ey - 30} Q{ex + 80},{ey} {ex + 108},{ey}", INK, 2) + path(f"M{ex + 52},{ey + 30} Q{ex + 80},{ey} {ex + 108},{ey}", INK, 2)
+        o += text(ex, ey + 78, "human" if human else "octopus", 18, INK2)
+    o += text(150, 205, "bird", 18, INK2) + text(320, 205, "bat", 18, INK2) + text(530, 205, "insect", 18, INK2)
+    return o
+
+
+figure("convergence", 680, 420, "Convergent evolution: bird, bat and insect wings, and the camera eyes of a human and an octopus", conv_draw, [
+    ("feathers", 80, 182, 110, 150),
+    ("skin on long fingers", 330, 52, 330, 110),
+    ("no bones", 620, 150, 560, 106),
+    ("arm bones", 110, 66, 90, 102),
+    ("blind spot", 260, 260, 198, 320),
+    ("no blind spot", 600, 255, 502, 320),
+], "Three wings and two eyes with empty label boxes")
+
+
 def main():
     out = {}
     for name, F in FIGS.items():
