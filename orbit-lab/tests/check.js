@@ -275,6 +275,24 @@ function mr(n) { if (n < 2) return false; for (const p of [2, 3, 5, 7, 11, 13]) 
     ok('Big Bang: 8 heliums in 100 make about a quarter of the weight', bb.he === 8 && Math.abs(bb.weight - .247) < .015, String(bb.weight));
     ok('Big Bang: galaxies stay their own size, smaller than the space between them', bb.inside < .2, String(bb.inside));
   }
+  /* 9c. Black hole, supernova, nebula */
+  { const e = await page.evaluate(async () => {
+      await loadPart('star-ends-data.js'); await loadPart('star-ends.js'); const r = {}, D = SE_DATA, V = D.hole.speeds;
+      r.star = V.map(v => seThrow(v, 'star').end).join(); r.hole = V.map(v => seThrow(v, 'hole').end).join();
+      // Kepler: the farthest point of each loop is R s2/(2-s2), and a loop takes T/(2-s2)^1.5
+      r.off = 0; for (const v of [60, 80, 100, 120]) { const s2 = (v / 100) ** 2, f = seThrow(v, 'hole'), far = Math.max(...f.pts.map(p => Math.hypot(p[1], p[2]))), near = Math.min(...f.pts.map(p => Math.hypot(p[1], p[2]))), other = SE_R * s2 / (2 - s2); r.off = Math.max(r.off, Math.abs(far - Math.max(SE_R, other)), Math.abs(near - Math.min(SE_R, other)), Math.abs(f.pts.at(-1)[0] / (SE_T / (2 - s2) ** 1.5) - 1)); }
+      const N = seNovaBuild(9000); r.kinds = [0, 1, 2, 3, 4].map(k => N.kind.filter(x => x === k).length); r.layers = 0; r.nan = N.P.some(x => !Number.isFinite(x)); r.jump = 0; r.back = 0; r.fe = 0; r.place = 0;
+      for (let i = 0; i < 9000; i++) { const a = seNovaAt(N, i, 0), d = Math.hypot(...a), k = N.kind[i]; if (d < SE_LAYER[k] - 1e-6 || d > SE_LAYER[k + 1] + 1e-6) r.layers++;
+        for (const t of [1, 2, 3]) { const p = seNovaAt(N, i, t - 1e-7), q = seNovaAt(N, i, t); r.jump = Math.max(r.jump, Math.hypot(p[0] - q[0], p[1] - q[1])); }
+        if (!k && Math.hypot(...seNovaAt(N, i, 3)) > .05) r.back++; if (k) { const p = seNovaAt(N, i, 4); if ((k > 2) !== (p[0] < 0)) r.place++; } }
+      r.clump = 0; r.out = 0; r.close = 0; for (let s = 1; s <= 60; s++) { const c = seCloud(9000, s), n = c.L.map(l => { let m = 0; for (let i = 0; i < 9000; i++) if (Math.hypot(c.P[i * 6] - l.x, c.P[i * 6 + 1] - l.y) < .16) m++; return m; });
+        if (Math.min(n[0], n[1], n[2]) < 1.6 * Math.max(...n.slice(3))) r.clump++; if (c.L.some(l => Math.abs(l.x) > 1.3 || Math.abs(l.y) > .75)) r.out++; for (let i = 0; i < 7; i++) for (let j = 0; j < i; j++) if (Math.hypot(c.L[i].x - c.L[j].x, c.L[i].y - c.L[j].y) < .45) r.close++; }
+      return r; });
+    ok('Black hole: same pull, smaller target. The star catches 0 to 80, the black hole only 0 and 20, and 160 gets away from both', e.star === 'in,in,in,in,in,loop,loop,far,away' && e.hole === 'in,in,loop,loop,loop,loop,loop,far,away', e.star + ' / ' + e.hole);
+    ok('Black hole: thrown specks follow the true ellipse and take the true time', e.off < .01, String(e.off));
+    ok('Supernova: five layers in order, core stays, nothing jumps, light stuff to the sun and heavy stuff to the planet', !e.layers && !e.nan && !e.back && !e.place && e.jump < 1e-4 && e.kinds.every(n => n > 500), JSON.stringify(e));
+    ok('Nebula: in 60 clouds, the three star clumps are plainly the thickest, in view and apart', !e.clump && !e.out && !e.close, `${e.clump} ${e.out} ${e.close}`);
+  }
   /* 10. Two Waves */
   { const tw = await page.evaluate(async () => {
       await loadPart('two-waves-data.js'); await loadPart('two-waves.js'); const D = TW_DATA, r = { sum: 0, height: 0, one: [] };

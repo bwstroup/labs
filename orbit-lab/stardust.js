@@ -147,6 +147,7 @@ function startStardust(work){
   work.append(modeTabs(SD_DATA.modes,SDMODE,k=>{SDMODE=k;again();}),body);
   if(SDMODE==='ten')return sdScene(body,{ten:true});
   if(SDMODE==='hunt')return sdHunt(body,again);
+  if(SDMODE!=='sun')return startStarEnds(SDMODE,body); // black hole, supernova, nebula: star-ends.js
   const inp=numInput({max:3,goLabel:'My guess',onCheck:v=>{const g=parseInt(v,10);
     if(!(g>=0&&g<=SD_DATA.shares)){inp.clear();say('enc',SD_DATA.askTooBig);return;}
     keyHandler=null;SFX.ok();sdScene(body,{guess:g});}});
