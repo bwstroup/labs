@@ -19,7 +19,7 @@ const SD_DATA={
   shares:100,                                // every star is cut into 100 shares of its own dust
   keeps:[97,85,72,69,54,32,20,14,36,36],     // shares left behind, one number for each star in STARS
   sun:4,                                     // the Sun's place in that list
-  modes:[['sun','The Sun'],['ten','All ten stars'],['hunt','Record hunts'],['hole','Black hole'],['nova','Supernova'],['nebula','Nebula']],
+  modes:[['sun','The Sun'],['ten','All ten stars'],['hunt','Record hunts'],['hole','Black hole'],['nova','Supernova'],['nebula','Nebula'],['log','Dust Log']],
   names:{cloud:'Cloud',star:'Star',giant:'Red giant',low:'Fuel runs low',ending:'Ending'},
   /* what each stop says; k is 'small' (never a red giant), 'wd', 'ns' or 'bh' */
   say:{
