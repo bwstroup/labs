@@ -1,4 +1,4 @@
-/* Earth Lab content. Batch 1: the app frame and Zone 1, Cycles (Mei, the Cloud Deck). Batch 2: Zone 2, Weather and Climate (Mei, the Weather Bridge). Batch 3: Zone 3, Soil (Kai, the Sample Winch). Then Zone 4, Food and Farming (Kai, the Flyover Gallery), Zone 5, Energy (Tomás, the Engine Room), Zone 6, Water (Captain Amara, the Map Room) and Zone 7, Waste and Recycling (Tomás, the Cargo Hold).
+/* Earth Lab content. Batch 1: the app frame and Zone 1, Cycles (Mei, the Cloud Deck). Batch 2: Zone 2, Weather and Climate (Mei, the Weather Bridge). Batch 3: Zone 3, Soil (Kai, the Sample Winch). Then Zone 4, Food and Farming (Kai, the Flyover Gallery), Zone 5, Energy (Tomás, the Engine Room), Zone 6, Water (Captain Amara, the Map Room), Zone 7, Waste and Recycling (Tomás, the Cargo Hold) and Zone 8, Conservation (Captain Amara, the Rescue Log).
    Levels: 1 Deckhand (what happens), 2 Navigator (how it works), 3 Officer (the whole system, with numbers).
    Text per level is written as [L1, L2, L3]. Animals are dropped from Earth Lab; living things appear only as words. */
 window.EARTH = {
@@ -16,9 +16,9 @@ window.EARTH = {
     { id: 'energy', n: 5, name: 'Energy', place: 'Engine Room', guide: 'tomas', open: true },
     { id: 'water', n: 6, name: 'Water', place: 'Map Room', guide: 'amara', open: true },
     { id: 'waste', n: 7, name: 'Waste and Recycling', place: 'Cargo Hold', guide: 'tomas', open: true },
-    { id: 'conservation', n: 8, name: 'Conservation', place: 'Rescue Log', guide: 'amara' },
+    { id: 'conservation', n: 8, name: 'Conservation', place: 'Rescue Log', guide: 'amara', open: true },
   ],
-  welcome: 'Welcome aboard the Skyship Earthwatch! The Cloud Deck, the Weather Bridge, the Sample Winch, the Flyover Gallery, the Engine Room, the Map Room and the Cargo Hold are open. The other decks open one by one.',
+  welcome: 'Welcome aboard the Skyship Earthwatch! All eight decks are open. Pick any one to start.',
 
   /* ================= Zone 1: Cycles ================= */
   cycles: {
@@ -1662,8 +1662,210 @@ window.EARTH = {
     },
   },
 
+  /* ================= Zone 8: Conservation (Captain Amara, the Rescue Log) =================
+     Comeback stories from the look book: the bald eagle, the ozone layer (still healing), Ohio's Cuyahoga River (still being cleaned up) and what to do at home. */
+  conservation: {
+    hello: [
+      'This is my favorite book on the ship: the Rescue Log! It’s full of places and animals that came back.',
+      'Every page of the Rescue Log starts with a problem. Then people noticed, worked together and fixed things.',
+      'Some of these stories are finished. Some are still going. In each one, people measured, made a plan and kept at it.',
+    ],
+    stations: [
+      { id: 'eagle', title: 'The Eagle Mystery', blurb: 'Eagle eggs kept breaking. Follow the clues.', badge: 'Eagle Detective' },
+      { id: 'shield', title: 'Fix the Shield', blurb: 'Put the ozone story in order.', badge: 'Shield Fixer' },
+      { id: 'rescue', title: 'River Rescue', blurb: 'Choose the fixes. See who comes back.', badge: 'River Rescuer' },
+      { id: 'helper', title: 'Help or Oops?', blurb: 'Kind ideas don’t always help. Which ones do?', badge: 'Wildlife Helper' },
+      { id: 'quiz', title: 'Quick Quiz', blurb: 'Eight questions at your level.', badge: 'Rescue Log Expert' },
+      { id: 'mission', title: 'Paper Mission: Backyard Count', blurb: 'Sit still for 10 minutes. Who’s out there?', badge: 'Backyard Scientist', paper: true },
+    ],
+
+    /* 1. The Eagle Mystery: dots build up along the food chain (rounded story numbers); nest counts are real */
+    eagle: {
+      ask: ['Long ago, a bug spray called DDT washed into rivers. Each red dot is a bit of it. Let’s follow the dots.', 'In the 1950s and 60s, eagle eggs kept cracking. The clue was a bug spray called DDT. Follow the dots up the food chain.', 'DDT doesn’t break down quickly, and it stays in an animal’s fat. See what that does along a food chain.'],
+      times: [2, 5, 10],
+      chain: [
+        { id: 'plant', name: 'Water plant', dots: 'One tiny water plant has 1 dot.' },
+        { id: 'small', name: 'Small fish', q: 'A small fish eats N water plants. Each has 1 dot. How many dots are in the small fish?' },
+        { id: 'big', name: 'Big fish', q: 'A big fish eats N small fish. How many dots does it have now?' },
+        { id: 'eagle', name: 'Eagle', q: 'An eagle eats N big fish. How many dots end up in the eagle?' },
+      ],
+      solved: ['Mystery solved! All those dots made the eagles’ eggshells too thin. The eggs broke when the parents sat on them.', 'Mystery solved! The dots add up at every step. DDT made eggshells so thin that they cracked under the parents.', 'Mystery solved! This is called biomagnification. DDT’s leftovers kept eagles from making thick shells, so eggs cracked under the parents.'],
+      then: ['In 1972, the U.S. stopped nearly all use of DDT. People guarded nests, too. Look what happened in Ohio!', 'The U.S. banned nearly all uses of DDT in 1972. People also protected nests and raised chicks. Here’s Ohio.', 'The U.S. banned nearly all uses of DDT in 1972, and laws protected eagles and their nests. In 2007 they came off the endangered list. Here’s Ohio.'],
+      nests: [['1979', 4], ['2008', 184], ['2025', 964]],
+      note: 'The dots are story numbers. The nest counts are real, from the Ohio Division of Wildlife.',
+      tasks: [
+        [{ q: 'Why did the eggs break?', a: 'The shells were too thin', w: ['The nests were too high', 'The eggs were too big'], why: 'DDT kept the shells from getting thick.' },
+         { q: 'What helped the eagles come back?', a: 'People stopped using DDT and guarded nests', w: ['Eagles learned to eat plants', 'People painted the eggs'], why: 'It took both, and lots of time.' }],
+        [{ q: 'Who ends up with the most dots?', a: 'The animal at the top of the chain', w: ['The water plant', 'They all have the same'], why: 'It eats everybody else’s dots.' },
+         { q: 'Ohio went from 4 eagle nests to 964. How many more is that?', a: '960', w: ['968', '860'], why: '964 − 4 = 960.' }],
+        [{ q: 'Ohio had 4 nests in 1979 and 184 in 2008. How many times as many is that?', a: '46', w: ['180', '40'], why: '184 ÷ 4 = 46.' },
+         { q: 'Why did DDT build up more in eagles and ospreys than in sparrows?', a: 'Eagles and ospreys eat big fish, so they got more DDT', w: ['Small birds don’t lay eggs', 'DDT only sticks to big birds'], why: 'Fish eaters sit near the top of a long food chain. DDT hurt robins, too. They got it from eating worms.' }],
+      ],
+      done: ['Good detective work! The eagles would thank you.', 'You followed the clues all the way up the chain.', 'You worked out why a tiny bit in the water can be a lot in an eagle.'],
+    },
+
+    /* 2. Fix the Shield. Dates: NASA/NOAA/UNEP; recovery: WMO/UNEP 2022 assessment */
+    shield: {
+      ask: ['High in the sky, ozone blocks some of the Sun’s burning rays. It’s Earth’s sunscreen! Tap the story in order, first to last.', 'The ozone layer blocks most of the Sun’s harmful ultraviolet rays. How did we almost lose it? Tap the events in order.', 'The ozone layer is about 9 to 22 miles up. Put its story in order, and watch for the clues inside each event.'],
+      events: [
+        { id: 'use', lv: [2, 3], t: 'Gases called CFCs go into fridges and spray cans', y: '1930s on', why: 'They seemed perfect: they don’t burn and don’t smell.' },
+        { id: 'warn', lv: [1, 2, 3], t: 'Scientists warn: these gases could hurt the ozone', y: '1974', why: 'Two chemists worked it out before anyone had seen the damage.' },
+        { id: 'hole', lv: [1, 2, 3], t: 'Scientists find a big thin spot over Antarctica', y: '1985', why: 'People call it the ozone hole. It opens each spring there.' },
+        { id: 'deal', lv: [1, 2, 3], t: 'Countries agree to make less of the gases', y: '1987', why: 'It’s called the Montreal Protocol. Soon they made it stronger and agreed to stop.' },
+        { id: 'all', lv: [3], t: 'Every country in the world has now joined', y: '2009', why: 'It was one of the first two United Nations treaties that every country joined.' },
+        { id: 'heal', lv: [1, 2, 3], t: 'The ozone over Antarctica is back to its 1980 level', y: 'about 2066', why: 'It hasn’t happened yet! The gases last a long time up there, so healing is slow.' },
+      ],
+      again: 'Not quite. The ones with a check are in the right spot. What had to happen before people could fix it?',
+      yes: ['That’s the story! The shield is still healing, and it’s getting better.', 'You’ve got it! It isn’t healed yet, but it’s on its way. Most of the world should be back to 1980 levels around 2040.', 'Exactly. Healing takes most of a century because CFCs last for decades. Most of the world should be back to 1980 levels around 2040.'],
+      think: 'How old will you be in 2066? You may get to see it!',
+      tasks: [
+        [{ q: 'What does the ozone layer do for us?', a: 'Blocks some of the Sun’s burning rays', w: ['Makes the rain', 'Holds up the clouds'], why: 'You still need sunscreen and a hat.' }],
+        [{ q: 'Is the ozone hole the main cause of global warming?', a: 'No, that’s mostly heat-trapping gases like carbon dioxide', w: ['Yes, heat falls in through the hole', 'Yes, cold air leaks out of it'], why: 'They’re two different problems. CFCs do trap heat, too, so stopping them helped with both.' },
+         { q: 'Why did the plan work?', a: 'Countries agreed and found safer gases to use', w: ['The hole was sewn shut', 'People stopped using fridges'], why: 'We still have fridges. They use different gases now.' }],
+        [{ q: 'Countries signed the deal in 1987. Antarctica’s ozone should be back around 2066. How long is that?', a: '79 years', w: ['89 years', '69 years'], why: '2066 − 1987 = 79. Some problems take a lifetime to heal.' },
+         { q: 'What’s the best lesson from the ozone story?', a: 'Act early, because healing is slow', w: ['Wait until a problem is huge', 'Problems always fix themselves'], why: 'Scientists warned in 1974, but the world deal came 13 years later.' }],
+      ],
+      done: ['You know the story of Earth’s sunscreen!', 'The whole world worked together. It can be done!', 'Warning, proof, agreement, patience. That’s how the world fixed something big.'],
+    },
+
+    /* 3. River Rescue: which fixes bring back which animals. Coins are made up; the needs are real. */
+    rescue: {
+      ask: ['Long ago this river was so dirty that hardly any fish lived in it. Pick 2 fixes to bring the fish back.', 'Let’s bring back the fish, the heron and the eagle. You can pick 4 fixes. Think about what each animal needs.', 'Bring back all four animals with 16 coins. A cheap fix isn’t always a good one, and a pricey one isn’t always needed.'],
+      fixes: [
+        { id: 'pipe', name: 'Stop dumping', does: 'Factories clean their waste first', cost: 4, lv: [1, 2, 3] },
+        { id: 'sewage', name: 'Clean the sewage', does: 'Rotting waste uses up the water’s oxygen', cost: 4, lv: [1, 2, 3] },
+        { id: 'trees', name: 'Save and plant trees', does: 'Roots hold the bank. Big old trees hold nests', cost: 2, lv: [2, 3] },
+        { id: 'marsh', name: 'Bring back a marsh', does: 'Shallow water for wading and baby fish', cost: 3, lv: [2, 3] },
+        { id: 'dam', name: 'Take out the old dam', does: 'The river runs free again', cost: 5, lv: [3] },
+        { id: 'ladder', name: 'Build a fish ladder', does: 'Little steps let fish pass the dam', cost: 3, lv: [3] },
+        { id: 'stock', name: 'Dump in new fish now', does: 'Fish today, no cleaning needed', cost: 2, lv: [1, 2, 3] },
+        { id: 'fountain', name: 'Add a fancy fountain', does: 'It looks nice in photos', cost: 1, lv: [1, 2, 3] },
+      ],
+      levels: [{ pick: 2, want: ['fish'] }, { pick: 4, want: ['fish', 'heron', 'eagle'] }, { coins: 16, want: ['fish', 'heron', 'eagle', 'travel'] }],
+      animals: {
+        fish: { name: 'River fish', needs: 'clean water with oxygen in it' },
+        heron: { name: 'Great blue heron', needs: 'fish to eat and shallow water to wade in' },
+        eagle: { name: 'Bald eagle', needs: 'fish to eat and a tall, strong tree for a nest' },
+        travel: { name: 'Traveling fish', needs: 'clean water with oxygen, and a way past the dam' },
+      },
+      no: {
+        pipe: 'The water’s still poisoned. Fish can’t live here until the dumping stops.',
+        sewage: 'The poison’s gone, but the fish can’t breathe! Rotting waste is using up the oxygen.',
+        heron: 'Fish are back, but the heron has nowhere shallow to stand and hunt.',
+        eagle: 'Fish are back, but the eagle has no strong tree for its giant nest.',
+        travel: 'Some fish swim a long way to lay their eggs, and the dam is still in the way.',
+        stock: 'The new fish didn’t last. The water has to be fixed first.',
+      },
+      yes: ['The fish are back! Clean the water first, and life can return.', 'They’re all back! Once the fish came home, the birds had dinner.', 'All four are back, and you stayed on budget! The fish ladder did the job for less than taking out the dam.'],
+      real: ['This really happened! Ohio’s Cuyahoga (ky-uh-HOG-uh) River was so oily that it caught fire. Today it has about 70 kinds of fish.', 'This is a real story. Ohio’s Cuyahoga (ky-uh-HOG-uh) River caught fire in 1969. Now about 70 kinds of fish live there, and eagles nest nearby. People are still cleaning it up.', 'Ohio’s Cuyahoga (ky-uh-HOG-uh) River burned in 1969, and the news helped lead to the Clean Water Act of 1972. Two old dams came out in 2020. Now it has about 70 kinds of fish. Cleanup is still going: there’s old pollution in the mud.'],
+      note: 'The coins and picks are made up for the game. What the animals need is real.',
+      tasks: [
+        [{ q: 'Why didn’t new fish fix the river?', a: 'The water was still dirty', w: ['They were too small', 'They didn’t like the fountain'], why: 'Fix the home first. Then the animals can stay.' }],
+        [{ q: 'Which animal had to come back before the birds?', a: 'The fish', w: ['The squirrels', 'The ducks'], why: 'Herons and eagles eat fish.' },
+         { q: 'Is the Cuyahoga River all finished healing?', a: 'No, it’s much better, but people are still working on it', w: ['Yes, it’s perfect', 'No, nothing has changed'], why: 'There’s still old pollution in the mud at the bottom.' }],
+        [{ q: 'Taking out a dam costs more. Why might people do it anyway?', a: 'It helps the whole river, not just the fish that can climb', w: ['Fish ladders are against the law', 'Dams make the river too clean'], why: 'Free water stays cooler, carries sand and gravel, and lets every kind of fish pass.' },
+         { q: 'Why does the heron come back after the fish, and not before?', a: 'Animals return when their food does', w: ['Herons fly slowly', 'Herons are afraid of eagles'], why: 'Food chains rebuild from the bottom up.' }],
+      ],
+      done: ['You brought a river back to life!', 'Fix the water, then the food, then the homes. Nice plan!', 'You found what each animal needs and paid for just that. That’s real conservation planning.'],
+    },
+
+    /* 4. Help or Oops? */
+    helper: {
+      bins: [
+        { id: 'help', name: 'It helps', color: '#3F9A5F' },
+        { id: 'oops', name: 'Oops, it hurts', color: '#C27A2C' },
+      ],
+      ask: ['You want to help wild animals. Great! Which of these ideas really work?', 'These ideas all sound kind. Some of them hurt animals by accident. Can you tell which?', 'Think about what happens next, not just what sounds nice.'],
+      hint: { help: 'Think about food, water, shelter and staying safe. Does it give one of those?', oops: 'It sounds kind, but what happens to the animal afterward?' },
+      cards: [
+        { t: 'Put out clean water for birds', a: 'help', lv: 1, why: 'Birds drink it and bathe in it. Change it often so it stays clean.' },
+        { t: 'Feed bread to ducks', a: 'oops', lv: 1, why: 'It fills them up without the food they need, and leftovers make the pond dirty.' },
+        { t: 'Plant flowers for bees', a: 'help', lv: 1, why: 'Flowers feed bees and butterflies.' },
+        { t: 'Let a pet goldfish go in a pond', a: 'oops', lv: 1, why: 'Goldfish can grow big, stir up mud and crowd out the fish that belong there.' },
+        { t: 'Leave a baby deer where it is', a: 'help', lv: 1, why: 'Its mom is probably close by, finding food. She’ll come back.' },
+        { t: 'Chase geese for fun', a: 'oops', lv: 1, why: 'They use up energy they need. Watch quietly from far away.' },
+        { t: 'Pick up litter with a grown-up', a: 'help', lv: 1, why: 'Animals can get stuck in it or eat it.' },
+        { t: 'Take a turtle home from the woods', a: 'oops', lv: 1, why: 'Turtles grow up slowly, so losing even one matters. Many never settle in a new place.' },
+        { t: 'Leave some fallen leaves under a tree', a: 'help', lv: 2, why: 'Fireflies, moths and other insects spend the winter in there.' },
+        { t: 'Turn off extra outdoor lights at night', a: 'help', lv: 2, why: 'Many birds travel at night, and bright lights confuse them.' },
+        { t: 'Let a pet cat roam outside', a: 'oops', lv: 2, why: 'Even well-fed cats hunt birds. Indoor cats are safer, too.' },
+        { t: 'Put rows of dots on the outside of a big window', a: 'help', lv: 2, why: 'Birds don’t see glass. Dots 2 inches apart tell them it isn’t sky.' },
+        { t: 'Move a baby bird with feathers into the house', a: 'oops', lv: 2, why: 'It’s learning to fly, and its parents are still feeding it. If it’s hurt, a grown-up can call a wildlife helper.' },
+        { t: 'Plant a tree that’s native to Ohio', a: 'help', lv: 3, why: 'Local insects can eat its leaves, and birds feed those insects to their chicks.' },
+        { t: 'Fill the garden with a pretty plant that spreads fast', a: 'oops', lv: 3, why: 'It might be invasive, which means it can crowd out plants that animals need.' },
+        { t: 'Bring firewood from another state to camp', a: 'oops', lv: 3, why: 'Bugs hide in it. That’s one way the emerald ash borer spread, and it killed millions of ash trees.' },
+        { t: 'Release a store-bought balloon for the birds', a: 'oops', lv: 3, why: 'It comes down as litter. Animals can eat it or get tangled in the string.' },
+        { t: 'Send your bird counts to a science project', a: 'help', lv: 3, why: 'Scientists use counts from regular people to see which birds need help. Ask a grown-up to send them.' },
+      ],
+      done: ['You know how to really help. The birds are lucky!', 'Kind and smart. That’s the best kind of helper.', 'You thought about what happens next. That’s how scientists protect wild places.'],
+    },
+
+    /* 5. Quick Quiz: 8 per level; the last two in each level look back at earlier decks, because this is the last deck */
+    quiz: [
+      [
+        { q: 'Why did eagle eggs break long ago?', a: 'A bug spray made the shells too thin', w: ['It was too windy', 'The eagles were too sleepy'], why: 'The spray was called DDT.' },
+        { q: 'What does the ozone layer block?', a: 'Some of the Sun’s burning rays', w: ['Rain', 'Airplanes'], why: 'It’s like sunscreen for Earth.' },
+        { q: 'What do you fix first to bring fish back?', a: 'The dirty water', w: ['The bridge', 'The fountain'], why: 'Fish need clean water with oxygen in it.' },
+        { q: 'You find a baby deer lying still in the grass. What should you do?', a: 'Leave it and walk away quietly', w: ['Carry it home', 'Give it milk'], why: 'Its mom is probably close by.' },
+        { q: 'What does a heron eat?', a: 'Fish', w: ['Bread', 'Leaves'], why: 'So it came back after the fish did.' },
+        { q: 'What does conservation mean?', a: 'Taking care of nature', w: ['Building a tower', 'Catching wild pets'], why: 'It means using things wisely and protecting living things.' },
+        { q: 'Look back at the Cloud Deck. Where does water vapor turn into tiny drops?', a: 'In a cloud', w: ['In a rock', 'In a fire'], why: 'That’s called condensation.' },
+        { q: 'Look back at the Cargo Hold. Which is a good way to make less trash?', a: 'Use things again', w: ['Buy more bags', 'Hide it'], why: 'When you use something again, it doesn’t go in the trash.' },
+      ],
+      [
+        { q: 'DDT builds up most in which animal?', a: 'An eagle that eats big fish', w: ['A tiny water plant', 'A small fish that eats plants'], why: 'It adds up at every step of the food chain.' },
+        { q: 'What was the Montreal Protocol?', a: 'A deal to cut the gases that harm ozone', w: ['A race across Canada', 'A kind of sunscreen'], why: 'Countries signed it in 1987.' },
+        { q: 'Which river in Ohio caught fire in 1969?', a: 'The Cuyahoga', w: ['The Amazon', 'The Nile'], why: 'Oil and trash were floating on it.' },
+        { q: 'Why does an eagle need a tall, strong tree?', a: 'Its nest is huge and heavy', w: ['It eats the bark', 'It can’t fly'], why: 'Eagle nests are often 4 to 5 feet wide.' },
+        { q: 'Why leave some fallen leaves in the yard?', a: 'Insects spend the winter in them', w: ['They keep the grass warm', 'They turn into paper'], why: 'Those insects feed birds in spring.' },
+        { q: 'Why shouldn’t you let a pet fish go in a pond?', a: 'It can crowd out the fish that live there', w: ['It will fly away', 'Ponds are too wet'], why: 'Pets that spread in the wild can become invasive.' },
+        { q: 'Look back at the Flyover Gallery. Who carries pollen from flower to flower?', a: 'Bees', w: ['Worms', 'Fish'], why: 'That’s one more reason to plant flowers.' },
+        { q: 'Look back at the Weather Bridge. What’s the difference between weather and climate?', a: 'Weather is today. Climate is the pattern over many years', w: ['They’re the same thing', 'Climate is only about rain'], why: 'Scientists usually use about 30 years.' },
+      ],
+      [
+        { q: 'What’s the word for a chemical building up along a food chain?', a: 'Biomagnification', w: ['Photosynthesis', 'Evaporation'], why: 'Each hunter gets the chemical from everything it eats.' },
+        { q: 'A small fish eats 10 plants with 1 dot each. A big fish eats 10 small fish. An eagle eats 10 big fish. How many dots are in the eagle?', a: '1,000', w: ['30', '100'], why: '10 × 10 × 10 = 1,000.' },
+        { q: 'Why will the ozone take so long to heal?', a: 'CFCs last for decades high in the air', w: ['The hole is made of ice', 'Nobody agreed to help'], why: 'The gases made long ago are still breaking down.' },
+        { q: 'Why does sewage kill fish even if it isn’t poison?', a: 'Microbes use up the oxygen as they rot it', w: ['It makes the water too bright', 'It makes fish fall asleep'], why: 'Fish breathe oxygen from the water.' },
+        { q: 'What makes a plant “invasive”?', a: 'It isn’t from there, and it spreads and does harm', w: ['It has thorns', 'It grows from a seed'], why: 'Lots of plants from other places are harmless. The harm is what counts.' },
+        { q: 'You count 6, 9 and 12 birds on three days. What’s the average?', a: '9', w: ['27', '12'], why: '6 + 9 + 12 = 27, and 27 ÷ 3 = 9.' },
+        { q: 'Look back at the Engine Room. Which of these makes electricity without burning fuel?', a: 'A wind turbine', w: ['A coal plant', 'A gas plant'], why: 'Moving air spins the blades.' },
+        { q: 'Look back at the Map Room. About how much of Earth’s water is fresh?', a: 'About 3%', w: ['About 30%', 'About 97%'], why: 'That’s why people work so hard to bring rivers back.' },
+      ],
+    ],
+
+    /* 6. Paper Mission (from the look book) */
+    mission: {
+      title: 'Backyard Count',
+      time: '10 minutes, then once a month',
+      where: 'A yard, porch, park or window, with a grown-up close by',
+      supplies: ['Paper and a pencil', 'Something flat to write on', 'A timer or clock', 'Binoculars, if you have them', 'A coat or a sun hat'],
+      steps: [
+        ['Pick a spot with a grown-up. Stay where they can see you. If it’s too hot, cold or stormy, count from a window.',
+         'Draw three boxes. Write “birds,” “squirrels” and “bugs.”',
+         'Set the timer for 10 minutes. Sit very still and stay quiet.',
+         'Make a mark in the box for each animal you see. Look, but don’t touch.',
+         'Count your marks. Which box has the most?',
+         'Do it again next month. Did the numbers change?'],
+        ['Pick a spot with a grown-up. Stay where they can see you. If it’s too hot, cold or stormy, count from a window.',
+         'Make a chart with birds, squirrels, bugs and “other.” Write the date, time and weather at the top.',
+         'Guess first: what will you see the most of?',
+         'Set the timer for 10 minutes and sit still. Make a tally mark for each animal. Look, but don’t touch.',
+         'Add up each row. Was your guess right?',
+         'Keep the page in a notebook. Count again each month at the same time of day, and compare.'],
+        ['Pick a spot with a grown-up. Stay where they can see you. If it’s too hot, cold or stormy, count from a window.',
+         'Write the date, time, temperature and weather. Make a tally chart, and try to name the kinds of birds.',
+         'To avoid counting one bird over and over, only write down the most you see at one time. Scientists do that, too.',
+         'Count for 10 minutes on 3 different days. Find the average for each animal.',
+         'Do it each month and make a line graph. What changes with the seasons?',
+         'With a grown-up, you could join the Great Backyard Bird Count in February. For that one, count for at least 15 minutes.'],
+      ],
+      why: 'People noticed the eagles were in trouble because somebody had been counting. A page of tally marks, done again and again, is how every comeback story starts.',
+    },
+  },
+
   credits: [
-    'Crew, Skyship map, water cycle, bean root, greenhouse, soil layer, spoonful, soil clock, farm, power, town water and landfill scenes, apple trees, bee, power sources, water and recycling objects, carbon trail stops and station pictures: Bryan’s Image Playground art, made from the Earth Lab drawings.',
+    'Crew, Skyship map, water cycle, bean root, greenhouse, soil layer, spoonful, soil clock, farm, power, town water, landfill and river scenes, apple trees, bee, power sources, water, recycling and wildlife objects, carbon trail stops and station pictures: Bryan’s Image Playground art, made from the Earth Lab drawings.',
     'All other pictures drawn in code; no photos.',
     'Carbon dioxide: NOAA Global Monitoring Laboratory, Mauna Loa Observatory yearly averages, 1959 to 2025.',
     'Land for each food: Poore and Nemecek, Science, 2018 (world averages), as charted by Our World in Data.',
@@ -1673,6 +1875,7 @@ window.EARTH = {
     'Appliance watts: Penn State EGEE 102 table. LED savings: U.S. Department of Energy. Standby power: Lawrence Berkeley National Laboratory. Meldahl Dam: American Municipal Power.',
     'Earth’s water: U.S. Geological Survey. Cleaning steps: CDC and EPA. Home water use and leaks: EPA WaterSense. Ohio River: ORSANCO. Cincinnati’s water: Greater Cincinnati Water Works.',
     'Trash, recycling, compost and landfills: U.S. EPA (2018 figures). Aluminum: The Aluminum Association. Food waste: USDA. Garbage patches: NOAA Marine Debris Program.',
+    'Bald eagles: U.S. Fish and Wildlife Service and Ohio Division of Wildlife. Ozone: NASA, NOAA, UNEP and the World Meteorological Organization. Cuyahoga River: U.S. EPA, the National Park Service and National Geographic (kinds of fish). Bird counts: Great Backyard Bird Count.',
     'Cincinnati temperatures: NOAA NCEI Global Summary of the Year for the Cincinnati/Northern Kentucky airport, decade averages as listed by Current Results.',
   ],
 };

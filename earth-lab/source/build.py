@@ -201,12 +201,28 @@ if(T7.dig.spots.length!==6||T7.dig.spots.some(s=>s.say.length!==3)||T7.dig.mix.s
 T7.quiz.forEach((lv,i)=>{ if(lv.length!==8) bad.push('waste quiz len '+i); lv.forEach(q=>{ if(q.w.includes(q.a)||new Set(q.w).size!==q.w.length||!q.why) bad.push('waste quiz '+q.q); }); });
 T7.mission.steps.forEach((s,i)=>{ if(!/wear gloves/.test(s[0])||!/Skip bathroom trash, medicine, batteries, cleaning bottles, spray cans, broken glass and meat/.test(s[0])||!/[Ww]ash your hands with soap/.test(s.join())) bad.push('waste mission safety L'+(i+1)); });
 
+// ===== Zone 8: Conservation
+const C8=E.conservation;
+if(E.zones.some(z=>!z.open)||E.zones.length!==8) bad.push('a deck is still shut');
+if(C8.stations.map(s=>s.id).join()!=='eagle,shield,rescue,helper,quiz,mission') bad.push('conservation stations');
+{ const ids=E.zones.flatMap(z=>E[z.id].stations.map(s=>s.id)).filter(x=>x!=='quiz'&&x!=='mission'), bd=E.zones.flatMap(z=>E[z.id].stations.map(s=>s.badge)); if(new Set(ids).size!==ids.length) bad.push('station id used twice'); if(new Set(bd).size!==bd.length) bad.push('badge used twice'); }
+if(C8.eagle.times.join()!=='2,5,10'||C8.eagle.nests.map(n=>n[1]).join()!=='4,184,964'||964-4!==960||184/4!==46||10**3!==1000||2066-1987!==79||1987-1974!==13||(6+9+12)/3!==9) bad.push('conservation sums');
+C8.eagle.times.forEach(N=>[1,2,3].forEach(k=>{ const a=N**k, w=k===1?[1,N+2]:k===2?[N*2===a?a+2:N*2,a+N*2]:[N*3,N*N]; if(w.includes(a)||w[0]===w[1]) bad.push('eagle choices '+N+' '+k); }));
+[1,2,3].forEach(l=>{ const y=C8.shield.events.filter(e=>e.lv.includes(l)).map(e=>+e.y.match(/\d{4}/)[0]); if(y.length<4||y.some((v,i)=>i&&v<=y[i-1])) bad.push('shield order L'+l); });
+{ const src=tpl.slice(tpl.indexOf('function riverBack'),tpl.indexOf('const riverSvg')), rb=new Function(src+';return riverBack')();
+  C8.rescue.levels.forEach((V,i)=>{ const F=C8.rescue.fixes.filter(f=>f.lv.includes(i+1)), win=[]; for(let m=1;m<1<<F.length;m++){ const p=F.filter((_,k)=>m>>k&1); if(V.coins?p.reduce((n,f)=>n+f.cost,0)>V.coins:p.length!==V.pick) continue; const b=rb(p.map(f=>f.id)); if(V.want.every(a=>b[a])) win.push(p); else { const a=V.want.find(a=>!b[a]); if(!C8.rescue.no[b.why(a)]) bad.push('rescue reason '+b.why(a)); } }
+    if(win.length!==1) bad.push('rescue L'+(i+1)+' has '+win.length+' answers'); }); }
+C8.helper.cards.forEach(c=>{ if(!C8.helper.bins.some(b=>b.id===c.a)||!c.why) bad.push('helper '+c.t); }); if(new Set(C8.helper.cards.map(c=>c.t)).size!==C8.helper.cards.length) bad.push('helper twice');
+[C8.eagle,C8.shield,C8.rescue].forEach(x=>{ if(x.tasks.length!==3||x.done.length!==3) bad.push('conservation tasks/done'); x.tasks.flat().forEach(q=>{ if(q.w.includes(q.a)||q.w.length!==2||!q.why) bad.push('conservation task '+q.q); }); });
+C8.quiz.forEach((lv,i)=>{ if(lv.length!==8) bad.push('conservation quiz len '+i); lv.forEach(q=>{ if(q.w.includes(q.a)||new Set(q.w).size!==q.w.length||!q.why) bad.push('conservation quiz '+q.q); }); });
+C8.mission.steps.forEach((s,i)=>{ if(!/with a grown-up\. Stay where they can see you/.test(s[0])) bad.push('conservation mission safety L'+(i+1)); });
+
 if(Z.mission.steps.length!==3) bad.push('mission levels');
 console.log(JSON.stringify(bad));
 ''', os.path.join(HERE, 'content.js'), os.path.join(ROOT, 'earthkids.js'), os.path.join(HERE, 'app.tpl.html')], capture_output=True, text=True)
 assert chk.returncode == 0, chk.stderr
 bad = json.loads(chk.stdout); assert not bad, bad
 
-for f in set(re.findall(r'art/[a-z0-9-]+\.(?:jpg|webp)', out)) | {f'art/clock-{i}.jpg' for i in range(1, 8)} | {f'art/obj-{o}.webp' for o in 'recycle compost trash bottle box faucet tank brush well turbine solar dam plant tower plug coal barn bee land sprout bulb clipboard tree-open tree-buds tree-fallen tree-apples air leaf you rabbit fossil engine ocean'.split()} | {f'art/zoom-{o}.webp' for o in 'open closed gone microbes'.split()} | {'art/energy.jpg', 'art/tapwater.jpg', 'art/landfill.jpg', 'art/soil-core.jpg', 'art/soil-core-4.jpg', 'art/spoon-10.jpg', 'art/spoon-100.jpg', 'art/spoon-1000.jpg'}: assert os.path.exists(os.path.join(APP, f)), f
+for f in set(re.findall(r'art/[a-z0-9-]+\.(?:jpg|webp)', out)) | {f'art/clock-{i}.jpg' for i in range(1, 8)} | {f'art/obj-{o}.webp' for o in 'eagle nest fish seedling ozone recycle compost trash bottle box faucet tank brush well turbine solar dam plant tower plug coal barn bee land sprout bulb clipboard tree-open tree-buds tree-fallen tree-apples air leaf you rabbit fossil engine ocean'.split()} | {f'art/zoom-{o}.webp' for o in 'open closed gone microbes'.split()} | {'art/energy.jpg', 'art/tapwater.jpg', 'art/landfill.jpg', 'art/river.jpg', 'art/river-fly.webp', 'art/river-heron.webp', 'art/river-eggs.webp', 'art/soil-core.jpg', 'art/soil-core-4.jpg', 'art/spoon-10.jpg', 'art/spoon-100.jpg', 'art/spoon-1000.jpg'}: assert os.path.exists(os.path.join(APP, f)), f
 open(os.path.join(APP, 'index.html'), 'w', encoding='utf-8').write(out)
 print('ok', len(out) // 1024, 'KB')
