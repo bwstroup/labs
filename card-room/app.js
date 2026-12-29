@@ -4,13 +4,13 @@
    (arith.js, music.js). This file is the engine: screens, sessions, spacing. */
 (function () {
   const TILES = [
-    { id: 'math', name: 'Math', line: 'Facts, shapes, trig, calculus and special numbers', decks:
-      ['math-add', 'math-sub', 'math-mul', 'math-div', 'math-number', 'math-algebra', 'math-shapes', 'math-trig', 'math-calculus', 'math-linalg', 'math-stats', 'math-structures', 'math-special'] },
+    { id: 'math', name: 'Math', line: 'Facts, fractions, shapes, trig, calculus and contest puzzles', decks:
+      ['math-add', 'math-sub', 'math-mul', 'math-div', 'math-mental', 'math-fractions', 'math-units', 'math-number', 'math-algebra', 'math-shapes', 'math-trig', 'math-calculus', 'math-linalg', 'math-stats', 'math-structures', 'math-special'] },
     { id: 'language', name: 'Language', line: 'Japanese, the sounds of languages, Toki Pona, English words, acronyms and famous phrases', decks:
       ['lang-hiragana', 'lang-katakana', 'lang-kanji', 'lang-jp-words', 'lang-sounds', 'lang-tokipona', 'lang-wordplay', 'lang-origins',
         'lang-acronyms', 'lang-phrases'] },
     { id: 'arts', name: 'Arts', line: 'Paintings, eras, composers, chords and music terms', decks:
-      ['arts-paintings', 'arts-eras', 'arts-looking', 'arts-chords', 'arts-staff', 'arts-keys', 'arts-terms', 'arts-composers', 'arts-messiaen', 'arts-literature'] },
+      ['arts-paintings', 'arts-eras', 'arts-looking', 'arts-pianokeys', 'arts-chords', 'arts-staff', 'arts-keys', 'arts-terms', 'arts-composers', 'arts-messiaen', 'arts-literature'] },
     { id: 'science', name: 'Science', line: 'Physics, organic chemistry, life, plants, the Earth and engineering', decks:
       ['sci-physics', 'sci-rx-general', 'sci-rx-named', 'sci-life', 'sci-plants', 'sci-earth', 'sci-engineering'] }
   ];
@@ -24,8 +24,8 @@
      Fast buckets: a right answer moves straight on, like arithmetic. A miss waits for a tap.
      All other buckets wait for a tap either way, because there is something to read.
      Typed buckets: 'only' is always typed, 'type' starts typed, 'choose' starts as four choices. The rest are choices. */
-  const FAST = new Set(['math-add', 'math-sub', 'math-mul', 'math-div', 'lang-hiragana', 'lang-katakana', 'lang-kanji',
-    'lang-jp-words', 'lang-acronyms', 'lang-phrases', 'arts-paintings', 'sci-plants', 'arts-chords', 'arts-staff']);
+  const FAST = new Set(['math-add', 'math-sub', 'math-mul', 'math-div', 'math-mental', 'math-fractions', 'math-units', 'lang-hiragana', 'lang-katakana', 'lang-kanji',
+    'lang-jp-words', 'lang-acronyms', 'lang-phrases', 'arts-paintings', 'sci-plants', 'arts-pianokeys', 'arts-chords', 'arts-staff']);
   const FAST_PAUSE = 250; // ms, the same as arithmetic
   const TYPED = { 'lang-hiragana': 'type', 'lang-katakana': 'type', 'lang-kanji': 'choose', 'lang-jp-words': 'choose', 'lang-acronyms': 'choose', 'arts-paintings': 'choose', 'sci-plants': 'choose',
     'lang-phrases': 'only' };
@@ -59,6 +59,8 @@
   const topicOf = id => { const d = DECKS[id], t = (store.settings.tp || {})[id]; return d.topics && d.topics.includes(t) ? t : ''; };
   const inLevel = (id, n) => DECKS[id].cards.filter(c => (!n || c.lv === n) && (!topicOf(id) || c.tp === topicOf(id)));
   const cardsNow = id => inLevel(id, levelOf(id));
+  // A bucket marked "full" can also be run from end to end; it keeps its own round size.
+  const sizeFor = id => DECKS[id].full && (store.settings.sz || {})[id] === 'all' ? cardsNow(id).length : store.settings.size;
   const timesKey = id => id + (levelOf(id) ? '|' + levelOf(id) : '');
 
   /* ---------- theme ---------- */
@@ -132,7 +134,7 @@
       ${c.ask === 'name' ? `<p class="rx-name">Reaction name: ${answered ? `<b>${esc(c.back)}</b>` : blank('Reaction name')}</p>` : ''}`;
   }
   // An answer to a five-choice card: a drawing for "which product", words for the rest.
-  const answerHtml = (c, o) => c.ask === 'prod' ? mols(o.split('.')) : rich(o);
+  const answerHtml = (c, o) => c.ask === 'prod' ? mols(o.split('.')) : rich(/^\\\(-?\\frac\{[^{}]*\}\{[^{}]*\}\\\)$/.test(o) ? o.replace('\\frac', '\\dfrac') : o); // a fraction on its own is drawn full size
 
   /* ---------- counts ---------- */
   function tally(list) { // list of [deck id, card]
@@ -210,12 +212,15 @@
     const t = TILES.find(x => x.decks.includes(id));
     const five = !!d.five;
     const typed = isTyped(id);
-    const sizeBtns = SIZES.map(n => `<button class="seg ${store.settings.size === n ? 'on' : ''}" data-act="size" data-n="${n}" aria-pressed="${store.settings.size === n}">${n}</button>`).join('');
+    const every = d.full && (store.settings.sz || {})[id] === 'all';
+    const sizeBtns = SIZES.map(n => { const on = !every && store.settings.size === n; return `<button class="seg ${on ? 'on' : ''}" data-act="size" data-n="${n}" aria-pressed="${on}">${n}</button>`; }).join('')
+      + (d.full ? `<button class="seg ${every ? 'on' : ''}" data-act="size" data-n="all" aria-pressed="${!!every}">${esc(d.full)}</button>` : '');
     const by = answerBy(id);
     const how = typed ? 'The clock starts when you tap Start. Type each answer on the keypad, or on a keyboard.'
       : five ? 'Every card has five choices. The "?" in the picture is what you are asked for.'
       : TYPED[id] === 'only' ? 'Type the phrase. The first four words are enough, and small slips in spelling are fine.'
       : id === 'arts-chords' ? (L === 3 ? 'Play it on your piano, then tap the same keys on the screen. Any octave is fine.' : 'You hear the chord as the card appears. Pick its name from four.')
+      : id === 'arts-pianokeys' ? 'You hear the key as the card appears. Pick its name from four. Rounds are in random order.'
       : by === 'type' ? 'Type the answer.' : 'Pick from four.';
     const pace = typed ? '' : FAST.has(id) ? ' A right answer goes straight to the next card; a miss waits for you.' : ' Each card waits for your tap, so you can read it.';
     const byBtn = (v, label) => `<button class="seg ${by === v ? 'on' : ''}" data-act="by" data-id="${id}" data-v="${v}" aria-pressed="${by === v}">${label}</button>`;
@@ -287,7 +292,7 @@
     return shuffle(pick, hash(t + deckIds.join()));
   }
 
-  const isTyped = id => DECKS[id].cards.every(c => c.input);
+  const isTyped = id => { const l = cardsNow(id); return l.length > 0 && l.every(c => c.input); };
 
   // A timed round: cards that are due, then a random draw from the whole bucket, in random order.
   // It is always full, so rounds of the same size can be compared.
@@ -301,7 +306,8 @@
   function startRound(deckIds, title, dueOnly) {
     wakeSound();
     const timed = !dueOnly && deckIds.length === 1 && isTyped(deckIds[0]);
-    const cards = timed ? buildTimedRound(deckIds[0], store.settings.size) : buildRound(deckIds, store.settings.size, dueOnly);
+    const whole = !dueOnly && deckIds.length === 1 && DECKS[deckIds[0]].full;
+    const cards = timed || whole ? buildTimedRound(deckIds[0], sizeFor(deckIds[0])) : buildRound(deckIds, store.settings.size, dueOnly);
     if (!cards.length) { message(title, dueOnly ? 'Nothing is due. Pick a tile to learn something new.' : 'Every card here is scheduled for later. Come back tomorrow, or look through the cards.'); return; }
     session = { title, deckIds, timed, clock: { ms: 0, since: null }, splits: [], queue: cards.map(x => ({ id: x.id, c: x.c, again: false })), i: 0, results: [], firstTry: {} };
     // Reaction cards wait for their drawings (only on a slow first visit).
@@ -323,6 +329,7 @@
     return { opts, answer: opts.indexOf(right) };
   }
 
+  const hintText = c => `<p class="why" role="status"><b>Hint:</b> ${rich(c.hint)}</p>`;
   const letter = (c, k) => c.ask ? `<b class="letter">${'ABCDE'[k]}</b>` : '';
   function showCard() {
     const s = session, item = s.queue[s.i];
@@ -338,7 +345,7 @@
     const initials = /^lang-(acronyms|phrases)/.test(item.id) || c.pool === 'kana-word';
     const pic = c.img ? `<figure class="pic"><img src="${esc(c.img)}" alt="${esc(c.imgAlt || '')}"></figure>` : c.svg ? `<div class="pic">${c.svg}</div>` : c.ask ? `<div id="scheme">${scheme(item.id, c, false)}</div>` : '';
     const progress = `<div class="progress" aria-label="Card ${s.i + 1} of ${s.queue.length}">${s.queue.map((_, k) => `<i class="${k < s.i ? 'done' : k === s.i ? 'now' : ''}"></i>`).join('')}</div>`;
-    const answerArea = () => `<div class="opts ${c.ask === 'prod' ? 'drawn' : ''}">${ch.opts.map((o, k) => `<button class="opt" data-act="pick" data-k="${k}">${letter(c, k)}${answerHtml(c, o)}</button>`).join('')}</div>`;
+    const answerArea = () => `<div class="opts ${c.ask === 'prod' ? 'drawn' : ''}">${ch.opts.map((o, k) => `<button class="opt" data-act="pick" data-k="${k}">${letter(c, k)}${answerHtml(c, o)}</button>`).join('')}</div>${c.hint ? `<div id="hint">${item.hinted ? hintText(c) : btn('Hint', 'hint', 'quiet')}</div>` : ''}`;
     const render = () => {
       screen(`
         <header class="top">${btn('End round', 'end', 'quiet')}<span class="count">${s.i + 1} of ${s.queue.length}</span></header>
@@ -621,7 +628,7 @@
     } else {
       pad.misses++; pad.stale = true;
       padShow('', ''); void $paper.offsetWidth; // so the shake plays again on a second miss
-      padShow('miss', pad.misses > 1 ? `The answer is ${item.c.back}. Type it to go on.` : 'Not yet. Try again.');
+      padShow('miss', pad.misses > 1 ? `The answer is ${item.c.back}. Type it to go on.` : item.c.hint ? 'Not yet. ' + item.c.hint : 'Not yet. Try again.');
     }
   }
   // Keys act on touch-down, which feels faster than waiting for the finger to lift.
@@ -712,7 +719,7 @@
     else if (a === 'tile') tileScreen(id);
     else if (a === 'deck') deckScreen(id);
     else if (a === 'browse') browse(id, +(b.dataset.p || 0));
-    else if (a === 'size') { store.settings.size = +b.dataset.n; save(); deckScreen(currentDeck()); }
+    else if (a === 'size') { const d = currentDeck(), all = b.dataset.n === 'all'; if (DECKS[d].full) store.settings.sz = Object.assign({}, store.settings.sz, { [d]: all ? 'all' : '' }); if (!all) store.settings.size = +b.dataset.n; save(); deckScreen(currentDeck()); }
     else if (a === 'by') { store.settings.by = Object.assign({}, store.settings.by, { [id]: b.dataset.v }); save(); deckScreen(id); }
     else if (a === 'theme') { store.settings.theme = b.dataset.v; save(); applyTheme(); about(); }
     else if (a === 'start') startRound([id], DECKS[id].name + (levelOf(id) ? `, Level ${levelOf(id)}` : ''));
@@ -720,6 +727,7 @@
     else if (a === 'review') startRound(allDeckIds(), 'Review', true);
     else if (a === 'level') { store.settings.lv = Object.assign({}, store.settings.lv, { [id]: +b.dataset.n }); save(); deckScreen(id); }
     else if (a === 'topic') { store.settings.tp = Object.assign({}, store.settings.tp, { [id]: b.dataset.v }); save(); deckScreen(id); }
+    else if (a === 'hint') { const item = session.queue[session.i]; item.hinted = true; document.getElementById('hint').innerHTML = hintText(item.c); }
     else if (a === 'hear') { wakeSound(); playChord(session.queue[session.i].c.sound); }
     else if (a === 'check' || a === 'giveup') (document.querySelector('.piano') ? checkHands : checkTyped)(a === 'giveup');
     else if (a === 'pick') { if (!session.queue[session.i].revealed) reveal(+b.dataset.k); }

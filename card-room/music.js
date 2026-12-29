@@ -126,6 +126,36 @@
   addNotes('bass', 14, 30, 3);
   staffCards.sort((a, b) => a.lv - b.lv || a.rank - b.rank || (a.id < b.id ? -1 : 1));
 
+  /* Every key on the piano: the whole keyboard, A0 to C8, with one key lit (asked for by Bryan, December 2026).
+     Level 1 asks for the note, Level 2 for the note and its octave. */
+  const isBlack = m => [1, 3, 6, 8, 10].includes(m % 12);
+  const SHARP = ['C', 'C♯', 'D', 'D♯', 'E', 'F', 'F♯', 'G', 'G♯', 'A', 'A♯', 'B'], FLAT = ['C', 'D♭', 'D', 'E♭', 'E', 'F', 'G♭', 'G', 'A♭', 'A', 'B♭', 'B'];
+  const noteName = (m, oct) => { const o = oct ? Math.floor(m / 12) - 1 : ''; return isBlack(m) ? `${SHARP[m % 12]}${o} / ${FLAT[m % 12]}${o}` : SHARP[m % 12] + o; };
+  function piano88(lit, from, to, cls) {
+    const W = 14, H = 84, BW = 8.6, BH = 52, whites = [], xOf = {}; let keys = '', tops = '';
+    for (let m = from; m <= to; m++) if (!isBlack(m)) { xOf[m] = 1 + whites.length * W; whites.push(m); }
+    const fill = (m, c) => `fill:${m === lit ? 'var(--t-copper)' : c};stroke:var(--kb-black);stroke-width:.8`;
+    whites.forEach(m => (keys += `<rect x="${xOf[m]}" y="14" width="${W}" height="${H}" style="${fill(m, 'var(--kb-white)')}"/>`));
+    for (let m = from; m <= to; m++) if (isBlack(m)) { xOf[m] = (m === from ? 1 : xOf[m - 1] + W) - BW / 2; tops += `<rect x="${xOf[m]}" y="14" width="${BW}" height="${BH}" style="${fill(m, 'var(--kb-black)')}"/>`; }
+    const cx = xOf[lit] + (isBlack(lit) ? BW : W) / 2;
+    return `<svg class="${cls}" viewBox="0 0 ${whites.length * W + 2} 100" role="img" aria-label="${cls === 'kb88' ? 'A piano keyboard with one key lit' : 'The same key, closer'}">${keys}${tops}<path d="M${cx - 6} 1H${cx + 6}L${cx} 11Z" style="fill:var(--t-copper)"/></svg>`;
+  }
+  const whiteDown = m => isBlack(m) ? m - 1 : m, whiteUp = m => isBlack(m) ? m + 1 : m;
+  const keyNames = [];
+  for (let m = 21; m <= 108; m++) {
+    // On a phone the keys are thin, so a closer view of the same spot is shown under the whole keyboard.
+    const svg = piano88(m, 21, 108, 'kb88') + piano88(m, whiteDown(Math.max(21, m - 9)), whiteUp(Math.min(108, m + 9)), 'kbnear');
+    const n = m - 20, spot = `${isBlack(m) ? 'Black' : 'White'} key. Number ${n} of 88, counting from the left.`;
+    // Wrong names: keys close by. At Level 2: two notes, each in the same two octaves, so the letters alone settle nothing.
+    const kin = d => m + d >= 21 && m + d <= 108 && isBlack(m + d) === isBlack(m);
+    const shift = (list, k) => list.map((_, i) => list[(i + k) % list.length]);
+    const near = [...new Set(shift([-5, -4, -3, -2, 2, 3, 4, 5, -7, 7, 1, -1, 8, -8, 10, -10].filter(kin), n % 5).map(d => m + d))].filter((x, i, a) => x % 12 !== m % 12 && a.findIndex(y => y % 12 === x % 12) === i);
+    keyNames.push({ id: `note-${m}`, lv: 1, front: 'Which note is this key?', svg, sound: [m], back: noteName(m), wrong: near.slice(0, 3).map(x => noteName(x)), why: spot, from: 'Keys on the piano' });
+    const ups = shift([12, -12], n % 2), at = x => x >= 21 && x <= 108;
+    const [close, o] = near.flatMap(x => ups.map(u => [x, u])).find(([x, u]) => at(m + u) && at(x + u));
+    keyNames.push({ id: `oct-${m}`, lv: 2, front: 'Which note, and which octave?', svg, sound: [m], back: noteName(m, 1), wrong: [m + o, close, close + o].map(x => noteName(x, 1)), why: `${spot} ${m === 60 ? 'This is middle C.' : `Middle C is C4, ${Math.abs(m - 60)} key${Math.abs(m - 60) === 1 ? '' : 's'} to the ${m > 60 ? 'left' : 'right'}.`}`, hint: 'Middle C is C4. Each octave number starts at a C, and the lowest C on the piano is C1.', from: 'Keys on the piano' });
+  }
+
   /* Key signatures: 15 major keys and their relative minors. */
   const SHARPS = ['F♯', 'C♯', 'G♯', 'D♯', 'A♯', 'E♯', 'B♯'], FLATS = ['B♭', 'E♭', 'A♭', 'D♭', 'G♭', 'C♭', 'F♭'];
   const KEYS = [['C', 0, 'A'], ['G', 1, 'E'], ['F', -1, 'D'], ['D', 2, 'B'], ['B♭', -2, 'G'], ['A', 3, 'F♯'], ['E♭', -3, 'C'],
@@ -146,6 +176,7 @@
   const mk = (id, name, blurb, cards, levels) => ({ id, levels, tile: 'arts', name, blurb, sources: ['Worked out by the app'], generated: true, cards });
   G.push(
     mk('arts-chords', 'Piano chords', 'See the chord on the keyboard and name it. At Level 3 you play it instead.', chords, ['The 12 major chords, with a dot on the root', 'Every other kind, and chords turned over. No dot', 'Play it: 108 chords, on your piano and on the screen']),
+    Object.assign(mk('arts-pianokeys', 'Keys on the piano', 'The whole keyboard with one key lit. Name the key, black or white.', keyNames, ['Name the note', 'Name the note and its octave']), { full: 'All 88' }),
     mk('arts-staff', 'Notes on the staff', 'See a note, name it.', staffCards, ['Treble clef', 'Bass clef', 'Both mixed, with more ledger lines']),
     mk('arts-keys', 'Key signatures', 'Sharps and flats for every major and minor key.', keyCards, ['Major keys with up to 3 sharps or flats', 'Major keys with 4 to 7', 'Minor keys'])
   );
