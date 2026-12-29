@@ -73,6 +73,12 @@ Felix's engineering and design lab in the Sprocket family's cutaway house. Ozzie
 
 Open it at https://bwstroup.github.io/labs/gizmo-lab/
 
+# Atlas Lab (in test)
+
+A geography lab for Felix, not built yet and not on his launcher. Stage 1 is a globe test page that answers one question: are Esri's pictures sharp and fast enough on the iPad? The plan is in `briefs/atlas-lab-build-note.md`. Checks: `node atlas-lab/tests/check.js` (add `--live` for the real picture servers).
+
+Open the test at https://bwstroup.github.io/labs/atlas-lab/globe-test/
+
 # Culture Lab
 
 The Pen Pal Club: nine kid pen pals plus Wren the pigeon share living cultures (China, India, Thailand, Israel, Morocco, Ghana, France, Mexico, USA). Ten zones: Say It, Write It, Wear It, Mark the Days, Taste It, Pattern It, Play It, Live It, Side by Side and Big Questions. The Mailbag drives it: 26 letters ask Felix for help, he writes back in each pal's script, pays postage, watches Wren fly the letter across the map and collects reply postcards, some with secret words to decode.
