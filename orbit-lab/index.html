@@ -207,6 +207,9 @@ h1,h2,h3{font-family:var(--display);font-weight:400;letter-spacing:1.5px;margin:
 .mode-tabs{display:flex;gap:10px;flex-wrap:wrap}
 @media (min-width:760px) and (max-width:1100px){.mode-tabs:has(>:nth-child(6)){gap:6px}.mode-tabs:has(>:nth-child(6)) .chip{padding:0 10px}} /* six tabs on one row */
 @media (min-width:901px) and (max-width:1100px){.mode-tabs:has(>:nth-child(6)){gap:5px}.mode-tabs:has(>:nth-child(6)) .chip{padding:0 6px}} /* the character sits beside them here */
+@media (min-width:760px){.sd-tabs .mode-tabs{gap:4px}.sd-tabs .mode-tabs .chip{padding:0 6px}} /* Stardust has seven parts */
+@media (min-width:901px) and (orientation:portrait){.sd-tabs .mode-tabs{gap:3px}.sd-tabs .mode-tabs .chip{padding:0 3px}}
+@media (min-width:1101px){.sd-tabs .mode-tabs{gap:8px}.sd-tabs .mode-tabs .chip{padding:0 11px}}
 .fact{font-size:15px;color:var(--muted);border-top:3px dashed #2C3D7E;padding-top:12px}
 .stat{font-family:var(--display);font-size:24px;letter-spacing:1px}
 .stat b{color:var(--yellow);font-weight:400}
@@ -489,6 +492,12 @@ h1,h2,h3{font-family:var(--display);font-weight:400;letter-spacing:1.5px;margin:
 .se-found{display:flex;flex-wrap:wrap;gap:8px}.se-el{display:flex;align-items:center;gap:8px;min-height:36px;padding:0 12px;border:3px solid var(--ink);border-radius:8px;background:var(--navy);font-size:16px;font-weight:700}.se-el i{width:14px;height:14px;border-radius:50%}
 .pd-strip{display:block;width:100%;height:76px;border:3px solid var(--ink);border-radius:8px;background:#070A1F} /* Pond: the leaf's height */
 @media (min-width:700px) and (orientation:portrait){.pd-side{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:start}}
+/* ---------- Dust Log (inside Stardust) ---------- */
+.dl-cards{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}@media (max-width:640px){.dl-cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.dl-card{display:flex;flex-direction:column;align-items:center;gap:6px;min-height:118px;padding:12px 4px;border:3px solid var(--ink);border-radius:8px;background:var(--navy);color:var(--cream);font-family:var(--body);font-size:16px;cursor:pointer}
+.dl-card span:last-child{color:var(--muted);font-weight:700}.dl-card.got span:last-child{color:var(--yellow)}.dl-card[aria-pressed="true"]{border-color:var(--yellow)}
+.dl-orb{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;color:#05060F;font-size:18px;font-weight:800}.dl-orb.big{flex:none;width:64px;height:64px;font-size:24px}
+.dl-card:not(.got) .dl-orb{opacity:.55}.dl-panel{display:flex;flex-direction:column;gap:14px}.dl-ask{display:flex;align-items:center;gap:14px}.dl-panel .factbox p{margin:0;font-size:18px}.dl-panel .factbox p+p{margin-top:6px}
 /* ---------- Two Waves (Mission Control); shares Stardust's .sd-side, .sd-count, .sd-mass and .sd-note ---------- */
 .tw-stage{display:grid;grid-template-columns:minmax(0,1fr);gap:14px 20px}
 .tw-box{position:relative;height:28vh;min-height:260px;touch-action:pan-y;cursor:pointer}
@@ -1077,7 +1086,7 @@ function lazyStart(files,fn){return ()=>{
     .then(()=>{if(Z===z&&!$('#v-zone').hidden)window[fn]();})
     .catch(()=>{if(Z!==z)return;st.textContent='';st.append(el('div',{class:'panel',style:'padding:20px'},'This zone could not load. Check the connection, then go back to the star map and open it again.'));});
 };}
-const NT_FILES=['number-telescope-data.js','number-facts-data.js','number-telescope.js'],SPACE_FILES=['space-zones.js'],STARDUST_FILES=['stardust-data.js','stardust.js'],ENDS_FILES=['star-ends-data.js','star-ends.js'],BANG_FILES=[...STARDUST_FILES,'big-bang-data.js','big-bang.js'],WAVES_FILES=['two-waves-data.js','two-waves.js','two-waves-sound.js','pond-data.js','pond.js'];
+const NT_FILES=['number-telescope-data.js','number-facts-data.js','number-telescope.js'],SPACE_FILES=['space-zones.js'],STARDUST_FILES=['stardust-data.js','stardust.js'],ENDS_FILES=['star-ends-data.js','star-ends.js','dust-log-data.js','dust-log.js'],BANG_FILES=[...STARDUST_FILES,'big-bang-data.js','big-bang.js'],WAVES_FILES=['two-waves-data.js','two-waves.js','two-waves-sound.js','pond-data.js','pond.js'];
 
 /* ---------- zones ---------- */
 const LEVEL_LABELS=['4','4+','5','5+','6★'];
@@ -2456,7 +2465,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#overlay').hidd
 
 <!-- app-version: start -->
 <!-- Kept in step with BATON.md. To change it, change BATON.md and run tools/sync_versions.py. -->
-<script>window.APP_VERSION={"app": "Orbit Lab", "code": "WGT-109", "version": "v26", "date": "2026-12-28"};</script>
+<script>window.APP_VERSION={"app": "Orbit Lab", "code": "WGT-109", "version": "v27", "date": "2026-12-28"};</script>
 <!-- app-version: end -->
 </body>
 </html>
