@@ -7,12 +7,12 @@
     { id: 'math', name: 'Math', line: 'Facts, shapes, trig, calculus and special numbers', decks:
       ['math-add', 'math-sub', 'math-mul', 'math-div', 'math-number', 'math-algebra', 'math-shapes', 'math-trig', 'math-calculus', 'math-linalg', 'math-stats', 'math-structures', 'math-special'] },
     { id: 'language', name: 'Language', line: 'Japanese, the sounds of languages, Toki Pona, English words, acronyms and famous phrases', decks:
-      ['lang-hiragana', 'lang-katakana', 'lang-kanji-n5', 'lang-kanji-n4', 'lang-kanji-n3', 'lang-jp-words', 'lang-sounds', 'lang-tokipona', 'lang-wordplay', 'lang-origins',
-        'lang-acronyms', 'lang-phrases-1', 'lang-phrases-2', 'lang-phrases-3'] },
+      ['lang-hiragana', 'lang-katakana', 'lang-kanji', 'lang-jp-words', 'lang-sounds', 'lang-tokipona', 'lang-wordplay', 'lang-origins',
+        'lang-acronyms', 'lang-phrases'] },
     { id: 'arts', name: 'Arts', line: 'Paintings, eras, composers, chords and music terms', decks:
       ['arts-paintings', 'arts-eras', 'arts-looking', 'arts-chords', 'arts-staff', 'arts-keys', 'arts-terms', 'arts-composers', 'arts-messiaen', 'arts-literature'] },
-    { id: 'science', name: 'Science', line: 'Physics, reactions, life, plants, the Earth and engineering', decks:
-      ['sci-physics', 'sci-reactions', 'sci-life', 'sci-plants', 'sci-earth', 'sci-engineering'] }
+    { id: 'science', name: 'Science', line: 'Physics, organic chemistry, life, plants, the Earth and engineering', decks:
+      ['sci-physics', 'sci-rx-general', 'sci-rx-named', 'sci-life', 'sci-plants', 'sci-earth', 'sci-engineering'] }
   ];
   const INTERVALS = [0, 1, 3, 7, 14, 30, 60]; // days until a card comes back, by box
   const KNOWN_BOX = 3;                         // a card counts as known from box 3 (a week apart)
@@ -21,14 +21,14 @@
 
   /* ---------- how each bucket asks and moves on ----------
      The app checks every answer itself, so nobody is asked "did you have it?".
-     Fast buckets: a right answer shows for half a second, then the next card comes. A miss waits for a tap.
+     Fast buckets: a right answer moves straight on, like arithmetic. A miss waits for a tap.
      All other buckets wait for a tap either way, because there is something to read.
      Typed buckets: 'only' is always typed, 'type' starts typed, 'choose' starts as four choices. The rest are choices. */
-  const FAST = new Set(['math-add', 'math-sub', 'math-mul', 'math-div', 'lang-hiragana', 'lang-katakana', 'lang-kanji-n5', 'lang-kanji-n4', 'lang-kanji-n3',
-    'lang-jp-words', 'arts-paintings', 'sci-plants', 'arts-chords', 'arts-staff']);
-  const FAST_PAUSE = 500; // ms
-  const TYPED = { 'lang-hiragana': 'type', 'lang-katakana': 'type', 'lang-kanji-n5': 'choose', 'lang-kanji-n4': 'choose', 'lang-kanji-n3': 'choose', 'sci-plants': 'choose',
-    'lang-phrases-1': 'only', 'lang-phrases-2': 'only', 'lang-phrases-3': 'only' };
+  const FAST = new Set(['math-add', 'math-sub', 'math-mul', 'math-div', 'lang-hiragana', 'lang-katakana', 'lang-kanji',
+    'lang-jp-words', 'lang-acronyms', 'lang-phrases', 'arts-paintings', 'sci-plants', 'arts-chords', 'arts-staff']);
+  const FAST_PAUSE = 250; // ms, the same as arithmetic
+  const TYPED = { 'lang-hiragana': 'type', 'lang-katakana': 'type', 'lang-kanji': 'choose', 'lang-jp-words': 'choose', 'lang-acronyms': 'choose', 'arts-paintings': 'choose', 'sci-plants': 'choose',
+    'lang-phrases': 'only' };
   const answerBy = id => TYPED[id] === 'only' ? 'type' : (store.settings.by || {})[id] || TYPED[id] || 'choose';
 
   const $paper = document.getElementById('paper');
@@ -49,8 +49,17 @@
   function save() { try { localStorage.setItem(STORE, JSON.stringify(store)); } catch (e) { /* private mode: progress lasts this visit */ } }
   const today = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
   function addDays(iso, n) { const d = new Date(iso + 'T12:00:00'); d.setDate(d.getDate() + n); return d.toISOString().slice(0, 10); }
-  const key = (deck, card) => deck + '/' + card;
-  const rec = (deck, card) => store.cards[key(deck, card)];
+  const key = (deck, c) => c.k || deck + '/' + c.id;
+  const rec = (deck, c) => store.cards[key(deck, c)];
+
+  /* ---------- levels and topics ----------
+     Any level, any time. A level holds only its own cards. Which cards those are is set in levels.js,
+     arith.js and music.js; the choice is remembered for each bucket. */
+  const levelOf = id => { const d = DECKS[id]; return d.levels ? Math.min((store.settings.lv || {})[id] || 1, d.levels.length) : 0; };
+  const topicOf = id => { const d = DECKS[id], t = (store.settings.tp || {})[id]; return d.topics && d.topics.includes(t) ? t : ''; };
+  const inLevel = (id, n) => DECKS[id].cards.filter(c => (!n || c.lv === n) && (!topicOf(id) || c.tp === topicOf(id)));
+  const cardsNow = id => inLevel(id, levelOf(id));
+  const timesKey = id => id + (levelOf(id) ? '|' + levelOf(id) : '');
 
   /* ---------- theme ---------- */
   function applyTheme() {
@@ -97,9 +106,10 @@
   const VERSION = window.APP_VERSION ? window.APP_VERSION.version + ' · ' + window.APP_VERSION.date : '';
   async function loadDecks() {
     (window.FC_GEN || []).forEach(d => (DECKS[d.id] = d));
-    const ids = TILES.flatMap(t => t.decks).filter(id => !DECKS[id]);
+    const ids = window.CARD_FILES;
     await Promise.all(ids.map(id => fetch('decks/' + id + '.json?v=' + encodeURIComponent(VERSION))
       .then(r => r.ok ? r.json() : null).then(d => { if (d && d.cards) DECKS[id] = d; }).catch(() => null)));
+    window.CARD_LEVELS(DECKS);
     // Choice pools: short backs that share a pool lend each other wrong options.
     const pools = {};
     Object.values(DECKS).forEach(d => d.cards.forEach(c => { if (c.pool) (pools[d.id + '|' + c.pool] = pools[d.id + '|' + c.pool] || new Set()).add(c.back); }));
@@ -125,19 +135,17 @@
   const answerHtml = (c, o) => c.ask === 'prod' ? mols(o.split('.')) : rich(o);
 
   /* ---------- counts ---------- */
-  function stats(deckIds) {
+  function tally(list) { // list of [deck id, card]
     const t = today();
     let total = 0, seen = 0, due = 0, known = 0;
-    deckIds.forEach(id => {
-      const d = DECKS[id]; if (!d) return;
-      d.cards.forEach(c => {
-        total++;
-        const r = rec(id, c.id);
-        if (r) { seen++; if (r.d <= t) due++; if (r.b >= KNOWN_BOX) known++; }
-      });
+    list.forEach(([id, c]) => {
+      total++;
+      const r = rec(id, c);
+      if (r) { seen++; if (r.d <= t) due++; if (r.b >= KNOWN_BOX) known++; }
     });
     return { total, seen, due, known, fresh: total - seen };
   }
+  const stats = deckIds => tally(deckIds.filter(id => DECKS[id]).flatMap(id => DECKS[id].cards.map(c => [id, c])));
   const allDeckIds = () => TILES.flatMap(t => t.decks).filter(id => DECKS[id]);
 
   /* ---------- screens ---------- */
@@ -184,21 +192,21 @@
       return `<button class="bucket" data-act="deck" data-id="${id}">
         <span class="b-name">${esc(d.name)}</span>
         <span class="b-line">${esc(d.blurb || '')}</span>
-        <span class="b-count">${ds.due ? `<b>${ds.due} due</b> · ` : ''}${ds.known} known · ${ds.fresh} new · ${ds.total} cards</span>
+        <span class="b-count">${ds.due ? `<b>${ds.due} due</b> · ` : ''}${ds.known} known · ${ds.fresh} new · ${ds.total} cards${d.levels ? ` · on Level ${levelOf(id)} of ${d.levels.length}` : ''}</span>
         <span class="meter" aria-hidden="true"><i style="width:${ds.total ? Math.round(100 * ds.known / ds.total) : 0}%"></i></span>
       </button>`;
     }).join('');
     screen(`
       <header class="top">${btn('← Home', 'home', 'quiet')}<h1>${esc(t.name)}</h1></header>
       <div class="row">${btn(`Mix all of ${esc(t.name)}`, 'mix', 'primary', `data-id="${tid}"`)}</div>
-      <p class="small muted">${s.due} due · ${s.known} known of ${s.total}. A mix brings due cards first, then new ones from every bucket.</p>
+      <p class="small muted">${s.due} due · ${s.known} known of ${s.total}. A mix brings due cards first, then new ones from every bucket, at the level you last picked in each.</p>
       <div class="buckets">${rows}</div>`,
       t.name, t.line);
   }
 
   function deckScreen(id) {
     deckOnScreen = id;
-    const d = DECKS[id], s = stats([id]);
+    const d = DECKS[id], s = tally(cardsNow(id).map(c => [id, c])), L = levelOf(id), T = topicOf(id);
     const t = TILES.find(x => x.decks.includes(id));
     const five = !!d.five;
     const typed = isTyped(id);
@@ -207,14 +215,22 @@
     const how = typed ? 'The clock starts when you tap Start. Type each answer on the keypad, or on a keyboard.'
       : five ? 'Every card has five choices. The "?" in the picture is what you are asked for.'
       : TYPED[id] === 'only' ? 'Type the phrase. The first four words are enough, and small slips in spelling are fine.'
+      : id === 'arts-chords' ? (L === 3 ? 'Play it on your piano, then tap the same keys on the screen. Any octave is fine.' : 'You hear the chord as the card appears. Pick its name from four.')
       : by === 'type' ? 'Type the answer.' : 'Pick from four.';
     const pace = typed ? '' : FAST.has(id) ? ' A right answer goes straight to the next card; a miss waits for you.' : ' Each card waits for your tap, so you can read it.';
     const byBtn = (v, label) => `<button class="seg ${by === v ? 'on' : ''}" data-act="by" data-id="${id}" data-v="${v}" aria-pressed="${by === v}">${label}</button>`;
     const modeBtns = `${TYPED[id] && TYPED[id] !== 'only' ? `<div class="set"><span class="set-label">Answer by</span>${byBtn('type', 'Typing')}${byBtn('choose', 'Choosing from 4')}</div>` : ''}<p class="small muted">${how}${pace}</p>`;
+    const levels = d.levels ? `<div class="levels" role="group" aria-label="Level">${d.levels.map((name, i) => {
+      const q = tally(inLevel(id, i + 1).map(c => [id, c]));
+      return `<button class="level ${L === i + 1 ? 'on' : ''}" data-act="level" data-id="${id}" data-n="${i + 1}" aria-pressed="${L === i + 1}"><b>Level ${i + 1}</b><span>${esc(name)}</span><span class="b-count">${q.known} known of ${q.total}</span></button>`;
+    }).join('')}</div>` : '';
+    const topicBtn = (v, label) => `<button class="seg ${T === v ? 'on' : ''}" data-act="topic" data-id="${id}" data-v="${esc(v)}" aria-pressed="${T === v}">${esc(label)}</button>`;
+    const topics = d.topics ? `<div class="set"><span class="set-label">${esc(d.topicLabel)}</span>${topicBtn('', d.levels ? 'All' : 'Random')}${d.topics.map(x => topicBtn(x, x)).join('')}</div>` : '';
     screen(`
       <header class="top">${btn('← ' + esc(t.name), 'tile', 'quiet', `data-id="${t.id}"`)}<h1>${esc(d.name)}</h1></header>
       <p>${esc(d.blurb || '')}</p>
       <p class="small muted">${s.due} due · ${s.known} known · ${s.fresh} new · ${s.total} cards. From ${esc((d.sources || []).join(', '))}.</p>
+      ${topics}${levels}
       <div class="set"><span class="set-label">Cards this round</span>${sizeBtns}</div>
       ${modeBtns}
       <div class="row">${btn('Start', 'start', 'primary', `data-id="${id}"`)}${btn('Look through the cards', 'browse', '', `data-id="${id}"`)}</div>
@@ -224,8 +240,8 @@
 
   function browse(id, page = 0) {
     if (DECKS[id].five && !MOLS && !browse.waited) { browse.waited = true; molsReady.then(() => browse(id, page)); return; }
-    const d = DECKS[id], per = 30, n = d.cards.length;
-    const slice = d.cards.slice(page * per, page * per + per);
+    const d = DECKS[id], cards = cardsNow(id), per = 30, n = cards.length;
+    const slice = cards.slice(page * per, page * per + per);
     // Built on every render, so equations appear once KaTeX has loaded.
     const items = () => slice.map(c => `<li class="peek">
       ${c.img ? `<img src="${esc(c.img)}" alt="${esc(c.imgAlt || '')}" loading="lazy">` : ''}
@@ -258,7 +274,7 @@
     deckIds.forEach(id => {
       const d = DECKS[id]; if (!d) return;
       const f = [];
-      d.cards.forEach(c => { const r = rec(id, c.id); if (r) { if (r.d <= t) due.push({ id, c, r }); } else f.push({ id, c }); });
+      (dueOnly ? d.cards : cardsNow(id)).forEach(c => { const r = rec(id, c); if (r) { if (r.d <= t) due.push({ id, c, r }); } else f.push({ id, c }); });
       fresh.push(d.random ? spread(f) : f);
     });
     due.sort((p, q) => (p.r.d < q.r.d ? -1 : p.r.d > q.r.d ? 1 : p.r.b - q.r.b));
@@ -277,12 +293,13 @@
   // It is always full, so rounds of the same size can be compared.
   function buildTimedRound(id, size) {
     const mix = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-    const all = mix(DECKS[id].cards.map(c => ({ id, c })));
-    const due = x => { const q = rec(id, x.c.id); return !!q && q.d <= today(); };
+    const all = mix(cardsNow(id).map(c => ({ id, c })));
+    const due = x => { const q = rec(id, x.c); return !!q && q.d <= today(); };
     return mix([...all.filter(due), ...all.filter(x => !due(x))].slice(0, size));
   }
 
   function startRound(deckIds, title, dueOnly) {
+    wakeSound();
     const timed = !dueOnly && deckIds.length === 1 && isTyped(deckIds[0]);
     const cards = timed ? buildTimedRound(deckIds[0], store.settings.size) : buildRound(deckIds, store.settings.size, dueOnly);
     if (!cards.length) { message(title, dueOnly ? 'Nothing is due. Pick a tile to learn something new.' : 'Every card here is scheduled for later. Come back tomorrow, or look through the cards.'); return; }
@@ -313,10 +330,12 @@
     const c = item.c, d = DECKS[item.id];
     clearTimeout(s.timer);
     if (c.input) return padCard(item);
+    if (c.sound) playChord(c.sound);
+    if (c.play) return playCard(item);
     if (asksTyping(item)) return typeCard(item);
     const ch = choicesFor(item);
     const big = /^lang-(hiragana|katakana|kanji|jp-words)/.test(item.id) && String(c.front).length <= 4;
-    const initials = /^lang-(acronyms|phrases)/.test(item.id);
+    const initials = /^lang-(acronyms|phrases)/.test(item.id) || c.pool === 'kana-word';
     const pic = c.img ? `<figure class="pic"><img src="${esc(c.img)}" alt="${esc(c.imgAlt || '')}"></figure>` : c.svg ? `<div class="pic">${c.svg}</div>` : c.ask ? `<div id="scheme">${scheme(item.id, c, false)}</div>` : '';
     const progress = `<div class="progress" aria-label="Card ${s.i + 1} of ${s.queue.length}">${s.queue.map((_, k) => `<i class="${k < s.i ? 'done' : k === s.i ? 'now' : ''}"></i>`).join('')}</div>`;
     const answerArea = () => `<div class="opts ${c.ask === 'prod' ? 'drawn' : ''}">${ch.opts.map((o, k) => `<button class="opt" data-act="pick" data-k="${k}">${letter(c, k)}${answerHtml(c, o)}</button>`).join('')}</div>`;
@@ -327,6 +346,7 @@
         <article class="card ${big ? 'lang-big' : initials ? 'initials' : ''}">
           ${pic}
           <div class="front">${rich(c.front)}</div>
+          ${c.sound ? hearBtn : ''}
           <div id="answer">${answerArea()}</div>
         </article>`,
         d.name, c.from || '');
@@ -361,9 +381,70 @@
     document.querySelector('#answer [data-act="next"]')?.focus({ preventScroll: true });
   }
 
+  /* ---------- chords you hear and play ---------- */
+  let audio = null, ringing = null;
+  function wakeSound() { // must run inside a tap, or iPad keeps it silent
+    const A = window.AudioContext || window.webkitAudioContext; if (!A) return;
+    try { audio = audio || new A(); if (audio.state !== 'running') audio.resume(); } catch (e) { audio = null; }
+  }
+  document.addEventListener('pointerdown', () => { if (audio && audio.state !== 'running') audio.resume(); });
+  // A soft struck tone: a few overtones, a quick start and a long fade. A new sound ends the last one.
+  function playChord(midis) {
+    if (!audio) return;
+    const t = audio.currentTime + 0.02;
+    if (ringing) { ringing.gain.cancelScheduledValues(t); ringing.gain.setTargetAtTime(0, t, 0.03); }
+    const out = ringing = audio.createGain(); out.gain.value = 0.5 / Math.sqrt(midis.length); out.connect(audio.destination);
+    midis.forEach(m => [[1, 0.5, 1.9], [2, 0.18, 1.1], [3, 0.08, 0.7], [4, 0.04, 0.4]].forEach(([k, vol, len]) => {
+      const o = audio.createOscillator(), g = audio.createGain();
+      o.frequency.value = 440 * Math.pow(2, (m - 69) / 12) * k;
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + 0.008); g.gain.exponentialRampToValueAtTime(0.0005, t + len);
+      o.connect(g).connect(out); o.start(t); o.stop(t + len + 0.05);
+    }));
+  }
+  const hearBtn = `<div class="row hear">${btn('Hear it again', 'hear', 'quiet')}</div>`;
+
+  // "Play G major": the keys on screen can be pressed. Any octave and any order counts.
+  let hands = null; // { on: Set of keys down, missed }
+  const BLACK = [1, 3, 6, 8, 10];
+  function playCard(item) {
+    const s = session, c = item.c, wide = $paper.clientWidth >= 640, top = wide ? 84 : 72;
+    hands = { on: new Set(), locked: false };
+    const whites = [], blacks = [];
+    for (let m = 60; m < top; m++) (BLACK.includes(m % 12) ? blacks : whites).push(m);
+    const w = 100 / whites.length, left = m => whites.indexOf(m - 1) * w + w * 0.68;
+    const k = (m, cls, x, width) => `<button class="pk ${cls}" data-pk="${m}" aria-pressed="false" aria-label="${['C', 'C sharp', 'D', 'E flat', 'E', 'F', 'F sharp', 'G', 'A flat', 'A', 'B flat', 'B'][m % 12]}" style="left:${x}%;width:${width}%"></button>`;
+    screen(`
+      <header class="top">${btn('End round', 'end', 'quiet')}<span class="count">${s.i + 1} of ${s.queue.length}</span></header>
+      <div class="progress">${s.queue.map((_, i) => `<i class="${i < s.i ? 'done' : i === s.i ? 'now' : ''}"></i>`).join('')}</div>
+      <article class="card"><div class="front">${rich(c.front)}${c.sub ? ` <span class="muted">${esc(c.sub)}</span>` : ''}</div>
+        <div id="answer"><div class="piano">${whites.map((m, i) => k(m, 'white', i * w, w)).join('')}${blacks.map(m => k(m, 'black', left(m), w * 0.64)).join('')}</div>
+        <div class="row">${btn('Check', 'check', 'primary')}${btn("Don't know", 'giveup')}${btn('Hear it again', 'hear', 'quiet')}</div></div></article>`,
+      DECKS[item.id].name, c.from || '');
+  }
+  function pressKey(b) {
+    if (!hands || hands.locked) return;
+    const m = +b.dataset.pk, down = !hands.on.has(m);
+    down ? hands.on.add(m) : hands.on.delete(m);
+    b.classList.toggle('down', down); b.setAttribute('aria-pressed', down);
+    if (down) playChord([m]);
+    if (handsRight()) checkHands(); // all the right keys and no others: no need to tap Check
+  }
+  const handsRight = () => { const set = a => [...new Set([...a].map(m => m % 12))].sort((x, y) => x - y).join(); return set(hands.on) === set(session.queue[session.i].c.play); };
+  function checkHands(giveUp) {
+    if (hands.locked || (!giveUp && !hands.on.size)) return;
+    const item = session.queue[session.i], c = item.c, ok = !giveUp && handsRight();
+    hands.locked = item.revealed = true;
+    const verdict = `<p class="verdict ${ok ? 'good' : 'not-yet'}" role="status">${ok ? '✓ Right.' : 'Not yet. Here are the keys.'}</p>`;
+    if (ok) { document.querySelector('#answer .row').outerHTML = verdict; document.querySelector('.piano').classList.add('good'); }
+    else document.getElementById('answer').innerHTML = verdict + more(c, true) + `<div class="row">${btn('Next', 'next', 'primary', 'data-ok="0"')}${btn('Hear it again', 'hear', 'quiet')}</div>`;
+    settle(ok);
+  }
+  document.addEventListener('pointerdown', e => { const b = e.target.closest('[data-pk]'); if (b && !(e.button > 0)) { wakeSound(); pressKey(b); } });
+  document.addEventListener('click', e => { const b = e.target.closest('[data-pk]'); if (b && e.detail === 0) pressKey(b); });
+
   /* ---------- typed cards ----------
      The text box stays on screen from card to card, so the iPad keyboard stays up. */
-  const asksTyping = item => TYPED[item.id] && !item.c.wrong && (TYPED[item.id] === 'only' || (session.deckIds.length === 1 && answerBy(item.id) === 'type'));
+  const asksTyping = item => TYPED[item.id] && (!item.c.wrong || item.id === 'lang-acronyms') && item.c.pool !== 'period' && (TYPED[item.id] === 'only' || (session.deckIds.length === 1 && answerBy(item.id) === 'type'));
   const words = t => String(t).replace(/<[^>]+>/g, ' ').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/['’‘]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
   function slips(a, b) { // letters added, dropped or changed between two words
     let row = [...Array(b.length + 1).keys()];
@@ -381,8 +462,11 @@
     }
     const kana = /^lang-(hira|kata)/.test(id);
     const first = c.back.split('<br>')[0];
-    const alts = [first, first.replace(/\([^)]*\)/g, ''), ...(first.match(/\(([^)]*)\)/g) || [])].flatMap(x => [x, ...x.split(/[,;/]| or /)]).map(words).filter(Boolean);
-    if (kana) return alts.includes(t) || alts.includes(ROMAJI[t]);
+    const alts = [first, first.replace(/\([^)]*\)/g, ''), ...(first.match(/\(([^)]*)\)/g) || [])].flatMap(x => [x, ...x.split(/[,;/]| or /)]).concat(c.also || []).map(words).filter(Boolean);
+    if (kana) { // long vowels can be written several ways: koohii, kōhī, kohi
+      const short = x => x.replace(/ /g, '').replace(/([aiueo])\1+/g, '$1').replace(/ou/g, 'o');
+      return alts.includes(t) || alts.includes(ROMAJI[t]) || (c.lv === 3 && alts.some(x => short(x) === short(t)));
+    }
     const bare = x => x.replace(/^(to|the|an?) /, '');
     return alts.some(x => near(bare(t), bare(x)));
   }
@@ -404,7 +488,7 @@
     $paper.querySelector('.count').textContent = `${s.i + 1} of ${s.queue.length}`;
     $paper.querySelector('.progress').innerHTML = s.queue.map((_, k) => `<i class="${k < s.i ? 'done' : k === s.i ? 'now' : ''}"></i>`).join('');
     const big = /^lang-(hiragana|katakana|kanji)/.test(item.id) && c.front.length <= 4;
-    $paper.querySelector('.card').className = `card ${big ? 'lang-big' : /^lang-phrases/.test(item.id) ? 'initials' : ''}`;
+    $paper.querySelector('.card').className = `card ${big ? 'lang-big' : /^lang-phrases/.test(item.id) || c.pool === 'kana-word' ? 'initials' : ''}`;
     document.getElementById('typed-q').innerHTML = `${c.img ? `<figure class="pic"><img src="${esc(c.img)}" alt="${esc(c.imgAlt || '')}"></figure>` : ''}<div class="front">${rich(c.front)}</div>`;
     document.getElementById('answer').innerHTML = `<div class="row">${btn('Check', 'check', 'primary')}${btn("Don't know", 'giveup')}</div>`;
     const el = document.getElementById('typed');
@@ -430,7 +514,7 @@
     const s = session, item = s.queue[s.i];
     if (!item) return;
     clearTimeout(s.timer);
-    const k = key(item.id, item.c.id);
+    const k = key(item.id, item.c);
     const r = store.cards[k] || { b: 0, n: 0, g: 0 };
     if (!item.again) {
       // Only the first try in a round moves the schedule.
@@ -555,30 +639,32 @@
   });
 
   /* ---------- times ---------- */
-  const rounds = (id, n) => (store.times[id] || []).filter(x => !n || x.n === n);
+  const rounds = (id, n) => (store.times[timesKey(id)] || []).filter(x => !n || x.n === n);
   const fastest = list => list.reduce((m, x) => (m === null || x.ms < m ? x.ms : m), null);
 
   function timesPanel(id) {
-    const all = rounds(id);
-    if (!all.length) return '<h2>Fastest times</h2><p class="small muted">None yet. Finish a round and its time is saved here.</p>';
+    const all = rounds(id), old = store.times[id] || [];
+    // Rounds from before levels mixed every fact to 12, so they are shown apart.
+    const before = old.length ? `<h2>Before levels: facts to 12, mixed</h2><p class="small muted">${SIZES.filter(n => old.some(x => x.n === n)).map(n => `${n} cards: fastest ${timeText(fastest(old.filter(x => x.n === n)))}`).join(' · ')}</p>` : '';
+    if (!all.length) return `<h2>Fastest times, Level ${levelOf(id)}</h2><p class="small muted">None yet. Finish a round and its time is saved here.</p>${before}`;
     const best = SIZES.map(n => { const l = rounds(id, n); return `<tr><td>${n} cards</td><td>${l.length ? timeText(fastest(l)) : '–'}</td><td>${l.length}</td></tr>`; }).join('');
     const last = all.slice(-10).reverse().map(x => `<tr><td>${esc(x.d)}</td><td>${x.n}</td><td>${timeText(x.ms)}</td><td>${x.ok} of ${x.n}</td></tr>`).join('');
-    return `<h2>Fastest times</h2><table class="prog times"><thead><tr><th>Round</th><th>Fastest</th><th>Rounds</th></tr></thead><tbody>${best}</tbody></table>
-      <h2>Last rounds</h2><table class="prog times"><thead><tr><th>Date</th><th>Cards</th><th>Time</th><th>First try</th></tr></thead><tbody>${last}</tbody></table>`;
+    return `<h2>Fastest times, Level ${levelOf(id)}</h2><table class="prog times"><thead><tr><th>Round</th><th>Fastest</th><th>Rounds</th></tr></thead><tbody>${best}</tbody></table>
+      <h2>Last rounds</h2><table class="prog times"><thead><tr><th>Date</th><th>Cards</th><th>Time</th><th>First try</th></tr></thead><tbody>${last}</tbody></table>${before}`;
   }
 
   function finishTimed() {
     const s = session, id = s.deckIds[0], n = s.results.length, got = s.results.filter(Boolean).length, missed = n - got;
     clearTimeout(pad.timer); clockRun(false);
     const whole = n === s.queue.length, ms = Math.round(s.clock.ms), old = fastest(rounds(id, n));
-    if (whole) { store.times[id] = [...rounds(id), { d: today(), n, ms, ok: got }].slice(-500); save(); }
+    if (whole) { store.times[timesKey(id)] = [...rounds(id), { d: today(), n, ms, ok: got }].slice(-500); save(); }
     const verdict = !whole ? 'You ended this round early, so its time is not saved.'
       : old === null ? `First time for ${n} cards. This is the one to beat.`
       : ms < old ? `New fastest time for ${n} cards. It was ${timeText(old)}.`
       : `Your fastest for ${n} cards is ${timeText(old)}.`;
     const slow = s.splits.slice().sort((a, b) => b.ms - a.ms).slice(0, 3).map(x => `<li>${rich(x.front)} = ${rich(x.back)} <span class="muted">${timeText(x.ms)}</span></li>`).join('');
     screen(`
-      <header class="top">${btn('← ' + esc(s.title), 'deck', 'quiet', `data-id="${id}"`)}<h1>Round done</h1></header>
+      <header class="top">${btn('← ' + esc(DECKS[id].name), 'deck', 'quiet', `data-id="${id}"`)}<h1>Round done</h1></header>
       <div class="mosaic" aria-hidden="true">${s.results.map(ok => `<i class="${ok ? 'won' : ''}"></i>`).join('')}</div>
       ${whole ? `<p class="bigtime">${timeText(ms)}</p>` : ''}
       <p class="hook">${verdict}</p>
@@ -629,11 +715,13 @@
     else if (a === 'size') { store.settings.size = +b.dataset.n; save(); deckScreen(currentDeck()); }
     else if (a === 'by') { store.settings.by = Object.assign({}, store.settings.by, { [id]: b.dataset.v }); save(); deckScreen(id); }
     else if (a === 'theme') { store.settings.theme = b.dataset.v; save(); applyTheme(); about(); }
-    else if (a === 'start') startRound([id], DECKS[id].name);
+    else if (a === 'start') startRound([id], DECKS[id].name + (levelOf(id) ? `, Level ${levelOf(id)}` : ''));
     else if (a === 'mix') { const t = TILES.find(x => x.id === id); startRound(t.decks.filter(x => DECKS[x]), t.name); }
     else if (a === 'review') startRound(allDeckIds(), 'Review', true);
-    else if (a === 'check') checkTyped();
-    else if (a === 'giveup') checkTyped(true);
+    else if (a === 'level') { store.settings.lv = Object.assign({}, store.settings.lv, { [id]: +b.dataset.n }); save(); deckScreen(id); }
+    else if (a === 'topic') { store.settings.tp = Object.assign({}, store.settings.tp, { [id]: b.dataset.v }); save(); deckScreen(id); }
+    else if (a === 'hear') { wakeSound(); playChord(session.queue[session.i].c.sound); }
+    else if (a === 'check' || a === 'giveup') (document.querySelector('.piano') ? checkHands : checkTyped)(a === 'giveup');
     else if (a === 'pick') { if (!session.queue[session.i].revealed) reveal(+b.dataset.k); }
     else if (a === 'next') grade(b.dataset.ok === '1');
     else if (a === 'end') { if (pad) clearTimeout(pad.timer); if (session) clearTimeout(session.timer); if (session && session.results.length) finish(); else home(); }
@@ -661,5 +749,5 @@
   $paper.innerHTML = '<p class="muted">Opening the cards…</p>';
   setPlate('Card Room', '');
   loadDecks().then(home);
-  window.CardRoom = { DECKS, TILES, stats, get store() { return store; } }; // for checks
+  window.CardRoom = { DECKS, TILES, stats, cardsNow, pressed: () => hands, get store() { return store; } }; // for checks
 })();

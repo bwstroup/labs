@@ -44,7 +44,7 @@ Code copies Version and Date into each app with `python3 tools/sync_versions.py`
 | Engineering Lab | WGT-127 | `engineering-lab` | free | v3 | 2026-12-10 |
 | Life Lab | WGT-145 | `life-lab` | free | v4 | 2026-12-20 |
 | Pattern Lab | WGT-146 | `pattern-lab` | free | v2 | 2026-12-20 |
-| Card Room | WGT-147 | `card-room` | free | v8 | 2026-12-27 |
+| Card Room | WGT-147 | `card-room` | free | v9 | 2026-12-29 |
 | Atlas Lab | WGT-148 | `atlas-lab` | free | v1 | 2026-12-28 |
 
 ## Where the starting versions came from (December 2, 2026)
