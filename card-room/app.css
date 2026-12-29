@@ -226,3 +226,11 @@ table.times td, table.times th { width: auto !important; font-variant-numeric: t
 .hold.holding { box-shadow: inset 0 0 0 3px var(--t-copper-deep); transition: box-shadow 2s linear; }
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+/* Long formulas stay inside their box; app.js draws one that is still too wide a little smaller. */
+.opt > .opt-a { flex: 1 1 0; min-width: 0; }
+.peek > div { min-width: 0; }
+/* Only the button itself takes the tap: the hidden edge of a root sign must not cover the answer above it. */
+button.opt * { pointer-events: none; }
+.katex-mathml { left: 0; }
+.front, .back, .why, .peek-q, .peek-a { max-width: 100%; }

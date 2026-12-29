@@ -100,6 +100,22 @@
     });
     return out;
   }
+  // A formula cannot break in the middle of a fraction or bracket. One too wide for its box is drawn smaller, down to 65%.
+  function fitMath(root) {
+    root.querySelectorAll('.katex').forEach(k => {
+      const box = k.closest('.opt, .front, .back, .why, .peek-q, .peek-a, #hint'); if (!box) return;
+      k.style.fontSize = '';
+      const cs = getComputedStyle(box), b = box.getBoundingClientRect();
+      const left = b.left + parseFloat(cs.paddingLeft), right = b.right - parseFloat(cs.paddingRight);
+      let need = 1;
+      k.querySelectorAll('.base').forEach(e => { const q = e.getBoundingClientRect(); if (q.right > right + 1) need = Math.min(need, (right - Math.max(left, Math.min(q.left, right - 1))) / q.width); });
+      if (need < 1) k.style.fontSize = Math.max(0.65, need * 0.98) * 1.05 + 'em';
+    });
+  }
+  const refit = () => fitMath($paper);
+  new MutationObserver(refit).observe($paper, { childList: true, subtree: true });
+  window.addEventListener('resize', refit);
+  if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', refit);
   let lastRender = null;
   function rerender() { if (lastRender) lastRender(); }
 
@@ -345,7 +361,7 @@
     const initials = /^lang-(acronyms|phrases)/.test(item.id) || c.pool === 'kana-word';
     const pic = c.img ? `<figure class="pic"><img src="${esc(c.img)}" alt="${esc(c.imgAlt || '')}"></figure>` : c.svg ? `<div class="pic">${c.svg}</div>` : c.ask ? `<div id="scheme">${scheme(item.id, c, false)}</div>` : '';
     const progress = `<div class="progress" aria-label="Card ${s.i + 1} of ${s.queue.length}">${s.queue.map((_, k) => `<i class="${k < s.i ? 'done' : k === s.i ? 'now' : ''}"></i>`).join('')}</div>`;
-    const answerArea = () => `<div class="opts ${c.ask === 'prod' ? 'drawn' : ''}">${ch.opts.map((o, k) => `<button class="opt" data-act="pick" data-k="${k}">${letter(c, k)}${answerHtml(c, o)}</button>`).join('')}</div>${c.hint ? `<div id="hint">${item.hinted ? hintText(c) : btn('Hint', 'hint', 'quiet')}</div>` : ''}`;
+    const answerArea = () => `<div class="opts ${c.ask === 'prod' ? 'drawn' : ''}">${ch.opts.map((o, k) => `<button class="opt" data-act="pick" data-k="${k}">${letter(c, k)}<span class="opt-a">${answerHtml(c, o)}</span></button>`).join('')}</div>${c.hint ? `<div id="hint">${item.hinted ? hintText(c) : btn('Hint', 'hint', 'quiet')}</div>` : ''}`;
     const render = () => {
       screen(`
         <header class="top">${btn('End round', 'end', 'quiet')}<span class="count">${s.i + 1} of ${s.queue.length}</span></header>
@@ -371,7 +387,7 @@
     document.getElementById('answer').innerHTML = `<div class="opts ${c.ask === 'prod' ? 'drawn' : ''}">${ch.opts.map((o, k) => {
         const cls = k === ch.answer ? 'opt right' : k === pick ? 'opt wrong' : 'opt dim';
         const mark = k === ch.answer ? '<span class="mark" aria-hidden="true">✓</span>' : k === pick ? '<span class="mark" aria-hidden="true">○</span>' : '';
-        return `<div class="${cls}">${mark}${letter(c, k)}${answerHtml(c, o)}</div>`;
+        return `<div class="${cls}">${mark}${letter(c, k)}<span class="opt-a">${answerHtml(c, o)}</span></div>`;
       }).join('')}</div>
       <p class="verdict ${ok ? 'good' : 'not-yet'}" role="status">${ok ? 'Right.' : 'Not yet. The answer is marked with a check.'}</p>
       ${moveOn ? '' : more(c, c.right) + `<div class="row">${btn('Next', 'next', 'primary', `data-ok="${ok ? 1 : 0}"`)}</div>`}`;
@@ -757,5 +773,5 @@
   $paper.innerHTML = '<p class="muted">Opening the cards…</p>';
   setPlate('Card Room', '');
   loadDecks().then(home);
-  window.CardRoom = { DECKS, TILES, stats, cardsNow, pressed: () => hands, get store() { return store; } }; // for checks
+  window.CardRoom = { fitMath, DECKS, TILES, stats, cardsNow, pressed: () => hands, get store() { return store; } }; // for checks
 })();

@@ -7,54 +7,12 @@
     "Math Lab",
     "Engineering Lab"
   ],
+  "levels": [
+    "Arrows, grids and one-step answers",
+    "Systems, determinants and eigenvalues",
+    "Contest-style matrix puzzles"
+  ],
   "cards": [
-    {
-      "id": "l1-split",
-      "front": "Why is \\(r\\times(c_1+c_2)=r\\times c_1+r\\times c_2\\)?",
-      "back": "Split the array's columns into two blocks and count each block.",
-      "why": "Counting an array by rows or by columns gives the same total: r × c = c × r.",
-      "from": "Math Lab · Arrays: counting in rows and columns",
-      "wrong": [
-        "Split the array's rows into two blocks and count each block.",
-        "Turn the array on its side, so its rows become columns.",
-        "Stack two copies of the array and halve the total count."
-      ]
-    },
-    {
-      "id": "l2-walk",
-      "front": "Walk 3 east and 1 north, then 1 east and 2 north. Where do you end up, counting east first?",
-      "back": "(4, 3)",
-      "why": "Add east parts and north parts separately: \\((3,1)+(1,2)=(3+1,\\,1+2)=(4,3)\\).",
-      "choices": [
-        "(4, 3)",
-        "(3, 2)",
-        "(4, 2)"
-      ],
-      "answer": 0,
-      "from": "Math Lab · Vectors: adding and scaling arrows"
-    },
-    {
-      "id": "l2-add-scale",
-      "front": "How do you add two vectors, and scale one by a number?",
-      "back": "Add matching parts: \\((u_1+v_1,\\,u_2+v_2)\\). Scale every part: \\(a\\mathbf u=(au_1,\\,au_2)\\).",
-      "from": "Math Lab · Vectors: adding and scaling arrows",
-      "wrong": [
-        "Add matching parts: \\((u_1+v_1,\\,u_2+v_2)\\). Scale the first part: \\(a\\mathbf u=(au_1,\\,u_2)\\).",
-        "Add each vector's parts: \\((u_1+u_2,\\,v_1+v_2)\\). Scale every part: \\(a\\mathbf u=(au_1,\\,au_2)\\).",
-        "Add matching parts: \\((u_1+v_1,\\,u_2+v_2)\\). Shift every part: \\(a\\mathbf u=(a+u_1,\\,a+u_2)\\)."
-      ]
-    },
-    {
-      "id": "l2-combination",
-      "front": "What is a linear combination of u and v?",
-      "back": "A mix \\(a\\mathbf u+b\\mathbf v=(au_1+bv_1,\\,au_2+bv_2)\\).",
-      "from": "Math Lab · Vectors: adding and scaling arrows",
-      "wrong": [
-        "A mix \\(a\\mathbf u+b\\mathbf v=(au_1+bu_2,\\,av_1+bv_2)\\).",
-        "A product \\(a\\mathbf u\\cdot b\\mathbf v=ab(u_1v_1+u_2v_2)\\).",
-        "A shift \\(\\mathbf u+\\mathbf v+(a,b)=(u_1+v_1+a,\\,u_2+v_2+b)\\)."
-      ]
-    },
     {
       "id": "m3-ropes",
       "front": "Two ropes each pull with 100 N on a ring, at right angles to each other. How big is the combined pull?",
@@ -66,7 +24,9 @@
         "200 N"
       ],
       "answer": 1,
-      "from": "Engineering Lab · Vectors and equilibrium"
+      "from": "Engineering Lab · Vectors and equilibrium",
+      "lv": 1,
+      "hint": "The two pulls are the legs of a right triangle."
     },
     {
       "id": "m3-components",
@@ -77,18 +37,8 @@
         "Add their magnitudes, never their components.",
         "Add their magnitudes and average their angles.",
         "Multiply their magnitudes by the angle between."
-      ]
-    },
-    {
-      "id": "m3-equilibrium",
-      "front": "What does equilibrium look like when the force arrows are drawn head to tail?",
-      "back": "The polygon closes.",
-      "from": "Engineering Lab · Vectors and equilibrium",
-      "wrong": [
-        "The polygon stays open.",
-        "The arrows are all parallel.",
-        "The arrows are equal."
-      ]
+      ],
+      "lv": 1
     },
     {
       "id": "g10-perp",
@@ -101,7 +51,9 @@
         "You cannot tell from coordinates"
       ],
       "answer": 0,
-      "from": "Math Lab · Vectors: length, angle and the dot product"
+      "from": "Math Lab · Vectors: length, angle and the dot product",
+      "lv": 1,
+      "hint": "Multiply matching parts and add."
     },
     {
       "id": "g10-length",
@@ -113,54 +65,9 @@
         "\\(|\\mathbf a|=\\sqrt{a_1+a_2}\\)",
         "\\(|\\mathbf a|=\\sqrt{a_1^2-a_2^2}\\)",
         "\\(|\\mathbf a|=|a_1|+|a_2|\\)"
-      ]
-    },
-    {
-      "id": "g10-dot",
-      "front": "Give the dot product of a and b two ways.",
-      "back": "\\(\\mathbf a\\cdot\\mathbf b=a_1b_1+a_2b_2=|\\mathbf a||\\mathbf b|\\cos\\theta\\)",
-      "why": "In words: how much of one vector lies along the other. A dot product of 0 means a right angle.",
-      "from": "Math Lab · Vectors: length, angle and the dot product",
-      "wrong": [
-        "\\(\\mathbf a\\cdot\\mathbf b=a_1b_1+a_2b_2=|\\mathbf a||\\mathbf b|\\sin\\theta\\)",
-        "\\(\\mathbf a\\cdot\\mathbf b=a_1b_2+a_2b_1=|\\mathbf a||\\mathbf b|\\cos\\theta\\)",
-        "\\(\\mathbf a\\cdot\\mathbf b=a_1b_2-a_2b_1=|\\mathbf a||\\mathbf b|\\sin\\theta\\)"
-      ]
-    },
-    {
-      "id": "l3-double",
-      "front": "The matrix with columns (2, 0) and (0, 2) does what to a square?",
-      "back": "Doubles every side",
-      "why": "It sends (1, 0) to (2, 0) and (0, 1) to (0, 2): every length along each axis doubles, so every side of the square doubles.",
-      "choices": [
-        "Doubles every side",
-        "Turns it",
-        "Flips it"
       ],
-      "answer": 0,
-      "from": "Math Lab · Matrices: a grid of numbers that moves the plane"
-    },
-    {
-      "id": "l3-apply",
-      "front": "What does the matrix with rows (a, b) and (c, d) do to the point (x, y)?",
-      "back": "Sends it to (ax + by, cx + dy).",
-      "from": "Math Lab · Matrices: a grid of numbers that moves the plane",
-      "wrong": [
-        "Sends it to (ax + cy, bx + dy).",
-        "Sends it to (ay + bx, cy + dx).",
-        "Sends it to (ax + dy, bx + cy)."
-      ]
-    },
-    {
-      "id": "l3-columns",
-      "front": "What do the columns of a matrix tell you?",
-      "back": "Where the unit vectors land: column 1 is where (1, 0) goes, column 2 where (0, 1) goes.",
-      "from": "Math Lab · Matrices: a grid of numbers that moves the plane",
-      "wrong": [
-        "Where the unit vectors land: column 1 is where (0, 1) goes, column 2 where (1, 0) goes.",
-        "What lands on the unit vectors: column 1 is sent to (1, 0), column 2 is sent to (0, 1).",
-        "Which directions stay fixed: column 1 and column 2 are stretched but not turned."
-      ]
+      "lv": 1,
+      "hint": "Draw the arrow as the long side of a right triangle."
     },
     {
       "id": "pl-lin-col",
@@ -173,31 +80,9 @@
         "(3, 4)"
       ],
       "answer": 0,
-      "from": "Math Lab · Find my level: Linear algebra"
-    },
-    {
-      "id": "l3-product",
-      "front": "In the product AB, which move happens first, and does order matter?",
-      "back": "B first, then A; and usually AB ≠ BA.",
-      "why": "Entry (i, j) of AB is row i of A times column j of B.",
-      "from": "Math Lab · Matrices: a grid of numbers that moves the plane",
-      "wrong": [
-        "A first, then B; and usually AB ≠ BA.",
-        "B first, then A; and in general AB = BA.",
-        "A first, then B; and in general AB = BA."
-      ]
-    },
-    {
-      "id": "geo-rotation",
-      "front": "What matrix turns the plane by an angle t?",
-      "back": "\\(\\begin{pmatrix}\\cos t&-\\sin t\\\\ \\sin t&\\cos t\\end{pmatrix}\\)",
-      "why": "Reflection in the x-axis is \\(\\begin{pmatrix}1&0\\\\0&-1\\end{pmatrix}\\).",
-      "from": "Math Lab · Moves as rules on coordinates",
-      "wrong": [
-        "\\(\\begin{pmatrix}\\cos t&\\sin t\\\\ -\\sin t&\\cos t\\end{pmatrix}\\)",
-        "\\(\\begin{pmatrix}\\cos t&\\sin t\\\\ \\sin t&-\\cos t\\end{pmatrix}\\)",
-        "\\(\\begin{pmatrix}\\sin t&-\\cos t\\\\ \\cos t&\\sin t\\end{pmatrix}\\)"
-      ]
+      "from": "Math Lab · Find my level: Linear algebra",
+      "lv": 1,
+      "hint": "Which entries survive when they are multiplied by 1 and 0?"
     },
     {
       "id": "l4-system",
@@ -210,7 +95,9 @@
         "8"
       ],
       "answer": 0,
-      "from": "Math Lab · Systems of equations: where lines meet"
+      "from": "Math Lab · Systems of equations: where lines meet",
+      "lv": 1,
+      "hint": "Add the two equations."
     },
     {
       "id": "m9-axb",
@@ -221,29 +108,8 @@
         "\\(A\\mathbf x=\\lambda\\mathbf x\\)",
         "\\(A+\\mathbf x=\\mathbf b\\)",
         "\\(\\mathbf x^TA\\mathbf x=b\\)"
-      ]
-    },
-    {
-      "id": "l4-cramer",
-      "front": "Cramer's rule: solve \\(ax+by=e\\), \\(cx+dy=f\\).",
-      "back": "\\(x=\\frac{ed-bf}{ad-bc}\\), \\(y=\\frac{af-ce}{ad-bc}\\), when \\(ad-bc\\neq0\\).",
-      "from": "Math Lab · Systems of equations: where lines meet",
-      "wrong": [
-        "\\(x=\\frac{af-ce}{ad-bc}\\), \\(y=\\frac{ed-bf}{ad-bc}\\), when \\(ad-bc\\neq0\\).",
-        "\\(x=\\frac{ed+bf}{ad+bc}\\), \\(y=\\frac{af+ce}{ad+bc}\\), when \\(ad+bc\\neq0\\).",
-        "\\(x=\\frac{bf-ed}{ad-bc}\\), \\(y=\\frac{ce-af}{ad-bc}\\), when \\(ad-bc\\neq0\\)."
-      ]
-    },
-    {
-      "id": "l4-det-zero",
-      "front": "For a 2 × 2 system, what does ad − bc = 0 mean?",
-      "back": "No unique solution: the lines are parallel (none) or the same line (infinitely many).",
-      "from": "Math Lab · Systems of equations: where lines meet",
-      "wrong": [
-        "A unique solution: the lines cross at right angles (once only).",
-        "No solution at all: the lines are parallel (and cannot be the same line).",
-        "A unique solution: both lines pass through the origin (x = 0 and y = 0)."
-      ]
+      ],
+      "lv": 1
     },
     {
       "id": "l5-area",
@@ -256,7 +122,9 @@
         "1"
       ],
       "answer": 0,
-      "from": "Math Lab · The determinant: how much a matrix scales area"
+      "from": "Math Lab · The determinant: how much a matrix scales area",
+      "lv": 1,
+      "hint": "See where the two sides of the square go."
     },
     {
       "id": "l5-det",
@@ -267,19 +135,8 @@
         "\\(\\det A=ad+bc\\)",
         "\\(\\det A=ab-cd\\)",
         "\\(\\det A=ac-bd\\)"
-      ]
-    },
-    {
-      "id": "l5-meaning",
-      "front": "What does the determinant tell you geometrically?",
-      "back": "How much the matrix scales area: new area = |ad − bc| × old area.",
-      "why": "Negative: the plane is flipped. Zero: it is flattened onto a line.",
-      "from": "Math Lab · The determinant: how much a matrix scales area",
-      "wrong": [
-        "How much the matrix scales length: new length = |ad − bc| × old length.",
-        "How much the matrix scales area: new area = (ad − bc)² × old area.",
-        "How far the matrix turns the plane: new angle = old angle + (ad − bc)."
-      ]
+      ],
+      "lv": 1
     },
     {
       "id": "pl-lin-det",
@@ -292,112 +149,9 @@
         "10"
       ],
       "answer": 1,
-      "from": "Math Lab · Find my level: Linear algebra"
-    },
-    {
-      "id": "l5-inverse",
-      "front": "Inverse of the 2 × 2 matrix with rows (a, b) and (c, d)?",
-      "back": "\\(\\frac{1}{ad-bc}\\begin{pmatrix}d&-b\\\\-c&a\\end{pmatrix}\\), when \\(ad-bc\\neq0\\).",
-      "from": "Math Lab · The determinant: how much a matrix scales area",
-      "wrong": [
-        "\\(\\frac{1}{ad-bc}\\begin{pmatrix}a&-b\\\\-c&d\\end{pmatrix}\\), when \\(ad-bc\\neq0\\).",
-        "\\(\\frac{1}{ad-bc}\\begin{pmatrix}d&-c\\\\-b&a\\end{pmatrix}\\), when \\(ad-bc\\neq0\\).",
-        "\\(\\frac{1}{ad-bc}\\begin{pmatrix}-d&b\\\\c&-a\\end{pmatrix}\\), when \\(ad-bc\\neq0\\)."
-      ]
-    },
-    {
-      "id": "l5-product",
-      "front": "\\(\\det(AB)\\) = ?",
-      "back": "\\(\\det A\\cdot\\det B\\)",
-      "why": "Doing two moves multiplies their area factors.",
-      "from": "Math Lab · The determinant: how much a matrix scales area",
-      "wrong": [
-        "\\(\\det A+\\det B\\)",
-        "\\(\\frac{\\det A}{\\det B}\\)",
-        "\\(-\\det A\\cdot\\det B\\)"
-      ]
-    },
-    {
-      "id": "l6-reach",
-      "front": "Using any amounts of the arrows (1, 2) and (2, 4), can you reach the point (1, 0)?",
-      "back": "No",
-      "why": "\\((2,4)=2\\times(1,2)\\), so every mix is a multiple of \\((1,2)\\) and stays on the line \\(y=2x\\). The point \\((1,0)\\) is not on it.",
-      "choices": [
-        "No",
-        "Yes",
-        "Only with negative amounts"
-      ],
-      "answer": 0,
-      "from": "Math Lab · Vector spaces: span, independence and basis"
-    },
-    {
-      "id": "l6-span",
-      "front": "What is the span of a set of vectors?",
-      "back": "All their mixes (linear combinations).",
-      "from": "Math Lab · Vector spaces: span, independence and basis",
-      "wrong": [
-        "All vectors at right angles to them.",
-        "All their whole-number mixes (integer amounts).",
-        "All their pairwise dot products."
-      ]
-    },
-    {
-      "id": "l6-independent",
-      "front": "When are vectors linearly independent?",
-      "back": "When the only mix that gives zero uses all-zero amounts.",
-      "from": "Math Lab · Vector spaces: span, independence and basis",
-      "wrong": [
-        "When some mix that gives zero uses nonzero amounts.",
-        "When no two of them point along the same line.",
-        "When every vector in the space is a mix of them."
-      ]
-    },
-    {
-      "id": "l6-basis",
-      "front": "What is a basis?",
-      "back": "A set of vectors that is independent and spans the space.",
-      "from": "Math Lab · Vector spaces: span, independence and basis",
-      "wrong": [
-        "A set of vectors that is dependent and spans the space.",
-        "A set of unit vectors that need not span the space.",
-        "A set of vectors that contains every vector in the space."
-      ]
-    },
-    {
-      "id": "l6-plane-basis",
-      "front": "When are (a, c) and (b, d) a basis of the plane?",
-      "back": "Exactly when \\(ad-bc\\neq0\\).",
-      "from": "Math Lab · Vector spaces: span, independence and basis",
-      "wrong": [
-        "Exactly when \\(ad-bc=1\\).",
-        "Exactly when \\(ab+cd=0\\).",
-        "Exactly when \\(ad+bc\\neq0\\)."
-      ]
-    },
-    {
-      "id": "pl-lin-dim",
-      "front": "The dimension of the space of polynomials of degree at most 4 is:",
-      "back": "5",
-      "why": "Basis 1, x, x², x³, x⁴: five of them.",
-      "choices": [
-        "16",
-        "5",
-        "4"
-      ],
-      "answer": 1,
-      "from": "Math Lab · Find my level: Linear algebra"
-    },
-    {
-      "id": "l6-dim-matrices",
-      "front": "What is the dimension of the space of m × n matrices?",
-      "back": "mn",
-      "why": "Dimension is the number of vectors in a basis: the plane has 2.",
-      "from": "Math Lab · Vector spaces: span, independence and basis",
-      "wrong": [
-        "m + n",
-        "min(m, n)",
-        "n²"
-      ]
+      "from": "Math Lab · Find my level: Linear algebra",
+      "lv": 1,
+      "hint": "Multiply along the diagonals and subtract."
     },
     {
       "id": "l7-eigen",
@@ -410,41 +164,9 @@
         "(1, 2)"
       ],
       "answer": 0,
-      "from": "Math Lab · Eigenvalues: the arrows a matrix only stretches"
-    },
-    {
-      "id": "l7-def",
-      "front": "What is an eigenvector of A?",
-      "back": "A nonzero v with \\(A\\mathbf v=\\lambda\\mathbf v\\): A only stretches it, by λ.",
       "from": "Math Lab · Eigenvalues: the arrows a matrix only stretches",
-      "wrong": [
-        "A nonzero v with \\(A\\mathbf v=\\mathbf v+\\lambda\\): A only shifts it, by λ.",
-        "A nonzero v with \\(|A\\mathbf v|=|\\mathbf v|\\): A only turns it, by λ.",
-        "A nonzero v with \\(A\\mathbf v\\cdot\\mathbf v=0\\): A turns it by a right angle."
-      ]
-    },
-    {
-      "id": "l7-char",
-      "front": "Characteristic equation of the 2 × 2 matrix with rows (a, b), (c, d)?",
-      "back": "\\(\\lambda^2-(a+d)\\lambda+(ad-bc)=0\\)",
-      "why": "So \\(\\lambda=\\frac{T\\pm\\sqrt{T^2-4D}}{2}\\) with \\(T=a+d\\), \\(D=ad-bc\\).",
-      "from": "Math Lab · Eigenvalues: the arrows a matrix only stretches",
-      "wrong": [
-        "\\(\\lambda^2+(a+d)\\lambda+(ad-bc)=0\\)",
-        "\\(\\lambda^2-(ad-bc)\\lambda+(a+d)=0\\)",
-        "\\(\\lambda^2-(a+d)\\lambda-(ad-bc)=0\\)"
-      ]
-    },
-    {
-      "id": "l7-sum-product",
-      "front": "What do the eigenvalues of a 2 × 2 matrix add up to, and multiply to?",
-      "back": "Sum = trace a + d; product = determinant ad − bc.",
-      "from": "Math Lab · Eigenvalues: the arrows a matrix only stretches",
-      "wrong": [
-        "Sum = determinant ad − bc; product = trace a + d.",
-        "Sum = trace a + d; product = diagonal product ad.",
-        "Sum = off-diagonal total b + c; product = determinant ad − bc."
-      ]
+      "lv": 1,
+      "hint": "Apply the matrix to each arrow and compare directions."
     },
     {
       "id": "pl-lin-eigen",
@@ -457,7 +179,1086 @@
         "3 and 5"
       ],
       "answer": 2,
-      "from": "Math Lab · Find my level: Linear algebra"
+      "from": "Math Lab · Find my level: Linear algebra",
+      "lv": 1,
+      "hint": "See what happens to arrows along the axes."
+    },
+    {
+      "id": "l1-subtract",
+      "lv": 1,
+      "front": "(5, 2) − (1, 6) = ?",
+      "back": "(4, −4)",
+      "wrong": [
+        "(4, 4)",
+        "(−4, 4)",
+        "(6, 8)"
+      ],
+      "hint": "Work on each coordinate separately and keep the order.",
+      "why": "5 − 1 = 4 and 2 − 6 = −4.",
+      "from": "Written for Card Room · Vectors"
+    },
+    {
+      "id": "l1-scale",
+      "lv": 1,
+      "front": "3 × (2, −1) = ?",
+      "back": "(6, −3)",
+      "wrong": [
+        "(5, 2)",
+        "(6, −1)",
+        "(6, 3)"
+      ],
+      "hint": "Every part of the arrow is stretched, not just the first.",
+      "why": "Multiply each part by 3: (6, −3).",
+      "from": "Written for Card Room · Vectors"
+    },
+    {
+      "id": "l1-length",
+      "lv": 1,
+      "front": "What is the length of the vector (6, 8)?",
+      "back": "10",
+      "wrong": [
+        "14",
+        "100",
+        "48"
+      ],
+      "hint": "The two parts are the legs of a right triangle.",
+      "why": "√(36 + 64) = √100 = 10.",
+      "from": "Written for Card Room · Vectors"
+    },
+    {
+      "id": "l1-dot",
+      "lv": 1,
+      "front": "(2, 3) · (4, 1) = ?",
+      "back": "11",
+      "wrong": [
+        "14",
+        "25",
+        "24"
+      ],
+      "hint": "Multiply matching parts, then add.",
+      "why": "2×4 + 3×1 = 8 + 3 = 11.",
+      "from": "Written for Card Room · Dot product"
+    },
+    {
+      "id": "l1-apply",
+      "lv": 1,
+      "front": "The matrix \\(\\begin{pmatrix}2&1\\\\ 0&3\\end{pmatrix}\\) sends the point (1, 4) to where?",
+      "back": "(6, 12)",
+      "wrong": [
+        "(2, 13)",
+        "(2, 12)",
+        "(6, 15)"
+      ],
+      "hint": "Each row of the matrix is dotted with the point.",
+      "why": "Row 1: 2×1 + 1×4 = 6. Row 2: 0×1 + 3×4 = 12.",
+      "from": "Written for Card Room · Matrices"
+    },
+    {
+      "id": "l1-trace",
+      "lv": 1,
+      "front": "What is the trace of \\(\\begin{pmatrix}1&2&3\\\\ 4&5&6\\\\ 7&8&9\\end{pmatrix}\\)?",
+      "back": "15",
+      "wrong": [
+        "6",
+        "12",
+        "9"
+      ],
+      "hint": "Only the main diagonal matters.",
+      "why": "The trace is the sum of the main diagonal: 1 + 5 + 9 = 15.",
+      "from": "Written for Card Room · Matrices"
+    },
+    {
+      "id": "l1-transpose",
+      "lv": 1,
+      "front": "A has rows (1, 2, 3) and (4, 5, 6). What is the entry in row 1, column 2 of the transpose Aᵀ?",
+      "back": "4",
+      "wrong": [
+        "2",
+        "5",
+        "3"
+      ],
+      "hint": "Transposing turns rows into columns.",
+      "why": "Row 1, column 2 of Aᵀ is row 2, column 1 of A, which is 4.",
+      "from": "Written for Card Room · Matrices"
+    },
+    {
+      "id": "l1-shape",
+      "lv": 1,
+      "front": "A is a 2 × 3 matrix and B is a 3 × 4 matrix. What is the size of AB?",
+      "back": "2 × 4",
+      "wrong": [
+        "3 × 3",
+        "4 × 2",
+        "6 × 12"
+      ],
+      "hint": "The inner sizes must match, and then they disappear.",
+      "why": "Rows come from A and columns from B: 2 × 4.",
+      "from": "Written for Card Room · Matrices"
+    },
+    {
+      "id": "l1-diag-det",
+      "lv": 1,
+      "front": "A diagonal 3 × 3 matrix has 2, 3 and 4 on its diagonal. What is its determinant?",
+      "back": "24",
+      "wrong": [
+        "9",
+        "12",
+        "0"
+      ],
+      "hint": "Think of a unit cube stretched along each axis.",
+      "why": "The cube becomes a 2 × 3 × 4 box, so the volume factor is 24.",
+      "from": "Written for Card Room · Determinants"
+    },
+    {
+      "id": "l1-three-d-length",
+      "lv": 1,
+      "front": "What is the length of the vector (2, 3, 6)?",
+      "back": "7",
+      "wrong": [
+        "11",
+        "49",
+        "√13"
+      ],
+      "hint": "Pythagoras works in three dimensions too.",
+      "why": "√(4 + 9 + 36) = √49 = 7.",
+      "from": "Written for Card Room · Vectors"
+    },
+    {
+      "id": "l1-unit",
+      "lv": 1,
+      "front": "What is the unit vector in the direction of (3, 4)?",
+      "back": "(3/5, 4/5)",
+      "wrong": [
+        "(3/7, 4/7)",
+        "(1, 1)",
+        "(3/25, 4/25)"
+      ],
+      "hint": "Shrink the arrow until its length is 1.",
+      "why": "The length is 5, so divide each part by 5.",
+      "from": "Written for Card Room · Vectors"
+    },
+    {
+      "id": "l1-perpendicular",
+      "lv": 1,
+      "front": "For which k are (k, 2) and (3, −6) at right angles?",
+      "back": "4",
+      "wrong": [
+        "−4",
+        "−1",
+        "1"
+      ],
+      "hint": "What must the dot product be?",
+      "why": "3k − 12 = 0, so k = 4. (k = −1 makes them parallel.)",
+      "from": "Written for Card Room · Dot product"
+    },
+    {
+      "id": "l1-swap-coordinates",
+      "lv": 1,
+      "front": "The matrix \\(\\begin{pmatrix}0&1\\\\ 1&0\\end{pmatrix}\\) sends the point (5, 2) to where?",
+      "back": "(2, 5)",
+      "wrong": [
+        "(5, 2)",
+        "(−2, 5)",
+        "(−5, 2)"
+      ],
+      "hint": "Take each row in turn and see which coordinate it picks out.",
+      "why": "Row 1 picks out the second coordinate and row 2 the first. It is reflection in the line y = x.",
+      "from": "Written for Card Room · Matrices"
+    },
+    {
+      "id": "l1-quarter-turn",
+      "lv": 1,
+      "front": "The point (3, 1) is turned 90° counterclockwise about the origin. Where does it land?",
+      "back": "(−1, 3)",
+      "wrong": [
+        "(1, −3)",
+        "(1, 3)",
+        "(−3, −1)"
+      ],
+      "hint": "See where (1, 0) and (0, 1) go first.",
+      "why": "A quarter turn counterclockwise sends (x, y) to (−y, x).",
+      "from": "Written for Card Room · Matrices"
+    },
+    {
+      "id": "l1-substitute",
+      "lv": 1,
+      "front": "If y = 2x and x + y = 12, what is x?",
+      "back": "4",
+      "wrong": [
+        "8",
+        "6",
+        "3"
+      ],
+      "hint": "Replace y in the second equation.",
+      "why": "x + 2x = 12 gives x = 4 (and y = 8).",
+      "from": "Written for Card Room · Systems"
+    },
+    {
+      "id": "l1-parallel-lines",
+      "lv": 1,
+      "front": "How many solutions does the system x + y = 3, 2x + 2y = 8 have?",
+      "back": "None",
+      "wrong": [
+        "Exactly one",
+        "Exactly two",
+        "Infinitely many"
+      ],
+      "hint": "Halve the second equation and compare.",
+      "why": "The second equation says x + y = 4, which contradicts x + y = 3. The lines are parallel.",
+      "from": "Written for Card Room · Systems"
+    },
+    {
+      "id": "l1-mix",
+      "lv": 1,
+      "front": "(7, 4) = a(1, 0) + b(1, 1). What is a?",
+      "back": "3",
+      "wrong": [
+        "7",
+        "4",
+        "11"
+      ],
+      "hint": "The second coordinate settles one of the unknowns at once.",
+      "why": "The second coordinate gives b = 4; then a + 4 = 7, so a = 3.",
+      "from": "Written for Card Room · Span and basis"
+    },
+    {
+      "id": "l1-det-swap",
+      "lv": 1,
+      "front": "A matrix has determinant 7. Two of its rows are swapped. What is the determinant now?",
+      "back": "−7",
+      "wrong": [
+        "7",
+        "0",
+        "1/7"
+      ],
+      "hint": "Swapping rows is like looking in a mirror.",
+      "why": "A row swap reverses orientation: the size stays the same and the sign flips.",
+      "from": "Written for Card Room · Determinants"
+    },
+    {
+      "id": "l1-det-vanish",
+      "lv": 1,
+      "front": "For which k does the matrix \\(\\begin{pmatrix}k&6\\\\ 2&3\\end{pmatrix}\\) have determinant 0?",
+      "back": "4",
+      "wrong": [
+        "9",
+        "−4",
+        "1"
+      ],
+      "hint": "Set the two diagonal products equal.",
+      "why": "3k − 12 = 0, so k = 4. Row 1 is then twice row 2.",
+      "from": "Written for Card Room · Determinants"
+    },
+    {
+      "id": "l1-det-double",
+      "lv": 1,
+      "front": "A 2 × 2 matrix A has determinant 5. What is det(2A)?",
+      "back": "20",
+      "wrong": [
+        "10",
+        "5",
+        "7"
+      ],
+      "hint": "Doubling every entry stretches the picture in both directions.",
+      "why": "Each of the two directions doubles, so the area factor is 2² × 5 = 20.",
+      "from": "Written for Card Room · Determinants"
+    },
+    {
+      "id": "l1-flatten",
+      "lv": 1,
+      "front": "The map (x, y) → (x, 0) drops every point of the plane straight onto the x-axis. What is the determinant of its matrix?",
+      "back": "0",
+      "wrong": [
+        "1",
+        "−1",
+        "1/2"
+      ],
+      "hint": "What happens to the area of a square?",
+      "why": "Every shape is flattened onto a line, so its area becomes 0.",
+      "from": "Written for Card Room · Determinants"
+    },
+    {
+      "id": "l1-undo",
+      "lv": 1,
+      "front": "A has rows (2, 0) and (0, 5). Where does A⁻¹ send (4, 10)?",
+      "back": "(2, 2)",
+      "wrong": [
+        "(8, 50)",
+        "(2, 5)",
+        "(4/5, 5)"
+      ],
+      "hint": "The inverse undoes the stretches.",
+      "why": "A stretches by 2 and by 5, so A⁻¹ divides by 2 and by 5: (4/2, 10/5) = (2, 2).",
+      "from": "Written for Card Room · Inverses"
+    },
+    {
+      "id": "l1-rank-one",
+      "lv": 1,
+      "front": "What is the rank of \\(\\begin{pmatrix}1&2\\\\ 3&6\\end{pmatrix}\\)?",
+      "back": "1",
+      "wrong": [
+        "0",
+        "2",
+        "3"
+      ],
+      "hint": "Is one row a multiple of the other?",
+      "why": "Row 2 is 3 times row 1, so there is only one independent row.",
+      "from": "Written for Card Room · Rank"
+    },
+    {
+      "id": "l1-plane-dim",
+      "lv": 1,
+      "front": "What is the dimension of the set of points (x, y, z) in ℝ³ with x + y + z = 0?",
+      "back": "2",
+      "wrong": [
+        "0",
+        "1",
+        "3"
+      ],
+      "hint": "How many coordinates can you choose freely?",
+      "why": "Choose x and y freely, and z is forced. It is a plane through the origin.",
+      "from": "Written for Card Room · Span and basis"
+    },
+    {
+      "id": "l1-stretch-factor",
+      "lv": 1,
+      "front": "A matrix sends (1, 2) to (3, 6). Which eigenvalue does this reveal?",
+      "back": "3",
+      "wrong": [
+        "2",
+        "6",
+        "1/3"
+      ],
+      "hint": "Compare the arrow after with the arrow before.",
+      "why": "(3, 6) = 3 × (1, 2), so (1, 2) is an eigenvector with eigenvalue 3.",
+      "from": "Written for Card Room · Eigenvalues"
+    },
+    {
+      "id": "l1-triangular",
+      "lv": 1,
+      "front": "What are the eigenvalues of \\(\\begin{pmatrix}4&7\\\\ 0&9\\end{pmatrix}\\)?",
+      "back": "4 and 9",
+      "wrong": [
+        "4 and 7",
+        "7 and 9",
+        "0 and 13"
+      ],
+      "hint": "Notice the zero below the diagonal.",
+      "why": "For a triangular matrix the eigenvalues are the diagonal entries.",
+      "from": "Written for Card Room · Eigenvalues"
+    },
+    {
+      "id": "l1-trace-partner",
+      "lv": 1,
+      "front": "A 2 × 2 matrix has trace 10, and one eigenvalue is 4. What is the other?",
+      "back": "6",
+      "wrong": [
+        "2.5",
+        "14",
+        "40"
+      ],
+      "hint": "What do the eigenvalues add up to?",
+      "why": "The eigenvalues add up to the trace: 10 − 4 = 6.",
+      "from": "Written for Card Room · Eigenvalues"
+    },
+    {
+      "id": "l1-square-eigen",
+      "lv": 1,
+      "front": "A has eigenvalue 3. Which number must be an eigenvalue of A²?",
+      "back": "9",
+      "wrong": [
+        "6",
+        "3",
+        "√3"
+      ],
+      "hint": "Apply A twice to the same eigenvector.",
+      "why": "A²v = A(3v) = 9v.",
+      "from": "Written for Card Room · Eigenvalues"
+    },
+    {
+      "id": "l1-shear-power",
+      "lv": 1,
+      "front": "A = \\(\\begin{pmatrix}1&1\\\\ 0&1\\end{pmatrix}\\). What is the top-right entry of A⁵?",
+      "back": "5",
+      "wrong": [
+        "16",
+        "10",
+        "32"
+      ],
+      "hint": "Work out A² and A³ and watch that entry.",
+      "why": "Each extra factor slides the plane by one more unit, so the top-right entry of Aⁿ is n.",
+      "from": "Written for Card Room · Matrices"
+    },
+    {
+      "id": "l1-biggest-stretch",
+      "lv": 1,
+      "front": "What is the largest singular value of the diagonal matrix with entries 3 and −5?",
+      "back": "5",
+      "wrong": [
+        "3",
+        "−5",
+        "15"
+      ],
+      "hint": "Singular values measure lengths.",
+      "why": "The unit circle is stretched by 3 one way and by 5 the other. A singular value is never negative.",
+      "from": "Written for Card Room · Singular values"
+    },
+    {
+      "id": "m3-equilibrium",
+      "front": "What does equilibrium look like when the force arrows are drawn head to tail?",
+      "back": "The polygon closes.",
+      "from": "Engineering Lab · Vectors and equilibrium",
+      "wrong": [
+        "The polygon stays open.",
+        "The arrows are all parallel.",
+        "The arrows are equal."
+      ],
+      "lv": 2
+    },
+    {
+      "id": "g10-dot",
+      "front": "Give the dot product of a and b two ways.",
+      "back": "\\(\\mathbf a\\cdot\\mathbf b=a_1b_1+a_2b_2=|\\mathbf a||\\mathbf b|\\cos\\theta\\)",
+      "why": "In words: how much of one vector lies along the other. A dot product of 0 means a right angle.",
+      "from": "Math Lab · Vectors: length, angle and the dot product",
+      "wrong": [
+        "\\(\\mathbf a\\cdot\\mathbf b=a_1b_1+a_2b_2=|\\mathbf a||\\mathbf b|\\sin\\theta\\)",
+        "\\(\\mathbf a\\cdot\\mathbf b=a_1b_2+a_2b_1=|\\mathbf a||\\mathbf b|\\cos\\theta\\)",
+        "\\(\\mathbf a\\cdot\\mathbf b=a_1b_2-a_2b_1=|\\mathbf a||\\mathbf b|\\sin\\theta\\)"
+      ],
+      "lv": 2
+    },
+    {
+      "id": "geo-rotation",
+      "front": "What matrix turns the plane counterclockwise by an angle t?",
+      "back": "\\(\\begin{pmatrix}\\cos t&-\\sin t\\\\ \\sin t&\\cos t\\end{pmatrix}\\)",
+      "why": "Reflection in the x-axis is \\(\\begin{pmatrix}1&0\\\\0&-1\\end{pmatrix}\\).",
+      "from": "Math Lab · Moves as rules on coordinates",
+      "wrong": [
+        "\\(\\begin{pmatrix}\\cos t&\\sin t\\\\ -\\sin t&\\cos t\\end{pmatrix}\\)",
+        "\\(\\begin{pmatrix}\\cos t&\\sin t\\\\ \\sin t&-\\cos t\\end{pmatrix}\\)",
+        "\\(\\begin{pmatrix}\\sin t&-\\cos t\\\\ \\cos t&\\sin t\\end{pmatrix}\\)"
+      ],
+      "lv": 2,
+      "hint": "Work out where (1, 0) and (0, 1) land."
+    },
+    {
+      "id": "l4-det-zero",
+      "front": "For a 2 × 2 system, what does ad − bc = 0 mean?",
+      "back": "No unique solution: the lines are parallel (none) or the same line (infinitely many).",
+      "from": "Math Lab · Systems of equations: where lines meet",
+      "wrong": [
+        "A unique solution: the lines cross at right angles (once only).",
+        "No solution at all: the lines are parallel (and cannot be the same line).",
+        "A unique solution: both lines pass through the origin (x = 0 and y = 0)."
+      ],
+      "lv": 2,
+      "hint": "Compare the slopes of the two lines."
+    },
+    {
+      "id": "l5-meaning",
+      "front": "What does the determinant tell you geometrically?",
+      "back": "How much the matrix scales area: new area = |ad − bc| × old area.",
+      "why": "Negative: the plane is flipped. Zero: it is flattened onto a line.",
+      "from": "Math Lab · The determinant: how much a matrix scales area",
+      "wrong": [
+        "How much the matrix scales length: new length = |ad − bc| × old length.",
+        "How much the matrix scales area: new area = (ad − bc)² × old area.",
+        "How far the matrix turns the plane: new angle = old angle + (ad − bc)."
+      ],
+      "lv": 2
+    },
+    {
+      "id": "l5-inverse",
+      "front": "Inverse of the 2 × 2 matrix with rows (a, b) and (c, d)?",
+      "back": "\\(\\frac{1}{ad-bc}\\begin{pmatrix}d&-b\\\\-c&a\\end{pmatrix}\\), when \\(ad-bc\\neq0\\).",
+      "from": "Math Lab · The determinant: how much a matrix scales area",
+      "wrong": [
+        "\\(\\frac{1}{ad-bc}\\begin{pmatrix}a&-b\\\\-c&d\\end{pmatrix}\\), when \\(ad-bc\\neq0\\).",
+        "\\(\\frac{1}{ad-bc}\\begin{pmatrix}d&-c\\\\-b&a\\end{pmatrix}\\), when \\(ad-bc\\neq0\\).",
+        "\\(\\frac{1}{ad-bc}\\begin{pmatrix}-d&b\\\\c&-a\\end{pmatrix}\\), when \\(ad-bc\\neq0\\)."
+      ],
+      "lv": 2,
+      "hint": "Multiply each option by the original and look for the identity."
+    },
+    {
+      "id": "l5-product",
+      "front": "\\(\\det(AB)\\) = ?",
+      "back": "\\(\\det A\\cdot\\det B\\)",
+      "why": "Doing two moves multiplies their area factors.",
+      "from": "Math Lab · The determinant: how much a matrix scales area",
+      "wrong": [
+        "\\(\\det A+\\det B\\)",
+        "\\(\\frac{\\det A}{\\det B}\\)",
+        "\\(-\\det A\\cdot\\det B\\)"
+      ],
+      "lv": 2,
+      "hint": "Do one move after the other and follow the area."
+    },
+    {
+      "id": "l6-reach",
+      "front": "Using any amounts of the arrows (1, 2) and (2, 4), can you reach the point (1, 0)?",
+      "back": "No",
+      "why": "\\((2,4)=2\\times(1,2)\\), so every mix is a multiple of \\((1,2)\\) and stays on the line \\(y=2x\\). The point \\((1,0)\\) is not on it.",
+      "choices": [
+        "No",
+        "Yes",
+        "Only with negative amounts"
+      ],
+      "answer": 0,
+      "from": "Math Lab · Vector spaces: span, independence and basis",
+      "lv": 2,
+      "hint": "How is the second arrow related to the first?"
+    },
+    {
+      "id": "l6-span",
+      "front": "What is the span of a set of vectors?",
+      "back": "All their mixes (linear combinations).",
+      "from": "Math Lab · Vector spaces: span, independence and basis",
+      "wrong": [
+        "All vectors at right angles to them.",
+        "All their whole-number mixes (integer amounts).",
+        "All their pairwise dot products."
+      ],
+      "lv": 2
+    },
+    {
+      "id": "l6-independent",
+      "front": "When are vectors linearly independent?",
+      "back": "When the only mix that gives zero uses all-zero amounts.",
+      "from": "Math Lab · Vector spaces: span, independence and basis",
+      "wrong": [
+        "When some mix that gives zero uses nonzero amounts.",
+        "When no two of them point along the same line.",
+        "When every vector in the space is a mix of them."
+      ],
+      "lv": 2
+    },
+    {
+      "id": "l6-basis",
+      "front": "What is a basis?",
+      "back": "A set of vectors that is independent and spans the space.",
+      "from": "Math Lab · Vector spaces: span, independence and basis",
+      "wrong": [
+        "A set of vectors that is dependent and spans the space.",
+        "A set of unit vectors that need not span the space.",
+        "A set of vectors that contains every vector in the space."
+      ],
+      "lv": 2
+    },
+    {
+      "id": "l6-plane-basis",
+      "front": "When are (a, c) and (b, d) a basis of the plane?",
+      "back": "Exactly when \\(ad-bc\\neq0\\).",
+      "from": "Math Lab · Vector spaces: span, independence and basis",
+      "wrong": [
+        "Exactly when \\(ad-bc=1\\).",
+        "Exactly when \\(ab+cd=0\\).",
+        "Exactly when \\(ad+bc\\neq0\\)."
+      ],
+      "lv": 2,
+      "hint": "When do the two arrows fail to point along the same line?"
+    },
+    {
+      "id": "pl-lin-dim",
+      "front": "The dimension of the space of polynomials of degree at most 4 is:",
+      "back": "5",
+      "why": "Basis 1, x, x², x³, x⁴: five of them.",
+      "choices": [
+        "16",
+        "5",
+        "4"
+      ],
+      "answer": 1,
+      "from": "Math Lab · Find my level: Linear algebra",
+      "lv": 2,
+      "hint": "Count the coefficients you can choose."
+    },
+    {
+      "id": "l6-dim-matrices",
+      "front": "What is the dimension of the space of m × n matrices?",
+      "back": "mn",
+      "why": "Dimension is the number of vectors in a basis: the plane has 2.",
+      "from": "Math Lab · Vector spaces: span, independence and basis",
+      "wrong": [
+        "m + n",
+        "min(m, n)",
+        "n²"
+      ],
+      "lv": 2,
+      "hint": "Count the entries you can choose freely."
+    },
+    {
+      "id": "l7-def",
+      "front": "What is an eigenvector of A?",
+      "back": "A nonzero v with \\(A\\mathbf v=\\lambda\\mathbf v\\): A only stretches it, by λ.",
+      "from": "Math Lab · Eigenvalues: the arrows a matrix only stretches",
+      "wrong": [
+        "A nonzero v with \\(A\\mathbf v=\\mathbf v+\\lambda\\): A only shifts it, by λ.",
+        "A nonzero v with \\(|A\\mathbf v|=|\\mathbf v|\\): A only turns it, by λ.",
+        "A nonzero v with \\(A\\mathbf v\\cdot\\mathbf v=0\\): A turns it by a right angle."
+      ],
+      "lv": 2
+    },
+    {
+      "id": "l7-sum-product",
+      "front": "What do the eigenvalues of a 2 × 2 matrix add up to, and multiply to?",
+      "back": "Sum = trace a + d; product = determinant ad − bc.",
+      "from": "Math Lab · Eigenvalues: the arrows a matrix only stretches",
+      "wrong": [
+        "Sum = determinant ad − bc; product = trace a + d.",
+        "Sum = trace a + d; product = diagonal product ad.",
+        "Sum = off-diagonal total b + c; product = determinant ad − bc."
+      ],
+      "lv": 2,
+      "hint": "Compare the characteristic equation with (λ − p)(λ − q) = 0."
+    },
+    {
+      "id": "l2-angle",
+      "lv": 2,
+      "front": "What is the angle between (1, 0, 1) and (0, 1, 1)?",
+      "back": "60°",
+      "wrong": [
+        "30°",
+        "45°",
+        "90°"
+      ],
+      "hint": "Combine the dot product with the two lengths.",
+      "why": "The dot product is 1 and each length is √2, so cos θ = 1/2.",
+      "from": "Written for Card Room · Dot product"
+    },
+    {
+      "id": "l2-two-by-two-eigen",
+      "lv": 2,
+      "front": "What are the eigenvalues of \\(\\begin{pmatrix}4&1\\\\ 2&3\\end{pmatrix}\\)?",
+      "back": "2 and 5",
+      "wrong": [
+        "3 and 4",
+        "1 and 6",
+        "−2 and −5"
+      ],
+      "hint": "You know what they add up to and what they multiply to.",
+      "why": "The sum is 7 and the product is 12 − 2 = 10, so 2 and 5.",
+      "from": "Written for Card Room · Eigenvalues"
+    },
+    {
+      "id": "l2-three-sums",
+      "lv": 2,
+      "front": "x + y = 5, y + z = 7 and x + z = 8. What is z?",
+      "back": "5",
+      "wrong": [
+        "2",
+        "3",
+        "10"
+      ],
+      "hint": "Add all three equations together.",
+      "why": "The total is 2(x + y + z) = 20, so x + y + z = 10 and z = 10 − 5 = 5.",
+      "from": "Written for Card Room · Systems"
+    },
+    {
+      "id": "l2-triangle-area",
+      "lv": 2,
+      "front": "What is the area of the triangle with corners (0, 0), (4, 1) and (2, 5)?",
+      "back": "9",
+      "wrong": [
+        "18",
+        "11",
+        "22"
+      ],
+      "hint": "The two sides from the origin span a parallelogram.",
+      "why": "The parallelogram has area |4×5 − 1×2| = 18, and the triangle is half of it.",
+      "from": "Written for Card Room · Determinants"
+    },
+    {
+      "id": "l2-projection",
+      "lv": 2,
+      "front": "What is the projection of (4, 3) onto the direction of (1, 1)?",
+      "back": "(7/2, 7/2)",
+      "wrong": [
+        "(7, 7)",
+        "(7/√2, 7/√2)",
+        "(2, 3/2)"
+      ],
+      "hint": "The answer is a multiple of (1, 1), and what is left over must be perpendicular to it.",
+      "why": "The multiple is (4 + 3)/(1 + 1) = 7/2. The leftover (1/2, −1/2) is perpendicular to (1, 1).",
+      "from": "Written for Card Room · Dot product"
+    },
+    {
+      "id": "l2-inverse-tidy",
+      "lv": 2,
+      "front": "What is the inverse of \\(\\begin{pmatrix}2&1\\\\ 5&3\\end{pmatrix}\\)?",
+      "back": "\\(\\begin{pmatrix}3&-1\\\\ -5&2\\end{pmatrix}\\)",
+      "wrong": [
+        "\\(\\begin{pmatrix}-3&1\\\\ 5&-2\\end{pmatrix}\\)",
+        "\\(\\begin{pmatrix}3&1\\\\ 5&2\\end{pmatrix}\\)",
+        "\\(\\begin{pmatrix}2&-1\\\\ -5&3\\end{pmatrix}\\)"
+      ],
+      "hint": "Find the determinant first; it is a friendly number.",
+      "why": "The determinant is 6 − 5 = 1, so just swap the diagonal entries and change the signs of the other two.",
+      "from": "Written for Card Room · Inverses"
+    },
+    {
+      "id": "l2-commutator",
+      "lv": 2,
+      "front": "A = \\(\\begin{pmatrix}1&2\\\\ 3&4\\end{pmatrix}\\) and B = \\(\\begin{pmatrix}0&1\\\\ 1&1\\end{pmatrix}\\). What is AB − BA?",
+      "back": "\\(\\begin{pmatrix}-1&-1\\\\ 0&1\\end{pmatrix}\\)",
+      "wrong": [
+        "\\(\\begin{pmatrix}1&1\\\\ 0&-1\\end{pmatrix}\\)",
+        "\\(\\begin{pmatrix}0&0\\\\ 0&0\\end{pmatrix}\\)",
+        "\\(\\begin{pmatrix}-1&0\\\\ -1&1\\end{pmatrix}\\)"
+      ],
+      "hint": "Work out both products; the order matters.",
+      "why": "AB has rows (2, 3), (4, 7) and BA has rows (3, 4), (4, 6). Subtract entry by entry.",
+      "from": "Written for Card Room · Matrices"
+    },
+    {
+      "id": "l2-det-three",
+      "lv": 2,
+      "front": "What is the determinant of \\(\\begin{pmatrix}1&2&3\\\\ 0&4&5\\\\ 1&0&6\\end{pmatrix}\\)?",
+      "back": "22",
+      "wrong": [
+        "2",
+        "24",
+        "46"
+      ],
+      "hint": "Expand along the row or column with a zero in it, and mind the alternating signs.",
+      "why": "Along the first row: 1(24 − 0) − 2(0 − 5) + 3(0 − 4) = 24 + 10 − 12 = 22.",
+      "from": "Written for Card Room · Determinants"
+    },
+    {
+      "id": "l2-box-volume",
+      "lv": 2,
+      "front": "What is the volume of the slanted box (parallelepiped) with edge vectors (1, 1, 0), (0, 1, 1) and (1, 0, 1)?",
+      "back": "2",
+      "wrong": [
+        "0",
+        "1",
+        "1/3"
+      ],
+      "hint": "Put the three edges into a matrix.",
+      "why": "The volume is the size of the determinant: 1(1 − 0) − 1(0 − 1) + 0 = 2.",
+      "from": "Written for Card Room · Determinants"
+    },
+    {
+      "id": "l2-point-line",
+      "lv": 2,
+      "front": "What is the distance from the point (5, 0) to the line 3x + 4y = 0?",
+      "back": "3",
+      "wrong": [
+        "4",
+        "5",
+        "15"
+      ],
+      "hint": "Project onto the direction perpendicular to the line.",
+      "why": "The unit normal is (3/5, 4/5), and (5, 0) · (3/5, 4/5) = 3.",
+      "from": "Written for Card Room · Dot product"
+    },
+    {
+      "id": "l2-sum-length",
+      "lv": 2,
+      "front": "|a| = 3, |b| = 4 and |a + b| = 6. What is a · b?",
+      "back": "11/2",
+      "wrong": [
+        "11",
+        "12",
+        "−11/2"
+      ],
+      "hint": "Expand (a + b) · (a + b).",
+      "why": "36 = 9 + 2a·b + 16, so a·b = 11/2.",
+      "from": "Written for Card Room · Dot product"
+    },
+    {
+      "id": "l2-two-moves",
+      "lv": 2,
+      "front": "First reflect the plane in the line y = x, then rotate it 90° counterclockwise about the origin. Which single move is this?",
+      "back": "Reflection in the y-axis",
+      "wrong": [
+        "Reflection in the x-axis",
+        "Rotation by 180°",
+        "Reflection in the line y = −x"
+      ],
+      "hint": "Follow a general point (x, y) through both steps.",
+      "why": "(x, y) → (y, x) → (−x, y). That is reflection in the y-axis.",
+      "from": "Written for Card Room · Matrices"
+    },
+    {
+      "id": "l2-eigenvector",
+      "lv": 2,
+      "front": "The matrix \\(\\begin{pmatrix}4&1\\\\ 2&3\\end{pmatrix}\\) has eigenvalue 2. Which of these is an eigenvector for it?",
+      "back": "(1, −2)",
+      "wrong": [
+        "(1, 1)",
+        "(2, −1)",
+        "(1, 2)"
+      ],
+      "hint": "Subtract 2 from the diagonal and find what is sent to zero.",
+      "why": "A − 2I has both rows equal to (2, 1), so 2x + y = 0. (1, 1) belongs to the other eigenvalue, 5.",
+      "from": "Written for Card Room · Eigenvalues"
+    },
+    {
+      "id": "l2-rank-count",
+      "lv": 2,
+      "front": "What is the rank of \\(\\begin{pmatrix}1&2&3\\\\ 4&5&6\\\\ 7&8&9\\end{pmatrix}\\)?",
+      "back": "2",
+      "wrong": [
+        "0",
+        "1",
+        "3"
+      ],
+      "hint": "Subtract neighboring rows from each other.",
+      "why": "Row 2 − row 1 = row 3 − row 2 = (3, 3, 3), so row 3 is a mix of the first two, which are independent.",
+      "from": "Written for Card Room · Rank"
+    },
+    {
+      "id": "l2-nullity",
+      "lv": 2,
+      "front": "A matrix with 3 rows and 5 columns has rank 2. What is the dimension of the space of solutions of Ax = 0?",
+      "back": "3",
+      "wrong": [
+        "1",
+        "2",
+        "5"
+      ],
+      "hint": "Count the unknowns and take away the real constraints.",
+      "why": "There are 5 unknowns and 2 independent conditions: 5 − 2 = 3.",
+      "from": "Written for Card Room · Rank"
+    },
+    {
+      "id": "l2-dependent",
+      "lv": 2,
+      "front": "For which k are the vectors (1, 1, 0), (0, 1, 1) and (1, k, 1) linearly dependent?",
+      "back": "2",
+      "wrong": [
+        "−2",
+        "0",
+        "1"
+      ],
+      "hint": "Match the first and last coordinates of the third vector using the other two.",
+      "why": "To get 1 in the first and last places you must add the two vectors once each, which gives (1, 2, 1).",
+      "from": "Written for Card Room · Span and basis"
+    },
+    {
+      "id": "l2-new-axes",
+      "lv": 2,
+      "front": "(1, 7) = a(1, 1) + b(−1, 1). What is (a, b)?",
+      "back": "(4, 3)",
+      "wrong": [
+        "(3, 4)",
+        "(4, −3)",
+        "(8, 6)"
+      ],
+      "hint": "Compare coordinates to get two equations, then add them.",
+      "why": "a − b = 1 and a + b = 7, so a = 4 and b = 3.",
+      "from": "Written for Card Room · Span and basis"
+    },
+    {
+      "id": "l2-symmetric-dim",
+      "lv": 2,
+      "front": "What is the dimension of the space of symmetric 3 × 3 matrices?",
+      "back": "6",
+      "wrong": [
+        "3",
+        "5",
+        "9"
+      ],
+      "hint": "Count the entries you can choose freely.",
+      "why": "The 3 diagonal entries and the 3 above the diagonal are free; the rest are copies.",
+      "from": "Written for Card Room · Span and basis"
+    },
+    {
+      "id": "l2-no-solution",
+      "lv": 2,
+      "front": "For which real values of k does the system kx + 4y = 2, x + ky = 1 have no solution?",
+      "back": "k = −2 only",
+      "wrong": [
+        "k = 2 only",
+        "k = 2 and k = −2",
+        "k = 4 only"
+      ],
+      "hint": "Find where the determinant is zero, then check each value separately.",
+      "why": "The determinant k² − 4 is zero at ±2. At k = 2 both equations are the same line; at k = −2 they contradict each other.",
+      "from": "Written for Card Room · Systems"
+    },
+    {
+      "id": "l2-det-rules",
+      "lv": 2,
+      "front": "A is a 3 × 3 matrix with det A = 4. What is det(2A⁻¹)?",
+      "back": "2",
+      "wrong": [
+        "1/2",
+        "1/4",
+        "32"
+      ],
+      "hint": "Handle the inverse and the factor 2 separately, and remember the size of the matrix.",
+      "why": "det A⁻¹ = 1/4, and doubling a 3 × 3 matrix multiplies the determinant by 2³ = 8.",
+      "from": "Written for Card Room · Determinants"
+    },
+    {
+      "id": "l2-trace-square",
+      "lv": 2,
+      "front": "A 3 × 3 matrix has eigenvalues 1, 2 and 3. What is the trace of A²?",
+      "back": "14",
+      "wrong": [
+        "6",
+        "12",
+        "11"
+      ],
+      "hint": "What are the eigenvalues of A²?",
+      "why": "A² has eigenvalues 1, 4 and 9, and the trace is their sum, 14.",
+      "from": "Written for Card Room · Eigenvalues"
+    },
+    {
+      "id": "l2-turn-eigen",
+      "lv": 2,
+      "front": "What are the eigenvalues of the matrix that turns the plane by 90°?",
+      "back": "i and −i",
+      "wrong": [
+        "1 and −1",
+        "0 and 1",
+        "1 and 1"
+      ],
+      "hint": "Does any real arrow keep its direction? Use the trace and determinant.",
+      "why": "The trace is 0 and the determinant is 1, so λ² + 1 = 0. No real arrow keeps its direction.",
+      "from": "Written for Card Room · Eigenvalues"
+    },
+    {
+      "id": "l2-turn-order",
+      "lv": 2,
+      "front": "R turns the plane by 100°. What is the smallest positive integer n for which Rⁿ is the identity?",
+      "back": "18",
+      "wrong": [
+        "9",
+        "10",
+        "5"
+      ],
+      "hint": "You need a whole number of full turns.",
+      "why": "100n must be a multiple of 360, so 5n must be a multiple of 18, and n = 18.",
+      "from": "Written for Card Room · Matrices"
+    },
+    {
+      "id": "l2-fibonacci",
+      "lv": 2,
+      "front": "F = \\(\\begin{pmatrix}1&1\\\\ 1&0\\end{pmatrix}\\). What is the top-left entry of F⁶?",
+      "back": "13",
+      "wrong": [
+        "32",
+        "21",
+        "64"
+      ],
+      "hint": "Compute F² and F³ and look for a familiar sequence.",
+      "why": "The top-left entries of F, F², F³, … are 1, 2, 3, 5, 8, 13: each is the sum of the two before.",
+      "from": "Written for Card Room · Matrices"
+    },
+    {
+      "id": "l2-affine-power",
+      "lv": 2,
+      "front": "A = \\(\\begin{pmatrix}2&1\\\\ 0&1\\end{pmatrix}\\). What is the top-right entry of A⁵?",
+      "back": "31",
+      "wrong": [
+        "5",
+        "16",
+        "15"
+      ],
+      "hint": "See what A does to the point (x, 1), and repeat it starting from x = 0.",
+      "why": "A sends (x, 1) to (2x + 1, 1). From 0 the values run 1, 3, 7, 15, 31.",
+      "from": "Written for Card Room · Matrices"
+    },
+    {
+      "id": "l2-inverse-from-equation",
+      "lv": 2,
+      "front": "A matrix satisfies A² = 3A − 2I. Which expression always equals A⁻¹?",
+      "back": "(3I − A)/2",
+      "wrong": [
+        "(A − 3I)/2",
+        "3I − A",
+        "2(3I − A)"
+      ],
+      "hint": "Collect the terms so that A times something equals a multiple of I.",
+      "why": "3A − A² = 2I, so A(3I − A) = 2I. Divide by 2.",
+      "from": "Written for Card Room · Inverses"
+    },
+    {
+      "id": "l2-two-stretches",
+      "lv": 2,
+      "front": "A 2 × 2 matrix has determinant 6, and the squares of its four entries add up to 13. What is its largest singular value?",
+      "back": "3",
+      "wrong": [
+        "2",
+        "6",
+        "√13"
+      ],
+      "hint": "You know the product of the two singular values and the sum of their squares.",
+      "why": "σ₁σ₂ = 6 and σ₁² + σ₂² = 13, so the values are 3 and 2.",
+      "from": "Written for Card Room · Singular values"
+    },
+    {
+      "id": "l2-largest-stretch",
+      "lv": 2,
+      "front": "What is the length of the longest vector you can get by applying \\(\\begin{pmatrix}2&2\\\\ -1&1\\end{pmatrix}\\) to a unit vector?",
+      "back": "2√2",
+      "wrong": [
+        "2",
+        "√10",
+        "8"
+      ],
+      "hint": "Look at A times its transpose; it comes out diagonal.",
+      "why": "AAᵀ is diagonal with entries 8 and 2, so the singular values are 2√2 and √2.",
+      "from": "Written for Card Room · Singular values"
+    },
+    {
+      "id": "l2-weather",
+      "lv": 2,
+      "front": "After a sunny day the next day is sunny with probability 0.8. After a rainy day it is sunny with probability 0.4. Every day is sunny or rainy. In the long run, what fraction of days are sunny?",
+      "back": "2/3",
+      "wrong": [
+        "1/2",
+        "3/5",
+        "1/3"
+      ],
+      "hint": "Look for the split between sunny and rainy that a day's step leaves unchanged.",
+      "why": "If s is the fraction, s = 0.8s + 0.4(1 − s), so 0.6s = 0.4 and s = 2/3.",
+      "from": "Written for Card Room · Eigenvalues"
+    },
+    {
+      "id": "l2-best-line",
+      "lv": 2,
+      "front": "The line y = mx is fitted by least squares to the points (1, 2), (2, 3) and (3, 5). What is m?",
+      "back": "23/14",
+      "wrong": [
+        "5/3",
+        "3/2",
+        "31/18"
+      ],
+      "hint": "Project the list of y-values onto the list of x-values.",
+      "why": "m = (1×2 + 2×3 + 3×5)/(1 + 4 + 9) = 23/14. The leftover list is then perpendicular to (1, 2, 3).",
+      "from": "Written for Card Room · Systems"
+    },
+    {
+      "id": "l4-cramer",
+      "front": "Cramer's rule: solve \\(ax+by=e\\), \\(cx+dy=f\\).",
+      "back": "\\(x=\\frac{ed-bf}{ad-bc}\\), \\(y=\\frac{af-ce}{ad-bc}\\), when \\(ad-bc\\neq0\\).",
+      "from": "Math Lab · Systems of equations: where lines meet",
+      "wrong": [
+        "\\(x=\\frac{af-ce}{ad-bc}\\), \\(y=\\frac{ed-bf}{ad-bc}\\), when \\(ad-bc\\neq0\\).",
+        "\\(x=\\frac{ed+bf}{ad+bc}\\), \\(y=\\frac{af+ce}{ad+bc}\\), when \\(ad+bc\\neq0\\).",
+        "\\(x=\\frac{bf-ed}{ad-bc}\\), \\(y=\\frac{ce-af}{ad-bc}\\), when \\(ad-bc\\neq0\\)."
+      ],
+      "lv": 3,
+      "hint": "Eliminate y by multiplying the first equation by d and the second by b."
+    },
+    {
+      "id": "l7-char",
+      "front": "Characteristic equation of the 2 × 2 matrix with rows (a, b), (c, d)?",
+      "back": "\\(\\lambda^2-(a+d)\\lambda+(ad-bc)=0\\)",
+      "why": "So \\(\\lambda=\\frac{T\\pm\\sqrt{T^2-4D}}{2}\\) with \\(T=a+d\\), \\(D=ad-bc\\).",
+      "from": "Math Lab · Eigenvalues: the arrows a matrix only stretches",
+      "wrong": [
+        "\\(\\lambda^2+(a+d)\\lambda+(ad-bc)=0\\)",
+        "\\(\\lambda^2-(ad-bc)\\lambda+(a+d)=0\\)",
+        "\\(\\lambda^2-(a+d)\\lambda-(ad-bc)=0\\)"
+      ],
+      "lv": 3,
+      "hint": "Set the determinant of A − λI to zero."
     },
     {
       "id": "l8-ellipse",
@@ -470,7 +1271,8 @@
         "The determinant"
       ],
       "answer": 0,
-      "from": "Math Lab · The singular value decomposition: circle to ellipse"
+      "from": "Math Lab · The singular value decomposition: circle to ellipse",
+      "lv": 3
     },
     {
       "id": "l8-identities",
@@ -482,7 +1284,9 @@
         "\\(\\sigma_1^2+\\sigma_2^2=(a+d)^2\\); \\(\\sigma_1\\sigma_2=|ad-bc|\\).",
         "\\(\\sigma_1^2+\\sigma_2^2=a^2+b^2+c^2+d^2\\); \\(\\sigma_1\\sigma_2=(ad-bc)^2\\).",
         "\\(\\sigma_1^2+\\sigma_2^2=|ad-bc|\\); \\(\\sigma_1\\sigma_2=a^2+b^2+c^2+d^2\\)."
-      ]
+      ],
+      "lv": 3,
+      "hint": "Try a diagonal matrix, then remember that turning changes neither quantity."
     },
     {
       "id": "l8-svd",
@@ -494,7 +1298,428 @@
         "Stretch along the axes, turn, stretch.",
         "Turn, shear along the axes, turn.",
         "Shear, turn about the origin, shear."
-      ]
+      ],
+      "lv": 3
+    },
+    {
+      "id": "l3-growth-table",
+      "lv": 3,
+      "front": "What is the determinant of \\(\\begin{pmatrix}1&2&4\\\\ 1&3&9\\\\ 1&5&25\\end{pmatrix}\\)?",
+      "back": "6",
+      "wrong": [
+        "1",
+        "30",
+        "−6"
+      ],
+      "hint": "Each row is 1, t, t². What happens when two of the t-values agree?",
+      "why": "It is a Vandermonde determinant, the product of the differences: (3 − 2)(5 − 2)(5 − 3) = 6.",
+      "from": "Written for Card Room · Determinants"
+    },
+    {
+      "id": "l3-cube-diagonals",
+      "lv": 3,
+      "front": "Two different space diagonals of a cube cross at its center. What is the cosine of the acute angle between them?",
+      "back": "1/3",
+      "wrong": [
+        "1/2",
+        "1/√3",
+        "√2/3"
+      ],
+      "hint": "Put the center at the origin and the corners at (±1, ±1, ±1).",
+      "why": "Take (1, 1, 1) and (1, 1, −1). The dot product is 1 and each length is √3, so the cosine is 1/3.",
+      "from": "Written for Card Room · Dot product"
+    },
+    {
+      "id": "l3-zero-one",
+      "lv": 3,
+      "front": "Each entry of a 2 × 2 matrix is chosen as 0 or 1. How many of the 16 matrices are invertible over the real numbers?",
+      "back": "6",
+      "wrong": [
+        "4",
+        "8",
+        "10"
+      ],
+      "hint": "Count the ways the two diagonal products can differ.",
+      "why": "One product must be 1 (1 way) and the other 0 (3 ways): 3 ways each for determinant 1 and −1, so 6.",
+      "from": "Written for Card Room · Determinants"
+    },
+    {
+      "id": "l3-sphere-plane",
+      "lv": 3,
+      "front": "Real numbers satisfy x² + y² + z² = 4. What is the largest possible value of x + 2y + 2z?",
+      "back": "6",
+      "wrong": [
+        "12",
+        "10",
+        "18"
+      ],
+      "hint": "Read the expression as a dot product with a fixed arrow.",
+      "why": "It is (1, 2, 2) · (x, y, z). The first arrow has length 3, the second 2, so the most it can be is 6, when they point the same way.",
+      "from": "Written for Card Room · Dot product"
+    },
+    {
+      "id": "l3-three-units",
+      "lv": 3,
+      "front": "Unit vectors a, b and c satisfy a + b + c = 0. What is a·b + b·c + c·a?",
+      "back": "−3/2",
+      "wrong": [
+        "0",
+        "−3",
+        "−1/2"
+      ],
+      "hint": "Take the squared length of a sum you already know.",
+      "why": "0 = |a + b + c|² = 3 + 2(a·b + b·c + c·a), so the sum is −3/2.",
+      "from": "Written for Card Room · Dot product"
+    },
+    {
+      "id": "l3-two-traces",
+      "lv": 3,
+      "front": "A 2 × 2 matrix A has trace 5, and A² has trace 13. What is det A?",
+      "back": "6",
+      "wrong": [
+        "12",
+        "19",
+        "−6"
+      ],
+      "hint": "Write both facts in terms of the two eigenvalues.",
+      "why": "If the eigenvalues are p and q, then p + q = 5 and p² + q² = 13, so 2pq = 25 − 13 = 12 and pq = 6.",
+      "from": "Written for Card Room · Eigenvalues"
+    },
+    {
+      "id": "l3-trace-zero",
+      "lv": 3,
+      "front": "A and B are real 3 × 3 matrices, and AB − BA has 1, 2 and k down its diagonal, in that order. What is k?",
+      "back": "−3",
+      "wrong": [
+        "3",
+        "0",
+        "2"
+      ],
+      "hint": "What is the trace of AB compared with the trace of BA?",
+      "why": "AB and BA always have the same trace, so AB − BA has trace 0 and k = −3.",
+      "from": "Written for Card Room · Matrices"
+    },
+    {
+      "id": "l3-row-sums",
+      "lv": 3,
+      "front": "A is an invertible 3 × 3 matrix, and each of its rows adds up to 4. What does each row of A⁻¹ add up to?",
+      "back": "1/4",
+      "wrong": [
+        "4",
+        "−4",
+        "1/12"
+      ],
+      "hint": "Apply A to the vector (1, 1, 1).",
+      "why": "A(1, 1, 1) = 4(1, 1, 1), so A⁻¹(1, 1, 1) = ¼(1, 1, 1), and that lists the row sums of A⁻¹.",
+      "from": "Written for Card Room · Inverses"
+    },
+    {
+      "id": "l3-checkerboard",
+      "lv": 3,
+      "front": "An 8 × 8 matrix has the number i + j in row i, column j. What is its rank?",
+      "back": "2",
+      "wrong": [
+        "1",
+        "7",
+        "8"
+      ],
+      "hint": "Split the matrix into a part that depends on the row and a part that depends on the column.",
+      "why": "Every row is i·(1, …, 1) + (1, 2, …, 8), a mix of two fixed rows. Rows 1 and 2 are not multiples, so the rank is 2.",
+      "from": "Written for Card Room · Rank"
+    },
+    {
+      "id": "l3-skew-odd",
+      "lv": 3,
+      "front": "A is a real 7 × 7 matrix with Aᵀ = −A. What is det A?",
+      "back": "0",
+      "wrong": [
+        "1",
+        "−1",
+        "It depends on A"
+      ],
+      "hint": "Take the determinant of both sides.",
+      "why": "det A = det Aᵀ = det(−A) = (−1)⁷ det A = −det A, so det A = 0.",
+      "from": "Written for Card Room · Determinants"
+    },
+    {
+      "id": "l3-two-directions",
+      "lv": 3,
+      "front": "A 2 × 2 matrix A sends (1, 1) to (3, 3) and (1, −1) to (−1, 1). What is the first coordinate of A¹⁰ applied to (2, 0)?",
+      "back": "59050",
+      "wrong": [
+        "59049",
+        "59048",
+        "29525"
+      ],
+      "hint": "Write (2, 0) using the two arrows whose fate you know. (3¹⁰ = 59049.)",
+      "why": "(2, 0) = (1, 1) + (1, −1). After ten steps this is 3¹⁰(1, 1) + (−1)¹⁰(1, −1), so the first coordinate is 59049 + 1.",
+      "from": "Written for Card Room · Eigenvalues"
+    },
+    {
+      "id": "l3-zero-diagonal",
+      "lv": 3,
+      "front": "A 5 × 5 matrix has 0 everywhere on its main diagonal and 1 everywhere else. What is its determinant?",
+      "back": "4",
+      "wrong": [
+        "0",
+        "−4",
+        "1"
+      ],
+      "hint": "Add I to the matrix and see how simple it becomes.",
+      "why": "The all-ones matrix has eigenvalues 5, 0, 0, 0, 0. Subtracting I gives 4, −1, −1, −1, −1, whose product is 4.",
+      "from": "Written for Card Room · Determinants"
+    },
+    {
+      "id": "l3-halving-average",
+      "lv": 3,
+      "front": "A sequence starts 0, 9, and each later term is the average of the two before it. What number does it approach?",
+      "back": "6",
+      "wrong": [
+        "3",
+        "4.5",
+        "9"
+      ],
+      "hint": "Look at how each step from one term to the next compares with the step before.",
+      "why": "The steps are 9, −9/2, 9/4, …, a geometric series with ratio −1/2: 9/(1 + 1/2) = 6.",
+      "from": "Written for Card Room · Eigenvalues"
+    },
+    {
+      "id": "l3-spin-power",
+      "lv": 3,
+      "front": "A = \\(\\begin{pmatrix}1&-1\\\\ 1&1\\end{pmatrix}\\). What is the top-left entry of A⁸?",
+      "back": "16",
+      "wrong": [
+        "1",
+        "−16",
+        "8"
+      ],
+      "hint": "Describe A as a turn combined with a stretch.",
+      "why": "A turns by 45° and stretches by √2. Eight times is a full turn and a stretch by (√2)⁸ = 16, so A⁸ = 16I.",
+      "from": "Written for Card Room · Matrices"
+    },
+    {
+      "id": "l3-min-matrix",
+      "lv": 3,
+      "front": "A 10 × 10 matrix has the smaller of i and j in row i, column j (and i itself when i = j). What is its determinant?",
+      "back": "1",
+      "wrong": [
+        "55",
+        "10",
+        "10!"
+      ],
+      "hint": "Subtract each row from the next one, starting at the bottom.",
+      "why": "After the subtractions the matrix is upper triangular with 1 everywhere on the diagonal, so the determinant is 1.",
+      "from": "Written for Card Room · Determinants"
+    },
+    {
+      "id": "l3-cube-root-turn",
+      "lv": 3,
+      "front": "A real 2 × 2 matrix A satisfies A³ = I but A ≠ I. What is the trace of A?",
+      "back": "−1",
+      "wrong": [
+        "1",
+        "0",
+        "2"
+      ],
+      "hint": "Which complex numbers can be eigenvalues, and how must they pair up for a real matrix?",
+      "why": "The eigenvalues are cube roots of 1. For a real matrix with A ≠ I they are the two non-real ones, and 1 + w + w² = 0 makes their sum −1.",
+      "from": "Written for Card Room · Eigenvalues"
+    },
+    {
+      "id": "l3-axis-turn",
+      "lv": 3,
+      "front": "A rotation of three-dimensional space has a matrix with trace 0. Through what angle does it turn?",
+      "back": "120°",
+      "wrong": [
+        "60°",
+        "90°",
+        "45°"
+      ],
+      "hint": "Choose axes so that one of them is the axis of rotation.",
+      "why": "In such axes the trace is 1 + 2cos θ. Setting it to 0 gives cos θ = −1/2, so θ = 120°.",
+      "from": "Written for Card Room · Matrices"
+    },
+    {
+      "id": "l3-idempotent",
+      "lv": 3,
+      "front": "A is a 7 × 7 matrix with A² = A and trace 3. What is det(I + A)?",
+      "back": "8",
+      "wrong": [
+        "4",
+        "16",
+        "128"
+      ],
+      "hint": "What values can the eigenvalues of A take?",
+      "why": "The eigenvalues are 0 or 1, and trace 3 means three of them are 1. So I + A has eigenvalue 2 three times and 1 four times: 2³ = 8.",
+      "from": "Written for Card Room · Eigenvalues"
+    },
+    {
+      "id": "l3-polynomial-room",
+      "lv": 3,
+      "front": "Consider the polynomials p of degree at most 6 with real coefficients that satisfy p(1) = 0, p(−1) = 0 and p′(0) = 0. What is the dimension of this space?",
+      "back": "4",
+      "wrong": [
+        "2",
+        "3",
+        "5"
+      ],
+      "hint": "Start with the full dimension and count independent conditions.",
+      "why": "The full space has dimension 7. The three conditions are independent, so 7 − 3 = 4 dimensions remain.",
+      "from": "Written for Card Room · Span and basis"
+    },
+    {
+      "id": "l3-ellipse-peak",
+      "lv": 3,
+      "front": "Real numbers satisfy x² + y² = 1. What is the largest possible value of 5x² + 4xy + 2y²?",
+      "back": "6",
+      "wrong": [
+        "9",
+        "7",
+        "11"
+      ],
+      "hint": "Write the expression with a symmetric matrix and ask about its eigenvalues.",
+      "why": "The matrix has rows (5, 2) and (2, 2), with eigenvalues 6 and 1. The maximum on the unit circle is the larger one.",
+      "from": "Written for Card Room · Eigenvalues"
+    },
+    {
+      "id": "l3-tilted-diamond",
+      "lv": 3,
+      "front": "What is the area of the region |2x + y| + |x − 3y| ≤ 7?",
+      "back": "14",
+      "wrong": [
+        "7",
+        "28",
+        "98"
+      ],
+      "hint": "Give the two expressions new names and find the area in the new coordinates first.",
+      "why": "With u = 2x + y and v = x − 3y the region is the diamond |u| + |v| ≤ 7, of area 2×7² = 98. The change of coordinates scales area by |−6 − 1| = 7, so the area is 98/7 = 14.",
+      "from": "Written for Card Room · Determinants"
+    },
+    {
+      "id": "l3-rank-one-bump",
+      "lv": 3,
+      "front": "What is the determinant of \\(\\begin{pmatrix}2&2&3\\\\ 2&5&6\\\\ 3&6&10\\end{pmatrix}\\)?",
+      "back": "15",
+      "wrong": [
+        "14",
+        "1",
+        "6"
+      ],
+      "hint": "Subtract the identity matrix and look closely at what is left.",
+      "why": "It is I + uuᵀ with u = (1, 2, 3). Its eigenvalues are 1, 1 and 1 + |u|² = 15, so the determinant is 15.",
+      "from": "Written for Card Room · Determinants"
+    },
+    {
+      "id": "l3-band-two",
+      "lv": 3,
+      "front": "A 10 × 10 matrix has 2 on the main diagonal, 1 in the positions directly above and below the diagonal, and 0 elsewhere. What is its determinant?",
+      "back": "11",
+      "wrong": [
+        "9",
+        "10",
+        "1"
+      ],
+      "hint": "Try sizes 1, 2 and 3 first, then find how each size depends on the two before it.",
+      "why": "Expanding along the first row gives Dₙ = 2Dₙ₋₁ − Dₙ₋₂. With D₁ = 2 and D₂ = 3 this gives Dₙ = n + 1.",
+      "from": "Written for Card Room · Determinants"
+    },
+    {
+      "id": "l3-band-signs",
+      "lv": 3,
+      "front": "An 8 × 8 matrix has 1 on the main diagonal, 1 directly above it, −1 directly below it, and 0 elsewhere. What is its determinant?",
+      "back": "34",
+      "wrong": [
+        "8",
+        "21",
+        "55"
+      ],
+      "hint": "Expand along the first row to link each size with the two smaller ones.",
+      "why": "The expansion gives Dₙ = Dₙ₋₁ + Dₙ₋₂ with D₁ = 1 and D₂ = 2: 1, 2, 3, 5, 8, 13, 21, 34.",
+      "from": "Written for Card Room · Determinants"
+    },
+    {
+      "id": "l3-triangle-walks",
+      "lv": 3,
+      "front": "A bug walks along the sides of a triangle, moving to one of the other two corners at each step. How many different 6-step walks bring it back to its starting corner?",
+      "back": "22",
+      "wrong": [
+        "21",
+        "32",
+        "64"
+      ],
+      "hint": "Count walks with a power of a 3 × 3 matrix, or link the count at each step to the one before.",
+      "why": "The matrix has eigenvalues 2, −1, −1, so the count is (2⁶ + 2)/3 = 66/3 = 22. The other two corners get 21 each, and 22 + 21 + 21 = 64.",
+      "from": "Written for Card Room · Matrices"
+    },
+    {
+      "id": "l3-lucas",
+      "lv": 3,
+      "front": "A 2 × 2 matrix A has trace 1 and determinant −1. What is the trace of A⁷?",
+      "back": "29",
+      "wrong": [
+        "13",
+        "18",
+        "11"
+      ],
+      "hint": "Use A² = A + I to connect the traces of neighboring powers.",
+      "why": "Since A² = A + I, each trace is the sum of the two before. From tr I = 2 and tr A = 1: 2, 1, 3, 4, 7, 11, 18, 29.",
+      "from": "Written for Card Room · Eigenvalues"
+    },
+    {
+      "id": "l3-mod-three",
+      "lv": 3,
+      "front": "How many 2 × 2 matrices with entries 0, 1 or 2 have a determinant that is not divisible by 3?",
+      "back": "48",
+      "wrong": [
+        "54",
+        "64",
+        "72"
+      ],
+      "hint": "Work modulo 3 and choose the rows one at a time.",
+      "why": "Modulo 3 the first row can be anything but (0, 0): 8 ways. The second must not be a multiple of the first: 9 − 3 = 6 ways. 8 × 6 = 48.",
+      "from": "Written for Card Room · Inverses"
+    },
+    {
+      "id": "l3-sign-matrix",
+      "lv": 3,
+      "front": "Every entry of a 3 × 3 matrix is 1 or −1. What is the largest possible determinant?",
+      "back": "4",
+      "wrong": [
+        "2",
+        "6",
+        "8"
+      ],
+      "hint": "Add the first row to the others: what do the new rows have in common?",
+      "why": "The two new rows have only even entries, so the determinant is a multiple of 4. All six terms cannot be +1 at once, so it is below 6, and 4 is reached.",
+      "from": "Written for Card Room · Determinants"
+    },
+    {
+      "id": "l3-stretch-puzzle",
+      "lv": 3,
+      "front": "What is the largest singular value of \\(\\begin{pmatrix}3&4\\\\ 0&5\\end{pmatrix}\\)?",
+      "back": "3√5",
+      "wrong": [
+        "5",
+        "5√2",
+        "45"
+      ],
+      "hint": "Find the sum of the squares of the singular values, and their product.",
+      "why": "The squares add up to 9 + 16 + 25 = 50 and the product of the values is 15, so the squares solve t² − 50t + 225 = 0: t = 45 or 5. The larger value is √45 = 3√5.",
+      "from": "Written for Card Room · Singular values"
+    },
+    {
+      "id": "l3-magic-space",
+      "lv": 3,
+      "front": "Consider the 3 × 3 matrices of real numbers in which all three rows, all three columns and both diagonals have the same sum. What is the dimension of this space?",
+      "back": "3",
+      "wrong": [
+        "1",
+        "2",
+        "4"
+      ],
+      "hint": "First settle how the center entry is tied to the common sum, then count free choices.",
+      "why": "The center must be a third of the common sum. Once the center and two corners on the same side are chosen, every other entry is forced: 3 free choices.",
+      "from": "Written for Card Room · Span and basis"
     }
   ]
 }

@@ -8,6 +8,11 @@
     "Engineering Lab",
     "Number Lab"
   ],
+  "levels": [
+    "Averages, simple chance and spread",
+    "Several steps: conditional, normal, samples",
+    "Contest puzzles in chance and averages"
+  ],
   "cards": [
     {
       "id": "dl-mean",
@@ -19,7 +24,8 @@
         "Put them in order, then take the one in the middle.",
         "Add the biggest and the smallest, then divide by two.",
         "Add them all, then divide by the biggest one."
-      ]
+      ],
+      "lv": 1
     },
     {
       "id": "dl-median",
@@ -31,7 +37,8 @@
         "The most common value: count how often each number appears and take the top one.",
         "The fair share: add the numbers up and divide by how many there are.",
         "The halfway value: add the biggest and smallest numbers and divide by two."
-      ]
+      ],
+      "lv": 1
     },
     {
       "id": "dl-mode",
@@ -42,7 +49,8 @@
         "The middle value.",
         "The average value.",
         "The biggest value."
-      ]
+      ],
+      "lv": 1
     },
     {
       "id": "dl-range",
@@ -53,7 +61,8 @@
         "Biggest plus smallest.",
         "Biggest minus average.",
         "Average minus smallest."
-      ]
+      ],
+      "lv": 1
     },
     {
       "id": "dl-outlier",
@@ -66,18 +75,9 @@
         "Neither changes"
       ],
       "answer": 0,
-      "from": "Data Lab · Crunch It"
-    },
-    {
-      "id": "el-mean-sd",
-      "front": "Formulas for the mean and the sample standard deviation of n readings?",
-      "back": "\\(\\bar x=\\frac1n\\sum x_i\\), \\(s=\\sqrt{\\frac{\\sum(x_i-\\bar x)^2}{n-1}}\\)",
-      "from": "Engineering Lab · Probability and statistics for engineers",
-      "wrong": [
-        "\\(\\bar x=\\frac1n\\sum x_i\\), \\(s=\\sqrt{\\frac{\\sum(x_i-\\bar x)}{n-1}}\\)",
-        "\\(\\bar x=\\frac1n\\sum x_i\\), \\(s=\\frac{\\sum(x_i-\\bar x)^2}{n-1}\\)",
-        "\\(\\bar x=\\frac1{n-1}\\sum x_i\\), \\(s=\\sqrt{\\frac{\\sum(x_i-\\bar x)^2}{n}}\\)"
-      ]
+      "from": "Data Lab · Crunch It",
+      "lv": 1,
+      "hint": "Try it with 1, 2, 3 and 100."
     },
     {
       "id": "dl-gamblers",
@@ -90,7 +90,9 @@
         "Heads, because it's on a streak"
       ],
       "answer": 0,
-      "from": "Data Lab · Chance Lab"
+      "from": "Data Lab · Chance Lab",
+      "lv": 1,
+      "hint": "Does the coin know what it did before?"
     },
     {
       "id": "dl-100-flips",
@@ -104,7 +106,9 @@
         "About 90"
       ],
       "answer": 0,
-      "from": "Data Lab · Chance Lab"
+      "from": "Data Lab · Chance Lab",
+      "lv": 1,
+      "hint": "Think of what is typical, not what is guaranteed."
     },
     {
       "id": "dl-60-rolls",
@@ -118,7 +122,9 @@
         "About 1"
       ],
       "answer": 0,
-      "from": "Data Lab · Chance Lab"
+      "from": "Data Lab · Chance Lab",
+      "lv": 1,
+      "hint": "Six faces share the rolls evenly, on average."
     },
     {
       "id": "dl-more-rolls",
@@ -131,7 +137,610 @@
         "They're the same"
       ],
       "answer": 0,
-      "from": "Data Lab · Chance Lab"
+      "from": "Data Lab · Chance Lab",
+      "lv": 1,
+      "hint": "Think about how much luck matters in a short run and in a long one."
+    },
+    {
+      "id": "dl-icecream",
+      "front": "When ice cream sales go up, so do sunburns. Does ice cream cause sunburns?",
+      "back": "No, something else causes both",
+      "why": "Hot, sunny days cause both.",
+      "choices": [
+        "Yes, one really causes the other",
+        "No, it's just a coincidence",
+        "No, something else causes both"
+      ],
+      "answer": 2,
+      "from": "Data Lab · Cause or Coincidence?",
+      "lv": 1,
+      "hint": "What kind of day sells the most ice cream?"
+    },
+    {
+      "id": "dl-firetrucks",
+      "front": "Towns with more fire trucks have more fires. Do fire trucks cause fires?",
+      "back": "No, something else causes both",
+      "why": "Bigger towns have more buildings, so they have more fires and need more fire trucks.",
+      "choices": [
+        "Yes, one really causes the other",
+        "No, it's just a coincidence",
+        "No, something else causes both"
+      ],
+      "answer": 2,
+      "from": "Data Lab · Cause or Coincidence?",
+      "lv": 1,
+      "hint": "What else is different about towns with many trucks?"
+    },
+    {
+      "id": "dl-feet",
+      "front": "Kids with bigger feet can read harder books. Do big feet make better readers?",
+      "back": "No, something else causes both",
+      "why": "Age causes both: older kids have bigger feet and have practised reading longer.",
+      "choices": [
+        "Yes, one really causes the other",
+        "No, it's just a coincidence",
+        "No, something else causes both"
+      ],
+      "answer": 2,
+      "from": "Data Lab · Cause or Coincidence?",
+      "lv": 1,
+      "hint": "What else changes as feet get bigger?"
+    },
+    {
+      "id": "dl-lucky",
+      "front": "Every time a player wears a lucky charm, the team wins. Does the charm make them win?",
+      "back": "No, it's just a coincidence",
+      "why": "That is just chance. You would need many games with and without the charm to really test it.",
+      "choices": [
+        "Yes, one really causes the other",
+        "No, it's just a coincidence",
+        "No, something else causes both"
+      ],
+      "answer": 1,
+      "from": "Data Lab · Cause or Coincidence?",
+      "lv": 1
+    },
+    {
+      "id": "dl-fair-test",
+      "front": "In a fair test, plants given fertilizer grew taller than the same kind of plants without it. Did the fertilizer help?",
+      "back": "Yes, one really causes the other",
+      "why": "A fair test changes only one thing, so the fertilizer is the best explanation.",
+      "choices": [
+        "Yes, one really causes the other",
+        "No, it's just a coincidence",
+        "No, something else causes both"
+      ],
+      "answer": 0,
+      "from": "Data Lab · Cause or Coincidence?",
+      "lv": 1
+    },
+    {
+      "id": "dl-truncated",
+      "front": "A bar graph's vertical axis does not start at 0. What is the trick?",
+      "back": "Small differences look huge.",
+      "from": "Data Lab · Tricky Graphs",
+      "wrong": [
+        "Big differences look tiny.",
+        "The bars are put in the wrong order.",
+        "Every bar looks the same height."
+      ],
+      "lv": 1,
+      "hint": "Compare 98 and 100 on an axis that begins at 97."
+    },
+    {
+      "id": "dl-uneven",
+      "front": "A graph's axis numbers jump by different amounts. What goes wrong?",
+      "back": "The bars end up the wrong size.",
+      "from": "Data Lab · Tricky Graphs",
+      "wrong": [
+        "The bars end up in the wrong order.",
+        "The graph has no zero.",
+        "The bars end up with the wrong labels."
+      ],
+      "lv": 1,
+      "hint": "Think about what a bar's height is supposed to show."
+    },
+    {
+      "id": "dl-library",
+      "front": "You ask people at a library how many books they read each month. Why might the answer be too high?",
+      "back": "People at a library probably read more than most people",
+      "why": "Where you ask matters. Library visitors are readers, so they are not like everyone else.",
+      "choices": [
+        "People at a library probably read more than most people",
+        "Libraries are quiet",
+        "The question is too long"
+      ],
+      "answer": 0,
+      "from": "Data Lab · Ask It",
+      "lv": 1,
+      "hint": "Who goes to a library?"
+    },
+    {
+      "id": "dl-sample-size",
+      "front": "Which survey is more trustworthy for finding a class's favourite colour?",
+      "back": "Asking all 24 kids",
+      "why": "More people, picked fairly, means the answer is less likely to be a fluke.",
+      "choices": [
+        "Asking all 24 kids",
+        "Asking 2 kids",
+        "Asking only the kids wearing blue"
+      ],
+      "answer": 0,
+      "from": "Data Lab · Ask It",
+      "lv": 1
+    },
+    {
+      "id": "dl-company",
+      "front": "A cereal company asks 10 of its own workers whether its cereal tastes good. All say yes. What is the problem?",
+      "back": "The workers might not want to say no to their own company",
+      "why": "People who work for the company have a reason to say yes, so the answer leans one way.",
+      "choices": [
+        "The workers might not want to say no to their own company",
+        "Ten is too many people",
+        "Nothing is wrong"
+      ],
+      "answer": 0,
+      "from": "Data Lab · Ask It",
+      "lv": 1
+    },
+    {
+      "id": "dl-leading",
+      "front": "\"Don't you agree that summer is the best season?\" What is wrong with this survey question?",
+      "back": "It is leading (tilted): it pushes people toward yes.",
+      "why": "A fair version: \"What is your favourite season?\"",
+      "from": "Data Lab · Ask It",
+      "wrong": [
+        "It is double: it asks about two things at the same time.",
+        "It is overlapping: one person could fit two of the answers.",
+        "It is too open: it gives people no idea what to answer."
+      ],
+      "lv": 1
+    },
+    {
+      "id": "dl-overlap",
+      "front": "Survey choices \"5 to 8, 8 to 10, 10 to 12\" for age: what is wrong?",
+      "back": "They overlap: an 8-year-old fits in two boxes.",
+      "why": "Choices should not overlap: try 5 to 7, 8 to 9, 10 to 12.",
+      "from": "Data Lab · Ask It",
+      "wrong": [
+        "They leave a gap: a 9-year-old fits in no box.",
+        "They are leading: they push children toward the oldest box.",
+        "They are uneven: the first box covers fewer ages than the last."
+      ],
+      "lv": 1,
+      "hint": "Find the box for a child of each age in turn."
+    },
+    {
+      "id": "l1-mean5",
+      "lv": 1,
+      "front": "What is the mean of 4, 7, 10, 3 and 6?",
+      "back": "6",
+      "wrong": [
+        "7.5",
+        "6.5",
+        "10"
+      ],
+      "hint": "Find the fair share: total first, then split it evenly.",
+      "why": "The sum is 30 and there are 5 numbers: 30 ÷ 5 = 6.",
+      "from": "Written for Card Room · Averages"
+    },
+    {
+      "id": "l1-median5",
+      "lv": 1,
+      "front": "What is the median of 8, 2, 11, 9 and 3?",
+      "back": "8",
+      "wrong": [
+        "11",
+        "6.6",
+        "6.5"
+      ],
+      "hint": "The order they are listed in is not the order you need.",
+      "why": "Sorted: 2, 3, 8, 9, 11. The middle one is 8.",
+      "from": "Written for Card Room · Averages"
+    },
+    {
+      "id": "l1-mode7",
+      "lv": 1,
+      "front": "What is the mode of 3, 8, 8, 1, 3, 8 and 5?",
+      "back": "8",
+      "wrong": [
+        "3",
+        "5",
+        "7"
+      ],
+      "hint": "Tally how often each number turns up.",
+      "why": "8 appears three times, 3 appears twice, the rest once.",
+      "from": "Written for Card Room · Averages"
+    },
+    {
+      "id": "l1-bag",
+      "lv": 1,
+      "front": "A bag holds 3 red and 5 blue marbles. You take one at random. What is the probability it is red?",
+      "back": "\\(\\frac{3}{8}\\)",
+      "wrong": [
+        "\\(\\frac{3}{5}\\)",
+        "\\(\\frac{5}{8}\\)",
+        "\\(\\frac{1}{3}\\)"
+      ],
+      "hint": "Compare the red marbles with everything in the bag.",
+      "why": "There are 3 red marbles out of 3 + 5 = 8 in all.",
+      "from": "Written for Card Room · Chance basics"
+    },
+    {
+      "id": "l1-die-over4",
+      "lv": 1,
+      "front": "You roll a fair six-sided die. What is the probability of a number greater than 4?",
+      "back": "\\(\\frac{1}{3}\\)",
+      "wrong": [
+        "\\(\\frac{1}{2}\\)",
+        "\\(\\frac{1}{6}\\)",
+        "\\(\\frac{2}{3}\\)"
+      ],
+      "hint": "List the faces that count.",
+      "why": "Only 5 and 6 count: 2 faces out of 6.",
+      "from": "Written for Card Room · Chance basics"
+    },
+    {
+      "id": "l1-no-rain",
+      "lv": 1,
+      "front": "The probability of rain tomorrow is 0.35. What is the probability of no rain?",
+      "back": "0.65",
+      "wrong": [
+        "0.35",
+        "0.75",
+        "0.70"
+      ],
+      "hint": "Rain and no rain together cover everything that can happen.",
+      "why": "The two probabilities add to 1: 1 − 0.35 = 0.65.",
+      "from": "Written for Card Room · Chance basics"
+    },
+    {
+      "id": "l1-median4",
+      "lv": 1,
+      "front": "What is the median of 1, 4, 6 and 13?",
+      "back": "5",
+      "wrong": [
+        "6",
+        "4",
+        "7"
+      ],
+      "hint": "With an even count, no single number sits in the middle.",
+      "why": "The two middle values are 4 and 6, and their average is 5.",
+      "from": "Written for Card Room · Averages"
+    },
+    {
+      "id": "l1-range-neg",
+      "lv": 1,
+      "front": "Four temperatures are −3, 4, 8 and 1 degrees. What is the range?",
+      "back": "11 degrees",
+      "wrong": [
+        "5 degrees",
+        "8 degrees",
+        "12 degrees"
+      ],
+      "hint": "Take care with the sign of the lowest one.",
+      "why": "Highest minus lowest: 8 − (−3) = 11.",
+      "from": "Written for Card Room · Spread"
+    },
+    {
+      "id": "l1-sum-from-mean",
+      "lv": 1,
+      "front": "Four numbers have a mean of 9. What is their sum?",
+      "back": "36",
+      "wrong": [
+        "13",
+        "2.25",
+        "32"
+      ],
+      "hint": "Run the formula for the mean backward.",
+      "why": "Mean = sum ÷ count, so sum = 9 × 4 = 36.",
+      "from": "Written for Card Room · Averages"
+    },
+    {
+      "id": "l1-outfits",
+      "lv": 1,
+      "front": "You have 4 shirts and 3 pairs of pants. How many outfits of one shirt and one pair of pants can you make?",
+      "back": "12",
+      "wrong": [
+        "7",
+        "64",
+        "24"
+      ],
+      "hint": "For each shirt, how many choices are left?",
+      "why": "Each of the 4 shirts goes with any of 3 pairs of pants: 4 × 3 = 12.",
+      "from": "Written for Card Room · Counting"
+    },
+    {
+      "id": "l1-two-heads",
+      "lv": 1,
+      "front": "You flip two fair coins. What is the probability that both land heads?",
+      "back": "\\(\\frac{1}{4}\\)",
+      "wrong": [
+        "\\(\\frac{1}{2}\\)",
+        "\\(\\frac{1}{3}\\)",
+        "\\(\\frac{1}{8}\\)"
+      ],
+      "hint": "List the outcomes, treating the coins as different.",
+      "why": "HH, HT, TH and TT are equally likely, and only one of the four is HH.",
+      "from": "Written for Card Room · Independent events"
+    },
+    {
+      "id": "l1-face-card",
+      "lv": 1,
+      "front": "You draw one card from a standard 52-card deck. What is the probability that it is a jack, queen or king?",
+      "back": "\\(\\frac{3}{13}\\)",
+      "wrong": [
+        "\\(\\frac{4}{13}\\)",
+        "\\(\\frac{3}{52}\\)",
+        "\\(\\frac{1}{13}\\)"
+      ],
+      "hint": "You can ignore the suits and think about the 13 ranks.",
+      "why": "Three of the 13 ranks count (12 cards of 52).",
+      "from": "Written for Card Room · Chance basics"
+    },
+    {
+      "id": "l1-snake-eyes",
+      "lv": 1,
+      "front": "You roll two fair dice. What is the probability that the total is 2?",
+      "back": "\\(\\frac{1}{36}\\)",
+      "wrong": [
+        "\\(\\frac{1}{6}\\)",
+        "\\(\\frac{1}{12}\\)",
+        "\\(\\frac{1}{11}\\)"
+      ],
+      "hint": "How many ways can the pair produce that total?",
+      "why": "Only 1 + 1 works, one of the 6 × 6 = 36 equally likely pairs.",
+      "from": "Written for Card Room · Independent events"
+    },
+    {
+      "id": "l1-both-indep",
+      "lv": 1,
+      "front": "Two independent events have probabilities 0.5 and 0.2. What is the probability that both happen?",
+      "back": "0.1",
+      "wrong": [
+        "0.7",
+        "0.6",
+        "0.35"
+      ],
+      "hint": "The second happens in only a fraction of the cases where the first does.",
+      "why": "For independent events, multiply: 0.5 × 0.2 = 0.1.",
+      "from": "Written for Card Room · Independent events"
+    },
+    {
+      "id": "l1-either-disjoint",
+      "lv": 1,
+      "front": "Events A and B can never happen together. P(A) = 0.30 and P(B) = 0.45. What is the probability that one of them happens?",
+      "back": "0.75",
+      "wrong": [
+        "0.135",
+        "0.15",
+        "0.615"
+      ],
+      "hint": "There is no overlap to worry about.",
+      "why": "With no overlap the probabilities simply add: 0.30 + 0.45 = 0.75. The value 0.615 would be for independent events.",
+      "from": "Written for Card Room · Combining events"
+    },
+    {
+      "id": "l1-given-even",
+      "lv": 1,
+      "front": "You roll a fair die and are told the result is even. What is the probability that it is a 6?",
+      "back": "\\(\\frac{1}{3}\\)",
+      "wrong": [
+        "\\(\\frac{1}{6}\\)",
+        "\\(\\frac{1}{2}\\)",
+        "\\(\\frac{2}{3}\\)"
+      ],
+      "hint": "The news shrinks the list of possible faces.",
+      "why": "Only 2, 4 and 6 are still possible, and they are equally likely.",
+      "from": "Written for Card Room · Conditional probability"
+    },
+    {
+      "id": "l1-second-sock",
+      "lv": 1,
+      "front": "A drawer holds 2 black and 2 white socks. You take out one and it is black. What is the probability that the next one you take is also black?",
+      "back": "\\(\\frac{1}{3}\\)",
+      "wrong": [
+        "\\(\\frac{1}{2}\\)",
+        "\\(\\frac{1}{4}\\)",
+        "\\(\\frac{2}{3}\\)"
+      ],
+      "hint": "What is still in the drawer?",
+      "why": "Three socks remain and one of them is black.",
+      "from": "Written for Card Room · Conditional probability"
+    },
+    {
+      "id": "l1-line-books",
+      "lv": 1,
+      "front": "In how many orders can 4 different books stand on a shelf?",
+      "back": "24",
+      "wrong": [
+        "16",
+        "10",
+        "256"
+      ],
+      "hint": "Fill the places from left to right and count the choices for each.",
+      "why": "4 choices, then 3, then 2, then 1: 4 × 3 × 2 × 1 = 24.",
+      "from": "Written for Card Room · Counting"
+    },
+    {
+      "id": "l1-pick2of5",
+      "lv": 1,
+      "front": "How many ways are there to choose 2 toppings from a list of 5, if order does not matter and the two must be different?",
+      "back": "10",
+      "wrong": [
+        "20",
+        "25",
+        "7"
+      ],
+      "hint": "Counting in order counts each pair more than once.",
+      "why": "5 × 4 = 20 ordered picks, and each pair was counted twice: 20 ÷ 2 = 10.",
+      "from": "Written for Card Room · Counting"
+    },
+    {
+      "id": "l1-bent-coin",
+      "lv": 1,
+      "front": "A bent coin lands heads with probability 0.3. What is the expected number of heads in 80 flips?",
+      "back": "24",
+      "wrong": [
+        "40",
+        "56",
+        "30"
+      ],
+      "hint": "Each flip contributes the same amount on average.",
+      "why": "Expected count = n × p = 80 × 0.3 = 24.",
+      "from": "Written for Card Room · Expected value"
+    },
+    {
+      "id": "l1-raffle",
+      "lv": 1,
+      "front": "A raffle ticket has 1 chance in 10 of paying $5 and otherwise pays nothing. What is its average payout?",
+      "back": "$0.50",
+      "wrong": [
+        "$5.00",
+        "$0.10",
+        "$2.50"
+      ],
+      "hint": "Imagine ten tickets that behave exactly as expected.",
+      "why": "Ten tickets pay $5 in total on average, which is $0.50 each.",
+      "from": "Written for Card Room · Expected value"
+    },
+    {
+      "id": "l1-odds",
+      "lv": 1,
+      "front": "The odds in favor of an event are 3 to 1. What is its probability?",
+      "back": "\\(\\frac{3}{4}\\)",
+      "wrong": [
+        "\\(\\frac{1}{3}\\)",
+        "\\(\\frac{2}{3}\\)",
+        "\\(\\frac{1}{4}\\)"
+      ],
+      "hint": "Odds compare wins with losses, not wins with the total.",
+      "why": "Three wins for each loss means 3 wins in every 4 tries.",
+      "from": "Written for Card Room · Chance basics"
+    },
+    {
+      "id": "l1-var-to-sd",
+      "lv": 1,
+      "front": "A data set has variance 36. What is its standard deviation?",
+      "back": "6",
+      "wrong": [
+        "18",
+        "1296",
+        "36"
+      ],
+      "hint": "One of these is measured in squared units.",
+      "why": "The standard deviation is the square root of the variance: √36 = 6.",
+      "from": "Written for Card Room · Spread"
+    },
+    {
+      "id": "l1-shift-sd",
+      "lv": 1,
+      "front": "Test scores have mean 71 and standard deviation 9. Every score is raised by 5 points. What is the new standard deviation?",
+      "back": "9",
+      "wrong": [
+        "14",
+        "45",
+        "4"
+      ],
+      "hint": "Do the scores get any farther apart?",
+      "why": "Adding the same amount slides every score along together, so the spread is unchanged. Only the mean moves, to 76.",
+      "from": "Written for Card Room · Spread"
+    },
+    {
+      "id": "l1-scale-sd",
+      "lv": 1,
+      "front": "A data set has standard deviation 3. Every value is multiplied by 4. What is the new standard deviation?",
+      "back": "12",
+      "wrong": [
+        "3",
+        "7",
+        "48"
+      ],
+      "hint": "Think about what happens to the gap between any two values.",
+      "why": "Every distance from the mean is stretched 4 times, so the spread is too: 3 × 4 = 12. The variance grows 16 times.",
+      "from": "Written for Card Room · Spread"
+    },
+    {
+      "id": "l1-iqr",
+      "lv": 1,
+      "front": "The first quartile of a data set is 14 and the third quartile is 22. What is the interquartile range?",
+      "back": "8",
+      "wrong": [
+        "18",
+        "36",
+        "4"
+      ],
+      "hint": "It is the width of the middle half of the data.",
+      "why": "Interquartile range = Q3 − Q1 = 22 − 14 = 8.",
+      "from": "Written for Card Room · Spread"
+    },
+    {
+      "id": "l1-zscore",
+      "lv": 1,
+      "front": "An exam has mean 70 and standard deviation 8. What is the z-score of a mark of 86?",
+      "back": "2",
+      "wrong": [
+        "16",
+        "1.23",
+        "−2"
+      ],
+      "hint": "Measure the distance from the mean using the standard deviation as the ruler.",
+      "why": "(86 − 70) ÷ 8 = 2, so it is 2 standard deviations above the mean.",
+      "from": "Written for Card Room · Normal curve"
+    },
+    {
+      "id": "l1-iq95",
+      "lv": 1,
+      "front": "Scores are normally distributed with mean 100 and standard deviation 15. Which range, centered on the mean, holds about 95% of them?",
+      "back": "70 to 130",
+      "wrong": [
+        "85 to 115",
+        "55 to 145",
+        "90 to 110"
+      ],
+      "hint": "How many standard deviations out does 95% reach?",
+      "why": "About 95% lies within 2 standard deviations: 100 ± 30.",
+      "from": "Written for Card Room · Normal curve"
+    },
+    {
+      "id": "l1-se9",
+      "lv": 1,
+      "front": "Single readings have standard deviation 12. What is the standard error of the mean of 9 independent readings?",
+      "back": "4",
+      "wrong": [
+        "1.33",
+        "36",
+        "108"
+      ],
+      "hint": "Averaging helps, but by less than the number of readings.",
+      "why": "Standard error = σ ÷ √n = 12 ÷ 3 = 4.",
+      "from": "Written for Card Room · Sampling"
+    },
+    {
+      "id": "l1-strongest-r",
+      "lv": 1,
+      "front": "Which correlation coefficient shows the strongest linear relationship?",
+      "back": "−0.9",
+      "wrong": [
+        "0.7",
+        "0.1",
+        "−0.4"
+      ],
+      "hint": "The sign gives the direction, not the strength.",
+      "why": "Strength is the distance from 0. A value of −0.9 means a tight downhill line.",
+      "from": "Written for Card Room · Correlation"
+    },
+    {
+      "id": "el-mean-sd",
+      "front": "Formulas for the mean and the sample standard deviation of n readings?",
+      "back": "\\(\\bar x=\\frac1n\\sum x_i\\), \\(s=\\sqrt{\\frac{\\sum(x_i-\\bar x)^2}{n-1}}\\)",
+      "from": "Engineering Lab · Probability and statistics for engineers",
+      "wrong": [
+        "\\(\\bar x=\\frac1n\\sum x_i\\), \\(s=\\sqrt{\\frac{\\sum(x_i-\\bar x)}{n-1}}\\)",
+        "\\(\\bar x=\\frac1n\\sum x_i\\), \\(s=\\frac{\\sum(x_i-\\bar x)^2}{n-1}\\)",
+        "\\(\\bar x=\\frac1{n-1}\\sum x_i\\), \\(s=\\sqrt{\\frac{\\sum(x_i-\\bar x)^2}{n}}\\)"
+      ],
+      "lv": 2
     },
     {
       "id": "dl-two-dice",
@@ -145,7 +754,9 @@
         "They're all the same"
       ],
       "answer": 0,
-      "from": "Data Lab · Chance Lab"
+      "from": "Data Lab · Chance Lab",
+      "lv": 2,
+      "hint": "Count the pairs of faces that make each total."
     },
     {
       "id": "el-68-95",
@@ -156,7 +767,8 @@
         "About 50%, 95% and 99.7%.",
         "About 68%, 90% and 95%.",
         "About 34%, 47.5% and 49.9%."
-      ]
+      ],
+      "lv": 2
     },
     {
       "id": "el-fill-spec",
@@ -169,7 +781,9 @@
         "About 32%"
       ],
       "answer": 1,
-      "from": "Engineering Lab · Probability and statistics for engineers"
+      "from": "Engineering Lab · Probability and statistics for engineers",
+      "lv": 2,
+      "hint": "How many standard deviations away are the limits?"
     },
     {
       "id": "el-why-normal",
@@ -180,7 +794,8 @@
         "When a few large effects multiply together.",
         "When every value is equally likely.",
         "When events are rare and are counted one by one."
-      ]
+      ],
+      "lv": 2
     },
     {
       "id": "el-z",
@@ -191,7 +806,8 @@
         "The distance from the mean in variances: \\(z=\\frac{x-\\mu}{\\sigma^2}\\).",
         "The distance from the mean in ranges: \\(z=\\frac{x-\\mu}{\\max-\\min}\\).",
         "The distance from the mean as a fraction of it: \\(z=\\frac{x-\\mu}{\\mu}\\)."
-      ]
+      ],
+      "lv": 2
     },
     {
       "id": "el-se",
@@ -203,7 +819,8 @@
         "As \\(1/n\\): standard error \\(\\sigma_{\\bar x}=\\sigma/n\\).",
         "As \\(1/n^2\\): standard error \\(\\sigma_{\\bar x}=\\sigma/n^2\\).",
         "As \\(1/\\ln n\\): standard error \\(\\sigma_{\\bar x}=\\sigma/\\ln n\\)."
-      ]
+      ],
+      "lv": 2
     },
     {
       "id": "el-95-interval",
@@ -215,7 +832,8 @@
         "Sample mean ± 1.00 SE.",
         "Sample mean ± 1.64 SE.",
         "Sample mean ± 2.58 SE."
-      ]
+      ],
+      "lv": 2
     },
     {
       "id": "el-cp-cpk",
@@ -227,7 +845,8 @@
         "\\(C_p=\\frac{\\min(\\text{USL}-\\mu,\\ \\mu-\\text{LSL})}{3\\sigma}\\), \\(C_{pk}=\\frac{\\text{USL}-\\text{LSL}}{6\\sigma}\\)",
         "\\(C_p=\\frac{\\text{USL}-\\text{LSL}}{3\\sigma}\\), \\(C_{pk}=\\frac{\\min(\\text{USL}-\\mu,\\ \\mu-\\text{LSL})}{6\\sigma}\\)",
         "\\(C_p=\\frac{\\text{USL}-\\text{LSL}}{6\\sigma}\\), \\(C_{pk}=\\frac{\\max(\\text{USL}-\\mu,\\ \\mu-\\text{LSL})}{3\\sigma}\\)"
-      ]
+      ],
+      "lv": 2
     },
     {
       "id": "el-cpk-target",
@@ -238,7 +857,8 @@
         "Cpk ≥ 1.33; it rewards small spread and ignores centring.",
         "Cpk ≤ 0.67; it rewards both small spread and good centring.",
         "Cpk ≥ 0.33; it rewards good centring and ignores spread."
-      ]
+      ],
+      "lv": 2
     },
     {
       "id": "gate-uncertainty-notation",
@@ -250,105 +870,21 @@
         "6.674 30 with a standard uncertainty of ±0.15.",
         "6.674 30 with a standard uncertainty of ±0.000 015.",
         "6.674 30, averaged over 15 separate measurements."
-      ]
+      ],
+      "lv": 2,
+      "hint": "The digits in brackets line up with the last digits of the number."
     },
     {
       "id": "gate-systematic",
-      "front": "Two careful measurements disagree by more than their stated uncertainties. What does that signal?",
+      "front": "Two careful measurements disagree by much more than their stated uncertainties. What does that signal?",
       "back": "An unknown systematic error.",
       "from": "Number Lab · Glossary: measurement uncertainty",
       "wrong": [
         "Ordinary random error.",
         "Too few significant figures.",
         "Overestimated uncertainties."
-      ]
-    },
-    {
-      "id": "dl-icecream",
-      "front": "When ice cream sales go up, so do sunburns. Does ice cream cause sunburns?",
-      "back": "No, something else causes both",
-      "why": "Hot, sunny days cause both.",
-      "choices": [
-        "Yes, one really causes the other",
-        "No, it's just a coincidence",
-        "No, something else causes both"
       ],
-      "answer": 2,
-      "from": "Data Lab · Cause or Coincidence?"
-    },
-    {
-      "id": "dl-firetrucks",
-      "front": "Towns with more fire trucks have more fires. Do fire trucks cause fires?",
-      "back": "No, something else causes both",
-      "why": "Bigger towns have more buildings, so they have more fires and need more fire trucks.",
-      "choices": [
-        "Yes, one really causes the other",
-        "No, it's just a coincidence",
-        "No, something else causes both"
-      ],
-      "answer": 2,
-      "from": "Data Lab · Cause or Coincidence?"
-    },
-    {
-      "id": "dl-feet",
-      "front": "Kids with bigger feet can read harder books. Do big feet make better readers?",
-      "back": "No, something else causes both",
-      "why": "Age causes both: older kids have bigger feet and have practised reading longer.",
-      "choices": [
-        "Yes, one really causes the other",
-        "No, it's just a coincidence",
-        "No, something else causes both"
-      ],
-      "answer": 2,
-      "from": "Data Lab · Cause or Coincidence?"
-    },
-    {
-      "id": "dl-lucky",
-      "front": "Every time a player wears a lucky charm, the team wins. Does the charm make them win?",
-      "back": "No, it's just a coincidence",
-      "why": "That is just chance. You would need many games with and without the charm to really test it.",
-      "choices": [
-        "Yes, one really causes the other",
-        "No, it's just a coincidence",
-        "No, something else causes both"
-      ],
-      "answer": 1,
-      "from": "Data Lab · Cause or Coincidence?"
-    },
-    {
-      "id": "dl-fair-test",
-      "front": "In a fair test, plants given fertilizer grew taller than the same kind of plants without it. Did the fertilizer help?",
-      "back": "Yes, one really causes the other",
-      "why": "A fair test changes only one thing, so the fertilizer is the best explanation.",
-      "choices": [
-        "Yes, one really causes the other",
-        "No, it's just a coincidence",
-        "No, something else causes both"
-      ],
-      "answer": 0,
-      "from": "Data Lab · Cause or Coincidence?"
-    },
-    {
-      "id": "dl-truncated",
-      "front": "A bar graph's vertical axis does not start at 0. What is the trick?",
-      "back": "Small differences look huge.",
-      "from": "Data Lab · Tricky Graphs",
-      "wrong": [
-        "Big differences look tiny.",
-        "The bars are put in the wrong order.",
-        "Every bar looks the same height."
-      ]
-    },
-    {
-      "id": "dl-uneven",
-      "front": "A graph's axis numbers jump by different amounts. What goes wrong?",
-      "back": "The bars end up the wrong size.",
-      "from": "Data Lab · Tricky Graphs",
-      "wrong": [
-        "The bars end up in the wrong order.",
-        "The graph has no zero.",
-        "The bars end up with the wrong labels."
-      ]
+      "lv": 2
     },
     {
       "id": "dl-bigpics",
@@ -359,70 +895,849 @@
         "The pictures grow too slowly: twice as many looks like hardly any more at all.",
         "The pictures change shape: twice as tall and wide makes the picture look stretched.",
         "The pictures grow by the right amount: the trick is that the axis does not start at 0."
-      ]
-    },
-    {
-      "id": "dl-library",
-      "front": "You ask people at a library how many books they read each month. Why might the answer be too high?",
-      "back": "People at a library probably read more than most people",
-      "why": "Where you ask matters. Library visitors are readers, so they are not like everyone else.",
-      "choices": [
-        "People at a library probably read more than most people",
-        "Libraries are quiet",
-        "The question is too long"
       ],
-      "answer": 0,
-      "from": "Data Lab · Ask It"
+      "lv": 2,
+      "hint": "What happens to the area when both height and width double?"
     },
     {
-      "id": "dl-sample-size",
-      "front": "Which survey is more trustworthy for finding a class's favourite colour?",
-      "back": "Asking all 24 kids",
-      "why": "More people, picked fairly, means the answer is less likely to be a fluke.",
-      "choices": [
-        "Asking all 24 kids",
-        "Asking 2 kids",
-        "Asking only the kids wearing blue"
-      ],
-      "answer": 0,
-      "from": "Data Lab · Ask It"
-    },
-    {
-      "id": "dl-company",
-      "front": "A cereal company asks 10 of its own workers whether its cereal tastes good. All say yes. What is the problem?",
-      "back": "The workers might not want to say no to their own company",
-      "why": "People who work for the company have a reason to say yes, so the answer leans one way.",
-      "choices": [
-        "The workers might not want to say no to their own company",
-        "Ten is too many people",
-        "Nothing is wrong"
-      ],
-      "answer": 0,
-      "from": "Data Lab · Ask It"
-    },
-    {
-      "id": "dl-leading",
-      "front": "\"Don't you agree that summer is the best season?\" What is wrong with this survey question?",
-      "back": "It is leading (tilted): it pushes people toward yes.",
-      "why": "A fair version: \"What is your favourite season?\"",
-      "from": "Data Lab · Ask It",
+      "id": "l2-two-groups",
+      "lv": 2,
+      "front": "A class of 12 students averages 80 on a test, and a class of 18 averages 90. What is the average of all 30 students?",
+      "back": "86",
       "wrong": [
-        "It is double: it asks about two things at the same time.",
-        "It is overlapping: one person could fit two of the answers.",
-        "It is too open: it gives people no idea what to answer."
-      ]
+        "85",
+        "84",
+        "88"
+      ],
+      "hint": "The bigger class should pull harder.",
+      "why": "Total points are 12 × 80 + 18 × 90 = 2580, and 2580 ÷ 30 = 86.",
+      "from": "Written for Card Room · Averages"
     },
     {
-      "id": "dl-overlap",
-      "front": "Survey choices \"5 to 8, 8 to 10, 10 to 12\" for age: what is wrong?",
-      "back": "They overlap: an 8-year-old fits in two boxes.",
-      "why": "Choices should not overlap: try 5 to 7, 8 to 9, 10 to 12.",
-      "from": "Data Lab · Ask It",
+      "id": "l2-fifth-test",
+      "lv": 2,
+      "front": "After four tests your mean is 82. What must you score on the fifth test to bring the mean to exactly 85?",
+      "back": "97",
       "wrong": [
-        "They leave a gap: a 9-year-old fits in no box.",
-        "They are leading: they push children toward the oldest box.",
-        "They are uneven: the first box covers fewer ages than the last."
-      ]
+        "88",
+        "94",
+        "100"
+      ],
+      "hint": "Compare the total you have with the total you need.",
+      "why": "You need 5 × 85 = 425 points and have 4 × 82 = 328. The difference is 97.",
+      "from": "Written for Card Room · Averages"
+    },
+    {
+      "id": "l2-pop-var",
+      "lv": 2,
+      "front": "What is the population variance of 1, 3, 5, 7 and 9?",
+      "back": "8",
+      "wrong": [
+        "10",
+        "2.4",
+        "40"
+      ],
+      "hint": "Average the squared distances from the mean.",
+      "why": "The mean is 5, the squared distances are 16, 4, 0, 4, 16, and their sum is 40. Dividing by 5 gives 8. Dividing by 4 would give the sample variance, 10.",
+      "from": "Written for Card Room · Spread"
+    },
+    {
+      "id": "l2-one-six",
+      "lv": 2,
+      "front": "You roll a fair die twice. What is the probability of getting at least one 6?",
+      "back": "\\(\\frac{11}{36}\\)",
+      "wrong": [
+        "\\(\\frac{1}{3}\\)",
+        "\\(\\frac{1}{36}\\)",
+        "\\(\\frac{25}{36}\\)"
+      ],
+      "hint": "The opposite event is easier to count.",
+      "why": "No 6 at all has probability \\(\\frac{5}{6}\\) × \\(\\frac{5}{6}\\) = \\(\\frac{25}{36}\\), so at least one has \\(\\frac{11}{36}\\). Adding \\(\\frac{1}{6}\\) + \\(\\frac{1}{6}\\) counts the double 6 twice.",
+      "from": "Written for Card Room · Independent events"
+    },
+    {
+      "id": "l2-sum9",
+      "lv": 2,
+      "front": "You roll two fair dice. What is the probability that the total is 9 or more?",
+      "back": "\\(\\frac{5}{18}\\)",
+      "wrong": [
+        "\\(\\frac{1}{6}\\)",
+        "\\(\\frac{5}{12}\\)",
+        "\\(\\frac{1}{3}\\)"
+      ],
+      "hint": "Count the ordered pairs for each total that qualifies.",
+      "why": "Totals 9, 10, 11 and 12 come up in 4 + 3 + 2 + 1 = 10 of the 36 ways.",
+      "from": "Written for Card Room · Counting outcomes"
+    },
+    {
+      "id": "l2-max4",
+      "lv": 2,
+      "front": "You roll two fair dice. What is the probability that the larger number showing is exactly 4? (A double 4 counts.)",
+      "back": "\\(\\frac{7}{36}\\)",
+      "wrong": [
+        "\\(\\frac{1}{6}\\)",
+        "\\(\\frac{4}{9}\\)",
+        "\\(\\frac{2}{9}\\)"
+      ],
+      "hint": "Compare \"both at most 4\" with \"both at most 3\".",
+      "why": "Both are at most 4 in 16 ways and at most 3 in 9 ways, which leaves 16 − 9 = 7 of 36.",
+      "from": "Written for Card Room · Counting outcomes"
+    },
+    {
+      "id": "l2-two-of-four",
+      "lv": 2,
+      "front": "You flip a fair coin 4 times. What is the probability of exactly 2 heads?",
+      "back": "\\(\\frac{3}{8}\\)",
+      "wrong": [
+        "\\(\\frac{1}{2}\\)",
+        "\\(\\frac{1}{4}\\)",
+        "\\(\\frac{1}{16}\\)"
+      ],
+      "hint": "How many of the 16 sequences have two heads?",
+      "why": "Choose which 2 flips are heads: 6 ways out of 16.",
+      "from": "Written for Card Room · Binomial"
+    },
+    {
+      "id": "l2-three-of-five",
+      "lv": 2,
+      "front": "You flip a fair coin 5 times. What is the probability of at least 3 heads?",
+      "back": "\\(\\frac{1}{2}\\)",
+      "wrong": [
+        "\\(\\frac{5}{16}\\)",
+        "\\(\\frac{3}{5}\\)",
+        "\\(\\frac{13}{16}\\)"
+      ],
+      "hint": "Swap the words \"heads\" and \"tails\" and see what happens.",
+      "why": "With 5 flips, exactly one side comes up at least 3 times, and by symmetry it is heads half the time.",
+      "from": "Written for Card Room · Binomial"
+    },
+    {
+      "id": "l2-both-hearts",
+      "lv": 2,
+      "front": "You are dealt 2 cards from a shuffled 52-card deck. What is the probability that both are hearts?",
+      "back": "\\(\\frac{1}{17}\\)",
+      "wrong": [
+        "\\(\\frac{1}{16}\\)",
+        "\\(\\frac{4}{17}\\)",
+        "\\(\\frac{2}{17}\\)"
+      ],
+      "hint": "The first card changes the deck for the second.",
+      "why": "\\(\\frac{13}{52}\\) × \\(\\frac{12}{51}\\) = \\(\\frac{1}{4}\\) × \\(\\frac{4}{17}\\) = \\(\\frac{1}{17}\\). The value \\(\\frac{4}{17}\\) is for two cards of any one suit.",
+      "from": "Written for Card Room · Conditional probability"
+    },
+    {
+      "id": "l2-same-color",
+      "lv": 2,
+      "front": "A bag holds 4 red and 6 blue balls. You draw 2 at random without putting any back. What is the probability that they are the same color?",
+      "back": "\\(\\frac{7}{15}\\)",
+      "wrong": [
+        "\\(\\frac{13}{25}\\)",
+        "\\(\\frac{8}{15}\\)",
+        "\\(\\frac{1}{2}\\)"
+      ],
+      "hint": "Handle the two colors separately, then combine.",
+      "why": "There are 45 pairs: 6 all red and 15 all blue. That gives \\(\\frac{21}{45}\\) = \\(\\frac{7}{15}\\).",
+      "from": "Written for Card Room · Conditional probability"
+    },
+    {
+      "id": "l2-cond-union",
+      "lv": 2,
+      "front": "P(A) = 0.6, P(B) = 0.5 and P(A or B) = 0.8. What is P(A given B)?",
+      "back": "0.6",
+      "wrong": [
+        "0.3",
+        "0.5",
+        "0.8"
+      ],
+      "hint": "First find how much A and B overlap.",
+      "why": "P(A and B) = 0.6 + 0.5 − 0.8 = 0.3, and 0.3 ÷ 0.5 = 0.6. That equals P(A), so A and B are independent.",
+      "from": "Written for Card Room · Conditional probability"
+    },
+    {
+      "id": "l2-weekdays",
+      "lv": 2,
+      "front": "Three people are chosen at random. Assume each is equally likely to have been born on any day of the week, independently. What is the probability that all three were born on different days of the week?",
+      "back": "\\(\\frac{30}{49}\\)",
+      "wrong": [
+        "\\(\\frac{19}{49}\\)",
+        "\\(\\frac{6}{7}\\)",
+        "\\(\\frac{3}{7}\\)"
+      ],
+      "hint": "Bring the people in one at a time.",
+      "why": "The second avoids the first with probability \\(\\frac{6}{7}\\), and the third avoids both with probability \\(\\frac{5}{7}\\). The product is \\(\\frac{30}{49}\\).",
+      "from": "Written for Card Room · Independent events"
+    },
+    {
+      "id": "l2-level-word",
+      "lv": 2,
+      "front": "How many different arrangements are there of the letters in LEVEL?",
+      "back": "30",
+      "wrong": [
+        "120",
+        "60",
+        "20"
+      ],
+      "hint": "Some swaps leave the word looking the same.",
+      "why": "5! = 120 orders, divided by 2 for the two Ls and by 2 for the two Es.",
+      "from": "Written for Card Room · Counting"
+    },
+    {
+      "id": "l2-committee22",
+      "lv": 2,
+      "front": "From 5 women and 4 men, how many committees of 2 women and 2 men can be formed?",
+      "back": "60",
+      "wrong": [
+        "126",
+        "16",
+        "240"
+      ],
+      "hint": "Make two separate choices.",
+      "why": "\\(\\binom52\\binom42=10\\times6=60\\).",
+      "from": "Written for Card Room · Counting"
+    },
+    {
+      "id": "l2-pay4",
+      "lv": 2,
+      "front": "A game costs $4 to play. You roll a fair die once and receive as many dollars as the number showing. What is your average net result per game?",
+      "back": "−$0.50",
+      "wrong": [
+        "+$0.50",
+        "$0.00",
+        "−$1.00"
+      ],
+      "hint": "What does the die pay on average?",
+      "why": "The die pays $3.50 on average, and 3.50 − 4 = −0.50.",
+      "from": "Written for Card Room · Expected value"
+    },
+    {
+      "id": "l2-wait-56",
+      "lv": 2,
+      "front": "You roll a fair die until you get a 5 or a 6. What is the expected number of rolls, counting the last one?",
+      "back": "3",
+      "wrong": [
+        "2",
+        "6",
+        "1.5"
+      ],
+      "hint": "How often does a single roll succeed?",
+      "why": "Each roll succeeds with probability \\(\\frac{1}{3}\\), and the average wait for an event of probability p is 1/p.",
+      "from": "Written for Card Room · Expected value"
+    },
+    {
+      "id": "l2-die-var",
+      "lv": 2,
+      "front": "What is the variance of the number showing on one roll of a fair die?",
+      "back": "\\(\\frac{35}{12}\\)",
+      "wrong": [
+        "\\(\\frac{7}{2}\\)",
+        "\\(\\frac{91}{6}\\)",
+        "\\(\\frac{35}{2}\\)"
+      ],
+      "hint": "Use the average of the squares and the square of the average.",
+      "why": "The mean square is \\(\\frac{91}{6}\\) and the mean is \\(\\frac{7}{2}\\), so the variance is \\(\\frac{91}{6}\\) − \\(\\frac{49}{4}\\) = \\(\\frac{35}{12}\\).",
+      "from": "Written for Card Room · Spread"
+    },
+    {
+      "id": "l2-binom-sd",
+      "lv": 2,
+      "front": "A multiple-choice test has 100 questions, and pure guessing gets each one right with probability 0.2. What is the standard deviation of the number of right answers from guessing?",
+      "back": "4",
+      "wrong": [
+        "16",
+        "20",
+        "4.47"
+      ],
+      "hint": "Find the variance of one guess, then add up 100 of them.",
+      "why": "Variance = np(1 − p) = 100 × 0.2 × 0.8 = 16, and √16 = 4.",
+      "from": "Written for Card Room · Binomial"
+    },
+    {
+      "id": "l2-celsius-sd",
+      "lv": 2,
+      "front": "Daily temperatures have mean 20 °C and standard deviation 5 °C. Converted by F = 1.8C + 32, what is the standard deviation in °F?",
+      "back": "9 °F",
+      "wrong": [
+        "41 °F",
+        "68 °F",
+        "16.2 °F"
+      ],
+      "hint": "Which part of the conversion changes distances between values?",
+      "why": "Adding 32 does not affect the spread and multiplying by 1.8 scales it: 1.8 × 5 = 9.",
+      "from": "Written for Card Room · Spread"
+    },
+    {
+      "id": "l2-sd-diff",
+      "lv": 2,
+      "front": "X and Y are independent, with standard deviations 3 and 4. What is the standard deviation of X − Y?",
+      "back": "5",
+      "wrong": [
+        "1",
+        "7",
+        "√7"
+      ],
+      "hint": "Variation never cancels between independent quantities.",
+      "why": "Variances add, even for a difference: 9 + 16 = 25, and √25 = 5.",
+      "from": "Written for Card Room · Combining variation"
+    },
+    {
+      "id": "l2-tall",
+      "lv": 2,
+      "front": "Heights in a group are normally distributed with mean 64 inches and standard deviation 2.5 inches. About what percentage are taller than 69 inches?",
+      "back": "2.5%",
+      "wrong": [
+        "5%",
+        "16%",
+        "0.15%"
+      ],
+      "hint": "Use the 68–95–99.7 rule, and remember there are two tails.",
+      "why": "69 is 2 standard deviations above the mean. About 5% lies outside ±2, and half of that is on the high side.",
+      "from": "Written for Card Room · Normal curve"
+    },
+    {
+      "id": "l2-need-n",
+      "lv": 2,
+      "front": "The mean of 50 independent readings has a standard error of 6. How many readings would bring it down to 2?",
+      "back": "450",
+      "wrong": [
+        "150",
+        "200",
+        "900"
+      ],
+      "hint": "Precision grows with the square root of the count.",
+      "why": "Making the error 3 times smaller takes 3² = 9 times the data: 9 × 50 = 450.",
+      "from": "Written for Card Room · Sampling"
+    },
+    {
+      "id": "l2-cpk-num",
+      "lv": 2,
+      "front": "A process has mean 104 and standard deviation 2. The spec limits are 90 and 110. What is Cpk?",
+      "back": "1.00",
+      "wrong": [
+        "1.67",
+        "2.33",
+        "3.00"
+      ],
+      "hint": "Only the nearer limit matters.",
+      "why": "The nearer limit is 6 away, and Cpk = 6 ÷ (3 × 2) = 1.00. Cp would be 20 ÷ 12 ≈ 1.67.",
+      "from": "Written for Card Room · Process capability"
+    },
+    {
+      "id": "l2-slope",
+      "lv": 2,
+      "front": "For a set of (x, y) data the correlation is 0.6, the standard deviation of x is 4 and that of y is 10. What is the slope of the least-squares line for predicting y from x?",
+      "back": "1.5",
+      "wrong": [
+        "0.24",
+        "2.5",
+        "6"
+      ],
+      "hint": "A rise of one standard deviation in x predicts a rise of r standard deviations in y.",
+      "why": "Slope = r × (SD of y) ÷ (SD of x) = 0.6 × 10 ÷ 4 = 1.5.",
+      "from": "Written for Card Room · Correlation"
+    },
+    {
+      "id": "l2-pumps",
+      "lv": 2,
+      "front": "A system works if its valve works and at least one of its two pumps works. The valve works with probability 0.95 and each pump with probability 0.9, all independently. What is the probability that the system works?",
+      "back": "0.9405",
+      "wrong": [
+        "0.7695",
+        "0.8550",
+        "0.9900"
+      ],
+      "hint": "Deal with the pair of pumps first, through the way it can fail.",
+      "why": "Both pumps fail with probability 0.01, so at least one works with 0.99. Then 0.99 × 0.95 = 0.9405.",
+      "from": "Written for Card Room · Independent events"
+    },
+    {
+      "id": "l2-calls",
+      "lv": 2,
+      "front": "Calls arrive at random and independently, at an average rate of 2 per hour (a Poisson process). What is the probability of no calls in 90 minutes?",
+      "back": "About 0.05",
+      "wrong": [
+        "About 0.14",
+        "About 0.22",
+        "About 0.95"
+      ],
+      "hint": "First find the average number of calls in the time you care about.",
+      "why": "The mean for 90 minutes is 3, and the Poisson probability of zero is \\(e^{-3}\\approx0.05\\).",
+      "from": "Written for Card Room · Poisson"
+    },
+    {
+      "id": "l2-screen",
+      "lv": 2,
+      "front": "A condition affects 1% of people. A test detects it in 90% of those who have it, and wrongly flags 9% of those who do not. A randomly chosen person tests positive. About how likely is it that they have the condition?",
+      "back": "About 9%",
+      "wrong": [
+        "About 90%",
+        "About 1%",
+        "About 81%"
+      ],
+      "hint": "Picture 1,000 people and count everyone who tests positive.",
+      "why": "Of 1,000 people, 9 true positives join about 89 false ones, so 9 ÷ 98 ≈ 9%.",
+      "from": "Written for Card Room · Bayes"
+    },
+    {
+      "id": "l2-twenty-tests",
+      "lv": 2,
+      "front": "You run 20 independent tests at the 5% significance level, and in truth there is no effect in any of them. What is the probability that at least one comes out significant?",
+      "back": "About 64%",
+      "wrong": [
+        "About 5%",
+        "About 36%",
+        "About 100%"
+      ],
+      "hint": "Find the chance that every test stays quiet.",
+      "why": "All 20 stay quiet with probability \\(0.95^{20}\\approx0.36\\), which leaves about 0.64.",
+      "from": "Written for Card Room · Significance"
+    },
+    {
+      "id": "l2-pvalue",
+      "lv": 2,
+      "front": "What does a p-value of 0.03 mean?",
+      "back": "If there were no real effect, data at least this extreme would turn up 3% of the time.",
+      "wrong": [
+        "Given these data, the probability that there is no real effect is 3%, so 97% that there is one.",
+        "If the study were repeated many times, 3% of the repeats would fail to find the effect.",
+        "The measured effect is 3% of the largest effect the study could have detected at all."
+      ],
+      "hint": "A p-value is calculated by assuming something first.",
+      "why": "A p-value is a probability of data given the null hypothesis, not a probability of the hypothesis given the data.",
+      "from": "Written for Card Room · Significance"
+    },
+    {
+      "id": "l2-simpson",
+      "lv": 2,
+      "front": "Treatment A has a higher success rate than B among mild cases and also among severe cases, yet B has the higher rate overall. How can that be?",
+      "back": "A was given mostly to severe cases, which succeed less often.",
+      "wrong": [
+        "A was given mostly to mild cases, which succeed more often.",
+        "A and B were given to equal numbers of mild and severe cases.",
+        "It cannot be: one of the success rates must be miscalculated."
+      ],
+      "hint": "Ask who received each treatment.",
+      "why": "This is Simpson's paradox. The overall rate mixes the two groups in different proportions, so A is dragged down by its harder cases. Example: A \\(\\frac{9}{10}\\) mild and \\(\\frac{30}{100}\\) severe, B \\(\\frac{80}{100}\\) mild and \\(\\frac{2}{10}\\) severe.",
+      "from": "Written for Card Room · Misleading totals"
+    },
+    {
+      "id": "l3-ahead-both",
+      "lv": 3,
+      "front": "Ten runners finish a race in a random order with no ties, all orders equally likely. What is the probability that Ana finishes ahead of both Ben and Cal?",
+      "back": "\\(\\frac{1}{3}\\)",
+      "wrong": [
+        "\\(\\frac{1}{4}\\)",
+        "\\(\\frac{1}{10}\\)",
+        "\\(\\frac{1}{6}\\)"
+      ],
+      "hint": "Do the other seven runners matter?",
+      "why": "Look only at Ana, Ben and Cal. Each of the three is equally likely to be first among them. Beating Ben and beating Cal are not independent, so \\(\\frac{1}{4}\\) is wrong.",
+      "from": "Written for Card Room · Symmetry"
+    },
+    {
+      "id": "l3-coin-twice",
+      "lv": 3,
+      "front": "One coin is fair, one has two heads and one has two tails. You pick one at random and flip it twice, getting heads both times. What is the probability that you hold the two-headed coin?",
+      "back": "\\(\\frac{4}{5}\\)",
+      "wrong": [
+        "\\(\\frac{2}{3}\\)",
+        "\\(\\frac{1}{2}\\)",
+        "\\(\\frac{3}{4}\\)"
+      ],
+      "hint": "Compare how easily each coin produces two heads.",
+      "why": "The two-headed coin gives HH with probability 1, the fair coin with \\(\\frac{1}{4}\\) and the two-tailed coin never. So the answer is 1 ÷ (1 + \\(\\frac{1}{4}\\)) = \\(\\frac{4}{5}\\).",
+      "from": "Written for Card Room · Bayes"
+    },
+    {
+      "id": "l3-increasing-code",
+      "lv": 3,
+      "front": "A three-digit code is chosen at random from 000 to 999. What is the probability that its digits are strictly increasing from left to right?",
+      "back": "\\(\\frac{3}{25}\\)",
+      "wrong": [
+        "\\(\\frac{1}{6}\\)",
+        "\\(\\frac{11}{50}\\)",
+        "\\(\\frac{18}{25}\\)"
+      ],
+      "hint": "How many such codes does one set of three different digits give?",
+      "why": "Each set of 3 different digits makes exactly one increasing code, so there are \\(\\binom{10}3=120\\) out of 1000.",
+      "from": "Written for Card Room · Counting outcomes"
+    },
+    {
+      "id": "l3-three-ap",
+      "lv": 3,
+      "front": "You roll three fair dice. What is the probability that the numbers, put in a suitable order, form an arithmetic sequence with a positive common difference?",
+      "back": "\\(\\frac{1}{6}\\)",
+      "wrong": [
+        "\\(\\frac{1}{9}\\)",
+        "\\(\\frac{1}{36}\\)",
+        "\\(\\frac{7}{36}\\)"
+      ],
+      "hint": "List the sets of three first, then count the ways dice can show them.",
+      "why": "Difference 1 gives 4 sets and difference 2 gives 2 sets. Each of the 6 sets appears in 3! = 6 orders, so 36 of 216.",
+      "from": "Written for Card Room · Counting outcomes"
+    },
+    {
+      "id": "l3-prod6",
+      "lv": 3,
+      "front": "You roll three fair dice and multiply the numbers. What is the probability that the product is divisible by 6?",
+      "back": "\\(\\frac{133}{216}\\)",
+      "wrong": [
+        "\\(\\frac{125}{216}\\)",
+        "\\(\\frac{91}{216}\\)",
+        "\\(\\frac{83}{216}\\)"
+      ],
+      "hint": "Count the ways to fail: no even number, or no multiple of 3.",
+      "why": "Out of 216, 27 rolls have no even number, 64 have no multiple of 3, and 8 have neither. So 216 − 27 − 64 + 8 = 133 succeed.",
+      "from": "Written for Card Room · Combining events"
+    },
+    {
+      "id": "l3-one-letter-right",
+      "lv": 3,
+      "front": "Four letters are put at random into four addressed envelopes, one in each. What is the probability that exactly one letter is in its own envelope?",
+      "back": "\\(\\frac{1}{3}\\)",
+      "wrong": [
+        "\\(\\frac{3}{8}\\)",
+        "\\(\\frac{1}{4}\\)",
+        "\\(\\frac{1}{2}\\)"
+      ],
+      "hint": "Choose the lucky letter, then make the other three all go wrong.",
+      "why": "There are 4 choices for the correct letter, and the other three can all be wrong in 2 ways: 8 of 24.",
+      "from": "Written for Card Room · Matching"
+    },
+    {
+      "id": "l3-final",
+      "lv": 3,
+      "front": "Eight players of different strengths are placed at random in a knockout bracket, and the stronger player always wins. What is the probability that the second-strongest player reaches the final?",
+      "back": "\\(\\frac{4}{7}\\)",
+      "wrong": [
+        "\\(\\frac{1}{2}\\)",
+        "\\(\\frac{3}{4}\\)",
+        "\\(\\frac{6}{7}\\)"
+      ],
+      "hint": "Only one opponent can stop this player, so ask where that opponent sits.",
+      "why": "The second-best reaches the final unless the best is in the same half. Of the 7 other places, 4 are in the opposite half.",
+      "from": "Written for Card Room · Tournaments"
+    },
+    {
+      "id": "l3-first-six",
+      "lv": 3,
+      "front": "Two players take turns rolling a fair die, and the first to roll a 6 wins. What is the probability that the player who goes first wins?",
+      "back": "\\(\\frac{6}{11}\\)",
+      "wrong": [
+        "\\(\\frac{1}{2}\\)",
+        "\\(\\frac{5}{11}\\)",
+        "\\(\\frac{7}{12}\\)"
+      ],
+      "hint": "After both miss once, the game is back where it started.",
+      "why": "If the answer is p, then p = \\(\\frac{1}{6}\\) + \\(\\frac{25}{36}\\) × p, so \\(\\frac{11}{36}\\) × p = \\(\\frac{1}{6}\\) and p = \\(\\frac{6}{11}\\).",
+      "from": "Written for Card Room · Repeated games"
+    },
+    {
+      "id": "l3-sock-pairs",
+      "lv": 3,
+      "front": "A drawer holds 5 different pairs of socks. You take out 4 socks at random. What is the probability that you have at least one matching pair?",
+      "back": "\\(\\frac{13}{21}\\)",
+      "wrong": [
+        "\\(\\frac{8}{21}\\)",
+        "\\(\\frac{1}{3}\\)",
+        "\\(\\frac{2}{3}\\)"
+      ],
+      "hint": "Count the draws in which every sock comes from a different pair.",
+      "why": "No pair: choose 4 of the 5 pairs and one sock from each, 5 × 16 = 80 of 210 draws. The rest, \\(\\frac{130}{210}\\), contain a pair.",
+      "from": "Written for Card Room · Combining events"
+    },
+    {
+      "id": "l3-max-value",
+      "lv": 3,
+      "front": "Five positive integers have mean 10, median 8, and 8 as their only mode. What is the largest value any of them can have?",
+      "back": "31",
+      "wrong": [
+        "32",
+        "30",
+        "28"
+      ],
+      "hint": "Make the other four as small as the rules allow, and watch the mode.",
+      "why": "The total is 50. The median and the mode force two 8s, and the two smallest must differ or 8 would not be the only mode. That gives 1, 2, 8, 8, 31.",
+      "from": "Written for Card Room · Averages"
+    },
+    {
+      "id": "l3-ten-max",
+      "lv": 3,
+      "front": "Ten real numbers have mean 0 and population standard deviation 3. What is the largest value any one of them can have?",
+      "back": "9",
+      "wrong": [
+        "3",
+        "10",
+        "√90"
+      ],
+      "hint": "If one number is large, how should the other nine share the burden?",
+      "why": "The squares add to 90. If one number is x, the other nine sum to −x, and their squares are least when each is −x/9. So \\(x^2+\\frac{x^2}9\\le90\\), which gives x ≤ 9.",
+      "from": "Written for Card Room · Spread"
+    },
+    {
+      "id": "l3-red-blue",
+      "lv": 3,
+      "front": "A bag holds between 30 and 40 balls, all red or blue, with more red than blue. If you draw two at random without replacement, they are different colors with probability exactly \\(\\frac{1}{2}\\). How many red balls are there?",
+      "back": "21",
+      "wrong": [
+        "18",
+        "20",
+        "24"
+      ],
+      "hint": "Write the condition in terms of the total and the difference of the two counts.",
+      "why": "The condition 4rb = (r + b)(r + b − 1) becomes (r − b)² = r + b. The total must be a perfect square, 36, so r − b = 6 and r = 21.",
+      "from": "Written for Card Room · Counting outcomes"
+    },
+    {
+      "id": "l3-biased-even",
+      "lv": 3,
+      "front": "A biased coin lands heads with probability \\(\\frac{1}{3}\\). You flip it 5 times. What is the probability that the number of heads is even? (Zero is even.)",
+      "back": "\\(\\frac{122}{243}\\)",
+      "wrong": [
+        "\\(\\frac{1}{2}\\)",
+        "\\(\\frac{121}{243}\\)",
+        "\\(\\frac{40}{81}\\)"
+      ],
+      "hint": "Compare P(even) + P(odd) with P(even) − P(odd).",
+      "why": "The sum is 1 and the difference is \\((\\frac23-\\frac13)^5=\\frac1{243}\\). Half of \\(1+\\frac1{243}\\) is \\(\\frac{122}{243}\\).",
+      "from": "Written for Card Room · Symmetry"
+    },
+    {
+      "id": "l3-subset-inside",
+      "lv": 3,
+      "front": "Two subsets A and B of {1, 2, 3, 4, 5} are chosen independently at random, each of the 32 subsets equally likely. What is the probability that A is contained in B?",
+      "back": "\\(\\frac{243}{1024}\\)",
+      "wrong": [
+        "\\(\\frac{1}{32}\\)",
+        "\\(\\frac{781}{1024}\\)",
+        "\\(\\frac{211}{1024}\\)"
+      ],
+      "hint": "Let each of the five numbers decide its own fate.",
+      "why": "Each number is in A and B, in B only, in A only or in neither, equally likely. Only \"A only\" is forbidden, so the answer is \\((\\frac34)^5\\).",
+      "from": "Written for Card Room · Counting outcomes"
+    },
+    {
+      "id": "l3-chords6",
+      "lv": 3,
+      "front": "Six points on a circle are paired up at random and each pair is joined by a chord. What is the probability that no two of the three chords cross?",
+      "back": "\\(\\frac{1}{3}\\)",
+      "wrong": [
+        "\\(\\frac{2}{3}\\)",
+        "\\(\\frac{2}{5}\\)",
+        "\\(\\frac{1}{2}\\)"
+      ],
+      "hint": "Count all the pairings, then look at where one fixed point goes.",
+      "why": "There are 5 × 3 × 1 = 15 pairings. Point 1 joined to either neighbor leaves 2 good ways each, and joined to the opposite point leaves 1: 5 good pairings.",
+      "from": "Written for Card Room · Symmetry"
+    },
+    {
+      "id": "l3-hhh-thh",
+      "lv": 3,
+      "front": "A fair coin is flipped until either HHH or THH appears as three flips in a row. What is the probability that HHH appears first?",
+      "back": "\\(\\frac{1}{8}\\)",
+      "wrong": [
+        "\\(\\frac{1}{2}\\)",
+        "\\(\\frac{1}{4}\\)",
+        "\\(\\frac{7}{8}\\)"
+      ],
+      "hint": "Suppose a tail has already appeared. Which pattern must come first now?",
+      "why": "Once a tail appears, the first HH after it completes THH before HHH can finish. So HHH wins only if the first three flips are all heads.",
+      "from": "Written for Card Room · Repeated games"
+    },
+    {
+      "id": "l3-between",
+      "lv": 3,
+      "front": "Ten people, including Ana and Ben, stand in a line in random order. What is the expected number of people standing between Ana and Ben?",
+      "back": "\\(\\frac{8}{3}\\)",
+      "wrong": [
+        "4",
+        "3",
+        "\\(\\frac{10}{3}\\)"
+      ],
+      "hint": "Ask how likely each of the other people is to be between them.",
+      "why": "Each of the other 8 people is between Ana and Ben with probability \\(\\frac{1}{3}\\), since any of the three is equally likely to be the middle one. That gives 8 × \\(\\frac{1}{3}\\).",
+      "from": "Written for Card Room · Linearity of expectation"
+    },
+    {
+      "id": "l3-color-changes",
+      "lv": 3,
+      "front": "Five red and five black cards are shuffled and laid in a row. What is the expected number of neighboring pairs with different colors?",
+      "back": "5",
+      "wrong": [
+        "4.5",
+        "4",
+        "6"
+      ],
+      "hint": "Take one neighboring pair at a time and add up.",
+      "why": "A given pair differs with probability \\(\\frac{5}{9}\\), because the second card has 5 cards of the other color among 9. There are 9 pairs, and 9 × \\(\\frac{5}{9}\\) = 5.",
+      "from": "Written for Card Room · Linearity of expectation"
+    },
+    {
+      "id": "l3-records",
+      "lv": 3,
+      "front": "Four cards numbered 1 to 4 are shuffled and turned over one at a time. A card is a record if it is higher than every card before it, and the first card always counts. What is the expected number of records?",
+      "back": "\\(\\frac{25}{12}\\)",
+      "wrong": [
+        "2",
+        "\\(\\frac{5}{2}\\)",
+        "\\(\\frac{11}{6}\\)"
+      ],
+      "hint": "What is the chance that the third card is a record?",
+      "why": "The kth card is a record with probability 1/k, since the highest of the first k is equally likely to be anywhere among them. So 1 + \\(\\frac{1}{2}\\) + \\(\\frac{1}{3}\\) + \\(\\frac{1}{4}\\) = \\(\\frac{25}{12}\\).",
+      "from": "Written for Card Room · Linearity of expectation"
+    },
+    {
+      "id": "l3-distinct-faces",
+      "lv": 3,
+      "front": "You roll a fair die three times. What is the expected number of different faces that appear?",
+      "back": "\\(\\frac{91}{36}\\)",
+      "wrong": [
+        "\\(\\frac{5}{2}\\)",
+        "3",
+        "\\(\\frac{85}{36}\\)"
+      ],
+      "hint": "Ask of each face whether it appears at all.",
+      "why": "A given face appears with probability 1 − \\(\\frac{125}{216}\\) = \\(\\frac{91}{216}\\). Adding over the 6 faces gives \\(\\frac{91}{36}\\).",
+      "from": "Written for Card Room · Linearity of expectation"
+    },
+    {
+      "id": "l3-largest3",
+      "lv": 3,
+      "front": "Three different numbers are chosen at random from 1 to 9. What is the expected value of the largest?",
+      "back": "7.5",
+      "wrong": [
+        "8",
+        "7",
+        "8.25"
+      ],
+      "hint": "Three chosen numbers split the row into gaps. Are any gaps special?",
+      "why": "By symmetry the 4 gaps from 0 to 10 cut by the three numbers have equal average length, 2.5. The largest is 3 gaps along: 7.5.",
+      "from": "Written for Card Room · Expected value"
+    },
+    {
+      "id": "l3-first-ace",
+      "lv": 3,
+      "front": "You turn over cards one at a time from a shuffled 52-card deck until the first ace appears. On average, how many cards do you turn over, counting the ace?",
+      "back": "10.6",
+      "wrong": [
+        "13",
+        "9.6",
+        "10.4"
+      ],
+      "hint": "The four aces cut the other 48 cards into groups.",
+      "why": "The 48 other cards fall into 5 groups of equal average size, 48 ÷ 5 = 9.6. Add 1 for the ace itself.",
+      "from": "Written for Card Room · Linearity of expectation"
+    },
+    {
+      "id": "l3-toys",
+      "lv": 3,
+      "front": "Each cereal box holds one of 4 toys, equally likely and independent. What is the expected number of boxes you must open to get all 4 toys?",
+      "back": "\\(\\frac{25}{3}\\)",
+      "wrong": [
+        "10",
+        "8",
+        "16"
+      ],
+      "hint": "Break the wait into stages, one for each new toy.",
+      "why": "With k toys still missing, the next new one takes \\(\\frac4k\\) boxes on average. So \\(\\frac{4}{4}\\) + \\(\\frac{4}{3}\\) + \\(\\frac{4}{2}\\) + \\(\\frac{4}{1}\\) = \\(\\frac{25}{3}\\).",
+      "from": "Written for Card Room · Expected value"
+    },
+    {
+      "id": "l3-two-heads-run",
+      "lv": 3,
+      "front": "You flip a fair coin until you get two heads in a row. What is the expected number of flips?",
+      "back": "6",
+      "wrong": [
+        "4",
+        "8",
+        "7"
+      ],
+      "hint": "Keep track of whether the last flip was a head.",
+      "why": "Let E be the answer from scratch and A the expected flips left after a head. Then E = 1 + A/2 + E/2 and A = 1 + E/2, which give E = 6.",
+      "from": "Written for Card Room · Expected value"
+    },
+    {
+      "id": "l3-best-of-three",
+      "lv": 3,
+      "front": "You roll a fair die and may take that many dollars or roll again. You may reroll at most twice, and the last roll must be kept. Playing as well as possible, what is your expected payout?",
+      "back": "\\(\\frac{14}{3}\\) dollars",
+      "wrong": [
+        "\\(\\frac{17}{4}\\) dollars",
+        "\\(\\frac{7}{2}\\) dollars",
+        "5 dollars"
+      ],
+      "hint": "Work backward from the last roll.",
+      "why": "The last roll is worth 3.5, so on the second roll keep 4, 5 or 6: that is worth 4.25. So on the first keep only 5 or 6: (5 + 6 + 4 × 4.25) ÷ 6 = \\(\\frac{14}{3}\\).",
+      "from": "Written for Card Room · Decisions"
+    },
+    {
+      "id": "l3-gambler",
+      "lv": 3,
+      "front": "You start with $3 and bet $1 at a time on fair coin flips, stopping when you reach $0 or $10. What is the expected number of bets?",
+      "back": "21",
+      "wrong": [
+        "10",
+        "7",
+        "30"
+      ],
+      "hint": "Relate the answer for $k to the answers for $(k − 1) and $(k + 1).",
+      "why": "If T(k) is the expected number from $k, then T(k) = 1 + ½[T(k − 1) + T(k + 1)], with T(0) = T(10) = 0. The solution is T(k) = k(10 − k), so T(3) = 21.",
+      "from": "Written for Card Room · Repeated games"
+    },
+    {
+      "id": "l3-all-even",
+      "lv": 3,
+      "front": "You roll a fair die until a 6 appears. Given that every roll came up even, what is the expected number of rolls, counting the final 6?",
+      "back": "\\(\\frac{3}{2}\\)",
+      "wrong": [
+        "3",
+        "6",
+        "2"
+      ],
+      "hint": "Long runs of evens are rare. Compare the chance of a run of n directly.",
+      "why": "The chance of n − 1 rolls of 2 or 4 and then a 6 is \\((\\frac13)^{n-1}\\cdot\\frac16\\), so runs shrink by a factor of 3 each step. That is a wait with success probability \\(\\frac{2}{3}\\), averaging \\(\\frac{3}{2}\\). The answer 3 ignores that long games are likely to be ruined by an odd roll.",
+      "from": "Written for Card Room · Conditional probability"
+    },
+    {
+      "id": "l3-four-semicircle",
+      "lv": 3,
+      "front": "Four points are chosen independently and uniformly at random on a circle. What is the probability that some semicircle contains all four?",
+      "back": "\\(\\frac{1}{2}\\)",
+      "wrong": [
+        "\\(\\frac{3}{4}\\)",
+        "\\(\\frac{1}{4}\\)",
+        "\\(\\frac{1}{8}\\)"
+      ],
+      "hint": "If they fit in a semicircle, exactly one of them comes first going clockwise.",
+      "why": "For a given point, the other three all lie in the half circle clockwise from it with probability \\(\\frac{1}{8}\\). These four cases cannot overlap, so 4 × \\(\\frac{1}{8}\\) = \\(\\frac{1}{2}\\).",
+      "from": "Written for Card Room · Geometric probability"
+    },
+    {
+      "id": "l3-obtuse",
+      "lv": 3,
+      "front": "X and Y are chosen independently and uniformly between 0 and 1. What is the probability that X, Y and 1 are the side lengths of an obtuse triangle?",
+      "back": "\\(\\frac{\\pi}{4}-\\frac12\\)",
+      "wrong": [
+        "\\(\\frac{\\pi}{4}\\)",
+        "\\(1-\\frac{\\pi}{4}\\)",
+        "\\(\\frac{\\pi}{2}-1\\)"
+      ],
+      "hint": "Draw the unit square and mark the two conditions as regions.",
+      "why": "A triangle needs X + Y > 1, and an obtuse angle opposite the side 1 needs X² + Y² < 1. The region is a quarter disk minus a right triangle.",
+      "from": "Written for Card Room · Geometric probability"
+    },
+    {
+      "id": "l3-stick-ratio",
+      "lv": 3,
+      "front": "A stick is broken at a uniformly random point. What is the expected value of the shorter length divided by the longer length?",
+      "back": "\\(2\\ln2-1\\)",
+      "wrong": [
+        "\\(\\frac13\\)",
+        "\\(\\frac12\\)",
+        "\\(1-\\ln2\\)"
+      ],
+      "hint": "The average of a ratio is not the ratio of the averages.",
+      "why": "For a stick of length 1 the shorter piece x is uniform from 0 to ½, so the mean is \\(2\\int_0^{1/2}\\frac{x}{1-x}\\,dx=2\\ln2-1\\approx0.386\\).",
+      "from": "Written for Card Room · Geometric probability"
     }
   ]
 }
