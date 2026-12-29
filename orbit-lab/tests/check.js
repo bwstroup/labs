@@ -310,6 +310,9 @@ function mr(n) { if (n < 2) return false; for (const p of [2, 3, 5, 7, 11, 13]) 
     ok('Pond: quiet spots are findable but not everywhere, and the water never runs away', w.share > .12 && w.share < .3 && w.max < .15 && w.wall < .5, `${w.share} ${w.max} ${w.wall}`);
     ok('Pond: a tap lands where the finger is', w.tap < 1e-9, String(w.tap));
   }
+  /* 9e. Dust Log */
+  { const d = await page.evaluate(async () => { await loadPart('dust-log-data.js'); await loadPart('dust-log.js'); const D = DUST_LOG, P = D.from.map(f => f[0]); return { n: D.specks.length, ids: new Set(D.specks.map(s => s.id)).size, ok: D.specks.every(s => P.includes(s.from) && s.story && s.find && s.sign), bang: D.specks.filter(s => s.from === 'bang').map(s => s.id).join(), crash: D.specks.filter(s => s.from === 'crash').map(s => s.id).join() }; });
+    ok('Dust Log: six specks, and only hydrogen is from the Big Bang', d.n === 6 && d.ids === 6 && d.ok && d.bang === 'hydrogen' && d.crash === 'gold', JSON.stringify(d)); }
   /* 10. Two Waves */
   { const tw = await page.evaluate(async () => {
       await loadPart('two-waves-data.js'); await loadPart('two-waves.js'); const D = TW_DATA, r = { sum: 0, height: 0, one: [] };

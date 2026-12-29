@@ -247,8 +247,25 @@ async function pond(browser, base, size) {
     await btn('Hear it'); await btn('Pond'); if (!(await page.$('button:text-is("Just play")'))) fail(W, 'Just play should be there now'); await btn('Just play'); await page.waitForSelector('.sd-box'); await page.click('#homeBtn'); const z = await page.evaluate(() => [PD_STATS.made, PD_STATS.freed, !!twLive]); if (z[0] !== z[1] || z[2]) fail(W, `made ${z[0]}, freed ${z[1]}`); if (errs.length) fail(W, errs.join(' | ')); await ctx.close();
   }));
 }
-/* these open their own page, so each can run by itself: PART=ten, bang, waves, ends or pond; PART=main is everything else; no PART runs it all */
-const PARTS = { ten: stardustTen, bang: bigBang, waves: twoWaves, ends: starEnds, pond };
+/* Dust Log (inside Stardust): all six, the last question, saved over a reload, and the question a few days later */
+async function dustLog(browser, base, size) {
+  const W = size.name + ' / Dust Log', ctx = await browser.newContext({ viewport: size.viewport, hasTouch: true, isMobile: true }), page = await ctx.newPage(), errs = []; page.on('pageerror', e => errs.push(e.message));
+  const btn = t => page.click(`#stage button:text-is("${t}")`), text = () => page.textContent('#stage'), host = () => page.textContent('#hostSay'), stars = () => page.evaluate(() => S.stars), card = n => page.click(`.dl-card:has-text("${n}")`);
+  const open = async () => { await page.goto(base + '/orbit-lab/'); await page.click('.planet:has-text("Stars and Galaxies")'); await page.click('.mode-tabs button:text-is("Stardust")'); await page.waitForSelector('#stage .pad'); await btn('Dust Log'); };
+  await open(); await page.waitForSelector('.dl-cards'); const rows = await page.$$eval('#stage .mode-tabs', a => a.map(e => e.offsetHeight)); if (rows.some(h => h > 60)) fail(W, 'tabs should fit on one row each: ' + rows);
+  await audit(page, W); const s0 = await stars(); let first = true;
+  for (const [n, g] of [['Oxygen', 'The Big Bang'], ['Carbon', 'Stars'], ['Calcium', 'Stars'], ['Iron', 'Stars'], ['Gold', 'Stars'], ['Hydrogen', 'The Big Bang']]) {
+    await card(n); if (first) { await audit(page, W + ' question'); await shot(page, size, '60-log-ask'); } await btn(g); if (!(await text()).includes(`Your guess: ${g}.`)) fail(W, n + ' should show the guess'); if (first) { await audit(page, W + ' answer'); await shot(page, size, '61-log-home'); }
+    if (n === 'Iron') { await open(); await page.waitForSelector('.dl-cards'); if (!(await text()).includes('3 of 6 found')) fail(W, 'a reload should keep the log: ' + await text()); await card('Iron'); if (!(await text()).includes('Your guess: Stars.')) fail(W, 'a reload should keep the guess'); }
+    await btn('I found it!'); first = false; }
+  if (!(await text()).includes('All six found!')) fail(W, 'the last question should open'); await audit(page, W + ' last'); await shot(page, size, '62-log-last'); await card('Iron'); if (!(await host()).includes('Iron did not come from the Big Bang') || await stars() !== s0) fail(W, 'a wrong last answer: ' + await host());
+  await card('Hydrogen'); if (await stars() !== s0 + 2 || !(await text()).includes('13.8 billion')) fail(W, 'the end should give 2 stars'); await audit(page, W + ' done'); await shot(page, size, '63-log-done');
+  await btn('Nebula'); await btn('Dust Log'); if (await page.$('button:text-is("Open my log")') || (await text()).includes('Do you remember')) fail(W, 'no question on the same day');
+  await page.evaluate(() => { S.sci.stars.log.seen -= 3; save(); }); await open(); await page.waitForSelector('.dl-ask'); if (!(await text()).includes('Do you remember?')) fail(W, 'three days later it should ask'); await btn('Neutron stars crashing'); if (!(await text()).includes('Giant stars made it')) fail(W, 'recall answer'); await audit(page, W + ' recall'); await shot(page, size, '64-log-recall'); await btn('Open my log'); if (!(await text()).includes('6 of 6 found') || await stars() !== s0 + 2) fail(W, 'log after recall');
+  await page.click('#homeBtn'); if (errs.length) fail(W, errs.join(' | ')); await ctx.close();
+}
+/* these open their own page, so each can run by itself: PART=ten, bang, waves, ends, pond or log; PART=main is everything else; no PART runs it all */
+const PARTS = { ten: stardustTen, bang: bigBang, waves: twoWaves, ends: starEnds, pond, log: dustLog };
 async function run(browser, base, size) {
   const ctx = await browser.newContext({ viewport: size.viewport, hasTouch: true, isMobile: true });
   const page = await ctx.newPage(); const errors = [];
