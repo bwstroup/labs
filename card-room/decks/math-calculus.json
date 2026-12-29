@@ -782,13 +782,13 @@
     {
       "id": "mm-sine-slope",
       "front": "Between 0 and 2π, where is the slope of sin x zero, and what is it at π?",
-      "back": "Zero at π/2 and 3π/2 (peak and trough); about −1 at π.",
+      "back": "Zero at π/2 and 3π/2 (peak and trough); −1 at π.",
       "why": "The slope of sine is cosine: cos π = −1.",
       "from": "Matter and Motion · The derivative as slope",
       "wrong": [
-        "Zero at 0, π and 2π (the axis crossings); about 1 at π/2.",
-        "Zero at π/2 and 3π/2 (peak and trough); about +1 at π.",
-        "Zero at π/4 and 3π/4 (either side of the peak); about −1 at π."
+        "Zero at 0, π and 2π (the axis crossings); 1 at π/2.",
+        "Zero at π/2 and 3π/2 (peak and trough); +1 at π.",
+        "Zero at π/4 and 3π/4 (either side of the peak); −1 at π."
       ],
       "lv": 2,
       "hint": "The slope of the sine curve is another familiar wave."

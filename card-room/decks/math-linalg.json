@@ -14,6 +14,58 @@
   ],
   "cards": [
     {
+      "id": "l1-split",
+      "front": "Why is \\(r\\times(c_1+c_2)=r\\times c_1+r\\times c_2\\)?",
+      "back": "Split the array's columns into two blocks and count each block.",
+      "why": "Counting an array by rows or by columns gives the same total: r × c = c × r.",
+      "from": "Math Lab · Arrays: counting in rows and columns",
+      "wrong": [
+        "Split the array's rows into two blocks and count each block.",
+        "Turn the array on its side, so its rows become columns.",
+        "Stack two copies of the array and halve the total count."
+      ],
+      "lv": 1
+    },
+    {
+      "id": "l2-walk",
+      "front": "Walk 3 east and 1 north, then 1 east and 2 north. Where do you end up, counting east first?",
+      "back": "(4, 3)",
+      "why": "Add east parts and north parts separately: \\((3,1)+(1,2)=(3+1,\\,1+2)=(4,3)\\).",
+      "choices": [
+        "(4, 3)",
+        "(3, 2)",
+        "(4, 2)"
+      ],
+      "answer": 0,
+      "from": "Math Lab · Vectors: adding and scaling arrows",
+      "lv": 1,
+      "hint": "Keep the east parts and the north parts separate."
+    },
+    {
+      "id": "l2-add-scale",
+      "front": "How do you add two vectors, and scale one by a number?",
+      "back": "Add matching parts: \\((u_1+v_1,\\,u_2+v_2)\\). Scale every part: \\(a\\mathbf u=(au_1,\\,au_2)\\).",
+      "from": "Math Lab · Vectors: adding and scaling arrows",
+      "wrong": [
+        "Add matching parts: \\((u_1+v_1,\\,u_2+v_2)\\). Scale the first part: \\(a\\mathbf u=(au_1,\\,u_2)\\).",
+        "Add each vector's parts: \\((u_1+u_2,\\,v_1+v_2)\\). Scale every part: \\(a\\mathbf u=(au_1,\\,au_2)\\).",
+        "Add matching parts: \\((u_1+v_1,\\,u_2+v_2)\\). Shift every part: \\(a\\mathbf u=(a+u_1,\\,a+u_2)\\)."
+      ],
+      "lv": 1
+    },
+    {
+      "id": "l2-combination",
+      "front": "What is a linear combination of u and v?",
+      "back": "A mix \\(a\\mathbf u+b\\mathbf v=(au_1+bv_1,\\,au_2+bv_2)\\).",
+      "from": "Math Lab · Vectors: adding and scaling arrows",
+      "wrong": [
+        "A mix \\(a\\mathbf u+b\\mathbf v=(au_1+bu_2,\\,av_1+bv_2)\\).",
+        "A product \\(a\\mathbf u\\cdot b\\mathbf v=ab(u_1v_1+u_2v_2)\\).",
+        "A shift \\(\\mathbf u+\\mathbf v+(a,b)=(u_1+v_1+a,\\,u_2+v_2+b)\\)."
+      ],
+      "lv": 1
+    },
+    {
       "id": "m3-ropes",
       "front": "Two ropes each pull with 100 N on a ring, at right angles to each other. How big is the combined pull?",
       "back": "141 N",
@@ -68,6 +120,34 @@
       ],
       "lv": 1,
       "hint": "Draw the arrow as the long side of a right triangle."
+    },
+    {
+      "id": "l3-double",
+      "front": "The matrix with columns (2, 0) and (0, 2) does what to a square?",
+      "back": "Doubles every side",
+      "why": "It sends (1, 0) to (2, 0) and (0, 1) to (0, 2): every length along each axis doubles, so every side of the square doubles.",
+      "choices": [
+        "Doubles every side",
+        "Turns it",
+        "Flips it"
+      ],
+      "answer": 0,
+      "from": "Math Lab · Matrices: a grid of numbers that moves the plane",
+      "lv": 1,
+      "hint": "See where (1, 0) and (0, 1) go."
+    },
+    {
+      "id": "l3-apply",
+      "front": "What does the matrix with rows (a, b) and (c, d) do to the point (x, y)?",
+      "back": "Sends it to (ax + by, cx + dy).",
+      "from": "Math Lab · Matrices: a grid of numbers that moves the plane",
+      "wrong": [
+        "Sends it to (ax + cy, bx + dy).",
+        "Sends it to (ay + bx, cy + dx).",
+        "Sends it to (ax + dy, bx + cy)."
+      ],
+      "lv": 1,
+      "hint": "Dot each row with the point."
     },
     {
       "id": "pl-lin-col",
@@ -627,6 +707,33 @@
         "\\(\\mathbf a\\cdot\\mathbf b=a_1b_2-a_2b_1=|\\mathbf a||\\mathbf b|\\sin\\theta\\)"
       ],
       "lv": 2
+    },
+    {
+      "id": "l3-columns",
+      "front": "What do the columns of a matrix tell you?",
+      "back": "Where the unit vectors land: column 1 is where (1, 0) goes, column 2 where (0, 1) goes.",
+      "from": "Math Lab · Matrices: a grid of numbers that moves the plane",
+      "wrong": [
+        "Where the unit vectors land: column 1 is where (0, 1) goes, column 2 where (1, 0) goes.",
+        "What lands on the unit vectors: column 1 is sent to (1, 0), column 2 is sent to (0, 1).",
+        "Which directions stay fixed: column 1 and column 2 are stretched but not turned."
+      ],
+      "lv": 2,
+      "hint": "Apply the matrix to (1, 0) and see which entries survive."
+    },
+    {
+      "id": "l3-product",
+      "front": "In the product AB, which move happens first, and does order matter?",
+      "back": "B first, then A; and usually AB ≠ BA.",
+      "why": "Entry (i, j) of AB is row i of A times column j of B.",
+      "from": "Math Lab · Matrices: a grid of numbers that moves the plane",
+      "wrong": [
+        "A first, then B; and usually AB ≠ BA.",
+        "B first, then A; and in general AB = BA.",
+        "A first, then B; and in general AB = BA."
+      ],
+      "lv": 2,
+      "hint": "Write (AB)x and ask which matrix touches x first."
     },
     {
       "id": "geo-rotation",
