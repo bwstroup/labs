@@ -4,7 +4,7 @@
    Settled by Bryan in the Card Room interview, December 2026.
    A card that moves to another bucket keeps its old progress key in "k", so nothing saved is lost. */
 // The card files in decks/.
-window.CARD_FILES = ['arts-composers', 'arts-eras', 'arts-literature', 'arts-looking', 'arts-messiaen', 'arts-paintings', 'arts-terms', 'lang-acronyms', 'lang-hiragana', 'lang-jp-words', 'lang-kanji-n3', 'lang-kanji-n4', 'lang-kanji-n5', 'lang-katakana', 'lang-origins', 'lang-phrases-1', 'lang-phrases-2', 'lang-phrases-3', 'lang-sounds', 'lang-tokipona', 'lang-wordplay', 'math-algebra', 'math-calculus', 'math-linalg', 'math-number', 'math-shapes', 'math-special', 'math-stats', 'math-structures', 'math-trig', 'sci-earth', 'sci-engineering', 'sci-life', 'sci-physics', 'sci-plants', 'sci-reactions'];
+window.CARD_FILES = ['arts-composers', 'arts-eras', 'arts-literature', 'arts-looking', 'arts-messiaen', 'arts-order', 'arts-paintings', 'arts-terms', 'arts-zoom', 'lang-acronyms', 'lang-hiragana', 'lang-jp-words', 'lang-kanji-n3', 'lang-kanji-n4', 'lang-kanji-n5', 'lang-katakana', 'lang-origins', 'lang-phrases-1', 'lang-phrases-2', 'lang-phrases-3', 'lang-sounds', 'lang-tokipona', 'lang-wordplay', 'math-algebra', 'math-calculus', 'math-linalg', 'math-number', 'math-shapes', 'math-special', 'math-stats', 'math-structures', 'math-trig', 'sci-earth', 'sci-engineering', 'sci-life', 'sci-physics', 'sci-plants', 'sci-reactions'];
 window.CARD_LEVELS = function (DECKS) {
   // Give every card its level. names[i] describes level i + 1.
   const level = (id, names, of) => { const d = DECKS[id]; if (!d) return; d.levels = names; d.cards.forEach((c, i) => (c.lv = c.lv || of(c, i))); };
@@ -45,8 +45,8 @@ window.CARD_LEVELS = function (DECKS) {
   /* ----- Arts ----- */
   const art = DECKS['arts-paintings'];
   if (art) {
-    // "When was it made?" is worked out from the date in each work's own note.
-    const years = art.cards.filter(c => c.pool === 'artist').map(c => {
+    // "When was it made?" is worked out from the date in each work's own note. (Works from Wikimedia Commons have a level, and a card of their own for this.)
+    const years = art.cards.filter(c => c.pool === 'artist' && !c.lv).map(c => {
       const m = /<\/i>, ((?:c\. )?\d{3,4}(?:[–-]\d{2,4})?(?: CE)?)/.exec(c.why || '');
       return m && { c, text: m[1], y: +/\d+/.exec(m[1])[0] };
     }).filter(x => x && x.y > 1000);
@@ -58,9 +58,9 @@ window.CARD_LEVELS = function (DECKS) {
       art.cards.push({ id: c.id.replace(/-artist$/, '-year'), front: 'When was it made?', back: text, img: c.img, imgAlt: c.imgAlt, credit: c.credit, why: `${c.back}, ${c.why}`, from: c.from,
         wrong: off.map(shift) });
     });
-    art.blurb = 'See a work from Art Room. Each level asks for more: who made it, what it is called, then when and in which period.';
-    level('arts-paintings', ['Who made it?', 'What is it called?', 'When, and which period?'], c => c.pool === 'artist' ? 1 : c.pool === 'title' ? 2 : 3);
-    art.cards.forEach(c => { if (c.pool === 'artist' && / /.test(c.back) && !/workshop|\(/.test(c.back)) c.also = [c.back.split(' ').pop()]; });
+    art.blurb = 'Each level asks for more: who made it, then its title, then its date and movement. Lesser-known works join at Level 2, rarer ones at Level 3.';
+    level('arts-paintings', ['Famous works: who made it?', 'Titles, and lesser-known works', 'Dates, movements and rare works'], c => c.pool === 'artist' ? 1 : c.pool === 'title' ? 2 : 3);
+    art.cards.forEach(c => { if (!c.also && c.pool === 'artist' && / /.test(c.back) && !/workshop|\(/.test(c.back)) c.also = [c.back.split(' ').pop()]; });
   }
   level('arts-terms', ['Score markings', 'Playing techniques and theory', 'Forms, genres and listening'], c => has(c, 'score markings') ? 1 : has(c, 'Unit 6', 'Listen for it') ? 3 : 2);
   const comp = DECKS['arts-composers'];

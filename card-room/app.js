@@ -10,7 +10,7 @@
       ['lang-hiragana', 'lang-katakana', 'lang-kanji', 'lang-jp-words', 'lang-sounds', 'lang-tokipona', 'lang-wordplay', 'lang-origins',
         'lang-acronyms', 'lang-phrases'] },
     { id: 'arts', name: 'Arts', line: 'Paintings, eras, composers, chords and music terms', decks:
-      ['arts-paintings', 'arts-eras', 'arts-looking', 'arts-pianokeys', 'arts-chords', 'arts-staff', 'arts-keys', 'arts-terms', 'arts-composers', 'arts-messiaen', 'arts-literature'] },
+      ['arts-paintings', 'arts-zoom', 'arts-order', 'arts-eras', 'arts-looking', 'arts-pianokeys', 'arts-chords', 'arts-staff', 'arts-keys', 'arts-terms', 'arts-composers', 'arts-messiaen', 'arts-literature'] },
     { id: 'science', name: 'Science', line: 'Physics, organic chemistry, life, plants, the Earth and engineering', decks:
       ['sci-physics', 'sci-rx-general', 'sci-rx-named', 'sci-life', 'sci-plants', 'sci-earth', 'sci-engineering'] }
   ];
@@ -236,6 +236,7 @@
       : five ? 'Every card has five choices. The "?" in the picture is what you are asked for.'
       : TYPED[id] === 'only' ? 'Type the phrase. The first four words are enough, and small slips in spelling are fine.'
       : id === 'arts-chords' ? (L === 3 ? 'Play it on your piano, then tap the same keys on the screen. Any octave is fine.' : 'You hear the chord as the card appears. Pick its name from four.')
+      : id === 'arts-order' ? 'Tap the pictures from the earliest to the latest, then tap Check.'
       : id === 'arts-pianokeys' ? 'You hear the key as the card appears. Pick its name from four. Rounds are in random order.'
       : by === 'type' ? 'Type the answer.' : 'Pick from four.';
     const pace = typed ? '' : FAST.has(id) ? ' A right answer goes straight to the next card; a miss waits for you.' : ' Each card waits for your tap, so you can read it.';
@@ -340,7 +341,8 @@
   function choicesFor(item) {
     const c = item.c, right = shortAnswer(c);
     if (c.choices) return { opts: c.choices, answer: c.answer };
-    const wrong = c.wrong || mixUp((c._pool || []).filter(b => b !== c.back)).slice(0, 3);
+    // "near" lists believable wrong answers for one card, such as painters of the same time.
+    const wrong = c.wrong || mixUp((c.near ? [...c.near] : c._pool || []).filter(b => b !== c.back)).slice(0, 3);
     const opts = mixUp([right, ...wrong]);
     return { opts, answer: opts.indexOf(right) };
   }
@@ -355,6 +357,7 @@
     if (c.input) return padCard(item);
     if (c.sound) playChord(c.sound);
     if (c.play) return playCard(item);
+    if (c.order) return orderCard(item);
     if (asksTyping(item)) return typeCard(item);
     const ch = choicesFor(item);
     const big = /^lang-(hiragana|katakana|kanji|jp-words)/.test(item.id) && String(c.front).length <= 4;
@@ -395,7 +398,7 @@
   }
   // What there is to read once a card is answered.
   const more = (c, full) => `${c.backSvg || full ? `<div class="back">${c.backSvg ? `<div class="pic">${c.backSvg}</div>` : ''}${rich(c.back)}</div>` : ''}
-    ${c.why ? `<p class="why">${rich(c.why)}</p>` : ''}${c.credit ? `<p class="credit">${esc(c.credit)}</p>` : ''}`;
+    ${c.whole ? `<figure class="pic whole"><img src="${esc(c.whole)}" alt="${esc(c.wholeAlt || 'The whole work')}"></figure>` : ''}${c.why ? `<p class="why">${rich(c.why)}</p>` : ''}${c.credit ? `<p class="credit">${esc(c.credit)}</p>` : ''}`;
   // Move on by itself, or put the keyboard focus on Next.
   function settle(moveOn) {
     const s = session;
@@ -465,9 +468,43 @@
   document.addEventListener('pointerdown', e => { const b = e.target.closest('[data-pk]'); if (b && !(e.button > 0)) { wakeSound(); pressKey(b); } });
   document.addEventListener('click', e => { const b = e.target.closest('[data-pk]'); if (b && e.detail === 0) pressKey(b); });
 
+  /* ---------- put works in order ----------
+     Tap the pictures from earliest to latest. Tapping a numbered picture takes it, and any after it, back out. */
+  function orderCard(item) {
+    const s = session, c = item.c;
+    if (!item.shown) { do item.shown = mixUp(c.order.map((_, i) => i)); while (item.shown.every((x, i) => x === i)); item.taps = []; }
+    const n = item.taps.length, all = n === c.order.length;
+    const y = window.scrollY;
+    screen(`
+      <header class="top">${btn('End round', 'end', 'quiet')}<span class="count">${s.i + 1} of ${s.queue.length}</span></header>
+      <div class="progress" aria-label="Card ${s.i + 1} of ${s.queue.length}">${s.queue.map((_, i) => `<i class="${i < s.i ? 'done' : i === s.i ? 'now' : ''}"></i>`).join('')}</div>
+      <article class="card"><div class="front">${rich(c.front)}</div>
+        <div class="works" style="--n:${c.order.length}">${item.shown.map(i => { const at = item.taps.indexOf(i), w = c.order[i];
+          return `<button class="work ${at >= 0 ? 'on' : ''}" data-act="place" data-k="${i}" aria-pressed="${at >= 0}" aria-label="${esc(w.alt || w.name)}${at >= 0 ? `, placed ${at + 1}` : ''}"><span class="shot"><img src="${esc(w.img)}" alt=""></span><b class="num">${at >= 0 ? at + 1 : ''}</b></button>`; }).join('')}</div>
+        <div id="answer"><div class="row">${btn('Check', 'checkorder', 'primary', all ? '' : 'disabled')}<span class="muted small" role="status">${all ? 'All placed. Tap a picture to change it.' : `Tap number ${n + 1} of ${c.order.length}.`}</span></div></div></article>`,
+      DECKS[item.id].name, c.from || '');
+    if (n) window.scrollTo(0, y);
+  }
+  function placeWork(k) {
+    const item = session.queue[session.i]; if (item.revealed) return;
+    const at = item.taps.indexOf(k);
+    if (at >= 0) item.taps.length = at; else item.taps.push(k);
+    orderCard(item);
+    document.querySelector(`.work[data-k="${k}"]`)?.focus({ preventScroll: true });
+  }
+  function checkOrder() {
+    const item = session.queue[session.i], c = item.c; if (item.revealed || item.taps.length !== c.order.length) return;
+    item.revealed = true;
+    const ok = item.taps.every((x, i) => x === i);
+    document.querySelector('.works').innerHTML = c.order.map((w, i) => { const at = item.taps.indexOf(i);
+      return `<div class="work ${at === i ? 'fits' : 'moved'}"><span class="shot"><img src="${esc(w.img)}" alt="${esc(w.alt || '')}"></span><span class="tag"><b>${esc(w.year)}</b><br><i>${esc(w.name)}</i><br>${esc(w.by)}${at === i ? '' : `<br><span class="muted">You had it ${at + 1}${['st', 'nd', 'rd'][at] || 'th'}.</span>`}</span></div>`; }).join('');
+    document.getElementById('answer').innerHTML = `<p class="verdict ${ok ? 'good' : 'not-yet'}" role="status">${ok ? '✓ Right.' : 'Not yet. Here is the order, earliest first.'}</p>${more(c)}<div class="row">${btn('Next', 'next', 'primary', `data-ok="${ok ? 1 : 0}"`)}</div>`;
+    settle(false);
+  }
+
   /* ---------- typed cards ----------
      The text box stays on screen from card to card, so the iPad keyboard stays up. */
-  const asksTyping = item => TYPED[item.id] && (!item.c.wrong || item.id === 'lang-acronyms') && item.c.pool !== 'period' && (TYPED[item.id] === 'only' || (session.deckIds.length === 1 && answerBy(item.id) === 'type'));
+  const asksTyping = item => TYPED[item.id] && (!item.c.wrong || item.id === 'lang-acronyms') && !/^(period|movement)$/.test(item.c.pool) && (TYPED[item.id] === 'only' || (session.deckIds.length === 1 && answerBy(item.id) === 'type'));
   const words = t => String(t).replace(/<[^>]+>/g, ' ').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/['’‘]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
   function slips(a, b) { // letters added, dropped or changed between two words
     let row = [...Array(b.length + 1).keys()];
@@ -743,6 +780,8 @@
     else if (a === 'review') startRound(allDeckIds(), 'Review', true);
     else if (a === 'level') { store.settings.lv = Object.assign({}, store.settings.lv, { [id]: +b.dataset.n }); save(); deckScreen(id); }
     else if (a === 'topic') { store.settings.tp = Object.assign({}, store.settings.tp, { [id]: b.dataset.v }); save(); deckScreen(id); }
+    else if (a === 'place') placeWork(+b.dataset.k);
+    else if (a === 'checkorder') checkOrder();
     else if (a === 'hint') { const item = session.queue[session.i]; item.hinted = true; document.getElementById('hint').innerHTML = hintText(item.c); }
     else if (a === 'hear') { wakeSound(); playChord(session.queue[session.i].c.sound); }
     else if (a === 'check' || a === 'giveup') (document.querySelector('.piano') ? checkHands : checkTyped)(a === 'giveup');

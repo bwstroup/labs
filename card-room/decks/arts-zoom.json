@@ -1,0 +1,1 @@
+{"id": "arts-zoom", "tile": "arts", "name": "Zoomed in", "blurb": "x", "sources": ["Art Room"], "levels": ["a"], "cards": [{"id": "z", "lv": 1, "front": "Whose painting is this a detail of?", "back": "Sandro Botticelli", "near": ["Titian", "Raphael", "Giotto"], "img": "img/art/f3-primavera.jpg", "imgAlt": "x", "whole": "img/art/f3-primavera.jpg", "why": "w", "from": "t"}]}

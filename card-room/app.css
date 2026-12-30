@@ -234,3 +234,16 @@ table.times td, table.times th { width: auto !important; font-variant-numeric: t
 button.opt * { pointer-events: none; }
 .katex-mathml { left: 0; }
 .front, .back, .why, .peek-q, .peek-a { max-width: 100%; }
+
+/* Put works in order: pictures to tap, then the same pictures with their dates. */
+.works { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 0 0 16px; }
+@media (min-width: 700px) { .works { grid-template-columns: repeat(var(--n), minmax(0, 1fr)); } }
+.work { position: relative; display: block; width: 100%; min-width: 0; padding: 8px; border: 1px solid var(--t-line); border-radius: 0; background: none; text-align: left; font: inherit; color: inherit; }
+.work .shot { display: flex; align-items: center; justify-content: center; height: 170px; }
+.work .shot img { max-width: 100%; max-height: 170px; border: 1px solid var(--t-ink); }
+.work .num { position: absolute; top: 8px; left: 8px; min-width: 32px; height: 32px; line-height: 32px; text-align: center; background: var(--t-good); color: var(--t-paper, #fff); }
+.work .num:empty { display: none; }
+.work.on, .work.fits { border: 2px solid var(--t-good); padding: 7px; }
+.work.moved { border: 2px dashed var(--t-not-yet); padding: 7px; }
+.work .tag { display: block; margin-top: 8px; font-size: 16px; line-height: 22px; overflow-wrap: anywhere; }
+button.work * { pointer-events: none; }
