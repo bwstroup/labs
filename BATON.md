@@ -36,7 +36,7 @@ Code copies Version and Date into each app with `python3 tools/sync_versions.py`
 | Letter Lookout | WGT-101 | `alphabet-zoo` | free | v5 | 2026-12-20 |
 | Launchers | — | `launcher` | free | v9 | 2026-12-23 |
 | Matter and Motion | WGT-128 | `matter-and-motion` | free | v12 | 2026-12-22 |
-| Shared engine | ENG-01 | `shared/engine` | free | v6 | 2026-12-28 |
+| Shared engine | ENG-01 | `shared/engine` | Code | v6 | 2026-12-30 |
 | Sound Atlas | WGT-135 | `sound-atlas` | free | v5 | 2026-12-09 |
 | Code Lab | WGT-129 | `code-lab` | free | v8 | 2026-12-23 |
 | Relationships Lab | WGT-108 | `relationships-lab` | free | v5 | 2026-12-20 |
