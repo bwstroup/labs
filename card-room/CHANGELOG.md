@@ -2,6 +2,7 @@
 
 Grown-up study app: flashcards from the other apps, in four tiles. Newest first.
 
+- 2026-12-30 · Code · v13: Art. Name the painting gains 190 works by 98 artists from Wikimedia Commons, each with its credit: famous works ask who made it (Level 1), then titles and lesser-known works (Level 2), then dates, movements and rare works (Level 3). Two new buckets: Zoomed in (112 details that get smaller at each level, with the whole work shown after the answer) and Put works in order (105 sets, closer in date at each level). Older cards keep their progress.
 - 2026-12-29 · Code · v12: Put back eight older Matrices cards that v11 dropped by mistake; progress on them was not lost.
 - 2026-12-29 · Code · v11: Three levels in all nine math topics, with 30 new problems and a hint on each at every level (810 in all); Level 3 is contest-style puzzles (Bryan). Every new answer was solved again without seeing the key. Thirteen older math cards worded more exactly. Fixed: a hidden part of a root sign could take a tap meant for the answer above it, and answers mixing words and formulas were split into columns.
 - 2026-12-29 · Code · v10: Keys on the piano (Bryan): the whole 88-key keyboard with one key lit and sounded; name the note, then the note and its octave, with a round of all 88. Three number drills: Mental math and estimating, Fractions decimals and percents, Unit conversions, three levels each. A Hint button on cards that have one.

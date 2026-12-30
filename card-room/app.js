@@ -745,13 +745,13 @@
       return `<h3>${esc(t.name)}</h3><table class="prog"><thead><tr><th>Bucket</th><th>Known</th><th>Seen</th><th>Cards</th></tr></thead><tbody>${lines}</tbody></table>`;
     }).join('');
     const credits = [];
-    Object.values(DECKS).forEach(d => d.cards.forEach(c => { if (c.credit && !credits.some(x => x[1] === c.img)) credits.push([c.credit, c.img]); }));
+    Object.values(DECKS).forEach(d => d.cards.forEach(c => { if (c.credit && !c.order && !c.whole && !credits.some(x => x[1] === c.img)) credits.push([c.credit, c.img]); }));
     const days = Object.keys(store.days).sort().slice(-14);
     const sources = [...new Set(Object.values(DECKS).flatMap(d => d.sources || []))].sort();
     const themeBtn = (v, label) => `<button class="seg ${store.settings.theme === v ? 'on' : ''}" data-act="theme" data-v="${v}" aria-pressed="${store.settings.theme === v}">${label}</button>`;
     screen(`
       <header class="top">${btn('← Home', 'home', 'quiet')}<h1>About</h1></header>
-      <p>Card Room turns what Bryan's own apps teach into flashcards. Every card comes from one of those apps, or is worked out by this app (arithmetic facts, piano chords, notes on the staff, key signatures). Each card comes back on a schedule: tomorrow, then 3, 7, 14, 30 and 60 days later as long as you keep getting it. Miss it and it starts again tomorrow. A card counts as known once it has come back a week apart.</p>
+      <p>Card Room turns what Bryan's own apps teach into flashcards. Most cards come from one of those apps. Some are worked out by this app (arithmetic facts, piano chords, notes on the staff, key signatures), and some were written for it, such as the harder math and the paintings from Wikimedia Commons. Each card comes back on a schedule: tomorrow, then 3, 7, 14, 30 and 60 days later as long as you keep getting it. Miss it and it starts again tomorrow. A card counts as known once it has come back a week apart.</p>
       <div class="set"><span class="set-label">Look</span>${themeBtn('auto', 'Match this device')}${themeBtn('day', 'Day')}${themeBtn('dusk', 'Dusk')}</div>
       <h2>What you can recall</h2>${rows}
       <p class="small muted">Rounds on the last days: ${days.length ? days.map(d => `${d.slice(5)} (${store.days[d]})`).join(', ') : 'none yet'}.</p>
