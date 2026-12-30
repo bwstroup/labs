@@ -1,0 +1,94 @@
+{
+ "id": "c1-between",
+ "module": "C1",
+ "title": "Between molecules: hydrogen bonds",
+ "level": "L3",
+ "prereqs": [
+  {
+   "id": "c1-ionic",
+   "label": "Ionic and polar bonds"
+  },
+  {
+   "id": "c1-shapes",
+   "label": "Shapes from repulsion"
+  }
+ ],
+ "interactive": {
+  "tool": "graph",
+  "model": "boiling-points",
+  "g": "16",
+  "p": 2,
+  "caption": "Fig. 1 · Boiling points (K) of the hydrides, row by row down the table. Pick a family; drag along the rows.",
+  "eqCaption": "How far the first member sits from its family's trend."
+ },
+ "idea": [
+  "Molecules attract each other weakly: a flickering charge on one induces one on its neighbour. Bigger molecules have bigger clouds, so boiling points rise down each family.",
+  "Water, ammonia and hydrogen fluoride break the trend. A hydrogen on oxygen, nitrogen or fluorine is nearly bare and docks on a neighbour's lone pair: a hydrogen bond."
+ ],
+ "mechanism": {
+  "text": [
+   "A hydrogen bond is about 20 kJ/mol, a tenth of a covalent bond but several times the flickering attraction. Each water molecule can make four: two through its hydrogens, two through its lone pairs."
+  ],
+  "equation": {
+   "tex": "\\begin{gathered}\\Delta H_{\\text{vap}} \\approx 88\\ \\tfrac{\\text{J}}{\\text{mol K}} \\times T_b\\end{gathered}",
+   "caption": "Trouton's rule: the entropy of boiling is about the same for most simple liquids."
+  },
+  "figure": {
+   "tool": "graph",
+   "model": "boiling-points",
+   "g": "14",
+   "p": 2,
+   "caption": "The methane family has no hydrogen bonds: a steady rise, no jump.",
+   "alt": "A steadily rising line for the methane family"
+  }
+ },
+ "try": {
+  "q": "Hydrogen fluoride makes the strongest single hydrogen bond, yet it boils at 20 °C and water at 100 °C. Why?",
+  "a": [
+   "HF has one hydrogen and three lone pairs, so on average each molecule makes only two hydrogen bonds, in chains.",
+   "Water has two hydrogens and two lone pairs, a perfect match, so each molecule makes up to four, in a three-dimensional net."
+  ]
+ },
+ "mission": {
+  "task": "Use Trouton's rule to estimate water's heat of vaporization at its real boiling point and at the 180 K its family's trend predicts. Compare with the measured 40.7 kJ/mol.",
+  "solution": [
+   {
+    "eq": {
+     "tex": "\\begin{gathered}88 \\times 373 = 32.8\\ \\text{kJ/mol}\\\\ 88 \\times 180 = 15.8\\ \\text{kJ/mol}\\end{gathered}",
+     "caption": "With and without hydrogen bonds."
+    }
+   },
+   {
+    "t": "The measured 40.7 kJ/mol is even above the first estimate: liquid water is more ordered than a simple liquid, so boiling gains more entropy, 109 J/(mol K). Both gaps come from hydrogen bonds."
+   }
+  ]
+ },
+ "threads": [
+  {
+   "id": "c2-gibbs",
+   "label": "Free energy: heat against spreading"
+  },
+  {
+   "id": "c1-shapes",
+   "label": "Shapes from repulsion"
+  }
+ ],
+ "reading": [
+  {
+   "cite": "Philip Ball, H2O: A Biography of Water (Weidenfeld and Nicolson, 1999).",
+   "note": "Hydrogen bonds and water's oddities, for a general reader."
+  },
+  {
+   "cite": "OpenStax, Chemistry 2e, chapters 6 (electronic structure), 7 (bonding and molecular geometry), 8 (advanced bonding theories) and 10 (liquids and solids).",
+   "url": "https://openstax.org/details/books/chemistry-2e",
+   "note": "Free to read online."
+  }
+ ],
+ "extend": {
+  "text": [
+   "Wendell Latimer and Worth Rodebush named the hydrogen bond in 1920. Pauling made it central to chemistry, and in 1951 used it to predict the alpha helix of proteins.",
+   "Without hydrogen bonds water would boil near −93 °C and Earth would have no liquid oceans. They also make ice less dense than water, so lakes freeze from the top and life survives below.",
+   "DNA's two strands are held by hydrogen bonds between bases: two for A with T, three for G with C. Weak enough to unzip for copying, strong enough to hold in between."
+  ]
+ }
+}

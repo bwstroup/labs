@@ -408,6 +408,42 @@
    "level": "L1",
    "app": "Life Lab"
   },
+  "matter-and-motion/C1/c1-between": {
+   "file": "matter-and-motion/content/topics/c1-between.json",
+   "title": "Between molecules: hydrogen bonds",
+   "level": "L3",
+   "app": "Matter and Motion"
+  },
+  "matter-and-motion/C1/c1-bond-spring": {
+   "file": "matter-and-motion/content/topics/c1-bond-spring.json",
+   "title": "A bond as a spring",
+   "level": "L3",
+   "app": "Matter and Motion"
+  },
+  "matter-and-motion/C1/c1-bonds": {
+   "file": "matter-and-motion/content/topics/c1-bonds.json",
+   "title": "Why atoms bond: electrons in a bigger box",
+   "level": "L3",
+   "app": "Matter and Motion"
+  },
+  "matter-and-motion/C1/c1-ionic": {
+   "file": "matter-and-motion/content/topics/c1-ionic.json",
+   "title": "Ionic and polar bonds",
+   "level": "L3",
+   "app": "Matter and Motion"
+  },
+  "matter-and-motion/C1/c1-orbitals": {
+   "file": "matter-and-motion/content/topics/c1-orbitals.json",
+   "title": "Orbitals and the periodic table",
+   "level": "L2",
+   "app": "Matter and Motion"
+  },
+  "matter-and-motion/C1/c1-shapes": {
+   "file": "matter-and-motion/content/topics/c1-shapes.json",
+   "title": "Shapes from repulsion",
+   "level": "L2",
+   "app": "Matter and Motion"
+  },
   "matter-and-motion/C2/c2-catalysts": {
    "file": "matter-and-motion/content/topics/c2-catalysts.json",
    "title": "Barriers and catalysts",

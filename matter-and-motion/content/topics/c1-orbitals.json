@@ -1,0 +1,95 @@
+{
+ "id": "c1-orbitals",
+ "module": "C1",
+ "title": "Orbitals and the periodic table",
+ "level": "L2",
+ "prereqs": [
+  {
+   "id": "p4-atoms",
+   "label": "Standing waves in the atom"
+  }
+ ],
+ "interactive": {
+  "tool": "graph",
+  "model": "ionization",
+  "Z": 11,
+  "caption": "Fig. 1 · Energy (eV) to pull off the outermost electron, element by element. Drag along the rows.",
+  "eqCaption": "The hydrogen formula, run backwards to find the charge the electron feels."
+ },
+ "idea": [
+  "Electrons fill standing-wave states in order of energy, two to a state. Each new row of the table starts a new, larger shell.",
+  "The outer electron feels the nucleus through the inner electrons, which screen most of its charge. Across a row the screening lags and the grip tightens; a new row starts loose again."
+ ],
+ "mechanism": {
+  "text": [
+   "Hydrogen's levels are 13.6 eV times Z squared over n squared. For a bigger atom, use the charge the outer electron actually feels instead of Z."
+  ],
+  "equation": {
+   "tex": "\\begin{gathered}E_n = -13.6\\ \\text{eV}\\cdot\\frac{Z_{\\text{eff}}^2}{n^2}\\\\ Z_{\\text{eff}} = Z - S\\end{gathered}",
+   "caption": "S is the screening by the other electrons."
+  },
+  "figure": {
+   "tool": "graph",
+   "model": "ionization",
+   "Z": 8,
+   "caption": "Oxygen dips below nitrogen: its fourth p electron must share a state with another.",
+   "alt": "Ionization energy rising across row 2, with a dip at oxygen"
+  }
+ },
+ "try": {
+  "q": "Neon needs 21.6 eV to lose an electron; sodium, one place later, needs 5.1 eV. Why such a drop?",
+  "a": [
+   "Sodium's eleventh electron starts shell 3. It sits farther out and ten inner electrons screen ten of the eleven protons.",
+   "The charge it feels works out at about 1.8, against about 2.5 for neon's outer electrons, and it is in n = 3, not n = 2."
+  ]
+ },
+ "mission": {
+  "task": "Slater's rough rules: for an electron in shell n, each other electron in the same shell screens 0.35, each in shell n − 1 screens 0.85, and each deeper one screens 1. Estimate sodium's outer charge and ionization energy, and compare with 5.14 eV.",
+  "solution": [
+   {
+    "eq": {
+     "tex": "\\begin{gathered}S = 8(0.85) + 2(1) = 8.8\\\\ Z_{\\text{eff}} = 11 - 8.8 = 2.2\\end{gathered}",
+     "caption": "Eight electrons in shell 2, two in shell 1."
+    }
+   },
+   {
+    "eq": {
+     "tex": "E = 13.6 \\times \\frac{2.2^2}{3^2} = 7.3\\ \\text{eV}",
+     "caption": "Hydrogen's formula with the screened charge."
+    }
+   },
+   {
+    "t": "The estimate is 40% high: the 3s wave dips inside the inner shells, so the rule overcounts screening there. The rule gets the pattern right, not the decimals."
+   }
+  ]
+ },
+ "threads": [
+  {
+   "id": "c1-bonds",
+   "label": "Why atoms bond: electrons in a bigger box"
+  },
+  {
+   "id": "c1-ionic",
+   "label": "Ionic and polar bonds"
+  }
+ ],
+ "reading": [
+  {
+   "cite": "Richard Feynman, The Feynman Lectures on Physics, Volume III, chapter 19: The Hydrogen Atom and the Periodic Table.",
+   "url": "https://www.feynmanlectures.caltech.edu/III_19.html",
+   "note": "Free to read online."
+  },
+  {
+   "cite": "OpenStax, Chemistry 2e, chapters 6 (electronic structure), 7 (bonding and molecular geometry), 8 (advanced bonding theories) and 10 (liquids and solids).",
+   "url": "https://openstax.org/details/books/chemistry-2e",
+   "note": "Free to read online."
+  }
+ ],
+ "extend": {
+  "text": [
+   "Dmitri Mendeleev arranged the table by chemical habit in 1869 and left gaps for elements not yet found; gallium (1875) and germanium (1886) filled two of them with the properties he predicted.",
+   "The two-to-a-state rule is Pauli's exclusion principle (1925). Without it every electron would sit in the lowest state, and all atoms would behave much alike.",
+   "The 4s state fills before 3d because its wave reaches in close to the nucleus. Chromium and copper break the order, taking one 4s electron to make a half-full or full 3d set."
+  ]
+ }
+}

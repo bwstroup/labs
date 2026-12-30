@@ -1,0 +1,93 @@
+{
+ "id": "c1-shapes",
+ "module": "C1",
+ "title": "Shapes from repulsion",
+ "level": "L2",
+ "prereqs": [
+  {
+   "id": "c1-bonds",
+   "label": "Why atoms bond: electrons in a bigger box"
+  }
+ ],
+ "interactive": {
+  "tool": "graph",
+  "model": "vsepr",
+  "mol": "nh3",
+  "turn": 70,
+  "caption": "Fig. 1 · A molecule you can turn. Copper lobes are lone pairs. Pick a molecule; drag sideways to turn it.",
+  "eqCaption": "Count the groups around the centre to get the shape."
+ },
+ "idea": [
+  "Pairs of electrons around a central atom push each other as far apart as they can. Count the pairs and the shape follows.",
+  "Lone pairs push harder than bonds, so they squeeze the bonds together: methane 109.5°, ammonia 107°, water 104.5°."
+ ],
+ "mechanism": {
+  "text": [
+   "Two groups lie opposite, three make a flat triangle, four a tetrahedron. A double bond counts as one group. Lone pairs take a place but are not seen in the shape."
+  ],
+  "equation": {
+   "tex": "\\begin{gathered}\\cos\\theta = -\\tfrac13\\\\ \\theta = 109.47^\\circ\\end{gathered}",
+   "caption": "The angle between the arms of a tetrahedron."
+  },
+  "figure": {
+   "tool": "graph",
+   "model": "vsepr",
+   "mol": "h2o",
+   "turn": 90,
+   "caption": "Water: four pairs, two of them lone. The shape is bent at 104.5°.",
+   "alt": "A bent water molecule with two lone-pair lobes"
+  }
+ },
+ "try": {
+  "q": "Predict the shapes of silane (SiH₄) and phosphine (PH₃). Phosphine's measured angle is 93.5°. Does that fit?",
+  "a": [
+   "SiH₄: four bonding pairs, tetrahedral, 109.5°. PH₃: three bonds and a lone pair, a trigonal pyramid like ammonia.",
+   "The shape fits, but 93.5° is far below ammonia's 107°. VSEPR predicts shapes, not exact angles: phosphorus is larger and its bonds use mostly p orbitals, which sit at 90°."
+  ]
+ },
+ "mission": {
+  "task": "Put a carbon at the centre of a cube with hydrogens at four alternate corners, (1, 1, 1), (1, −1, −1), (−1, 1, −1) and (−1, −1, 1). Use the dot product to find the H–C–H angle.",
+  "solution": [
+   {
+    "eq": {
+     "tex": "\\begin{gathered}\\cos\\theta = \\frac{1 - 1 - 1}{\\sqrt3\\,\\sqrt3} = -\\frac13\\end{gathered}",
+     "caption": "The dot product of (1, 1, 1) and (1, −1, −1), over their lengths. Any two corners give the same."
+    }
+   },
+   {
+    "eq": {
+     "tex": "\\begin{gathered}\\theta = \\arccos(-\\tfrac13)\\\\ = 109.47^\\circ\\end{gathered}",
+     "caption": "The tetrahedral angle, the same in methane, diamond and ice."
+    }
+   }
+  ]
+ },
+ "threads": [
+  {
+   "id": "c1-between",
+   "label": "Between molecules: hydrogen bonds"
+  },
+  {
+   "id": "c1-bond-spring",
+   "label": "A bond as a spring"
+  }
+ ],
+ "reading": [
+  {
+   "cite": "OpenStax, Chemistry 2e, chapters 6 (electronic structure), 7 (bonding and molecular geometry), 8 (advanced bonding theories) and 10 (liquids and solids).",
+   "url": "https://openstax.org/details/books/chemistry-2e",
+   "note": "Free to read online."
+  },
+  {
+   "cite": "Linus Pauling, The Nature of the Chemical Bond (Cornell, 1939; third edition 1960).",
+   "note": "The classic; electronegativity and resonance start here."
+  }
+ ],
+ "extend": {
+  "text": [
+   "Ronald Gillespie and Ronald Nyholm set out valence-shell electron-pair repulsion in 1957. It needs only counting, yet it gets the shapes of most small molecules right.",
+   "Shape decides polarity. CO₂ has two polar bonds pointing opposite ways, so they cancel; water's bent shape leaves them adding up, which is why water dissolves salt and carbon dioxide does not.",
+   "Lone pairs matter for life: ammonia's and water's lone pairs are the docking points for hydrogen bonds, the next card."
+  ]
+ }
+}
