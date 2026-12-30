@@ -14,7 +14,7 @@ Code copies Version and Date into each app with `python3 tools/sync_versions.py`
 | Front page | — | `/` (top level) | free | v1 | 2026-12-02 |
 | Word Lab | WGT-124 | `word-lab` | free | v2 | 2026-12-02 |
 | Build Lab | WGT-118 | `build-lab` | free | v1 | 2026-11-08 |
-| Orbit Lab | WGT-109 | `orbit-lab` | free | v24 | 2026-12-28 |
+| Orbit Lab | WGT-109 | `orbit-lab` | free | v27 | 2026-12-28 |
 | Logic Lab | WGT-125 | `logic-lab` | free | v1 | 2026-10-31 |
 | Gizmo Lab | WGT-117 | `gizmo-lab` | free | v5 | 2026-11-04 |
 | Culture Lab | WGT-122 | `culture-lab` | free | v2 | 2026-12-24 |
@@ -36,7 +36,7 @@ Code copies Version and Date into each app with `python3 tools/sync_versions.py`
 | Letter Lookout | WGT-101 | `alphabet-zoo` | free | v5 | 2026-12-20 |
 | Launchers | — | `launcher` | free | v9 | 2026-12-23 |
 | Matter and Motion | WGT-128 | `matter-and-motion` | free | v12 | 2026-12-22 |
-| Shared engine | ENG-01 | `shared/engine` | free | v5 | 2026-12-08 |
+| Shared engine | ENG-01 | `shared/engine` | free | v6 | 2026-12-28 |
 | Sound Atlas | WGT-135 | `sound-atlas` | free | v5 | 2026-12-09 |
 | Code Lab | WGT-129 | `code-lab` | free | v8 | 2026-12-23 |
 | Relationships Lab | WGT-108 | `relationships-lab` | free | v5 | 2026-12-20 |
@@ -44,7 +44,8 @@ Code copies Version and Date into each app with `python3 tools/sync_versions.py`
 | Engineering Lab | WGT-127 | `engineering-lab` | free | v3 | 2026-12-10 |
 | Life Lab | WGT-145 | `life-lab` | free | v5 | 2026-12-28 |
 | Pattern Lab | WGT-146 | `pattern-lab` | free | v2 | 2026-12-20 |
-| Card Room | WGT-147 | `card-room` | free | v8 | 2026-12-27 |
+| Card Room | WGT-147 | `card-room` | free | v13 | 2026-12-30 |
+| Atlas Lab | WGT-148 | `atlas-lab` | free | v1 | 2026-12-28 |
 
 ## Where the starting versions came from (December 2, 2026)
 

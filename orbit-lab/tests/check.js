@@ -275,6 +275,44 @@ function mr(n) { if (n < 2) return false; for (const p of [2, 3, 5, 7, 11, 13]) 
     ok('Big Bang: 8 heliums in 100 make about a quarter of the weight', bb.he === 8 && Math.abs(bb.weight - .247) < .015, String(bb.weight));
     ok('Big Bang: galaxies stay their own size, smaller than the space between them', bb.inside < .2, String(bb.inside));
   }
+  /* 9c. Black hole, supernova, nebula */
+  { const e = await page.evaluate(async () => {
+      await loadPart('star-ends-data.js'); await loadPart('star-ends.js'); const r = {}, D = SE_DATA, V = D.hole.speeds;
+      r.star = V.map(v => seThrow(v, 'star').end).join(); r.hole = V.map(v => seThrow(v, 'hole').end).join();
+      // Kepler: the farthest point of each loop is R s2/(2-s2), and a loop takes T/(2-s2)^1.5
+      r.off = 0; for (const v of [60, 80, 100, 120]) { const s2 = (v / 100) ** 2, f = seThrow(v, 'hole'), far = Math.max(...f.pts.map(p => Math.hypot(p[1], p[2]))), near = Math.min(...f.pts.map(p => Math.hypot(p[1], p[2]))), other = SE_R * s2 / (2 - s2); r.off = Math.max(r.off, Math.abs(far - Math.max(SE_R, other)), Math.abs(near - Math.min(SE_R, other)), Math.abs(f.pts.at(-1)[0] / (SE_T / (2 - s2) ** 1.5) - 1)); }
+      const N = seNovaBuild(9000); r.kinds = [0, 1, 2, 3, 4].map(k => N.kind.filter(x => x === k).length); r.layers = 0; r.nan = N.P.some(x => !Number.isFinite(x)); r.jump = 0; r.back = 0; r.fe = 0; r.place = 0;
+      for (let i = 0; i < 9000; i++) { const a = seNovaAt(N, i, 0), d = Math.hypot(...a), k = N.kind[i]; if (d < SE_LAYER[k] - 1e-6 || d > SE_LAYER[k + 1] + 1e-6) r.layers++;
+        for (const t of [1, 2, 3]) { const p = seNovaAt(N, i, t - 1e-7), q = seNovaAt(N, i, t); r.jump = Math.max(r.jump, Math.hypot(p[0] - q[0], p[1] - q[1])); }
+        if (!k && Math.hypot(...seNovaAt(N, i, 3)) > .05) r.back++; if (k) { const p = seNovaAt(N, i, 4); if ((k > 2) !== (p[0] < 0)) r.place++; } }
+      r.clump = 0; r.out = 0; r.close = 0; for (let s = 1; s <= 60; s++) { const c = seCloud(9000, s), n = c.L.map(l => { let m = 0; for (let i = 0; i < 9000; i++) if (Math.hypot(c.P[i * 6] - l.x, c.P[i * 6 + 1] - l.y) < .16) m++; return m; });
+        if (Math.min(n[0], n[1], n[2]) < 1.6 * Math.max(...n.slice(3))) r.clump++; if (c.L.some(l => Math.abs(l.x) > 1.3 || Math.abs(l.y) > .75)) r.out++; for (let i = 0; i < 7; i++) for (let j = 0; j < i; j++) if (Math.hypot(c.L[i].x - c.L[j].x, c.L[i].y - c.L[j].y) < .45) r.close++; }
+      return r; });
+    ok('Black hole: same pull, smaller target. The star catches 0 to 80, the black hole only 0 and 20, and 160 gets away from both', e.star === 'in,in,in,in,in,loop,loop,far,away' && e.hole === 'in,in,loop,loop,loop,loop,loop,far,away', e.star + ' / ' + e.hole);
+    ok('Black hole: thrown specks follow the true ellipse and take the true time', e.off < .01, String(e.off));
+    ok('Supernova: five layers in order, core stays, nothing jumps, light stuff to the sun and heavy stuff to the planet', !e.layers && !e.nan && !e.back && !e.place && e.jump < 1e-4 && e.kinds.every(n => n > 500), JSON.stringify(e));
+    ok('Nebula: in 60 clouds, the three star clumps are plainly the thickest, in view and apart', !e.clump && !e.out && !e.close, `${e.clump} ${e.out} ${e.close}`);
+  }
+  /* 9d. Pond: measured in the water itself */
+  { const w = await page.evaluate(async () => { for (const f of WAVES_FILES) await loadPart(f); const r = {};
+      let q = pdPool(); q.pebble(0, 0); r.sum = Math.abs(q.u.reduce((a, b) => a + b, 0)) / q.u.reduce((a, b) => a + Math.abs(b), 0);
+      const best = [[0, 0], [0, 0]]; r.round = 0; for (let i = 0; i < 200; i++) { q.step(); [.4, .8].forEach((x, k) => { const h = -q.height(x, 0); if (h > best[k][0]) best[k] = [h, q.t]; }); if (i === 100) { const e = 1 / 128, a = q.height(.5 + e, e); r.round = Math.abs(a - q.height(e, .5 + e)) + Math.abs(a - q.height(-.5 - e, -e)); } }
+      r.speed = .4 / (best[1][1] - best[0][1]); while (!q.still() && q.t < 40) q.step(); r.still = q.t;
+      // two rings pass through each other: two at once is exactly one plus the other
+      const A = pdPool(), B = pdPool(), C = pdPool(); A.pebble(-.7, 0); B.pebble(.7, 0); C.pebble(-.7, 0); C.pebble(.7, 0); for (let i = 0; i < 300; i++) for (const p of [A, B, C]) p.step(); r.pass = 0; for (let k = 0; k < C.u.length; k++) r.pass = Math.max(r.pass, Math.abs(C.u[k] - A.u[k] - B.u[k]));
+      q = pdPool(); q.dip = true; for (let i = 0; i < 600; i++) q.step(); r.quiet = r.loud = r.nq = r.nl = r.share = r.n = 0;
+      for (let x = -1.1; x <= 1.1; x += .05) for (let y = -.7; y <= .7; y += .05) { const a = Math.hypot(x + .35, y), c = Math.hypot(x - .35, y); if (Math.min(a, c) < .2) continue; const d = Math.abs(a - c) / PD_LONG, f = Math.abs(d - Math.round(d)), b = pdBusy(q, x, y); r.n++; if (b <= .38) r.share++; if (f > .47) { r.nq++; if (b <= .38) r.quiet++; } if (f < .05 && d < 1.5) { r.nl++; if (b > .38) r.loud++; } }
+      r.share /= r.n; for (let i = 0; i < 6000; i++) q.step(); r.max = Math.max(...q.u); q = pdPool(); q.edges(true); q.dip = true; for (let i = 0; i < 6000; i++) q.step(); r.wall = Math.max(...q.u);
+      r.tap = 0; for (const [x, y] of [[0, 0], [1.4, .9], [-1.4, -.9], [.3, -.6]]) { const p = pdUnder(...pdSeen(x, y, 0)); r.tap = Math.max(r.tap, Math.hypot(p[0] - x, p[1] - y)); } return r; });
+    ok('Pond: rings are round, travel at the set speed, and the water comes to rest', w.round < 1e-3 && Math.abs(w.speed - .6) < .04 && w.sum < .01 && w.still < 12, JSON.stringify(w));
+    ok('Pond: two rings pass through each other and come out unchanged', w.pass < 1e-5, String(w.pass));
+    ok('Pond: spots half a wave out of step are quiet, spots in step are not', w.quiet === w.nq && w.loud === w.nl && w.nq > 20 && w.nl > 20, `${w.quiet}/${w.nq} ${w.loud}/${w.nl}`);
+    ok('Pond: quiet spots are findable but not everywhere, and the water never runs away', w.share > .12 && w.share < .3 && w.max < .15 && w.wall < .5, `${w.share} ${w.max} ${w.wall}`);
+    ok('Pond: a tap lands where the finger is', w.tap < 1e-9, String(w.tap));
+  }
+  /* 9e. Dust Log */
+  { const d = await page.evaluate(async () => { await loadPart('dust-log-data.js'); await loadPart('dust-log.js'); const D = DUST_LOG, P = D.from.map(f => f[0]); return { n: D.specks.length, ids: new Set(D.specks.map(s => s.id)).size, ok: D.specks.every(s => P.includes(s.from) && s.story && s.find && s.sign), bang: D.specks.filter(s => s.from === 'bang').map(s => s.id).join(), crash: D.specks.filter(s => s.from === 'crash').map(s => s.id).join() }; });
+    ok('Dust Log: six specks, and only hydrogen is from the Big Bang', d.n === 6 && d.ids === 6 && d.ok && d.bang === 'hydrogen' && d.crash === 'gold', JSON.stringify(d)); }
   /* 10. Two Waves */
   { const tw = await page.evaluate(async () => {
       await loadPart('two-waves-data.js'); await loadPart('two-waves.js'); const D = TW_DATA, r = { sum: 0, height: 0, one: [] };

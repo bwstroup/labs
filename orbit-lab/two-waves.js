@@ -1,4 +1,4 @@
-/* Two Waves tab (Mission Control): two waves and the wave they make when added. Loads when the tab opens; words are in two-waves-data.js, and Hear it is in two-waves-sound.js.
+/* Two Waves tab (Mission Control): two waves and the wave they make when added. Loads when the tab opens; words are in two-waves-data.js, and Hear it is in two-waves-sound.js, and Pond is in pond.js.
    Here the waves themselves are the moving things, not specks. A wave is one formula, twWave(): height at place x and time t.
    The yellow wave is always the plain sum of the other two, point by point, so the picture cannot disagree with the numbers.
    x is counted in lengths of wave 1. Both waves travel at the same speed, as radio waves do.
@@ -21,7 +21,7 @@ function twStop(){if(twLive){const s=twLive;twLive=null;s.stop();}}
 function startTwoWaves(work){
   twStop();work.textContent='';keyHandler=null;const D=TW_DATA,again=()=>startTwoWaves(work),body=el('div',{class:'sd-body'});
   work.append(modeTabs(D.modes,TWMODE,k=>{TWMODE=k;again();}),body);
-  if(TWMODE==='free')return twFree(body);if(TWMODE==='hear')return twHear(body);
+  if(TWMODE==='free')return twFree(body);if(TWMODE==='hear')return twHear(body);if(TWMODE==='pond')return startPond(body);
   const inp=numInput({max:2,goLabel:'My guess',onCheck:v=>{const g=parseInt(v,10);if(!(g>=0&&g<=99)){inp.clear();say('enc',D.askTooBig);return;}keyHandler=null;SFX.ok();twLine(body,g,again);}});
   body.append(el('div',{class:'prompt'},D.ask),el('div',{class:'row'},inp.box,el('span',{class:'sd-unit'},'high')),inp.pad);
   say('hero',D.askHost);

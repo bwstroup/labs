@@ -144,9 +144,11 @@ function sdStop(){if(sdLive){const s=sdLive;sdLive=null;s.stop();}}
 function startStardust(work){
   sdStop();work.textContent='';keyHandler=null;const again=()=>startStardust(work);
   const body=el('div',{class:'sd-body'});
-  work.append(modeTabs(SD_DATA.modes,SDMODE,k=>{SDMODE=k;again();}),body);
+  work.append(el('div',{class:'sd-tabs'},modeTabs(SD_DATA.modes,SDMODE,k=>{SDMODE=k;again();})),body);
   if(SDMODE==='ten')return sdScene(body,{ten:true});
   if(SDMODE==='hunt')return sdHunt(body,again);
+  if(SDMODE==='log')return startDustLog(body); // dust-log.js
+  if(SDMODE!=='sun')return startStarEnds(SDMODE,body); // black hole, supernova, nebula: star-ends.js
   const inp=numInput({max:3,goLabel:'My guess',onCheck:v=>{const g=parseInt(v,10);
     if(!(g>=0&&g<=SD_DATA.shares)){inp.clear();say('enc',SD_DATA.askTooBig);return;}
     keyHandler=null;SFX.ok();sdScene(body,{guess:g});}});
