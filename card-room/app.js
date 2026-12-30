@@ -11,8 +11,8 @@
         'lang-acronyms', 'lang-phrases'] },
     { id: 'arts', name: 'Arts', line: 'Paintings, eras, composers, chords and music terms', decks:
       ['arts-paintings', 'arts-zoom', 'arts-order', 'arts-eras', 'arts-looking', 'arts-pianokeys', 'arts-chords', 'arts-staff', 'arts-keys', 'arts-terms', 'arts-composers', 'arts-messiaen', 'arts-literature'] },
-    { id: 'science', name: 'Science', line: 'Physics, organic chemistry, life, plants, the Earth and engineering', decks:
-      ['sci-physics', 'sci-rx-general', 'sci-rx-named', 'sci-life', 'sci-plants', 'sci-earth', 'sci-engineering'] }
+    { id: 'science', name: 'Science', line: 'Physics, chemistry, life, plants, the Earth and engineering', decks:
+      ['sci-physics', 'sci-rx-general', 'sci-rx-named', 'sci-molecules', 'sci-elements', 'sci-life', 'sci-plants', 'sci-earth', 'sci-engineering'] }
   ];
   const INTERVALS = [0, 1, 3, 7, 14, 30, 60]; // days until a card comes back, by box
   const KNOWN_BOX = 3;                         // a card counts as known from box 3 (a week apart)
@@ -25,9 +25,10 @@
      All other buckets wait for a tap either way, because there is something to read.
      Typed buckets: 'only' is always typed, 'type' starts typed, 'choose' starts as four choices. The rest are choices. */
   const FAST = new Set(['math-add', 'math-sub', 'math-mul', 'math-div', 'math-mental', 'math-fractions', 'math-units', 'lang-hiragana', 'lang-katakana', 'lang-kanji',
-    'lang-jp-words', 'lang-acronyms', 'lang-phrases', 'arts-paintings', 'sci-plants', 'arts-pianokeys', 'arts-chords', 'arts-staff']);
+    'lang-jp-words', 'lang-acronyms', 'lang-phrases', 'arts-paintings', 'sci-plants', 'sci-elements', 'arts-pianokeys', 'arts-chords', 'arts-staff']);
+  const movesOn = item => FAST.has(item.id) && !item.c.wait; // "wait" marks a card with something to read in a fast bucket
   const FAST_PAUSE = 250; // ms, the same as arithmetic
-  const TYPED = { 'lang-hiragana': 'type', 'lang-katakana': 'type', 'lang-kanji': 'choose', 'lang-jp-words': 'choose', 'lang-acronyms': 'choose', 'arts-paintings': 'choose', 'sci-plants': 'choose',
+  const TYPED = { 'lang-hiragana': 'type', 'lang-katakana': 'type', 'lang-kanji': 'choose', 'lang-jp-words': 'choose', 'lang-acronyms': 'choose', 'arts-paintings': 'choose', 'sci-plants': 'choose', 'sci-elements': 'choose', 'sci-molecules': 'choose',
     'lang-phrases': 'only' };
   const answerBy = id => TYPED[id] === 'only' ? 'type' : (store.settings.by || {})[id] || TYPED[id] || 'choose';
 
@@ -385,7 +386,7 @@
   function reveal(pick) {
     const s = session, item = s.queue[s.i], c = item.c, ch = item.ch;
     item.revealed = true; item.lastPick = pick;
-    const ok = pick === ch.answer, moveOn = ok && FAST.has(item.id);
+    const ok = pick === ch.answer, moveOn = ok && movesOn(item);
     if (c.ask) document.getElementById('scheme').innerHTML = scheme(item.id, c, true); // fill in the blank
     document.getElementById('answer').innerHTML = `<div class="opts ${c.ask === 'prod' ? 'drawn' : ''}">${ch.opts.map((o, k) => {
         const cls = k === ch.answer ? 'opt right' : k === pick ? 'opt wrong' : 'opt dim';
@@ -528,7 +529,11 @@
       return alts.includes(t) || alts.includes(ROMAJI[t]) || (c.lv === 3 && alts.some(x => short(x) === short(t)));
     }
     const bare = x => x.replace(/^(to|the|an?) /, '');
-    return alts.some(x => near(bare(t), bare(x)));
+    if (alts.some(x => bare(t) === bare(x))) return true;
+    if ((c._pool || []).some(b => words(b) === t)) return false; // the exact name of something else is not a typing slip: o-xylene for m-xylene
+    // In chemistry the ending is part of the name: propene is not a slip for propane, nor malic for maleic.
+    const end = x => x.replace(/ acid$/, '').replace(/e$/, '').slice(-3);
+    return alts.some(x => near(bare(t), bare(x)) && (id !== 'sci-molecules' || end(t) === end(x)));
   }
   let box = null; // { locked, ok }
   function typeCard(item) {
@@ -549,7 +554,7 @@
     $paper.querySelector('.progress').innerHTML = s.queue.map((_, k) => `<i class="${k < s.i ? 'done' : k === s.i ? 'now' : ''}"></i>`).join('');
     const big = /^lang-(hiragana|katakana|kanji)/.test(item.id) && c.front.length <= 4;
     $paper.querySelector('.card').className = `card ${big ? 'lang-big' : /^lang-phrases/.test(item.id) || c.pool === 'kana-word' ? 'initials' : ''}`;
-    document.getElementById('typed-q').innerHTML = `${c.img ? `<figure class="pic"><img src="${esc(c.img)}" alt="${esc(c.imgAlt || '')}"></figure>` : ''}<div class="front">${rich(c.front)}</div>`;
+    document.getElementById('typed-q').innerHTML = `${c.img ? `<figure class="pic"><img src="${esc(c.img)}" alt="${esc(c.imgAlt || '')}"></figure>` : c.svg ? `<div class="pic">${c.svg}</div>` : ''}<div class="front">${rich(c.front)}</div>`;
     document.getElementById('answer').innerHTML = `<div class="row">${btn('Check', 'check', 'primary')}${btn("Don't know", 'giveup')}</div>`;
     const el = document.getElementById('typed');
     el.value = ''; el.className = '';
@@ -751,7 +756,7 @@
     const themeBtn = (v, label) => `<button class="seg ${store.settings.theme === v ? 'on' : ''}" data-act="theme" data-v="${v}" aria-pressed="${store.settings.theme === v}">${label}</button>`;
     screen(`
       <header class="top">${btn('← Home', 'home', 'quiet')}<h1>About</h1></header>
-      <p>Card Room turns what Bryan's own apps teach into flashcards. Most cards come from one of those apps. Some are worked out by this app (arithmetic facts, piano chords, notes on the staff, key signatures), and some were written for it, such as the harder math and the paintings from Wikimedia Commons. Each card comes back on a schedule: tomorrow, then 3, 7, 14, 30 and 60 days later as long as you keep getting it. Miss it and it starts again tomorrow. A card counts as known once it has come back a week apart.</p>
+      <p>Card Room turns what Bryan's own apps teach into flashcards. Most cards come from one of those apps. Some are worked out by this app (arithmetic facts, piano chords, notes on the staff, key signatures, the periodic table), and some were written for it, such as the harder math, the newer Life and Earth science cards, the molecules and the paintings from Wikimedia Commons. Each card comes back on a schedule: tomorrow, then 3, 7, 14, 30 and 60 days later as long as you keep getting it. Miss it and it starts again tomorrow. A card counts as known once it has come back a week apart.</p>
       <div class="set"><span class="set-label">Look</span>${themeBtn('auto', 'Match this device')}${themeBtn('day', 'Day')}${themeBtn('dusk', 'Dusk')}</div>
       <h2>What you can recall</h2>${rows}
       <p class="small muted">Rounds on the last days: ${days.length ? days.map(d => `${d.slice(5)} (${store.days[d]})`).join(', ') : 'none yet'}.</p>
@@ -812,5 +817,5 @@
   $paper.innerHTML = '<p class="muted">Opening the cards…</p>';
   setPlate('Card Room', '');
   loadDecks().then(home);
-  window.CardRoom = { fitMath, DECKS, TILES, stats, cardsNow, pressed: () => hands, get store() { return store; } }; // for checks
+  window.CardRoom = { fitMath, DECKS, TILES, stats, cardsNow, typedRight, pressed: () => hands, get store() { return store; } }; // for checks
 })();

@@ -1,514 +1,1459 @@
 {
-  "id": "sci-life",
-  "tile": "science",
-  "name": "Cells and evolution",
-  "blurb": "How cells are built and run, and how populations evolve: worked questions and key ideas.",
-  "sources": [
-    "Life Lab"
-  ],
-  "cards": [
-    {
-      "id": "life-b3-organelles-try",
-      "front": "A pancreas cell makes digestive enzymes and exports them. Which organelles would you expect it to have plenty of?",
-      "back": "Rough ER and Golgi apparatus, to build the proteins and package them for export, and plenty of mitochondria to pay for it in ATP.",
-      "from": "Life Lab · Organelles: the cell's rooms",
-      "right": "Rough ER and Golgi, to build and package the proteins, plus mitochondria for ATP.",
-      "wrong": [
-        "Smooth ER and lysosomes, to build the proteins and digest the excess, plus mitochondria for ATP.",
-        "Free ribosomes and peroxisomes, to build the proteins and oxidize them for export.",
-        "Rough ER and lysosomes, to build the proteins and store them until needed, plus centrosomes."
-      ]
-    },
-    {
-      "id": "life-b3-organelles-k1",
-      "front": "What do the nucleus, mitochondria, ER and Golgi each do?",
-      "back": "The nucleus keeps the DNA, mitochondria make most of the ATP, and the ER and Golgi build, finish and ship proteins.",
-      "from": "Life Lab · Organelles: the cell's rooms",
-      "why": "The nucleus holds the DNA and copies it into RNA; the nucleolus inside it makes ribosomes. Ribosomes on the rough ER build proteins that will be shipped out or set into membranes.",
-      "wrong": [
-        "The nucleus makes most of the ATP, mitochondria keep the DNA, and the ER and Golgi build, finish and ship proteins.",
-        "The nucleus keeps the DNA, mitochondria build and ship proteins, and the ER and Golgi make most of the ATP.",
-        "The nucleus keeps the DNA, mitochondria make most of the ATP, and the ER and Golgi digest worn-out proteins."
-      ]
-    },
-    {
-      "id": "life-b3-organelles-k2",
-      "front": "What sign suggests mitochondria began as bacteria living inside another cell?",
-      "back": "They carry their own small loop of DNA.",
-      "from": "Life Lab · Organelles: the cell's rooms",
-      "why": "Mitochondria burn sugar and fat with oxygen to make most of a cell's ATP. They carry their own small loop of DNA, a sign that they began as bacteria living inside another cell.",
-      "wrong": [
-        "They are wrapped in one single membrane.",
-        "They carry a full copy of the cell’s DNA.",
-        "They burn sugar without using any oxygen."
-      ]
-    },
-    {
-      "id": "life-b3-membranes-try",
-      "front": "Glucose is 5 mM in the blood and 1 mM inside a muscle cell. Which way does it flow through the bare bilayer, and why does the cell bother with carriers?",
-      "back": "Inward, from 5 mM toward 1 mM: always down the gradient.<br>Through the bare bilayer that is only about 2400 molecules per µm² per second. Carriers move glucose far faster, and the cell can add or remove them to set the rate: insulin sends more carriers to the surface of muscle and fat cells.",
-      "from": "Life Lab · Membranes and transport",
-      "right": "Inward, down its gradient. Carriers move glucose far faster, and the cell can adjust how many it has.",
-      "wrong": [
-        "Outward, up its gradient. Carriers are needed because the bare bilayer lets glucose leak out too fast.",
-        "Inward, down its gradient. Carriers are needed because they spend ATP to reverse the flow.",
-        "No net flow, because glucose is uncharged. Carriers are needed to create the gradient."
-      ]
-    },
-    {
-      "id": "life-b3-membranes-k1",
-      "front": "What is a cell membrane, and what passes through it easily?",
-      "back": "A cell is wrapped in a film of fat two molecules thick, about 5 nm, that small uncharged molecules slip through and ions almost never do.",
-      "from": "Life Lab · Membranes and transport",
-      "why": "Each phospholipid has a head that likes water and two fatty tails that avoid it. In water they line up tail to tail, heads facing out, and the sheet closes on itself into a bag.",
-      "right": "A film of fat two molecules thick, about 5 nm; small uncharged molecules slip through, ions almost never do.",
-      "wrong": [
-        "A film of protein two molecules thick, about 5 nm; ions slip through, small uncharged molecules almost never do.",
-        "A film of fat one molecule thick, about 50 nm; large polar molecules slip through, small uncharged ones do not.",
-        "A film of fat two molecules thick, about 5 nm; ions slip through easily, small uncharged molecules almost never do."
-      ]
-    },
-    {
-      "id": "life-b3-membranes-k2",
-      "front": "How do molecules that can’t slip through the bilayer cross a membrane?",
-      "back": "Everything else crosses through proteins: channels and carriers let things run downhill, and pumps spend ATP to push them uphill.",
-      "from": "Life Lab · Membranes and transport",
-      "why": "\\(J = P\\,(C_{out} - C_{in})\\) Flow per unit area (J) is the permeability (P) times the difference in concentration. No difference, no net flow.",
-      "right": "Through proteins: channels and carriers let things run downhill, and pumps spend ATP to push them uphill.",
-      "wrong": [
-        "Through proteins: pumps let things run downhill, and channels and carriers spend ATP to push them uphill.",
-        "Through proteins: channels and carriers both spend ATP, and pumps let things run downhill for free.",
-        "Through gaps between the lipids, which open wider when the difference in concentration is large enough."
-      ]
-    },
-    {
-      "id": "life-b3-diffusion-try",
-      "front": "A spherical cell has radius 10 µm. What is its surface-to-volume ratio? With D = 1000 µm²/s, how long does a molecule take to spread 10 µm in one dimension?",
-      "back": "SA:V = 3 / 10 = 0.3 per µm.<br>t = 10² / (2 × 1000) = 0.05 s.",
-      "from": "Life Lab · Diffusion and cell size",
-      "wrong": [
-        "SA:V = 10 / 3 = 3.3 per µm.<br>t = 10² / (2 × 1000) = 0.05 s.",
-        "SA:V = 3 / 10 = 0.3 per µm.<br>t = 10 / (2 × 1000) = 0.005 s.",
-        "SA:V = 1 / 10 = 0.1 per µm.<br>t = 10² / 1000 = 0.1 s."
-      ]
-    },
-    {
-      "id": "life-b3-diffusion-try2",
-      "front": "A nerve cell's axon can be 1 m long. Roughly how long would a protein with D = 25 µm²/s take to diffuse that far?",
-      "back": "1 m is a million µm, so t ≈ (10⁶)² / (2 × 25) = 2 × 10¹⁰ s: about 600 years. That is why axons carry cargo on motor proteins instead.",
-      "from": "Life Lab · Diffusion and cell size",
-      "right": "About 2 × 10¹⁰ s, or roughly 600 years, so axons use motor proteins instead.",
-      "wrong": [
-        "About 2 × 10⁴ s, or roughly 6 hours: slow enough that motor proteins help.",
-        "About 2 × 10⁷ s, or roughly 8 months, which is about as long as the axon takes to grow.",
-        "About 2 × 10¹³ s, or roughly 600 000 years, so axons use motor proteins instead."
-      ]
-    },
-    {
-      "id": "life-b3-diffusion-k1",
-      "front": "How does the time to diffuse a distance grow with the distance?",
-      "back": "With the distance squared: ten times as far takes a hundred times as long.",
-      "from": "Life Lab · Diffusion and cell size",
-      "why": "\\(\\frac{SA}{V} = \\frac{3}{r}\\qquad \\langle x^2 \\rangle = 2Dt,\\quad t \\approx \\frac{r^2}{2D}\\ \\text{(1D)},\\quad \\frac{r^2}{6D}\\ \\text{(3D)}\\) Surface over volume falls as a sphere grows. The mean squared distance grows in step with time, so the time to spread grows with the radius squared; D is the diffusion coefficient.",
-      "wrong": [
-        "In direct proportion: ten times as far takes ten times as long.",
-        "With the distance cubed: ten times as far takes a thousand times as long.",
-        "With the square root: ten times as far takes about three times as long."
-      ]
-    },
-    {
-      "id": "life-b3-diffusion-k2",
-      "front": "Why do cells stay small?",
-      "back": "As a cell grows, its volume outpaces its surface, and the time to spread across it grows with the square of its size: two reasons cells stay small.",
-      "from": "Life Lab · Diffusion and cell size",
-      "why": "A cell feeds and breathes through its surface, but its needs grow with its volume. For a sphere, surface over volume is 3 over the radius.",
-      "right": "As a cell grows, its volume outpaces its surface, and the time to spread across it grows with its size squared.",
-      "wrong": [
-        "As a cell grows, its surface outpaces its volume, so it loses heat and water faster than it can replace them.",
-        "As a cell grows, its volume outpaces its surface, and the time to spread across it falls in step with its size.",
-        "As a cell grows, its surface and volume keep in step, but the time to spread across it grows with its volume."
-      ]
-    },
-    {
-      "id": "life-b3-cytoskeleton-try",
-      "front": "Which filament would you expect a lot of in a cell that must resist stretching, and which in a cell that crawls?",
-      "back": "Resisting stretch: intermediate filaments, as in skin and the lining of the gut.<br>Crawling: actin, which grows at the leading edge and pushes the membrane out.",
-      "from": "Life Lab · The cytoskeleton",
-      "right": "Resisting stretch: intermediate filaments, as in skin.<br>Crawling: actin, which pushes the leading edge out.",
-      "wrong": [
-        "Resisting stretch: actin, which forms the leading edge.<br>Crawling: intermediate filaments, which push the membrane out.",
-        "Resisting stretch: microtubules, as in the mitotic spindle.<br>Crawling: intermediate filaments, which slide along each other.",
-        "Resisting stretch: intermediate filaments, as in skin.<br>Crawling: microtubules, which carry the nucleus forward."
-      ]
-    },
-    {
-      "id": "life-b3-cytoskeleton-k1",
-      "front": "What are the three kinds of cytoskeleton filament?",
-      "back": "There are three kinds: thin actin filaments at the edge, rope-like intermediate filaments for strength, and hollow microtubules as tracks.",
-      "from": "Life Lab · The cytoskeleton",
-      "right": "Thin actin filaments at the edge, rope-like intermediate filaments for strength, and hollow microtubules as tracks.",
-      "wrong": [
-        "Thin microtubules at the edge, rope-like actin filaments for strength, and hollow intermediate filaments as tracks.",
-        "Thin actin filaments at the edge, rope-like microtubules for strength, and hollow collagen fibres as tracks.",
-        "Thin intermediate filaments at the edge, rope-like myosin for strength, and hollow actin filaments as tracks."
-      ]
-    },
-    {
-      "id": "life-b3-cytoskeleton-k2",
-      "front": "Which filaments form the spindle that separates chromosomes?",
-      "back": "Microtubules: hollow tubes of tubulin, about 25 nm across.",
-      "from": "Life Lab · The cytoskeleton",
-      "why": "Microtubules, about 25 nm, are hollow tubes of tubulin, usually 13 strands around. They grow out from the centrosome near the nucleus, carry motor proteins, and form the spindle that separates the chromosomes.",
-      "wrong": [
-        "Actin filaments: thin double strands of actin, about 7 nm across.",
-        "Intermediate filaments: ropes of keratin, about 10 nm across.",
-        "Microtubules: solid rods of actin, about 7 nm across."
-      ]
-    },
-    {
-      "id": "life-b3-motors-try",
-      "front": "How many steps and how many ATP does kinesin need to carry a vesicle 10 µm? How long does that take at 100 steps a second?",
-      "back": "10 µm is 10 000 nm: 10 000 / 8 = 1250 steps and 1250 ATP.<br>1250 / 100 = 12.5 seconds.",
-      "from": "Life Lab · Motor proteins",
-      "right": "10 000 / 8 = 1250 steps and 1250 ATP; 1250 / 100 = 12.5 seconds.",
-      "wrong": [
-        "10 000 / 8 = 1250 steps and 2500 ATP; 1250 / 100 = 12.5 seconds.",
-        "10 000 / 16 = 625 steps and 625 ATP; 625 / 100 = 6.25 seconds.",
-        "10 000 / 0.8 = 12 500 steps and 12 500 ATP; 12 500 / 100 = 125 seconds."
-      ]
-    },
-    {
-      "id": "life-b3-motors-k1",
-      "front": "How do kinesin, dynein and myosin differ?",
-      "back": "Kinesin walks outward along microtubules, 8 nm and one ATP per step; dynein walks back in, and myosin pulls on actin.",
-      "from": "Life Lab · Motor proteins",
-      "why": "Microtubules have a direction. Their plus ends point out toward the edge of the cell. Most kinesins walk toward the plus end, carrying vesicles outward; dynein walks toward the minus end, bringing them back to the centre.",
-      "wrong": [
-        "Dynein walks outward along microtubules, 8 nm and one ATP per step; kinesin walks back in, and myosin pulls on actin.",
-        "Kinesin walks outward along actin, 8 nm and one ATP per step; dynein walks back in, and myosin pulls on microtubules.",
-        "Kinesin walks outward along microtubules, 8 nm and one ATP per step; myosin walks back in, and dynein pulls on actin."
-      ]
-    },
-    {
-      "id": "life-b3-motors-k2",
-      "front": "How does kinesin walk, and how fast?",
-      "back": "Two heads take turns like feet, 8 nm and one ATP per step; about 100 steps, or 0.8 µm, a second.",
-      "from": "Life Lab · Motor proteins",
-      "why": "Kinesin has two heads that take turns, like feet: the back head lets go, swings past the front one and binds the next tubulin 8 nm on. Each step uses one ATP. With a light load it takes about 100 steps a second, so it moves about 0.8 µm a second.",
-      "wrong": [
-        "Two heads step together in hops, 80 nm and one ATP per hop; about 100 hops, or 8 µm, a second.",
-        "Two heads take turns like feet, 8 nm and two ATP per step; about 1000 steps, or 8 µm, a second.",
-        "One head slides along without letting go, 8 nm and one ATP per slide; about 10 slides, or 0.08 µm, a second."
-      ]
-    },
-    {
-      "id": "life-b3-signaling-try",
-      "front": "A signalling cascade has 4 steps with a gain of 10 at each. How many molecules are switched on at the end? What if one step’s gain drops to 1?",
-      "back": "10 × 10 × 10 × 10 = 10 000.<br>Then that step passes the signal on without multiplying it: 1000. Many drugs work by damping one step.",
-      "from": "Life Lab · Signalling: one molecule, a big answer",
-      "right": "10 × 10 × 10 × 10 = 10 000. Then that step passes it on unmultiplied: 1000.",
-      "wrong": [
-        "10 + 10 + 10 + 10 = 40. Then that step adds only one: 31.",
-        "10 × 10 × 10 × 10 = 10 000. Then that step stops the signal: 0.",
-        "10 × 10 × 10 = 1000. Then that step passes it on unmultiplied: 100."
-      ]
-    },
-    {
-      "id": "life-b3-signaling-k1",
-      "front": "Why can a few hormone molecules outside a cell change millions of molecules inside?",
-      "back": "Each link switches on many of the next, so a few hormone molecules outside can change millions of molecules within seconds.",
-      "from": "Life Lab · Signalling: one molecule, a big answer",
-      "why": "\\(\\text{output} = \\text{gain}^{\\,\\text{steps}}\\) With a gain of 10 at each of 3 steps, one signal becomes 1000.",
-      "wrong": [
-        "Each hormone molecule enters the cell and is copied there, so a few outside can become millions within seconds.",
-        "Each link adds one molecule to the next, so a few hormone molecules can change millions if the chain is long enough.",
-        "Each hormone molecule moves quickly from cell receptor to receptor, so a few can activate millions of them one by one."
-      ]
-    },
-    {
-      "id": "life-b3-signaling-k2",
-      "front": "What chain carries adrenaline’s signal inside a liver cell?",
-      "back": "Receptor → G protein → adenylyl cyclase → cyclic AMP → protein kinase A → enzymes that break down glycogen.",
-      "from": "Life Lab · Signalling: one molecule, a big answer",
-      "why": "Adrenaline cannot cross the membrane. It fits a receptor on the outside of a liver cell; the receptor changes shape on the inside and switches on a G protein. The G protein switches on an enzyme, adenylyl cyclase, which makes many molecules of a small messenger, cyclic AMP. Cyclic AMP switches on protein kinase A, which adds phosphate groups to other enzymes, switching them on in turn. The last of them break down glycogen, and glucose leaves the cell for the muscles.",
-      "wrong": [
-        "Receptor → adenylyl cyclase → G protein → protein kinase A → cyclic AMP → enzymes that break down glycogen.",
-        "Receptor → G protein → phospholipase C → cyclic GMP → protein kinase C → enzymes that build up glycogen.",
-        "Receptor → tyrosine kinase → Ras → cyclic AMP → MAP kinase → enzymes that break down glycogen."
-      ]
-    },
-    {
-      "id": "life-b3-cell-cycle-try",
-      "front": "A cell is halfway through S phase. What is its DNA content, and how many chromosomes does it have?",
-      "back": "3C: halfway from 2C to 4C.<br>Still 2n, 46 in a human cell. Copying doubles the DNA in each chromosome, not the number of chromosomes.",
-      "from": "Life Lab · The cell cycle",
-      "right": "3C: halfway from 2C to 4C.<br>Still 2n, 46 in a human cell, because the number is unchanged.",
-      "wrong": [
-        "4C: S phase starts at 4C.<br>Now 4n, 92 in a human cell, because the copies count at once.",
-        "3C: halfway from 2C to 4C.<br>Now 3n, 69 in a human cell, because half are copied.",
-        "1.5C: halfway from 1C to 2C.<br>Still 2n, 46 in a human cell, because the number is unchanged."
-      ]
-    },
-    {
-      "id": "life-b3-cell-cycle-k1",
-      "front": "What are the stages of the cell cycle?",
-      "back": "G1 (grow), S (copy the DNA), G2 (grow again), then mitosis (split in two).",
-      "from": "Life Lab · The cell cycle",
-      "why": "For a human cell in culture dividing once a day, G1 takes about 11 hours, S (DNA synthesis) 8, G2 4 and mitosis about 1. G1 varies the most: cells that stop dividing rest in a state called G0, in some cases for years.",
-      "wrong": [
-        "G1 (copy the DNA), S (grow), G2 (grow again), then mitosis (split in two).",
-        "G1 (grow), G2 (grow again), S (copy the DNA), then mitosis (split in two).",
-        "G1 (grow), S (split in two), G2 (grow again), then mitosis (copy the DNA)."
-      ]
-    },
-    {
-      "id": "life-b3-cell-cycle-k2",
-      "front": "What do cell-cycle checkpoints do?",
-      "back": "Checkpoints between the stages stop the loop when something is wrong, such as damaged DNA or a chromosome not yet attached.",
-      "from": "Life Lab · The cell cycle",
-      "wrong": [
-        "Checkpoints within the stages drive the loop, copying the DNA in S phase and pulling the chromosomes apart in mitosis.",
-        "Checkpoints between the stages speed the loop up when something is wrong, so that damaged DNA is copied before it gets worse.",
-        "Checkpoints between the stages time the loop, so that each stage lasts the same number of hours in every cell of the body."
-      ]
-    },
-    {
-      "id": "life-b3-apoptosis-try",
-      "front": "Why does it matter to the body whether a cell dies by apoptosis or by necrosis?",
-      "back": "Apoptosis leaves nothing to alarm the immune system, so it can happen billions of times a day without harm. Necrosis spills the cell's contents, which brings inflammation.",
-      "from": "Life Lab · Apoptosis: dying on purpose",
-      "right": "Apoptosis is tidy and does not alarm the immune system; necrosis spills the cell’s contents and brings inflammation.",
-      "wrong": [
-        "Apoptosis spills the cell’s contents and brings inflammation; necrosis is tidy and does not alarm the immune system.",
-        "Apoptosis happens only in diseased tissue and brings fever; necrosis is the normal daily way that cells are replaced.",
-        "Both spill the cell’s contents, but apoptosis is slower, so the immune system has time to clear up the inflammation."
-      ]
-    },
-    {
-      "id": "life-b3-apoptosis-k1",
-      "front": "What is apoptosis?",
-      "back": "Cells can kill themselves in a tidy, programmed way, called apoptosis, that leaves no mess and no inflammation.",
-      "from": "Life Lab · Apoptosis: dying on purpose",
-      "why": "The body uses it all the time: to shape fingers in the embryo, to remove damaged cells, and to keep cell numbers steady.",
-      "right": "A tidy, programmed way for a cell to kill itself that leaves no mess and no inflammation.",
-      "wrong": [
-        "A sudden, accidental cell death, caused by injury, in which the cell bursts and causes inflammation.",
-        "A resting state in which a cell stops dividing for good but stays alive and active.",
-        "A tidy, programmed way for a cell to digest its own worn-out parts in order to stay alive."
-      ]
-    },
-    {
-      "id": "life-b3-apoptosis-k2",
-      "front": "Which enzymes carry out apoptosis?",
-      "back": "Caspases: protein-cutting enzymes made in an inactive form that switch each other on in a cascade.",
-      "from": "Life Lab · Apoptosis: dying on purpose",
-      "why": "The cell shrinks, its DNA is chopped into pieces, and it breaks into small bundles wrapped in membrane. Neighbouring cells and white blood cells eat them before anything leaks.",
-      "wrong": [
-        "Kinases: phosphate-adding enzymes made in an inactive form that switch each other off in a loop.",
-        "Proteasomes: protein-cutting barrels, always active, that digest any protein lacking a ubiquitin tag.",
-        "Lysozymes: wall-cutting enzymes made in an active form and kept in the nucleus until needed."
-      ]
-    },
-    {
-      "id": "life-b11-hardy-weinberg-try",
-      "front": "Under Hardy–Weinberg, if the allele share p is 0.5, what share of people are carriers (Aa)? Is that as high as it gets?",
-      "back": "Half: 2 × 0.5 × 0.5 = 0.5. That is the most possible; at any other p there are fewer carriers.",
-      "from": "Life Lab · Hardy-Weinberg: the baseline",
-      "wrong": [
-        "A quarter: 0.5 × 0.5 = 0.25. It would be higher at larger p, up to one half.",
-        "Half: 2 × 0.5 × 0.5 = 0.5. It would be higher still if p were closer to 1.",
-        "Three quarters: 1 − 0.5 × 0.5 = 0.75. That is the most possible at any p."
-      ]
-    },
-    {
-      "id": "life-b11-hardy-weinberg-k1",
-      "front": "What does Hardy–Weinberg say happens to allele shares with random mating and nothing else acting?",
-      "back": "If mating is random and nothing else acts, allele shares stay the same from one generation to the next.",
-      "from": "Life Lab · Hardy-Weinberg: the baseline",
-      "why": "Selection, drift, migration, mutation and choosy mating all push away from these numbers. That makes them the zero line evolution is measured from.",
-      "right": "Allele shares stay the same from one generation to the next.",
-      "wrong": [
-        "The dominant allele’s share rises from one generation to the next until the recessive allele is lost.",
-        "Allele shares drift toward one half each, and stay the same once they have reached it.",
-        "Allele shares stay the same, but the share of heterozygotes halves with each generation."
-      ]
-    },
-    {
-      "id": "life-b11-hardy-weinberg-k2",
-      "front": "What are the Hardy–Weinberg genotype shares for allele shares p and q?",
-      "back": "p², 2pq and q².",
-      "from": "Life Lab · Hardy-Weinberg: the baseline",
-      "why": "Each child gets one allele from each parent, picked at random from the gene pool. The chance of two A's is p times p, of two a's q times q, and of one of each 2pq: A from mother and a from father, or the other way.",
-      "wrong": [
-        "p², pq and q².",
-        "p, 2pq and q.",
-        "2p, p²q² and 2q."
-      ]
-    },
-    {
-      "id": "life-b11-drift-try",
-      "front": "Why does an allele’s share hit 0 or 1 much sooner in a population of 10 gene copies than in one of 1000?",
-      "back": "Each draw of 10 can move the share by 10% or more; a draw of 1000 moves it by about 2%. Small populations hit 0 or 1 quickly.",
-      "from": "Life Lab · Drift: evolution by chance",
-      "wrong": [
-        "Mutation is faster in small populations, so new alleles keep replacing the old ones and shares hit 0 or 1 quickly.",
-        "Each draw of 10 moves the share by about 2%; a draw of 1000 moves it by 10% or more, so large ones overshoot 0 and 1.",
-        "Selection is stronger in small populations, so the better of the two alleles is driven to 0 or 1 in fewer generations."
-      ]
-    },
-    {
-      "id": "life-b11-drift-k1",
-      "front": "What is genetic drift?",
-      "back": "Each generation is a random sample of the last, so allele shares wander even when no allele is better.",
-      "from": "Life Lab · Drift: evolution by chance",
-      "why": "Picture a bag of N gene copies. The next generation is N copies drawn from it, with replacement. By chance some copies are drawn twice and some not at all, so the shares move.",
-      "wrong": [
-        "Each generation is an exact copy of the last, so allele shares change only when a new mutation appears.",
-        "Each generation keeps the best-adapted of the last, so allele shares climb steadily toward the better allele.",
-        "Each generation takes in migrants from elsewhere, so allele shares move toward those of the neighbouring population."
-      ]
-    },
-    {
-      "id": "life-b11-drift-k2",
-      "front": "What is the chance a neutral allele ends up fixed? And a brand-new mutation?",
-      "back": "Its current share. A new mutation, one copy in N, is fixed 1 time in N.",
-      "from": "Life Lab · Drift: evolution by chance",
-      "why": "\\(P(\\text{fixed}) = p_0,\\quad \\text{new mutation: } \\tfrac{1}{N}\\) The chance a neutral allele is fixed.",
-      "wrong": [
-        "One half, whatever its share. A new mutation is fixed 1 time in 2.",
-        "Its current share squared. A new mutation, one copy in N, is fixed 1 time in N².",
-        "One minus its current share. A new mutation, one copy in N, is almost certain to be fixed."
-      ]
-    },
-    {
-      "id": "life-b11-selection-try",
-      "front": "An allele that leaves 1% more copies each generation (s = 1%) takes about 920 generations to climb from 1% to 99%. In people, at about 25 years a generation, how long is that?",
-      "back": "About 23 000 years. Lactase that keeps working in adults spread through some herding peoples in under 10 000 years, so its advantage must have been well above 1%.",
-      "from": "Life Lab · Selection and fixation",
-      "right": "About 23 000 years, so lactase in adults, spread in under 10 000 years, had an advantage well above 1%.",
-      "wrong": [
-        "About 2300 years, so lactase in adults, spread in under 10 000 years, had an advantage well below 1%.",
-        "About 23 000 years, so lactase in adults, spread in under 10 000 years, had an advantage well below 1%.",
-        "About 230 000 years, so lactase in adults, spread in under 10 000 years, must have spread by drift alone."
-      ]
-    },
-    {
-      "id": "life-b11-selection-k1",
-      "front": "How does an allele with a small advantage spread through a population?",
-      "back": "An allele that leaves even 1% more copies each generation climbs in an S-curve until it is fixed: every copy is that allele.",
-      "from": "Life Lab · Selection and fixation",
-      "why": "The climb is slow while the allele is rare, fastest at 50%, and slow again near the top, when few of the other kind are left to replace.",
-      "right": "It climbs in an S-curve, slow at first and fastest at 50%, until every copy is that allele.",
-      "wrong": [
-        "It climbs in a straight line, by the same 1% of the population each generation, until every copy is that allele.",
-        "It climbs in an S-curve until it reaches 50%, then holds there in balance with the other allele.",
-        "It climbs fastest while it is rare, then ever more slowly, and levels off before every copy is that allele."
-      ]
-    },
-    {
-      "id": "life-b11-selection-k2",
-      "front": "What is the chance a brand-new mutation with advantage s escapes being lost by bad luck?",
-      "back": "About 2s: 2% for s = 1%.",
-      "from": "Life Lab · Selection and fixation",
-      "why": "A brand new copy is different: it can die out by bad luck before selection has a chance. With advantage s it survives only about 2s of the time, 2% for s = 1%.",
-      "wrong": [
-        "About s: 1% for s = 1%.",
-        "About s²: 0.01% for s = 1%.",
-        "About 1 − s: 99% for s = 1%."
-      ]
-    },
-    {
-      "id": "life-b11-sex-ratio-try",
-      "front": "If 25% of adults are male, what is a son worth and what is a daughter worth, in grandchildren?",
-      "back": "A son 1/(2 × 0.25) = 2; a daughter 1/(2 × 0.75), about 0.67. A son is worth three daughters.",
-      "from": "Life Lab · Fisher's sex ratio: why 1 to 1",
-      "wrong": [
-        "A son 2 × 0.25 = 0.5; a daughter 2 × 0.75 = 1.5. A daughter is worth three sons.",
-        "A son 1/(2 × 0.75), about 0.67; a daughter 1/(2 × 0.25) = 2. A daughter is worth three sons.",
-        "A son 1/0.25 = 4; a daughter 1/0.75, about 1.33. A son is worth three daughters."
-      ]
-    },
-    {
-      "id": "life-b11-sex-ratio-k1",
-      "front": "Why does the sex ratio settle at 1 to 1 (Fisher’s argument)?",
-      "back": "If one sex is rarer, each of its members leaves more. Parents who make the rarer sex gain, and the ratio is pulled back to 1 to 1.",
-      "from": "Life Lab · Fisher's sex ratio: why 1 to 1",
-      "why": "Every child has exactly one mother and one father, so the males together and the females together leave the same number of offspring.",
-      "wrong": [
-        "If one sex is rarer, each of its members leaves fewer. Parents who make the commoner sex gain, and the ratio is pulled back to 1 to 1.",
-        "A 1 to 1 ratio gives the population its fastest growth, so groups with any other ratio die out and are replaced by balanced ones.",
-        "Half of all sperm carry an X and half carry a Y, and no gene in the parents could shift that share, so selection has nothing to act on."
-      ]
-    },
-    {
-      "id": "life-b11-hamilton-try",
-      "front": "Helping a half-sibling costs you 1 offspring. How many extra offspring must it give them?",
-      "back": "More than 4: 1/4 × B > 1, so B > 4.",
-      "from": "Life Lab · Hamilton's rule: helping relatives",
-      "wrong": [
-        "More than 2: 1/2 × B > 1, so B > 2.",
-        "More than 8: 1/8 × B > 1, so B > 8.",
-        "More than 1/4: B > 1/4 × 1, so B > 1/4."
-      ]
-    },
-    {
-      "id": "life-b11-hamilton-k1",
-      "front": "What is Hamilton’s rule?",
-      "back": "rB > C: a helping gene spreads when the benefit to the relative, times relatedness, beats the cost to you.",
-      "from": "Life Lab · Hamilton's rule: helping relatives",
-      "why": "A helping gene gains B offspring in the relative, counted r times, and loses C in you. Worker bees, ground squirrels that give alarm calls and birds that help their parents raise chicks all fit this sum.",
-      "wrong": [
-        "rC > B: a helping gene spreads when the cost to you, times relatedness, beats the benefit to the relative.",
-        "B > rC: a helping gene spreads when the benefit to the relative beats the cost to you, times relatedness.",
-        "r > BC: a helping gene spreads when relatedness beats the benefit to the relative, times the cost to you."
-      ]
-    },
-    {
-      "id": "life-b11-hamilton-k2",
-      "front": "What is the relatedness r to a full sibling, a half-sibling and a first cousin?",
-      "back": "1/2, 1/4 and 1/8.",
-      "from": "Life Lab · Hamilton's rule: helping relatives",
-      "why": "r is the chance that a gene in you is also in the other by descent: 1/2 for a full sibling or a child, 1/4 for a half-sibling, 1/8 for a first cousin.",
-      "wrong": [
-        "1, 1/2 and 1/4.",
-        "1/2, 1/4 and 1/16.",
-        "1/2, 1/3 and 1/8."
-      ]
-    },
-    {
-      "id": "life-b11-ess-try",
-      "front": "In the hawk–dove game with prize V = 2 and fight cost C = 10, the stable share of hawks is 20%. What happens to it if fights become less costly, C = 4?",
-      "back": "It rises to 2/4 = 50%. Cheaper fights mean more fighters.",
-      "from": "Life Lab · Hawks, doves and stable strategies",
-      "wrong": [
-        "It falls to 2/(2 × 10) = 10%. Cheaper fights mean less to win.",
-        "It rises to 4/(2 + 4) = 67%. Cheaper fights mean more fighters.",
-        "It stays at 20%. Only the prize sets the share of hawks."
-      ]
-    },
-    {
-      "id": "life-b11-ess-k1",
-      "front": "What is an evolutionarily stable strategy?",
-      "back": "A stable strategy is one that no rare newcomer can beat.",
-      "from": "Life Lab · Hawks, doves and stable strategies",
-      "why": "When the best thing to do depends on what everyone else does, selection settles on a stable mix, not on the strongest player.",
-      "wrong": [
-        "A strategy that gives the whole group its highest total payoff.",
-        "A strategy that beats every other one in any contest.",
-        "A strategy that any rare newcomer can replace over time."
-      ]
-    },
-    {
-      "id": "life-b11-ess-k2",
-      "front": "In the hawk–dove game, what is the stable share of hawks?",
-      "back": "V/C, the prize over the cost of a lost fight (when V is less than C).",
-      "from": "Life Lab · Hawks, doves and stable strategies",
-      "why": "When hawks are rare they meet doves and win easily, so they spread. When they are common they mostly fight each other and lose. The two earn the same when the share of hawks is V over C.",
-      "wrong": [
-        "C/V, the cost of a lost fight over the prize (when V is less than C).",
-        "V/(V + C), the prize over the prize plus the cost (when V is less than C).",
-        "1 − V/C, one minus the prize over the cost of a lost fight (when V is less than C)."
-      ]
-    }
-  ]
+ "id": "sci-life",
+ "tile": "science",
+ "name": "Life science",
+ "blurb": "Cells, genes, evolution, the body and the living world. Level 1 is the main ideas. Level 2 is Life Lab’s worked questions and more.",
+ "sources": [
+  "Life Lab",
+  "Card Room"
+ ],
+ "cards": [
+  {
+   "id": "life-n-which-part-of-a-cell-holds-most-of-its-dna",
+   "lv": 1,
+   "front": "Which part of a cell holds most of its DNA?",
+   "back": "The nucleus",
+   "wrong": [
+    "The ribosome",
+    "The cell membrane",
+    "The vacuole"
+   ],
+   "why": "Mitochondria, and chloroplasts in plants, carry a small set of their own.",
+   "from": "Card Room · Cells"
+  },
+  {
+   "id": "life-b3-organelles-try",
+   "front": "A pancreas cell makes digestive enzymes and exports them. Which organelles would you expect it to have plenty of?",
+   "back": "Rough ER and Golgi apparatus, to build the proteins and package them for export, and plenty of mitochondria to pay for it in ATP.",
+   "from": "Life Lab · Organelles: the cell's rooms",
+   "right": "Rough ER and Golgi, to build and package the proteins, plus mitochondria for ATP.",
+   "wrong": [
+    "Smooth ER and lysosomes, to build the proteins and digest the excess, plus mitochondria for ATP.",
+    "Free ribosomes and peroxisomes, to build the proteins and oxidize them for export.",
+    "Rough ER and lysosomes, to build the proteins and store them until needed, plus centrosomes."
+   ]
+  },
+  {
+   "id": "life-n-what-do-ribosomes-do",
+   "lv": 1,
+   "front": "What do ribosomes do?",
+   "back": "Build proteins",
+   "wrong": [
+    "Store water",
+    "Copy DNA",
+    "Make ATP from sugar"
+   ],
+   "why": "They read a strand of messenger RNA and join amino acids in the order it gives.",
+   "from": "Card Room · Cells"
+  },
+  {
+   "id": "life-b3-organelles-k1",
+   "front": "What do the nucleus, mitochondria, ER and Golgi each do?",
+   "back": "The nucleus keeps the DNA, mitochondria make most of the ATP, and the ER and Golgi build, finish and ship proteins.",
+   "from": "Life Lab · Organelles: the cell's rooms",
+   "why": "The nucleus holds the DNA and copies it into RNA; the nucleolus inside it makes ribosomes. Ribosomes on the rough ER build proteins that will be shipped out or set into membranes.",
+   "wrong": [
+    "The nucleus makes most of the ATP, mitochondria keep the DNA, and the ER and Golgi build, finish and ship proteins.",
+    "The nucleus keeps the DNA, mitochondria build and ship proteins, and the ER and Golgi make most of the ATP.",
+    "The nucleus keeps the DNA, mitochondria make most of the ATP, and the ER and Golgi digest worn-out proteins."
+   ]
+  },
+  {
+   "id": "life-n-what-do-plant-cells-have-outside-the-membrane-that-animal-ce",
+   "lv": 1,
+   "front": "What do plant cells have outside the membrane that animal cells don't?",
+   "back": "A cell wall",
+   "wrong": [
+    "A nucleus",
+    "Mitochondria",
+    "Ribosomes"
+   ],
+   "why": "The wall is mostly cellulose. It lets the cell push outward with water pressure without bursting.",
+   "from": "Card Room · Cells"
+  },
+  {
+   "id": "life-b3-organelles-k2",
+   "front": "What sign suggests mitochondria began as bacteria living inside another cell?",
+   "back": "They carry their own small loop of DNA.",
+   "from": "Life Lab · Organelles: the cell's rooms",
+   "why": "Mitochondria burn sugar and fat with oxygen to make most of a cell's ATP. They carry their own small loop of DNA, a sign that they began as bacteria living inside another cell.",
+   "wrong": [
+    "They are wrapped in one single membrane.",
+    "They carry a full copy of the cell’s DNA.",
+    "They burn sugar without using any oxygen."
+   ]
+  },
+  {
+   "id": "life-n-what-sets-a-prokaryote-such-as-a-bacterium-apart-from-a-euka",
+   "lv": 1,
+   "front": "What sets a prokaryote, such as a bacterium, apart from a eukaryote?",
+   "back": "It has no nucleus",
+   "wrong": [
+    "It has no DNA of its own",
+    "It has no ribosomes",
+    "It has no membrane"
+   ],
+   "why": "Its DNA sits in the cytoplasm, usually as one loop.",
+   "from": "Card Room · Cells"
+  },
+  {
+   "id": "life-b3-membranes-try",
+   "front": "Glucose is 5 mM in the blood and 1 mM inside a muscle cell. Which way does it flow through the bare bilayer, and why does the cell bother with carriers?",
+   "back": "Inward, from 5 mM toward 1 mM: always down the gradient.<br>Through the bare bilayer that is only about 2400 molecules per µm² per second. Carriers move glucose far faster, and the cell can add or remove them to set the rate: insulin sends more carriers to the surface of muscle and fat cells.",
+   "from": "Life Lab · Membranes and transport",
+   "right": "Inward, down its gradient. Carriers move glucose far faster, and the cell can adjust how many it has.",
+   "wrong": [
+    "Outward, up its gradient. Carriers are needed because the bare bilayer lets glucose leak out too fast.",
+    "Inward, down its gradient. Carriers are needed because they spend ATP to reverse the flow.",
+    "No net flow, because glucose is uncharged. Carriers are needed to create the gradient."
+   ]
+  },
+  {
+   "id": "life-n-which-molecule-do-cells-spend-to-pay-for-most-of-their-work",
+   "lv": 1,
+   "front": "Which molecule do cells spend to pay for most of their work?",
+   "back": "ATP",
+   "wrong": [
+    "DNA",
+    "Starch",
+    "Cholesterol"
+   ],
+   "why": "Breaking off ATP's last phosphate releases energy that proteins can use.",
+   "from": "Card Room · Cells"
+  },
+  {
+   "id": "life-b3-membranes-k1",
+   "front": "What is a cell membrane, and what passes through it easily?",
+   "back": "A cell is wrapped in a film of fat two molecules thick, about 5 nm, that small uncharged molecules slip through and ions almost never do.",
+   "from": "Life Lab · Membranes and transport",
+   "why": "Each phospholipid has a head that likes water and two fatty tails that avoid it. In water they line up tail to tail, heads facing out, and the sheet closes on itself into a bag.",
+   "right": "A film of fat two molecules thick, about 5 nm; small uncharged molecules slip through, ions almost never do.",
+   "wrong": [
+    "A film of protein two molecules thick, about 5 nm; ions slip through, small uncharged molecules almost never do.",
+    "A film of fat one molecule thick, about 50 nm; large polar molecules slip through, small uncharged ones do not.",
+    "A film of fat two molecules thick, about 5 nm; ions slip through easily, small uncharged molecules almost never do."
+   ]
+  },
+  {
+   "id": "life-n-what-do-the-light-reactions-of-photosynthesis-split-to-relea",
+   "lv": 1,
+   "front": "What do the light reactions of photosynthesis split to release oxygen?",
+   "back": "Water",
+   "wrong": [
+    "Carbon dioxide",
+    "Glucose",
+    "Chlorophyll"
+   ],
+   "why": "The oxygen we breathe came from water, not from carbon dioxide.",
+   "from": "Card Room · Cells"
+  },
+  {
+   "id": "life-b3-membranes-k2",
+   "front": "How do molecules that can’t slip through the bilayer cross a membrane?",
+   "back": "Everything else crosses through proteins: channels and carriers let things run downhill, and pumps spend ATP to push them uphill.",
+   "from": "Life Lab · Membranes and transport",
+   "why": "\\(J = P\\,(C_{out} - C_{in})\\) Flow per unit area (J) is the permeability (P) times the difference in concentration. No difference, no net flow.",
+   "right": "Through proteins: channels and carriers let things run downhill, and pumps spend ATP to push them uphill.",
+   "wrong": [
+    "Through proteins: pumps let things run downhill, and channels and carriers spend ATP to push them uphill.",
+    "Through proteins: channels and carriers both spend ATP, and pumps let things run downhill for free.",
+    "Through gaps between the lipids, which open wider when the difference in concentration is large enough."
+   ]
+  },
+  {
+   "id": "life-n-where-in-a-plant-cell-does-photosynthesis-happen",
+   "lv": 1,
+   "front": "Where in a plant cell does photosynthesis happen?",
+   "back": "Chloroplasts",
+   "wrong": [
+    "Mitochondria",
+    "The nucleus",
+    "The central vacuole"
+   ],
+   "from": "Card Room · Cells"
+  },
+  {
+   "id": "life-b3-diffusion-try",
+   "front": "A spherical cell has radius 10 µm. What is its surface-to-volume ratio? With D = 1000 µm²/s, how long does a molecule take to spread 10 µm in one dimension?",
+   "back": "SA:V = 3 / 10 = 0.3 per µm.<br>t = 10² / (2 × 1000) = 0.05 s.",
+   "from": "Life Lab · Diffusion and cell size",
+   "wrong": [
+    "SA:V = 10 / 3 = 3.3 per µm.<br>t = 10² / (2 × 1000) = 0.05 s.",
+    "SA:V = 3 / 10 = 0.3 per µm.<br>t = 10 / (2 × 1000) = 0.005 s.",
+    "SA:V = 1 / 10 = 0.1 per µm.<br>t = 10² / 1000 = 0.1 s."
+   ]
+  },
+  {
+   "id": "life-n-a-red-blood-cell-is-dropped-into-pure-water-what-happens-to",
+   "lv": 1,
+   "front": "A red blood cell is dropped into pure water. What happens to it?",
+   "back": "It swells and may burst",
+   "wrong": [
+    "It shrivels as water leaves",
+    "It stays the same size",
+    "It divides in two"
+   ],
+   "why": "Water moves by osmosis toward the side with more dissolved stuff, which is inside the cell.",
+   "from": "Card Room · Cells"
+  },
+  {
+   "id": "life-b3-diffusion-try2",
+   "front": "A nerve cell's axon can be 1 m long. Roughly how long would a protein with D = 25 µm²/s take to diffuse that far?",
+   "back": "1 m is a million µm, so t ≈ (10⁶)² / (2 × 25) = 2 × 10¹⁰ s: about 600 years. That is why axons carry cargo on motor proteins instead.",
+   "from": "Life Lab · Diffusion and cell size",
+   "right": "About 2 × 10¹⁰ s, or roughly 600 years, so axons use motor proteins instead.",
+   "wrong": [
+    "About 2 × 10⁴ s, or roughly 6 hours: slow enough that motor proteins help.",
+    "About 2 × 10⁷ s, or roughly 8 months, which is about as long as the axon takes to grow.",
+    "About 2 × 10¹³ s, or roughly 600 000 years, so axons use motor proteins instead."
+   ]
+  },
+  {
+   "id": "life-n-what-does-an-enzyme-do-to-a-reaction",
+   "lv": 1,
+   "front": "What does an enzyme do to a reaction?",
+   "back": "Lowers the energy barrier, so it runs faster",
+   "wrong": [
+    "Supplies the energy that the reaction needs",
+    "Shifts the balance point toward products",
+    "Raises the temperature inside the cell"
+   ],
+   "why": "An enzyme changes how fast a reaction gets there, not where it ends up.",
+   "from": "Card Room · Cells"
+  },
+  {
+   "id": "life-b3-diffusion-k1",
+   "front": "How does the time to diffuse a distance grow with the distance?",
+   "back": "With the distance squared: ten times as far takes a hundred times as long.",
+   "from": "Life Lab · Diffusion and cell size",
+   "why": "\\(\\frac{SA}{V} = \\frac{3}{r}\\qquad \\langle x^2 \\rangle = 2Dt,\\quad t \\approx \\frac{r^2}{2D}\\ \\text{(1D)},\\quad \\frac{r^2}{6D}\\ \\text{(3D)}\\) Surface over volume falls as a sphere grows. The mean squared distance grows in step with time, so the time to spread grows with the radius squared; D is the diffusion coefficient.",
+   "wrong": [
+    "In direct proportion: ten times as far takes ten times as long.",
+    "With the distance cubed: ten times as far takes a thousand times as long.",
+    "With the square root: ten times as far takes about three times as long."
+   ]
+  },
+  {
+   "id": "life-n-how-many-cells-does-mitosis-make-and-how-do-they-compare",
+   "lv": 1,
+   "front": "How many cells does mitosis make, and how do they compare?",
+   "back": "Two, with the same chromosomes",
+   "wrong": [
+    "Two, with half the chromosomes",
+    "Four, with the same chromosomes",
+    "Four, with half the chromosomes"
+   ],
+   "why": "Mitosis is for growth and repair. Meiosis is the one that makes four cells with half the chromosomes.",
+   "from": "Card Room · Cells"
+  },
+  {
+   "id": "life-b3-diffusion-k2",
+   "front": "Why do cells stay small?",
+   "back": "As a cell grows, its volume outpaces its surface, and the time to spread across it grows with the square of its size: two reasons cells stay small.",
+   "from": "Life Lab · Diffusion and cell size",
+   "why": "A cell feeds and breathes through its surface, but its needs grow with its volume. For a sphere, surface over volume is 3 over the radius.",
+   "right": "As a cell grows, its volume outpaces its surface, and the time to spread across it grows with its size squared.",
+   "wrong": [
+    "As a cell grows, its surface outpaces its volume, so it loses heat and water faster than it can replace them.",
+    "As a cell grows, its volume outpaces its surface, and the time to spread across it falls in step with its size.",
+    "As a cell grows, its surface and volume keep in step, but the time to spread across it grows with its volume."
+   ]
+  },
+  {
+   "id": "life-n-which-base-pairs-with-adenine-a-in-dna",
+   "lv": 1,
+   "front": "Which base pairs with adenine (A) in DNA?",
+   "back": "Thymine (T)",
+   "wrong": [
+    "Guanine (G)",
+    "Cytosine (C)",
+    "Uracil (U)"
+   ],
+   "why": "A pairs with T, and G pairs with C. In RNA, uracil takes thymine's place.",
+   "from": "Card Room · Genes"
+  },
+  {
+   "id": "life-b3-cytoskeleton-try",
+   "front": "Which filament would you expect a lot of in a cell that must resist stretching, and which in a cell that crawls?",
+   "back": "Resisting stretch: intermediate filaments, as in skin and the lining of the gut.<br>Crawling: actin, which grows at the leading edge and pushes the membrane out.",
+   "from": "Life Lab · The cytoskeleton",
+   "right": "Resisting stretch: intermediate filaments, as in skin.<br>Crawling: actin, which pushes the leading edge out.",
+   "wrong": [
+    "Resisting stretch: actin, which forms the leading edge.<br>Crawling: intermediate filaments, which push the membrane out.",
+    "Resisting stretch: microtubules, as in the mitotic spindle.<br>Crawling: intermediate filaments, which slide along each other.",
+    "Resisting stretch: intermediate filaments, as in skin.<br>Crawling: microtubules, which carry the nucleus forward."
+   ]
+  },
+  {
+   "id": "life-n-how-many-chromosomes-does-a-typical-human-body-cell-have",
+   "lv": 1,
+   "front": "How many chromosomes does a typical human body cell have?",
+   "back": "46",
+   "wrong": [
+    "23",
+    "44",
+    "48"
+   ],
+   "why": "They come in 23 pairs, one of each pair from each parent.",
+   "from": "Card Room · Genes"
+  },
+  {
+   "id": "life-b3-cytoskeleton-k1",
+   "front": "What are the three kinds of cytoskeleton filament?",
+   "back": "There are three kinds: thin actin filaments at the edge, rope-like intermediate filaments for strength, and hollow microtubules as tracks.",
+   "from": "Life Lab · The cytoskeleton",
+   "right": "Thin actin filaments at the edge, rope-like intermediate filaments for strength, and hollow microtubules as tracks.",
+   "wrong": [
+    "Thin microtubules at the edge, rope-like actin filaments for strength, and hollow intermediate filaments as tracks.",
+    "Thin actin filaments at the edge, rope-like microtubules for strength, and hollow collagen fibres as tracks.",
+    "Thin intermediate filaments at the edge, rope-like myosin for strength, and hollow actin filaments as tracks."
+   ]
+  },
+  {
+   "id": "life-n-what-is-the-usual-path-from-gene-to-protein",
+   "lv": 1,
+   "front": "What is the usual path from gene to protein?",
+   "back": "DNA to RNA to protein",
+   "wrong": [
+    "RNA to DNA to protein",
+    "Protein to RNA to DNA",
+    "DNA to protein to RNA"
+   ],
+   "why": "Copying DNA into RNA is transcription. Reading the RNA to build a protein is translation.",
+   "from": "Card Room · Genes"
+  },
+  {
+   "id": "life-b3-cytoskeleton-k2",
+   "front": "Which filaments form the spindle that separates chromosomes?",
+   "back": "Microtubules: hollow tubes of tubulin, about 25 nm across.",
+   "from": "Life Lab · The cytoskeleton",
+   "why": "Microtubules, about 25 nm, are hollow tubes of tubulin, usually 13 strands around. They grow out from the centrosome near the nucleus, carry motor proteins, and form the spindle that separates the chromosomes.",
+   "wrong": [
+    "Actin filaments: thin double strands of actin, about 7 nm across.",
+    "Intermediate filaments: ropes of keratin, about 10 nm across.",
+    "Microtubules: solid rods of actin, about 7 nm across."
+   ]
+  },
+  {
+   "id": "life-n-how-many-rna-letters-code-for-one-amino-acid",
+   "lv": 1,
+   "front": "How many RNA letters code for one amino acid?",
+   "back": "Three",
+   "wrong": [
+    "One",
+    "Two",
+    "Four"
+   ],
+   "why": "A group of three is called a codon. There are 64 codons for 20 amino acids, plus stop signals.",
+   "from": "Card Room · Genes"
+  },
+  {
+   "id": "life-b3-motors-try",
+   "front": "How many steps and how many ATP does kinesin need to carry a vesicle 10 µm? How long does that take at 100 steps a second?",
+   "back": "10 µm is 10 000 nm: 10 000 / 8 = 1250 steps and 1250 ATP.<br>1250 / 100 = 12.5 seconds.",
+   "from": "Life Lab · Motor proteins",
+   "right": "10 000 / 8 = 1250 steps and 1250 ATP; 1250 / 100 = 12.5 seconds.",
+   "wrong": [
+    "10 000 / 8 = 1250 steps and 2500 ATP; 1250 / 100 = 12.5 seconds.",
+    "10 000 / 16 = 625 steps and 625 ATP; 625 / 100 = 6.25 seconds.",
+    "10 000 / 0.8 = 12 500 steps and 12 500 ATP; 12 500 / 100 = 125 seconds."
+   ]
+  },
+  {
+   "id": "life-n-two-parents-each-carry-one-copy-of-a-recessive-disease-gene",
+   "lv": 1,
+   "front": "Two parents each carry one copy of a recessive disease gene. What is the chance that a child has the disease?",
+   "back": "1 in 4",
+   "wrong": [
+    "1 in 2",
+    "1 in 3",
+    "3 in 4"
+   ],
+   "why": "The child must get the recessive copy from both: 1/2 × 1/2.",
+   "from": "Card Room · Genes"
+  },
+  {
+   "id": "life-b3-motors-k1",
+   "front": "How do kinesin, dynein and myosin differ?",
+   "back": "Kinesin walks outward along microtubules, 8 nm and one ATP per step; dynein walks back in, and myosin pulls on actin.",
+   "from": "Life Lab · Motor proteins",
+   "why": "Microtubules have a direction. Their plus ends point out toward the edge of the cell. Most kinesins walk toward the plus end, carrying vesicles outward; dynein walks toward the minus end, bringing them back to the centre.",
+   "wrong": [
+    "Dynein walks outward along microtubules, 8 nm and one ATP per step; kinesin walks back in, and myosin pulls on actin.",
+    "Kinesin walks outward along actin, 8 nm and one ATP per step; dynein walks back in, and myosin pulls on microtubules.",
+    "Kinesin walks outward along microtubules, 8 nm and one ATP per step; myosin walks back in, and dynein pulls on actin."
+   ]
+  },
+  {
+   "id": "life-n-what-are-alleles",
+   "lv": 1,
+   "front": "What are alleles?",
+   "back": "Different versions of the same gene",
+   "wrong": [
+    "Different genes on one chromosome",
+    "Copies of a chromosome",
+    "Proteins that read genes"
+   ],
+   "from": "Card Room · Genes"
+  },
+  {
+   "id": "life-b3-motors-k2",
+   "front": "How does kinesin walk, and how fast?",
+   "back": "Two heads take turns like feet, 8 nm and one ATP per step; about 100 steps, or 0.8 µm, a second.",
+   "from": "Life Lab · Motor proteins",
+   "why": "Kinesin has two heads that take turns, like feet: the back head lets go, swings past the front one and binds the next tubulin 8 nm on. Each step uses one ATP. With a light load it takes about 100 steps a second, so it moves about 0.8 µm a second.",
+   "wrong": [
+    "Two heads step together in hops, 80 nm and one ATP per hop; about 100 hops, or 8 µm, a second.",
+    "Two heads take turns like feet, 8 nm and two ATP per step; about 1000 steps, or 8 µm, a second.",
+    "One head slides along without letting go, 8 nm and one ATP per slide; about 10 slides, or 0.08 µm, a second."
+   ]
+  },
+  {
+   "id": "life-n-in-people-which-parent-s-sex-cell-usually-decides-whether-a",
+   "lv": 1,
+   "front": "In people, which parent's sex cell usually decides whether a baby is XX or XY?",
+   "back": "The father's, which carries X or Y",
+   "wrong": [
+    "The mother's, which carries X or Y",
+    "Both, by majority",
+    "Neither: it is set after birth"
+   ],
+   "why": "An egg normally carries an X. A sperm carries an X or a Y.",
+   "from": "Card Room · Genes"
+  },
+  {
+   "id": "life-b3-signaling-try",
+   "front": "A signalling cascade has 4 steps with a gain of 10 at each. How many molecules are switched on at the end? What if one step’s gain drops to 1?",
+   "back": "10 × 10 × 10 × 10 = 10 000.<br>Then that step passes the signal on without multiplying it: 1000. Many drugs work by damping one step.",
+   "from": "Life Lab · Signalling: one molecule, a big answer",
+   "right": "10 × 10 × 10 × 10 = 10 000. Then that step passes it on unmultiplied: 1000.",
+   "wrong": [
+    "10 + 10 + 10 + 10 = 40. Then that step adds only one: 31.",
+    "10 × 10 × 10 × 10 = 10 000. Then that step stops the signal: 0.",
+    "10 × 10 × 10 = 1000. Then that step passes it on unmultiplied: 100."
+   ]
+  },
+  {
+   "id": "life-n-what-is-a-mutation",
+   "lv": 1,
+   "front": "What is a mutation?",
+   "back": "A change in the DNA sequence",
+   "wrong": [
+    "A cell that has stopped dividing",
+    "A trait learned in life",
+    "A swap of two proteins"
+   ],
+   "why": "Many have no effect. Some are harmful, and a few are useful.",
+   "from": "Card Room · Genes"
+  },
+  {
+   "id": "life-b3-signaling-k1",
+   "front": "Why can a few hormone molecules outside a cell change millions of molecules inside?",
+   "back": "Each link switches on many of the next, so a few hormone molecules outside can change millions of molecules within seconds.",
+   "from": "Life Lab · Signalling: one molecule, a big answer",
+   "why": "\\(\\text{output} = \\text{gain}^{\\,\\text{steps}}\\) With a gain of 10 at each of 3 steps, one signal becomes 1000.",
+   "wrong": [
+    "Each hormone molecule enters the cell and is copied there, so a few outside can become millions within seconds.",
+    "Each link adds one molecule to the next, so a few hormone molecules can change millions if the chain is long enough.",
+    "Each hormone molecule moves quickly from cell receptor to receptor, so a few can activate millions of them one by one."
+   ]
+  },
+  {
+   "id": "life-n-whose-work-with-pea-plants-in-the-1860s-founded-genetics",
+   "lv": 1,
+   "front": "Whose work with pea plants in the 1860s founded genetics?",
+   "back": "Gregor Mendel",
+   "wrong": [
+    "Charles Darwin",
+    "Louis Pasteur",
+    "Carl Linnaeus"
+   ],
+   "why": "His paper was mostly ignored until 1900.",
+   "from": "Card Room · Genes"
+  },
+  {
+   "id": "life-b3-signaling-k2",
+   "front": "What chain carries adrenaline’s signal inside a liver cell?",
+   "back": "Receptor → G protein → adenylyl cyclase → cyclic AMP → protein kinase A → enzymes that break down glycogen.",
+   "from": "Life Lab · Signalling: one molecule, a big answer",
+   "why": "Adrenaline cannot cross the membrane. It fits a receptor on the outside of a liver cell; the receptor changes shape on the inside and switches on a G protein. The G protein switches on an enzyme, adenylyl cyclase, which makes many molecules of a small messenger, cyclic AMP. Cyclic AMP switches on protein kinase A, which adds phosphate groups to other enzymes, switching them on in turn. The last of them break down glycogen, and glucose leaves the cell for the muscles.",
+   "wrong": [
+    "Receptor → adenylyl cyclase → G protein → protein kinase A → cyclic AMP → enzymes that break down glycogen.",
+    "Receptor → G protein → phospholipase C → cyclic GMP → protein kinase C → enzymes that build up glycogen.",
+    "Receptor → tyrosine kinase → Ras → cyclic AMP → MAP kinase → enzymes that break down glycogen."
+   ]
+  },
+  {
+   "id": "life-n-what-is-natural-selection",
+   "lv": 1,
+   "front": "What is natural selection?",
+   "back": "Inherited traits that help survival become more common",
+   "wrong": [
+    "Animals change their bodies during life and pass that on",
+    "Species try to become more complex over time",
+    "The strongest wins each fight and the rest die out"
+   ],
+   "why": "It needs three things: variation, inheritance, and a difference in how many young survive.",
+   "from": "Card Room · Evolution"
+  },
+  {
+   "id": "life-b3-cell-cycle-try",
+   "front": "A cell is halfway through S phase. What is its DNA content, and how many chromosomes does it have?",
+   "back": "3C: halfway from 2C to 4C.<br>Still 2n, 46 in a human cell. Copying doubles the DNA in each chromosome, not the number of chromosomes.",
+   "from": "Life Lab · The cell cycle",
+   "right": "3C: halfway from 2C to 4C.<br>Still 2n, 46 in a human cell, because the number is unchanged.",
+   "wrong": [
+    "4C: S phase starts at 4C.<br>Now 4n, 92 in a human cell, because the copies count at once.",
+    "3C: halfway from 2C to 4C.<br>Now 3n, 69 in a human cell, because half are copied.",
+    "1.5C: halfway from 1C to 2C.<br>Still 2n, 46 in a human cell, because the number is unchanged."
+   ]
+  },
+  {
+   "id": "life-n-a-whale-s-flipper-and-a-human-arm-have-the-same-set-of-bones",
+   "lv": 1,
+   "front": "A whale's flipper and a human arm have the same set of bones. What does that suggest?",
+   "back": "A shared ancestor",
+   "wrong": [
+    "The same way of life",
+    "A coincidence",
+    "Whales descend from humans"
+   ],
+   "why": "Body parts with one origin and different uses are called homologous.",
+   "from": "Card Room · Evolution"
+  },
+  {
+   "id": "life-b3-cell-cycle-k1",
+   "front": "What are the stages of the cell cycle?",
+   "back": "G1 (grow), S (copy the DNA), G2 (grow again), then mitosis (split in two).",
+   "from": "Life Lab · The cell cycle",
+   "why": "For a human cell in culture dividing once a day, G1 takes about 11 hours, S (DNA synthesis) 8, G2 4 and mitosis about 1. G1 varies the most: cells that stop dividing rest in a state called G0, in some cases for years.",
+   "wrong": [
+    "G1 (copy the DNA), S (grow), G2 (grow again), then mitosis (split in two).",
+    "G1 (grow), G2 (grow again), S (copy the DNA), then mitosis (split in two).",
+    "G1 (grow), S (split in two), G2 (grow again), then mitosis (copy the DNA)."
+   ]
+  },
+  {
+   "id": "life-n-birds-and-bats-both-fly-but-their-wings-evolved-separately-w",
+   "lv": 1,
+   "front": "Birds and bats both fly, but their wings evolved separately. What is this called?",
+   "back": "Convergent evolution",
+   "wrong": [
+    "Genetic drift",
+    "Coevolution",
+    "Artificial selection"
+   ],
+   "why": "Similar problems often get similar answers in unrelated lineages.",
+   "from": "Card Room · Evolution"
+  },
+  {
+   "id": "life-b3-cell-cycle-k2",
+   "front": "What do cell-cycle checkpoints do?",
+   "back": "Checkpoints between the stages stop the loop when something is wrong, such as damaged DNA or a chromosome not yet attached.",
+   "from": "Life Lab · The cell cycle",
+   "wrong": [
+    "Checkpoints within the stages drive the loop, copying the DNA in S phase and pulling the chromosomes apart in mitosis.",
+    "Checkpoints between the stages speed the loop up when something is wrong, so that damaged DNA is copied before it gets worse.",
+    "Checkpoints between the stages time the loop, so that each stage lasts the same number of hours in every cell of the body."
+   ]
+  },
+  {
+   "id": "life-n-which-living-animals-descend-from-dinosaurs",
+   "lv": 1,
+   "front": "Which living animals descend from dinosaurs?",
+   "back": "Birds",
+   "wrong": [
+    "Crocodiles",
+    "Lizards",
+    "Turtles"
+   ],
+   "why": "Crocodiles are the closest living relatives of birds, but they branched off before dinosaurs.",
+   "from": "Card Room · Evolution"
+  },
+  {
+   "id": "life-b3-apoptosis-try",
+   "front": "Why does it matter to the body whether a cell dies by apoptosis or by necrosis?",
+   "back": "Apoptosis leaves nothing to alarm the immune system, so it can happen billions of times a day without harm. Necrosis spills the cell's contents, which brings inflammation.",
+   "from": "Life Lab · Apoptosis: dying on purpose",
+   "right": "Apoptosis is tidy and does not alarm the immune system; necrosis spills the cell’s contents and brings inflammation.",
+   "wrong": [
+    "Apoptosis spills the cell’s contents and brings inflammation; necrosis is tidy and does not alarm the immune system.",
+    "Apoptosis happens only in diseased tissue and brings fever; necrosis is the normal daily way that cells are replaced.",
+    "Both spill the cell’s contents, but apoptosis is slower, so the immune system has time to clear up the inflammation."
+   ]
+  },
+  {
+   "id": "life-n-about-how-old-is-the-earliest-well-accepted-evidence-of-life",
+   "lv": 1,
+   "front": "About how old is the earliest well-accepted evidence of life on Earth?",
+   "back": "About 3.5 billion years",
+   "wrong": [
+    "About 65 million years",
+    "About 540 million years",
+    "About 10 billion years"
+   ],
+   "why": "Stromatolites, layered mats built by microbes, are found in rocks of that age in Western Australia.",
+   "from": "Card Room · Evolution"
+  },
+  {
+   "id": "life-b3-apoptosis-k1",
+   "front": "What is apoptosis?",
+   "back": "Cells can kill themselves in a tidy, programmed way, called apoptosis, that leaves no mess and no inflammation.",
+   "from": "Life Lab · Apoptosis: dying on purpose",
+   "why": "The body uses it all the time: to shape fingers in the embryo, to remove damaged cells, and to keep cell numbers steady.",
+   "right": "A tidy, programmed way for a cell to kill itself that leaves no mess and no inflammation.",
+   "wrong": [
+    "A sudden, accidental cell death, caused by injury, in which the cell bursts and causes inflammation.",
+    "A resting state in which a cell stops dividing for good but stays alive and active.",
+    "A tidy, programmed way for a cell to digest its own worn-out parts in order to stay alive."
+   ]
+  },
+  {
+   "id": "life-n-what-do-humans-and-chimpanzees-share",
+   "lv": 1,
+   "front": "What do humans and chimpanzees share?",
+   "back": "An ancestor about 6 to 7 million years ago",
+   "wrong": [
+    "An ancestor about 60 to 70 million years ago",
+    "A direct line from chimpanzee to human",
+    "No common ancestor of any kind"
+   ],
+   "why": "Neither came from the other. Both have been changing since the split.",
+   "from": "Card Room · Evolution"
+  },
+  {
+   "id": "life-b3-apoptosis-k2",
+   "front": "Which enzymes carry out apoptosis?",
+   "back": "Caspases: protein-cutting enzymes made in an inactive form that switch each other on in a cascade.",
+   "from": "Life Lab · Apoptosis: dying on purpose",
+   "why": "The cell shrinks, its DNA is chopped into pieces, and it breaks into small bundles wrapped in membrane. Neighbouring cells and white blood cells eat them before anything leaks.",
+   "wrong": [
+    "Kinases: phosphate-adding enzymes made in an inactive form that switch each other off in a loop.",
+    "Proteasomes: protein-cutting barrels, always active, that digest any protein lacking a ubiquitin tag.",
+    "Lysozymes: wall-cutting enzymes made in an active form and kept in the nucleus until needed."
+   ]
+  },
+  {
+   "id": "life-n-which-side-of-the-heart-pumps-blood-to-the-whole-body",
+   "lv": 1,
+   "front": "Which side of the heart pumps blood to the whole body?",
+   "back": "The left",
+   "wrong": [
+    "The right",
+    "Both equally",
+    "It alternates"
+   ],
+   "why": "The right side only sends blood next door to the lungs, so its wall is thinner.",
+   "from": "Card Room · The body"
+  },
+  {
+   "id": "life-b11-hardy-weinberg-try",
+   "front": "Under Hardy–Weinberg, if the allele share p is 0.5, what share of people are carriers (Aa)? Is that as high as it gets?",
+   "back": "Half: 2 × 0.5 × 0.5 = 0.5. That is the most possible; at any other p there are fewer carriers.",
+   "from": "Life Lab · Hardy-Weinberg: the baseline",
+   "wrong": [
+    "A quarter: 0.5 × 0.5 = 0.25. It would be higher at larger p, up to one half.",
+    "Half: 2 × 0.5 × 0.5 = 0.5. It would be higher still if p were closer to 1.",
+    "Three quarters: 1 − 0.5 × 0.5 = 0.75. That is the most possible at any p."
+   ]
+  },
+  {
+   "id": "life-n-which-protein-in-red-blood-cells-carries-oxygen",
+   "lv": 1,
+   "front": "Which protein in red blood cells carries oxygen?",
+   "back": "Hemoglobin",
+   "wrong": [
+    "Insulin",
+    "Keratin",
+    "Collagen"
+   ],
+   "why": "Each hemoglobin holds four iron atoms, and each iron can hold one O₂.",
+   "from": "Card Room · The body"
+  },
+  {
+   "id": "life-b11-hardy-weinberg-k1",
+   "front": "What does Hardy–Weinberg say happens to allele shares with random mating and nothing else acting?",
+   "back": "If mating is random and nothing else acts, allele shares stay the same from one generation to the next.",
+   "from": "Life Lab · Hardy-Weinberg: the baseline",
+   "why": "Selection, drift, migration, mutation and choosy mating all push away from these numbers. That makes them the zero line evolution is measured from.",
+   "right": "Allele shares stay the same from one generation to the next.",
+   "wrong": [
+    "The dominant allele’s share rises from one generation to the next until the recessive allele is lost.",
+    "Allele shares drift toward one half each, and stay the same once they have reached it.",
+    "Allele shares stay the same, but the share of heterozygotes halves with each generation."
+   ]
+  },
+  {
+   "id": "life-n-which-organ-makes-insulin",
+   "lv": 1,
+   "front": "Which organ makes insulin?",
+   "back": "The pancreas",
+   "wrong": [
+    "The liver",
+    "The kidney",
+    "The stomach"
+   ],
+   "why": "Insulin tells cells to take up glucose after a meal.",
+   "from": "Card Room · The body"
+  },
+  {
+   "id": "life-b11-hardy-weinberg-k2",
+   "front": "What are the Hardy–Weinberg genotype shares for allele shares p and q?",
+   "back": "p², 2pq and q².",
+   "from": "Life Lab · Hardy-Weinberg: the baseline",
+   "why": "Each child gets one allele from each parent, picked at random from the gene pool. The chance of two A's is p times p, of two a's q times q, and of one of each 2pq: A from mother and a from father, or the other way.",
+   "wrong": [
+    "p², pq and q².",
+    "p, 2pq and q.",
+    "2p, p²q² and 2q."
+   ]
+  },
+  {
+   "id": "life-n-where-is-most-food-absorbed-into-the-blood",
+   "lv": 1,
+   "front": "Where is most food absorbed into the blood?",
+   "back": "The small intestine",
+   "wrong": [
+    "The stomach",
+    "The large intestine",
+    "The esophagus"
+   ],
+   "why": "Its folds and tiny villi give it a surface of roughly 30 square meters. The large intestine mostly takes back water.",
+   "from": "Card Room · The body"
+  },
+  {
+   "id": "life-b11-drift-try",
+   "front": "Why does an allele’s share hit 0 or 1 much sooner in a population of 10 gene copies than in one of 1000?",
+   "back": "Each draw of 10 can move the share by 10% or more; a draw of 1000 moves it by about 2%. Small populations hit 0 or 1 quickly.",
+   "from": "Life Lab · Drift: evolution by chance",
+   "wrong": [
+    "Mutation is faster in small populations, so new alleles keep replacing the old ones and shares hit 0 or 1 quickly.",
+    "Each draw of 10 moves the share by about 2%; a draw of 1000 moves it by 10% or more, so large ones overshoot 0 and 1.",
+    "Selection is stronger in small populations, so the better of the two alleles is driven to 0 or 1 in fewer generations."
+   ]
+  },
+  {
+   "id": "life-n-what-do-the-kidneys-do",
+   "lv": 1,
+   "front": "What do the kidneys do?",
+   "back": "Filter the blood and make urine",
+   "wrong": [
+    "Store bile and release it after meals",
+    "Make red and white blood cells",
+    "Break down starch and fat"
+   ],
+   "why": "They filter about 180 liters a day and take back nearly all of it.",
+   "from": "Card Room · The body"
+  },
+  {
+   "id": "life-b11-drift-k1",
+   "front": "What is genetic drift?",
+   "back": "Each generation is a random sample of the last, so allele shares wander even when no allele is better.",
+   "from": "Life Lab · Drift: evolution by chance",
+   "why": "Picture a bag of N gene copies. The next generation is N copies drawn from it, with replacement. By chance some copies are drawn twice and some not at all, so the shares move.",
+   "wrong": [
+    "Each generation is an exact copy of the last, so allele shares change only when a new mutation appears.",
+    "Each generation keeps the best-adapted of the last, so allele shares climb steadily toward the better allele.",
+    "Each generation takes in migrants from elsewhere, so allele shares move toward those of the neighbouring population."
+   ]
+  },
+  {
+   "id": "life-n-what-does-a-vaccine-do",
+   "lv": 1,
+   "front": "What does a vaccine do?",
+   "back": "Trains the immune system ahead of time",
+   "wrong": [
+    "Kills germs already in the blood",
+    "Replaces missing white blood cells",
+    "Stops germs from getting through the skin"
+   ],
+   "why": "It shows the body a harmless piece or copy, and memory cells keep the record.",
+   "from": "Card Room · The body"
+  },
+  {
+   "id": "life-b11-drift-k2",
+   "front": "What is the chance a neutral allele ends up fixed? And a brand-new mutation?",
+   "back": "Its current share. A new mutation, one copy in N, is fixed 1 time in N.",
+   "from": "Life Lab · Drift: evolution by chance",
+   "why": "\\(P(\\text{fixed}) = p_0,\\quad \\text{new mutation: } \\tfrac{1}{N}\\) The chance a neutral allele is fixed.",
+   "wrong": [
+    "One half, whatever its share. A new mutation is fixed 1 time in 2.",
+    "Its current share squared. A new mutation, one copy in N, is fixed 1 time in N².",
+    "One minus its current share. A new mutation, one copy in N, is almost certain to be fixed."
+   ]
+  },
+  {
+   "id": "life-n-why-don-t-antibiotics-work-against-a-cold",
+   "lv": 1,
+   "front": "Why don't antibiotics work against a cold?",
+   "back": "Colds are caused by viruses",
+   "wrong": [
+    "Colds are caused by fungi",
+    "The nose has no blood supply",
+    "Colds are over too quickly"
+   ],
+   "why": "Antibiotics hit parts of bacteria, such as their cell walls, that viruses don't have.",
+   "from": "Card Room · The body"
+  },
+  {
+   "id": "life-b11-selection-try",
+   "front": "An allele that leaves 1% more copies each generation (s = 1%) takes about 920 generations to climb from 1% to 99%. In people, at about 25 years a generation, how long is that?",
+   "back": "About 23 000 years. Lactase that keeps working in adults spread through some herding peoples in under 10 000 years, so its advantage must have been well above 1%.",
+   "from": "Life Lab · Selection and fixation",
+   "right": "About 23 000 years, so lactase in adults, spread in under 10 000 years, had an advantage well above 1%.",
+   "wrong": [
+    "About 2300 years, so lactase in adults, spread in under 10 000 years, had an advantage well below 1%.",
+    "About 23 000 years, so lactase in adults, spread in under 10 000 years, had an advantage well below 1%.",
+    "About 230 000 years, so lactase in adults, spread in under 10 000 years, must have spread by drift alone."
+   ]
+  },
+  {
+   "id": "life-n-what-is-the-gap-between-two-nerve-cells-called",
+   "lv": 1,
+   "front": "What is the gap between two nerve cells called?",
+   "back": "A synapse",
+   "wrong": [
+    "An axon",
+    "A dendrite",
+    "A ganglion"
+   ],
+   "why": "Most signals cross it as chemicals called neurotransmitters.",
+   "from": "Card Room · The body"
+  },
+  {
+   "id": "life-b11-selection-k1",
+   "front": "How does an allele with a small advantage spread through a population?",
+   "back": "An allele that leaves even 1% more copies each generation climbs in an S-curve until it is fixed: every copy is that allele.",
+   "from": "Life Lab · Selection and fixation",
+   "why": "The climb is slow while the allele is rare, fastest at 50%, and slow again near the top, when few of the other kind are left to replace.",
+   "right": "It climbs in an S-curve, slow at first and fastest at 50%, until every copy is that allele.",
+   "wrong": [
+    "It climbs in a straight line, by the same 1% of the population each generation, until every copy is that allele.",
+    "It climbs in an S-curve until it reaches 50%, then holds there in balance with the other allele.",
+    "It climbs fastest while it is rare, then ever more slowly, and levels off before every copy is that allele."
+   ]
+  },
+  {
+   "id": "life-n-what-is-a-producer-in-a-food-web",
+   "lv": 1,
+   "front": "What is a producer in a food web?",
+   "back": "A living thing that makes its own food",
+   "wrong": [
+    "An animal that eats only plants",
+    "A predator at the top of the web",
+    "A fungus that breaks down dead things"
+   ],
+   "why": "Most producers use sunlight. Some microbes use chemical energy instead.",
+   "from": "Card Room · The living world"
+  },
+  {
+   "id": "life-b11-selection-k2",
+   "front": "What is the chance a brand-new mutation with advantage s escapes being lost by bad luck?",
+   "back": "About 2s: 2% for s = 1%.",
+   "from": "Life Lab · Selection and fixation",
+   "why": "A brand new copy is different: it can die out by bad luck before selection has a chance. With advantage s it survives only about 2s of the time, 2% for s = 1%.",
+   "wrong": [
+    "About s: 1% for s = 1%.",
+    "About s²: 0.01% for s = 1%.",
+    "About 1 − s: 99% for s = 1%."
+   ]
+  },
+  {
+   "id": "life-n-roughly-how-much-energy-passes-from-one-level-of-a-food-chai",
+   "lv": 1,
+   "front": "Roughly how much energy passes from one level of a food chain to the next?",
+   "back": "About 10%",
+   "wrong": [
+    "About 1%",
+    "About 50%",
+    "About 90%"
+   ],
+   "why": "The rest goes to staying alive and is lost as heat. That is why big predators are rare.",
+   "from": "Card Room · The living world"
+  },
+  {
+   "id": "life-b11-sex-ratio-try",
+   "front": "If 25% of adults are male, what is a son worth and what is a daughter worth, in grandchildren?",
+   "back": "A son 1/(2 × 0.25) = 2; a daughter 1/(2 × 0.75), about 0.67. A son is worth three daughters.",
+   "from": "Life Lab · Fisher's sex ratio: why 1 to 1",
+   "wrong": [
+    "A son 2 × 0.25 = 0.5; a daughter 2 × 0.75 = 1.5. A daughter is worth three sons.",
+    "A son 1/(2 × 0.75), about 0.67; a daughter 1/(2 × 0.25) = 2. A daughter is worth three sons.",
+    "A son 1/0.25 = 4; a daughter 1/0.75, about 1.33. A son is worth three daughters."
+   ]
+  },
+  {
+   "id": "life-n-clownfish-and-sea-anemones-each-help-the-other-what-is-this",
+   "lv": 1,
+   "front": "Clownfish and sea anemones each help the other. What is this called?",
+   "back": "Mutualism",
+   "wrong": [
+    "Parasitism",
+    "Predation",
+    "Competition"
+   ],
+   "from": "Card Room · The living world"
+  },
+  {
+   "id": "life-b11-sex-ratio-k1",
+   "front": "Why does the sex ratio settle at 1 to 1 (Fisher’s argument)?",
+   "back": "If one sex is rarer, each of its members leaves more. Parents who make the rarer sex gain, and the ratio is pulled back to 1 to 1.",
+   "from": "Life Lab · Fisher's sex ratio: why 1 to 1",
+   "why": "Every child has exactly one mother and one father, so the males together and the females together leave the same number of offspring.",
+   "wrong": [
+    "If one sex is rarer, each of its members leaves fewer. Parents who make the commoner sex gain, and the ratio is pulled back to 1 to 1.",
+    "A 1 to 1 ratio gives the population its fastest growth, so groups with any other ratio die out and are replaced by balanced ones.",
+    "Half of all sperm carry an X and half carry a Y, and no gene in the parents could shift that share, so selection has nothing to act on."
+   ]
+  },
+  {
+   "id": "life-n-what-is-a-keystone-species",
+   "lv": 1,
+   "front": "What is a keystone species?",
+   "back": "One whose loss changes the whole community",
+   "wrong": [
+    "The one with the most members in a place",
+    "The largest animal living in a place",
+    "The first to settle on bare new ground"
+   ],
+   "why": "It can be rare. The idea came from sea stars: taken off a rocky shore, they left it to the mussels.",
+   "from": "Card Room · The living world"
+  },
+  {
+   "id": "life-b11-hamilton-try",
+   "front": "Helping a half-sibling costs you 1 offspring. How many extra offspring must it give them?",
+   "back": "More than 4: 1/4 × B > 1, so B > 4.",
+   "from": "Life Lab · Hamilton's rule: helping relatives",
+   "wrong": [
+    "More than 2: 1/2 × B > 1, so B > 2.",
+    "More than 8: 1/8 × B > 1, so B > 8.",
+    "More than 1/4: B > 1/4 × 1, so B > 1/4."
+   ]
+  },
+  {
+   "id": "life-n-fungi-are-more-closely-related-to",
+   "lv": 1,
+   "front": "Fungi are more closely related to…",
+   "back": "Animals",
+   "wrong": [
+    "Plants",
+    "Bacteria",
+    "Algae"
+   ],
+   "why": "Fungi eat rather than photosynthesize, and their walls are chitin, the stuff of insect shells.",
+   "from": "Card Room · The living world"
+  },
+  {
+   "id": "life-b11-hamilton-k1",
+   "front": "What is Hamilton’s rule?",
+   "back": "rB > C: a helping gene spreads when the benefit to the relative, times relatedness, beats the cost to you.",
+   "from": "Life Lab · Hamilton's rule: helping relatives",
+   "why": "A helping gene gains B offspring in the relative, counted r times, and loses C in you. Worker bees, ground squirrels that give alarm calls and birds that help their parents raise chicks all fit this sum.",
+   "wrong": [
+    "rC > B: a helping gene spreads when the cost to you, times relatedness, beats the benefit to the relative.",
+    "B > rC: a helping gene spreads when the benefit to the relative beats the cost to you, times relatedness.",
+    "r > BC: a helping gene spreads when relatedness beats the benefit to the relative, times the cost to you."
+   ]
+  },
+  {
+   "id": "life-n-which-list-runs-from-the-broadest-group-to-the-narrowest",
+   "lv": 1,
+   "front": "Which list runs from the broadest group to the narrowest?",
+   "back": "Kingdom, class, family, species",
+   "wrong": [
+    "Species, family, class, kingdom",
+    "Class, kingdom, species, family",
+    "Family, kingdom, class, species"
+   ],
+   "why": "In full: domain, kingdom, phylum, class, order, family, genus, species.",
+   "from": "Card Room · The living world"
+  },
+  {
+   "id": "life-b11-hamilton-k2",
+   "front": "What is the relatedness r to a full sibling, a half-sibling and a first cousin?",
+   "back": "1/2, 1/4 and 1/8.",
+   "from": "Life Lab · Hamilton's rule: helping relatives",
+   "why": "r is the chance that a gene in you is also in the other by descent: 1/2 for a full sibling or a child, 1/4 for a half-sibling, 1/8 for a first cousin.",
+   "wrong": [
+    "1, 1/2 and 1/4.",
+    "1/2, 1/4 and 1/16.",
+    "1/2, 1/3 and 1/8."
+   ]
+  },
+  {
+   "id": "life-n-which-mammals-lay-eggs",
+   "lv": 1,
+   "front": "Which mammals lay eggs?",
+   "back": "The platypus and echidnas",
+   "wrong": [
+    "Kangaroos and koalas",
+    "Bats and shrews",
+    "Whales and dolphins"
+   ],
+   "why": "They are called monotremes, and they still make milk.",
+   "from": "Card Room · The living world"
+  },
+  {
+   "id": "life-b11-ess-try",
+   "front": "In the hawk–dove game with prize V = 2 and fight cost C = 10, the stable share of hawks is 20%. What happens to it if fights become less costly, C = 4?",
+   "back": "It rises to 2/4 = 50%. Cheaper fights mean more fighters.",
+   "from": "Life Lab · Hawks, doves and stable strategies",
+   "wrong": [
+    "It falls to 2/(2 × 10) = 10%. Cheaper fights mean less to win.",
+    "It rises to 4/(2 + 4) = 67%. Cheaper fights mean more fighters.",
+    "It stays at 20%. Only the prize sets the share of hawks."
+   ]
+  },
+  {
+   "id": "life-n-in-aerobic-respiration-where-is-most-of-the-atp-made",
+   "lv": 2,
+   "front": "In aerobic respiration, where is most of the ATP made?",
+   "back": "Inner mitochondrial membrane, by ATP synthase",
+   "wrong": [
+    "Cytoplasm, by the enzymes of glycolysis",
+    "Mitochondrial matrix, by the citric acid cycle",
+    "Outer mitochondrial membrane, by porins"
+   ],
+   "why": "Electron transport pumps protons out. They flow back through ATP synthase and turn it.",
+   "from": "Card Room · Cells"
+  },
+  {
+   "id": "life-b11-ess-k1",
+   "front": "What is an evolutionarily stable strategy?",
+   "back": "A stable strategy is one that no rare newcomer can beat.",
+   "from": "Life Lab · Hawks, doves and stable strategies",
+   "why": "When the best thing to do depends on what everyone else does, selection settles on a stable mix, not on the strongest player.",
+   "wrong": [
+    "A strategy that gives the whole group its highest total payoff.",
+    "A strategy that beats every other one in any contest.",
+    "A strategy that any rare newcomer can replace over time."
+   ]
+  },
+  {
+   "id": "life-n-what-is-the-final-electron-acceptor-in-aerobic-respiration",
+   "lv": 2,
+   "front": "What is the final electron acceptor in aerobic respiration?",
+   "back": "Oxygen, which becomes water",
+   "wrong": [
+    "Carbon dioxide, which becomes glucose",
+    "NAD⁺, which becomes NADH",
+    "Pyruvate, which becomes lactate"
+   ],
+   "from": "Card Room · Cells"
+  },
+  {
+   "id": "life-b11-ess-k2",
+   "front": "In the hawk–dove game, what is the stable share of hawks?",
+   "back": "V/C, the prize over the cost of a lost fight (when V is less than C).",
+   "from": "Life Lab · Hawks, doves and stable strategies",
+   "why": "When hawks are rare they meet doves and win easily, so they spread. When they are common they mostly fight each other and lose. The two earn the same when the share of hawks is V over C.",
+   "wrong": [
+    "C/V, the cost of a lost fight over the prize (when V is less than C).",
+    "V/(V + C), the prize over the prize plus the cost (when V is less than C).",
+    "1 − V/C, one minus the prize over the cost of a lost fight (when V is less than C)."
+   ]
+  },
+  {
+   "id": "life-n-what-is-the-net-atp-yield-of-glycolysis-per-glucose",
+   "lv": 2,
+   "front": "What is the net ATP yield of glycolysis per glucose?",
+   "back": "2",
+   "wrong": [
+    "4",
+    "32",
+    "36"
+   ],
+   "why": "It makes 4 and spends 2. It also makes 2 NADH.",
+   "from": "Card Room · Cells"
+  },
+  {
+   "id": "life-n-for-each-atp-it-splits-what-does-the-sodiumpotassium-pump-mo",
+   "lv": 2,
+   "front": "For each ATP it splits, what does the sodium–potassium pump move?",
+   "back": "3 Na⁺ out and 2 K⁺ in",
+   "wrong": [
+    "2 Na⁺ out and 3 K⁺ in",
+    "3 Na⁺ in and 2 K⁺ out",
+    "1 Na⁺ out and 1 K⁺ in"
+   ],
+   "why": "One extra positive charge leaves each time, which adds a little to the voltage across the membrane.",
+   "from": "Card Room · Cells"
+  },
+  {
+   "id": "life-n-a-competitive-inhibitor-is-added-to-an-enzyme-what-happens-t",
+   "lv": 2,
+   "front": "A competitive inhibitor is added to an enzyme. What happens to V<sub>max</sub> and K<sub>m</sub>?",
+   "back": "V<sub>max</sub> stays the same and K<sub>m</sub> rises",
+   "wrong": [
+    "V<sub>max</sub> falls and K<sub>m</sub> stays the same",
+    "Both fall",
+    "V<sub>max</sub> rises and K<sub>m</sub> falls"
+   ],
+   "why": "Enough substrate can outcompete the inhibitor, so the top speed can still be reached.",
+   "from": "Card Room · Cells"
+  },
+  {
+   "id": "life-n-which-enzyme-fixes-carbon-dioxide-in-the-calvin-cycle",
+   "lv": 2,
+   "front": "Which enzyme fixes carbon dioxide in the Calvin cycle?",
+   "back": "Rubisco",
+   "wrong": [
+    "ATP synthase",
+    "Hexokinase",
+    "Carbonic anhydrase"
+   ],
+   "why": "It is slow and sometimes grabs oxygen by mistake, so plants make a great deal of it.",
+   "from": "Card Room · Cells"
+  },
+  {
+   "id": "life-n-what-does-p53-do-when-dna-is-damaged",
+   "lv": 2,
+   "front": "What does p53 do when DNA is damaged?",
+   "back": "Halts the cell cycle, or triggers apoptosis",
+   "wrong": [
+    "Speeds up division to replace the damaged cell",
+    "Cuts out the damaged bases itself",
+    "Copies the damaged strand anyway"
+   ],
+   "why": "TP53 is the gene most often mutated in human cancers.",
+   "from": "Card Room · Cells"
+  },
+  {
+   "id": "life-n-why-is-one-new-dna-strand-made-in-short-pieces",
+   "lv": 2,
+   "front": "Why is one new DNA strand made in short pieces?",
+   "back": "Polymerase can only add to a 3′ end",
+   "wrong": [
+    "Polymerase can only add to a 5′ end",
+    "One strand has more GC pairs",
+    "Helicase opens only one strand"
+   ],
+   "why": "The two strands run in opposite directions, so one is copied backward in Okazaki fragments.",
+   "from": "Card Room · Genes"
+  },
+  {
+   "id": "life-n-what-does-rna-splicing-remove",
+   "lv": 2,
+   "front": "What does RNA splicing remove?",
+   "back": "Introns",
+   "wrong": [
+    "Exons",
+    "Codons",
+    "Promoters"
+   ],
+   "why": "Joining exons in different combinations lets one gene make several proteins.",
+   "from": "Card Room · Genes"
+  },
+  {
+   "id": "life-n-a-deletion-of-one-base-early-in-a-gene-usually-does-more-har",
+   "lv": 2,
+   "front": "A deletion of one base early in a gene usually does more harm than a swap of one base. Why?",
+   "back": "It shifts the reading frame from there on",
+   "wrong": [
+    "It removes the start of the chromosome",
+    "It always creates a second, extra gene",
+    "It stops the DNA from being copied"
+   ],
+   "why": "A swap changes one amino acid at most, unless it makes a stop.",
+   "from": "Card Room · Genes"
+  },
+  {
+   "id": "life-n-which-codon-starts-most-proteins-and-what-does-it-code-for",
+   "lv": 2,
+   "front": "Which codon starts most proteins, and what does it code for?",
+   "back": "AUG, methionine",
+   "wrong": [
+    "UAA, stop",
+    "GGG, glycine",
+    "UUU, phenylalanine"
+   ],
+   "from": "Card Room · Genes"
+  },
+  {
+   "id": "life-n-with-lactose-present-and-glucose-absent-what-happens-at-the",
+   "lv": 2,
+   "front": "With lactose present and glucose absent, what happens at the <i>lac</i> operon of <i>E. coli</i>?",
+   "back": "The repressor leaves and transcription is strong",
+   "wrong": [
+    "The repressor binds and transcription stops",
+    "The three genes are cut out of the DNA",
+    "The mRNA is made but it is never read"
+   ],
+   "why": "Low glucose raises cyclic AMP, which with its protein CAP helps the polymerase bind.",
+   "from": "Card Room · Genes"
+  },
+  {
+   "id": "life-n-two-genes-give-1-recombinant-offspring-how-far-apart-are-the",
+   "lv": 2,
+   "front": "Two genes give 1% recombinant offspring. How far apart are they?",
+   "back": "About 1 centimorgan",
+   "wrong": [
+    "About 50 centimorgans",
+    "On different chromosomes",
+    "About 1 base pair"
+   ],
+   "why": "Genes far apart, or on different chromosomes, give up to 50%.",
+   "from": "Card Room · Genes"
+  },
+  {
+   "id": "life-n-in-crisprcas9-editing-what-tells-cas9-where-to-cut",
+   "lv": 2,
+   "front": "In CRISPR–Cas9 editing, what tells Cas9 where to cut?",
+   "back": "A guide RNA that matches the DNA",
+   "wrong": [
+    "A restriction site near the gene",
+    "A methyl tag placed on the DNA",
+    "A repair protein already at the site"
+   ],
+   "why": "Cas9 also needs a short signal next to the target called a PAM, which is NGG for the common version.",
+   "from": "Card Room · Genes"
+  },
+  {
+   "id": "life-n-a-cross-of-aabb-aabb-gives-a-9-3-4-ratio-in-place-of-9-3-3-1",
+   "lv": 2,
+   "front": "A cross of AaBb × AaBb gives a 9:3:4 ratio in place of 9:3:3:1. What does that suggest?",
+   "back": "One gene masks the other (epistasis)",
+   "wrong": [
+    "The genes are tightly linked",
+    "One allele is lethal",
+    "The genes are on the X chromosome"
+   ],
+   "why": "Labrador coat color is an example: one gene decides whether pigment gets into the fur at all.",
+   "from": "Card Room · Genes"
+  },
+  {
+   "id": "life-n-why-are-calico-cats-nearly-always-female",
+   "lv": 2,
+   "front": "Why are calico cats nearly always female?",
+   "back": "Each cell shuts down one X, which holds the orange gene",
+   "wrong": [
+    "Males lose the calico gene, which sits on the Y chromosome",
+    "Male kittens with the pattern do not survive",
+    "Female hormones switch the orange gene on"
+   ],
+   "why": "The patches mark which X each group of cells kept. A rare male calico is usually XXY.",
+   "from": "Card Room · Genes"
+  },
+  {
+   "id": "life-n-why-does-the-sickle-cell-allele-stay-common-where-malaria-is",
+   "lv": 2,
+   "front": "Why does the sickle-cell allele stay common where malaria is common?",
+   "back": "Carriers of one copy resist severe malaria",
+   "wrong": [
+    "It has no effect on health",
+    "It mutates faster in the tropics",
+    "Two copies protect best"
+   ],
+   "why": "This is balancing selection: the carrier does better than either person with two matching copies.",
+   "from": "Card Room · Evolution"
+  },
+  {
+   "id": "life-n-what-does-a-dn-ds-ratio-well-above-1-suggest-about-a-gene",
+   "lv": 2,
+   "front": "What does a dN/dS ratio well above 1 suggest about a gene?",
+   "back": "Selection is favoring change in the protein",
+   "wrong": [
+    "Selection is weeding out change in the protein",
+    "The gene is drifting with no selection",
+    "The gene is no longer switched on"
+   ],
+   "why": "It compares changes that alter the protein with silent ones. Well below 1 means that change is being weeded out.",
+   "from": "Card Room · Evolution"
+  },
+  {
+   "id": "life-n-what-is-a-paraphyletic-group",
+   "lv": 2,
+   "front": "What is a paraphyletic group?",
+   "back": "An ancestor and only some of its descendants",
+   "wrong": [
+    "An ancestor and every one of its descendants",
+    "Several species with no shared ancestor",
+    "Two species that can still interbreed"
+   ],
+   "why": "“Reptiles” without birds is the standard example.",
+   "from": "Card Room · Evolution"
+  },
+  {
+   "id": "life-n-what-usually-starts-allopatric-speciation",
+   "lv": 2,
+   "front": "What usually starts allopatric speciation?",
+   "back": "A barrier that splits a population",
+   "wrong": [
+    "A doubling of the chromosome number",
+    "Two species merging into one",
+    "A sudden change of diet in one place"
+   ],
+   "why": "Doubled chromosomes can start a new species with no barrier, mostly in plants.",
+   "from": "Card Room · Evolution"
+  },
+  {
+   "id": "life-n-what-does-the-endosymbiotic-theory-explain",
+   "lv": 2,
+   "front": "What does the endosymbiotic theory explain?",
+   "back": "How mitochondria and chloroplasts arose",
+   "wrong": [
+    "How viruses arose",
+    "How the nucleus divides",
+    "How multicellular animals arose"
+   ],
+   "why": "The evidence includes their own looped DNA, bacteria-like ribosomes and double membranes.",
+   "from": "Card Room · Evolution"
+  },
+  {
+   "id": "life-n-a-disease-wipes-out-all-but-a-few-seals-the-survivors-recove",
+   "lv": 2,
+   "front": "A disease wipes out all but a few seals. The survivors recover in number but have little variety. What is this called?",
+   "back": "A bottleneck",
+   "wrong": [
+    "A founder effect",
+    "Gene flow",
+    "Sexual selection"
+   ],
+   "why": "Northern elephant seals went through one in the 1800s. A founder effect is similar, but starts when a few leave to settle somewhere new.",
+   "from": "Card Room · Evolution"
+  },
+  {
+   "id": "life-n-what-makes-the-fast-rising-phase-of-a-nerve-impulse",
+   "lv": 2,
+   "front": "What makes the fast rising phase of a nerve impulse?",
+   "back": "Na⁺ rushing in",
+   "wrong": [
+    "K⁺ rushing out",
+    "Cl⁻ rushing in",
+    "Ca²⁺ rushing out"
+   ],
+   "why": "K⁺ leaving a moment later brings the voltage back down.",
+   "from": "Card Room · The body"
+  },
+  {
+   "id": "life-n-how-does-myelin-speed-up-a-nerve-signal",
+   "lv": 2,
+   "front": "How does myelin speed up a nerve signal?",
+   "back": "The impulse jumps from gap to gap",
+   "wrong": [
+    "It makes the axon itself thinner",
+    "It adds more neurotransmitter at the synapse",
+    "It keeps the axon warmer than its surroundings"
+   ],
+   "why": "The signal is renewed only at the gaps, called nodes of Ranvier. Losing myelin slows signals, as in multiple sclerosis.",
+   "from": "Card Room · The body"
+  },
+  {
+   "id": "life-n-more-carbon-dioxide-in-the-blood-does-what-to-hemoglobin-s-h",
+   "lv": 2,
+   "front": "More carbon dioxide in the blood does what to hemoglobin's hold on oxygen?",
+   "back": "Loosens it, so more is released",
+   "wrong": [
+    "Tightens it, so less is released",
+    "Has no effect",
+    "Makes it permanent"
+   ],
+   "why": "This is the Bohr effect. Busy tissue makes carbon dioxide and acid, and gets extra oxygen.",
+   "from": "Card Room · The body"
+  },
+  {
+   "id": "life-n-which-hormone-tells-the-kidney-to-take-back-more-water",
+   "lv": 2,
+   "front": "Which hormone tells the kidney to take back more water?",
+   "back": "Vasopressin (ADH)",
+   "wrong": [
+    "Insulin",
+    "Thyroxine",
+    "Glucagon"
+   ],
+   "why": "In full, antidiuretic hormone. It puts water channels into the collecting ducts. Alcohol suppresses it.",
+   "from": "Card Room · The body"
+  },
+  {
+   "id": "life-n-which-cells-make-antibodies",
+   "lv": 2,
+   "front": "Which cells make antibodies?",
+   "back": "Plasma cells",
+   "wrong": [
+    "Killer T cells",
+    "Macrophages",
+    "Red blood cells"
+   ],
+   "why": "They come from B cells. Memory B cells stay behind and respond faster next time.",
+   "from": "Card Room · The body"
+  },
+  {
+   "id": "life-n-what-does-calcium-do-to-start-a-muscle-contraction",
+   "lv": 2,
+   "front": "What does calcium do to start a muscle contraction?",
+   "back": "Binds troponin, which uncovers actin's sites",
+   "wrong": [
+    "Binds myosin and splits its ATP for it",
+    "Carries the nerve signal down the axon",
+    "Locks actin in place so that it can't slide"
+   ],
+   "why": "ATP is needed for myosin to let go again. Without it, muscles stiffen, as they do after death.",
+   "from": "Card Room · The body"
+  },
+  {
+   "id": "life-n-what-does-carrying-capacity-k-mean-in-the-logistic-growth-mo",
+   "lv": 2,
+   "front": "What does carrying capacity (K) mean in the logistic growth model?",
+   "back": "The size at which a population stops growing",
+   "wrong": [
+    "The size at which a population grows fastest",
+    "The fastest growth rate that is possible",
+    "The number of young born to each parent"
+   ],
+   "why": "Growth is fastest at half of K, which is why fisheries are often managed around that point.",
+   "from": "Card Room · The living world"
+  },
+  {
+   "id": "life-n-two-species-compete-for-exactly-the-same-resources-what-does",
+   "lv": 2,
+   "front": "Two species compete for exactly the same resources. What does the exclusion principle predict?",
+   "back": "One will outlast the other",
+   "wrong": [
+    "Both will share equally forever",
+    "Both will die out",
+    "They will merge into one"
+   ],
+   "why": "When similar species do live together, look for a small difference in what they use.",
+   "from": "Card Room · The living world"
+  },
+  {
+   "id": "life-n-how-does-the-number-of-species-change-with-island-area",
+   "lv": 2,
+   "front": "How does the number of species change with island area?",
+   "back": "It rises, but more slowly than the area",
+   "wrong": [
+    "It rises in exact step with the area",
+    "It falls as the area grows",
+    "It stays about the same"
+   ],
+   "why": "A rough rule: ten times the area holds about twice the species.",
+   "from": "Card Room · The living world"
+  },
+  {
+   "id": "life-n-what-do-c4-plants-such-as-corn-do-differently",
+   "lv": 2,
+   "front": "What do C4 plants such as corn do differently?",
+   "back": "Concentrate CO₂ around rubisco",
+   "wrong": [
+    "Take in CO₂ only at night",
+    "Fix nitrogen gas in their leaves",
+    "Make sugar without any light"
+   ],
+   "why": "They pump it into inner cells, which cuts wasteful photorespiration in hot, bright places. Taking in CO₂ at night is CAM, used by cacti.",
+   "from": "Card Room · The living world"
+  },
+  {
+   "id": "life-n-how-do-mycorrhizal-fungi-and-plants-trade",
+   "lv": 2,
+   "front": "How do mycorrhizal fungi and plants trade?",
+   "back": "The fungus gives phosphorus and water for sugar",
+   "wrong": [
+    "The fungus gives sugar for phosphorus and light",
+    "The fungus gives nitrogen gas for water",
+    "The fungus takes sugar and gives nothing back"
+   ],
+   "why": "Most land plants have such partners.",
+   "from": "Card Room · The living world"
+  }
+ ]
 }
