@@ -288,6 +288,24 @@
    "level": "L2",
    "app": "Code Lab"
   },
+  "life-lab/B11/b11-coalescent": {
+   "file": "life-lab/content/topics/b11-coalescent.json",
+   "title": "The coalescent",
+   "level": "L3",
+   "app": "Life Lab"
+  },
+  "life-lab/B11/b11-convergence": {
+   "file": "life-lab/content/topics/b11-convergence.json",
+   "title": "Convergent evolution",
+   "level": "L1",
+   "app": "Life Lab"
+  },
+  "life-lab/B11/b11-counting-trees": {
+   "file": "life-lab/content/topics/b11-counting-trees.json",
+   "title": "Counting trees",
+   "level": "L2",
+   "app": "Life Lab"
+  },
   "life-lab/B11/b11-drift": {
    "file": "life-lab/content/topics/b11-drift.json",
    "title": "Drift: evolution by chance",
@@ -308,7 +326,25 @@
   },
   "life-lab/B11/b11-hardy-weinberg": {
    "file": "life-lab/content/topics/b11-hardy-weinberg.json",
-   "title": "Hardy-Weinberg: the baseline",
+   "title": "Hardy-Weinberg",
+   "level": "L1",
+   "app": "Life Lab"
+  },
+  "life-lab/B11/b11-molecular-clock": {
+   "file": "life-lab/content/topics/b11-molecular-clock.json",
+   "title": "The molecular clock",
+   "level": "L1",
+   "app": "Life Lab"
+  },
+  "life-lab/B11/b11-red-queen": {
+   "file": "life-lab/content/topics/b11-red-queen.json",
+   "title": "The Red Queen",
+   "level": "L1",
+   "app": "Life Lab"
+  },
+  "life-lab/B11/b11-rna-world": {
+   "file": "life-lab/content/topics/b11-rna-world.json",
+   "title": "The RNA world",
    "level": "L1",
    "app": "Life Lab"
   },

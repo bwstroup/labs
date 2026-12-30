@@ -35,7 +35,7 @@ The Systems Binder (SOP-012) holds the full register, including apps that are no
 | WGT-128 | Matter and Motion | `matter-and-motion` | Bryan | PS, MA | v12 · 2026-12-22 | Active |
 | WGT-129 | Code Lab | `code-lab` | Bryan | CS | v8 · 2026-12-23 | Active |
 | WGT-135 | Sound Atlas | `sound-atlas` | Bryan | WL | v5 · 2026-12-09 | Active |
-| WGT-145 | Life Lab | `life-lab` | Bryan | LS | v4 · 2026-12-20 | Active |
+| WGT-145 | Life Lab | `life-lab` | Bryan | LS | v5 · 2026-12-28 | Active |
 | WGT-146 | Pattern Lab | `pattern-lab` | Felix | MA | v2 · 2026-12-20 | Active |
 | WGT-147 | Card Room | `card-room` | Bryan | MA, WL, LA, AR, PS, LS, ES | v13 · 2026-12-30 | Active |
 | WGT-148 | Atlas Lab | `atlas-lab` | Felix | HC, ES | v1 · 2026-12-28 | In test |

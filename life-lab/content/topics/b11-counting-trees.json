@@ -1,0 +1,67 @@
+{
+ "id": "b11-counting-trees",
+ "module": "B11",
+ "title": "Counting trees",
+ "level": "L2",
+ "prereqs": [],
+ "interactive": {
+  "tool": "graph",
+  "model": "counting-trees",
+  "caption": "Fig. 1 · How many family trees could join this many species? Bars on a scale of powers of ten.",
+  "eqCaption": "Rooted trees: the odd numbers multiplied together."
+ },
+ "idea": [
+  "There are only three ways to draw a family tree for four species, but tens of millions for ten.",
+  "That is why trees are found by clever search, not by checking every one."
+ ],
+ "mechanism": {
+  "text": [
+   "Start with a tree of two species. A third can join any of its 3 branches, a fourth any of 5, a fifth any of 7. Each new species multiplies the count by the next odd number.",
+   "A rooted tree says which branch is oldest; an unrooted one only says which species group together. For n species there are 1 × 3 × 5 × … × (2n − 3) rooted trees and 1 × 3 × … × (2n − 5) unrooted ones.",
+   "For 20 species that is about 8 × 10²¹ rooted trees. Programs search the space, keeping the trees that best fit the DNA."
+  ],
+  "equation": {
+   "tex": "\\begin{gathered}\\text{rooted: } (2n-3)!!\\\\ \\text{unrooted: } (2n-5)!!\\end{gathered}",
+   "caption": "A double factorial multiplies every second number."
+  }
+ },
+ "try": {
+  "q": "Five species. How many rooted trees, and how many unrooted?",
+  "a": [
+   "Rooted: 1 × 3 × 5 × 7 = 105. Unrooted: 1 × 3 × 5 = 15."
+  ]
+ },
+ "mission": {
+  "task": "Draw all the unrooted trees for four species A, B, C and D. How many are there, and what does each one say? Then check.",
+  "answer": {
+   "src": "figures/counting-trees-answer.svg",
+   "alt": "Three unrooted trees for four species: AB|CD, AC|BD and AD|BC",
+   "caption": "Three trees, one for each way to pair the four.",
+   "credit": "Hand-built SVG for Life Lab · Code"
+  }
+ },
+ "threads": [
+  {
+   "id": "b11-coalescent",
+   "label": "Gene trees"
+  },
+  {
+   "id": "b11-convergence",
+   "label": "When look-alikes mislead"
+  },
+  {
+   "id": "b11-molecular-clock",
+   "label": "Dating the branches"
+  }
+ ],
+ "reading": [
+  {
+   "cite": "Joseph Felsenstein, The number of evolutionary trees, Systematic Zoology 27 (1978) 27–33.",
+   "note": "The counts, worked out."
+  },
+  {
+   "cite": "Joseph Felsenstein, Inferring Phylogenies (Sinauer, 2004), chapter 3.",
+   "note": "How many trees there are, and how programs search them."
+  }
+ ]
+}
