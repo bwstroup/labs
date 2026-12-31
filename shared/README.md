@@ -9,7 +9,7 @@ Parts that more than one app uses, kept once. Apps link to them with `../shared/
 | `learners/` | One small file per learner: level per domain, interests, access needs. Public, so nothing private. | The concept loader |
 | `content/index.json` | The address book: every study card's address (`app/module/card`) mapped to its file or an outside link. Built by `tools/build_index.py`. | The engine, for chips between apps |
 | `vendor/` | Third-party code, copied in with its licence, never loaded from a CDN. `vendor/katex/` (MIT), `vendor/maplibre/` (BSD-3-Clause). | The engine (KaTeX), Atlas Lab (MapLibre) |
-| `rig/` | The parts rig: rigid parts and a joint map, assembled and animated on a canvas (`rig/v1/rig.js`), with kits of parts (`rig/kits/bike-rider/`). Its own `README.md`, `CHANGELOG.md`, `VERSION` and baton row. | Energy Lab next (Pedal Power rider) |
+| `rig/` | The parts rig: rigid parts and a joint map, assembled and animated on a canvas (`rig/v1/rig.js`), with kits of parts (`rig/kits/bike-rider/`). Its own `README.md`, `CHANGELOG.md`, `VERSION` and baton row. | Energy Lab (Pedal Power riders) |
 
 More folders (core, kids, art) come later, one step at a time, following the shared architecture plan.
 

@@ -380,5 +380,41 @@
   },
   "file": "playground/pg-thigh-3a.webp",
   "src": "source/pg-thigh-3a.png"
+ },
+ "hand-side-3": {
+  "size": [
+   670,
+   215
+  ],
+  "points": {
+   "elbow": [
+    71.4,
+    108.6
+   ],
+   "hand": [
+    520.6,
+    107.2
+   ]
+  },
+  "file": "playground/hand-side-3.webp",
+  "src": "sleeve from source/pg-forearm-hand-2.png, hand from drawn-parts.js"
+ },
+ "hand-fist-3": {
+  "size": [
+   670,
+   215
+  ],
+  "points": {
+   "elbow": [
+    71.4,
+    108.6
+   ],
+   "hand": [
+    520.6,
+    107.2
+   ]
+  },
+  "file": "playground/hand-fist-3.webp",
+  "src": "sleeve from source/pg-forearm-hand-2.png, hand from drawn-parts.js"
  }
 }

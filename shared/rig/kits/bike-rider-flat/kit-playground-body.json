@@ -80,7 +80,7 @@
   },
   "09-forearm-hand": {
    "playground": {
-    "measured": "pg-forearm-hand-2",
+    "measured": "hand-side-3",
     "fit": {
      "elbow": [
       0,
@@ -137,11 +137,67 @@
      ]
     }
    }
+  },
+  "07-torso": {
+   "cut": {
+    "file": "parts/07-torso-b.webp",
+    "origin": [
+     39,
+     222
+    ],
+    "angle": -46.813
+   }
+  },
+  "13-hips": {
+   "drawn": "parts/13-hips.webp",
+   "box": [
+    -70,
+    -70,
+    190,
+    150
+   ],
+   "joints": {}
+  },
+  "14-hips-front": {
+   "drawn": "parts/14-hips-front.webp",
+   "box": [
+    -70,
+    -70,
+    190,
+    150
+   ],
+   "joints": {}
   }
  },
  "credits": {
   "cut": "Rider made with Apple Image Playground, taken apart into parts in code · BWS",
-  "playground": "Bike parts (run B, 2026-12-13) and head, forearm, thigh, shin and shoe (2026-12-31) made separately with Apple Image Playground · BWS"
+  "playground": "Bike parts (run B, 2026-12-13) and head, forearm, thigh, shin and shoe (2026-12-31) made separately with Apple Image Playground; hips and hand drawn in code · BWS"
  },
- "note": "Shin is run 3 (pg-shin-3); thigh is run 3a (pg-thigh-3a; run 3b had a cuff line at the knee). Earlier runs refused: shin 2 too thin, thigh 2 lumpy."
+ "note": "Shin is run 3 (pg-shin-3); thigh is run 3a (pg-thigh-3a; run 3b had a cuff line at the knee). Earlier runs refused: shin 2 too thin, thigh 2 lumpy. Hips (13, 14) join shirt and thighs at every crank angle; the hand is drawn from the heel side in code.",
+ "rig": {
+  "order": [
+   "far-crank",
+   "far-pedal",
+   "far-thigh",
+   "far-shin",
+   "far-shoe",
+   "far-upper",
+   "far-fore",
+   "wheel-r",
+   "wheel-f",
+   "frame",
+   "ring",
+   "crank",
+   "pedal",
+   "shin",
+   "hips",
+   "thigh",
+   "torso",
+   "hips-front",
+   "shoe",
+   "head",
+   "upper",
+   "fore"
+  ]
+ }
 }

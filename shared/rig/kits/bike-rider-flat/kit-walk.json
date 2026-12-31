@@ -1,0 +1,344 @@
+{
+ "extends": "kit.json",
+ "name": "The rider's parts off the bike: a walk made from data (kit.clips.walk)",
+ "parts": {
+  "01-wheel": {
+   "playground": {
+    "measured": "pg-wheel-b",
+    "fit": "circle"
+   }
+  },
+  "02-frame": {
+   "playground": {
+    "measured": "pg-frame-b",
+    "fit": {
+     "rear_axle": [
+      0,
+      0
+     ],
+     "front_axle": [
+      544,
+      0
+     ]
+    },
+    "follow": [
+     "saddle",
+     "bar"
+    ]
+   }
+  },
+  "03-chainring": {
+   "playground": {
+    "measured": "pg-chainring-b",
+    "fit": "circle"
+   }
+  },
+  "04-crank-arm": {
+   "playground": {
+    "measured": "pg-crank-b",
+    "fit": {
+     "bb": [
+      0,
+      0
+     ],
+     "pedal": [
+      73.59,
+      0
+     ]
+    }
+   }
+  },
+  "05-pedal": {
+   "playground": {
+    "measured": "pg-pedal-b",
+    "fit": {
+     "pedal_l": [
+      -27,
+      0
+     ],
+     "pedal_r": [
+      27,
+      0
+     ]
+    }
+   }
+  },
+  "06-head": {
+   "playground": {
+    "measured": "pg-head-2",
+    "fit": {
+     "cap_top": [
+      32.5,
+      -192
+     ],
+     "brim_tip": [
+      169,
+      -94.1
+     ]
+    }
+   }
+  },
+  "09-forearm-hand": {
+   "playground": {
+    "measured": "hand-fist-3",
+    "fit": {
+     "elbow": [
+      0,
+      0
+     ],
+     "hand": [
+      133.52,
+      0
+     ]
+    }
+   }
+  },
+  "12-shoe": {
+   "playground": {
+    "measured": "pg-shoe-2",
+    "fit": {
+     "heel": [
+      -38,
+      24
+     ],
+     "toe": [
+      76,
+      38
+     ]
+    }
+   }
+  },
+  "11-shin": {
+   "playground": {
+    "measured": "pg-shin-3",
+    "fit": {
+     "knee": [
+      0,
+      0
+     ],
+     "ankle": [
+      154.15,
+      0
+     ]
+    }
+   }
+  },
+  "10-thigh": {
+   "playground": {
+    "measured": "pg-thigh-3a",
+    "fit": {
+     "hip": [
+      0,
+      0
+     ],
+     "knee": [
+      182.44,
+      0
+     ]
+    }
+   }
+  },
+  "07-torso": {
+   "cut": {
+    "file": "parts/07-torso-b.webp",
+    "origin": [
+     39,
+     222
+    ],
+    "angle": -46.813
+   }
+  },
+  "13-hips": {
+   "drawn": "parts/13-hips.webp",
+   "box": [
+    -70,
+    -70,
+    190,
+    150
+   ],
+   "joints": {}
+  },
+  "14-hips-front": {
+   "drawn": "parts/14-hips-front.webp",
+   "box": [
+    -70,
+    -70,
+    190,
+    150
+   ],
+   "joints": {}
+  }
+ },
+ "credits": {
+  "cut": "Rider made with Apple Image Playground, taken apart into parts in code · BWS",
+  "playground": "Bike parts (run B, 2026-12-13) and head, forearm, thigh, shin and shoe (2026-12-31) made separately with Apple Image Playground; hips and hand drawn in code · BWS"
+ },
+ "note": "Proof that a second motion needs data, not code. Same parts as kit-playground-body.json, with an empty fist.",
+ "clips": {
+  "walk": {
+   "root": {
+    "at": [
+     160,
+     -206
+    ],
+    "bob": {
+     "amp": 5,
+     "times": 2,
+     "phase": 0.1
+    }
+   },
+   "moves": [
+    {
+     "key": "torso",
+     "part": "07-torso",
+     "on": "root",
+     "angle": -62
+    },
+    {
+     "key": "hips",
+     "part": "13-hips",
+     "on": "root",
+     "angle": -14
+    },
+    {
+     "key": "hips-front",
+     "part": "14-hips-front",
+     "on": "root",
+     "angle": -14
+    },
+    {
+     "key": "head",
+     "part": "06-head",
+     "on": "torso:neck",
+     "angle": -4,
+     "swing": {
+      "amp": 1.2,
+      "times": 2
+     }
+    },
+    {
+     "key": "far",
+     "limb": [
+      "10-thigh",
+      "11-shin",
+      "12-shoe"
+     ],
+     "on": "root",
+     "lengths": [
+      182.44,
+      154.15
+     ],
+     "bend": "forward",
+     "path": {
+      "kind": "step",
+      "at": [
+       0,
+       318
+      ],
+      "stride": 165,
+      "lift": 44,
+      "stance": 0.6,
+      "phase": 0.5
+     },
+     "end_lift": 14,
+     "far": true
+    },
+    {
+     "key": "near",
+     "limb": [
+      "10-thigh",
+      "11-shin",
+      "12-shoe"
+     ],
+     "on": "root",
+     "lengths": [
+      182.44,
+      154.15
+     ],
+     "bend": "forward",
+     "path": {
+      "kind": "step",
+      "at": [
+       0,
+       318
+      ],
+      "stride": 165,
+      "lift": 44,
+      "stance": 0.6,
+      "phase": 0
+     },
+     "end_lift": 14,
+     "far": false
+    },
+    {
+     "key": "farm-upper",
+     "part": "08-upper-arm",
+     "on": "torso:shoulder",
+     "angle": 94,
+     "swing": {
+      "amp": 24,
+      "phase": 0.75
+     },
+     "far": true
+    },
+    {
+     "key": "farm-fore",
+     "part": "09-forearm-hand",
+     "on": "farm-upper:elbow",
+     "relative": true,
+     "angle": -24,
+     "swing": {
+      "amp": 10,
+      "phase": 0.75
+     },
+     "far": true
+    },
+    {
+     "key": "narm-upper",
+     "part": "08-upper-arm",
+     "on": "torso:shoulder",
+     "angle": 94,
+     "swing": {
+      "amp": 24,
+      "phase": 0.25
+     },
+     "far": false
+    },
+    {
+     "key": "narm-fore",
+     "part": "09-forearm-hand",
+     "on": "narm-upper:elbow",
+     "relative": true,
+     "angle": -24,
+     "swing": {
+      "amp": 10,
+      "phase": 0.25
+     },
+     "far": false
+    }
+   ],
+   "order": [
+    "farm-upper",
+    "farm-fore",
+    "far-lower",
+    "far-upper",
+    "far-end",
+    "near-lower",
+    "hips",
+    "near-upper",
+    "torso",
+    "hips-front",
+    "near-end",
+    "head",
+    "narm-upper",
+    "narm-fore"
+   ]
+  }
+ },
+ "view": [
+  -140,
+  -640,
+  640,
+  820
+ ]
+}

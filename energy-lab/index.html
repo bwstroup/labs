@@ -116,6 +116,7 @@ main{flex:1;width:100%;max-width:980px;margin:0 auto;display:flex;flex-direction
 .rider{position:relative;display:flex;flex-direction:column;gap:3px;padding:6px;border:2px solid var(--ink);border-radius:12px;background:#EEF0E6;min-width:0}
 .rider.pack{grid-column:1/-1}
 .lab .rider svg,.lab .devs svg{border:0;background:none;border-radius:0}
+.rider canvas{display:block;width:100%}
 .rider .rn{font-size:.8rem;color:var(--slate);text-align:center;margin:0}
 .rider input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--copper);touch-action:pan-y}
 .rider output{font-size:.8rem;white-space:nowrap;font-weight:700;text-align:center;font-variant-numeric:tabular-nums}
@@ -715,7 +716,27 @@ function pdRider(r,sk){const c=['#6DBE45','#4FA39A','#5B7BFF'][r],I='#2E2A26';
    +'<circle cx="79" cy="13" r="1.4" fill="'+I+'"/><path d="M77,18q3,2 5,0" fill="none" stroke="'+I+'" stroke-width="1.5" stroke-linecap="round"/><circle class="ck" cx="74" cy="18" r="3" fill="#E4572E" opacity="0"/><path class="sw" d="M63,7q-2,4 0,5q2,-1 0,-5M59,16q-2,4 0,5q2,-1 0,-5" fill="#8FD0EE" stroke="'+I+'" stroke-width="1" opacity="0"/></g>'
    +'<path class="ln" fill="none" stroke="#2E3A46" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/><path class="cn" stroke="'+I+'" stroke-width="3" stroke-linecap="round"/>';}
 function pdKnee(px,py){const hx=49,hy=44,a=19,b=21; const dx=px-hx,dy=py-hy,d0=Math.hypot(dx,dy),d=Math.min(d0,a+b-0.2),ux=dx/d0,uy=dy/d0; const x=(a*a-b*b+d*d)/(2*d),h=Math.sqrt(Math.max(0,a*a-x*x)),mx=hx+ux*x,my=hy+uy*x; return uy*h>0?[mx+uy*h,my-ux*h]:[mx-uy*h,my+ux*h];}
-function pdPose(nd){const f=n=>n.toFixed(1), leg=(t,ln,cn)=>{const px=58+9*Math.cos(t),py=74+9*Math.sin(t),k=pdKnee(px,py); ln.setAttribute('d','M49,44L'+f(k[0])+','+f(k[1])+'L'+f(px)+','+f(py)+'M'+f(px-3)+','+f(py)+'h8'); cn.setAttribute('d','M58,74L'+f(px)+','+f(py));};
+/* The Playground rider from the shared parts rig. Until it loads, or if it can't, the line-drawn riders above are used. */
+const PD_KIT='../shared/rig/kits/bike-rider-flat/kit-playground-body.json', PD_VIEW=[-180,-690,906,866];
+const PD_SHIRT=['#589632','#3F938B','#4A68D8'], PD_CAP=[null,null,'#E8B84A'];
+let pdRigP=null, pdKit=null; const pdOut={};
+function pdRig(){ if(!pdRigP)pdRigP=new Promise((ok,no)=>{const s=document.createElement('script');s.src='../shared/rig/v1/rig.js?v=1.3.0';s.onload=ok;s.onerror=()=>no(new Error('rig.js did not load'));document.head.append(s);}).then(()=>Rig.loadKit(PD_KIT,{})).then(k=>{pdKit=k;}).catch(e=>{pdRigP=null;console.warn('Pedal Power is using the drawn riders:',e.message);throw e;}); return pdRigP; }
+/* One outfit per kind of rider and skin tone, made once, at the size it is shown. */
+function pdOutfit(r,sk,sc){const key=r+sk+sc; if(!pdOut[key]){const rc=[{parts:['06-head','09-forearm-hand'],hue:[8,38],sat:[.2,.62],from:'#F5B987',to:sk}];
+    if(r)rc.push({parts:['07-torso','08-upper-arm','09-forearm-hand'],hue:[70,130],sat:[.2,1],from:PD_SHIRT[0],to:PD_SHIRT[r]});
+    if(PD_CAP[r])rc.push({parts:['06-head'],hue:[200,250],sat:[.15,1],from:'#2B3550',to:PD_CAP[r]});
+    pdOut[key]=Rig.dress(pdKit,{scale:sc,recolor:rc});} return pdOut[key];}
+/* Draws one rider, or stamps the same rider k times for a pack, nine to a row. */
+function pdDraw(nd){const cv=nd.cv, w=cv.clientWidth||nd.w||300, dpr=Math.min(window.devicePixelRatio||1,2), V=PD_VIEW, cols=nd.k>1?9:1, cw=w*dpr/cols, s=cw/V[2], ch=V[3]*s, W=Math.round(w*dpr), Hh=Math.round(ch*Math.ceil(nd.k/cols)); nd.w=w;
+  if(cv.width!==W||cv.height!==Hh){cv.width=W;cv.height=Hh;}
+  const sc=Math.ceil(s*20)/20, kit=pdOutfit(nd.r,nd.sk,sc), one=nd.k>1?(nd.one||(nd.one=document.createElement('canvas'))):cv;
+  if(one!==cv&&(one.width!==Math.ceil(cw)||one.height!==Math.ceil(ch))){one.width=Math.ceil(cw);one.height=Math.ceil(ch);}
+  const g=one.getContext('2d'); g.setTransform(1,0,0,1,0,0); g.clearRect(0,0,one.width,one.height); g.setTransform(s,0,0,s,-V[0]*s,-V[1]*s);
+  const po=Rig.motions.pedal(kit,nd.th), h=po.anchors.head; Rig.drawPose(g,kit,po);
+  if(nd.e<.35){g.globalAlpha=(.35-nd.e)/.35*.55;g.fillStyle='#E4572E';g.beginPath();g.ellipse(h[0]+84,h[1]-38,19,14,.2,0,7);g.fill();g.globalAlpha=1;}
+  if(nd.e<.25){g.fillStyle='#8FD0EE';g.strokeStyle='#2E2A26';g.lineWidth=4;[[-78,-140],[-104,-92],[-74,-54]].forEach(d=>{const x=h[0]+d[0],y=h[1]+d[1];g.beginPath();g.moveTo(x,y-18);g.bezierCurveTo(x-20,y+8,x-12,y+20,x,y+20);g.bezierCurveTo(x+12,y+20,x+20,y+8,x,y-18);g.fill();g.stroke();});}
+  if(one!==cv){const G=cv.getContext('2d');G.setTransform(1,0,0,1,0,0);G.clearRect(0,0,cv.width,cv.height);for(let j=0;j<nd.k;j++)G.drawImage(one,Math.round(j%9*cw),Math.round(Math.floor(j/9)*ch));}}
+function pdPose(nd){if(nd.cv){pdDraw(nd);return;} const f=n=>n.toFixed(1), leg=(t,ln,cn)=>{const px=58+9*Math.cos(t),py=74+9*Math.sin(t),k=pdKnee(px,py); ln.setAttribute('d','M49,44L'+f(k[0])+','+f(k[1])+'L'+f(px)+','+f(py)+'M'+f(px-3)+','+f(py)+'h8'); cn.setAttribute('d','M58,74L'+f(px)+','+f(py));};
   leg(nd.th+Math.PI,nd.lf,nd.cf); leg(nd.th,nd.ln,nd.cn);
   nd.wb.setAttribute('transform','rotate('+f(nd.wa)+' 26 74)'); nd.wf.setAttribute('transform','rotate('+f(nd.wa)+' 94 74)');
   nd.bd.setAttribute('transform','translate(0 '+f(Math.sin(nd.th*2)*0.5*nd.mult)+')');
@@ -759,16 +780,17 @@ function rPedal(st){
     if(L===2){const wh=m*TM[t][1]; txt+=' In '+TM[t][0]+' they make '+(Math.round(wh*10)/10)+' watt-hours, worth about '+(Math.round(wh*0.18)/10)+' cents, and their bodies use about '+Math.round(wh*3.44)+' Calories of food.';}
     H.read.textContent=txt; lastM=m;}
   function card(i){const pk=i===LEAD, c=el('div',{class:'rider'+(pk?' pack':'')}), k=cnt(i);
-    if(pk){const rows=Math.ceil(k/9); let o='<svg viewBox="0 0 360 '+(rows*32)+'" role="img" aria-label="'+k+' more riders"><defs><g id="pdpk">'+pdRider(r,SK[1])+'</g></defs>'; for(let j=0;j<k;j++)o+='<use href="#pdpk" transform="translate('+(j%9)*40+' '+Math.floor(j/9)*32+') scale(.33)"/>'; c.innerHTML=o+'</svg>';}
+    if(pdKit)c.append(el('canvas',{role:'img','aria-label':pk?k+' more riders':'Rider '+(i+1)+' on a bike'}));
+    else if(pk){const rows=Math.ceil(k/9); let o='<svg viewBox="0 0 360 '+(rows*32)+'" role="img" aria-label="'+k+' more riders"><defs><g id="pdpk">'+pdRider(r,SK[1])+'</g></defs>'; for(let j=0;j<k;j++)o+='<use href="#pdpk" transform="translate('+(j%9)*40+' '+Math.floor(j/9)*32+') scale(.33)"/>'; c.innerHTML=o+'</svg>';}
     else c.innerHTML='<svg viewBox="0 0 120 96" role="img" aria-label="Rider '+(i+1)+' on a bike">'+pdRider(r,SK[i])+'</svg>';
-    const g=c.querySelector(pk?'#pdpk':'svg'), q=s=>g.querySelector(s), bar=el('i'), out=el('output'), whew=el('span',{class:'whew',hidden:''},'Whew!');
+    const cv=c.querySelector('canvas'), g=c.querySelector(pk?'#pdpk':'svg'), q=s=>g&&g.querySelector(s), bar=el('i'), out=el('output'), whew=el('span',{class:'whew',hidden:''},'Whew!');
     const sl=el('input',{type:'range',min:'0',max:'4',step:'1',value:String(pace[i]),'aria-label':pk?'Pace for the other '+k+' riders':'Pace for rider '+(i+1),oninput:e=>{pace[i]=+e.target.value;label(i);refresh();H.check();}});
     c.append(el('div',{class:'ebar',title:'Energy'},bar),el('p',{class:'rn'},pk?'The other '+k+' riders':'Rider '+(i+1)),sl,out,whew);
-    nodes.push({i,th:i*1.3,wa:0,mult:1,e:en[i],lf:q('.lf'),cf:q('.cf'),ln:q('.ln'),cn:q('.cn'),wb:q('.wb'),wf:q('.wf'),bd:q('.bd'),ck:q('.ck'),sw:q('.sw'),bar,out,sl,whew,wt:0}); return c;}
-  function crowdCard(){const cd=el('div',{class:'rider pack'}); let o='<svg viewBox="0 0 360 32" role="img" aria-label="A crowd of riders"><defs><g id="pdcr">'+pdRider(r,SK[2])+'</g></defs>'; for(let j=0;j<9;j++)o+='<use href="#pdcr" transform="translate('+j*40+' 0) scale(.33)"/>'; cd.innerHTML=o+'</svg>';
-    const g=cd.querySelector('#pdcr'), q=s=>g.querySelector(s), bar=el('i'), whew=el('span',{hidden:''});
+    nodes.push({i,cv,k,r,sk:SK[pk?1:i],th:i*1.3,wa:0,mult:1,e:en[i],lf:q('.lf'),cf:q('.cf'),ln:q('.ln'),cn:q('.cn'),wb:q('.wb'),wf:q('.wf'),bd:q('.bd'),ck:q('.ck'),sw:q('.sw'),bar,out,sl,whew,wt:0}); return c;}
+  function crowdCard(){const cd=el('div',{class:'rider pack'}); let o=pdKit?'':'<svg viewBox="0 0 360 32" role="img" aria-label="A crowd of riders"><defs><g id="pdcr">'+pdRider(r,SK[2])+'</g></defs>'; for(let j=0;j<9;j++)o+='<use href="#pdcr" transform="translate('+j*40+' 0) scale(.33)"/>'; if(pdKit)cd.append(el('canvas',{role:'img','aria-label':'A crowd of riders'})); else cd.innerHTML=o+'</svg>';
+    const cv=cd.querySelector('canvas'), g=cd.querySelector('#pdcr'), q=s=>g&&g.querySelector(s), bar=el('i'), whew=el('span',{hidden:''});
     cd.append(el('p',{class:'rn'},'A crowd of '+c.toLocaleString('en-US')+' more riders, all at a steady pace'),el('output',null,(c*RID[r][1]).toLocaleString('en-US')+' W'));
-    nodes.push({i:5,th:0.7,wa:0,mult:1,e:1,lf:q('.lf'),cf:q('.cf'),ln:q('.ln'),cn:q('.cn'),wb:q('.wb'),wf:q('.wf'),bd:q('.bd'),ck:q('.ck'),sw:q('.sw'),bar,out:el('output'),sl:el('input'),whew,wt:0}); return cd;}
+    nodes.push({i:5,cv,k:9,r,sk:SK[2],th:0.7,wa:0,mult:1,e:1,lf:q('.lf'),cf:q('.cf'),ln:q('.ln'),cn:q('.cn'),wb:q('.wb'),wf:q('.wf'),bd:q('.bd'),ck:q('.ck'),sw:q('.sw'),bar,out:el('output'),sl:el('input'),whew,wt:0}); return cd;}
   function setStage(){let k=-1; DEV.forEach((d,i)=>{if(d[3]&&on[i])k=i;}); if(k===bigSel)return; bigSel=k; bigLit=-1; if(k<0){stage2.hidden=true;stage2.textContent='';wins=[];return;} const sc=pdStage(DEV[k][3]); stage2.innerHTML=sc.svg; stage2.append(stageCap); stage2.hidden=false; wins=[...stage2.querySelectorAll('.wn')]; bigK=sc.K; bigNoun=sc.noun;}
   function setC(v){c=Math.max(0,Math.min(1000000,v));buildRiders();refresh();H.check();}
   function buildRiders(){riders.textContent='';nodes=[];used().forEach(i=>riders.append(card(i)));if(c>0)riders.append(crowdCard());used().forEach(label);nodes.forEach(pdPose);}
@@ -799,7 +821,7 @@ function rPedal(st){
         if(en[i]<=0&&mult>1){pace[i]=2;label(i);nd.whew.hidden=false;nd.wt=T+2.5;snapped=true;} }
       if(nd.wt&&T>nd.wt){nd.whew.hidden=true;nd.wt=0;}
       nd.e=en[i]; nd.bar.style.width=(en[i]*100).toFixed(0)+'%'; nd.bar.style.background=en[i]<0.3?'#E4572E':'#6DBE45';
-      if(!RM){const cad=mult>0?0.3+0.45*mult:0; nd.th+=6.283*cad*dt; nd.wa=(nd.wa+cad*700*dt)%360; pdPose(nd);} else {nd.ck.setAttribute('opacity',nd.e<0.35?'0.6':'0');}
+      if(!RM){const want=mult>0?0.3+0.45*mult:0; if(nd.cad===undefined)nd.cad=want; nd.cad+=(want-nd.cad)*(1-Math.exp(-dt/0.3)); const cad=nd.cad; nd.th+=6.283*cad*dt; nd.wa=(nd.wa+cad*700*dt)%360; pdPose(nd);} else if(nd.cv){const q=Math.ceil(Math.max(0,.35-nd.e)*10); if(q!==nd.eq){nd.eq=q;pdPose(nd);}} else {nd.ck.setAttribute('opacity',nd.e<0.35?'0.6':'0');}
     });
     if(snapped){refresh();H.check();}
     const m=made(), q=need(), ratio=q>0?Math.min(1,m/q):0;
@@ -833,6 +855,7 @@ function rPedal(st){
   };
   if(L>0)main.append(el('p',{class:'sub'},'Rider numbers are round figures. Children of 6 to 8 reach about 3 watts for each kilogram at the very top of a bike test, which is about 80 watts for a third-grader, and steady riding is taken as half of that. A grown-up who does not train can hold about 100 watts, and a professional racer about 300 or more. Flat out is drawn as twice steady, and the energy bar empties much faster here than it would in real life. Device watts are typical label values; the tree has a few strings of LED lights. The big things are round numbers for fun: a house averaged over the day, a fast car charger, a very tall office tower at its busiest, and the made-up town of Brightwater at dinner time.'+(L===2?' Electricity is priced at 18 cents a kilowatt-hour, about the United States average. Food is counted at four units eaten for each unit of pedaling.':'')));
   build();buildRiders();refresh();requestAnimationFrame(frame);
+  if(!pdKit)pdRig().then(()=>{if(H.box.isConnected)buildRiders();}).catch(()=>{});
   H.say(L===0?'One kid is pedaling at a steady pace and making about 40 watts. Tap the LED bulb to switch it on.':L===1?'Switch on only the toaster. Then find the smallest number of kids that runs it at a steady pace.':'Set one kid at a steady pace, and a ride time of 1 hour. Read the numbers.');
 }
 /* ---------- snack power ---------- */
@@ -1193,7 +1216,8 @@ function rGrown(){
   ['pointerup','pointerleave','pointercancel'].forEach(ev=>btn.addEventListener(ev,stop));
   main.append(el('div',{class:'panel'},el('h2',null,'For grown-ups'),
     el('p',null,'Energy Lab, batch 7. All ten rooms are open, each with six stations at three levels, 18 stars and a paper mission: Change Hall (The Big Idea), the Solar Roof (Sun Power), the Wind Deck (Wind Power), the Wheel Room (Water Power), the Hot Rock Cellar (Earth Heat), the Pedal Canteen (Food and Muscle), the Boiler Room (Ancient Sunlight), the Atom Room (Atom Power), Circuit Bench (Electricity) and the Control Room (Power the Town, with the Battery Bank). The Boiler Room and the Atom Room follow the fairness rule: each source gets what it does well and what it costs, with no disasters and nothing frightening. Since batch 8, a gas plant and a small reactor can be built in Power the Town at the Lighthouse level, with a clean-power meter.'),
-    el('p',null,'Felix picks his own level with the dial at the top. Nothing is timed and wrong answers only ask him to try again. Progress and the mission photo are saved on this device only. The app uses no accounts and no AI features. The only thing it downloads is its two fonts.'),
+    el('p',null,'Felix picks his own level with the dial at the top. Nothing is timed and wrong answers only ask him to try again. Progress and the mission photo are saved on this device only. The app uses no accounts and no AI features. The only thing it downloads from elsewhere is its two fonts.'),
+    el('p',{class:'sub'},'Pedal Power rider: made with Apple Image Playground and taken apart into moving parts in code; hips and hand drawn in code · BWS'),
     el('p',null,'Circuit Bench experiments use small batteries only, and Safety Smart teaches that wall electricity is never for experiments. The lemon battery mission needs a grown-up, galvanized nails and a small red LED; with potatoes, expect the same glow or dimmer. The Bulb Bench uses a simple model: 1.5 volts per battery and a fixed 10 ohms per bulb. The Panel Tilt Lab uses the real height of the noon Sun at Cincinnati and the cosine rule for slanted light. The Turbine Tuner uses the real wind power rule (swept area times wind speed cubed) with a turbine that catches 40% of the energy in the wind. The Pedal Canteen treats food only as fuel: it never calls a food good or bad and never mentions weight loss. Its Snack Power numbers are rough figures for a child of about eight, and Stair Power uses one round number, 28 kilograms, for every child, so nobody is weighed. Power the Town uses a made-up town and made-up numbers, and says so on its screen; the shapes of demand, sunshine and wind through a day are sketches. Its coins are pretend. The budget is 85 and the lowest cost that passes all four test days is 67. The Dam Gate Lab uses the real rule for falling water (weight times height times flow, at 90% efficiency). The Drill Down Lab uses round numbers for how fast rock warms with depth and says so. The solar oven, pinwheel and water wheel missions each need a grown-up for the cutting, and the ground thermometer mission needs a grown-up to say where digging is safe. The Paddle Wheel Lab computes its numbers from real physics: weight × 9.8 × height in joules, and 4,186 joules to warm one liter of water by 1 °C. The ledger puzzles marked pretend use made-up numbers. The light bulb and power line figures are rounded from the U.S. Department of Energy and the U.S. Energy Information Administration.'),
     el('button',{class:'btn',type:'button',id:'soundBtn',onclick:e=>{S.sound=S.sound===false;save();e.currentTarget.textContent='Sound effects: '+(S.sound===false?'off':'on');if(S.sound!==false)SND.pop();}},'Sound effects: '+(S.sound===false?'off':'on')),
     el('p',{class:'sub'},'Sounds are three soft tones: right answer, try again, and new star. There is no voice.'),
@@ -1204,6 +1228,6 @@ render();
 </script>
 <!-- app-version: start -->
 <!-- Kept in step with BATON.md. To change it, change BATON.md and run tools/sync_versions.py. -->
-<script>window.APP_VERSION={"app": "Energy Lab", "code": "WGT-115", "version": "v1", "date": "2026-11-23"};</script>
+<script>window.APP_VERSION={"app": "Energy Lab", "code": "WGT-115", "version": "v2", "date": "2026-12-31"};</script>
 <!-- app-version: end -->
 </body></html>

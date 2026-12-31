@@ -1,6 +1,6 @@
 # shared/rig: the parts rig (animator)
 
-Rigid parts joined at pivots, assembled from a joint map and animated in a canvas. First use: the Pedal Power rider in Energy Lab. Next: a walking dinosaur (same module, a walk cycle instead of a crank).
+Rigid parts joined at pivots, assembled from a joint map and animated in a canvas. First use: the Pedal Power riders in Energy Lab. A second motion, a walk, is a clip in the kit rather than new code.
 
 Own baton row in `BATON.md`: "Parts rig (animator)", folder `shared/rig`.
 
@@ -17,6 +17,8 @@ Own baton row in `BATON.md`: "Parts rig (animator)", folder `shared/rig`.
 | `kits/bike-rider/review/` | The latest still pictures and GIF for review. |
 | `kits/bike-rider-flat/` | The rider taken apart from one whole picture: `markers.json` (joints placed by eye), `parts/` (made by the disassembler), `kit.json`, variant kits `kit-frame-*.json` that swap in a Playground frame, and `review/`. |
 | `v1/stage.html` | Shows any kit: `stage.html?kit=../kits/bike-rider-flat/kit.json&pace=1`. |
+| `PLAYBOOK.md` | **Start here for a new subject:** the eight steps from picture to moving parts, and the list of motions. |
+| `kits/bike-rider-flat/kit-walk.json` | The same rider walking: a motion written as data. |
 | `DESIGN.md` | Design notes: what is parameterized, the film comparison, public engines, lessons, open questions. |
 
 Tools, in `tools/rig/`:
@@ -26,6 +28,7 @@ Tools, in `tools/rig/`:
 - `preview_test.js` opens the preview at iPad size, prints the checks, times the drawing, and saves stills and GIF frames.
 - `disassemble.py` takes a whole picture apart into parts from a marker file: claim, drop, fill in, round joints, save.
 - `render.js` renders any kit at its source size: the source pose (for the round trip) and one turn of frames.
+- `still.js` draws one cycle of any kit on a sheet and runs the checks, with no browser (`@napi-rs/canvas`).
 - `roundtrip.py` compares the reassembled source pose with the source picture, part by part.
 
 ## How a part is chosen

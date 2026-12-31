@@ -15,7 +15,7 @@
 <p id="msg"></p>
 <script src="rig.js"></script>
 <script>
-/* Shows any kit. stage.html?kit=../kits/bike-rider-flat/kit.json&pace=1&still=1
+/* Shows any kit. stage.html?kit=../kits/bike-rider-flat/kit.json&pace=1&still=1&clip=walk
    pace: Pedal Power pace (0 to 2). still=1 shows the source picture's own pose and does not move. */
 (function () {
   var q = new URLSearchParams(location.search);
@@ -23,7 +23,7 @@
   Rig.loadKit(url, {}).then(function (kit) {
     var view = kit.view || [-260, -640, 1200, 840];
     var p = Rig.player(document.getElementById('stage'), kit, {
-      motion: Rig.motions.pedal, view: view, background: (kit.rig && kit.rig.background) || '#F6F7F3',
+      motion: q.get('clip') ? Rig.clip(q.get('clip')) : Rig.motions.pedal, view: view, background: (kit.rig && kit.rig.background) || '#F6F7F3',
       rate: q.get('still') ? 0 : (pace > 0 ? 0.3 + 0.45 * pace : 0), theta: (kit.rig && kit.rig.theta0) || 0
     });
     p.start();

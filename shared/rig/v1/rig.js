@@ -9,12 +9,14 @@
    Rig.loadKit(url, {art}) loads a kit and runs the proportion checker. A Playground part that fails
    the checker is replaced by its drawn part, and kit.report says which and why.
    Rig.motions.pedal(kit, theta) poses the bike and rider for crank angle theta.
+   Rig.clip(name) makes a motion from data in the kit (kit.clips[name]): spin, swing, bob and IK limbs, no new code.
+   Rig.dress(kit, opts) makes a light copy of a loaded kit: other colours, and pictures shrunk to the size they are shown.
    Rig.player(canvas, kit, opts) draws and animates it; it pauses when hidden or off screen.
 
    Units: kit units, y down. The bike's rear axle is at (0, 0). Angles in degrees unless named *Rad. */
 (function (root) {
   'use strict';
-  var Rig = { VERSION: '1.2.5' };
+  var Rig = { VERSION: '1.3.0' };
   var D2R = Math.PI / 180;
 
   /* ---------- geometry ---------- */
@@ -293,6 +295,9 @@
     items.push({ key: 'ring', part: '03-chainring', x: bb[0], y: bb[1], deg: turnDeg });
     items.push({ key: 'frame', part: '02-frame', x: 0, y: 0, deg: 0 });
     items.push({ key: 'torso', part: '07-torso', x: hip[0], y: hip[1], deg: R.torso_lean });
+    // Hips: optional parts that fill between shirt and thighs. They stay with the hip and do not turn.
+    if (P['13-hips']) items.push({ key: 'hips', part: '13-hips', x: hip[0], y: hip[1], deg: 0 });
+    if (P['14-hips-front']) items.push({ key: 'hips-front', part: '14-hips-front', x: hip[0], y: hip[1], deg: 0 });
     var head = add(neck, R.head_from_neck);
     items.push({ key: 'head', part: '06-head', x: head[0], y: head[1], deg: R.head_tilt || 0 });
     items = items.concat(arm(false), leg(theta, false));
@@ -306,6 +311,124 @@
       anchors: { hip: hip, shoulder: shoulder, neck: neck, head: head, hand: hand, bb: bb, saddle: F.saddle, bar: F.bar, front_axle: F.front_axle },
       joints: { torso_neck: neck, head_neck: head }
     };
+  };
+
+  /* ---------- motions from data ---------- */
+
+  // A clip is a list of moves in the kit: kit.clips[name] = {root, moves, order}. The driver p runs 0 to 2 pi and repeats.
+  //   root   {at: [x, y], bob: {amp, times, phase}}: where the subject's main joint is.
+  //   moves  each places one part, or one two-bone limb, in the order given (a parent before its children):
+  //     {key, part, on, angle, spin | swing, far}            one part turning about its own origin
+  //     {key, limb: [upper, lower, end], on, lengths, path, bend, end_angle, far}   a limb whose end follows a path
+  //   on     'root', '<key>:<joint>' (a joint of a part already placed) or [x, y]
+  //   relative  true: angle is measured from the parent part, as a forearm is from its upper arm
+  //   spin   whole turns per cycle (keep it a whole number, or the loop will jump)
+  //   swing  {amp, times, phase}: degrees either side of angle
+  //   path   {kind: 'step', at, stride, lift, stance, phase}, {kind: 'circle', at, r, phase} or {kind: 'fixed', at}
+  //          at is relative to the root's resting place; stance is the share of the cycle the foot is on the ground
+  //   order  keys back to front; without it, parts are drawn in the order of moves
+  // Phases are parts of a cycle, 0 to 1, so 0.5 is the opposite leg.
+  function wave(w, p) { return w ? w.amp * Math.sin((w.times || 1) * p + 2 * Math.PI * (w.phase || 0)) : 0; }
+  function pathPoint(h, p) {
+    var t = p / (2 * Math.PI) + (h.phase || 0), u = t - Math.floor(t), at = h.at;
+    if (h.kind === 'fixed') return { p: at, lift: 0 };
+    if (h.kind === 'circle') return { p: polar(at, h.r, u * 360), lift: 0 };
+    if (h.kind !== 'step') throw new Error('unknown path ' + h.kind);
+    var st = h.stance || 0.6;
+    if (u < st) return { p: [at[0] + h.stride * (0.5 - u / st), at[1]], lift: 0 };
+    // In the air the foot starts and ends at the ground's speed, so it neither skids nor stamps.
+    var v = (u - st) / (1 - st), m = -(1 - st) / st, v2 = v * v, v3 = v2 * v;
+    var x = -0.5 * (2 * v3 - 3 * v2 + 1) + m * (v3 - 2 * v2 + v) + 0.5 * (-2 * v3 + 3 * v2) + m * (v3 - v2);
+    var up = Math.pow(Math.sin(Math.PI * v), 2);
+    return { p: [at[0] + h.stride * x, at[1] - h.lift * up], lift: up };
+  }
+  Rig.clip = function (name) {
+    return function (kit, p) {
+      var C = kit.clips && kit.clips[name];
+      if (!C) throw new Error('this kit has no clip called ' + name);
+      var rest = C.root.at, root = [rest[0], rest[1] + wave(C.root.bob, p)], placed = {}, items = [], checks = [];
+      function where(on) {
+        if (!on || on === 'root') return root;
+        if (typeof on !== 'string') return on;
+        var bits = on.split(':'), it = placed[bits[0]];
+        if (!it) throw new Error('clip ' + name + ': ' + on + ' is used before it is placed');
+        var j = kit.parts[it.part].at[bits[1]];
+        if (!j) throw new Error('clip ' + name + ': no joint ' + on);
+        var a = it.deg * D2R, c = Math.cos(a), s = Math.sin(a);
+        return [it.x + c * j[0] - s * j[1], it.y + s * j[0] + c * j[1]];
+      }
+      function put(key, part, at, deg, far) { items.push(placed[key] = { key: key, part: part, x: at[0], y: at[1], deg: deg, far: !!far }); }
+      C.moves.forEach(function (m) {
+        var at = where(m.on);
+        if (m.nudge) at = add(at, m.nudge);
+        if (!m.limb) { put(m.key, m.part, at, (m.relative ? placed[m.on.split(':')[0]].deg : 0) + (m.angle || 0) + (m.spin || 0) * p / D2R + wave(m.swing, p), m.far); return; }
+        var h = pathPoint(m.path, p), to = add(rest, h.p), back = m.bend === 'back';
+        var k = ik2(at, to, m.lengths[0], m.lengths[1], function (c1, c2) {
+          var one = Math.cos(c1) >= Math.cos(c2) ? c1 : c2, two = one === c1 ? c2 : c1;
+          return back ? two : one;
+        });
+        checks.push({ limb: m.key + (m.joint ? ' ' + m.joint : ' leg'), ik: k });
+        put(m.key + '-upper', m.limb[0], at, k.a1, m.far);
+        put(m.key + '-lower', m.limb[1], k.mid, k.a2, m.far);
+        if (m.limb[2]) put(m.key + '-end', m.limb[2], polar(k.mid, m.lengths[1], k.a2), (m.end_angle || 0) + (m.end_lift || 0) * h.lift, m.far);
+      });
+      if (C.order) {
+        C.order.forEach(function (k) { if (!placed[k]) throw new Error('clip ' + name + ': order names ' + k + ', which is not placed'); });
+        items.sort(function (a, b) { return C.order.indexOf(a.key) - C.order.indexOf(b.key); });
+      }
+      return { items: items, checks: checks, anchors: { root: root } };
+    };
+  };
+
+  /* ---------- outfits and sizes ---------- */
+
+  function rgb(hex) { var n = parseInt(hex.slice(1), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; }
+  // Colour as hue (degrees), saturation and brightness (0 to 1).
+  function hsv(r, g, b) {
+    var x = Math.max(r, g, b), n = Math.min(r, g, b), d = x - n, h = 0;
+    if (d) h = x === r ? ((g - b) / d + 6) % 6 : x === g ? (b - r) / d + 2 : (r - g) / d + 4;
+    return [h * 60, x ? d / x : 0, x / 255];
+  }
+
+  // A light copy of a loaded kit. opts.scale: screen pixels per kit unit, so big pictures are shrunk once instead of on
+  // every frame. opts.recolor: [{parts, hue: [from, to], sat: [from, to], from: '#hex', to: '#hex'}]: pixels in that range
+  // of hue and saturation change from one colour to the other and keep their light and dark, so outlines stay dark.
+  Rig.dress = function (kit, opts) {
+    var out = {}, scale = opts.scale || 0;
+    Object.keys(kit).forEach(function (k) { out[k] = kit[k]; });
+    out.parts = {};
+    Object.keys(kit.parts).forEach(function (name) {
+      var p = kit.parts[name], q = {};
+      Object.keys(p).forEach(function (k) { q[k] = p[k]; });
+      var w0 = p.img.naturalWidth || p.img.width, h0 = p.img.naturalHeight || p.img.height;
+      var f = scale ? Math.min(1, Math.hypot(p.m[0], p.m[1]) * scale) : 1;
+      var w = Math.max(1, Math.round(w0 * f)), h = Math.max(1, Math.round(h0 * f));
+      // Halve in steps, so thin outlines survive a big reduction.
+      var src = p.img, sw = w0, sh = h0, c, g;
+      do {
+        var tw = Math.max(w, Math.ceil(sw / 2)), th = Math.max(h, Math.ceil(sh / 2));
+        c = document.createElement('canvas'); c.width = tw; c.height = th;
+        g = c.getContext('2d'); g.imageSmoothingQuality = 'high';
+        g.drawImage(src, 0, 0, sw, sh, 0, 0, tw, th);
+        src = c; sw = tw; sh = th;
+      } while (sw > w || sh > h);
+      (opts.recolor || []).forEach(function (rc) {
+        if (rc.parts && rc.parts.indexOf(name) < 0) return;
+        var A = rgb(rc.from), B = rgb(rc.to), im = g.getImageData(0, 0, w, h), d = im.data;
+        for (var i = 0; i < d.length; i += 4) {
+          if (!d[i + 3]) continue;
+          var v = hsv(d[i], d[i + 1], d[i + 2]);
+          if (v[0] < rc.hue[0] || v[0] > rc.hue[1] || v[1] < rc.sat[0] || v[1] > rc.sat[1]) continue;
+          for (var j = 0; j < 3; j++) d[i + j] = Math.min(255, d[i + j] * B[j] / A[j]);
+        }
+        g.putImageData(im, 0, 0);
+      });
+      q.img = c;
+      q.m = [p.m[0] * w0 / w, p.m[1] * w0 / w, p.m[2] * h0 / h, p.m[3] * h0 / h, p.m[4], p.m[5]];
+      q.dark = shaded(c, w, h, (kit.rig && kit.rig.far_shade) || 0.32);
+      out.parts[name] = q;
+    });
+    return out;
   };
 
   /* ---------- proportion checker ---------- */

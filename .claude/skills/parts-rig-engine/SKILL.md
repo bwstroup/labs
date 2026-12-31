@@ -5,7 +5,7 @@ description: Use when Bryan brings a new flat cartoon picture (a rider, an anima
 
 # Parts rig engine: picture → parts → motion
 
-The method and the numbers live in `shared/rig/DESIGN.md` (read sections 2, 7 and 8 first) and the worked example is `shared/rig/kits/bike-rider-flat/`. This skill adds only what is easy to miss.
+Follow the eight steps in `shared/rig/PLAYBOOK.md`; each has a gate. The method and the numbers live in `shared/rig/DESIGN.md` (read sections 2, 7 and 8 first) and the worked example is `shared/rig/kits/bike-rider-flat/`. This skill adds only what is easy to miss.
 
 ## Order of work
 
@@ -29,11 +29,15 @@ The method and the numbers live in `shared/rig/DESIGN.md` (read sections 2, 7 an
 | A circle search picks a tiny ring | Dense outlines; score the ring against lighter pixels just inside and outside it |
 | Playground part comes out too thin or lumpy | It copies the reference's proportions: draw a clean reference (flat colour, dark outline) with the right length-to-thickness ratio measured from the cut part, and name the file with the prompt |
 | A limb from Playground ends square at the hip or shoulder ("no hips") | `round_end` in the cutout recipe: a disc centred on the joint, a little wider than the limb, looks the same at every angle |
+| Waist narrower than the stomach, or a gap between shirt and legs | A join part behind the near leg plus a soft-edged fill in front of it (`13-hips`, `14-hips-front`); see `drawn-parts.js` |
+| A hand shows the wrong side | Say which side the viewer sees. On a rider facing right, the near hand shows its heel and little finger, never the thumb |
 | Playground part is a slightly different colour | `match` in the cutout recipe: sample its colour and the neighbouring part's |
 | `cutout.py` frame kind puts an axle in the wrong place | Measure the centres of the grey axle dots, then use the `points` kind (see `pg-frame-b` in `cutout.json`). Always look at the numbers: `bb` off by more than 1% usually means a bad axle |
 | Rider sits on the saddle nose | Mark the saddle where the source rider sits (about a quarter of the way from the back), not above the post |
 
 ## Motion (decision 3)
+
+A new motion is a clip in the kit (`Rig.clip`), not new code. Write it, then look at a whole cycle with `node tools/rig/still.js <kit.json> out.png <clip>`. Add it to the list in `PLAYBOOK.md`.
 
 There is one driver number per motion (crank angle, step phase). Smoothness comes from pace easing (built in), then secondary motion from the same number, then blended key poses. Video is used only to measure numbers once, never as a live driver.
 

@@ -2,6 +2,8 @@
 
 Newest first. One line per change: date, who (Code or Chat), what changed.
 
+- 2026-12-31 · Code · v9 (release 1.3.0). Bryan's notes on the rider: the waist was half the width of the stomach, and the near hand showed the wrong side. New hips (`13-hips`, `14-hips-front`) join the shirt to both legs at every angle, and the hand is drawn from its heel side (`drawn-parts.js`). New in the engine: `Rig.clip` makes motions from data in the kit (spin, swing, bob, limbs that follow a path), `Rig.dress` recolours and resizes a kit. First clip: a walk (`kit-walk.json`, a draft). `PLAYBOOK.md` sets out the eight steps for any new picture, and `tools/rig/still.js` checks a kit without a browser. Not tried on a real iPad.
+
 - 2026-12-31 · Code · v8 (release 1.2.5). Bryan: "he has no hips". The Playground thigh ended square, leaving a gap under the shirt. `cutout.py` gains `round_end`: a round end centred on a joint, the same at every angle; the thigh now has a seat at the hip, a little wider than the leg, that fills up to the shirt.
 
 - 2026-12-31 · Code · v7 (release 1.2.4). Playground thigh (run 3a, from a tapered drawn reference) fitted in `kit-playground-body.json`, colour-matched. The dark specks at the knee are gone. Only the torso and upper arm are still cut from the original picture. All motion checks pass.
