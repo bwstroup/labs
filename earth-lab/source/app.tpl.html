@@ -1657,7 +1657,7 @@ function showBadges() {
   const o = document.createElement('div'); o.className = 'over';
   o.innerHTML = `<div class="box" role="dialog" aria-modal="true" aria-label="Stars and badges">
     <div class="row" style="justify-content:space-between"><h2>${starCount()} stars</h2><button class="btn alt" data-close>Close</button></div>
-    <p class="muted">Each station gives one star per level, so there are ${total} stars in the zones built so far.</p>
+    <p class="muted">Each station gives one star per level, so there are ${total} stars in all eight zones.</p>
     ${open.map(z => `<h3>${esc(z.name)} badges <span class="muted" style="font-size:15px">· ${zoneStars(z.id)} of ${W[z.id].stations.length * 3} stars</span></h3>
     <div class="badges">${W[z.id].stations.map(s => s.badge).map(b => `<div class="bdg ${S.badges[b] ? '' : 'off'}">${badgeSvg(b)}<span>${esc(b)}</span></div>`).join('')}</div>`).join('')}</div>`;
   o.addEventListener('click', e => { if (e.target === o || e.target.closest('[data-close]')) o.remove(); });
