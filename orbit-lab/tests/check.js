@@ -65,6 +65,12 @@ function mr(n) { if (n < 2) return false; for (const p of [2, 3, 5, 7, 11, 13]) 
     const T = window.__nt, D = window.NT_DATA, r = {};
     /* Number Facts: the card's kind words, factors and divisors for 0 to 3,000 and every number with a fun fact */
     const nfNums = [...new Set([...Array.from({ length: 3001 }, (_, i) => i), ...T.nfFactList()])];
+    /* Big Numbers: what the page shows for every rung, every rice square, the names and the sand stops */
+    { const B = window.__bn, BD = window.BN_DATA;
+      r.bn = { data: BD, rungs: BD.ladder.map(it => ({ label: B.bnLabel(it), str: B.bnStr(it), digits: B.bnDigits(it), prime: B.bnPrime(it), even: B.bnEven(it), ds: B.bnDigitSum(it), kinds: B.bnKinds(it), count: B.bnCount(it) })),
+        rice: Array.from({ length: 64 }, (_, j) => { const q = B.bnRiceSquare(j + 1); return { on: q.on.toString(), sofar: q.sofar.toString(), before: q.before.toString(), w: q.weight }; }),
+        rounds: Array.from({ length: 30 }, () => { const R = B.bnZeroRound(); return R.qs.map(q => ({ ...q, ch: B.bnZeroChoices(q) })); }),
+        sand: Array.from({ length: 101 }, (_, k) => { const x = B.bnSandAt(k); return { at: x.at && x.at.k, below: x.below && x.below.k, above: x.above && x.above.k }; }) }; }
     r.nf = { facts: window.NF_DATA.facts, list: T.nfFactList(), rows: nfNums.map(n => ({ n, kinds: T.nfKinds(n), f: n > 1 ? T.nfFactors(n) : [], d: T.nfDivs(n) })) };
     r.data = D ? { n: D.anomalies.length, ids: D.anomalies.map(a => a.id), bad: D.anomalies.filter(a => !a.id || !a.title || !a.fact || !a.where || !a.fam).map(a => a.id || '?'),
       rect: D.rectNumbers, sieveTo: D.sieveTo, qs: D.sieveQuestions.length } : null;
@@ -170,7 +176,7 @@ function mr(n) { if (n < 2) return false; for (const p of [2, 3, 5, 7, 11, 13]) 
   ok('the Number Telescope and the space zones load from their own files', out.split.startNT === 'function' && out.split.startSolar === 'function');
   ok('Shape Forge and Pi Vault show as moved cards on the star map', JSON.stringify(out.split.zones) === '["shapes","pi"]', JSON.stringify(out.split.zones));
   ok('no code left from the moved zones', !out.split.gone.length, out.split.gone.join(', '));
-  ok('Number Telescope tabs: Hunt, Explore (with Number Facts), Collect, and no Fractals tab', JSON.stringify(out.split.groups) === JSON.stringify(['Hunt:cadet,pilot,cmd', 'Explore:light,spiral,facts', 'Collect:log,dad']) && !out.split.tabs.includes('frac'), JSON.stringify(out.split.groups));
+  ok('Number Telescope tabs: Hunt, Explore (with Number Facts and Big Numbers), Collect, and no Fractals tab', JSON.stringify(out.split.groups) === JSON.stringify(['Hunt:cadet,pilot,cmd', 'Explore:light,spiral,facts,big', 'Collect:log,dad']) && !out.split.tabs.includes('frac'), JSON.stringify(out.split.groups));
   const fs = require('fs'), dir = path.join(__dirname, '..');
   const files = ['index.html', 'number-telescope.js', 'space-zones.js', 'number-telescope-data.js'].map(f => [f, fs.readFileSync(path.join(dir, f), 'utf8')]);
   const left = files.flatMap(([f, t]) => ['startShapes', 'startPi', 'calcBox', 'ntFracView', 'ntPascal', 'PI_GOALS', "'frac'"].filter(w => t.includes(w)).map(w => f + ': ' + w));
@@ -179,6 +185,88 @@ function mr(n) { if (n < 2) return false; for (const p of [2, 3, 5, 7, 11, 13]) 
   /* 6. spiral */
   ok('spiral: 40,401 numbers on distinct squares, each one step from the last', out.spiral.dup === 0 && out.spiral.far === 0 && out.spiral.steps === 0, JSON.stringify(out.spiral));
   ok('spiral: 1 in the middle, 2 to its right, 3 above 2, 9 on the corner', JSON.stringify(out.spiral.first) === JSON.stringify([[0, 0], [1, 0], [1, -1], [0, -1], [-1, -1], [1, 1], [2, 1]]), JSON.stringify(out.spiral.first));
+  /* 8. Big Numbers: every claim worked out again here, in BigInt, apart from the page */
+  { const bn = out.bn, L = bn.data.ladder, big = it => it.v ? BigInt(it.v) : BigInt(it.pow[0]) ** BigInt(it.pow[1]) - BigInt(it.pow[2]);
+    const mp = (b, e, m) => { let r = 1n; b %= m; while (e > 0n) { if (e & 1n) r = r * b % m; b = b * b % m; e >>= 1n; } return r; };
+    const isP = n => { if (n < 2n) return false; for (let p = 2n; p < 2000n && p * p <= n; p++) if (n % p === 0n) return false; if (n < 4000000n) return true;
+      let d = n - 1n, r = 0; while (!(d & 1n)) { d >>= 1n; r++; } outer: for (const a of [2n, 3n, 5n, 7n, 11n, 13n, 17n, 19n, 23n, 29n, 31n, 37n]) { let x = mp(a, d, n); if (x === 1n || x === n - 1n) continue; for (let i = 1; i < r; i++) { x = x * x % n; if (x === n - 1n) continue outer; } return false; } return true; };
+    const unsup = t => t.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g, m => '^' + [...m].map(c => '⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(c)).join(''));
+    const small = L.filter(it => it.v || it.pow[1] * Math.log10(it.pow[0]) <= 400);
+    const bad = [];
+    /* the ladder climbs */
+    for (let i = 1; i < L.length; i++) { const a = L[i - 1], b = L[i]; const la = a.v ? Math.log10(+a.v) : a.pow[1] * Math.log10(a.pow[0]), lb = b.v ? Math.log10(+b.v) : b.pow[1] * Math.log10(b.pow[0]); if (!(lb > la)) bad.push(`ladder order at ${i}`); }
+    if (!(L[0].v && +L[0].v > 999999)) bad.push('the ladder should start above 999,999');
+    /* digits, written out, even/odd, digit sum, prime */
+    L.forEach((it, i) => { const R = bn.rungs[i];
+      if (it.v || it.pow[1] * Math.log10(it.pow[0]) <= 400) { const v = big(it), s = v.toString();
+        if (R.str !== s) bad.push(`${R.label}: written out`); if (R.digits !== s.length) bad.push(`${R.label}: digits ${R.digits}`);
+        if (R.ds !== [...s].reduce((a, d) => a + +d, 0)) bad.push(`${R.label}: digit sum`); if (R.even !== (v % 2n === 0n)) bad.push(`${R.label}: even/odd`);
+        const p = s.length <= 25 ? isP(v) : false; if (R.prime !== p) bad.push(`${R.label}: prime ${R.prime} vs ${p}`);
+        if (it.factors) { const fs = unsup(it.factors).replace(/,/g, '').split(' × ').map(t => { const [b, e] = t.split('^'); return [BigInt(b), BigInt(e || 1)]; });
+          if (fs.reduce((a, [b, e]) => a * b ** e, 1n) !== v || !fs.every(([b]) => isP(b))) bad.push(`${R.label}: factors ${it.factors}`); }
+        else if (!p) bad.push(`${R.label}: a number that is not prime needs its factors`);
+      } else { /* 2^136279841 − 1 */ if (R.digits !== Math.floor(it.pow[1] * Math.log10(2)) + 1 || R.digits !== 41024320) bad.push(`${R.label}: digits ${R.digits}`); if (R.prime !== true) bad.push(`${R.label}: should be marked prime`); }
+      if (!R.kinds.includes(R.even ? 'even' : 'odd')) bad.push(`${R.label}: kind words`); });
+    ok(`Big Numbers: ${L.length} rungs, smallest first, each card's digits, factors, digit sum, even/odd and prime worked out again in BigInt`, !bad.length, bad.slice(0, 5).join(' | '));
+    /* the maths in the fun facts */
+    const V = Object.fromEntries(small.map(it => [it.v || it.pow.join(','), big(it)]));
+    const poly = s => [...s].every((_, i) => BigInt(s.slice(0, i + 1)) % BigInt(i + 1) === 0n);
+    let rtp = [2n, 3n, 5n, 7n], allR = [...rtp]; while (rtp.length) { rtp = rtp.flatMap(c => [1n, 3n, 7n, 9n].map(d => c * 10n + d).filter(isP)); allR.push(...rtp); }
+    let bigPanSq = 0n; for (let r = 99380n; r > 31622n; r--) { const q = (r * r).toString(); if ([...q].sort().join('') === '0123456789') { bigPanSq = r * r; break; } }
+    const desc = s => [...s].every((c, i) => [...s].filter(x => +x === i).length === +c);
+    const claims = [
+      ['1,000,000 = 100³', V['1000000'] === 100n ** 3n],
+      ['3,628,800 = 10 × 9 × ... × 1', V['3628800'] === [...Array(10)].reduce((a, _, i) => a * BigInt(i + 1), 1n)],
+      ['12,345,679 × 9 = 111,111,111', V['12345679'] * 9n === 111111111n],
+      ['16,777,216 = 2²⁴', V['16777216'] === 2n ** 24n],
+      ['31,536,000 = seconds in 365 days', V['31536000'] === 365n * 24n * 3600n],
+      ['73,939,133: every right-chop is prime, and it is the biggest such number', isP(73939133n) && [7n, 73n, 739n, 7393n, 73939n, 739391n, 7393913n].every(isP) && allR.reduce((a, b) => a > b ? a : b) === 73939133n],
+      ['111,111,111² = 12,345,678,987,654,321', V['111111111'] ** 2n === 12345678987654321n],
+      ['381,654,729 uses 1 to 9 once and is polydivisible', [...'381654729'].sort().join('') === '123456789' && poly('381654729')],
+      ['1,000,000,000 = a thousand millions', V['1000000000'] === 1000n * 1000000n],
+      ['1,234,567,891 is prime', isP(1234567891n)],
+      ['2,147,483,647 = 2³¹ − 1, prime', V['2147483647'] === 2n ** 31n - 1n && isP(2147483647n)],
+      ['3,816,547,290 uses 0 to 9 once, polydivisible, and the only one', [...'3816547290'].sort().join('') === '0123456789' && poly('3816547290') && (() => { let n = 0; const go = (s, left) => { if (!left.length) { n++; return; } for (const d of left) { const t = s + d; if (t[0] === '0') continue; if (BigInt(t) % BigInt(t.length) === 0n) go(t, left.filter(x => x !== d)); } }; go('', [...'0123456789']); return n === 1; })()],
+      ['4,294,967,296 = 2³², the grains on square 33', V['4294967296'] === 2n ** 32n && bn.rice[32].on === '4294967296'],
+      ['6,210,001,000 describes itself', desc('6210001000')],
+      ['9,814,072,356 = 99,066², the biggest 0-to-9 square', V['9814072356'] === 99066n ** 2n && bigPanSq === 9814072356n],
+      ['1,000,000,000,000 = 999,999,999,999 + 1', V['1000000000000'] === 999999999999n + 1n],
+      ['1,000,000,000,000,000 = a thousand trillions', V['1000000000000000'] === 1000n * 10n ** 12n],
+      ['nineteen 1s, prime', V['1111111111111111111'] === (10n ** 19n - 1n) / 9n && isP(V['1111111111111111111'])],
+      ['2⁶⁴ − 1 = every grain on the board', V['18446744073709551615'] === 2n ** 64n - 1n && bn.rice[63].sofar === V['18446744073709551615'].toString()],
+      ['a googol has 100 zeros, more than 10⁸⁰', bn.rungs[22].str === '1' + '0'.repeat(100)],
+      ['a centillion has 303 zeros', bn.rungs[23].str === '1' + '0'.repeat(303)],
+      ['2¹³⁶²⁷⁹⁸⁴¹ − 1 has 41,024,320 digits', Math.floor(136279841 * Math.log10(2)) + 1 === 41024320],
+      ['Counting to a billion takes about 32 years', bn.rungs[9].count === 'about 32 years'],
+      ['Counting to a million takes about 12 days', bn.rungs[0].count === 'about 12 days'],
+    ];
+    const badC = claims.filter(c => c[1] !== true).map(c => c[0]);
+    ok(`Big Numbers: ${claims.length} maths claims in the fun facts worked out again here`, !badC.length, badC.join(' | '));
+    ok('Big Numbers: the world facts are listed here with their source (people 8 billion: UN, Nov 2022; speed of light: SI definition, 1983; Euler 1772; Archimedes, The Sand Reckoner; biggest prime: GIMPS, Oct 2024)', ['8000000000', '299792458', '2147483647'].every(v => L.some(it => it.v === v)) && L.some(it => it.pow && it.pow[1] === 63) && L.some(it => it.pow && it.pow[1] === 136279841));
+    /* rice on the chessboard */
+    const badR = [];
+    bn.rice.forEach((q, j) => { const k = BigInt(j + 1); if (q.on !== (2n ** (k - 1n)).toString() || q.sofar !== (2n ** k - 1n).toString() || BigInt(q.before) + 1n !== BigInt(q.on)) badR.push(`square ${j + 1}`); });
+    const W = k => bn.rice[k - 1].w;
+    if (W(8)[1] !== 'a pinch') badR.push('square 8 should be a pinch: ' + W(8));
+    if (!/^about 1\.6 bags/.test(W(16)[1])) badR.push('square 16 should be a small bag: ' + W(16));
+    if (W(32)[0] !== '110 tonnes' || !/^about 4\.3 big trucks/.test(W(32)[1])) badR.push('square 32: ' + W(32));
+    if (W(64)[1] !== 'about 600 years of the whole world’s rice harvest') badR.push('square 64: ' + W(64));
+    if ((2 ** 64 - 1) * 25e-9 / 7e8 < 500 || (2 ** 64 - 1) * 25e-9 / 9e8 < 500) badR.push('the whole board should be over 500 years of harvest even if the harvest is 700 to 900 million tonnes');
+    ok('Rice on the chessboard: all 64 squares double, each holds one more than all before, and the weights match the doc (a pinch, a small bag, a few truckloads, hundreds of years of harvest)', !badR.length, badR.join(' | '));
+    /* name the zeros */
+    const N = bn.data.names, badZ = [];
+    if (JSON.stringify(N.map(n => n[1])) !== JSON.stringify([6, 9, 12, 15, 18, 21, 24, 27, 30, 33, 100, 303])) badZ.push('names and zeros');
+    for (const R of bn.rounds) { if (R.length !== bn.data.zeros.rounds) badZ.push('round length');
+      for (const q of R) { const right = q.type === 'name' ? q.ch.filter(c => c === q.name) : q.ch.filter(c => +c === q.z);
+        if (right.length !== 1 || new Set(q.ch).size !== q.ch.length || q.ch.length !== 4) badZ.push(`${q.name} ${q.type}: ${q.ch}`);
+        if (q.type === 'zeros' && q.ch.some(c => +c <= 0)) badZ.push('zero choices must be positive'); } }
+    ok('Name the zeros: 12 short-scale names with the right zeros; 30 rounds of 8, each with 4 different answers and exactly one right', !badZ.length, badZ.slice(0, 4).join(' | '));
+    /* sand */
+    const S = bn.data.sand, badS = [];
+    if (S[0].k !== 0 || S[S.length - 1].k !== 100 || S.some((x, i) => i && x.k <= S[i - 1].k)) badS.push('landmarks out of order');
+    bn.sand.forEach((x, k) => { const at = S.find(y => y.k === k); if ((at ? at.k : null) !== x.at) badS.push(`at ${k}`); if (!at && (x.below == null || x.below >= k)) badS.push(`below ${k}`); });
+    ok("Archimedes' sand: 10 landmarks from 10⁰ to 10¹⁰⁰ in order; every step from 0 to 100 shows its landmark or the ones either side", !badS.length, badS.slice(0, 4).join(' | '));
+  }
   /* 7. Number Facts */
   { const NC = require('./number-facts-checks.js'), C = NC.CHECKS, nf = out.nf, nums = Object.keys(nf.facts).map(Number);
     ok(`Number Facts: ${nums.length} fun facts, every one for a number from 0 to 999,999`, nums.length >= 140 && nums.every(n => Number.isInteger(n) && n >= 0 && n <= 999999), String(nums.length));
