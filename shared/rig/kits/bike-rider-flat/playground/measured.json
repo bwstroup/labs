@@ -362,5 +362,23 @@
   },
   "file": "playground/pg-shin-3.webp",
   "src": "source/pg-shin-3.png"
+ },
+ "pg-thigh-3a": {
+  "size": [
+   640,
+   248
+  ],
+  "points": {
+   "hip": [
+    48.4,
+    124.1
+   ],
+   "knee": [
+    538.9,
+    124.5
+   ]
+  },
+  "file": "playground/pg-thigh-3a.webp",
+  "src": "source/pg-thigh-3a.png"
  }
 }

@@ -275,5 +275,34 @@
    "within": 60,
    "note": "Playground navy shifted to the thigh's trouser navy"
   }
+ },
+ "pg-thigh-3a": {
+  "src": "source/pg-thigh-3a.png",
+  "kind": "points",
+  "points": {
+   "hip": [
+    192,
+    511
+   ],
+   "knee": [
+    769,
+    511.5
+   ]
+  },
+  "match": {
+   "from": [
+    28,
+    40,
+    92
+   ],
+   "to": [
+    20,
+    40,
+    77
+   ],
+   "within": 60,
+   "note": "Playground navy shifted to the trouser navy"
+  },
+  "note": "Knee: centre of the round end (measured). Hip: 50 px in from the flat end: thickness then matches the cut thigh (about 90 units) and the end stays under the torso."
  }
 }
