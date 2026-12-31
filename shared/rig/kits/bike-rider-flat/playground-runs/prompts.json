@@ -71,10 +71,12 @@
   },
   {
    "file": "11-shin",
-   "prompt": "straight navy blue trouser leg lying flat, rounded ends, empty clothing, flat cartoon, thick dark outline, flat colors, plain cream background, nothing else, no shadow, no text.",
-   "reference": "references/11-shin.png",
-   "words": 27,
-   "prompt_v1": "boy's lower leg in navy trousers, lying straight and flat, rounded ends, no shoe, flat cartoon, thick dark outline, flat colors, plain cream background, nothing else, no shadow, no text."
+   "prompt": "thick straight navy blue trouser leg, as wide as a thigh, slightly narrower at the right end, lying flat, rounded ends, empty clothing, flat cartoon, thick dark outline, flat colors, plain cream background, nothing else, no shadow, no text.",
+   "reference": "references/11-shin-v2.png",
+   "words": 39,
+   "prompt_v1": "boy's lower leg in navy trousers, lying straight and flat, rounded ends, no shoe, flat cartoon, thick dark outline, flat colors, plain cream background, nothing else, no shadow, no text.",
+   "prompt_v2": "straight navy blue trouser leg lying flat, rounded ends, empty clothing, flat cartoon, thick dark outline, flat colors, plain cream background, nothing else, no shadow, no text.",
+   "why": "Run 2 drew a thin stick (half the thigh's thickness). New reference is a drawn tapered bar, about 3 times as long as it is wide."
   },
   {
    "file": "12-shoe",
