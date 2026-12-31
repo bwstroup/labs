@@ -3,7 +3,8 @@
  "apps": {
   "code-lab": "Code Lab",
   "life-lab": "Life Lab",
-  "matter-and-motion": "Matter and Motion"
+  "matter-and-motion": "Matter and Motion",
+  "setup": "Setup"
  },
  "cards": {
   "code-lab/A0/a0-deep-blue": {
@@ -701,6 +702,18 @@
    "title": "Spacetime and the relativity of now",
    "level": "L2",
    "app": "Matter and Motion"
+  },
+  "setup/F1/f1-finder": {
+   "file": "setup/content/topics/f1-finder.json",
+   "title": "Fastener finder",
+   "level": "L1",
+   "app": "Setup"
+  },
+  "setup/S1/s1-setup": {
+   "file": "setup/content/topics/s1-setup.json",
+   "title": "Set up the job",
+   "level": "L1",
+   "app": "Setup"
   }
  },
  "outside": {
@@ -752,6 +765,16 @@
   "engineering-lab/EE/ee9": {
    "url": "https://bwstroup.github.io/labs/engineering-lab/#ee9",
    "title": "The transistor: a switch with no moving parts",
+   "app": "Engineering Lab"
+  },
+  "engineering-lab/ME/me4": {
+   "url": "https://bwstroup.github.io/labs/engineering-lab/#me4",
+   "title": "Mechanics of materials: stress, strain and stiffness",
+   "app": "Engineering Lab"
+  },
+  "engineering-lab/SV/s11": {
+   "url": "https://bwstroup.github.io/labs/engineering-lab/#s11",
+   "title": "Design, risk and the factor of safety",
    "app": "Engineering Lab"
   },
   "math-lab/MATH/disc": {

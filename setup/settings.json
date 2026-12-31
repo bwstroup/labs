@@ -1,0 +1,15 @@
+{
+ "app": "setup",
+ "engine": "v1",
+ "layout": "steps",
+ "look": {
+  "accent1": "copper-deep",
+  "accent2": "patina",
+  "titleFont": { "family": "\"Zilla Slab\", Georgia, serif" }
+ },
+ "blocks": ["interactive", "idea", "mechanism", "try", "practice", "mission", "threads", "reading"],
+ "blockNames": { "interactive": "Do it", "idea": "Idea", "mechanism": "How it works", "try": "Try it", "practice": "Practice", "mission": "At the bench", "threads": "Links", "reading": "Sources" },
+ "scripts": ["finder.js", "bench.js"],
+ "credits": "credits.json",
+ "backButton": true
+}

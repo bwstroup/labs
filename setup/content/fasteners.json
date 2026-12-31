@@ -1,0 +1,192 @@
+{
+ "about": "Everything the fastener finder knows. finder.js holds no numbers: change a size or a rule here. Every number sits next to a src, and every src is listed under sources. Lengths are inches, loads are pounds.",
+ "sources": {
+  "handbook": { "name": "USDA Wood Handbook, chapter 8, Fastenings (FPL-GTR-282, 2021)", "url": "https://www.fpl.fs.usda.gov/documnts/fplgtr/fplgtr282/chapter_08_fpl_gtr282.pdf", "opened": "2026-12-30" },
+  "mcfeelys": { "name": "McFeely's screw drilling chart", "url": "https://www.mcfeelys.com/drilling_chart", "opened": "2026-12-24" },
+  "snaptoggle": { "name": "SNAPTOGGLE heavy-duty toggle bolts, maker's data sheet", "url": "https://cdn.shopify.com/s/files/1/2175/8813/files/SNAPTOGGLE_-Heavy-Duty-Toggle-Bolts.pdf", "opened": "2026-12-24" },
+  "tapcon": { "name": "Tapcon anchors, maker's submittal sheet", "url": "https://www.buildsite.com/pdf/itwredhead/Tapcon-Anchors-Submittal-Sheet-2890064.pdf", "opened": "2026-12-24" },
+  "tapcon-install": { "name": "Tapcon anchors, maker's installation instructions", "url": "https://www.buildsite.com/pdf/itwredhead/Tapcon-Anchors-Installation-Instructions-2088905.pdf", "opened": "2026-12-24" },
+  "materials": { "name": "Bolt Depot, fastener materials", "url": "https://www.boltdepot.com/Fastener-Information/Materials-and-Grades/Materials", "opened": "2026-12-30" },
+  "types": { "name": "Bolt Depot, fastener type chart", "url": "https://www.boltdepot.com/fastener-information/Type-Chart", "opened": "2026-12-30" },
+  "treated": { "name": "Simpson Strong-Tie, pressure-treated wood questions", "url": "https://www.strongtie.com/products/product-use-information/corrosion-information/pressure-treated-wood-faq", "opened": "2026-12-24" },
+  "drivers": { "name": "This Old House, impact driver or drill", "url": "https://www.thisoldhouse.com/tools/reviews/impact-driver-vs-drill", "opened": "2026-12-24" },
+  "drywall-screws": { "name": "Family Handyman, drywall screws", "url": "https://www.familyhandyman.com/?p=17772", "opened": "2026-12-24" },
+  "ledger": { "name": "American Wood Council, deck connections", "url": "https://web-media.awc.org/wp-content/uploads/2021/12/17210657/AWC_DeckConnection_20200520_AWCWebsite.pdf", "opened": "2026-12-24" },
+  "shop": { "name": "Bryan's shop rule: twice the top piece's thickness in the base, then one size up" },
+  "guide": { "name": "Bryan's own hardware guide" },
+  "app": { "name": "Setup's own cautious setting, not a sourced fact" }
+ },
+ "rules": {
+  "depthDiameters": { "value": 7, "src": "handbook", "why": "The Handbook's sideways strength for a wood screw needs this many shank diameters in the base." },
+  "depthTop": { "value": 2, "src": "shop", "why": "Twice the top piece's thickness in the base." },
+  "roundUpTo": { "value": 0.125, "src": "app", "why": "Lengths are rounded up to the next eighth." },
+  "tape": { "value": 0.0625, "src": "app", "why": "Distances to mark are rounded up to the next sixteenth, the finest line on most tapes." }
+ },
+ "inputs": {
+  "top": { "label": "Top piece", "value": 0.75, "min": 0.125, "max": 3, "step": 0.125, "src": "app" },
+  "between": { "label": "In between", "value": 0, "min": 0, "max": 3, "step": 0.125, "src": "app" },
+  "fixture": { "label": "Thing you're fixing", "value": 0.25, "min": 0.125, "max": 2, "step": 0.125, "src": "app" },
+  "wall": { "label": "Drywall", "value": 0.5, "min": 0.375, "max": 1, "step": 0.125, "src": "app" },
+  "back": { "label": "Back piece", "value": 1.5, "min": 0.125, "max": 6, "step": 0.125, "src": "app" },
+  "weight": { "label": "Total weight", "value": 20, "min": 5, "max": 500, "step": 5, "unit": "lb", "src": "app" },
+  "count": { "label": "How many", "value": 2, "min": 1, "max": 12, "step": 1, "unit": "", "src": "app" }
+ },
+ "start": "danger",
+ "questions": {
+  "danger": {
+   "q": "If this let go, could it hurt someone or damage the house?",
+   "opts": [
+    { "t": "No. It would only be a nuisance", "to": "apart" },
+    { "t": "Yes: a TV mount, or anything over people", "stop": "overhead" },
+    { "t": "Yes: a deck, stairs, a railing or framing", "stop": "structure" },
+    { "t": "Yes: gas or house wiring", "stop": "utility" },
+    { "t": "Yes, some other way, or I'm not sure", "stop": "other" }
+   ]
+  },
+  "apart": {
+   "q": "Will it come apart again, or get shaken or swung over and over? And can you reach both sides?",
+   "hint": "A gate, a bench leg, furniture you'll move.",
+   "opts": [
+    { "t": "Yes, and I can reach both sides", "answer": "bolt" },
+    { "t": "No, or I can't reach the back", "to": "base" }
+   ]
+  },
+  "base": {
+   "q": "What are you fastening into?",
+   "hint": "The base is the piece that has to hold: the stud, not the drywall over it.",
+   "opts": [
+    { "t": "Wood, or a stud behind the drywall", "to": "wood" },
+    { "t": "Drywall with no stud behind it", "to": "drywall" },
+    { "t": "Concrete or block", "to": "masonry" },
+    { "t": "Metal", "to": "metal" },
+    { "t": "Plastic, or something else", "answer": "unknown" }
+   ]
+  },
+  "wood": {
+   "q": "How hard will it work?",
+   "hint": "I found no trustworthy cut-off in pounds. If you're not sure, choose the second.",
+   "opts": [
+    { "t": "Light: a small shelf, a hook, trim, hardware", "answer": "wood-light" },
+    { "t": "Heavy: a loaded shelf, something people pull on", "answer": "wood-heavy" }
+   ]
+  },
+  "drywall": {
+   "q": "Does it hang flat and stay put?",
+   "opts": [
+    { "t": "Yes, and a strip or hanger package is rated for its weight", "answer": "hanger" },
+    { "t": "No. It sticks out, gets tugged, or weighs more than that", "answer": "toggle" }
+   ]
+  },
+  "masonry": {
+   "q": "Solid concrete, or block?",
+   "hint": "Block sounds hollow between its webs and has mortar joints.",
+   "opts": [
+    { "t": "Solid concrete", "answer": "concrete" },
+    { "t": "Block", "answer": "block" }
+   ]
+  },
+  "metal": {
+   "q": "Thin sheet, or thick enough to cut threads in?",
+   "hint": "I haven't checked a thickness limit, so test on scrap or ask at the counter.",
+   "opts": [
+    { "t": "Thin sheet", "answer": "sheet" },
+    { "t": "Thick, or I can put a nut on the back", "answer": "machine" }
+   ]
+  }
+ },
+ "stops": {
+  "overhead": { "title": "Stop. Follow the mount's own instructions.", "text": ["Use the hardware that came with it, in the places its instructions name. This finder won't choose a fastener for anything that could fall on someone.", "No instructions? Ask the maker, or have a pro hang it."], "src": ["guide"] },
+  "structure": { "title": "Stop. This one is set by code.", "text": ["Deck ledgers take bolts or lag screws from the code tables, never nails alone. Stairs, railings and framing have tables of their own.", "The building department has the last word."], "src": ["ledger"] },
+  "utility": { "title": "Stop. This is a job for a licensed pro.", "text": ["Gas and house wiring have their own parts and their own rules. This finder doesn't cover them."], "src": ["guide"] },
+  "other": { "title": "Stop. Find the real number first.", "text": ["Look for the maker's load table or the code, or ask a pro.", "If it turns out that a failure would only be a nuisance, start over and answer No."], "src": ["guide"] }
+ },
+ "screws": [
+  { "id": "6", "name": "#6", "shank": 0.138, "src": "handbook", "pilot": { "soft": "3/32", "hard": "7/64", "clear": "9/64", "src": "mcfeelys" } },
+  { "id": "8", "name": "#8", "shank": 0.164, "src": "handbook", "pilot": { "soft": "7/64", "hard": "1/8", "clear": "11/64", "src": "mcfeelys" } },
+  { "id": "10", "name": "#10", "shank": 0.19, "src": "handbook", "pilot": { "soft": "1/8", "hard": "9/64", "clear": "13/64", "src": "mcfeelys" } },
+  { "id": "12", "name": "#12", "shank": 0.216, "src": "handbook", "pilot": { "soft": "9/64", "hard": "5/32", "clear": "7/32", "src": "mcfeelys" } },
+  { "id": "14", "name": "#14", "shank": 0.242, "src": "handbook", "pilot": { "soft": "5/32", "hard": "11/64", "clear": "1/4", "src": "mcfeelys" } }
+ ],
+ "lag": {
+  "id": "lag14", "name": "¼ in lag screw", "shank": 0.25, "src": "handbook",
+  "depthDiameters": { "soft": 11, "hard": 7, "src": "handbook" },
+  "pilot": { "soft": "5/32", "hard": "11/64", "clear": "1/4", "src": "handbook", "why": "Worked out from the Handbook's lead hole: 60% to 75% of the shank in Douglas-fir and Southern pine, 65% to 85% in dense hardwood, the low end for small lags. The hole for the smooth part matches the shank." }
+ },
+ "answers": {
+  "wood-light": { "kind": "wood", "name": "wood screw", "pick": "8", "up": "10", "why": "Threads grip wood along their whole length, and a #8 is the smallest that suits most jobs.", "src": ["types", "guide"] },
+  "wood-heavy": { "kind": "wood", "name": "wood screw", "pick": "10", "up": "lag14", "why": "A thicker shank resists bending and snapping. If you'd use it anyway, go straight to the lag.", "src": ["types", "guide"] },
+  "hanger": { "kind": "simple", "name": "Adhesive strip or picture hanger", "why": "It hangs flat, so nothing pulls it off the wall.", "rows": [["Size", "The rating on the package has to be more than the weight. Go one rating up."], ["Hole and tool", "None, or the small nail in the pack."], ["Watch for", "Anything that gets tugged, like a coat or a towel. Start over and choose the second answer."]], "own": "hanger", "src": ["guide"] },
+  "toggle": { "kind": "anchor", "name": "toggle bolt", "wall": true, "why": "Its bar spreads the load over the back of the drywall. A screw alone has only paper and chalk to hold.", "src": ["snaptoggle"] },
+  "concrete": { "kind": "anchor", "name": "concrete screw", "why": "It cuts its own thread in a drilled hole, so nothing has to expand.", "src": ["tapcon"] },
+  "block": { "kind": "anchor", "name": "concrete screw", "why": "It cuts its own thread in a drilled hole. The loads here are for lightweight block, the weaker kind.", "src": ["tapcon"] },
+  "bolt": { "kind": "bolt", "name": "Bolt and lock nut", "why": "A bolt clamps both pieces, comes apart cleanly, and its lock nut won't shake loose.", "src": ["types", "guide"] },
+  "sheet": { "kind": "simple", "name": "Self-drilling sheet metal screw", "why": "Its point drills the hole and its threads grip the edge of the sheet.", "rows": [["Size", "Not checked. Match the thickness range on the box."], ["Hole and tool", "No pilot hole. Use the drill/driver on a low speed, and wear glasses."], ["Watch for", "Spinning it after it seats. That strips the thin thread."]], "own": "sheet", "src": ["types"] },
+  "machine": { "kind": "simple", "name": "Machine screw", "why": "It threads into a tapped hole, or goes through to a nut.", "rows": [["Size", "Not checked. Match the thread to the tap or the nut."], ["Hole and tool", "Drill and tap, or drill straight through and use a nut and washer."], ["Watch for", "A loose fit on something that shakes. Add a lock nut."]], "own": "machine", "src": ["types"] },
+  "unknown": { "kind": "simple", "name": "Not on the map yet", "why": "I haven't checked fasteners for plastic, tile or glass, so I won't guess.", "rows": [["Try", "Look for a metal or wood part behind it, and fasten into that."], ["Or", "Look for the maker's own part. An adhesive made for that plastic may do better than a screw."]], "src": ["app"] }
+ },
+ "anchors": {
+  "toggle": {
+   "note": "Half-inch drywall. The maker's breaking load, divided by four, as the maker says.",
+   "ratedWall": { "value": 0.5, "src": "snaptoggle", "other": "Load not checked for this wall. The maker's number here is for ½ in drywall only." },
+   "share": { "value": 0.25, "src": "snaptoggle" },
+   "sizes": [
+    { "id": "t316", "name": "³⁄₁₆ in", "breaks": { "pull": 238, "slide": 247, "src": "snaptoggle" } },
+    { "id": "t14", "name": "¼ in", "breaks": { "pull": 265, "slide": 241, "src": "snaptoggle" } }
+   ],
+   "useLower": true,
+   "hole": { "drill": "1/2", "src": "snaptoggle" },
+   "rows": [["Hole", "½ in, for either size."], ["Tool", "Drill the hole, then finish with a hand screwdriver."], ["Behind the wall", "It needs 1⅞ in clear, and a wall ⅜ in to 3⅝ in thick."], ["Bolt length", "Not checked. Read the pack for the thickness it grips."]],
+   "rowsSrc": "snaptoggle"
+  },
+  "concrete": {
+   "note": "Solid concrete, 1 in deep. The maker's breaking load, divided by four, as the maker says.",
+   "share": { "value": 0.25, "src": "tapcon" },
+   "sizes": [
+    { "id": "c316", "name": "³⁄₁₆ in", "drill": "5/32", "breaks": { "pull": 600, "slide": 720, "src": "tapcon" } },
+    { "id": "c14", "name": "¼ in", "drill": "3/16", "breaks": { "pull": 750, "slide": 900, "src": "tapcon" } }
+   ],
+   "embed": { "min": 1, "max": 1.75, "extraHole": 0.25, "src": "tapcon" },
+   "apart": { "c316": "3 in", "c14": "4 in", "src": "tapcon" },
+   "edge": { "c316": "2¼ in", "c14": "3 in", "src": "tapcon" }
+  },
+  "block": {
+   "note": "Lightweight block, 1 in deep. The maker's allowable load, with its safety factor of five already in.",
+   "sizes": [
+    { "id": "c316", "name": "³⁄₁₆ in", "drill": "5/32", "allow": { "pull": 40, "slide": 95, "src": "tapcon" } },
+    { "id": "c14", "name": "¼ in", "drill": "3/16", "allow": { "pull": 45, "slide": 100, "src": "tapcon" } }
+   ],
+   "embed": { "min": 1, "max": 1.75, "extraHole": 0.25, "src": "tapcon" },
+   "apart": { "c316": "3 in", "c14": "4 in", "src": "tapcon" },
+   "edge": { "c316": "4 in", "c14": "4 in", "src": "tapcon" }
+  }
+ },
+ "masonryRows": { "rows": [["Tool", "Hammer drill with a carbide bit. Hammer on for the hole, off for driving."], ["Between the two", "Clean the dust out of the hole."]], "src": "tapcon-install" },
+ "bolts": {
+  "sizes": [
+   { "id": "b14", "name": "¼ in", "d": 0.25, "src": "types" },
+   { "id": "b516", "name": "⁵⁄₁₆ in", "d": 0.3125, "src": "types" },
+   { "id": "b38", "name": "⅜ in", "d": 0.375, "src": "types" },
+   { "id": "b12", "name": "½ in", "d": 0.5, "src": "types" }
+  ],
+  "start": "b38",
+  "end": { "soft": 7, "hard": 5, "src": "handbook" },
+  "edge": { "value": 1.5, "src": "handbook" }
+ },
+ "places": {
+  "dry": { "label": "Dry", "title": "Zinc plated is fine", "text": "It resists rust until the coating is scratched through, and indoors that's enough.", "src": "materials" },
+  "damp": { "label": "Damp", "title": "Treat it as outdoors", "text": "A bathroom, basement or garage that sweats: hot-dip galvanized or stainless.", "src": "app" },
+  "out": { "label": "Outdoors", "title": "Hot-dip galvanized or stainless", "text": "Bright zinc rusts once its thin coating goes.", "src": "materials" },
+  "treated": { "label": "Treated wood", "title": "Hot-dip galvanized or stainless, never touching each other", "text": "The preservative corrodes plain steel and bright zinc. A coated screw is fine only if its box names treated lumber.", "src": "treated" }
+ },
+ "looks": {
+  "flush": { "label": "Flush", "text": "Flat head. Countersink it so the head sits level with the wood.", "src": "types" },
+  "show": { "label": "Head showing", "text": "Pan or washer head, flat underneath. It pulls the top piece down without a countersink.", "src": "types" }
+ },
+ "woods": { "soft": "Softwood", "hard": "Hardwood" },
+ "woodRows": { "driver": "Drill for the holes and a few screws. Impact driver for long screws, with impact-rated bits.", "driverSrc": "drivers", "never": "Never a drywall screw. They're brittle and can snap in wood.", "neverSrc": "drywall-screws", "load": "not checked. I found test loads for screws, and no safe working number.", "loadSrc": "handbook" },
+ "shelf": {
+  "Wood screws": [["6", "#6"], ["8", "#8"], ["10", "#10"], ["12", "#12"], ["14", "#14"], ["lag14", "¼ in lag"]],
+  "Walls": [["hanger", "Strips or hangers"], ["t316", "³⁄₁₆ in toggle"], ["t14", "¼ in toggle"], ["c316", "³⁄₁₆ in concrete screw"], ["c14", "¼ in concrete screw"]],
+  "Bolts and metal": [["b14", "¼ in bolt"], ["b516", "⁵⁄₁₆ in bolt"], ["b38", "⅜ in bolt"], ["b12", "½ in bolt"], ["machine", "Machine screws"], ["sheet", "Self-drilling screws"]]
+ }
+}

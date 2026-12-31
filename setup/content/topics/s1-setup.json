@@ -1,0 +1,159 @@
+{
+ "id": "s1-setup",
+ "module": "S1",
+ "title": "Set up the job",
+ "level": "L1",
+ "prereqs": [],
+ "interactive": {
+  "tool": "bench",
+  "goal": "Fix all seven before you pick up the driver."
+ },
+ "idea": [
+  "Most frustration is built in before the first screw. Seven checks take it out.",
+  "None of them needs skill. They need a few minutes, before you start and not halfway through."
+ ],
+ "mechanism": {
+  "text": [
+   "1. Use the correct tools. Almost all frustration comes from improper or poor-quality tools, and that includes the ones that come in the box.",
+   "2. Get comfortable. Use proper posture, on a seat or on the floor, and wear your PPE: shoes, gloves and safety glasses.",
+   "3. Make sure you can see. Use hands-free lights, and glasses as needed.",
+   "4. Don't fight gravity. Screw from the top, so a fumbled screw doesn't fall on the ground. This isn't always possible.",
+   "5. Stage everything first. All your materials, then all your tools, before you put anything together.",
+   "6. Check the symmetry before you join anything. Look for small differences, like welds, holes, labels and handedness.",
+   "7. Plan plenty of time. Rushing is the root cause of most mistakes."
+  ]
+ },
+ "try": {
+  "q": "Close your eyes and name all seven. Which one do you skip most often?",
+  "a": [
+   "Tools, comfort, light, gravity, staging, symmetry, time.",
+   "Whichever one you left out is probably the one to put on a sticky note by the bench."
+  ]
+ },
+ "practice": {
+  "need": 3,
+  "bank": [
+   {
+    "q": "You're driving a screw up into the underside of a shelf, and it drops for the third time. Which principle?",
+    "opts": [
+     "Get comfortable",
+     "Don't fight gravity",
+     "Stage everything first",
+     "Use the correct tools"
+    ],
+    "a": 1,
+    "why": "Flip the shelf over and the same screw goes in from the top."
+   },
+   {
+    "q": "The door panel is on, and the hinge holes are on the wrong side. Which principle?",
+    "opts": [
+     "Check the symmetry",
+     "Plan plenty of time",
+     "Make sure you can see",
+     "Stage everything first"
+    ],
+    "a": 0,
+    "why": "Two sides that look alike often differ by one hole or a label. Lay them side by side first."
+   },
+   {
+    "q": "Halfway through, you stop to look for the other bag of bolts. Which principle?",
+    "opts": [
+     "Plan plenty of time",
+     "Use the correct tools",
+     "Stage everything first",
+     "Don't fight gravity"
+    ],
+    "a": 2,
+    "why": "Count every part and tool into view before the first one goes together."
+   },
+   {
+    "q": "The bolt head is rounding off under the little key from the box. Which principle?",
+    "opts": [
+     "Get comfortable",
+     "Use the correct tools",
+     "Check the symmetry",
+     "Make sure you can see"
+    ],
+    "a": 1,
+    "why": "A full-size driver that fits the head keeps its grip, and gives your hand something to hold."
+   },
+   {
+    "q": "You're holding a phone light in your teeth. Which principle?",
+    "opts": [
+     "Make sure you can see",
+     "Stage everything first",
+     "Plan plenty of time",
+     "Don't fight gravity"
+    ],
+    "a": 0,
+    "why": "A headlamp or a clamp light leaves both hands, and your teeth, free."
+   },
+   {
+    "q": "Guests come in twenty minutes, and there's one shelf to go. Which principle?",
+    "opts": [
+     "Get comfortable",
+     "Check the symmetry",
+     "Plan plenty of time",
+     "Use the correct tools"
+    ],
+    "a": 2,
+    "why": "Stop at a safe point and finish tomorrow. The shelf will wait."
+   },
+   {
+    "q": "Your knees hurt, so you're hurrying the last six screws. Two principles are broken. Which came first?",
+    "opts": [
+     "Get comfortable",
+     "Plan plenty of time",
+     "Stage everything first",
+     "Check the symmetry"
+    ],
+    "a": 0,
+    "why": "The sore knees caused the hurry. A pad or a stool fixes both."
+   },
+   {
+    "q": "A screw won't bite, and you can't tell whether it's in the hole. Which principle do you check first?",
+    "opts": [
+     "Plan plenty of time",
+     "Check the symmetry",
+     "Get comfortable",
+     "Make sure you can see"
+    ],
+    "a": 3,
+    "why": "Light it before you force it. A screw that starts crooked ruins the hole."
+   }
+  ]
+ },
+ "mission": {
+  "pad": false,
+  "task": "Choose one small repair at home. Set it up all the way, then stop and take a photo before the first screw.",
+  "solution": [
+   {
+    "t": "Look for all seven in the photo: the right tool, a seat or pad with glasses and gloves, a light, the work lying flat, every part in view, matching sides marked, and no clock to beat."
+   },
+   {
+    "t": "Anything missing? Fix it now. That's the cheapest moment of the whole job."
+   },
+   {
+    "t": "Afterwards, note which of the seven still caught you out."
+   }
+  ]
+ },
+ "threads": [
+  {
+   "id": "setup/F1/f1-finder",
+   "label": "Fastener finder"
+  }
+ ],
+ "reading": [
+  {
+   "cite": "Massachusetts Department of Labor Standards, Remove your gloves when using machinery with rotating parts.",
+   "url": "https://www.mass.gov/doc/remove-your-gloves-when-using-machinery-with-accessible-rotating-or-moving-parts/download",
+   "note": "Why gloves come off near a spinning bit."
+  },
+  {
+   "cite": "OSHA 3080, Hand and Power Tools.",
+   "url": "https://osha.gov/Publications/osha3080.pdf",
+   "note": "Clamps, lighting, footing and loose clothing around power tools."
+  }
+ ]
+}
