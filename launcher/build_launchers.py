@@ -41,7 +41,8 @@ apps = [dict(id=f or "word-lab", href=f"../{f}/{q}" if f else "../", icon=f"../{
 TPL = (ROOT / "launcher" / "template.html").read_text()
 for who, title, short in [("felix", "Felix's Apps", "Felix"), ("everett", "Everett's Apps", "Everett")]:
     out = TPL.replace("__WHO__", who).replace("__TITLE__", html.escape(title)).replace("__SHORT__", short)
-    out = out.replace("__APPS__", json.dumps(apps, ensure_ascii=False))
+    # One app per line: when two changes update different apps, git can merge them without a conflict.
+    out = out.replace("__APPS__", "[\n" + ",\n".join(json.dumps(a, ensure_ascii=False) for a in apps) + "\n]")
     out = out.replace("__LAUNCHER_VERSION__", html.escape(f'{BATON["launcher"]["version"]} · {BATON["launcher"]["date"]}'))
     d = ROOT / who; d.mkdir(exist_ok=True)
     (d / "index.html").write_text(out)
