@@ -2,6 +2,7 @@
 
 Grown-up study app: flashcards from the other apps, in four tiles. Newest first.
 
+- 2026-12-31 · Code · v15: fixed two wrong plant photos. Eastern white pine showed a Japanese white pine and wild columbine showed a western columbine; both now show the right species, with new credits. (Made on 2026-12-27 alongside Wild Lab v12 as a second "v8"; renumbered when merged after v14.)
 - 2026-12-30 · Code · v14: Science. Two new buckets: Name the molecule (118 drawings, common names: everyday, the lab bench, drugs and natural products) and Periodic table (327 cards: common symbols, all 118 and their places, then electrons, families and trends). Life science and Earth science now have two levels, topics to pick from, and 73 new cards each. A typed answer that is the exact name of something else no longer passes as a typing slip. Older cards keep their progress.
 - 2026-12-30 · Code · v13: Art. Name the painting gains 190 works by 98 artists from Wikimedia Commons, each with its credit: famous works ask who made it (Level 1), then titles and lesser-known works (Level 2), then dates, movements and rare works (Level 3). Two new buckets: Zoomed in (112 details that get smaller at each level, with the whole work shown after the answer) and Put works in order (105 sets, closer in date at each level). Older cards keep their progress.
 - 2026-12-29 · Code · v12: Put back eight older Matrices cards that v11 dropped by mistake; progress on them was not lost.

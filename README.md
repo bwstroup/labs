@@ -125,9 +125,13 @@ Open it at https://bwstroup.github.io/labs/science-exploration/
 
 # Wild Lab
 
-Felix's life-science lab in The Seven Domes, a glass conservatory with five keepers (Moss, Nell, Kiki, Teo and Leila). Nine zones: Tree of Life, Cells and Microscopes, Plants (with the Seed Vault Field Guide of 100 plants), Fungi and Microbes, Animals, Habitat Tour, Adaptations and Evolution, Food Webs and Wild Watch. 60 stations at three levels, 180 stars, a paper mission in every zone and a press-and-hold grown-ups reset. Every picture is a real photo from Wikimedia Commons, credited in the grown-ups area.
+Felix's life-science lab in The Seven Domes, a glass conservatory with five keepers (Moss, Nell, Kiki, Teo and Leila). Nine zones: Tree of Life, Cells and Microscopes, Plants (with the Seed Vault Field Guide of 100 plants), Fungi and Microbes, Animals, Habitat Tour, Adaptations and Evolution, Food Webs and Wild Watch. 61 stations at three levels, 183 stars, a paper mission in every zone and a press-and-hold grown-ups reset. Every picture is a real photo from Wikimedia Commons, credited in the grown-ups area.
 
 Open it at https://bwstroup.github.io/labs/wild-lab/
+
+The station "What Plant Is This?" (Plants zone) helps name a plant outdoors: 30 Ohio trees and 10 look-don't-touch plants so far. It has its own link and home-screen icon, and works without a signal after one visit on Wi-Fi: https://bwstroup.github.io/labs/wild-lab/?station=whatplant
+
+Its plants, questions and warnings are in `plant-data.js`, its photos and credits in `plant-photos.js`, its code in `plantid.js` and `plantid.css`, and the offline copy in `sw.js`. After any change to them, run `node wild-lab/tests/plantid.js` (every answer path) and `node wild-lab/tests/plantid-device.js` (phone, iPad and no signal).
 
 # Energy Lab
 

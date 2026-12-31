@@ -41,11 +41,11 @@ ENGINE_RELEASE = (ROOT / "shared" / "engine" / "VERSION").read_text().strip()
 
 
 def stamp_assets(path, info):
-    """In an app on the shared engine, give every local script and style sheet a version in its address
+    """In an app on the shared engine, or one that saves itself for offline use (it has an sw.js), give every local script and style sheet a version in its address
     (engine files: the engine release; the app's own files: the app's version and date), so a phone
     fetches the new file after each change instead of running a saved older copy."""
     text = path.read_text()
-    if "shared/engine/" not in text:
+    if "shared/engine/" not in text and not (path.parent / "sw.js").exists():
         return False
     own = f"{info['version']}-{info['date']}"
     new = ASSET_RE.sub(lambda m: f"{m.group(1)}{m.group(2)}?v={ENGINE_RELEASE if 'shared/' in m.group(2) else own}{m.group(3)}", text)
