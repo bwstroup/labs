@@ -1,0 +1,94 @@
+{
+ "id": "c1-bonds",
+ "module": "C1",
+ "title": "Why atoms bond: electrons in a bigger box",
+ "level": "L3",
+ "prereqs": [
+  {
+   "id": "p4-hamiltonian",
+   "label": "From the Lagrangian to the Hamiltonian"
+  },
+  {
+   "id": "c1-orbitals",
+   "label": "Orbitals and the periodic table"
+  }
+ ],
+ "interactive": {
+  "tool": "graph",
+  "model": "bond-orbitals",
+  "R": 1.3,
+  "caption": "Fig. 1 · One electron shared by two protons (H₂⁺): energy (eV) against their distance. Drag the dot.",
+  "eqCaption": "The two ways to combine the atomic waves, and how much they overlap."
+ },
+ "idea": [
+  "When two atoms come close, an electron's wave can spread over both. Adding the two waves makes a bonding orbital; subtracting them makes an antibonding one.",
+  "The bonding wave piles charge between the nuclei, which pulls both in, and gives the electron more room, which lowers its energy. Too close, and the protons' repulsion wins."
+ ],
+ "mechanism": {
+  "text": [
+   "This is the two-state system of quantum mechanics: two equal states coupled by a small energy split into one lower and one higher combination."
+  ],
+  "equation": {
+   "tex": "\\begin{gathered}E_\\pm = \\frac{\\alpha \\pm \\beta}{1 \\pm S}\\\\ \\text{order} = \\tfrac12(n_{\\text{bond}} - n_{\\text{anti}})\\end{gathered}",
+   "caption": "Alpha is one atom's energy, beta the coupling, S the overlap."
+  },
+  "figure": {
+   "tool": "graph",
+   "model": "orbital-density",
+   "R": 1.3,
+   "w": "add",
+   "caption": "The added waves pile the electron between the protons; the faint curve is two separate atoms.",
+   "alt": "Electron density along the bond axis with a ridge between two nuclei"
+  }
+ },
+ "try": {
+  "q": "Two hydrogen atoms bond with two electrons in the bonding orbital. Two helium atoms would have four electrons. Why is there no He₂ molecule?",
+  "a": [
+   "Two electrons go in the bonding orbital and two in the antibonding orbital. Bond order (2 − 2) over 2 = 0.",
+   "The antibonding orbital is raised more than the bonding one is lowered, so the pair falls apart."
+  ]
+ },
+ "mission": {
+  "task": "Fill the molecular orbitals of N₂ (10 valence electrons: 8 bonding, 2 antibonding) and O₂ (12: 8 bonding, 4 antibonding). Find each bond order, and say which bond should be shorter and stronger.",
+  "solution": [
+   {
+    "eq": {
+     "tex": "\\begin{gathered}\\text{N}_2: \\tfrac12(8 - 2) = 3\\\\ \\text{O}_2: \\tfrac12(8 - 4) = 2\\end{gathered}",
+     "caption": "A triple and a double bond."
+    }
+   },
+   {
+    "t": "N₂'s triple bond is shorter (1.10 Å against 1.21 Å) and much stronger (945 against 498 kJ/mol). O₂'s last two electrons sit unpaired in two antibonding orbitals, which is why liquid oxygen sticks to a magnet."
+   }
+  ]
+ },
+ "threads": [
+  {
+   "id": "c1-bond-spring",
+   "label": "A bond as a spring"
+  },
+  {
+   "id": "c2-enthalpy",
+   "label": "Enthalpy: bonds broken, bonds made"
+  }
+ ],
+ "reading": [
+  {
+   "cite": "Richard Feynman, The Feynman Lectures on Physics, Volume III, chapter 10: Other Two-State Systems.",
+   "url": "https://www.feynmanlectures.caltech.edu/III_10.html",
+   "note": "Free to read online."
+  },
+  {
+   "cite": "OpenStax, Chemistry 2e, chapters 6 (electronic structure), 7 (bonding and molecular geometry), 8 (advanced bonding theories) and 10 (liquids and solids).",
+   "url": "https://openstax.org/details/books/chemistry-2e",
+   "note": "Free to read online."
+  }
+ ],
+ "extend": {
+  "text": [
+   "Walter Heitler and Fritz London explained the H₂ bond with the new quantum mechanics in 1927. Friedrich Hund and Robert Mulliken built the molecular-orbital picture used here.",
+   "The model in the figure is the simplest one: just two hydrogen waves added. It puts H₂⁺ at 1.32 Å with 1.76 eV of binding; the exact answer is 1.06 Å and 2.79 eV. Letting the waves shrink as the protons approach closes most of the gap.",
+   "The kinetic-energy side of the story was shown by Klaus Ruedenberg in 1962: spreading over two atoms lets the electron's wave curve less, so its kinetic energy falls, as in a bigger box."
+  ]
+ }
+}

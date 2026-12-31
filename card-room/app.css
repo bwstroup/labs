@@ -247,3 +247,8 @@ button.opt * { pointer-events: none; }
 .work.moved { border: 2px dashed var(--t-not-yet); padding: 7px; }
 .work .tag { display: block; margin-top: 8px; font-size: 16px; line-height: 22px; overflow-wrap: anywhere; }
 button.work * { pointer-events: none; }
+/* molecules and the periodic table */
+.pic svg.mol.big { max-width: 100%; display: inline-block; }
+.pic svg.ptable { max-width: 620px; }
+.ptable rect { fill: var(--t-paper); stroke: var(--t-ink); stroke-width: .8; }
+.ptable rect.here { fill: var(--t-copper); }

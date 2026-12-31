@@ -4,7 +4,7 @@
    Settled by Bryan in the Card Room interview, December 2026.
    A card that moves to another bucket keeps its old progress key in "k", so nothing saved is lost. */
 // The card files in decks/.
-window.CARD_FILES = ['arts-composers', 'arts-eras', 'arts-literature', 'arts-looking', 'arts-messiaen', 'arts-order', 'arts-paintings', 'arts-terms', 'arts-zoom', 'lang-acronyms', 'lang-hiragana', 'lang-jp-words', 'lang-kanji-n3', 'lang-kanji-n4', 'lang-kanji-n5', 'lang-katakana', 'lang-origins', 'lang-phrases-1', 'lang-phrases-2', 'lang-phrases-3', 'lang-sounds', 'lang-tokipona', 'lang-wordplay', 'math-algebra', 'math-calculus', 'math-linalg', 'math-number', 'math-shapes', 'math-special', 'math-stats', 'math-structures', 'math-trig', 'sci-earth', 'sci-engineering', 'sci-life', 'sci-physics', 'sci-plants', 'sci-reactions'];
+window.CARD_FILES = ['arts-composers', 'arts-eras', 'arts-literature', 'arts-looking', 'arts-messiaen', 'arts-order', 'arts-paintings', 'arts-terms', 'arts-zoom', 'sci-molecules', 'lang-acronyms', 'lang-hiragana', 'lang-jp-words', 'lang-kanji-n3', 'lang-kanji-n4', 'lang-kanji-n5', 'lang-katakana', 'lang-origins', 'lang-phrases-1', 'lang-phrases-2', 'lang-phrases-3', 'lang-sounds', 'lang-tokipona', 'lang-wordplay', 'math-algebra', 'math-calculus', 'math-linalg', 'math-number', 'math-shapes', 'math-special', 'math-stats', 'math-structures', 'math-trig', 'sci-earth', 'sci-engineering', 'sci-life', 'sci-physics', 'sci-plants', 'sci-reactions'];
 window.CARD_LEVELS = function (DECKS) {
   // Give every card its level. names[i] describes level i + 1.
   const level = (id, names, of) => { const d = DECKS[id]; if (!d) return; d.levels = names; d.cards.forEach((c, i) => (c.lv = c.lv || of(c, i))); };
@@ -83,6 +83,15 @@ window.CARD_LEVELS = function (DECKS) {
     make('sci-rx-named', 'Named reactions', 'The grad school set. See the reaction, say the name. Once you have been through the names, it asks for reagents and products too.', [...named.filter(c => c.ask === 'name'), ...named.filter(c => c.ask !== 'name')]);
     delete DECKS['sci-reactions'];
   }
+  level('sci-molecules', ['Everyday molecules', 'The lab bench', 'Drugs and natural products']);
+  level('sci-elements', ['Common symbols', 'All 118, and where they sit', 'Electrons, families and trends']);
+  // Life Lab's own cards are worked questions, so they are Level 2. The kids' Earth Lab cards are Level 1.
+  const named = c => c.from.split(' · ')[1], EVO = /Hardy|Drift|Selection|sex ratio|Hamilton|Hawks/;
+  topics('sci-life', 'Topic', ['Cells', 'Genes', 'Evolution', 'The body', 'The living world'], c => c.from.startsWith('Life Lab') ? (EVO.test(c.from) ? 'Evolution' : 'Cells') : named(c));
+  level('sci-life', ['The main ideas', 'Worked questions and mechanisms'], () => 2);
+  const OLD = { Cycles: 'Water and oceans', 'Weather and Climate': 'Weather and climate' };
+  topics('sci-earth', 'Topic', ['Rocks and plates', 'Water and oceans', 'Weather and climate', 'Soil', 'Time and fossils', 'Earth in space'], c => OLD[named(c)] || named(c));
+  level('sci-earth', ['The main ideas', 'How and why'], () => 1);
   level('sci-physics', ['Classical', 'Quantum and relativity'], c => /^phys-p[45]/.test(c.id) ? 2 : 1);
   const RARE = ['Eastern hemlock', 'Great Basin bristlecone pine', 'Banyan', "Dragon's blood tree", 'Monkey puzzle tree', 'Bald cypress', 'Rainbow eucalyptus', 'Jacaranda', 'Umbrella thorn acacia', 'Bloodroot', 'Wild columbine', 'Butterfly weed',
     'Cardinal flower', 'Jack-in-the-pulpit', "Dutchman's breeches", "Pink lady's slipper", 'Joe-Pye weed', 'Swamp sunflower', 'King protea', 'Edelweiss', 'Frangipani', 'Purple pitcher plant', 'Sundew', 'Rafflesia', 'Corpse flower (titan arum)',
