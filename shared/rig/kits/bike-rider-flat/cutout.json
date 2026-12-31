@@ -246,5 +246,34 @@
   "kind": "limb",
   "parent": "knee",
   "child": "ankle"
+ },
+ "pg-shin-3": {
+  "src": "source/pg-shin-3.png",
+  "kind": "points",
+  "points": {
+   "knee": [
+    270,
+    511.5
+   ],
+   "ankle": [
+    840,
+    512
+   ]
+  },
+  "note": "Knee: centre of the round end (measured). Ankle: just inside the cuff.",
+  "match": {
+   "from": [
+    30,
+    41,
+    91
+   ],
+   "to": [
+    20,
+    40,
+    77
+   ],
+   "within": 60,
+   "note": "Playground navy shifted to the thigh's trouser navy"
+  }
  }
 }

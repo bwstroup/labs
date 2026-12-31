@@ -1,6 +1,6 @@
 {
  "extends": "kit.json",
- "name": "Bike and rider: Playground bike (run B) plus Playground head, forearm and shoe",
+ "name": "Bike and rider: Playground bike (run B) plus Playground head, forearm, shin and shoe",
  "parts": {
   "01-wheel": {
    "playground": {
@@ -107,11 +107,26 @@
      ]
     }
    }
+  },
+  "11-shin": {
+   "playground": {
+    "measured": "pg-shin-3",
+    "fit": {
+     "knee": [
+      0,
+      0
+     ],
+     "ankle": [
+      154.15,
+      0
+     ]
+    }
+   }
   }
  },
  "credits": {
   "cut": "Rider made with Apple Image Playground, taken apart into parts in code · BWS",
-  "playground": "Bike parts (run B, 2026-12-13) and head, forearm and shoe (2026-12-31) made separately with Apple Image Playground · BWS"
+  "playground": "Bike parts (run B, 2026-12-13) and head, forearm, shin and shoe (2026-12-31) made separately with Apple Image Playground · BWS"
  },
- "note": "Playground shin (pg-shin-2) refused by eye: drawn as a thin stick, half the thigh's thickness, gap at the knee."
+ "note": "Shin is run 3 (pg-shin-3, thick reference). Run 2 (pg-shin-2) was refused: a thin stick, half the thigh's thickness."
 }

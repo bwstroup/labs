@@ -2,6 +2,8 @@
 
 Newest first. One line per change: date, who (Code or Chat), what changed.
 
+- 2026-12-31 · Code · v6 (release 1.2.3). Playground shin (run 3, from a thicker drawn reference) fitted in `kit-playground-body.json`, colour-matched to the thigh. Right thickness now; the knee joint is cleaner. A few dark specks remain at the knee from the cut thigh. All motion checks pass.
+
 - 2026-12-31 · Code · v5 (release 1.2.2). Playground body parts, second run (Illustration style, flat): head, forearm with fist and shoe fitted on the flat rider in `kit-playground-body.json` with the run-B bike. Shin refused (a thin stick, half the thigh's thickness); thigh, torso and upper arm not used (odd shapes). `cutout.py` can now match a part's colour to the kit's (`match`), used to bring the sleeve to the shirt's green. All motion checks pass. Run 1 (soft 3D, shaded) saved but not used.
 
 - 2026-12-13 · Code · v4 (release 1.2.1). Bryan's first Playground part runs (wheel, frame, chainring, crank, pedal; two runs each) cut out and fitted on the flat rider as `kit-playground-a.json` and `kit-playground-b.json`. Both pass every check (bottom bracket within 0.5%, saddle 3–4%, knee 65° to 159°). Run B is the better set: run A's thin pale spokes don't cut cleanly. The frame's automatic axle finder missed on these frames, so their axles were measured from the grey axle dots instead.

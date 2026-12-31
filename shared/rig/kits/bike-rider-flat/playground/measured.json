@@ -344,5 +344,23 @@
   },
   "file": "playground/pg-shin-2.webp",
   "src": "source/pg-shin-2.png"
+ },
+ "pg-shin-3": {
+  "size": [
+   640,
+   231
+  ],
+  "points": {
+   "knee": [
+    113.5,
+    115.6
+   ],
+   "ankle": [
+    599.9,
+    116.1
+   ]
+  },
+  "file": "playground/pg-shin-3.webp",
+  "src": "source/pg-shin-3.png"
  }
 }
