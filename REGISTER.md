@@ -39,6 +39,7 @@ The Systems Binder (SOP-012) holds the full register, including apps that are no
 | WGT-146 | Pattern Lab | `pattern-lab` | Felix | MA | v2 · 2026-12-20 | Active |
 | WGT-147 | Card Room | `card-room` | Bryan | MA, WL, LA, AR, PS, LS, ES | v15 · 2026-12-31 | Active |
 | WGT-148 | Atlas Lab | `atlas-lab` | Felix | HC, ES | v1 · 2026-12-28 | In test |
+| WGT-149 | Setup | `setup` | Bryan | EN | v2 · 2026-12-30 | Active |
 
 ## Concept library
 
