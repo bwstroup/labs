@@ -1,0 +1,108 @@
+{
+ "id": "b11-rna-world",
+ "module": "B11",
+ "title": "The RNA world",
+ "level": "L1",
+ "prereqs": [
+  {
+   "id": "b3-organelles",
+   "label": "Organelles"
+  }
+ ],
+ "figure": {
+  "src": "figures/rna-world.svg",
+  "alt": "RNA as a strand that carries a sequence, folded into a hairpin that speeds a reaction, and the ribosome with its RNA core making a protein chain",
+  "caption": "Fig. 1 · One molecule, two jobs: information and catalysis.",
+  "credit": "Hand-built SVG for Life Lab · Code"
+ },
+ "idea": [
+  "Today DNA stores genes and proteins do the work. RNA can do both: it carries a sequence, and folded up it can speed reactions.",
+  "So life may have started with RNA alone, before DNA and proteins: the RNA world."
+ ],
+ "mechanism": {
+  "text": [
+   "An RNA strand pairs with itself, G with C and A with U, and folds into a shape. Some shapes cut and join other RNA, like enzymes: these are ribozymes, found in 1982.",
+   "The strongest clue is the ribosome. The site where it joins amino acids into protein is made of RNA alone; no protein comes near the bond being made.",
+   "So the machine that makes every protein is itself an RNA enzyme, a likely leftover from a time before proteins."
+  ]
+ },
+ "try": {
+  "q": "Why is it hard to imagine life starting with DNA and proteins together?",
+  "a": [
+   "DNA needs proteins to be copied, and proteins need DNA's instructions to be made. RNA could, in principle, do both jobs at once."
+  ]
+ },
+ "mission": {
+  "task": "Label RNA's two jobs from memory: the sequence, the base pairs, the folded catalyst, and the ribosome's RNA core, its proteins and the new protein chain. Then check.",
+  "mode": "label",
+  "figure": {
+   "src": "figures/rna-world-blank.svg",
+   "alt": "RNA's two jobs with empty label boxes.",
+   "aspect": 1.561
+  },
+  "labels": [
+   {
+    "text": "sequence: information",
+    "x": 0.25,
+    "y": 0.402
+   },
+   {
+    "text": "base pairs",
+    "x": 0.894,
+    "y": 0.293
+   },
+   {
+    "text": "folded RNA: a catalyst",
+    "x": 0.734,
+    "y": 0.707
+   },
+   {
+    "text": "ribosomal RNA core",
+    "x": 0.266,
+    "y": 0.915
+   },
+   {
+    "text": "ribosomal proteins",
+    "x": 0.184,
+    "y": 0.517
+   },
+   {
+    "text": "new protein chain",
+    "x": 0.812,
+    "y": 0.878
+   }
+  ],
+  "answer": {
+   "src": "figures/rna-world.svg",
+   "alt": "RNA's two jobs labelled: sequence, base pairs, folded catalyst, ribosomal RNA core, ribosomal proteins and the new protein chain",
+   "caption": "The answer: six parts named.",
+   "credit": "Hand-built SVG for Life Lab · Code"
+  }
+ },
+ "threads": [
+  {
+   "id": "b2-translation",
+   "label": "Translation"
+  },
+  {
+   "id": "b3-organelles",
+   "label": "Ribosomes in the cell"
+  },
+  {
+   "id": "b1-protein-folding",
+   "label": "Protein folding"
+  }
+ ],
+ "reading": [
+  {
+   "cite": "Poul Nissen and others, The structural basis of ribosome activity in peptide bond synthesis, Science 289 (2000) 920–930.",
+   "url": "https://doi.org/10.1126/science.289.5481.920",
+   "note": "The ribosome is a ribozyme."
+  },
+  {
+   "cite": "Kelly Kruger and others, Self-splicing RNA, Cell 31 (1982) 147–157.",
+   "url": "https://doi.org/10.1016/0092-8674(82)90414-7",
+   "note": "The first RNA found to act as an enzyme."
+  }
+ ]
+}

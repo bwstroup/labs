@@ -251,6 +251,68 @@ function mr(n) { if (n < 2) return false; for (const p of [2, 3, 5, 7, 11, 13]) 
     ok('Stardust: no color clue until the ending', !sd.clue.length && sd.endColors, sd.clue.join());
     ok('Stardust: about 1 MB of positions, stardust.js under 40 KB', sd.bytes <= 1048576 && fs.statSync(path.join(dir, 'stardust.js')).size < 40960, String(sd.bytes));
   }
+  /* 9b. Big Bang */
+  { const bb = await page.evaluate(async () => {
+      await loadPart('big-bang-data.js'); await loadPart('big-bang.js'); const D = BB_DATA, P = bbBuild(20000), r = { nan: P.some(x => !Number.isFinite(x)), same: bbBuild(20000).every((x, i) => x === P[i]), toward: 0, far: 0, size: 0, ratio: 0, mid: 0, jump: 0, find: 0, gap: 0 };
+      const len = p => Math.hypot(...p), riders = [5, 1234, 7777, 15003, 19999], T = Array.from({ length: 81 }, (_, i) => i / 20);
+      for (const v of riders) { for (const t of T) r.mid = Math.max(r.mid, len(bbPlace(P, v, t, v)));
+        for (let i = 0; i < 20000; i += 17) { if (i === v) continue; const d = T.map(t => len(bbPlace(P, i, t, v)));
+          for (let k = 1; k <= 40; k++) if (d[k] <= d[k - 1]) r.toward++;                       // before anything gathers, everything moves away
+          if (d[0] > .6) { r.far++; if (d[80] <= d[0] * 1.3) r.near = (r.near || 0) + 1; }          // the faraway ones always end farther
+          r.ratio = Math.max(r.ratio, Math.abs(d[40] / d[0] - 1.7)); }                               // all by the same factor
+        for (const t of [1, 2, 3]) for (let i = 0; i < 20000; i += 97) { const a = bbPlace(P, i, t - 1e-6, v), b = bbPlace(P, i, t, v); r.jump = Math.max(r.jump, Math.hypot(a[0] - b[0], a[1] - b[1])); } }
+      for (const t of [0, 2, 4]) for (const i of [11, 4040, 19000]) { const p = bbPlace(P, i, t, 5); if (len(bbPlace(P, bbNearest(P, 20000, t, 5, ...p), t, 5).map((x, k) => x - p[k])) > 1e-9) r.find++; }
+      // no edge: every part of the picture has specks in it until they gather, whoever he rides; and there are galaxies in view now
+      for (const v of [-1, ...riders]) for (const t of [0, 1, 2]) { const c = Array(24).fill(0); for (let i = 0; i < 5000; i++) { const p = bbPlace(P, i, t, v), x = Math.floor((p[0] + 1.5) * 2), y = Math.floor((p[1] + 1) * 2); if (x >= 0 && x < 6 && y >= 0 && y < 4) c[y * 6 + x]++; } if (c.some(n => n < 8)) r.gap++; }
+      const he = D.helium, h = D.shares - he; r.weight = 4 * he / (4 * he + h); r.he = P.length / 12 && Array.from({ length: 20000 }, (_, i) => bbHelium(i)).filter(Boolean).length / 200;
+      r.inside = 0; for (let i = 0; i < 20000; i++) r.inside = Math.max(r.inside, Math.hypot(P[i * 12 + 6], P[i * 12 + 7]));
+      r.stops = D.stops.map(s => s.stretch); r.K = D.stops.length; return r; });
+    ok('Big Bang: from any speck, every other speck moves away until gas starts to gather', !bb.toward && !bb.nan, String(bb.toward));
+    ok('Big Bang: every distance stretches by the same factor, so no speck is special', bb.ratio < 1e-4, String(bb.ratio));
+    ok('Big Bang: from any speck, every faraway speck ends farther off', bb.far > 1000 && !bb.near, `${bb.near} of ${bb.far}`);
+    ok('Big Bang: the ridden speck stays in the middle, nothing jumps, a tap finds the right speck, same picture every time', bb.mid < 1e-9 && bb.jump < 1e-4 && !bb.find && bb.same, JSON.stringify(bb));
+    ok('Big Bang: no edge or gap in view, even with 5,000 specks', !bb.gap, String(bb.gap));
+    ok('Big Bang: 8 heliums in 100 make about a quarter of the weight', bb.he === 8 && Math.abs(bb.weight - .247) < .015, String(bb.weight));
+    ok('Big Bang: galaxies stay their own size, smaller than the space between them', bb.inside < .2, String(bb.inside));
+  }
+  /* 9c. Black hole, supernova, nebula */
+  { const e = await page.evaluate(async () => {
+      await loadPart('star-ends-data.js'); await loadPart('star-ends.js'); const r = {}, D = SE_DATA, V = D.hole.speeds;
+      r.star = V.map(v => seThrow(v, 'star').end).join(); r.hole = V.map(v => seThrow(v, 'hole').end).join();
+      // Kepler: the farthest point of each loop is R s2/(2-s2), and a loop takes T/(2-s2)^1.5
+      r.off = 0; for (const v of [60, 80, 100, 120]) { const s2 = (v / 100) ** 2, f = seThrow(v, 'hole'), far = Math.max(...f.pts.map(p => Math.hypot(p[1], p[2]))), near = Math.min(...f.pts.map(p => Math.hypot(p[1], p[2]))), other = SE_R * s2 / (2 - s2); r.off = Math.max(r.off, Math.abs(far - Math.max(SE_R, other)), Math.abs(near - Math.min(SE_R, other)), Math.abs(f.pts.at(-1)[0] / (SE_T / (2 - s2) ** 1.5) - 1)); }
+      const N = seNovaBuild(9000); r.kinds = [0, 1, 2, 3, 4].map(k => N.kind.filter(x => x === k).length); r.layers = 0; r.nan = N.P.some(x => !Number.isFinite(x)); r.jump = 0; r.back = 0; r.fe = 0; r.place = 0;
+      for (let i = 0; i < 9000; i++) { const a = seNovaAt(N, i, 0), d = Math.hypot(...a), k = N.kind[i]; if (d < SE_LAYER[k] - 1e-6 || d > SE_LAYER[k + 1] + 1e-6) r.layers++;
+        for (const t of [1, 2, 3]) { const p = seNovaAt(N, i, t - 1e-7), q = seNovaAt(N, i, t); r.jump = Math.max(r.jump, Math.hypot(p[0] - q[0], p[1] - q[1])); }
+        if (!k && Math.hypot(...seNovaAt(N, i, 3)) > .05) r.back++; if (k) { const p = seNovaAt(N, i, 4); if ((k > 2) !== (p[0] < 0)) r.place++; } }
+      r.clump = 0; r.out = 0; r.close = 0; for (let s = 1; s <= 60; s++) { const c = seCloud(9000, s), n = c.L.map(l => { let m = 0; for (let i = 0; i < 9000; i++) if (Math.hypot(c.P[i * 6] - l.x, c.P[i * 6 + 1] - l.y) < .16) m++; return m; });
+        if (Math.min(n[0], n[1], n[2]) < 1.6 * Math.max(...n.slice(3))) r.clump++; if (c.L.some(l => Math.abs(l.x) > 1.3 || Math.abs(l.y) > .75)) r.out++; for (let i = 0; i < 7; i++) for (let j = 0; j < i; j++) if (Math.hypot(c.L[i].x - c.L[j].x, c.L[i].y - c.L[j].y) < .45) r.close++; }
+      return r; });
+    ok('Black hole: same pull, smaller target. The star catches 0 to 80, the black hole only 0 and 20, and 160 gets away from both', e.star === 'in,in,in,in,in,loop,loop,far,away' && e.hole === 'in,in,loop,loop,loop,loop,loop,far,away', e.star + ' / ' + e.hole);
+    ok('Black hole: thrown specks follow the true ellipse and take the true time', e.off < .01, String(e.off));
+    ok('Supernova: five layers in order, core stays, nothing jumps, light stuff to the sun and heavy stuff to the planet', !e.layers && !e.nan && !e.back && !e.place && e.jump < 1e-4 && e.kinds.every(n => n > 500), JSON.stringify(e));
+    ok('Nebula: in 60 clouds, the three star clumps are plainly the thickest, in view and apart', !e.clump && !e.out && !e.close, `${e.clump} ${e.out} ${e.close}`);
+  }
+  /* 9d. Pond: measured in the water itself */
+  { const w = await page.evaluate(async () => { for (const f of WAVES_FILES) await loadPart(f); const r = {};
+      let q = pdPool(); q.pebble(0, 0); r.sum = Math.abs(q.u.reduce((a, b) => a + b, 0)) / q.u.reduce((a, b) => a + Math.abs(b), 0);
+      const best = [[0, 0], [0, 0]]; r.round = 0; for (let i = 0; i < 200; i++) { q.step(); [.4, .8].forEach((x, k) => { const h = -q.height(x, 0); if (h > best[k][0]) best[k] = [h, q.t]; }); if (i === 100) { const e = 1 / 128, a = q.height(.5 + e, e); r.round = Math.abs(a - q.height(e, .5 + e)) + Math.abs(a - q.height(-.5 - e, -e)); } }
+      r.speed = .4 / (best[1][1] - best[0][1]); while (!q.still() && q.t < 40) q.step(); r.still = q.t;
+      // two rings pass through each other: two at once is exactly one plus the other
+      const A = pdPool(), B = pdPool(), C = pdPool(); A.pebble(-.7, 0); B.pebble(.7, 0); C.pebble(-.7, 0); C.pebble(.7, 0); for (let i = 0; i < 300; i++) for (const p of [A, B, C]) p.step(); r.pass = 0; for (let k = 0; k < C.u.length; k++) r.pass = Math.max(r.pass, Math.abs(C.u[k] - A.u[k] - B.u[k]));
+      q = pdPool(); q.dip = true; for (let i = 0; i < 600; i++) q.step(); r.quiet = r.loud = r.nq = r.nl = r.share = r.n = 0;
+      for (let x = -1.1; x <= 1.1; x += .05) for (let y = -.7; y <= .7; y += .05) { const a = Math.hypot(x + .35, y), c = Math.hypot(x - .35, y); if (Math.min(a, c) < .2) continue; const d = Math.abs(a - c) / PD_LONG, f = Math.abs(d - Math.round(d)), b = pdBusy(q, x, y); r.n++; if (b <= .38) r.share++; if (f > .47) { r.nq++; if (b <= .38) r.quiet++; } if (f < .05 && d < 1.5) { r.nl++; if (b > .38) r.loud++; } }
+      r.share /= r.n; for (let i = 0; i < 6000; i++) q.step(); r.max = Math.max(...q.u); q = pdPool(); q.edges(true); q.dip = true; for (let i = 0; i < 6000; i++) q.step(); r.wall = Math.max(...q.u);
+      r.tap = 0; for (const [x, y] of [[0, 0], [1.4, .9], [-1.4, -.9], [.3, -.6]]) { const p = pdUnder(...pdSeen(x, y, 0)); r.tap = Math.max(r.tap, Math.hypot(p[0] - x, p[1] - y)); } return r; });
+    ok('Pond: rings are round, travel at the set speed, and the water comes to rest', w.round < 1e-3 && Math.abs(w.speed - .6) < .04 && w.sum < .01 && w.still < 12, JSON.stringify(w));
+    ok('Pond: two rings pass through each other and come out unchanged', w.pass < 1e-5, String(w.pass));
+    ok('Pond: spots half a wave out of step are quiet, spots in step are not', w.quiet === w.nq && w.loud === w.nl && w.nq > 20 && w.nl > 20, `${w.quiet}/${w.nq} ${w.loud}/${w.nl}`);
+    ok('Pond: quiet spots are findable but not everywhere, and the water never runs away', w.share > .12 && w.share < .3 && w.max < .15 && w.wall < .5, `${w.share} ${w.max} ${w.wall}`);
+    ok('Pond: a tap lands where the finger is', w.tap < 1e-9, String(w.tap));
+  }
+  /* 9e. Dust Log */
+  { const d = await page.evaluate(async () => { await loadPart('dust-log-data.js'); await loadPart('dust-log.js'); const D = DUST_LOG, P = D.from.map(f => f[0]); return { n: D.specks.length, ids: new Set(D.specks.map(s => s.id)).size, ok: D.specks.every(s => P.includes(s.from) && s.story && s.find && s.sign), bang: D.specks.filter(s => s.from === 'bang').map(s => s.id).join(), crash: D.specks.filter(s => s.from === 'crash').map(s => s.id).join() }; });
+    ok('Dust Log: six specks, and only hydrogen is from the Big Bang', d.n === 6 && d.ids === 6 && d.ok && d.bang === 'hydrogen' && d.crash === 'gold', JSON.stringify(d)); }
   /* 10. Two Waves */
   { const tw = await page.evaluate(async () => {
       await loadPart('two-waves-data.js'); await loadPart('two-waves.js'); const D = TW_DATA, r = { sum: 0, height: 0, one: [] };
@@ -269,6 +331,25 @@ function mr(n) { if (n < 2) return false; for (const p of [2, 3, 5, 7, 11, 13]) 
     ok('Two Waves: each job accepts exactly the slides that give its height', tw.jobs.every(j => !j.bad && j.hit && !j.start), JSON.stringify(tw.jobs));
     ok('Two Waves: the four jobs come to 20, 0, 10 and 4', tw.jobs.map(j => j.best.toFixed(3)).join() === '20.000,0.000,10.000,4.000');
     ok('Two Waves: Still points stand still while others swing 20 high; Silence stays flat; Loud and soft swells and fades', tw.still < 1e-9 && tw.moves > 19.9 && tw.flat < 1e-9 && tw.beat[0] > 19 && tw.beat[1] < 11, JSON.stringify(tw));
+  }
+  /* 11. Hear it: the real sound, worked out without a speaker and measured */
+  { const h = await page.evaluate(async () => {
+      await loadPart('two-waves-sound.js'); const R = 44100;
+      const play = async o => { const c = new OfflineAudioContext(2, R * 3, R), v = twVoice(c, c.destination, o); v.key(1); const b = (await c.startRendering()).getChannelData(0);
+        const rms = (a, z) => { let q = 0; for (let i = a * R | 0; i < (z * R | 0); i++) q += b[i] * b[i]; return Math.sqrt(q / ((z - a) * R)); };
+        let up = 0, peak = 0; for (let i = R; i < 2 * R; i++) { if (b[i - 1] < 0 && b[i] >= 0) up++; } for (const x of b) peak = Math.max(peak, Math.abs(x));
+        const env = []; for (let t = 1; t < 2.99; t += .02) env.push(rms(t, t + .02)); const top = Math.max(...env), low = Math.min(...env); let dips = 0, was = false; for (const e of env) { const d = e < top * .5; if (d && !was) dips++; was = d; }
+        return { loud: rms(1, 2), up, peak, dips, low: low / top }; };
+      const r = { ends: [twPitch(0), twPitch(.5), twPitch(1)], silent: [], pitch: [], throb: [] }; r.full = await play({ f: 440 }); r.third = await play({ f: 440, slide: 1 / 3 });
+      for (const f of [220, 440, 880, 317]) { r.silent.push((await play({ f, slide: .5 })).loud); r.pitch.push(Math.abs((await play({ f })).up - f)); }
+      for (const d of [1, 2, 5]) { const q = await play({ f: 440, apart: d }); r.throb.push([d, q.dips, q.low]); }
+      r.stats = TW_SOUND.made; return r; });
+    ok('Hear it: the strip runs from A 220 to A 440 to A 880', h.ends.map(Math.round).join() === '220,440,880');
+    ok('Hear it: the pitch you hear is the pitch shown', h.pitch.every(e => e <= 1), h.pitch.join());
+    ok('Hear it: lined up is loud, half a wave out is true silence at every pitch', h.full.loud > .05 && h.silent.every(x => x < h.full.loud / 1000), JSON.stringify([h.full.loud, h.silent]));
+    ok('Hear it: a third of a wave out is quieter than lined up, but still heard', h.third.loud < h.full.loud * .8 && h.third.loud > h.full.loud * .3, `${h.third.loud} of ${h.full.loud}`);
+    ok('Hear it: 1, 2 and 5 faster throb 1, 2 and 5 times a second', h.throb.every(([d, n]) => Math.abs(n - 2 * d) <= 1), JSON.stringify(h.throb));
+    ok('Hear it: never louder than about a third of full volume', h.full.peak < .45, String(h.full.peak));
   }
   ok('no errors on the page', !errors.length, errors.join(' | '));
   await browser.close();

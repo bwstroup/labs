@@ -11,7 +11,7 @@ const ctx = { console, Math, JSON }; ctx.window = ctx; ctx.globalThis = ctx; vm.
 vm.runInContext(fs.readFileSync(path.join(ROOT, '../shared/engine/v1/models.js'), 'utf8'), ctx);
 vm.runInContext(fs.readFileSync(path.join(ROOT, 'models.js'), 'utf8'), ctx);
 const MODELS = ctx.MMModels.MODELS;
-const OWN = ['membrane-transport', 'filaments', 'cell-cycle', 'cascade', 'cell-size', 'kinesin', 'hardy-weinberg', 'selection', 'drift', 'hamilton', 'hawk-dove', 'sex-ratio'];
+const OWN = ['membrane-transport', 'filaments', 'cell-cycle', 'cascade', 'cell-size', 'kinesin', 'hardy-weinberg', 'selection', 'drift', 'hamilton', 'hawk-dove', 'sex-ratio', 'molecular-clock', 'coalescent', 'counting-trees'];
 
 for (const name of OWN) {
   const m = MODELS[name];
@@ -42,6 +42,9 @@ ok('drift draws other lines for another run', d1.svg !== MODELS.drift.scene({}, 
 ok('hamilton: two brothers balance', MODELS.hamilton.scene({}, { who: 'sibling', B: 2, C: 1 }).readout.includes('Exactly balanced'));
 ok('hawk-dove at V = 2, C = 10 shows 20% stable', MODELS['hawk-dove'].scene({}, { V: 2, C: 10, h: 0.5 }).readout.includes('stable share is <b>20%'));
 ok('sex-ratio at 40% males shows a son worth 1.25', MODELS['sex-ratio'].scene({}, { m: 0.4 }).readout.includes('<b>1.25</b>'));
+ok('molecular-clock at 6 My and rate 1 shows 1.20%', MODELS['molecular-clock'].scene({}, { u: '1', t: 6 }).readout.includes('1.20% of sites differ'));
+ok('coalescent for 4 copies shows 30,000 generations', MODELS.coalescent.scene({}, { n: 4 }).readout.includes('30,000 generations'));
+ok('counting-trees for 10 species shows 34,459,425', MODELS['counting-trees'].scene({}, { n: 10 }).readout.includes('34,459,425 rooted trees'));
 
 // --- the module map
 const app = JSON.parse(fs.readFileSync(path.join(ROOT, 'content/app.json')));
@@ -56,13 +59,13 @@ const targetWant = { B1: 'L3', B2: 'L3', B11: 'L3' };
 for (const c of codes) ok(`${c} target level`, app.modules[c].target === (targetWant[c] || 'L2'));
 ok('91 seed topics', codes.reduce((n, c) => n + app.modules[c].seedTopics.length, 0) === 91);
 for (const c of ['B8', 'B9']) ok(`${c} says education, not medical advice`, app.modules[c].notice === 'Education, not medical advice.');
-const WITH_CARDS = { B3: 8, B11: 6 };
+const WITH_CARDS = { B3: 8, B11: 12 };
 for (const c of codes) ok(`${c} has ${WITH_CARDS[c] || 0} cards`, (app.modules[c].cards || []).length === (WITH_CARDS[c] || 0));
 // every card is one of its module's seed topics, in order
-ok('B11 cards follow the first six seed topics', app.modules.B11.cards.length <= app.modules.B11.seedTopics.length);
+ok('B11 has one card for each of its 12 seed topics', app.modules.B11.cards.length === app.modules.B11.seedTopics.length);
 
 // --- the cards
-const LEVEL_WANT = { 'b11-selection': 'L2', 'b11-ess': 'L2' }; // the B11 plan's levels; every other card is L1
+const LEVEL_WANT = { 'b11-selection': 'L2', 'b11-ess': 'L2', 'b11-counting-trees': 'L2', 'b11-coalescent': 'L3' }; // the B11 plan's levels; every other card is L1
 const GREEK = /[Ͱ-Ͽ∂∑∫√]/; // the micro sign µ (U+00B5) is not Greek-block and is allowed
 const walkText = (o, where, out) => {
   if (typeof o === 'string') out.push([where, o]);

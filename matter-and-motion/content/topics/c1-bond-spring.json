@@ -1,0 +1,95 @@
+{
+ "id": "c1-bond-spring",
+ "module": "C1",
+ "title": "A bond as a spring",
+ "level": "L3",
+ "prereqs": [
+  {
+   "id": "p1-oscillators",
+   "label": "Oscillators and resonance"
+  },
+  {
+   "id": "c1-bonds",
+   "label": "Why atoms bond: electrons in a bigger box"
+  }
+ ],
+ "interactive": {
+  "tool": "graph",
+  "model": "morse",
+  "mol": "hcl",
+  "r": 1.6,
+  "caption": "Fig. 1 · Energy (eV) against bond length, with the perfect spring that matches at the bottom. Drag the dot.",
+  "eqCaption": "The Morse curve, and its stiffness at the bottom."
+ },
+ "idea": [
+  "Near its bottom, every bond's energy curve is a parabola: the bond is a spring, and the atoms vibrate.",
+  "Light and heavy atoms on stiff and soft springs vibrate at different rates, so each bond absorbs its own infrared colour. That is how chemists identify molecules, and how carbon dioxide warms the Earth."
+ ],
+ "mechanism": {
+  "text": [
+   "Expand the curve around its bottom: its curvature there is the spring's stiffness k. The frequency follows from k and the reduced mass, the product of the two masses over their sum."
+  ],
+  "equation": {
+   "tex": "\\begin{gathered}k = V''(r_0)\\\\ \\tilde\\nu = \\frac{1}{2\\pi c}\\sqrt{\\frac{k}{\\mu}}\\end{gathered}",
+   "caption": "Wavenumber: waves of that infrared light per centimetre."
+  },
+  "figure": {
+   "tool": "graph",
+   "model": "morse",
+   "mol": "n2",
+   "r": 1.3,
+   "caption": "N₂'s triple bond is four times as stiff as H₂'s and twice as deep.",
+   "alt": "A deep, narrow Morse well"
+  }
+ },
+ "try": {
+  "q": "Deuterium has twice hydrogen's mass and the same bond. H₂ vibrates at 4401 waves per cm. Predict D₂.",
+  "a": [
+   "The same spring with twice the reduced mass vibrates slower by the square root of 2.",
+   "4401 over 1.414 is about 3110; the measured value is 3116."
+  ]
+ },
+ "mission": {
+  "task": "Expand the Morse curve to second order around its bottom and show k = 2Dₑa². Then explain why N₂ and O₂, the bulk of the air, absorb no infrared light from their stretch, while CO₂ does.",
+  "solution": [
+   {
+    "eq": {
+     "tex": "\\begin{gathered}1 - e^{-a x} \\approx a x\\\\ V \\approx D_e a^2 x^2\\\\ = \\tfrac12 (2D_e a^2)\\, x^2\\end{gathered}",
+     "caption": "With x = r − r₀, compare with one half k x squared."
+    }
+   },
+   {
+    "t": "Light shakes charges. A vibration absorbs infrared only if it changes the molecule's dipole. N₂ and O₂ are symmetric, so stretching them moves no charge from one end to the other. CO₂'s bend and lopsided stretch do; its bend absorbs at 667 waves per cm, 15 micrometres, inside the band where the Earth radiates its heat."
+   }
+  ]
+ },
+ "threads": [
+  {
+   "id": "c1-shapes",
+   "label": "Shapes from repulsion"
+  },
+  {
+   "id": "p1-oscillators",
+   "label": "Oscillators and resonance"
+  }
+ ],
+ "reading": [
+  {
+   "cite": "Richard Feynman, The Feynman Lectures on Physics, Volume I, chapter 21: The Harmonic Oscillator.",
+   "url": "https://www.feynmanlectures.caltech.edu/I_21.html",
+   "note": "Free to read online."
+  },
+  {
+   "cite": "OpenStax, Chemistry 2e, chapters 6 (electronic structure), 7 (bonding and molecular geometry), 8 (advanced bonding theories) and 10 (liquids and solids).",
+   "url": "https://openstax.org/details/books/chemistry-2e",
+   "note": "Free to read online."
+  }
+ ],
+ "extend": {
+  "text": [
+   "Philip Morse proposed the curve in 1929 because its quantum levels can be found exactly. They crowd together toward the top, as real bond levels do, unlike a perfect spring's evenly spaced ones.",
+   "Quantum mechanics keeps the atoms from resting at the bottom: the lowest level sits half a vibration quantum up. For H₂ that is 0.27 eV, so breaking it takes 4.48 eV, not the 4.75 eV of the well's depth.",
+   "Infrared spectra are fingerprints: O–H stretches near 3400 waves per cm, C=O near 1700, C–H near 2900. A spectrometer reads the bonds of an unknown sample in seconds."
+  ]
+ }
+}

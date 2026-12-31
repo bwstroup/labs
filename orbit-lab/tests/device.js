@@ -131,6 +131,29 @@ async function stardustTen(browser, base, size) {
   const st = await page.evaluate(() => [SD_STATS.made, SD_STATS.freed, !!sdLive]); if (st[0] !== st[1] || st[2]) fail(W, `made ${st[0]}, freed ${st[1]}`);
   if (errs.length) fail(W, errs.join(' | ')); await ctx.close();
 }
+/* Big Bang (Stars and Galaxies): the question, two rides, the answer; then with reduced motion and without WebGL2 */
+async function bigBang(browser, base, size) {
+  for (const way of ['', 'reduced motion', 'no WebGL2']) {
+    const W = `${size.name} / Big Bang${way && ` (${way})`}`, ctx = await browser.newContext({ viewport: size.viewport, hasTouch: true, isMobile: true, reducedMotion: way === 'reduced motion' ? 'reduce' : 'no-preference' }), page = await ctx.newPage(), errs = []; page.on('pageerror', e => errs.push(e.message));
+    if (way === 'no WebGL2') await page.addInitScript(() => { const g = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (k, ...a) { return k === 'webgl2' ? null : g.call(this, k, ...a); }; });
+    const fits = async sel => { const low = await page.evaluate(sel => { scrollTo(0, 0); return sel.filter(q => { const b = document.querySelector(q).getBoundingClientRect(); return b.top < 0 || b.bottom > innerHeight; }); }, sel); if (low.length) fail(W, 'should fit without scrolling: ' + low.join()); };
+    const see = () => page.evaluate(() => { const { P, ...q } = sdLive.at(); return { ...q, task: document.querySelector('.sd-result').textContent, mode: SD_STATS.mode, draws: SD_STATS.draws, stars: S.stars }; }), rest = () => page.waitForFunction(() => sdLive.at().still);
+    const tap = async (x, y) => { const b = await page.locator('.sd-box').boundingBox(); await page.touchscreen.tap(b.x + b.width * x, b.y + b.height * y); await page.waitForTimeout(60); };
+    await page.goto(base + '/orbit-lab/'); await page.click('.planet:has-text("Stars and Galaxies")'); await page.click('.mode-tabs button:text-is("Big Bang")'); await page.waitForSelector('.bb-choices'); if (!way) { await audit(page, W + ' question'); await shot(page, size, '30-bang-question'); }
+    await page.click('.bb-choices button >> nth=0'); await page.waitForSelector('.sd-box'); await page.waitForTimeout(200); let q = await see(); if (q.v !== -1 || q.t !== 0 || q.mode !== (way === 'no WebGL2' ? 'svg' : 'webgl')) fail(W, 'start: ' + JSON.stringify(q));
+    await sdTo(page, 100); await sdTo(page, 0); if ((await see()).rides) fail(W, 'time without a speck should not count as a ride');
+    await tap(.7, .3); await rest(); const one = (await see()).v; if (one < 0) fail(W, 'a tap should start a ride'); if (!way) { await fits(['.sd-box', '.sd-moves', '.sd-result']); await audit(page, W); await shot(page, size, '31-bang-start'); }
+    for (const [i, v] of [25, 50, 75, 100].entries()) { await sdTo(page, v); await page.waitForTimeout(80); if (!way) { await fits(['.sd-box', '.sd-moves', '.sd-cap', '.sd-result']); await shot(page, size, '32-bang-stop' + (i + 1)); } }
+    q = await see(); if (q.rides !== 1 || q.over || !q.task.includes('Ride a different speck')) fail(W, 'after one ride: ' + JSON.stringify(q)); const stars = q.stars;
+    await page.waitForTimeout(400); const d = (await see()).draws; await page.waitForTimeout(400); if ((await see()).draws !== d) fail(W, 'nothing should be drawn at rest');
+    await tap(.2, .7); await page.waitForTimeout(500); await rest(); q = await see(); if (q.v === one || q.t !== 0) fail(W, 'the second ride should start at the start: ' + JSON.stringify(q));
+    for (let i = 1; i <= 4; i++) { await page.click('.sd-moves button:text-is("Next")'); await page.waitForTimeout(40); await rest(); if ((await see()).t !== i) fail(W, 'Next should reach stop ' + i); }
+    q = await see(); if (!q.over || q.stars !== stars + 1 || !q.task.includes('In one spot') || !q.task.includes('everywhere at once')) fail(W, 'after two rides: ' + JSON.stringify(q)); await audit(page, W + ' answer'); if (!way) await fits(['.sd-box', '.sd-moves', '.sd-result']); if (await page.$eval('#stage .mode-tabs', e => e.offsetHeight) > 60) fail(W, 'the tabs should fit on one row'); await shot(page, size, '33-bang-answer' + way.replace(/ /g, '-'));
+    if (!way) { await tap(.4, .4); await rest(); await sdTo(page, 0); await sdTo(page, 100); if ((await see()).stars !== stars + 1) fail(W, 'the star is given once'); }
+    await page.click('.mode-tabs button:text-is("Stardust")'); await page.waitForSelector('#stage .pad'); await page.click('#homeBtn'); const z = await page.evaluate(() => [SD_STATS.made, SD_STATS.freed, !!sdLive]); if (z[0] !== z[1] || z[2]) fail(W, `made ${z[0]}, freed ${z[1]}`);
+    if (errs.length) fail(W, errs.join(' | ')); await ctx.close();
+  }
+}
 /* Two Waves (Mission Control): the guess, the four jobs, then Mix your own with Run; and once with reduced motion */
 async function twoWaves(browser, base, size) {
   const W = size.name + ' / Two Waves';
@@ -155,10 +178,94 @@ async function twoWaves(browser, base, size) {
       if (!calm) { await adds(); await page.click('text="Stop"'); if (await page.evaluate(() => twLive.at().running)) fail(W, 'Stop should stop'); await shot(page, size, '23-waves-' + name.split(' ')[0]); } }
     if (!calm) { await slide(4, 1); await page.click('button:text-is("Toward each other")'); await page.click('.tw-row .btn'); await page.waitForTimeout(8400); if (await page.evaluate(() => twLive.at().running)) fail(W, 'Run should stop by itself');
       const b = await (await page.$('.tw-box')).boundingBox(); await page.touchscreen.tap(b.x + b.width * .75, b.y + 60); await page.waitForTimeout(80); if (Math.abs((await page.evaluate(() => twLive.at().spot)) - 4.5) > .05) fail(W, 'a tap should move the marker'); await adds(); }
+    /* Hear it: two fingers at once, the sound comes and goes with the key, and nothing is left running */
+    await page.click('.mode-tabs button:text-is("Hear it")'); await page.waitForSelector('.tw-key'); await page.waitForTimeout(150); const see = () => page.evaluate(() => twLive.sound());
+    if (!calm) { await fits(['.tw-box', '.tw-key', '.tw-strip', '.sd-side'], 'picture, key, strip and sliders'); await audit(page, W + ' hear'); }
+    const K = await (await page.$('.tw-key')).boundingBox(), R = await (await page.$('.tw-strip')).boundingBox(), cdp = await ctx.newCDPSession(page), kx = K.x + 50, at = p => R.x + 27 + p * (R.width - 54), ry = R.y + 40;
+    const touch = async (type, ...pts) => { await cdp.send('Input.dispatchTouchEvent', { type, touchPoints: pts.map(([id, x, y]) => ({ id, x, y })) }); await page.waitForTimeout(80); };
+    await touch('touchStart', [1, kx, K.y + K.height - 6]); const soft = await see(); await touch('touchMove', [1, kx, K.y + 6]); const strong = await see(); if (!soft.on || !(strong.level > soft.level + .4)) fail(W, `higher on the key should be louder: ${soft.level} ${strong.level}`);
+    await touch('touchStart', [1, kx, K.y + 6], [2, at(.5), ry]); await touch('touchMove', [1, kx, K.y + 6], [2, at(1), ry]); const high = await see(); if (Math.abs(high.f - 880) > 4 || !high.level) fail(W, 'two fingers: the ring should glide while the key is held: ' + JSON.stringify(high));
+    await touch('touchMove', [1, kx, K.y + 6], [2, at(.5), ry]); if (Math.abs((await see()).f - 440) > 3) fail(W, 'the middle of the strip should be 440'); if (!calm) await shot(page, size, '24-waves-hear');
+    await touch('touchEnd'); if ((await see()).level) fail(W, 'letting go of the key should stop the sound');
+    await page.click('button:text-is("Throb")'); await page.click('button:text-is("Hold the key for me")'); const seen = []; for (let i = 0; i < 6; i++) { await page.waitForTimeout(90); seen.push((await see()).slide); } if ((new Set(seen).size > 1) === calm) fail(W, 'the picture should drift with the throb, and stay still with reduced motion: ' + seen.join());
+    if (!(await page.textContent('.tw-key-line')).includes('442 a second')) fail(W, 'wave 2 should read 442'); if (!(await page.textContent('.sd-side')).includes('drifting by itself')) fail(W, 'Slide should say it is drifting'); if (!calm) await shot(page, size, '25-waves-throb');
+    await page.evaluate(() => { S.sound = false; }); await page.waitForTimeout(150); if ((await see()).on) fail(W, 'turning sound off should silence it'); await page.click('button:text-is("Hold the key for me")'); if (!/Sound is off/.test(await page.textContent('#hostSay')) || (await see()).on) fail(W, 'with sound off it should say so'); await page.click('button:text-is("Hold the key for me")'); await page.evaluate(() => { S.sound = true; });
+    await page.click('button:text-is("Hold the key for me")'); await page.waitForTimeout(100);
     await page.click('#homeBtn'); if (await page.evaluate(() => twLive)) fail(W, 'leaving should stop the picture');
+    const left = await page.evaluate(() => [TW_SOUND.made, TW_SOUND.freed]); if (!left[0] || left[0] !== left[1]) fail(W, `sounds made ${left[0]}, freed ${left[1]}`);
     if (errs.length) fail(W, errs.join(' | ')); await ctx.close();
   }
 }
+/* Black hole, Supernova, Nebula (inside Stardust): each played to its end; then with reduced motion and without WebGL2 */
+async function starEnds(browser, base, size) {
+  await Promise.all(['', 'reduced motion', 'no WebGL2'].map(async way => {
+    const W = `${size.name} / Star ends${way && ` (${way})`}`, ctx = await browser.newContext({ viewport: size.viewport, hasTouch: true, isMobile: true, reducedMotion: way === 'reduced motion' ? 'reduce' : 'no-preference' }), page = await ctx.newPage(), errs = []; page.on('pageerror', e => errs.push(e.message));
+    if (way === 'no WebGL2') await page.addInitScript(() => { const g = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (k, ...a) { return k === 'webgl2' ? null : g.call(this, k, ...a); }; });
+    const tag = way.replace(/ /g, '-'), see = () => page.evaluate(() => ({ ...sdLive.at(), task: document.querySelector('.sd-result').textContent, mode: SD_STATS.mode, draws: SD_STATS.draws, stars: S.stars })), until = f => page.waitForFunction(f, null, { timeout: 20000 });
+    const tap = async (x, y) => { const b = await page.locator('.sd-box').boundingBox(); await page.touchscreen.tap(b.x + b.width * (x / 1.5 + 1) / 2, b.y + b.height * (1 - y) / 2); await page.waitForTimeout(60); };
+    const fits = async sel => { const low = await page.evaluate(sel => { scrollTo(0, 0); return sel.filter(q => { const b = document.querySelector(q).getBoundingClientRect(); return b.top < 0 || b.bottom > innerHeight; }); }, sel); if (low.length) fail(W, 'should fit without scrolling: ' + low.join()); };
+    const open = async m => { await page.click(`#stage .mode-tabs button:text-is("${m}")`); await page.waitForTimeout(80); }, btn = t => page.click(`#stage button:text-is("${t}")`);
+    await page.goto(base + '/orbit-lab/'); await page.click('.planet:has-text("Stars and Galaxies")'); await page.click('.mode-tabs button:text-is("Stardust")'); await page.waitForSelector('#stage .pad');
+    /* black hole */
+    await open('Black hole'); await page.waitForSelector('.bb-choices'); if (!way) { await audit(page, W + ' hole question'); await shot(page, size, '40-hole-question'); const rows = await page.$$eval('#stage .mode-tabs', a => a.map(e => e.offsetHeight)); if (rows.some(h => h > 60)) fail(W, 'tabs should fit on one row each: ' + rows); }
+    await page.click('.bb-choices button >> nth=0'); await page.waitForSelector('.sd-box'); await page.waitForTimeout(300); let q = await see(); const s0 = q.stars; if (q.mode !== (way === 'no WebGL2' ? 'flat' : 'webgl') || q.kind !== 'star') fail(W, 'hole start ' + JSON.stringify(q)); if (!way) { await fits(['.sd-box', '.se-ctl', '.sd-cap', '.sd-result']); await shot(page, size, '41-hole-star'); }
+    await btn('Swap in a black hole'); await until(() => sdLive.at().phase === 1.5); await page.waitForTimeout(100); q = await see(); if (Math.abs(q.earth - .5) > 1e-6 || !q.task.includes('same path')) fail(W, 'Earth should keep its path: ' + JSON.stringify(q)); if (!way) await fits(['.sd-box', '.se-ctl', '.sd-cap', '.sd-result']); await shot(page, size, '42-hole-swapped' + tag);
+    await btn('Next: throw a speck'); await page.evaluate(() => { const r = document.querySelector('.se-speed input'); r.value = 3; r.dispatchEvent(new Event('input', { bubbles: true })); }); await btn('Throw'); await until(() => !sdLive.at().flying); if ((await see()).done) fail(W, 'one throw should not be enough'); await page.click('.se-bodies button:text-is("Black hole")'); await btn('Throw'); if (!way) { await page.waitForTimeout(700); await shot(page, size, '43-hole-throw'); } await until(() => !sdLive.at().flying); await page.waitForTimeout(80);
+    q = await see(); if (!q.done || q.stars !== s0 + 1 || q.seen.star[60] !== 'in' || q.seen.hole[60] !== 'loop') fail(W, 'throws ' + JSON.stringify(q)); await audit(page, W + ' hole'); if (!way) await fits(['.sd-box', '.se-ctl', '.sd-cap', '.sd-result']); await shot(page, size, '44-hole-done' + tag);
+    await page.waitForTimeout(300); const d = (await see()).draws; await page.waitForTimeout(300); if ((await see()).draws !== d) fail(W, 'nothing should be drawn at rest');
+    /* supernova */
+    await open('Supernova'); await page.click('.bb-choices button >> nth=0'); await page.waitForSelector('.sd-box'); await page.waitForTimeout(150); for (const r of [.05, .19, .32, .47, .7]) await tap(r, 0); q = await see(); if (q.found.length !== 5) fail(W, 'five layers: ' + JSON.stringify(q.found)); if (!way) { await fits(['.sd-box', '.sd-moves', '.sd-cap', '.sd-result']); await audit(page, W + ' nova'); await shot(page, size, '45-nova0'); }
+    for (const i of [1, 2, 3, 4]) { await btn('Next'); await page.waitForTimeout(60); await until(() => sdLive.at().still); if ((await see()).t !== i) fail(W, 'nova stop ' + i); if (!way) await shot(page, size, '45-nova' + i); }
+    q = await see(); if (!q.done || q.stars !== s0 + 2 || !q.task.includes('made inside stars')) fail(W, 'nova end ' + JSON.stringify(q)); await audit(page, W + ' nova end'); if (way) await shot(page, size, '45-nova-' + tag); else await fits(['.sd-box', '.sd-moves', '.sd-cap']);
+    /* nebula: a poor guess, then the right one */
+    await open('Nebula'); await page.waitForSelector('.sd-box'); await page.waitForTimeout(150); if (!way) { await fits(['.sd-box', '.se-ctl', '.sd-cap', '.sd-result']); await shot(page, size, '46-nebula0'); }
+    for (const x of [-1.42, -1.42, 0, 1.42]) await tap(x, x ? .93 : 0); if ((await see()).rings !== 2) fail(W, 'a second tap should take a ring away'); await tap(-1.42, -.93); await btn('Light the stars'); if (!way) { await page.waitForTimeout(1700); await shot(page, size, '46-nebula1'); } await until(() => sdLive.at().score >= 0); q = await see(); if (q.score > 1 || q.stars !== s0 + 2) fail(W, 'poor guess ' + q.score);
+    await btn('New cloud'); await page.waitForTimeout(80); q = await see(); for (const l of q.lumps.slice(0, 3)) await tap(l.x, l.y); await btn('Light the stars'); await until(() => sdLive.at().score >= 0); await page.waitForTimeout(80); q = await see(); if (q.score !== 3 || q.stars !== s0 + 3) fail(W, 'good guess ' + JSON.stringify(q)); await audit(page, W + ' nebula'); await shot(page, size, '46-nebula2' + tag); if (!way) await fits(['.sd-box', '.se-ctl', '.sd-cap']);
+    await page.click('#homeBtn'); const z = await page.evaluate(() => [SD_STATS.made, SD_STATS.freed, !!sdLive]); if (z[0] !== z[1] || z[2]) fail(W, `made ${z[0]}, freed ${z[1]}`); if (errs.length) fail(W, errs.join(' | ')); await ctx.close();
+  }));
+}
+/* Pond (inside Two Waves): leaf, two rings, quiet spot, free play; then with reduced motion and without WebGL2 */
+async function pond(browser, base, size) {
+  await Promise.all(['', 'reduced motion', 'no WebGL2'].map(async way => {
+    const W = `${size.name} / Pond${way && ` (${way})`}`, calm = way === 'reduced motion', tag = way.replace(/ /g, '-'), ctx = await browser.newContext({ viewport: size.viewport, hasTouch: true, isMobile: true, reducedMotion: calm ? 'reduce' : 'no-preference' }), page = await ctx.newPage(), errs = []; page.on('pageerror', e => errs.push(e.message));
+    if (way === 'no WebGL2') await page.addInitScript(() => { const g = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (k, ...a) { return k === 'webgl2' ? null : g.call(this, k, ...a); }; });
+    const see = () => page.evaluate(() => ({ ...twLive.at(), task: document.querySelector('.sd-result').textContent, host: document.querySelector('#hostSay').textContent, mode: PD_STATS.mode, draws: PD_STATS.draws, stars: S.stars })), btn = t => page.click(`#stage button:text-is("${t}")`);
+    const until = async (f, arg) => { if (!calm) return page.waitForFunction(f, arg, { timeout: 30000 }); for (let i = 0; i < 60; i++) { if (await page.evaluate(f, arg)) return; await btn('One step'); } fail(W, 'never got there: ' + f); };
+    const tap = async (x, y) => { const p = await page.evaluate(([x, y]) => pdSeen(x, y, 0), [x, y]), b = await page.locator('.sd-box').boundingBox(); await page.touchscreen.tap(b.x + b.width * (p[0] / 1.5 + 1) / 2, b.y + b.height * (1 - p[1]) / 2); await page.waitForTimeout(60); };
+    const fits = async sel => { const low = await page.evaluate(sel => { scrollTo(0, 0); return sel.filter(q => { const b = document.querySelector(q).getBoundingClientRect(); return b.top < 0 || b.bottom > innerHeight; }); }, sel); if (low.length) fail(W, 'should fit without scrolling: ' + low.join()); }, all = ['.sd-box', '.se-ctl', '.sd-cap', '.sd-result', '.pd-strip'];
+    await page.goto(base + '/orbit-lab/'); await page.click('.planet:has-text("Mission Control")'); await page.click('.mode-tabs button:text-is("Two Waves")'); await page.waitForSelector('#stage .pad'); await btn('Pond'); await page.waitForSelector('.bb-choices');
+    if (!way) { await audit(page, W + ' question'); if (await page.$('button:text-is("Just play")')) fail(W, 'Just play should wait until he has done the jobs'); await shot(page, size, '50-pond-question'); }
+    await btn('Carries it to the edge'); await page.waitForSelector('.sd-box'); await page.waitForTimeout(150); let q = await see(); const s0 = q.stars; if (q.mode !== (way === 'no WebGL2' ? 'flat' : 'webgl') || q.running) fail(W, 'start ' + JSON.stringify(q)); if (!way) { await fits(all); await audit(page, W); }
+    await tap(-.5, 0); if (!way) { await page.waitForTimeout(1300); await shot(page, size, '51-pond-leaf'); } if (calm) await btn('One step'); await until(() => twLive.at().told); q = await see(); if (!q.task.includes('bobs up and down') || q.leaf[0] !== .55) fail(W, 'leaf ' + JSON.stringify(q)); if (!way) { await fits(all); await shot(page, size, '52-pond-leaf-done'); await page.waitForFunction(() => !twLive.at().running, null, { timeout: 15000 }); const d = (await see()).draws; await page.waitForTimeout(300); if ((await see()).draws !== d) fail(W, 'nothing should be drawn at rest'); }
+    await btn('Next'); await btn('Bounce off'); await btn('Drop both'); if (!way) { await page.waitForTimeout(1250); await shot(page, size, '53-pond-rings'); } await until(() => twLive.at().told); if (!(await see()).task.includes('pass right through')) fail(W, 'rings'); await btn('Drop both again'); if (calm) await btn('One step'); await page.waitForTimeout(100); if (!way) await fits(all);
+    await btn('Next'); await btn('This spot'); if (!(await see()).host.includes('spread out')) fail(W, 'too early to check: ' + (await see()).host); await until(() => twLive.at().t > 4.5);
+    await tap(0, -.6); await btn('This spot'); q = await see(); if (q.told || !/bob/.test(q.host)) fail(W, 'the middle line is loud: ' + JSON.stringify(q));
+    /* half a wave farther from one dipper: the same place he would find by eye */
+    const spot = await page.evaluate(() => { let b = null; for (let x = .1; x < .9; x += .01) { const d = Math.hypot(x + .35, -.6) - Math.hypot(x - .35, -.6); if (!b || Math.abs(d - PD_LONG / 2) < b[1]) b = [x, Math.abs(d - PD_LONG / 2)]; } return b[0]; });
+    await tap(spot, -.6); if (!way) { await page.waitForTimeout(1500); await shot(page, size, '54-pond-quiet'); } await btn('This spot'); q = await see(); if (!q.told || q.stars !== s0 + 1) fail(W, 'quiet spot ' + JSON.stringify(q)); if (!way) await fits(all); await audit(page, W + ' quiet'); await shot(page, size, '55-pond-found' + tag);
+    await btn('Play'); await btn('Walls'); await tap(-1, .6); await tap(.8, -.5); if (calm) for (let i = 0; i < 3; i++) await btn('One step'); else await page.waitForTimeout(900); await audit(page, W + ' play'); await shot(page, size, '56-pond-play' + tag); if (!way) await fits(all); await btn('Calm water'); await page.waitForTimeout(100);
+    await btn('Hear it'); await btn('Pond'); if (!(await page.$('button:text-is("Just play")'))) fail(W, 'Just play should be there now'); await btn('Just play'); await page.waitForSelector('.sd-box'); await page.click('#homeBtn'); const z = await page.evaluate(() => [PD_STATS.made, PD_STATS.freed, !!twLive]); if (z[0] !== z[1] || z[2]) fail(W, `made ${z[0]}, freed ${z[1]}`); if (errs.length) fail(W, errs.join(' | ')); await ctx.close();
+  }));
+}
+/* Dust Log (inside Stardust): all six, the last question, saved over a reload, and the question a few days later */
+async function dustLog(browser, base, size) {
+  const W = size.name + ' / Dust Log', ctx = await browser.newContext({ viewport: size.viewport, hasTouch: true, isMobile: true }), page = await ctx.newPage(), errs = []; page.on('pageerror', e => errs.push(e.message));
+  const btn = t => page.click(`#stage button:text-is("${t}")`), text = () => page.textContent('#stage'), host = () => page.textContent('#hostSay'), stars = () => page.evaluate(() => S.stars), card = n => page.click(`.dl-card:has-text("${n}")`);
+  const open = async () => { await page.goto(base + '/orbit-lab/'); await page.click('.planet:has-text("Stars and Galaxies")'); await page.click('.mode-tabs button:text-is("Stardust")'); await page.waitForSelector('#stage .pad'); await btn('Dust Log'); };
+  await open(); await page.waitForSelector('.dl-cards'); const rows = await page.$$eval('#stage .mode-tabs', a => a.map(e => e.offsetHeight)); if (rows.some(h => h > 60)) fail(W, 'tabs should fit on one row each: ' + rows);
+  await audit(page, W); const s0 = await stars(); let first = true;
+  for (const [n, g] of [['Oxygen', 'The Big Bang'], ['Carbon', 'Stars'], ['Calcium', 'Stars'], ['Iron', 'Stars'], ['Gold', 'Stars'], ['Hydrogen', 'The Big Bang']]) {
+    await card(n); if (first) { await audit(page, W + ' question'); await shot(page, size, '60-log-ask'); } await btn(g); if (!(await text()).includes(`Your guess: ${g}.`)) fail(W, n + ' should show the guess'); if (first) { await audit(page, W + ' answer'); await shot(page, size, '61-log-home'); }
+    if (n === 'Iron') { await open(); await page.waitForSelector('.dl-cards'); if (!(await text()).includes('3 of 6 found')) fail(W, 'a reload should keep the log: ' + await text()); await card('Iron'); if (!(await text()).includes('Your guess: Stars.')) fail(W, 'a reload should keep the guess'); }
+    await btn('I found it!'); first = false; }
+  if (!(await text()).includes('All six found!')) fail(W, 'the last question should open'); await audit(page, W + ' last'); await shot(page, size, '62-log-last'); await card('Iron'); if (!(await host()).includes('Iron did not come from the Big Bang') || await stars() !== s0) fail(W, 'a wrong last answer: ' + await host());
+  await card('Hydrogen'); if (await stars() !== s0 + 2 || !(await text()).includes('13.8 billion')) fail(W, 'the end should give 2 stars'); await audit(page, W + ' done'); await shot(page, size, '63-log-done');
+  await btn('Nebula'); await btn('Dust Log'); if (await page.$('button:text-is("Open my log")') || (await text()).includes('Do you remember')) fail(W, 'no question on the same day');
+  await page.evaluate(() => { S.sci.stars.log.seen -= 3; save(); }); await open(); await page.waitForSelector('.dl-ask'); if (!(await text()).includes('Do you remember?')) fail(W, 'three days later it should ask'); await btn('Neutron stars crashing'); if (!(await text()).includes('Giant stars made it')) fail(W, 'recall answer'); await audit(page, W + ' recall'); await shot(page, size, '64-log-recall'); await btn('Open my log'); if (!(await text()).includes('6 of 6 found') || await stars() !== s0 + 2) fail(W, 'log after recall');
+  await page.click('#homeBtn'); if (errs.length) fail(W, errs.join(' | ')); await ctx.close();
+}
+/* these open their own page, so each can run by itself: PART=ten, bang, waves, ends, pond or log; PART=main is everything else; no PART runs it all */
+const PARTS = { ten: stardustTen, bang: bigBang, waves: twoWaves, ends: starEnds, pond, log: dustLog };
 async function run(browser, base, size) {
   const ctx = await browser.newContext({ viewport: size.viewport, hasTouch: true, isMobile: true });
   const page = await ctx.newPage(); const errors = [];
@@ -329,8 +436,7 @@ async function run(browser, base, size) {
     await page.click('#homeBtn'); await page.waitForSelector('#v-home:not([hidden])');
   }
   await stardust(browser, base, size, page);
-  await stardustTen(browser, base, size);
-  await twoWaves(browser, base, size);
+  if (!process.env.PART) for (const f of Object.values(PARTS)) await f(browser, base, size);
   await page.click('.planet.moved:has-text("Pi Vault") button:has-text("Open Pattern Lab")'); await page.waitForURL('**/pattern-lab/');
   if (!(await page.title()).includes('Pattern Lab')) fail(W, 'Open Pattern Lab should open Pattern Lab, got ' + await page.title());
   if (errors.length) fail(W, 'errors: ' + errors.join(' | '));
@@ -338,12 +444,13 @@ async function run(browser, base, size) {
 }
 
 (async () => {
+  if (process.env.PART && process.env.PART !== 'main' && !PARTS[process.env.PART]) throw new Error('no such PART: ' + process.env.PART);
   const srv = await serve(), base = `http://127.0.0.1:${srv.address().port}`;
   const browser = await chromium.launch();
-  for (const size of SIZES.filter(s => !process.env.ONLY || s.name.includes(process.env.ONLY))) { const before = fails; try { await run(browser, base, size); } catch (e) { fail(size.name, 'stopped: ' + e.message.split('\n').slice(0, 3).join(' ')); } console.log(`${size.name}: ${fails === before ? 'ok' : 'problems above'}`); }
+  for (const size of SIZES.filter(s => !process.env.ONLY || s.name.includes(process.env.ONLY))) { const before = fails; try { await (PARTS[process.env.PART] || run)(browser, base, size); } catch (e) { fail(size.name, 'stopped: ' + e.message.split('\n').slice(0, 3).join(' ')); } console.log(`${size.name}: ${fails === before ? 'ok' : 'problems above'}`); }
   await browser.close(); srv.close();
   const kb = f => (fs.statSync(path.join(ROOT, 'orbit-lab', f)).size / 1024).toFixed(0) + ' KB';
-  console.log(`Sizes: index.html ${kb('index.html')} (opens first), number-telescope.js ${kb('number-telescope.js')} space-zones.js ${kb('space-zones.js')} stardust.js ${kb('stardust.js')} and two-waves.js ${kb('two-waves.js')} (load when their zone opens).`);
+  console.log(`Sizes: index.html ${kb('index.html')} (opens first), number-telescope.js ${kb('number-telescope.js')} space-zones.js ${kb('space-zones.js')} stardust.js ${kb('stardust.js')} big-bang.js ${kb('big-bang.js')} star-ends.js ${kb('star-ends.js')} pond.js ${kb('pond.js')} two-waves.js ${kb('two-waves.js')} and two-waves-sound.js ${kb('two-waves-sound.js')} (load when their zone opens).`);
   console.log(`Timings with the CPU slowed 4x (last size): tap on Even to every even number starting its fade ${timings.gate} ms, top-window fire ${timings.fire} ms, full spiral draw ${timings.spiral} ms.`);
   console.log(fails ? `${fails} problem(s).` : 'All device checks passed.');
   process.exit(fails ? 1 : 0);

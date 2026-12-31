@@ -183,6 +183,11 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .tools{display:grid;gap:10px}.tool{border:2px solid var(--line);background:var(--sheet);border-radius:12px;min-height:60px;padding:8px 12px;display:flex;gap:12px;align-items:center;text-align:left}.tool i{min-width:36px;height:36px;padding:0 6px;flex:none;border-radius:18px;border:2px dashed var(--muted);display:grid;place-items:center;font:700 18px/1 var(--body)}
 .tool.used i{background:var(--leaf);border:0;color:#fff}.tool:focus-visible{outline:3px solid var(--macaw);outline-offset:2px}
 .cupart{background:#FBF3E1;max-width:440px}input[type=range]{width:100%;height:44px;accent-color:#2F6F9E;margin:0}.bigtap{min-height:76px;font-size:22px}.trail{display:none}@media(max-width:600px){.trail{display:block}#tapArt .lbl{display:none}}
+.belt{display:flex;flex-wrap:wrap;gap:8px 18px}.belt span{display:grid;justify-items:center;gap:2px}.belt small{font-size:16px}.lnlog{list-style:none;margin:0;padding:0;display:grid;gap:6px}.lnlog li{background:var(--chip);border-radius:12px;padding:8px 14px;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;min-height:52px}.lnlog li>span{display:flex;gap:8px;align-items:center}.lnlog li.bad{outline:3px dashed #B4562A;outline-offset:-3px}
+.steprow{display:grid;grid-template-columns:16px 1fr auto;gap:12px;align-items:center}.steprow .sw{width:16px;height:44px;border-radius:5px}.pm{display:flex;gap:8px;align-items:center}.pm .btn{min-width:48px;padding:0;justify-content:center;font-size:24px}.pm .n{min-width:30px;text-align:center;font:400 26px/1 var(--display)}
+.bins:has(> :nth-child(4):last-child){grid-template-columns:1fr 1fr}.opt[aria-pressed="true"]{background:var(--leaf);color:#fff}.albi,.binnote{display:flex;gap:12px;align-items:center}.albi svg{flex:none}@media(min-width:760px){.lntools{grid-template-columns:1fr 1fr}}@media(max-width:600px){.albi,.binnote{flex-wrap:wrap}.steprow{grid-template-columns:12px 1fr auto;gap:8px}.steprow .sw{width:12px}.pm{gap:4px}.pm .btn{min-width:44px}}
+.chain{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.link{display:grid;justify-items:center;align-content:start;gap:6px;text-align:center;padding:12px 8px}.link.wait{opacity:.6}.link .pic{height:88px;display:grid;place-items:center}.link .cnt{font:400 24px/1.1 var(--display)}.dots{display:flex;flex-wrap:wrap;gap:3px;justify-content:center;max-width:150px}.dots i{width:8px;height:8px;border-radius:50%;background:#C2452D}
+.num{min-width:84px;justify-content:center;font-size:22px}.shieldpic{width:min(100%,320px);height:auto}.tool.ok{border-color:#3F9A5F}@media(max-width:600px){.chain{grid-template-columns:1fr 1fr}.shieldpic{width:180px}}
 .station{scroll-margin-top:90px}
 .found{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
 .sortcard{display:grid;gap:10px;justify-items:center;text-align:center}
@@ -415,7 +420,7 @@ main.addEventListener('keydown', e => { if (view.name !== 'home' || (e.key !== '
 /* ---------- zone hub ---------- */
 const ICONS = {};
 const objPic = (id, x, y, w) => `<image href="art/obj-${id}.webp" x="${x}" y="${y}" width="${w}" height="${w}"/>`;
-Object.entries({ flyover: 'barn', pollen: 'bee', land: 'land', ways: 'sprout', grid: 'plant', swap: 'turbine', fuels: 'solar', watts: 'plug', tap: 'faucet', clean: 'tank', cups: 'ocean', drip: 'brush', quiz: 'bulb', mission: 'clipboard' }).forEach(([id, o]) => { ICONS[id] = `<img src="art/obj-${o}.webp" alt="" width="50" height="50">`; });
+Object.entries({ flyover: 'barn', pollen: 'bee', land: 'land', ways: 'sprout', grid: 'plant', swap: 'turbine', fuels: 'solar', watts: 'plug', tap: 'faucet', clean: 'tank', cups: 'ocean', drip: 'brush', bins: 'recycle', line: 'bottle', compost: 'compost', dig: 'trash', patrol: 'ocean', eagle: 'eagle', shield: 'ozone', rescue: 'fish', helper: 'seedling', quiz: 'bulb', mission: 'clipboard' }).forEach(([id, o]) => { ICONS[id] = `<img src="art/obj-${o}.webp" alt="" width="50" height="50">`; });
 'loop carbon roots sort wvc blanket curve stripes core spoon grains clock'.split(' ').forEach(id => { ICONS[id] = `<img src="art/station-${id}.webp" alt="" width="50" height="50">`; });
 function zone() {
   const zm = ZM(), meta = META(), done = id => S.stars[`${ZONE}.${id}.${lv()}`];
@@ -1345,8 +1350,245 @@ STATIONS.drip = function () {
   begin();
 };
 
+/* ================= Zone 7: Waste and Recycling (Tomás, Cargo Hold) ================= */
+const WS = () => W.waste;
+const finish = (st, id, D, box) => { $(box).innerHTML = `<div class="fb good">${esc(D.done[lv() - 1])}</div>`; setGuide(st, GID(), 'happy', `${g()} ${esc(D.done[lv() - 1])}`); award(id, badgeOf(id)); };
+
+/* 1. Which Bin? */
+STATIONS.bins = function () {
+  const L = lv(), D = WS().bins, of = n => shuffle(D.cards.filter(c => c.lv === n));
+  const deck = shuffle(L === 1 ? of(1) : L === 2 ? of(1).slice(0, 3).concat(of(2)) : of(2).slice(0, 5).concat(of(3)));
+  binSort('bins', D.bins.filter(b => (b.lv || 1) <= L), deck, D.hint, D.ask[L - 1], D.done[L - 1], { intro: `<div class="card binnote"><img src="art/obj-recycle.webp" alt="" width="64" height="64"><img src="art/obj-compost.webp" alt="" width="64" height="64"><img src="art/obj-trash.webp" alt="" width="64" height="64"><span>${esc(D.note[L - 1])}</span></div>` });
+};
+
+/* 2. The Sorting Line */
+const LINE_DRAW = {
+  steel: '<rect x="8" y="8" width="24" height="28" rx="3" fill="#A9B4BC"/><path d="M8,15 h24 M8,29 h24" stroke="#5B6770" stroke-width="2"/><rect x="8" y="18" width="24" height="8" fill="#D9822B"/>',
+  alu: '<path d="M12,6 h16 l3,5 v20 l-3,5 h-16 l-3,-5 v-20z" fill="#D8E1E6" stroke="#7C8A92" stroke-width="1.5"/><path d="M9,14 h22 v12 h-22z" fill="#7A5AA0"/>',
+  glass: '<path d="M13,5 h14 v6 q5,3 5,8 v14 q0,3 -3,3 h-18 q-3,0 -3,-3 v-14 q0,-5 5,-8z" fill="#CFE8DC" stroke="#4F8A72" stroke-width="2"/>',
+  bag: '<path d="M8,14 q0,-10 6,-10 v9 h12 v-9 q6,0 6,10 l2,20 q-14,5 -28,0z" fill="#fff" stroke="#7C8A92" stroke-width="2"/>',
+  batt: '<rect x="12" y="9" width="16" height="27" rx="2" fill="#2A2620"/><rect x="12" y="9" width="16" height="9" fill="#C98A2B"/><rect x="17" y="5" width="6" height="4" fill="#8A8F94"/>',
+};
+const lineIcon = (id, s = 44) => id === 'plastic' || id === 'box' ? `<img src="art/obj-${id === 'box' ? 'box' : 'bottle'}.webp" alt="" width="${s}" height="${s}">` : `<svg viewBox="0 0 40 40" width="${s}" height="${s}" aria-hidden="true">${LINE_DRAW[id]}</svg>`;
+// runs the belt; stops at the first thing that goes wrong
+function runLine(order, load) {
+  let belt = load.slice(); const log = [];
+  for (const m of order) {
+    if (m !== 'hand' && belt.includes('batt')) return { log, bad: 'batt', at: m };
+    if (m === 'roller' && belt.includes('bag')) return { log, bad: 'bag', at: m };
+    if (m === 'eye' && belt.includes('box')) return { log, bad: 'hidden', at: m };
+    if (m === 'kicker' && belt.includes('steel')) return { log, bad: 'metal', at: m };
+    const got = belt.filter(x => ({ hand: ['bag', 'batt'], roller: ['box'], magnet: ['steel'], kicker: ['alu'], eye: ['plastic'] })[m].includes(x));
+    belt = belt.filter(x => !got.includes(x)); log.push([m, got]);
+  }
+  return { log, left: belt };
+}
+STATIONS.line = function () {
+  const L = lv(), D = WS().line, V = D.levels[L - 1], deck = shuffle(V.use); let pick = [];
+  const st = stationShell('line', `
+    ${guide(GID(), 'think', `${g()} ${esc(D.ask[L - 1])}`)}
+    <div class="card" style="display:grid;gap:8px"><b>On the belt</b><div class="belt">${V.load.map(x => `<span>${lineIcon(x)}<small>${esc(D.items[x])}</small></span>`).join('')}</div></div>
+    <div id="lnBox" style="display:grid;gap:12px"><p class="muted">Tap the machines in order. Tap one again to take it back.</p>
+      <div class="tools lntools" id="lnTools">${deck.map(m => `<button class="tool" data-m="${m}" aria-pressed="false"><i></i><span><b>${esc(D.machines[m].name)}</b><br>${esc(D.machines[m].does)}</span></button>`).join('')}</div>
+      <button class="btn" id="lnGo" disabled style="justify-self:start">Run the belt</button></div>
+    <div id="lnFb" role="status" style="display:grid;gap:10px"></div><div id="tbox"></div><div id="lnDone"></div>`);
+  const paint = () => { st.querySelectorAll('.tool').forEach(b => { const i = pick.indexOf(b.dataset.m); b.classList.toggle('used', i >= 0); b.setAttribute('aria-pressed', String(i >= 0)); $('i', b).textContent = i < 0 ? '' : i + 1; }); $('#lnGo').disabled = pick.length < V.use.length; };
+  $('#lnTools').addEventListener('click', e => { const b = e.target.closest('.tool'); if (!b) return; const m = b.dataset.m; sfx.tap(); pick = pick.includes(m) ? pick.filter(x => x !== m) : pick.concat(m); $('#lnFb').innerHTML = ''; paint(); });
+  $('#lnGo').onclick = () => {
+    const r = runLine(pick, V.load), rows = r.log.map(([m, got], i) => `<li><b>${i + 1}. ${esc(D.machines[m].name)}</b><span>${got.length ? got.map(x => lineIcon(x, 34)).join('') + esc(got.map(x => D.items[x]).join(' and ')) : 'nothing here'}</span></li>`).join('');
+    const bad = r.bad ? `<li class="bad"><b>${r.log.length + 1}. ${esc(D.machines[r.at].name)}</b><span>Trouble here!</span></li>` : `<li><b>Left on the belt</b><span>${r.left.map(x => lineIcon(x, 34)).join('')}${esc(r.left.map(x => D.items[x]).join(' and '))}</span></li>`;
+    const out = `<ol class="lnlog">${rows}${bad}</ol>`;
+    if (r.bad) { sfx.oops(); $('#lnFb').innerHTML = `<div class="fb oops">${esc(D.oops[r.bad])}</div>${out}`; $('#lnFb').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); return; }
+    sfx.good(); $('#lnBox').remove(); $('#lnFb').innerHTML = `<div class="fb good">${esc(D.win[L - 1])}</div>${out}<div class="card">${esc(D.note)}</div>`; st.dataset.look = 'Look at the belt again';
+    taskPanel(st, D.tasks[L - 1], () => {}, () => finish(st, 'line', D, '#lnDone'));
+  };
+};
+
+/* plus and minus rows shared by Compost Chef and Ocean Patrol */
+const stepRow = (id, name, sub, color) => `<div class="steprow" data-r="${id}"><span class="sw" style="background:${color}"></span><span><b>${esc(name)}</b><br>${esc(sub)}</span><span class="pm"><button class="btn alt" data-d="-1" aria-label="Less: ${esc(name)}">−</button><b class="n" aria-live="polite">0</b><button class="btn alt" data-d="1" aria-label="More: ${esc(name)}">+</button></span></div>`;
+
+/* 3. Compost Chef */
+const compostCheck = (s, L) => { const r = s.browns / (s.greens || .01); return r < 2 ? 'green' : r > 3 ? 'brown' : L > 1 && s.water !== 'damp' ? s.water : L > 2 && s.turn !== 'week' ? s.turn : ''; };
+STATIONS.compost = function () {
+  const L = lv(), D = WS().compost, N = D.scoops[L - 1], s = { browns: 0, greens: 0, water: L > 1 ? '' : 'damp', turn: L > 2 ? '' : 'week' };
+  const opts = (k, title, list) => `<div class="card" style="display:grid;gap:8px"><b>${title}</b><div class="row">${list.map(([v, t]) => `<button class="btn alt opt" data-k="${k}" data-v="${v}" aria-pressed="false">${esc(t)}</button>`).join('')}</div></div>`;
+  const st = stationShell('compost', `
+    ${guide(GID(), 'think', `${g()} ${esc(D.ask[L - 1])}`)}
+    <div class="two"><div style="display:grid;gap:10px;align-content:start"><div class="art" id="cpArt"></div><div id="cpFb" role="status"></div></div>
+      <div style="display:grid;gap:12px;align-content:start"><div id="cpBox" style="display:grid;gap:12px"><div class="card" style="display:grid;gap:12px">${stepRow('browns', 'Browns', D.browns, '#A8703A')}${stepRow('greens', 'Greens', D.greens, '#5E9C3A')}<p id="cpN"></p></div>
+        ${L > 1 ? opts('water', 'How wet?', D.water) : ''}${L > 2 ? opts('turn', 'How often do you turn it?', D.turn) : ''}<button class="btn" id="cpGo" style="justify-self:start">Wait two weeks</button></div><div id="tbox"></div><div id="cpDone"></div></div></div>`);
+  const draw = (cook) => {
+    const n = s.browns + s.greens, h = 190 / N, seq = []; let b = s.browns, gr = s.greens;      // spread the greens evenly between the browns
+    for (let i = 0; i < n; i++) { if (gr && (!b || gr / (gr + b) >= .5 || (i + 1) * s.greens / n - (s.greens - gr) >= .99)) { seq.push('g'); gr--; } else { seq.push('b'); b--; } }
+    $('#cpArt').innerHTML = `<svg viewBox="0 0 600 330" role="img" aria-label="A compost box with ${s.browns} scoops of browns and ${s.greens} scoops of greens"><rect width="600" height="330" fill="#EAF4F8"/><rect y="286" width="600" height="44" fill="#8DBB5A"/>
+      ${seq.map((c, i) => { const y = 284 - (i + 1) * h; return cook ? `<rect x="152" y="${y}" width="296" height="${h + 1}" fill="#4A3322"/>` : `<rect x="152" y="${y}" width="296" height="${h}" fill="${c === 'b' ? '#B98A52' : '#7DB24C'}"/>${[0, 1, 2, 3, 4, 5].map(k => c === 'b' ? `<path d="M${176 + k * 47 + (i % 2) * 14},${y + h * .7} q8,-${h * .5} 18,-2" fill="none" stroke="#7A5227" stroke-width="3"/>` : `<circle cx="${182 + k * 47 + (i % 2) * 14}" cy="${y + h / 2}" r="${Math.min(6, h * .3)}" fill="${['#E8C547', '#D9603B', '#3F7A2A'][k % 3]}"/>`).join('')}`; }).join('')}
+      ${[0, 1, 2, 3].map(k => `<rect x="140" y="${96 + k * 52}" width="320" height="15" rx="4" fill="#A8703A" stroke="#6B4320" stroke-width="2" opacity=".92"/>`).join('')}<rect x="132" y="80" width="22" height="210" rx="4" fill="#8F5C2C"/><rect x="446" y="80" width="22" height="210" rx="4" fill="#8F5C2C"/>
+      ${!cook && s.water && L > 1 && s.water !== 'dry' ? [0, 1, 2, 3, 4, 5].slice(0, s.water === 'wet' ? 6 : 2).map(k => `<path transform="translate(${s.water === 'wet' ? 190 + k * 44 : 260 + k * 80} 44)" d="M0,-16 C8,-5 11,1 11,7 A11,11 0 0 1 -11,7 C-11,1 -8,-5 0,-16z" fill="#4FB3E8"/>`).join('') : ''}
+      ${cook ? `<path d="M230,70 q-14,-16 0,-30 q14,-14 0,-28 M300,66 q-14,-16 0,-30 q14,-14 0,-28 M370,70 q-14,-16 0,-30 q14,-14 0,-28" fill="none" stroke="#C98A6B" stroke-width="6" stroke-linecap="round"/>` : ''}</svg>`;
+    const row = r => $(`.steprow[data-r="${r}"] .n`, st); if (row('browns')) { row('browns').textContent = s.browns; row('greens').textContent = s.greens; $('#cpN').textContent = n < N ? `${n} of ${N} scoops. Add ${N - n} more.` : `${N} of ${N} scoops. The box is full.`; $('#cpGo').disabled = n < N || !s.water || !s.turn; }
+  };
+  st.addEventListener('click', e => {
+    const d = e.target.closest('[data-d]'), o = e.target.closest('.opt');
+    if (d) { const k = d.closest('.steprow').dataset.r, v = s[k] + +d.dataset.d; if (v < 0 || (+d.dataset.d > 0 && s.browns + s.greens >= N)) { bump($('#cpN'), 'wiggle'); return; } s[k] = v; }
+    else if (o) { s[o.dataset.k] = o.dataset.v; st.querySelectorAll(`.opt[data-k="${o.dataset.k}"]`).forEach(b => b.setAttribute('aria-pressed', String(b === o))); }
+    else return;
+    sfx.tap(); $('#cpFb').innerHTML = ''; draw();
+  });
+  $('#cpGo').onclick = () => {
+    const bad = compostCheck(s, L); if (bad) { sfx.oops(); $('#cpFb').innerHTML = `<div class="fb oops">${esc(D.no[bad])}</div>`; $('#cpFb').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); return; }
+    sfx.good(); draw(true); $('#cpFb').innerHTML = `<div class="fb good">${esc(D.yes[L - 1])}</div>`; $('#cpBox').remove(); st.dataset.look = 'Think about your pile again';
+    taskPanel(st, D.tasks[L - 1], () => {}, () => finish(st, 'compost', D, '#cpDone'));
+  };
+  draw();
+};
+
+/* 4. Inside a Landfill */
+const DIG_AT = { dozer: [622, 196], layers: [330, 342], liner: [765, 330], drain: [560, 449], gas: [450, 155], cap: [205, 226] };
+STATIONS.dig = function () {
+  const L = lv(), D = WS().dig, seen = new Set(), ids = Object.keys(DIG_AT), spots = ids.map(id => D.spots.find(s => s.id === id));
+  const st = stationShell('dig', `
+    ${guide(GID(), 'think', `${g()} This is a landfill cut open like a cake. Tap each number to see what it does.`)}
+    <div class="two"><div class="art" id="digArt"><svg viewBox="0 0 900 506" role="group" aria-label="A landfill cut open: grass, three layers of trash, a liner and pipes"><image href="art/landfill.jpg" width="900" height="506"/>
+        <path d="M262,451 H680" stroke="#2B4A5E" stroke-width="11" stroke-linecap="round"/><path d="M262,451 H680" stroke="#8FD0EE" stroke-width="7" stroke-linecap="round" stroke-dasharray="3 13"/>
+        ${spots.map((s, i) => { const [x, y] = DIG_AT[s.id]; return `<g class="node" data-s="${s.id}" tabindex="0" role="button" aria-label="${esc(s.name)}"><circle cx="${x}" cy="${y}" r="60" fill="transparent"/><circle class="ring" cx="${x}" cy="${y}" r="26" fill="#FFFFFF" stroke="#B4562A" stroke-width="5"/>
+          <text x="${x}" y="${y + 8}" text-anchor="middle" font-family="Young Serif,Georgia,serif" font-size="24" fill="#2A2620">${i + 1}</text>${TICK(x + 22, y - 22)}</g>`; }).join('')}</svg></div>
+      <div style="display:grid;gap:12px;align-content:start"><div class="card" id="digCard" style="display:grid;gap:8px;min-height:130px"><b>Tap a number on the picture.</b><span class="muted">There are ${spots.length} parts to find.</span></div>
+        <p class="muted" id="digSeen">Found 0 of ${spots.length}.</p><div id="digMix"></div><div id="tbox"></div><div id="digDone"></div></div></div>`);
+  const art = $('#digArt', st);
+  const open = id => {
+    const s = spots.find(x => x.id === id), node = $(`.node[data-s="${id}"]`, art); art.querySelectorAll('.node').forEach(n => n.classList.toggle('sel', n === node)); node.classList.add('seen'); sfx.tap();
+    $('#digCard').innerHTML = `<h3>${esc(s.name)}</h3><p>${esc(s.say[L - 1])}</p>`; seen.add(id); $('#digSeen').textContent = `Found ${seen.size} of ${spots.length}.`;
+    if (seen.size < spots.length || st.dataset.tasks) return; st.dataset.tasks = 1;
+    $('#digMix').innerHTML = `<div class="card" style="display:grid;gap:10px"><b>${esc(D.guess)}</b><div class="row">${shuffle(['Food', 'Plastic', 'Paper and cardboard', 'Glass']).map(x => `<button class="btn alt" data-g="${x}">${x}</button>`).join('')}</div></div>`;
+    $('#digMix').onclick = e => { const b = e.target.closest('[data-g]'); if (!b) return; $('#digMix').onclick = null; const ok = b.dataset.g === D.mix[0][0]; (ok ? sfx.good : sfx.tap)(); st.dataset.look = 'Look at the picture and the bars again';
+      $('#digMix').innerHTML = `<div class="card" style="display:grid;gap:10px"><b>${ok ? 'You guessed it!' : `Not ${esc(b.dataset.g.toLowerCase())}. It’s food!`}</b><b>Out of every 100 pounds in U.S. landfills</b>${bars(D.mix.map((m, i) => [m[0], m[1], i ? '#8A7A62' : '#B4562A', ' lb']), 'Pounds in every 100 pounds landfilled, 2018.')}<p>${esc(D.mixNote[L - 1])}</p><p class="muted">Other things make up the last ${100 - D.mix.reduce((n, m) => n + m[1], 0)} pounds. U.S. EPA, 2018, rounded.</p></div>`;
+      taskPanel(st, D.tasks[L - 1], () => {}, () => finish(st, 'dig', D, '#digDone')); };
+  };
+  art.addEventListener('click', e => { const n = e.target.closest('.node'); if (n) open(n.dataset.s); });
+  art.addEventListener('keydown', e => { const n = e.target.closest('.node'); if (n && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); open(n.dataset.s); } });
+};
+
+/* 5. Ocean Patrol with Albi */
+const ALBI = `<svg viewBox="-96 -24 188 42" width="150" height="34" role="img" aria-label="Albi the albatross"><g stroke="#2A2620" stroke-width="1.2" stroke-linejoin="round"><path fill="#3A3A44" d="M-6,-2 C-30,-14 -62,-12 -86,-4 C-60,-4 -32,2 -6,4Z"/><path fill="#3A3A44" d="M6,-2 C30,-12 60,-10 82,-2 C58,-1 30,4 6,4Z"/><ellipse fill="#fff" cx="0" cy="1" rx="17" ry="6"/><circle fill="#fff" cx="15" cy="-1" r="5"/><path fill="#F2B8A6" d="M19,-2 L29,0 L19,2Z"/><path fill="#3A3A44" d="M-17,1 L-24,-2 L-24,4Z"/></g><circle cx="16" cy="-2" r="1.2" fill="#1B2A33"/></svg>`;
+const patrolGot = (P, h) => P.map(p => Math.min(p.max, p.rate * (h[p.id] || 0)));
+const PLACE_COLOR = { street: '#6B6F73', creek: '#3E9BC8', beach: '#D9A441', sea: '#2F6F9E' };
+STATIONS.patrol = function () {
+  const L = lv(), D = WS().patrol, P = D.places, V = D.levels[L - 1], h = {}; P.forEach(p => { h[p.id] = 0; });
+  const st = stationShell('patrol', `
+    ${guide(GID(), 'think', `${g()} ${esc(D.ask[L - 1])}`)}
+    <div class="card albi">${ALBI}<span><b>Albi:</b> ${esc(D.albi[L - 1])}</span></div>
+    <div id="ptBox" style="display:grid;gap:12px"><div class="card" style="display:grid;gap:14px">${P.map(p => stepRow(p.id, p.name, `${p.say}. ${p.rate} piece${p.rate > 1 ? 's' : ''} an hour, ${p.max} there.`, PLACE_COLOR[p.id])).join('')}</div>
+      <p id="ptN"></p><button class="btn" id="ptGo" style="justify-self:start">Send the crew</button></div>
+    <div id="ptFb" role="status" style="display:grid;gap:10px"></div><div id="tbox"></div><div id="ptDone"></div>`);
+  const used = () => P.reduce((n, p) => n + h[p.id], 0);
+  const paint = () => { P.forEach(p => { $(`.steprow[data-r="${p.id}"] .n`, st).textContent = h[p.id]; }); $('#ptN').innerHTML = `<b>${V.hours - used()}</b> of ${V.hours} hours left. Goal: <b>${V.goal}</b> pieces${V.need ? ', and a clear beach' : ''}.`; $('#ptGo').disabled = used() < V.hours; };
+  $('#ptBox').addEventListener('click', e => { const d = e.target.closest('[data-d]'); if (!d) return; const k = d.closest('.steprow').dataset.r, v = h[k] + +d.dataset.d; if (v < 0 || (+d.dataset.d > 0 && used() >= V.hours)) { bump($('#ptN'), 'wiggle'); return; } h[k] = v; sfx.tap(); $('#ptFb').innerHTML = ''; paint(); });
+  $('#ptGo').onclick = () => {
+    const got = patrolGot(P, h), sum = got.reduce((a, b) => a + b, 0), chart = `<div class="card" style="display:grid;gap:10px"><b>${sum} pieces picked up</b>${bars(P.map((p, i) => [p.name, got[i], PLACE_COLOR[p.id], '']), 'Pieces picked up.')}</div>`;
+    const short = V.need && P.some((p, i) => V.need[p.id] && got[i] < V.need[p.id]), over = P.some(p => p.rate * (h[p.id] - 1) >= p.max);
+    const bad = short ? D.no.need : sum >= V.goal ? '' : over ? D.no.over : D.no.goal.replace('N', sum);
+    if (bad) { sfx.oops(); $('#ptFb').innerHTML = `<div class="fb oops">${esc(bad)}</div>${chart}`; $('#ptFb').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); return; }
+    sfx.good(); $('#ptBox').remove(); $('#ptFb').innerHTML = `<div class="fb good">You met the goal!</div>${chart}<p class="muted">${esc(D.note)}</p>`; st.dataset.look = 'Think about Ocean Patrol again';
+    taskPanel(st, D.tasks[L - 1], () => {}, () => finish(st, 'patrol', D, '#ptDone'));
+  };
+  paint();
+};
+
+/* ================= Zone 8: Conservation (Captain Amara, Rescue Log) ================= */
+const CO = () => W.conservation;
+
+/* 1. The Eagle Mystery: work out how the dots add up, one link at a time */
+const CHAIN_PIC = { plant: s => `<svg viewBox="0 0 100 100" width="${s}" height="${s}" aria-hidden="true"><path d="M4,20 q11,-9 23,0 t23,0 t23,0 t23,0" fill="none" stroke="#5FA8D3" stroke-width="5" stroke-linecap="round"/><g fill="none" stroke-linecap="round" stroke-width="8"><path d="M50,94 C38,76 62,62 49,34" stroke="#3F8A4E"/><path d="M40,94 C22,80 40,66 26,44" stroke="#5FB36B"/><path d="M60,94 C78,80 60,66 75,42" stroke="#5FB36B"/></g><ellipse cx="50" cy="95" rx="30" ry="5" fill="#B08A5A"/></svg>`,
+  small: s => `<img src="art/obj-fish.webp" alt="" width="${s * .62}" height="${s * .62}">`, big: s => `<img src="art/obj-fish.webp" alt="" width="${s}" height="${s}">`, eagle: s => `<img src="art/obj-eagle.webp" alt="" width="${s}" height="${s}">` };
+STATIONS.eagle = function () {
+  const L = lv(), D = CO().eagle, N = D.times[L - 1]; let k = 1;
+  const st = stationShell('eagle', `
+    ${guide(GID(), 'think', `${g()} ${esc(D.ask[L - 1])}`)}
+    <div class="chain" id="egChain"></div><div id="egBox" style="display:grid;gap:12px"></div><div id="tbox"></div><div id="egDone"></div>`);
+  const dotsArt = n => n > 125 ? '<span class="muted">Too many to draw!</span>' : `<span class="dots" aria-hidden="true">${'<i></i>'.repeat(n)}</span>`;
+  const draw = () => { $('#egChain').innerHTML = D.chain.map((c, i) => `<div class="card link${i < k ? '' : ' wait'}"><span class="pic">${CHAIN_PIC[c.id](84)}</span><b>${esc(c.name)}</b>${i < k ? `<span class="cnt">${(N ** i).toLocaleString('en-US')} dot${i ? 's' : ''}</span>${dotsArt(N ** i)}` : '<span class="cnt">?</span>'}</div>`).join(''); };
+  const ask = () => {
+    const c = D.chain[k], a = N ** k, wrong = k === 1 ? [1, N + 2] : k === 2 ? [N * 2 === a ? a + 2 : N * 2, a + N * 2] : [N * 3, N * N];
+    $('#egBox').innerHTML = `<h3>${esc(c.q.replace('N', N))}</h3><div class="row">${shuffle([a, ...wrong]).map(v => `<button class="btn alt num" data-v="${v}">${v.toLocaleString('en-US')}</button>`).join('')}</div><div id="egFb" role="status"></div>`;
+    $('#egBox .row').onclick = e => {
+      const b = e.target.closest('[data-v]'); if (!b) return;
+      if (+b.dataset.v !== a) { sfx.oops(); bump(b, 'wiggle'); $('#egFb').innerHTML = `<div class="fb oops">Not quite. It eats ${N}, and each one has ${(N ** (k - 1)).toLocaleString('en-US')} dot${k > 1 ? 's' : ''} inside. ${N} × ${(N ** (k - 1)).toLocaleString('en-US')} is…</div>`; return; }
+      sfx.good(); k++; draw(); if (k < D.chain.length) return ask();
+      $('#egBox').innerHTML = `<div class="fb good">${esc(D.solved[L - 1])}</div><div class="two"><div class="card" style="display:flex;gap:14px;align-items:center"><img src="art/obj-nest.webp" alt="A nest with three eggs" width="104" height="104"><span>${esc(D.then[L - 1])}</span></div>
+        <div class="card" style="display:grid;gap:10px"><b>Bald eagle nests in Ohio</b>${bars(D.nests.map(n => [n[0], n[1], '#2F6F9E', '']), 'Bald eagle nests in Ohio.')}<p class="muted">${esc(D.note)}</p></div></div>`;
+      st.dataset.look = 'Look at the food chain and the bars again'; taskPanel(st, D.tasks[L - 1], () => {}, () => finish(st, 'eagle', D, '#egDone'));
+    };
+  };
+  draw(); ask();
+};
+
+/* 2. Fix the Shield: tap events in order */
+STATIONS.shield = function () {
+  const L = lv(), D = CO().shield, ev = D.events.filter(e => e.lv.includes(L)); let deck = shuffle(ev), pick = []; while (deck.every((e, i) => e === ev[i])) deck = shuffle(ev);
+  const st = stationShell('shield', `
+    ${guide(GID(), 'think', `${g()} ${esc(D.ask[L - 1])}`)}
+    <div class="two"><div style="display:grid;justify-items:center;align-content:start"><img src="art/obj-ozone.webp" alt="Earth inside a thin, clear shell, like a shield" class="shieldpic"></div>
+      <div id="shBox" style="display:grid;gap:12px;align-content:start"><p class="muted">Changed your mind? Tap one again to take it back.</p><div class="tools" id="shTools">${deck.map(e => `<button class="tool" data-e="${e.id}" aria-pressed="false"><i></i><span>${esc(e.t)}</span></button>`).join('')}</div>
+        <div id="shFb" role="status"></div><button class="btn" id="shGo" disabled style="justify-self:start">Check the story</button></div></div>
+    <div id="tbox"></div><div id="shDone"></div>`);
+  const paint = () => { st.querySelectorAll('.tool').forEach(b => { const i = pick.indexOf(b.dataset.e); b.classList.toggle('used', i >= 0); b.classList.remove('ok'); b.setAttribute('aria-pressed', String(i >= 0)); $('i', b).textContent = i < 0 ? '' : i + 1; }); $('#shGo').disabled = pick.length < ev.length; };
+  $('#shTools').onclick = e => { const b = e.target.closest('.tool'); if (!b) return; const id = b.dataset.e; sfx.tap(); pick = pick.includes(id) ? pick.filter(x => x !== id) : pick.concat(id); $('#shFb').innerHTML = ''; paint(); };
+  $('#shGo').onclick = () => {
+    const good = ev.map((e, i) => pick[i] === e.id);
+    if (good.includes(false)) { sfx.oops(); ev.forEach((e, i) => { if (good[i]) { const b = $(`.tool[data-e="${e.id}"]`, st); b.classList.add('ok'); $('i', b).textContent = '✓'; } }); $('#shFb').innerHTML = `<div class="fb oops">${esc(good.includes(true) ? D.again : D.again.replace(' The ones with a check are in the right spot.', ''))}</div>`; return; }
+    sfx.good(); st.dataset.look = 'Look at the story again';
+    $('#shBox').innerHTML = `<div class="fb good">${esc(D.yes[L - 1])}</div><ol class="lnlog">${ev.map(e => `<li><b>${esc(e.y)}</b><span style="display:block"><b>${esc(e.t)}.</b> ${esc(e.why)}</span></li>`).join('')}</ol><div class="card"><b>${esc(D.think)}</b></div>`;
+    taskPanel(st, D.tasks[L - 1], () => {}, () => finish(st, 'shield', D, '#shDone'));
+  };
+};
+
+/* 3. River Rescue: fixes meet needs, and animals come back to the picture */
+function riverBack(fix) {
+  const has = x => fix.includes(x), clean = has('pipe'), air = has('sewage'), fish = clean && air;
+  return { fish, heron: fish && has('marsh'), eagle: fish && has('trees'), travel: fish && (has('dam') || has('ladder')), why: a => !clean ? 'pipe' : !air ? 'sewage' : a };
+}
+const damSvg = fix => { const lad = fix.includes('ladder');                     // the old dam across the far bend; it goes when it's taken out
+  return `<path d="M518,446 L690,446 L716,496 L558,496Z" fill="#8E8A83"/><path d="M514,438 L686,438 L692,450 L520,450Z" fill="#B7B2A8"/><g stroke="#DDF0F8" stroke-width="5" stroke-linecap="round" opacity=".85"><path d="M600,452 l10,42 M622,452 l10,42"/></g>${lad ? `<g fill="#6FB4DB" stroke="#E9E4D8" stroke-width="3">${[0, 1, 2, 3].map(i => `<rect x="${644 + i * 13}" y="${446 + i * 14}" width="26" height="14"/>`).join('')}</g>` : ''}`; };
+const riverSvg = (fix, back, shown) => {
+  const f = (x, y, w, flip) => `<g opacity=".78"><image href="art/obj-fish.webp" x="${flip ? -x - w : x}" y="${y}" width="${w}" height="${w}"${flip ? ' transform="scale(-1,1)"' : ''}/></g>`, dirty = !fix.includes('pipe'), dull = !fix.includes('sewage'), who = Object.keys(back).filter(k => back[k] === true);
+  return `<svg viewBox="0 0 1024 860" role="img" aria-label="A river. ${shown ? (who.length ? 'Back again: ' + who.map(k => CO().rescue.animals[k].name).join(', ') : 'No animals have come back yet') : 'No animals live here now'}."><image href="art/river.jpg" width="1024" height="860"/>
+    ${shown && back.fish ? f(700, 560, 84) + f(520, 660, 104, 1) + f(640, 716, 128) : ''}${shown && back.travel ? f(552, 399, 36) + f(602, 402, 38, 1) + f(745, 610, 74, 1) : ''}
+    ${!shown || dirty || dull ? `<path d="M522,400 L622,400 L704,450 L806,508 L905,574 L948,650 L942,720 L928,775 L890,770 L905,810 L925,860 L278,860 L292,820 L330,742 L420,694 L520,646 L600,596 L627,548 L618,520 L588,498 L540,474 L514,432Z" fill="${!shown || dirty ? '#6B5A34' : '#7C8A4A'}" opacity="${!shown || dirty ? .72 : .5}"/>` : ''}
+    ${lv() === 3 && !(shown && fix.includes('dam')) ? damSvg(shown ? fix : []) : ''}
+    ${fix.includes('marsh') && shown ? `<g stroke="#4C8A3A" stroke-width="7" stroke-linecap="round">${[[520, 640], [540, 628], [558, 622], [578, 606], [470, 664], [486, 660], [594, 590]].map(([x, y], i) => `<path d="M${x},${y} v-${40 + (i % 3) * 12}"/>`).join('')}</g>` : ''}
+    ${shown && back.heron ? '<image href="art/river-heron.webp" x="362" y="460" width="144" height="194"/>' : ''}${shown && back.eagle ? '<image href="art/river-eggs.webp" x="268" y="242" width="82" height="40"/><image href="art/river-fly.webp" x="440" y="0" width="480" height="328"/>' : ''}</svg>`;
+};
+STATIONS.rescue = function () {
+  const L = lv(), D = CO().rescue, V = D.levels[L - 1], fixes = shuffle(D.fixes.filter(f => f.lv.includes(L))); let pick = [];
+  const st = stationShell('rescue', `
+    ${guide(GID(), 'think', `${g()} ${esc(D.ask[L - 1])}`)}
+    <div class="two"><div style="display:grid;gap:10px;align-content:start"><div class="art" id="rvArt">${riverSvg([], {}, false)}</div><div id="rvFb" role="status"></div></div>
+      <div style="display:grid;gap:12px;align-content:start"><div class="card" style="display:grid;gap:6px"><b>Who needs what?</b>${V.want.map(a => `<span id="rv-${a}"><b>${esc(D.animals[a].name)}:</b> ${esc(D.animals[a].needs)}</span>`).join('')}</div>
+        <div id="rvBox" style="display:grid;gap:12px"><div class="tools" id="rvTools">${fixes.map(f => `<button class="tool" data-f="${f.id}" aria-pressed="false"><i></i><span><b>${esc(f.name)}</b>${V.coins ? ` · ${f.cost} coin${f.cost > 1 ? 's' : ''}` : ''}<br>${esc(f.does)}</span></button>`).join('')}</div><p id="rvN"></p><button class="btn" id="rvGo" style="justify-self:start">See the river in 10 years</button></div>
+        <div id="tbox"></div><div id="rvDone"></div></div></div>`);
+  const spent = () => pick.reduce((n, id) => n + D.fixes.find(f => f.id === id).cost, 0);
+  const paint = () => { st.querySelectorAll('.tool').forEach(b => { const on = pick.includes(b.dataset.f); b.classList.toggle('used', on); b.setAttribute('aria-pressed', String(on)); $('i', b).textContent = on ? '✓' : ''; });
+    $('#rvN').innerHTML = V.coins ? `<b>${V.coins - spent()}</b> of ${V.coins} coins left.` : `<b>${pick.length}</b> of ${V.pick} picked.`; $('#rvGo').disabled = V.coins ? !pick.length : pick.length < V.pick; };
+  $('#rvTools').onclick = e => { const b = e.target.closest('.tool'); if (!b) return; const id = b.dataset.f;
+    if (pick.includes(id)) pick = pick.filter(x => x !== id); else if (V.coins ? spent() + D.fixes.find(f => f.id === id).cost > V.coins : pick.length >= V.pick) { bump($('#rvN'), 'wiggle'); sfx.oops(); return; } else pick = pick.concat(id);
+    sfx.tap(); paint(); };
+  $('#rvGo').onclick = () => {
+    const back = riverBack(pick), miss = V.want.find(a => !back[a]); $('#rvArt').innerHTML = riverSvg(pick, back, true);
+    if (miss) { sfx.oops(); const why = back.why(miss); $('#rvFb').innerHTML = `<div class="fb oops">${pick.includes('stock') && !back.fish ? esc(D.no.stock) + ' ' : ''}${esc(D.no[why])}</div>`; $('#rvArt').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); return; }
+    sfx.good(); $('#rvFb').innerHTML = `<div class="fb good">${esc(D.yes[L - 1])}</div><div class="card" style="margin-top:10px">${esc(D.real[L - 1])}</div><p class="muted" style="margin-top:10px">${esc(D.note)}</p>`; $('#rvBox').remove(); $('#rvArt').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    st.dataset.look = 'Think about what each animal needed'; taskPanel(st, D.tasks[L - 1], () => {}, () => finish(st, 'rescue', D, '#rvDone'));
+  };
+  paint();
+};
+
+/* 4. Help or Oops? */
+STATIONS.helper = function () {
+  const L = lv(), D = CO().helper, of = n => shuffle(D.cards.filter(c => c.lv === n));
+  binSort('helper', D.bins, shuffle(L === 1 ? of(1) : L === 2 ? of(1).slice(0, 4).concat(of(2)) : of(3).concat(of(2))), D.hint, D.ask[L - 1], D.done[L - 1]);
+};
+
 /* 5. Quick Quiz */
-const QUIZ_DONE = { cycles: 'You really know your cycles!', weather: 'You really know your weather and climate!', soil: 'You really dig soil!', farming: 'You really know your farms!', energy: 'You really know your energy!', water: 'You really know your water!' };
+const QUIZ_DONE = { cycles: 'You really know your cycles!', weather: 'You really know your weather and climate!', soil: 'You really dig soil!', farming: 'You really know your farms!', energy: 'You really know your energy!', water: 'You really know your water!', waste: 'You really know your trash! (That’s a compliment.)', conservation: 'You really know your comebacks!' };
 STATIONS.quiz = function () {
   const L = lv(), qs = shuffle(ZM().quiz[L - 1]), QK = ZONE + L; let k = 0, score = 0;
   const st = stationShell('quiz', `${guide(GID(), 'think', `${g()} Eight questions at Level ${L}. Get 6 right for a star, 7 for the badge. Take your time.`)}<div id="qbox" style="display:grid;gap:12px;max-width:760px"></div>`);

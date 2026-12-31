@@ -1,0 +1,8 @@
+[
+  {"name": "Mammoth Cave", "lat": 37.1870, "lon": -86.1005, "zoom": 16},
+  {"name": "Roebling Suspension Bridge", "lat": 39.0915, "lon": -84.5094, "zoom": 16.5},
+  {"name": "Gateway Arch", "lat": 38.6247, "lon": -90.1848, "zoom": 16.5},
+  {"name": "Great Pyramid", "lat": 29.9792, "lon": 31.1342, "zoom": 16.5},
+  {"name": "Mount Everest", "lat": 27.9881, "lon": 86.9250, "zoom": 13, "freeZoom": 11},
+  {"name": "Burj Khalifa", "lat": 25.1972, "lon": 55.2744, "zoom": 16.5}
+]

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="day">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -11,6 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/engine/v1/tokens.css?v=1.4.0">
 <style>
 /* Money Lab: Las Veritas. Patina and Metals. One column app; home = town + dial + zone tiles; station = guide bubble + play area. */
 :root{
@@ -257,6 +258,41 @@ input[type=text]{min-height:48px;border-radius:10px;border:1.5px solid var(--lin
 .stamp.hand small{font-family:var(--body);font-weight:400;font-size:.8rem}
 textarea{width:100%;min-height:96px;border-radius:10px;border:1.5px solid var(--line);padding:8px 12px;font:inherit;background:#fff;color:var(--ink)}
 .lvschart{display:block;width:100%;height:auto;touch-action:manipulation}
+/* Lab Design Sheet pass (v3, Dec 2026). Colours come from design/tokens.json (version 1) through
+   ../shared/engine/v1/tokens.css; the numbers after each comma are the same values, used if that file is missing.
+   Day only for now (data-theme="day" on <html>): Dusk needs its own pass.
+   Frame: square, with a 1px ink line and the 6px inner bevel on the picture; a label plate under it.
+   Controls a finger presses: 8px corners. Zone tiles keep their metal edge. No text under 16px.
+   Motion: a right answer settles 2px into place; a wrong one does not move. */
+:root{
+  --bg:var(--t-mat,#dfe7e1); --panel:var(--t-paper,#f6f7f3); --ink:var(--t-ink,#1d2924); --muted:var(--t-ink-muted,#55645d);
+  --line:var(--t-line,#cbd3cc); --accent:var(--t-patina,#2f5d4b); --accent-ink:var(--t-paper,#f6f7f3);
+  --copper:var(--t-copper,#a8704f); --brass:var(--t-brass,#b39a5a); --warn:var(--t-copper-deep,#8a4b2e);
+  --r-frame:var(--t-radius-frame,0px); --r-ctl:var(--t-radius-control,8px);
+}
+@media (min-width:700px){#app{padding:16px 36px 40px;gap:16px}}
+.bar,.card,.bubble,.feature,.town,.why,.show,.guide .face,.over .face,.rcpt,.standart{border-radius:var(--r-frame)}
+.card.town,.card.play,.feature{border:1px solid var(--ink);box-shadow:inset 0 0 0 6px var(--line)}
+.card.play{padding:24px}
+.card.town{padding:6px}
+.card.town .ctl{padding:10px 14px 14px}
+.feature{padding:14px}
+.feature.vol{border-color:var(--ink)}
+.over .card{border-radius:var(--r-frame)}
+.plate{align-self:flex-start;display:inline-grid;gap:1px;margin-top:-4px;background:var(--panel);border:1px solid var(--brass);border-radius:var(--r-frame);padding:6px 12px}
+.plate b{font-family:var(--display);font-size:16px;line-height:20px;font-weight:700}
+.plate span{font-size:16px;line-height:20px;color:var(--muted)}
+.back,.chip,.tile,.mean,.opt,.jar,.rungs button,.eras button,.choices button,.big,.pal button,.pm,.btnrow button,.tray,.tag,
+.params input,.count4 input,.ansrow input,input[type=text],textarea,.steps span,.stamp,.photo img{border-radius:var(--r-ctl)}
+.mosaic{display:inline-grid;grid-template-columns:repeat(3,7px);grid-auto-rows:7px;gap:1px;flex:none}
+.mosaic i{display:block;background:var(--brass)}
+.mosaic i.cu{background:var(--copper)} .mosaic i.lt{background:var(--brass);opacity:.6} .mosaic i.pa{background:var(--accent)}
+.bar .sub,.chip,.small,.bubble b.who,.eras button,.tile span,.rungs button,.pal button,.tray .hint,.fact ul,.grid99 span,.log,
+ul.plain,.count4 label,.tag span,.mean span,.chart,.feature .cap span,.ing,.steps span,.stamp.hand small{font-size:1rem}
+.pop{animation:settle .28s ease-out}
+.wiggle{animation:none}
+@keyframes settle{from{transform:translateY(-2px)}to{transform:none}}
+@media (prefers-reduced-motion:reduce){.pop{animation:none}}
 </style>
 </head>
 <body>
@@ -2590,6 +2626,9 @@ function hwSaveParams(){var p=S.params,g=function(k,lo,hi,mul){var v=parseFloat(
 /* ---------- views ---------- */
 var app=$('#app'),view={name:'home'};
 function go(name,arg){view={name:name,arg:arg};render();window.scrollTo(0,0);}
+function plate(title,caption){return '<div class="plate"><b>'+esc(title)+'</b><span>'+esc(caption)+'</span></div>';}
+function stationNo(st){return STATIONS.filter(function(s){return s.zone===st.zone;}).indexOf(st)+1;}
+function mosaic(){return '<span class="mosaic" aria-hidden="true">'+['lt','','cu','','pa','lt','cu','lt',''].map(function(c){return '<i'+(c?' class="'+c+'"':'')+'></i>';}).join('')+'</span>';}
 function bar(title,sub,back){return '<div class="bar">'+(back?'<button class="back" data-go="'+back+'" aria-label="Back">‹</button>':'')+'<h1>'+esc(title)+(sub?'<span class="sub">'+esc(sub)+'</span>':'')+'</h1><button class="chip" data-go="bank" aria-label="Wallet, open the bank">'+coinSVG(WK.w1,0.7)+'<span id="cash">'+fmtW(S.cash)+'</span></button></div>';}
 var CREED=['Money is a tool. It isn’t good or bad. What matters is how you use it.','Used well, money can take care of your family and help other people.','Savings keep you steady when something goes wrong.','Welcome to Las Veritas. Here we always tell the truth about money.'];
 var ERAS=[['Trade','Long before coins','Things for things, and favors remembered.'],['Coins','About 2,600 years ago','Stamped metal that strangers could trust.'],['Paper','About 1,000 years ago','Light notes that stand for value kept safe.'],['Cards','From the 1950s','No money changes hands. Banks move the numbers.'],['Connected','Today and next','Money is mostly a record in a computer.']];
@@ -2600,7 +2639,7 @@ function render(){
 }
 function home(){
   var h=bar('Money Lab','Las Veritas')+guide('hattie','<p>'+esc(CREED[(S.seen.creed=(S.seen.creed||0)+1)%CREED.length])+'</p>');
-  h+='<div class="card town"><div id="scene">'+SCENE.svg+'</div><div class="ctl"><input type="range" id="dial" min="0" max="400" value="'+S.era+'" aria-label="Turn the time dial"><div class="eras">'+ERAS.map(function(e,i){return '<button data-era="'+i+'">'+e[0]+'</button>';}).join('')+'</div><p class="small"><b id="ewhen"></b> <span id="eline" class="muted"></span></p></div></div>';
+  h+='<div class="card town"><div id="scene">'+SCENE.svg+'</div><div class="ctl"><input type="range" id="dial" min="0" max="400" value="'+S.era+'" aria-label="Turn the time dial"><div class="eras">'+ERAS.map(function(e,i){return '<button data-era="'+i+'">'+e[0]+'</button>';}).join('')+'</div><p class="small"><b id="ewhen"></b> <span id="eline" class="muted"></span></p></div></div>'+plate('No. 1 · Las Veritas','Five eras of money · Money Lab');
     var hs=standState();h+='<button class="feature" data-go="stand">'+standArt(hs,standWx(hs.day))+'<span class="cap"><b>Felix’s Smoothie Stand</b><span>Your own business in the plaza. Pick the menu, set the prices, grow it. '+(hs.last===standToday()?'Closed until tomorrow. Plan and practice any time.':'Open for business today.')+(hs.day?' '+hs.day+(hs.day===1?' day':' days')+' so far.':'')+'</span></span></button>';
     var hh=hwDay();h+='<div class="tiles"><button class="tile open z-cu" data-go="hw"><b>Help Wanted</b><span>Gigs for neighbors, Volunteer Day, a stock and business problems. '+Math.max(0,gigCap()-hh.gp)+' of '+gigCap()+' gigs left today.'+(hh.vol.wk===weekKey()?'':' Volunteer Day is open.')+'</span></button><button class="tile open z-cu" data-go="mint"><b>The Mint</b><span>The money we have. '+zoneDone('mint')+' of '+MINT.length*3+' rungs done.</span></button>'+
      '<button class="tile open z-au" data-go="market"><b>The Market</b><span>What we buy. '+zoneDone('market')+' of '+MSTATIONS.length*3+' rungs done.</span></button>'+
@@ -2611,7 +2650,7 @@ function home(){
      '<button class="tile open" data-go="plan"><b>The Planner</b><span>A first budget. '+zoneDone('plan')+' of '+PSTATIONS.length*3+' rungs done.</span></button>'+
      '<button class="tile open z-ag" data-go="safe"><b>Safe Money</b><span>Keeping what you earn. '+zoneDone('safe')+' of '+SSTATIONS.length*3+' rungs done.</span></button>'+
      '<button class="tile open z-vg" data-go="clinic"><b>The Clinic</b><span>What care costs. '+zoneDone('clinic')+' of '+CSTATIONS.length*3+' rungs done.</span></button></div>';
-  h+='<div class="row" style="justify-content:space-between"><span class="chip">★ '+stars()+' of '+(STATIONS.length+EXTRA+Object.keys(M2).length)+' stars</span><button class="chip" data-act="sound">Sound: '+(S.sound?'on':'off')+'</button><button class="chip" data-go="grown">Grown-ups</button></div>';
+  h+='<div class="row" style="justify-content:space-between"><span class="chip">'+mosaic()+stars()+' of '+(STATIONS.length+EXTRA+Object.keys(M2).length)+' tiles earned</span><button class="chip" data-act="sound">Sound: '+(S.sound?'on':'off')+'</button><button class="chip" data-go="grown">Grown-ups</button></div>';
   app.innerHTML=h; setEra();
 }
 function setEra(){var d=$('#dial');if(!d)return;var t=d.value/100,n=Math.round(t);SCENE.set($('#scene'),t);document.querySelectorAll('.eras button').forEach(function(b,i){b.className=i===n?'on':'';});$('#ewhen').textContent=ERAS[n][1]+'.';$('#eline').textContent=ERAS[n][2];S.era=+d.value;}
@@ -2649,7 +2688,7 @@ function drawStation(){var st=run.st,h=header();
   if(q.type==='choice'){ if(q.show) h+='<div class="show">'+q.show+'</div>';
     h+='<div class="choices'+(q.choices.some(function(c){return String(c).length>16;})?' one':'')+'">'+q.choices.map(function(c,k){return '<button data-ans="'+k+'">'+esc(c)+'</button>';}).join('')+'</div>';}
   else{ h+='<div class="pal">'+q.den.map(function(k){return '<button data-add="'+k+'" aria-label="Add a '+esc(US[k].name)+'">'+art(US[k],US[k].bill?1:1.9)+'<span>'+esc(US[k].name)+'</span></button>';}).join('')+'</div><div class="tray" id="tray"></div><p class="muted small" id="tot"></p><div class="row" style="justify-content:center"><button class="big ghost" data-act="clear" style="min-width:120px">Empty tray</button><button class="big" data-act="check">Check</button></div>';}
-  h+='<div id="fb"></div></div>';
+  h+='<div id="fb"></div></div>'+plate('No. '+stationNo(st)+' · '+st.t,ZONES[st.zone].t+' · Money Lab');
   app.innerHTML=h; if(q.type==='build') drawTray();
 }
 function deck(kind){
@@ -2825,7 +2864,7 @@ render();
 </script>
 <!-- app-version: start -->
 <!-- Kept in step with BATON.md. To change it, change BATON.md and run tools/sync_versions.py. -->
-<script>window.APP_VERSION={"app": "Money Lab", "code": "WGT-112", "version": "v2", "date": "2026-12-13"};</script>
+<script>window.APP_VERSION={"app": "Money Lab", "code": "WGT-112", "version": "v3", "date": "2026-12-27"};</script>
 <!-- app-version: end -->
 </body>
 </html>

@@ -29,7 +29,7 @@ Open it at https://bwstroup.github.io/labs/build-lab/
 
 # Orbit Lab
 
-Space-station math and science: Flashcard Run, Pattern Nebula, the Fuel Depot (big addition), the Fuel Gauge (rate and total from a graph, the first zone built from the shared concept library), Number Ops (visual multiplication and division), Shortcut Station (a spaced-review Fact Trainer, 14 mental math tricks, Estimate First and Head or Paper?), the Observatory (constellations, star plotting, cone slicing), the Solar System Tour (planet files, line-ups, weigh-ins, scale walk, sidewalk paper mission), Rockets and Orbits (Newton's cannon), Seasons and Eclipses (a year of daylight, Moon phases), Stars and Galaxies (star maker, and Stardust: follow one speck through the life of the Sun or any of ten stars, with record hunts) and Mission Control (Mars rover planning, and Two Waves: line two waves up to build or cancel), with the Orbit Lab crew, station ranks and level-up prompts. The Number Telescope (primes, the Light Board with Palindrome, the Prime Spiral) and the Space Science zones load from their own files when opened. Shape Forge, Pi Vault and Fractals moved to Pattern Lab in December 2026.
+Space-station math and science: Flashcard Run, Pattern Nebula, the Fuel Depot (big addition), the Fuel Gauge (rate and total from a graph, the first zone built from the shared concept library), Number Ops (visual multiplication and division), Shortcut Station (a spaced-review Fact Trainer, 14 mental math tricks, Estimate First and Head or Paper?), the Observatory (constellations, star plotting, cone slicing), the Solar System Tour (planet files, line-ups, weigh-ins, scale walk, sidewalk paper mission), Rockets and Orbits (Newton's cannon), Seasons and Eclipses (a year of daylight, Moon phases), Stars and Galaxies (star maker, and Stardust: follow one speck through the life of the Sun or any of ten stars, with record hunts, a black hole to throw specks at, a supernova and a nebula, a Dust Log of six specks to find at home, and the Big Bang: ride a speck and find out why space has no center) and Mission Control (Mars rover planning, and Two Waves: line two waves up to build or cancel, then hear them on an ondes Martenot kind of instrument, and drop pebbles in a pond of real simulated water), with the Orbit Lab crew, station ranks and level-up prompts. The Number Telescope (primes, the Light Board with Palindrome, the Prime Spiral) and the Space Science zones load from their own files when opened. Shape Forge, Pi Vault and Fractals moved to Pattern Lab in December 2026.
 
 Open it at https://bwstroup.github.io/labs/orbit-lab/
 
@@ -73,6 +73,12 @@ Felix's engineering and design lab in the Sprocket family's cutaway house. Ozzie
 
 Open it at https://bwstroup.github.io/labs/gizmo-lab/
 
+# Atlas Lab (in test)
+
+A geography lab for Felix, not built yet and not on his launcher. Stage 1 is a globe test page that answers one question: are Esri's pictures sharp and fast enough on the iPad? The plan is in `briefs/atlas-lab-build-note.md`. Checks: `node atlas-lab/tests/check.js` (add `--live` for the real picture servers).
+
+Open the test at https://bwstroup.github.io/labs/atlas-lab/globe-test/
+
 # Culture Lab
 
 The Pen Pal Club: nine kid pen pals plus Wren the pigeon share living cultures (China, India, Thailand, Israel, Morocco, Ghana, France, Mexico, USA). Ten zones: Say It, Write It, Wear It, Mark the Days, Taste It, Pattern It, Play It, Live It, Side by Side and Big Questions. The Mailbag drives it: 26 letters ask Felix for help, he writes back in each pal's script, pays postage, watches Wren fly the letter across the map and collects reply postcards, some with secret words to decode.
@@ -87,7 +93,7 @@ Open it at https://bwstroup.github.io/labs/history-lab/
 
 # Chess Lab
 
-Felix's guided chess training on a cream-and-brown marble board: Think Like a Player (strategy), Tactics, Checkmate Nets, Endgame Mastery (with a perfect king-and-pawn coach), Three Simple Openings, and Bonus Openings (French Defense, Danish Gambit). Short lessons with a For Dad panel. In The Board Room, Felix picks from six house boards and seven piece sets, or designs his own board. Real games against the computer or for two players. Move rules by chess.js (BSD, see chess-lab/CHESS-JS-LICENSE.txt). Computer opponent by js-chess-engine 2.4.6 (MIT, see chess-lab/engine/LICENSE.txt). The Symbols pieces are from DejaVu Sans (see chess-lab/DEJAVU-LICENSE.txt).
+Felix's guided chess training on a cream-and-brown marble board: Think Like a Player (strategy), Tactics, Checkmate Nets, Endgame Mastery (with a perfect king-and-pawn coach), Three Simple Openings, and Bonus Openings (French Defense, Danish Gambit). Short lessons with a For Dad panel. In The Board Room, Felix picks from six house boards and seven piece sets, or designs his own board. In Piece Work he draws his own chess pieces and plays with them. Real games against the computer or for two players. Move rules by chess.js (BSD, see chess-lab/CHESS-JS-LICENSE.txt). Computer opponent by js-chess-engine 2.4.6 (MIT, see chess-lab/engine/LICENSE.txt). The Symbols pieces are from DejaVu Sans (see chess-lab/DEJAVU-LICENSE.txt).
 
 Open it at https://bwstroup.github.io/labs/chess-lab/
 
@@ -135,7 +141,7 @@ Open it at https://bwstroup.github.io/labs/energy-lab/
 
 # Earth Lab
 
-Felix's lab for how Earth works, aboard Skyship Earthwatch with Captain Amara, Mei, Kai and Tomás. Six of eight decks open: Cycles, Weather and Climate, Soil, Food and Farming, Energy, and Water. 36 stations at three levels, 108 stars, a paper mission in every deck and a press-and-hold grown-ups reset.
+Felix's lab for how Earth works, aboard Skyship Earthwatch with Captain Amara, Mei, Kai and Tomás. All eight decks open: Cycles, Weather and Climate, Soil, Food and Farming, Energy, Water, Waste and Recycling, and Conservation. 49 stations at three levels, 147 stars, a paper mission in every deck and a press-and-hold grown-ups reset.
 
 Open it at https://bwstroup.github.io/labs/earth-lab/
 
@@ -168,6 +174,6 @@ Open it at https://bwstroup.github.io/labs/engineering-lab/
 
 # Card Room
 
-Bryan's flashcard app. Four tiles (Math, Language, Arts, Science) hold 43 buckets of cards drawn from the other apps, plus cards the app works out itself (arithmetic facts, piano chords, notes on the staff, key signatures). The app checks every answer: some buckets are typed, the rest are multiple choice, and nobody is asked to grade themselves. In fast buckets (`FAST` in `app.js`) a right answer moves on after half a second; the rest wait for a tap. Which buckets are typed is `TYPED` in `app.js`. A card's wrong answers are its `wrong` list, or come from other cards in the same `pool`; `right` is a short form of a long answer. Cards come back on a spaced schedule. The four arithmetic buckets run as timed rounds on a fixed keypad and keep fastest times. Named reactions is always five choices: each card draws the reaction with a "?" box for the reagents, the product or the name (molecule drawings in `reaction-drawings.json`). Decks are one JSON file each in `decks/`, pictures are in `img/`, and every picture card carries its credit (all are listed on About). It uses the shared `tokens.css` and KaTeX. Progress is saved in the browser.
+Bryan's flashcard app. Four tiles (Math, Language, Arts, Science) hold 48 buckets of cards drawn from the other apps, plus cards written for this app (harder math; Life and Earth science; molecules drawn with RDKit; paintings from Wikimedia Commons, each with its credit) and cards the app works out itself (arithmetic facts, number drills in `drills.js`, the periodic table in `elements.js`, piano keys, piano chords, notes on the staff, key signatures). The app checks every answer: some buckets are typed, the rest are multiple choice, and nobody is asked to grade themselves. In fast buckets (`FAST` in `app.js`) a right answer moves on after a quarter of a second; the rest wait for a tap. Which buckets are typed is `TYPED` in `app.js`. A card's wrong answers are its `wrong` list, or come from other cards in the same `pool`; `right` is a short form of a long answer; `near` lists believable wrong answers and still allows typing. `wait` makes one card in a fast bucket wait for a tap. `order` holds the works of a put-in-order card, earliest first, and `whole` is the full picture shown after a zoomed-in card. Cards come back on a spaced schedule. The four arithmetic buckets run as timed rounds on a fixed keypad and keep fastest times. **Levels:** `levels.js` says which cards make Level 1, 2 and 3, and joins or splits the card files into buckets (the reactions file becomes General and Named; the three kanji files become one deck). Arithmetic and music set their levels in `arith.js` and `music.js`. A card that moved keeps its old progress key in `k`; do not change card ids. The two reaction buckets are always five choices: each card draws the reaction with a "?" box for the reagents, the product or the name (molecule drawings in `reaction-drawings.json`). Decks are one JSON file each in `decks/`, pictures are in `img/`, and every picture card carries its credit (all are listed on About). It uses the shared `tokens.css` and KaTeX. Progress is saved in the browser.
 
 Open it at https://bwstroup.github.io/labs/card-room/

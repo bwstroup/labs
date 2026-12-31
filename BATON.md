@@ -14,37 +14,38 @@ Code copies Version and Date into each app with `python3 tools/sync_versions.py`
 | Front page | — | `/` (top level) | free | v1 | 2026-12-02 |
 | Word Lab | WGT-124 | `word-lab` | free | v2 | 2026-12-02 |
 | Build Lab | WGT-118 | `build-lab` | free | v1 | 2026-11-08 |
-| Orbit Lab | WGT-109 | `orbit-lab` | free | v22 | 2026-12-26 |
+| Orbit Lab | WGT-109 | `orbit-lab` | free | v27 | 2026-12-28 |
 | Logic Lab | WGT-125 | `logic-lab` | free | v1 | 2026-10-31 |
 | Gizmo Lab | WGT-117 | `gizmo-lab` | free | v5 | 2026-11-04 |
 | Culture Lab | WGT-122 | `culture-lab` | free | v2 | 2026-12-24 |
 | History Lab | WGT-121 | `history-lab` | free | v9 | 2026-12-25 |
 | Data Lab | WGT-110 | `data-lab` | free | v2 | 2026-12-17 |
-| Time Lab | WGT-111 | `time-lab` | free | v3 | 2026-12-23 |
+| Time Lab | WGT-111 | `time-lab` | free | v4 | 2026-12-27 |
 | Wild Lab | WGT-119 | `wild-lab` | free | v12 | 2026-12-27 |
 | Science Lab | WGT-114 | `science-exploration` | free | v1 | 2026-11-18 |
 | Body Lab | WGT-120 | `body-lab` | free | v14 | 2026-11-15 |
-| Chess Lab | WGT-126 | `chess-lab` | free | v5 | 2026-12-26 |
+| Chess Lab | WGT-126 | `chess-lab` | free | v6 | 2026-12-27 |
 | Energy Lab | WGT-115 | `energy-lab` | free | v1 | 2026-11-23 |
-| Earth Lab | WGT-116 | `earth-lab` | free | v6 | 2026-12-27 |
+| Earth Lab | WGT-116 | `earth-lab` | free | v8 | 2026-12-27 |
 | Behavior Lab | WGT-123 | `behavior-lab` | free | v1 | 2026-11-23 |
-| Money Lab | WGT-112 | `money-lab` | free | v2 | 2026-12-13 |
+| Money Lab | WGT-112 | `money-lab` | free | v3 | 2026-12-27 |
 | Vroom Garage | WGT-103 | `vroom-garage` | free | v5 | 2026-12-20 |
 | Dino World | WGT-104 | `dino-world` | free | v6 | 2026-12-12 |
 | Observatory forward page | WGT-102 | `everetts-observatory` | free | v2 | 2026-12-12 |
 | Vehicle Lot forward page | WGT-105 | `vehicle-lot` | free | v2 | 2026-12-12 |
 | Letter Lookout | WGT-101 | `alphabet-zoo` | free | v5 | 2026-12-20 |
 | Launchers | — | `launcher` | free | v9 | 2026-12-23 |
-| Matter and Motion | WGT-128 | `matter-and-motion` | free | v12 | 2026-12-22 |
-| Shared engine | ENG-01 | `shared/engine` | free | v5 | 2026-12-08 |
+| Matter and Motion | WGT-128 | `matter-and-motion` | free | v13 | 2026-12-30 |
+| Shared engine | ENG-01 | `shared/engine` | free | v7 | 2026-12-30 |
 | Sound Atlas | WGT-135 | `sound-atlas` | free | v5 | 2026-12-09 |
-| Code Lab | WGT-129 | `code-lab` | free | v8 | 2026-12-23 |
+| Code Lab | WGT-129 | `code-lab` | free | v9 | 2026-12-30 |
 | Relationships Lab | WGT-108 | `relationships-lab` | free | v5 | 2026-12-20 |
 | Wellness Lab | WGT-107 | `wellness-lab` | free | v7 | 2026-12-20 |
 | Engineering Lab | WGT-127 | `engineering-lab` | free | v3 | 2026-12-10 |
-| Life Lab | WGT-145 | `life-lab` | free | v4 | 2026-12-20 |
+| Life Lab | WGT-145 | `life-lab` | free | v5 | 2026-12-28 |
 | Pattern Lab | WGT-146 | `pattern-lab` | free | v2 | 2026-12-20 |
-| Card Room | WGT-147 | `card-room` | free | v8 | 2026-12-27 |
+| Card Room | WGT-147 | `card-room` | free | v15 | 2026-12-31 |
+| Atlas Lab | WGT-148 | `atlas-lab` | free | v1 | 2026-12-28 |
 
 ## Where the starting versions came from (December 2, 2026)
 
@@ -59,4 +60,4 @@ These numbers start the stamps; they do not reset any work.
 ## Design sheet
 
 - `design/tokens.json`: Lab Design Sheet version 1, received from Chat on 2026-12-03 (with its `README.md`). Chat holds the master; replace both files when Chat sends a newer version.
-- First Lab to get the new look: **Money Lab** (Bryan's choice, 2026-12-03). Not started yet; Money Lab's baton is still free.
+- First Lab to get the new look: **Money Lab** (Bryan's choice, 2026-12-03). Done in Money Lab v3 (2026-12-27): frame, label plates, 8px controls, mosaic counter, quieter motion, no text under 16px. Day only; Dusk not yet.

@@ -1,0 +1,69 @@
+{
+ "id": "b11-red-queen",
+ "module": "B11",
+ "title": "The Red Queen",
+ "level": "L1",
+ "prereqs": [
+  {
+   "id": "b11-ess",
+   "label": "Stable strategies"
+  }
+ ],
+ "figure": {
+  "src": "figures/red-queen.svg",
+  "alt": "A loop of four boxes: A hosts common, A-parasites spread, A hosts fall and B hosts rise, B-parasites spread",
+  "caption": "Fig. 1 · Hosts and parasites chase each other round a loop.",
+  "credit": "Hand-built SVG for Life Lab · Code"
+ },
+ "idea": [
+  "Parasites adapt to the commonest hosts, so being common is dangerous and being rare pays.",
+  "Hosts and parasites keep changing without either getting ahead, like the Red Queen in Through the Looking-Glass, running to stay in the same place."
+ ],
+ "mechanism": {
+  "text": [
+   "Say hosts come in two types, A and B, and each parasite type can infect only one. When A hosts are common, parasites that match A spread. A hosts suffer, so B hosts rise; then parasites matching B spread, and the loop turns again.",
+   "The idea may help explain sex. Mixing genes each generation makes new combinations that parasites have not yet adapted to.",
+   "In worms raised with a bacterial pathogen, populations that reproduced by mixing survived, while those that only fertilised themselves died out."
+  ]
+ },
+ "try": {
+  "q": "In a lake full of parasites, would you expect more snails that reproduce sexually, or fewer?",
+  "a": [
+   "More. New Zealand snails studied in the 1980s fit this: sexual snails were commonest where the parasites were."
+  ]
+ },
+ "mission": {
+  "task": "Draw the Red Queen as two waves over time: the share of hosts of type A, and the share of parasites that match A. Which leads? Then check.",
+  "answer": {
+   "src": "figures/red-queen-answer.svg",
+   "alt": "Two waves over time: the parasite wave follows the host wave a quarter cycle behind",
+   "caption": "The parasites follow the hosts, a quarter cycle behind.",
+   "credit": "Hand-built SVG for Life Lab · Code"
+  }
+ },
+ "threads": [
+  {
+   "id": "b11-ess",
+   "label": "Strategies that depend on others"
+  },
+  {
+   "id": "b11-sex-ratio",
+   "label": "Fisher's sex ratio"
+  },
+  {
+   "id": "b5-antibiotics-and-resistance",
+   "label": "Antibiotics and resistance"
+  }
+ ],
+ "reading": [
+  {
+   "cite": "Levi Morran and others, Running with the Red Queen: host-parasite coevolution selects for biparental sex, Science 333 (2011) 216–218.",
+   "url": "https://doi.org/10.1126/science.1206360",
+   "note": "The worm experiment."
+  },
+  {
+   "cite": "Matt Ridley, The Red Queen: Sex and the Evolution of Human Nature (Viking, 1993).",
+   "note": "The idea for the general reader."
+  }
+ ]
+}

@@ -15,7 +15,7 @@ const ok = (what, cond, detail = '') => { if (cond) passes++; else { fails++; co
 
 const apps = fs.readdirSync(ROOT).filter(d => {
   const p = path.join(ROOT, d, 'index.html');
-  return fs.existsSync(p) && fs.readFileSync(p, 'utf8').includes('shared/engine/');
+  return fs.existsSync(p) && /shared\/engine\/v\d+\/engine\.js/.test(fs.readFileSync(p, 'utf8'));
 }).map(d => path.join(ROOT, d));
 if (fs.existsSync(path.join(ROOT, 'tools/engine-specimen'))) apps.push(path.join(ROOT, 'tools/engine-specimen'));
 

@@ -1,0 +1,16 @@
+{
+  "code": "WGT-148",
+  "name": "Atlas Lab",
+  "world": "Atlas Lab",
+  "learners": [
+    "felix"
+  ],
+  "domains": [
+    "HC",
+    "ES"
+  ],
+  "engine": null,
+  "status": "In test",
+  "mergedInto": null,
+  "concepts": []
+}

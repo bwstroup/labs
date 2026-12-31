@@ -1,4 +1,4 @@
-/* Earth Lab content. Batch 1: the app frame and Zone 1, Cycles (Mei, the Cloud Deck). Batch 2: Zone 2, Weather and Climate (Mei, the Weather Bridge). Batch 3: Zone 3, Soil (Kai, the Sample Winch). Then Zone 4, Food and Farming (Kai, the Flyover Gallery), Zone 5, Energy (Tomás, the Engine Room) and Zone 6, Water (Captain Amara, the Map Room).
+/* Earth Lab content. Batch 1: the app frame and Zone 1, Cycles (Mei, the Cloud Deck). Batch 2: Zone 2, Weather and Climate (Mei, the Weather Bridge). Batch 3: Zone 3, Soil (Kai, the Sample Winch). Then Zone 4, Food and Farming (Kai, the Flyover Gallery), Zone 5, Energy (Tomás, the Engine Room), Zone 6, Water (Captain Amara, the Map Room), Zone 7, Waste and Recycling (Tomás, the Cargo Hold) and Zone 8, Conservation (Captain Amara, the Rescue Log).
    Levels: 1 Deckhand (what happens), 2 Navigator (how it works), 3 Officer (the whole system, with numbers).
    Text per level is written as [L1, L2, L3]. Animals are dropped from Earth Lab; living things appear only as words. */
 window.EARTH = {
@@ -15,10 +15,10 @@ window.EARTH = {
     { id: 'farming', n: 4, name: 'Food and Farming', place: 'Flyover Gallery', guide: 'kai', open: true },
     { id: 'energy', n: 5, name: 'Energy', place: 'Engine Room', guide: 'tomas', open: true },
     { id: 'water', n: 6, name: 'Water', place: 'Map Room', guide: 'amara', open: true },
-    { id: 'waste', n: 7, name: 'Waste and Recycling', place: 'Cargo Hold', guide: 'tomas' },
-    { id: 'conservation', n: 8, name: 'Conservation', place: 'Rescue Log', guide: 'amara' },
+    { id: 'waste', n: 7, name: 'Waste and Recycling', place: 'Cargo Hold', guide: 'tomas', open: true },
+    { id: 'conservation', n: 8, name: 'Conservation', place: 'Rescue Log', guide: 'amara', open: true },
   ],
-  welcome: 'Welcome aboard the Skyship Earthwatch! The Cloud Deck, the Weather Bridge, the Sample Winch, the Flyover Gallery, the Engine Room and the Map Room are open. The other decks open one by one.',
+  welcome: 'Welcome aboard the Skyship Earthwatch! All eight decks are open. Pick any one to start.',
 
   /* ================= Zone 1: Cycles ================= */
   cycles: {
@@ -1433,8 +1433,439 @@ window.EARTH = {
     },
   },
 
+  /* ================= Zone 7: Waste and Recycling (Tomás, the Cargo Hold) =================
+     Seven stations: Bryan's look book asks for the trash, recycling, composting, food waste and an ocean patrol with Albi. */
+  waste: {
+    hello: [
+      'Welcome to the Cargo Hold! I sort everything on this ship. Nothing really goes “away.” Let’s see where it goes.',
+      'Every bin leads somewhere. Let’s follow the recycling, the compost and the trash.',
+      'The average American makes nearly 5 pounds of trash and recycling a day. Let’s find out where it goes, and how to shrink it.',
+    ],
+    stations: [
+      { id: 'bins', title: 'Which Bin?', blurb: 'Recycle, compost or trash? Sort the ship’s cargo.', badge: 'Bin Boss' },
+      { id: 'line', title: 'The Sorting Line', blurb: 'Put the machines in an order that works. Then press Run.', badge: 'Line Engineer' },
+      { id: 'compost', title: 'Compost Chef', blurb: 'Mix browns and greens. Cook up some soil.', badge: 'Compost Chef' },
+      { id: 'dig', title: 'Inside a Landfill', blurb: 'Look under the grass. It’s more than a hole.', badge: 'Landfill Inspector' },
+      { id: 'patrol', title: 'Ocean Patrol', blurb: 'Help Albi stop trash before it reaches the sea.', badge: 'Sea Guard' },
+      { id: 'quiz', title: 'Quick Quiz', blurb: 'Eight questions at your level.', badge: 'Cargo Hold Expert' },
+      { id: 'mission', title: 'Paper Mission: Trash Audit', blurb: 'Sort one day of trash. Then graph it.', badge: 'Trash Detective', paper: true },
+    ],
+
+    /* 1. Which Bin? Items follow EPA's common-recyclables pages and Greater Cincinnati lists; towns differ, so the card says so. */
+    bins: {
+      bins: [
+        { id: 'recycle', name: 'Recycle', color: '#2F6FB4' },
+        { id: 'compost', name: 'Compost', color: '#5E8C3A' },
+        { id: 'trash', name: 'Trash', color: '#6B6F73' },
+        { id: 'drop', name: 'Special drop-off', color: '#B4562A', lv: 2 },
+      ],
+      note: ['Towns have different rules. These work in many places. Check yours with a grown-up.', 'Towns have different rules. These work in many places. “Special drop-off” means a store or a collection day, with a grown-up.', 'Towns have different rules, and your town’s list always wins. The compost bin here is a small backyard pile.'],
+      ask: ['The cargo’s all mixed up! Where does each thing go?', 'Now there’s a fourth choice: things that need a special drop-off.', 'These are the tricky ones. The triangle on a package doesn’t always mean your town takes it.'],
+      hint: { recycle: 'Is it a clean can, bottle, jar, box or paper?', compost: 'Did it grow? Will it rot nicely in a pile?', trash: 'It won’t rot nicely, and the sorting plant can’t use it.', drop: 'It could start a fire, leak or tangle a machine. It needs its own place.' },
+      cards: [
+        { t: 'Empty soda can', a: 'recycle', lv: 1, why: 'Metal can be melted and used again and again.' },
+        { t: 'Cereal box, flattened', a: 'recycle', lv: 1, why: 'Thin cardboard gets mashed into new paper and boxes.' },
+        { t: 'Empty water bottle', a: 'recycle', lv: 1, why: 'Plastic bottles and jugs are taken almost everywhere.' },
+        { t: 'Cardboard box', a: 'recycle', lv: 1, why: 'Flatten it so it fits. Its fibers can be used several times.' },
+        { t: 'Banana peel', a: 'compost', lv: 1, why: 'It rots into food for soil.' },
+        { t: 'Apple core', a: 'compost', lv: 1, why: 'Fruit scraps are great compost “greens.”' },
+        { t: 'Dry fall leaves', a: 'compost', lv: 1, why: 'They’re perfect compost “browns.”' },
+        { t: 'Candy wrapper', a: 'trash', lv: 1, why: 'It’s small, and it’s often layers of plastic and metal stuck together.' },
+        { t: 'Foam cup', a: 'trash', lv: 1, why: 'Most towns can’t recycle foam, and it doesn’t rot.' },
+        { t: 'Dried-out marker', a: 'trash', lv: 1, why: 'It’s small and made of mixed parts, so the plant can’t sort it.' },
+        { t: 'Soup can, rinsed', a: 'recycle', lv: 2, why: 'It’s steel, so a magnet can grab it.' },
+        { t: 'Milk jug, empty', a: 'recycle', lv: 2, why: 'Jugs are one of the easiest plastics to recycle.' },
+        { t: 'Coffee grounds', a: 'compost', lv: 2, why: 'They look brown, but they count as a “green” because they’re full of nitrogen.' },
+        { t: 'Potato peels', a: 'compost', lv: 2, why: 'Vegetable scraps break down fast.' },
+        { t: 'Chip bag', a: 'trash', lv: 2, why: 'It’s plastic and a thin metal coating stuck together. They’re too hard to pull apart.' },
+        { t: 'Plastic fork', a: 'trash', lv: 2, why: 'It’s too small and thin for most sorting plants.' },
+        { t: 'Old phone battery', a: 'drop', lv: 2, why: 'A crushed battery can start a fire in a truck. Hand it to a grown-up.' },
+        { t: 'Plastic grocery bag', a: 'drop', lv: 2, why: 'Bags wrap around the machines at the plant. Many stores have a bin for them.' },
+        { t: 'Old tablet', a: 'drop', lv: 2, why: 'It has a battery and useful metals inside. Electronics collections take it.' },
+        { t: 'Broken garden hose', a: 'trash', lv: 3, why: 'Hoses tangle the machines. Workers call things like this “tanglers.”' },
+        { t: 'Broken drinking glass', a: 'trash', lv: 3, why: 'It melts at a different heat than jars. A grown-up should wrap it first.' },
+        { t: 'Chicken bones', a: 'trash', lv: 3, why: 'Meat and bones smell and bring animals to a backyard pile. Some big city compost sites can take them.' },
+        { t: 'Leftover oil paint', a: 'drop', lv: 3, why: 'It can burn and it’s harmful. Grown-ups take it to a hazardous waste collection.' },
+        { t: 'Glass jar, rinsed', a: 'recycle', lv: 3, why: 'Glass jars can be melted into new ones over and over. A few towns collect glass separately.' },
+        { t: 'Crushed eggshells', a: 'compost', lv: 3, why: 'They break down slowly and add calcium.' },
+      ],
+      done: ['Every piece has a place! You sorted the whole load.', 'You even caught the batteries. My machines thank you.', 'When in doubt, look it up. Guessing wrong can spoil a whole load.'],
+    },
+
+    /* 2. The Sorting Line: put machines in order. Rules live in the app: hand first; roller jams on bags; magnet before kicker; roller before the camera. */
+    line: {
+      machines: {
+        hand: { name: 'Helping hands', does: 'Workers pull out bags and batteries' },
+        roller: { name: 'Big rollers', does: 'Big cardboard rides over the top' },
+        magnet: { name: 'Magnet', does: 'Grabs steel cans' },
+        kicker: { name: 'Metal kicker', does: 'Flings aluminum off the belt' },
+        eye: { name: 'Camera and air jets', does: 'Spots plastic, then puffs it off' },
+      },
+      items: { steel: 'steel cans', alu: 'aluminum cans', plastic: 'plastic bottles', box: 'cardboard', glass: 'glass jars', bag: 'plastic bags', batt: 'batteries' },
+      levels: [
+        { use: ['magnet', 'kicker', 'eye'], load: ['steel', 'alu', 'plastic', 'glass'] },
+        { use: ['hand', 'roller', 'magnet', 'kicker'], load: ['bag', 'box', 'steel', 'alu', 'glass'] },
+        { use: ['hand', 'roller', 'magnet', 'kicker', 'eye'], load: ['bag', 'batt', 'box', 'steel', 'alu', 'plastic', 'glass'] },
+      ],
+      ask: ['Three machines, one belt. Tap them in the order you want. We need steel in one pile and aluminum in another.', 'Four stops now. Bags are on the belt, and bags love to wrap around things. What should come first?', 'Five stops, and a battery is hiding in the load. More than one order works. Can you find one?'],
+      oops: {
+        bag: 'Jam! Plastic bags wrapped around the rollers. Who could pull the bags out before they get there?',
+        batt: 'Stop the belt! A battery went into a machine. Crushed batteries can start fires, so somebody should take them out first.',
+        metal: 'Trouble! Steel cans stuck near the kicker and got mixed in with the aluminum. The kicker is only made for aluminum. What if something grabbed the steel first?',
+        hidden: 'Big cardboard covered up some bottles, so the camera missed them. Clear the cardboard first.',
+      },
+      win: ['Clean piles! The magnet took the steel, so only aluminum was left for the kicker.', 'No jams, clean piles! Real plants start with people, too.', 'No jams, no fires and clean piles. That’s real engineering: the order matters as much as the machines.'],
+      note: 'Clean piles get squeezed into big blocks called bales. Factories buy them to make new things. Glass has its own machines in a real plant. Here it’s what’s left at the end.',
+      tasks: [
+        [{ q: 'Which can does a magnet grab?', a: 'A steel soup can', w: ['An aluminum soda can', 'Both kinds'], why: 'Magnets don’t stick to aluminum.' }],
+        [{ q: 'Why keep plastic bags out of the recycling bin?', a: 'They wrap around the machines', w: ['They’re too heavy', 'They’re magnetic'], why: 'Workers have to stop the belt and cut them out.' },
+         { q: 'Which part of the job do people still do?', a: 'Pull out things that don’t belong', w: ['Lift steel with their bare hands', 'Nothing at all'], why: 'People spot surprises that machines miss.' }],
+        [{ q: 'Making a can from recycled aluminum uses about 5% of the energy of making new aluminum. How much is saved?', a: 'About 95%', w: ['About 5%', 'About 50%'], why: '100% minus 5% is 95%.' },
+         { q: 'A load of clean paper gets soaked with soup. What’s likely to happen?', a: 'It may have to be thrown away', w: ['It gets easier to recycle', 'The magnet cleans it'], why: 'Food and grease spoil paper. That’s why we empty and rinse things.' }],
+      ],
+      done: ['Order matters. You got it!', 'You built a line that doesn’t jam. Welcome to the crew!', 'You tested, found the problem and fixed it. That’s how engineers work.'],
+    },
+
+    /* 3. Compost Chef: EPA suggests about two to three parts browns for each part greens */
+    compost: {
+      scoops: [6, 9, 12],
+      ask: ['A good pile needs dry browns and fresh greens. Fill the box with 6 scoops. Use 2 browns for every green.', 'Fill the box with 9 scoops. You want 2 to 3 browns for every green. Then add some water.', 'Fill 12 scoops with 2 to 3 browns for every green. Set the water, and decide how often to turn it.'],
+      browns: 'Dry leaves, twigs and torn cardboard', greens: 'Fruit and veggie scraps, coffee grounds and fresh grass',
+      water: [['dry', 'Dry as crackers'], ['damp', 'Damp like a wrung-out sponge'], ['wet', 'Soaking wet']],
+      turn: [['never', 'Never'], ['week', 'Every week or so'], ['often', 'Ten times a day']],
+      no: {
+        green: 'Phew, it stinks! Too many greens pack down wet and squeeze out the air. Add more browns.',
+        brown: 'Hardly anything’s happening. That’s too many browns, so the microbes don’t have enough nitrogen. Add more greens.',
+        dry: 'The microbes are thirsty. They slow way down in a dry pile.',
+        wet: 'It’s a swamp! Water filled the air spaces, and the helpful microbes need to breathe.',
+        never: 'It’s going, but slowly. The middle ran out of air. Turning lets fresh air in.',
+        often: 'You keep letting the heat out! The pile needs some time to warm up.',
+      },
+      yes: ['It’s warm in the middle! Tiny microbes are eating, and that makes heat. In a few months you’ll have dark, crumbly compost.', 'Perfect mix! The pile heats up as microbes eat. In a few months it will be dark and crumbly and smell like a forest.', 'Browns, greens, water and air: all four are right. A well-kept pile can be ready in a few months. One left alone can take a year or more.'],
+      tasks: [
+        [{ q: 'Who turns scraps into compost?', a: 'Tiny living things', w: ['The Sun alone', 'A machine in the box'], why: 'Bacteria, fungi and worms do the eating.' }],
+        [{ q: 'You have 3 buckets of greens. What’s the smallest number of brown buckets you need?', a: '6', w: ['3', '1'], why: '2 browns for each green: 2 × 3 = 6.' },
+         { q: 'What’s even better than composting food?', a: 'Eating it before it spoils', w: ['Putting it in the trash', 'Buying more'], why: 'Then all the water, fuel and work that grew it counts.' }],
+        [{ q: 'Rotting food in a landfill makes methane. Why does a good compost pile make much less?', a: 'It has air in it', w: ['It’s colder', 'It has no microbes'], why: 'Most methane-making microbes live where there’s no oxygen.' },
+         { q: 'About a third of the U.S. food supply is never eaten. Out of 12 bags of groceries, about how many is that?', a: '4', w: ['3', '6'], why: '12 ÷ 3 = 4. That’s why a food plan saves money, too.' }],
+      ],
+      done: ['You made food for soil! Plants will love it.', 'From scraps to soil. That’s a loop!', 'You ran a pile like a scientist: change one thing, then check.'],
+    },
+
+    /* 4. Inside a Landfill. Shares are EPA's figures for what was landfilled in 2018, by weight. */
+    dig: {
+      spots: [
+        { id: 'dozer', name: 'Bulldozer', say: ['This big machine squishes trash so it takes up less room.', 'It packs the trash tightly. At the end of the day, workers cover it with soil or another cover.', 'Heavy machines press trash into thin layers. Cover goes on at the end of each day to hold down smells, blowing litter and pests.'] },
+        { id: 'layers', name: 'Layers of trash', say: ['Trash, dirt, trash, dirt. It’s like a giant layer cake. Don’t eat it!', 'Trash and cover are stacked in layers. With little air, even paper and food break down slowly.', 'It’s packed so tightly that little air or water gets in. Diggers have found newspapers people could still read after decades.'] },
+        { id: 'liner', name: 'Liner', say: ['A strong plastic sheet and clay go under the trash. They keep dirty water out of the ground.', 'The liner is thick plastic on top of packed clay. It protects the groundwater below.', 'New U.S. landfills usually need a plastic liner over at least 2 feet of packed clay soil. Wells nearby are tested to catch leaks.'] },
+        { id: 'drain', name: 'Drain pipes', say: ['Rain gets dirty as it drips through trash. These pipes catch it so it can be cleaned.', 'Rain that drips through trash turns into dirty “leachate” (LEE-chate). Pipes collect it for cleaning.', 'Leachate (LEE-chate) runs to pipes above the liner. It’s pumped out and treated, often at a wastewater plant.'] },
+        { id: 'gas', name: 'Gas pipe', say: ['Rotting trash makes gas. This pipe catches it.', 'Rotting food and paper make methane. Pipes collect it, and some landfills burn it to make electricity.', 'With no air, microbes make methane, a strong greenhouse gas. Large landfills must collect it. Many burn it off or use it for power.'] },
+        { id: 'cap', name: 'Grass on top', say: ['When a landfill is full, it gets covered and planted. Some even become parks!', 'A full landfill gets a cover of clay or plastic, soil and grass. Then people keep checking it for years.', 'The owner usually has to watch a closed landfill for 30 years, checking water and gas.'] },
+      ],
+      guess: 'One more thing. By weight, what do you think fills U.S. landfills the most?',
+      mix: [['Food', 24], ['Plastic', 18], ['Paper and cardboard', 12], ['Cloth, rubber and leather', 11], ['Metal', 10], ['Wood', 8], ['Yard waste', 7], ['Glass', 5]],
+      mixNote: ['It’s food! That means the food we save really counts.', 'Food is number one. Wasted food also wastes the water, land and fuel that grew it.', 'About half of what Americans throw out ends up in landfills. About a third is recycled or composted. Most of the rest is burned for energy.'],
+      tasks: [
+        [{ q: 'What does the liner do?', a: 'Keeps dirty water out of the ground', w: ['Makes trash rot faster', 'Keeps trash warm'], why: 'It’s like a giant raincoat turned upside down.' }],
+        [{ q: 'Why doesn’t a banana peel rot quickly in a landfill?', a: 'There’s very little air', w: ['It’s too sunny', 'Bananas never rot'], why: 'Fast rotting needs air and water.' },
+         { q: 'Food is 24 pounds of every 100 in a landfill, and plastic is 18. How many pounds more is food?', a: '6', w: ['42', '8'], why: '24 − 18 = 6.' }],
+        [{ q: 'Why catch landfill methane?', a: 'It traps heat in the air, and it can be used as fuel', w: ['It makes the grass grow', 'It’s heavier than rock'], why: 'It’s the same gas that’s in natural gas.' },
+         { q: 'Food, plastic and paper are 24%, 18% and 12% of landfill trash. What’s the total?', a: '54%', w: ['44%', '64%'], why: '24 + 18 + 12 = 54. That’s more than half.' }],
+      ],
+      done: ['You looked under the grass and found a whole machine!', 'A landfill isn’t just a hole. It’s built in layers to protect water and air.', 'It’s good engineering. The best trash is still the trash we never make.'],
+    },
+
+    /* 5. Ocean Patrol: made-up numbers, real idea: it's easiest to stop trash near where it starts */
+    patrol: {
+      places: [
+        { id: 'street', name: 'Street and storm drain', rate: 10, max: 20, say: 'Easy to reach' },
+        { id: 'creek', name: 'Creek', rate: 6, max: 18, say: 'Muddy and slow' },
+        { id: 'beach', name: 'Beach', rate: 4, max: 16, say: 'Spread out in the sand' },
+        { id: 'sea', name: 'Open ocean', rate: 1, max: 30, say: 'Tiny bits, far apart' },
+      ],
+      levels: [{ hours: 3, goal: 26 }, { hours: 6, goal: 42 }, { hours: 8, goal: 48, need: { beach: 16 } }],
+      ask: ['Albi the albatross sees trash heading for the sea! You have 3 hours of help. Where should the crew go?', 'You have 6 hours of help. Each place runs out of trash at some point. Plan it out!', 'Baby sea turtles hatch on this beach tonight, so the beach must be clear. You have 8 hours. Plan around it.'],
+      albi: ['I fly over the waves. Floating plastic can look like food to a bird like me!', 'Rain washes litter from a street into a storm drain. In many towns that water goes to a creek with no cleaning.', 'People talk about an “island of trash” out here. Most of the pieces are tiny bits spread through the water, like pepper in soup. There are big old nets, too.'],
+      note: 'The numbers are made up for the game. The idea is real: it’s easiest to stop trash near where it starts.',
+      no: { goal: 'Good try! You picked up N pieces. Where does one hour pick up the most?', need: 'The beach still has trash on it, and the baby turtles need a clear path. Send enough help there first.', over: 'That spot was already clean, so some of the crew had nothing to do. Move those hours.' },
+      tasks: [
+        [{ q: 'A juice pouch is on the sidewalk. What’s the best time to pick it up?', a: 'Now, before it rains', w: ['After it reaches the beach', 'When it’s in the ocean'], why: 'It’s only a few steps away now. Ask a grown-up, then wash your hands.' }],
+        [{ q: 'Where does water in a street storm drain usually go?', a: 'To a creek or river', w: ['To your kitchen tap', 'Nowhere'], why: 'So only rain should go down the drain. Some older cities send it to a treatment plant.' },
+         { q: 'What’s the best fix of all?', a: 'Use fewer throwaway things', w: ['Buy more bags', 'Wait for a robot'], why: 'Trash that’s never made can’t blow away.' }],
+        [{ q: 'Why is it so hard for ships to scoop up the garbage patches?', a: 'Most pieces are tiny, spread out and mixed with sea life', w: ['The patches are too hard to break', 'The patches are on land'], why: 'A fine net would catch tiny animals, too.' },
+         { q: 'A big plastic bottle floats in the sun for years. What happens?', a: 'It breaks into smaller and smaller bits', w: ['It turns back into sand', 'It vanishes'], why: 'Those bits are called microplastics.' }],
+      ],
+      done: ['The sea is cleaner, and Albi’s happy!', 'You stopped it upstream. That’s the smart place to work.', 'You cleared the beach and still met the goal. That’s the best score there is!'],
+    },
+
+    /* 6. Quick Quiz: 8 per level; the last one in each level looks back at an earlier deck */
+    quiz: [
+      [
+        { q: 'Where does an empty soda can go?', a: 'Recycling', w: ['Compost', 'Trash'], why: 'Metal can be used again and again.' },
+        { q: 'Where does an apple core belong?', a: 'Compost', w: ['Recycling', 'The storm drain'], why: 'It rots into food for soil.' },
+        { q: 'What should you do with an old battery?', a: 'Give it to a grown-up for a special drop-off', w: ['Put it in the recycling bin', 'Put it in the compost'], why: 'Crushed batteries can start fires.' },
+        { q: 'What does a magnet pull out of the recycling?', a: 'Steel cans', w: ['Plastic bottles', 'Cardboard'], why: 'Steel sticks to magnets.' },
+        { q: 'What are dry leaves in a compost pile?', a: 'Browns', w: ['Greens', 'Blues'], why: 'A good pile has more browns than greens.' },
+        { q: 'What’s under the trash in a landfill?', a: 'A liner', w: ['A swimming pool', 'A train'], why: 'It keeps dirty water out of the ground.' },
+        { q: 'Which makes the least trash?', a: 'A lunch box you use every day', w: ['A new paper bag every day', 'A new plastic bag every day'], why: 'Using things again beats throwing them out.' },
+        { q: 'Look back at the Soil deck. Who helps break down dead leaves?', a: 'Worms and microbes', w: ['Clouds', 'Rocks'], why: 'They work in your compost pile, too!' },
+      ],
+      [
+        { q: 'Which comes first in “reduce, reuse, recycle”?', a: 'Reduce', w: ['Reuse', 'Recycle'], why: 'The best trash is the kind you never make.' },
+        { q: 'Why do plastic bags cause trouble at a sorting plant?', a: 'They wrap around the machines', w: ['They’re magnetic', 'They melt the glass'], why: 'The belt has to stop so workers can cut them out.' },
+        { q: 'Which is a compost “green”?', a: 'Coffee grounds', w: ['Dry leaves', 'Torn cardboard'], why: 'They’re brown in color but full of nitrogen.' },
+        { q: 'Your compost pile stinks. What should you add?', a: 'Dry leaves', w: ['More fruit', 'More water'], why: 'Browns soak up water and let air in.' },
+        { q: 'What’s the biggest part of landfill trash, by weight?', a: 'Food', w: ['Glass', 'Yard waste'], why: 'About 24 pounds out of every 100.' },
+        { q: 'What is leachate?', a: 'Dirty water that drips through trash', w: ['A kind of truck', 'Finished compost'], why: 'Pipes above the liner collect it.' },
+        { q: 'Where’s it easiest to stop ocean trash?', a: 'On land, before it washes away', w: ['In the deep sea', 'In the clouds'], why: 'It’s all close together there.' },
+        { q: 'Look back at the Map Room. What should never be flushed?', a: 'Wipes', w: ['Toilet paper', 'Pee'], why: 'They clog pipes and screens.' },
+      ],
+      [
+        { q: 'Why does the magnet go before the metal kicker?', a: 'So steel and aluminum end up in separate piles', w: ['Because magnets need warm belts', 'So the glass gets magnetic'], why: 'The magnet takes the steel. Then the kicker flings off the aluminum.' },
+        { q: 'Recycling aluminum saves about how much of the energy?', a: '95%', w: ['5%', '20%'], why: 'Getting aluminum out of rock takes a lot of electricity.' },
+        { q: 'A pile has 10 scoops of browns. What’s a good number of greens?', a: '4 or 5', w: ['10 or 12', '20'], why: '2 to 3 browns per green: 10 ÷ 2 = 5, and 10 ÷ 2.5 = 4.' },
+        { q: 'Which gas forms when food rots with no air?', a: 'Methane', w: ['Oxygen', 'Helium'], why: 'It’s a strong greenhouse gas, so landfills collect it.' },
+        { q: 'A person makes about 5 pounds of trash and recycling a day. About how much is that in a week?', a: '35 pounds', w: ['12 pounds', '50 pounds'], why: '5 × 7 = 35.' },
+        { q: 'A package has a triangle with a number on it. What does the number tell you?', a: 'What kind of plastic it is', w: ['That every town recycles it', 'How many times it was recycled'], why: 'Check your town’s list to see if they take it.' },
+        { q: 'What are most pieces in the ocean garbage patches like?', a: 'Tiny bits spread through the water', w: ['One solid island', 'Sunken ships'], why: 'They’re called microplastics.' },
+        { q: 'Look back at the Engine Room. Which kind of fuel is coal?', a: 'A fossil fuel', w: ['A renewable fuel', 'A nuclear fuel'], why: 'It formed from ancient plants over millions of years.' },
+      ],
+    ],
+
+    /* 7. Paper Mission (from the look book) */
+    mission: {
+      title: 'Trash Audit',
+      time: 'About 30 minutes',
+      where: 'Outside or on a floor covered with newspaper, with a grown-up',
+      supplies: ['Gloves for everyone', 'One day of kitchen and paper trash', 'Old newspaper or a sheet to cover the ground', 'Paper, pencil and crayons', 'Soap and water for after'],
+      steps: [
+        ['Do this with a grown-up, and wear gloves. Your grown-up looks first and takes out anything sharp or yucky. Skip bathroom trash, medicine, batteries, cleaning bottles, spray cans, broken glass and meat packages.',
+         'Spread out the newspaper. Put the trash on it.',
+         'Make three piles: recycle, compost and trash. Ask if you’re not sure.',
+         'Count the things in each pile.',
+         'Draw a bar for each pile. Color one box for each thing. Which bar is the tallest?',
+         'Put everything in the right bin. Wash your hands with soap.'],
+        ['Do this with a grown-up, and wear gloves. Your grown-up looks first and takes out anything sharp or yucky. Skip bathroom trash, medicine, batteries, cleaning bottles, spray cans, broken glass and meat packages.',
+         'Guess first: which pile will be the biggest?',
+         'Sort the trash into recycle, compost and trash. Check your town’s list if you’re not sure. Give anything that needs a special drop-off to your grown-up.',
+         'Count each pile and make a bar chart. Give it a title and label the bars.',
+         'Find one thing your family could use less of, or use again.',
+         'Put everything in the right bin. Wash your hands with soap. Show your chart to your family.'],
+        ['Do this with a grown-up, and wear gloves. Your grown-up looks first and takes out anything sharp or yucky. Skip bathroom trash, medicine, batteries, cleaning bottles, spray cans, broken glass and meat packages.',
+         'Sort the trash into recycle, compost and trash, using your town’s list. Give anything that needs a special drop-off to your grown-up. Count each pile.',
+         'If you have a scale, weigh each pile in a bag. Is the pile with the most things also the heaviest?',
+         'Make a bar chart. Then work out what fraction of the things could stay out of a landfill.',
+         'Multiply your count by 7 to guess a whole week. Why might that guess be off?',
+         'Put everything in the right bin and wash your hands with soap. Pick one change, then do the audit again next week.'],
+      ],
+      why: 'Cities and schools do trash audits, too. You can’t fix what you haven’t counted. Once you see what’s in the bin, you know what to change.',
+    },
+  },
+
+  /* ================= Zone 8: Conservation (Captain Amara, the Rescue Log) =================
+     Comeback stories from the look book: the bald eagle, the ozone layer (still healing), Ohio's Cuyahoga River (still being cleaned up) and what to do at home. */
+  conservation: {
+    hello: [
+      'This is my favorite book on the ship: the Rescue Log! It’s full of places and animals that came back.',
+      'Every page of the Rescue Log starts with a problem. Then people noticed, worked together and fixed things.',
+      'Some of these stories are finished. Some are still going. In each one, people measured, made a plan and kept at it.',
+    ],
+    stations: [
+      { id: 'eagle', title: 'The Eagle Mystery', blurb: 'Eagle eggs kept breaking. Follow the clues.', badge: 'Eagle Detective' },
+      { id: 'shield', title: 'Fix the Shield', blurb: 'Put the ozone story in order.', badge: 'Shield Fixer' },
+      { id: 'rescue', title: 'River Rescue', blurb: 'Choose the fixes. See who comes back.', badge: 'River Rescuer' },
+      { id: 'helper', title: 'Help or Oops?', blurb: 'Kind ideas don’t always help. Which ones do?', badge: 'Wildlife Helper' },
+      { id: 'quiz', title: 'Quick Quiz', blurb: 'Eight questions at your level.', badge: 'Rescue Log Expert' },
+      { id: 'mission', title: 'Paper Mission: Backyard Count', blurb: 'Sit still for 10 minutes. Who’s out there?', badge: 'Backyard Scientist', paper: true },
+    ],
+
+    /* 1. The Eagle Mystery: dots build up along the food chain (rounded story numbers); nest counts are real */
+    eagle: {
+      ask: ['Long ago, a bug spray called DDT washed into rivers. Each red dot is a bit of it. Let’s follow the dots.', 'In the 1950s and 60s, eagle eggs kept cracking. The clue was a bug spray called DDT. Follow the dots up the food chain.', 'DDT doesn’t break down quickly, and it stays in an animal’s fat. See what that does along a food chain.'],
+      times: [2, 5, 10],
+      chain: [
+        { id: 'plant', name: 'Water plant', dots: 'One tiny water plant has 1 dot.' },
+        { id: 'small', name: 'Small fish', q: 'A small fish eats N water plants. Each has 1 dot. How many dots are in the small fish?' },
+        { id: 'big', name: 'Big fish', q: 'A big fish eats N small fish. How many dots does it have now?' },
+        { id: 'eagle', name: 'Eagle', q: 'An eagle eats N big fish. How many dots end up in the eagle?' },
+      ],
+      solved: ['Mystery solved! All those dots made the eagles’ eggshells too thin. The eggs broke when the parents sat on them.', 'Mystery solved! The dots add up at every step. DDT made eggshells so thin that they cracked under the parents.', 'Mystery solved! This is called biomagnification. DDT’s leftovers kept eagles from making thick shells, so eggs cracked under the parents.'],
+      then: ['In 1972, the U.S. stopped nearly all use of DDT. People guarded nests, too. Look what happened in Ohio!', 'The U.S. banned nearly all uses of DDT in 1972. People also protected nests and raised chicks. Here’s Ohio.', 'The U.S. banned nearly all uses of DDT in 1972, and laws protected eagles and their nests. In 2007 they came off the endangered list. Here’s Ohio.'],
+      nests: [['1979', 4], ['2008', 184], ['2025', 964]],
+      note: 'The dots are story numbers. The nest counts are real, from the Ohio Division of Wildlife.',
+      tasks: [
+        [{ q: 'Why did the eggs break?', a: 'The shells were too thin', w: ['The nests were too high', 'The eggs were too big'], why: 'DDT kept the shells from getting thick.' },
+         { q: 'What helped the eagles come back?', a: 'People stopped using DDT and guarded nests', w: ['Eagles learned to eat plants', 'People painted the eggs'], why: 'It took both, and lots of time.' }],
+        [{ q: 'Who ends up with the most dots?', a: 'The animal at the top of the chain', w: ['The water plant', 'They all have the same'], why: 'It eats everybody else’s dots.' },
+         { q: 'Ohio went from 4 eagle nests to 964. How many more is that?', a: '960', w: ['968', '860'], why: '964 − 4 = 960.' }],
+        [{ q: 'Ohio had 4 nests in 1979 and 184 in 2008. How many times as many is that?', a: '46', w: ['180', '40'], why: '184 ÷ 4 = 46.' },
+         { q: 'Why did DDT build up more in eagles and ospreys than in sparrows?', a: 'Eagles and ospreys eat big fish, so they got more DDT', w: ['Small birds don’t lay eggs', 'DDT only sticks to big birds'], why: 'Fish eaters sit near the top of a long food chain. DDT hurt robins, too. They got it from eating worms.' }],
+      ],
+      done: ['Good detective work! The eagles would thank you.', 'You followed the clues all the way up the chain.', 'You worked out why a tiny bit in the water can be a lot in an eagle.'],
+    },
+
+    /* 2. Fix the Shield. Dates: NASA/NOAA/UNEP; recovery: WMO/UNEP 2022 assessment */
+    shield: {
+      ask: ['High in the sky, ozone blocks some of the Sun’s burning rays. It’s Earth’s sunscreen! Tap the story in order, first to last.', 'The ozone layer blocks most of the Sun’s harmful ultraviolet rays. How did we almost lose it? Tap the events in order.', 'The ozone layer is about 9 to 22 miles up. Put its story in order, and watch for the clues inside each event.'],
+      events: [
+        { id: 'use', lv: [2, 3], t: 'Gases called CFCs go into fridges and spray cans', y: '1930s on', why: 'They seemed perfect: they don’t burn and don’t smell.' },
+        { id: 'warn', lv: [1, 2, 3], t: 'Scientists warn: these gases could hurt the ozone', y: '1974', why: 'Two chemists worked it out before anyone had seen the damage.' },
+        { id: 'hole', lv: [1, 2, 3], t: 'Scientists find a big thin spot over Antarctica', y: '1985', why: 'People call it the ozone hole. It opens each spring there.' },
+        { id: 'deal', lv: [1, 2, 3], t: 'Countries agree to make less of the gases', y: '1987', why: 'It’s called the Montreal Protocol. Soon they made it stronger and agreed to stop.' },
+        { id: 'all', lv: [3], t: 'Every country in the world has now joined', y: '2009', why: 'It was one of the first two United Nations treaties that every country joined.' },
+        { id: 'heal', lv: [1, 2, 3], t: 'The ozone over Antarctica is back to its 1980 level', y: 'about 2066', why: 'It hasn’t happened yet! The gases last a long time up there, so healing is slow.' },
+      ],
+      again: 'Not quite. The ones with a check are in the right spot. What had to happen before people could fix it?',
+      yes: ['That’s the story! The shield is still healing, and it’s getting better.', 'You’ve got it! It isn’t healed yet, but it’s on its way. Most of the world should be back to 1980 levels around 2040.', 'Exactly. Healing takes most of a century because CFCs last for decades. Most of the world should be back to 1980 levels around 2040.'],
+      think: 'How old will you be in 2066? You may get to see it!',
+      tasks: [
+        [{ q: 'What does the ozone layer do for us?', a: 'Blocks some of the Sun’s burning rays', w: ['Makes the rain', 'Holds up the clouds'], why: 'You still need sunscreen and a hat.' }],
+        [{ q: 'Is the ozone hole the main cause of global warming?', a: 'No, that’s mostly heat-trapping gases like carbon dioxide', w: ['Yes, heat falls in through the hole', 'Yes, cold air leaks out of it'], why: 'They’re two different problems. CFCs do trap heat, too, so stopping them helped with both.' },
+         { q: 'Why did the plan work?', a: 'Countries agreed and found safer gases to use', w: ['The hole was sewn shut', 'People stopped using fridges'], why: 'We still have fridges. They use different gases now.' }],
+        [{ q: 'Countries signed the deal in 1987. Antarctica’s ozone should be back around 2066. How long is that?', a: '79 years', w: ['89 years', '69 years'], why: '2066 − 1987 = 79. Some problems take a lifetime to heal.' },
+         { q: 'What’s the best lesson from the ozone story?', a: 'Act early, because healing is slow', w: ['Wait until a problem is huge', 'Problems always fix themselves'], why: 'Scientists warned in 1974, but the world deal came 13 years later.' }],
+      ],
+      done: ['You know the story of Earth’s sunscreen!', 'The whole world worked together. It can be done!', 'Warning, proof, agreement, patience. That’s how the world fixed something big.'],
+    },
+
+    /* 3. River Rescue: which fixes bring back which animals. Coins are made up; the needs are real. */
+    rescue: {
+      ask: ['Long ago this river was so dirty that hardly any fish lived in it. Pick 2 fixes to bring the fish back.', 'Let’s bring back the fish, the heron and the eagle. You can pick 4 fixes. Think about what each animal needs.', 'Bring back all four animals with 16 coins. A cheap fix isn’t always a good one, and a pricey one isn’t always needed.'],
+      fixes: [
+        { id: 'pipe', name: 'Stop dumping', does: 'Factories clean their waste first', cost: 4, lv: [1, 2, 3] },
+        { id: 'sewage', name: 'Clean the sewage', does: 'Rotting waste uses up the water’s oxygen', cost: 4, lv: [1, 2, 3] },
+        { id: 'trees', name: 'Save and plant trees', does: 'Roots hold the bank. Big old trees hold nests', cost: 2, lv: [2, 3] },
+        { id: 'marsh', name: 'Bring back a marsh', does: 'Shallow water for wading and baby fish', cost: 3, lv: [2, 3] },
+        { id: 'dam', name: 'Take out the old dam', does: 'The river runs free again', cost: 5, lv: [3] },
+        { id: 'ladder', name: 'Build a fish ladder', does: 'Little steps let fish pass the dam', cost: 3, lv: [3] },
+        { id: 'stock', name: 'Dump in new fish now', does: 'Fish today, no cleaning needed', cost: 2, lv: [1, 2, 3] },
+        { id: 'fountain', name: 'Add a fancy fountain', does: 'It looks nice in photos', cost: 1, lv: [1, 2, 3] },
+      ],
+      levels: [{ pick: 2, want: ['fish'] }, { pick: 4, want: ['fish', 'heron', 'eagle'] }, { coins: 16, want: ['fish', 'heron', 'eagle', 'travel'] }],
+      animals: {
+        fish: { name: 'River fish', needs: 'clean water with oxygen in it' },
+        heron: { name: 'Great blue heron', needs: 'fish to eat and shallow water to wade in' },
+        eagle: { name: 'Bald eagle', needs: 'fish to eat and a tall, strong tree for a nest' },
+        travel: { name: 'Traveling fish', needs: 'clean water with oxygen, and a way past the dam' },
+      },
+      no: {
+        pipe: 'The water’s still poisoned. Fish can’t live here until the dumping stops.',
+        sewage: 'The poison’s gone, but the fish can’t breathe! Rotting waste is using up the oxygen.',
+        heron: 'Fish are back, but the heron has nowhere shallow to stand and hunt.',
+        eagle: 'Fish are back, but the eagle has no strong tree for its giant nest.',
+        travel: 'Some fish swim a long way to lay their eggs, and the dam is still in the way.',
+        stock: 'The new fish didn’t last. The water has to be fixed first.',
+      },
+      yes: ['The fish are back! Clean the water first, and life can return.', 'They’re all back! Once the fish came home, the birds had dinner.', 'All four are back, and you stayed on budget! The fish ladder did the job for less than taking out the dam.'],
+      real: ['This really happened! Ohio’s Cuyahoga (ky-uh-HOG-uh) River was so oily that it caught fire. Today it has about 70 kinds of fish.', 'This is a real story. Ohio’s Cuyahoga (ky-uh-HOG-uh) River caught fire in 1969. Now about 70 kinds of fish live there, and eagles nest nearby. People are still cleaning it up.', 'Ohio’s Cuyahoga (ky-uh-HOG-uh) River burned in 1969, and the news helped lead to the Clean Water Act of 1972. Two old dams came out in 2020. Now it has about 70 kinds of fish. Cleanup is still going: there’s old pollution in the mud.'],
+      note: 'The coins and picks are made up for the game. What the animals need is real.',
+      tasks: [
+        [{ q: 'Why didn’t new fish fix the river?', a: 'The water was still dirty', w: ['They were too small', 'They didn’t like the fountain'], why: 'Fix the home first. Then the animals can stay.' }],
+        [{ q: 'Which animal had to come back before the birds?', a: 'The fish', w: ['The squirrels', 'The ducks'], why: 'Herons and eagles eat fish.' },
+         { q: 'Is the Cuyahoga River all finished healing?', a: 'No, it’s much better, but people are still working on it', w: ['Yes, it’s perfect', 'No, nothing has changed'], why: 'There’s still old pollution in the mud at the bottom.' }],
+        [{ q: 'Taking out a dam costs more. Why might people do it anyway?', a: 'It helps the whole river, not just the fish that can climb', w: ['Fish ladders are against the law', 'Dams make the river too clean'], why: 'Free water stays cooler, carries sand and gravel, and lets every kind of fish pass.' },
+         { q: 'Why does the heron come back after the fish, and not before?', a: 'Animals return when their food does', w: ['Herons fly slowly', 'Herons are afraid of eagles'], why: 'Food chains rebuild from the bottom up.' }],
+      ],
+      done: ['You brought a river back to life!', 'Fix the water, then the food, then the homes. Nice plan!', 'You found what each animal needs and paid for just that. That’s real conservation planning.'],
+    },
+
+    /* 4. Help or Oops? */
+    helper: {
+      bins: [
+        { id: 'help', name: 'It helps', color: '#3F9A5F' },
+        { id: 'oops', name: 'Oops, it hurts', color: '#C27A2C' },
+      ],
+      ask: ['You want to help wild animals. Great! Which of these ideas really work?', 'These ideas all sound kind. Some of them hurt animals by accident. Can you tell which?', 'Think about what happens next, not just what sounds nice.'],
+      hint: { help: 'Think about food, water, shelter and staying safe. Does it give one of those?', oops: 'It sounds kind, but what happens to the animal afterward?' },
+      cards: [
+        { t: 'Put out clean water for birds', a: 'help', lv: 1, why: 'Birds drink it and bathe in it. Change it often so it stays clean.' },
+        { t: 'Feed bread to ducks', a: 'oops', lv: 1, why: 'It fills them up without the food they need, and leftovers make the pond dirty.' },
+        { t: 'Plant flowers for bees', a: 'help', lv: 1, why: 'Flowers feed bees and butterflies.' },
+        { t: 'Let a pet goldfish go in a pond', a: 'oops', lv: 1, why: 'Goldfish can grow big, stir up mud and crowd out the fish that belong there.' },
+        { t: 'Leave a baby deer where it is', a: 'help', lv: 1, why: 'Its mom is probably close by, finding food. She’ll come back.' },
+        { t: 'Chase geese for fun', a: 'oops', lv: 1, why: 'They use up energy they need. Watch quietly from far away.' },
+        { t: 'Pick up litter with a grown-up', a: 'help', lv: 1, why: 'Animals can get stuck in it or eat it.' },
+        { t: 'Take a turtle home from the woods', a: 'oops', lv: 1, why: 'Turtles grow up slowly, so losing even one matters. Many never settle in a new place.' },
+        { t: 'Leave some fallen leaves under a tree', a: 'help', lv: 2, why: 'Fireflies, moths and other insects spend the winter in there.' },
+        { t: 'Turn off extra outdoor lights at night', a: 'help', lv: 2, why: 'Many birds travel at night, and bright lights confuse them.' },
+        { t: 'Let a pet cat roam outside', a: 'oops', lv: 2, why: 'Even well-fed cats hunt birds. Indoor cats are safer, too.' },
+        { t: 'Put rows of dots on the outside of a big window', a: 'help', lv: 2, why: 'Birds don’t see glass. Dots 2 inches apart tell them it isn’t sky.' },
+        { t: 'Move a baby bird with feathers into the house', a: 'oops', lv: 2, why: 'It’s learning to fly, and its parents are still feeding it. If it’s hurt, a grown-up can call a wildlife helper.' },
+        { t: 'Plant a tree that’s native to Ohio', a: 'help', lv: 3, why: 'Local insects can eat its leaves, and birds feed those insects to their chicks.' },
+        { t: 'Fill the garden with a pretty plant that spreads fast', a: 'oops', lv: 3, why: 'It might be invasive, which means it can crowd out plants that animals need.' },
+        { t: 'Bring firewood from another state to camp', a: 'oops', lv: 3, why: 'Bugs hide in it. That’s one way the emerald ash borer spread, and it killed millions of ash trees.' },
+        { t: 'Release a store-bought balloon for the birds', a: 'oops', lv: 3, why: 'It comes down as litter. Animals can eat it or get tangled in the string.' },
+        { t: 'Send your bird counts to a science project', a: 'help', lv: 3, why: 'Scientists use counts from regular people to see which birds need help. Ask a grown-up to send them.' },
+      ],
+      done: ['You know how to really help. The birds are lucky!', 'Kind and smart. That’s the best kind of helper.', 'You thought about what happens next. That’s how scientists protect wild places.'],
+    },
+
+    /* 5. Quick Quiz: 8 per level; the last two in each level look back at earlier decks, because this is the last deck */
+    quiz: [
+      [
+        { q: 'Why did eagle eggs break long ago?', a: 'A bug spray made the shells too thin', w: ['It was too windy', 'The eagles were too sleepy'], why: 'The spray was called DDT.' },
+        { q: 'What does the ozone layer block?', a: 'Some of the Sun’s burning rays', w: ['Rain', 'Airplanes'], why: 'It’s like sunscreen for Earth.' },
+        { q: 'What do you fix first to bring fish back?', a: 'The dirty water', w: ['The bridge', 'The fountain'], why: 'Fish need clean water with oxygen in it.' },
+        { q: 'You find a baby deer lying still in the grass. What should you do?', a: 'Leave it and walk away quietly', w: ['Carry it home', 'Give it milk'], why: 'Its mom is probably close by.' },
+        { q: 'What does a heron eat?', a: 'Fish', w: ['Bread', 'Leaves'], why: 'So it came back after the fish did.' },
+        { q: 'What does conservation mean?', a: 'Taking care of nature', w: ['Building a tower', 'Catching wild pets'], why: 'It means using things wisely and protecting living things.' },
+        { q: 'Look back at the Cloud Deck. Where does water vapor turn into tiny drops?', a: 'In a cloud', w: ['In a rock', 'In a fire'], why: 'That’s called condensation.' },
+        { q: 'Look back at the Cargo Hold. Which is a good way to make less trash?', a: 'Use things again', w: ['Buy more bags', 'Hide it'], why: 'When you use something again, it doesn’t go in the trash.' },
+      ],
+      [
+        { q: 'DDT builds up most in which animal?', a: 'An eagle that eats big fish', w: ['A tiny water plant', 'A small fish that eats plants'], why: 'It adds up at every step of the food chain.' },
+        { q: 'What was the Montreal Protocol?', a: 'A deal to cut the gases that harm ozone', w: ['A race across Canada', 'A kind of sunscreen'], why: 'Countries signed it in 1987.' },
+        { q: 'Which river in Ohio caught fire in 1969?', a: 'The Cuyahoga', w: ['The Amazon', 'The Nile'], why: 'Oil and trash were floating on it.' },
+        { q: 'Why does an eagle need a tall, strong tree?', a: 'Its nest is huge and heavy', w: ['It eats the bark', 'It can’t fly'], why: 'Eagle nests are often 4 to 5 feet wide.' },
+        { q: 'Why leave some fallen leaves in the yard?', a: 'Insects spend the winter in them', w: ['They keep the grass warm', 'They turn into paper'], why: 'Those insects feed birds in spring.' },
+        { q: 'Why shouldn’t you let a pet fish go in a pond?', a: 'It can crowd out the fish that live there', w: ['It will fly away', 'Ponds are too wet'], why: 'Pets that spread in the wild can become invasive.' },
+        { q: 'Look back at the Flyover Gallery. Who carries pollen from flower to flower?', a: 'Bees', w: ['Worms', 'Fish'], why: 'That’s one more reason to plant flowers.' },
+        { q: 'Look back at the Weather Bridge. What’s the difference between weather and climate?', a: 'Weather is today. Climate is the pattern over many years', w: ['They’re the same thing', 'Climate is only about rain'], why: 'Scientists usually use about 30 years.' },
+      ],
+      [
+        { q: 'What’s the word for a chemical building up along a food chain?', a: 'Biomagnification', w: ['Photosynthesis', 'Evaporation'], why: 'Each hunter gets the chemical from everything it eats.' },
+        { q: 'A small fish eats 10 plants with 1 dot each. A big fish eats 10 small fish. An eagle eats 10 big fish. How many dots are in the eagle?', a: '1,000', w: ['30', '100'], why: '10 × 10 × 10 = 1,000.' },
+        { q: 'Why will the ozone take so long to heal?', a: 'CFCs last for decades high in the air', w: ['The hole is made of ice', 'Nobody agreed to help'], why: 'The gases made long ago are still breaking down.' },
+        { q: 'Why does sewage kill fish even if it isn’t poison?', a: 'Microbes use up the oxygen as they rot it', w: ['It makes the water too bright', 'It makes fish fall asleep'], why: 'Fish breathe oxygen from the water.' },
+        { q: 'What makes a plant “invasive”?', a: 'It isn’t from there, and it spreads and does harm', w: ['It has thorns', 'It grows from a seed'], why: 'Lots of plants from other places are harmless. The harm is what counts.' },
+        { q: 'You count 6, 9 and 12 birds on three days. What’s the average?', a: '9', w: ['27', '12'], why: '6 + 9 + 12 = 27, and 27 ÷ 3 = 9.' },
+        { q: 'Look back at the Engine Room. Which of these makes electricity without burning fuel?', a: 'A wind turbine', w: ['A coal plant', 'A gas plant'], why: 'Moving air spins the blades.' },
+        { q: 'Look back at the Map Room. About how much of Earth’s water is fresh?', a: 'About 3%', w: ['About 30%', 'About 97%'], why: 'That’s why people work so hard to bring rivers back.' },
+      ],
+    ],
+
+    /* 6. Paper Mission (from the look book) */
+    mission: {
+      title: 'Backyard Count',
+      time: '10 minutes, then once a month',
+      where: 'A yard, porch, park or window, with a grown-up close by',
+      supplies: ['Paper and a pencil', 'Something flat to write on', 'A timer or clock', 'Binoculars, if you have them', 'A coat or a sun hat'],
+      steps: [
+        ['Pick a spot with a grown-up. Stay where they can see you. If it’s too hot, cold or stormy, count from a window.',
+         'Draw three boxes. Write “birds,” “squirrels” and “bugs.”',
+         'Set the timer for 10 minutes. Sit very still and stay quiet.',
+         'Make a mark in the box for each animal you see. Look, but don’t touch.',
+         'Count your marks. Which box has the most?',
+         'Do it again next month. Did the numbers change?'],
+        ['Pick a spot with a grown-up. Stay where they can see you. If it’s too hot, cold or stormy, count from a window.',
+         'Make a chart with birds, squirrels, bugs and “other.” Write the date, time and weather at the top.',
+         'Guess first: what will you see the most of?',
+         'Set the timer for 10 minutes and sit still. Make a tally mark for each animal. Look, but don’t touch.',
+         'Add up each row. Was your guess right?',
+         'Keep the page in a notebook. Count again each month at the same time of day, and compare.'],
+        ['Pick a spot with a grown-up. Stay where they can see you. If it’s too hot, cold or stormy, count from a window.',
+         'Write the date, time, temperature and weather. Make a tally chart, and try to name the kinds of birds.',
+         'To avoid counting one bird over and over, only write down the most you see at one time. Scientists do that, too.',
+         'Count for 10 minutes on 3 different days. Find the average for each animal.',
+         'Do it each month and make a line graph. What changes with the seasons?',
+         'With a grown-up, you could join the Great Backyard Bird Count in February. For that one, count for at least 15 minutes.'],
+      ],
+      why: 'People noticed the eagles were in trouble because somebody had been counting. A page of tally marks, done again and again, is how every comeback story starts.',
+    },
+  },
+
   credits: [
-    'Crew, Skyship map, water cycle, bean root, greenhouse, soil layer, spoonful, soil clock, farm, power and town water scenes, apple trees, bee, power sources, water objects, carbon trail stops and station pictures: Bryan’s Image Playground art, made from the Earth Lab drawings.',
+    'Crew, Skyship map, water cycle, bean root, greenhouse, soil layer, spoonful, soil clock, farm, power, town water, landfill and river scenes, apple trees, bee, power sources, water, recycling and wildlife objects, carbon trail stops and station pictures: Bryan’s Image Playground art, made from the Earth Lab drawings.',
     'All other pictures drawn in code; no photos.',
     'Carbon dioxide: NOAA Global Monitoring Laboratory, Mauna Loa Observatory yearly averages, 1959 to 2025.',
     'Land for each food: Poore and Nemecek, Science, 2018 (world averages), as charted by Our World in Data.',
@@ -1443,6 +1874,8 @@ window.EARTH = {
     'U.S. electricity: U.S. Energy Information Administration, 2025 (preliminary). Carbon for each source: IPCC, 2014, middle values, counting building and fuel, and other warming gases as carbon dioxide. Heating and cooling share: EIA home energy survey, 2020.',
     'Appliance watts: Penn State EGEE 102 table. LED savings: U.S. Department of Energy. Standby power: Lawrence Berkeley National Laboratory. Meldahl Dam: American Municipal Power.',
     'Earth’s water: U.S. Geological Survey. Cleaning steps: CDC and EPA. Home water use and leaks: EPA WaterSense. Ohio River: ORSANCO. Cincinnati’s water: Greater Cincinnati Water Works.',
+    'Trash, recycling, compost and landfills: U.S. EPA (2018 figures). Aluminum: The Aluminum Association. Food waste: USDA. Garbage patches: NOAA Marine Debris Program.',
+    'Bald eagles: U.S. Fish and Wildlife Service and Ohio Division of Wildlife. Ozone: NASA, NOAA, UNEP and the World Meteorological Organization. Cuyahoga River: U.S. EPA, the National Park Service and National Geographic (kinds of fish). Bird counts: Great Backyard Bird Count.',
     'Cincinnati temperatures: NOAA NCEI Global Summary of the Year for the Cincinnati/Northern Kentucky airport, decade averages as listed by Current Results.',
   ],
 };

@@ -1,6 +1,6 @@
-# New Old Tula pictures for Time Lab
+# Source pictures for the Time Lab crew
 
-Not used by the app yet. Saved here on 2026-12-26, ready for the art swap. Danielle said yes to using her turtle (Bryan, 2026-12-26).
+The app uses the 12 finished pictures in `../art/` (Old Tula, Dash, Saguaro Sam and Pip, each rest, happy and think), added in v4 on 2026-12-27. The files in this folder are the earlier Tula pictures, saved 2026-12-26. The app does not load them. Danielle said yes to using her turtle (Bryan, 2026-12-26).
 
 | File | What it is |
 |---|---|
@@ -10,6 +10,6 @@ Not used by the app yet. Saved here on 2026-12-26, ready for the art swap. Danie
 | `tula-pencil-green.png` | Colored pencil, green, no glasses. Spare. |
 | `tula-flat-green.png` | Flat ink, closest to the original drawing. Spare. |
 
-Tula faces left in all of them. Still needed: happy and thinking moods, and Dash, Saguaro Sam and Pip.
+Tula faces left in all of them, and in `../art/` too. The app flips her when she needs to face right. All moods and characters are now done.
 
-Credit when used: Danielle's art changed for the app, "DS · BWS". Finish made with Apple Image Playground.
+Credits are in `../art/credits.json` and show under Grown-ups. Old Tula: Danielle's art changed for the app, "DS · BWS". All four: finished with Apple Image Playground.

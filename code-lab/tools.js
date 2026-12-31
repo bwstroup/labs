@@ -73,12 +73,15 @@
         const cls = ['row', dir ? 'dir' : 'file', mark[p] || ''].join(' ');
         const badge = opt.here === p ? '<span class="here">you are here</span>' : '';
         const note = opt.notes && opt.notes[p] && opt.showNotes ? `<span class="tnote">${esc(opt.notes[p])}</span>` : '';
-        rows.push(`<li><button type="button" class="${cls}" data-p="${esc(p)}" style="padding-left:${10 + depth * 18}px" ${opt.still ? 'tabindex="-1"' : ''} aria-expanded="${dir ? isOpen : ''}">
-          <span class="ic">${dir ? (isOpen ? '▾' : '▸') : ''}</span><span class="nm">${esc(c.n)}${dir ? '/' : ''}</span>${badge}</button>${note}</li>`);
+        // A still tree is a picture: its rows are plain text, not buttons, so nothing looks tappable that isn't.
+        const inner = `<span class="ic">${dir ? (isOpen ? '▾' : '▸') : ''}</span><span class="nm">${esc(c.n)}${dir ? '/' : ''}</span>${badge}`;
+        rows.push(opt.still
+          ? `<li><span class="${cls}" style="padding-left:${10 + depth * 18}px">${inner}</span>${note}</li>`
+          : `<li><button type="button" class="${cls}" data-p="${esc(p)}" style="padding-left:${10 + depth * 18}px" aria-expanded="${dir ? isOpen : ''}">${inner}</button>${note}</li>`);
         if (isOpen) walk(c, p, depth + 1);
       }
     })(root, '/', 0);
-    return `<ul class="tree" role="tree">${rows.join('')}</ul>`;
+    return `<ul class="tree"${opt.still ? '' : ' role="tree"'}>${rows.join('')}</ul>`;
   }
   const openTo = (set, p) => { const parts = p.split('/').filter(Boolean); for (let i = 1; i <= parts.length; i++) set.add('/' + parts.slice(0, i).join('/')); };
   const fig = (body, caption) => `<figure class="fig cl">${body}${caption ? `<figcaption>${esc(caption)}</figcaption>` : ''}</figure>`;

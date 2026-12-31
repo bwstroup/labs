@@ -7,6 +7,11 @@
     "Math Lab",
     "Number Lab"
   ],
+  "levels": [
+    "Sets, if-then logic and first counts",
+    "Working out counts, orders and graphs",
+    "Contest puzzles in counting and symmetry"
+  ],
   "cards": [
     {
       "id": "f1-notation",
@@ -17,7 +22,8 @@
         "x is a subset of A; |A| is the number of subsets of A.",
         "x is a member of A; |A| is the largest member of A.",
         "x contains A; |A| is the number of members of A."
-      ]
+      ],
+      "lv": 1
     },
     {
       "id": "f1-builder",
@@ -28,7 +34,8 @@
         "The set of everything that breaks the rule; the empty set.",
         "The set of everything that obeys the rule; the set containing zero.",
         "The rule itself, written as a function; the set of everything."
-      ]
+      ],
+      "lv": 1
     },
     {
       "id": "gate-set",
@@ -40,7 +47,8 @@
         "Order and membership; it ignores repeats.",
         "Membership and repeats; it ignores order.",
         "Only the number of members; it ignores which they are."
-      ]
+      ],
+      "lv": 1
     },
     {
       "id": "f1-multiples",
@@ -51,7 +59,9 @@
         "\\(\\lceil N/k\\rceil\\), that is, N ÷ k rounded up.",
         "\\(\\lfloor N/k\\rfloor+1\\), one more than the whole part of N ÷ k.",
         "\\(N-k+1\\), the count from k to N."
-      ]
+      ],
+      "lv": 1,
+      "hint": "Try N = 10 and k = 3."
     },
     {
       "id": "f1-fencepost",
@@ -62,7 +72,9 @@
         "b − a",
         "b − a − 1",
         "b + a − 1"
-      ]
+      ],
+      "lv": 1,
+      "hint": "Test it on a small case, such as 3 to 5."
     },
     {
       "id": "f2-apples-pears",
@@ -75,7 +87,9 @@
         "40"
       ],
       "answer": 0,
-      "from": "Math Lab · Venn diagrams: or, and, and counting both"
+      "from": "Math Lab · Venn diagrams: or, and, and counting both",
+      "lv": 1,
+      "hint": "Who gets counted twice?"
     },
     {
       "id": "f2-union-intersect",
@@ -86,7 +100,8 @@
         "Union: in both. Intersection: in A or B (or both).",
         "Union: in A or B, but not both. Intersection: in both.",
         "Union: in A or B (or both). Intersection: in neither."
-      ]
+      ],
+      "lv": 1
     },
     {
       "id": "f2-incl-excl",
@@ -98,19 +113,9 @@
         "\\(|A|+|B|+|A\\cap B|\\)",
         "\\(|A|+|B|-2|A\\cap B|\\)",
         "\\(|A|\\cdot|B|-|A\\cap B|\\)"
-      ]
-    },
-    {
-      "id": "f2-lcm",
-      "front": "How many numbers from 1 to N are multiples of both a and b?",
-      "back": "\\(\\lfloor N/\\operatorname{lcm}(a,b)\\rfloor\\)",
-      "why": "Multiples of both are exactly the multiples of the least common multiple.",
-      "from": "Math Lab · Venn diagrams: or, and, and counting both",
-      "wrong": [
-        "\\(\\lfloor N/\\gcd(a,b)\\rfloor\\)",
-        "\\(\\lfloor N/(ab)\\rfloor\\)",
-        "\\(\\lfloor N/a\\rfloor+\\lfloor N/b\\rfloor\\)"
-      ]
+      ],
+      "lv": 1,
+      "hint": "How many times is the overlap counted when you add the two sizes?"
     },
     {
       "id": "f3-count-functions",
@@ -123,29 +128,9 @@
         "5"
       ],
       "answer": 0,
-      "from": "Math Lab · Functions: rules that match one set to another"
-    },
-    {
-      "id": "f3-kinds",
-      "front": "Define one-to-one, onto and bijection.",
-      "back": "One-to-one: no two inputs share an output. Onto: every output is used. Bijection: both.",
       "from": "Math Lab · Functions: rules that match one set to another",
-      "wrong": [
-        "One-to-one: every output is used. Onto: no two inputs share an output. Bijection: both.",
-        "One-to-one: each input has just one output. Onto: every input is used. Bijection: both.",
-        "One-to-one: no two inputs share an output. Onto: every output is used. Bijection: either one."
-      ]
-    },
-    {
-      "id": "f3-counts",
-      "front": "How many functions from an m-set to an n-set, and how many are one-to-one?",
-      "back": "\\(n^m\\) functions; \\(n(n-1)\\cdots(n-m+1)\\) one-to-one.",
-      "from": "Math Lab · Functions: rules that match one set to another",
-      "wrong": [
-        "\\(m^n\\) functions; \\(m(m-1)\\cdots(m-n+1)\\) one-to-one.",
-        "\\(n^m\\) functions; \\(\\binom{n}{m}=\\frac{n!}{m!(n-m)!}\\) one-to-one.",
-        "\\(mn\\) functions; \\(n(n-1)\\cdots(n-m+1)\\) one-to-one."
-      ]
+      "lv": 1,
+      "hint": "How many choices does each input have?"
     },
     {
       "id": "f3-subsets",
@@ -157,92 +142,9 @@
         "\\(n^2\\)",
         "\\(n!\\)",
         "\\(2^n-1\\)"
-      ]
-    },
-    {
-      "id": "f3-pigeonhole",
-      "front": "The pigeonhole principle: when can there be no one-to-one function from an m-set to an n-set?",
-      "back": "When m > n.",
-      "from": "Math Lab · Functions: rules that match one set to another",
-      "wrong": [
-        "When m < n.",
-        "When m = n.",
-        "When n is not a multiple of m."
-      ]
-    },
-    {
-      "id": "gate-same-size",
-      "front": "When do two sets have the same size?",
-      "back": "Exactly when there is a bijection between them.",
-      "why": "This is how sizes of infinite sets are compared.",
-      "from": "Number Lab · Glossary: functions and bijections",
-      "wrong": [
-        "Exactly when one is a subset of the other.",
-        "Exactly when there is a function from one to the other.",
-        "Exactly when both of them are infinite."
-      ]
-    },
-    {
-      "id": "f4-catalog",
-      "front": "A library catalog lists books and other catalogs. Make a catalog of all catalogs that do not list themselves. Should it list itself?",
-      "back": "Neither answer works",
-      "why": "If it lists itself, it is a catalog that lists itself, so it does not belong. If it does not, it is one that does not list itself, so it must be listed. Both answers contradict the rule.",
-      "choices": [
-        "Neither answer works",
-        "Yes",
-        "No"
       ],
-      "answer": 0,
-      "from": "Math Lab · Russell's paradox and the axioms of ZFC"
-    },
-    {
-      "id": "f4-russell",
-      "front": "Russell's paradox: which set causes the contradiction?",
-      "back": "\\(R=\\{x:x\\notin x\\}\\), the set of all sets that are not members of themselves.",
-      "why": "Then \\(R\\in R\\iff R\\notin R\\).",
-      "from": "Math Lab · Russell's paradox and the axioms of ZFC",
-      "wrong": [
-        "\\(R=\\{x:x\\in x\\}\\), the set of all sets that are members of themselves.",
-        "\\(R=\\{x:x=x\\}\\), the set of all sets that are equal to themselves.",
-        "\\(R=\\{x:x\\subseteq x\\}\\), the set of all sets that are subsets of themselves."
-      ]
-    },
-    {
-      "id": "f4-separation",
-      "front": "How does ZFC's axiom of separation avoid Russell's paradox?",
-      "back": "You may only carve out \\(\\{x\\in A:P(x)\\}\\) inside a set A already built.",
-      "why": "Zermelo, 1908.",
-      "from": "Math Lab · Russell's paradox and the axioms of ZFC",
-      "wrong": [
-        "You may form \\(\\{x:P(x)\\}\\) for any property P, so long as the result is not empty.",
-        "You may form \\(\\{x:P(x)\\}\\) for any P, so long as the result is finite or countable.",
-        "You may only form \\(\\{x\\in A:P(x)\\}\\) when the set A is a member of itself."
-      ]
-    },
-    {
-      "id": "f4-no-universal",
-      "front": "Is there a set that contains every set?",
-      "back": "No.",
-      "from": "Math Lab · Russell's paradox and the axioms of ZFC",
-      "right": "No: it would let you carve out Russell's contradictory set.",
-      "wrong": [
-        "Yes: the union axiom builds it from all smaller sets.",
-        "Yes: it is the power set of the set of all ordinals.",
-        "No: a set can hold only countably many members."
-      ]
-    },
-    {
-      "id": "gate-zfc",
-      "front": "Name some of the ZFC axioms.",
-      "back": "Extensionality, pairing, union, power set, infinity, replacement, foundation, choice (and separation).",
-      "why": "Modern mathematics is formally built on them; \"independent of ZFC\" means ZFC can neither prove nor refute it.",
-      "from": "Number Lab · Glossary: ZFC axioms",
-      "right": "Extensionality, pairing, union, power set, infinity, replacement, foundation, choice.",
-      "wrong": [
-        "Closure, associativity, identity, inverses, commutativity, distributivity (and completeness).",
-        "Reflexivity, symmetry, transitivity, union, power set, induction, unrestricted comprehension.",
-        "Extensionality, pairing, union, power set, continuum hypothesis, universal set (and choice)."
-      ]
+      "lv": 1,
+      "hint": "Each member faces a yes-or-no choice."
     },
     {
       "id": "f5-incomparable",
@@ -255,7 +157,548 @@
         "3 and 12"
       ],
       "answer": 0,
-      "from": "Math Lab · Orders: before, after, and incomparable"
+      "from": "Math Lab · Orders: before, after, and incomparable",
+      "lv": 1,
+      "hint": "Test whether either number divides the other."
+    },
+    {
+      "id": "gate-induction",
+      "front": "How does proof by induction work?",
+      "back": "Prove P(0); prove P(n) implies P(n + 1); conclude P(n) for all n.",
+      "why": "Transfinite induction goes past ω by adding a case for limit ordinals.",
+      "from": "Number Lab · Glossary: induction",
+      "wrong": [
+        "Prove P(0); prove P(n + 1) implies P(n); conclude P(n) for all n.",
+        "Prove P(0), P(1) and P(2); see the pattern; conclude P(n) for all n.",
+        "Assume P(n) for all n; check that P(0) holds; conclude P(n + 1) for all n."
+      ],
+      "lv": 1
+    },
+    {
+      "id": "gate-contradiction",
+      "front": "How does proof by contradiction work?",
+      "back": "Assume the statement is false, derive something impossible, and conclude it is true.",
+      "why": "The standard tool for proving that something does not exist, such as a fraction equal to √2.",
+      "from": "Number Lab · Glossary: proof by contradiction",
+      "wrong": [
+        "Assume the statement is true, derive something true, and conclude it is true.",
+        "Assume the statement is true, derive something impossible, and conclude it is true.",
+        "Assume the statement is false, fail to find an example of it, and conclude it is false."
+      ],
+      "lv": 1
+    },
+    {
+      "id": "l1-intersect",
+      "lv": 1,
+      "front": "What is {1, 2, 3, 4} ∩ {3, 4, 5}?",
+      "back": "{3, 4}",
+      "wrong": [
+        "{1, 2, 3, 4, 5}",
+        "{1, 2, 5}",
+        "{1, 2}"
+      ],
+      "hint": "Keep only what the two sets share.",
+      "why": "3 and 4 are the only members of both sets.",
+      "from": "Written for Card Room · Sets"
+    },
+    {
+      "id": "l1-repeats",
+      "lv": 1,
+      "front": "How many members does the set {1, 1, 2, 3, 3} have?",
+      "back": "3",
+      "wrong": [
+        "5",
+        "2",
+        "1"
+      ],
+      "hint": "A set does not care how often something is written.",
+      "why": "Repeats are ignored, so this is {1, 2, 3}.",
+      "from": "Written for Card Room · Sets"
+    },
+    {
+      "id": "l1-difference",
+      "lv": 1,
+      "front": "Let A = {1, 2, 3, 4, 5} and B = {2, 4, 6}. Which set holds the members of A that are not in B?",
+      "back": "{1, 3, 5}",
+      "wrong": [
+        "{1, 3, 5, 6}",
+        "{2, 4}",
+        "{6}"
+      ],
+      "hint": "Start from A and cross things out.",
+      "why": "Removing 2 and 4 from A leaves 1, 3 and 5. The 6 was never in A.",
+      "from": "Written for Card Room · Sets"
+    },
+    {
+      "id": "l1-prime-odd",
+      "lv": 1,
+      "front": "Which number is a counterexample to \"every prime number is odd\"?",
+      "back": "2",
+      "wrong": [
+        "1",
+        "4",
+        "9"
+      ],
+      "hint": "It must be prime and still break the claim.",
+      "why": "2 is prime and even. The others are not prime.",
+      "from": "Written for Card Room · Counterexamples"
+    },
+    {
+      "id": "l1-venn-neither",
+      "lv": 1,
+      "front": "In a class of 30, 17 play chess, 12 play Go and 5 play both. How many play neither?",
+      "back": "6",
+      "wrong": [
+        "1",
+        "11",
+        "24"
+      ],
+      "hint": "First find how many play at least one.",
+      "why": "At least one: 17 + 12 − 5 = 24. That leaves 30 − 24 = 6.",
+      "from": "Written for Card Room · Venn counting"
+    },
+    {
+      "id": "l1-product-size",
+      "lv": 1,
+      "front": "A has 3 members and B has 5. How many ordered pairs (a, b) have a in A and b in B?",
+      "back": "15",
+      "wrong": [
+        "8",
+        "125",
+        "243"
+      ],
+      "hint": "Picture a grid with a row for each a.",
+      "why": "Each of the 3 choices of a goes with any of 5 choices of b: 3 × 5 = 15.",
+      "from": "Written for Card Room · Sets"
+    },
+    {
+      "id": "l1-not-all",
+      "lv": 1,
+      "front": "What is the negation of \"All the windows are closed\"?",
+      "back": "At least one window is open.",
+      "wrong": [
+        "All the windows are open.",
+        "Exactly one window is open.",
+        "At least one window is closed."
+      ],
+      "hint": "What is the least you would need to see to call the statement false?",
+      "why": "One open window is enough to make \"all are closed\" false, and there may be more than one.",
+      "from": "Written for Card Room · Logic"
+    },
+    {
+      "id": "l1-contrapositive",
+      "lv": 1,
+      "front": "Which statement means exactly the same as \"If a shape is a square, then it is a rectangle\"?",
+      "back": "If it is not a rectangle, then it is not a square.",
+      "wrong": [
+        "If it is a rectangle, then it is a square.",
+        "If it is not a square, then it is not a rectangle.",
+        "If it is a square, then it is not a rectangle."
+      ],
+      "hint": "Swap the two parts and negate both.",
+      "why": "This is the contrapositive, which always agrees with the original. The converse and the inverse can fail: a 2 by 3 rectangle is not a square.",
+      "from": "Written for Card Room · Logic"
+    },
+    {
+      "id": "l1-truth-pq",
+      "lv": 1,
+      "front": "p is true and q is false. Which of these is true?",
+      "back": "p or q",
+      "wrong": [
+        "p and q",
+        "if p then q",
+        "not p"
+      ],
+      "hint": "Put the values into each one.",
+      "why": "\"Or\" needs only one true part, and p is true. The other three are all false.",
+      "from": "Written for Card Room · Logic"
+    },
+    {
+      "id": "l1-if-then-false",
+      "lv": 1,
+      "front": "In logic, when is \"if p then q\" false?",
+      "back": "Only when p is true and q is false",
+      "wrong": [
+        "Only when p is false and q is true",
+        "Whenever p is false",
+        "Whenever q is false"
+      ],
+      "hint": "Think of it as a promise. When is it broken?",
+      "why": "The promise is broken only if p happens and q does not. If p is false, nothing was promised.",
+      "from": "Written for Card Room · Logic"
+    },
+    {
+      "id": "l1-div6",
+      "lv": 1,
+      "front": "A whole number is divisible by 6. Which of these must also be true?",
+      "back": "It is divisible by 3.",
+      "wrong": [
+        "It is divisible by 4.",
+        "It is divisible by 9.",
+        "It is divisible by 12."
+      ],
+      "hint": "Write the number as 6 × something.",
+      "why": "6k = 3 × 2k, so 3 always divides it. The number 6 itself rules out the others.",
+      "from": "Written for Card Room · Logic"
+    },
+    {
+      "id": "l1-compose",
+      "lv": 1,
+      "front": "A function f on {1, 2, 3} has f(1) = 2, f(2) = 3 and f(3) = 1. What is f(f(1))?",
+      "back": "3",
+      "wrong": [
+        "1",
+        "2",
+        "4"
+      ],
+      "hint": "Work from the inside out.",
+      "why": "f(1) = 2, and then f(2) = 3.",
+      "from": "Written for Card Room · Functions"
+    },
+    {
+      "id": "l1-truth-rows",
+      "lv": 1,
+      "front": "How many rows does a truth table for 4 separate statements need?",
+      "back": "16",
+      "wrong": [
+        "8",
+        "4",
+        "32"
+      ],
+      "hint": "Each statement has two possible values.",
+      "why": "2 × 2 × 2 × 2 = 16 combinations of true and false.",
+      "from": "Written for Card Room · Logic"
+    },
+    {
+      "id": "l1-proper-subsets",
+      "lv": 1,
+      "front": "How many proper subsets does a set with 3 members have? (A proper subset is any subset except the whole set.)",
+      "back": "7",
+      "wrong": [
+        "8",
+        "6",
+        "9"
+      ],
+      "hint": "Count all the subsets first.",
+      "why": "There are 2³ = 8 subsets, and one of them is the whole set.",
+      "from": "Written for Card Room · Sets"
+    },
+    {
+      "id": "l1-code64",
+      "lv": 1,
+      "front": "How many three-digit codes use only the digits 1, 2, 3 and 4, with repeats allowed?",
+      "back": "64",
+      "wrong": [
+        "12",
+        "24",
+        "81"
+      ],
+      "hint": "How many choices are there for each place?",
+      "why": "Four choices in each of three places: 4 × 4 × 4 = 64.",
+      "from": "Written for Card Room · Counting"
+    },
+    {
+      "id": "l1-handshakes",
+      "lv": 1,
+      "front": "Six people each shake hands once with everyone else. How many handshakes are there?",
+      "back": "15",
+      "wrong": [
+        "30",
+        "36",
+        "12"
+      ],
+      "hint": "Each handshake belongs to two people.",
+      "why": "6 × 5 = 30 counts every handshake twice, so 15.",
+      "from": "Written for Card Room · Counting"
+    },
+    {
+      "id": "l1-socks",
+      "lv": 1,
+      "front": "A dark drawer holds many red, blue and green socks. How many must you take to be certain of two of the same color?",
+      "back": "4",
+      "wrong": [
+        "3",
+        "6",
+        "2"
+      ],
+      "hint": "Imagine the worst luck possible.",
+      "why": "Three socks could be one of each color. The fourth must match one of them.",
+      "from": "Written for Card Room · Pigeonhole"
+    },
+    {
+      "id": "l1-less-than",
+      "lv": 1,
+      "front": "Which property does the relation \"a is less than b\" have on the integers?",
+      "back": "Transitive",
+      "wrong": [
+        "Reflexive",
+        "Symmetric",
+        "All three"
+      ],
+      "hint": "Test each one with small numbers.",
+      "why": "a < b and b < c give a < c. But 3 < 3 is false, and 2 < 3 does not give 3 < 2.",
+      "from": "Written for Card Room · Relations"
+    },
+    {
+      "id": "l1-classes5",
+      "lv": 1,
+      "front": "Group the integers so that two are together when they leave the same remainder on division by 5. How many groups are there?",
+      "back": "5",
+      "wrong": [
+        "4",
+        "25",
+        "Infinitely many"
+      ],
+      "hint": "What are the possible remainders?",
+      "why": "The remainders are 0, 1, 2, 3 and 4, so there are 5 groups, each infinite.",
+      "from": "Written for Card Room · Relations"
+    },
+    {
+      "id": "l1-degree-sum",
+      "lv": 1,
+      "front": "A graph has 7 edges. What do you get if you add up the degrees of all its vertices? (The degree is the number of edge ends at a vertex.)",
+      "back": "14",
+      "wrong": [
+        "7",
+        "21",
+        "49"
+      ],
+      "hint": "How many vertex counts does one edge add to?",
+      "why": "Each edge has two ends, so it adds 2 to the total: 2 × 7 = 14.",
+      "from": "Written for Card Room · Graphs"
+    },
+    {
+      "id": "l1-k5-degree",
+      "lv": 1,
+      "front": "In the complete graph on 5 vertices, every pair of vertices is joined by an edge. What is the degree of each vertex?",
+      "back": "4",
+      "wrong": [
+        "5",
+        "10",
+        "20"
+      ],
+      "hint": "A vertex is not joined to itself.",
+      "why": "Each vertex is joined to the other 4. The whole graph has 10 edges.",
+      "from": "Written for Card Room · Graphs"
+    },
+    {
+      "id": "l1-tree-edges",
+      "lv": 1,
+      "front": "A tree is a connected graph with no cycles. How many edges does a tree with 10 vertices have?",
+      "back": "9",
+      "wrong": [
+        "10",
+        "11",
+        "45"
+      ],
+      "hint": "Build it one vertex at a time.",
+      "why": "Start with one vertex. Each of the other 9 is attached by exactly one new edge.",
+      "from": "Written for Card Room · Graphs"
+    },
+    {
+      "id": "l1-clock-add",
+      "lv": 1,
+      "front": "On a 12-hour clock, what is 9 + 7?",
+      "back": "4",
+      "wrong": [
+        "16",
+        "5",
+        "3"
+      ],
+      "hint": "Go around past 12 and keep counting.",
+      "why": "9 + 7 = 16, and 16 − 12 = 4.",
+      "from": "Written for Card Room · Groups"
+    },
+    {
+      "id": "l1-identity-mult",
+      "lv": 1,
+      "front": "The nonzero rational numbers form a group under multiplication. What is its identity element?",
+      "back": "1",
+      "wrong": [
+        "0",
+        "−1",
+        "½"
+      ],
+      "hint": "Which number changes nothing when you multiply by it?",
+      "why": "x × 1 = x for every x. Zero is the identity for addition, and it is not in this group.",
+      "from": "Written for Card Room · Groups"
+    },
+    {
+      "id": "l1-inverse-mod7",
+      "lv": 1,
+      "front": "In the integers modulo 7 under addition, what is the inverse of 3?",
+      "back": "4",
+      "wrong": [
+        "5",
+        "3",
+        "1"
+      ],
+      "hint": "What do you add to 3 to get back to zero?",
+      "why": "3 + 4 = 7 ≡ 0. The number 5 is the inverse of 3 under multiplication.",
+      "from": "Written for Card Room · Groups"
+    },
+    {
+      "id": "l1-square-sym",
+      "lv": 1,
+      "front": "How many symmetries does a square have, counting rotations (including doing nothing) and reflections?",
+      "back": "8",
+      "wrong": [
+        "4",
+        "6",
+        "24"
+      ],
+      "hint": "Count the turns and the mirror lines separately.",
+      "why": "4 rotations and 4 reflections (two through the corners, two through the midpoints of sides).",
+      "from": "Written for Card Room · Groups"
+    },
+    {
+      "id": "l1-demorgan",
+      "lv": 1,
+      "front": "Which elements are outside A ∪ B?",
+      "back": "Those outside A and outside B",
+      "wrong": [
+        "Those outside A or outside B",
+        "Those outside A but inside B",
+        "Those outside A ∩ B"
+      ],
+      "hint": "A ∪ B holds anything in at least one of the two.",
+      "why": "To miss the union an element must miss both sets. This is one of De Morgan's laws.",
+      "from": "Written for Card Room · Sets"
+    },
+    {
+      "id": "l1-induct-step",
+      "lv": 1,
+      "front": "You are proving a formula for 1 + 2 + … + n by induction. Going from n = k to n = k + 1, what do you add to the sum?",
+      "back": "k + 1",
+      "wrong": [
+        "k",
+        "2k + 1",
+        "1"
+      ],
+      "hint": "Which term does the longer sum have that the shorter one lacks?",
+      "why": "The sum up to k + 1 is the sum up to k with one more term, k + 1.",
+      "from": "Written for Card Room · Induction"
+    },
+    {
+      "id": "l1-nested-empty",
+      "lv": 1,
+      "front": "How many members does the set {∅, {∅}} have?",
+      "back": "2",
+      "wrong": [
+        "0",
+        "1",
+        "3"
+      ],
+      "hint": "Count the things between the outer braces, whatever they are.",
+      "why": "Its members are ∅ and {∅}. These are different: the first is empty and the second holds one thing.",
+      "from": "Written for Card Room · Sets"
+    },
+    {
+      "id": "l1-power-empty",
+      "lv": 1,
+      "front": "How many subsets does the empty set have?",
+      "back": "1",
+      "wrong": [
+        "0",
+        "2",
+        "Infinitely many"
+      ],
+      "hint": "Is the empty set a subset of itself?",
+      "why": "The only subset of ∅ is ∅ itself. This fits the formula: 2⁰ = 1.",
+      "from": "Written for Card Room · Sets"
+    },
+    {
+      "id": "f2-lcm",
+      "front": "How many numbers from 1 to N are multiples of both a and b?",
+      "back": "\\(\\lfloor N/\\operatorname{lcm}(a,b)\\rfloor\\)",
+      "why": "Multiples of both are exactly the multiples of the least common multiple.",
+      "from": "Math Lab · Venn diagrams: or, and, and counting both",
+      "wrong": [
+        "\\(\\lfloor N/\\gcd(a,b)\\rfloor\\)",
+        "\\(\\lfloor N/(ab)\\rfloor\\)",
+        "\\(\\lfloor N/a\\rfloor+\\lfloor N/b\\rfloor\\)"
+      ],
+      "lv": 2,
+      "hint": "Try a = 4 and b = 6. What is the first number on both lists?"
+    },
+    {
+      "id": "f3-kinds",
+      "front": "Define one-to-one, onto and bijection.",
+      "back": "One-to-one: no two inputs share an output. Onto: every output is used. Bijection: both.",
+      "from": "Math Lab · Functions: rules that match one set to another",
+      "wrong": [
+        "One-to-one: every output is used. Onto: no two inputs share an output. Bijection: both.",
+        "One-to-one: each input has just one output. Onto: every input is used. Bijection: both.",
+        "One-to-one: no two inputs share an output. Onto: every output is used. Bijection: either one."
+      ],
+      "lv": 2
+    },
+    {
+      "id": "f3-counts",
+      "front": "How many functions from an m-set to an n-set, and how many are one-to-one?",
+      "back": "\\(n^m\\) functions; \\(n(n-1)\\cdots(n-m+1)\\) one-to-one.",
+      "from": "Math Lab · Functions: rules that match one set to another",
+      "wrong": [
+        "\\(m^n\\) functions; \\(m(m-1)\\cdots(m-n+1)\\) one-to-one.",
+        "\\(n^m\\) functions; \\(\\binom{n}{m}=\\frac{n!}{m!(n-m)!}\\) one-to-one.",
+        "\\(mn\\) functions; \\(n(n-1)\\cdots(n-m+1)\\) one-to-one."
+      ],
+      "lv": 2,
+      "hint": "Count the choices for one input at a time."
+    },
+    {
+      "id": "f3-pigeonhole",
+      "front": "The pigeonhole principle: when can there be no one-to-one function from an m-set to an n-set?",
+      "back": "When m > n.",
+      "from": "Math Lab · Functions: rules that match one set to another",
+      "wrong": [
+        "When m < n.",
+        "When m = n.",
+        "When n is not a multiple of m."
+      ],
+      "lv": 2,
+      "hint": "Think of m pigeons and n holes."
+    },
+    {
+      "id": "gate-same-size",
+      "front": "When do two sets have the same size?",
+      "back": "Exactly when there is a bijection between them.",
+      "why": "This is how sizes of infinite sets are compared.",
+      "from": "Number Lab · Glossary: functions and bijections",
+      "wrong": [
+        "Exactly when one is a subset of the other.",
+        "Exactly when there is a function from one to the other.",
+        "Exactly when both of them are infinite."
+      ],
+      "lv": 2
+    },
+    {
+      "id": "f4-catalog",
+      "front": "A library catalog lists books and other catalogs. Make a catalog of all catalogs that do not list themselves. Should it list itself?",
+      "back": "Neither answer works",
+      "why": "If it lists itself, it is a catalog that lists itself, so it does not belong. If it does not, it is one that does not list itself, so it must be listed. Both answers contradict the rule.",
+      "choices": [
+        "Neither answer works",
+        "Yes",
+        "No"
+      ],
+      "answer": 0,
+      "from": "Math Lab · Russell's paradox and the axioms of ZFC",
+      "lv": 2,
+      "hint": "Try each answer and follow it through."
+    },
+    {
+      "id": "f4-russell",
+      "front": "Russell's paradox: which set causes the contradiction?",
+      "back": "\\(R=\\{x:x\\notin x\\}\\), the set of all sets that are not members of themselves.",
+      "why": "Then \\(R\\in R\\iff R\\notin R\\).",
+      "from": "Math Lab · Russell's paradox and the axioms of ZFC",
+      "wrong": [
+        "\\(R=\\{x:x\\in x\\}\\), the set of all sets that are members of themselves.",
+        "\\(R=\\{x:x=x\\}\\), the set of all sets that are equal to themselves.",
+        "\\(R=\\{x:x\\subseteq x\\}\\), the set of all sets that are subsets of themselves."
+      ],
+      "lv": 2
     },
     {
       "id": "f5-partial",
@@ -267,7 +710,8 @@
         "Reflexive, symmetric, transitive.",
         "Irreflexive, symmetric, transitive.",
         "Reflexive, antisymmetric, total."
-      ]
+      ],
+      "lv": 2
     },
     {
       "id": "f5-total-well",
@@ -278,7 +722,8 @@
         "Total: any two elements can be compared. Well-order: every non-empty subset has a greatest member.",
         "Total: every non-empty subset has a least member. Well-order: any two elements can be compared.",
         "Total: the whole set has a least and a greatest member. Well-order: any two elements can be compared."
-      ]
+      ],
+      "lv": 2
     },
     {
       "id": "gate-well-ordering",
@@ -290,7 +735,9 @@
         "Only ℕ and ℤ.",
         "Only ℚ.",
         "All three of them."
-      ]
+      ],
+      "lv": 2,
+      "hint": "Does every non-empty subset have a smallest member?"
     },
     {
       "id": "f5-chain",
@@ -302,7 +749,9 @@
         "\\(a+b+c\\)",
         "\\((a+1)(b+1)(c+1)\\)",
         "\\(abc+1\\)"
-      ]
+      ],
+      "lv": 2,
+      "hint": "What is the smallest step up from one number to a multiple of it?"
     },
     {
       "id": "a7-turn-flip",
@@ -315,7 +764,9 @@
         "Only if the triangle is equilateral"
       ],
       "answer": 1,
-      "from": "Math Lab · Groups: the algebra of symmetry"
+      "from": "Math Lab · Groups: the algebra of symmetry",
+      "lv": 2,
+      "hint": "Label the corners and follow one of them."
     },
     {
       "id": "a7-axioms",
@@ -326,7 +777,8 @@
         "Closure, commutativity, an identity, and inverses.",
         "Closure, associativity, distributivity, and an identity.",
         "Associativity, commutativity, a zero, and inverses."
-      ]
+      ],
+      "lv": 2
     },
     {
       "id": "pl-alg-group",
@@ -339,18 +791,21 @@
         "The integers under multiplication"
       ],
       "answer": 1,
-      "from": "Math Lab · Find my level: Algebra"
+      "from": "Math Lab · Find my level: Algebra",
+      "lv": 2,
+      "hint": "Check for an identity, and an inverse for everything."
     },
     {
       "id": "a7-lagrange",
-      "front": "Lagrange's theorem?",
+      "front": "Lagrange's theorem, for a finite group?",
       "back": "The size of any subgroup divides the size of the group.",
       "from": "Math Lab · Groups: the algebra of symmetry",
       "wrong": [
         "The size of the group divides the size of any subgroup.",
         "Every divisor of the size of the group is the size of a subgroup.",
         "The size of any subgroup is a prime power."
-      ]
+      ],
+      "lv": 2
     },
     {
       "id": "a8-zero-divisors",
@@ -363,7 +818,9 @@
         "Addition"
       ],
       "answer": 1,
-      "from": "Math Lab · Rings and fields: where division works"
+      "from": "Math Lab · Rings and fields: where division works",
+      "lv": 2,
+      "hint": "Neither factor is zero on this clock."
     },
     {
       "id": "a8-ring-field",
@@ -374,7 +831,8 @@
         "A ring lets you add, subtract, multiply and divide by anything nonzero; a field has no division.",
         "A ring lets you only add and subtract; a field also lets you multiply and distribute.",
         "A ring lets you add, multiply and divide, but not subtract; a field also lets you subtract."
-      ]
+      ],
+      "lv": 2
     },
     {
       "id": "pl-alg-field",
@@ -387,7 +845,470 @@
         "\\(n\\) is a perfect square"
       ],
       "answer": 0,
-      "from": "Math Lab · Find my level: Algebra"
+      "from": "Math Lab · Find my level: Algebra",
+      "lv": 2,
+      "hint": "When does every nonzero number have an inverse?"
+    },
+    {
+      "id": "l2-mult4or6",
+      "lv": 2,
+      "front": "How many whole numbers from 1 to 100 are divisible by 4 or by 6 (or both)?",
+      "back": "33",
+      "wrong": [
+        "41",
+        "25",
+        "37"
+      ],
+      "hint": "Numbers divisible by both are not the multiples of 24.",
+      "why": "25 + 16 − 8 = 33, where the 8 are the multiples of 12, the least common multiple.",
+      "from": "Written for Card Room · Venn counting"
+    },
+    {
+      "id": "l2-three-venn",
+      "lv": 2,
+      "front": "Of 50 people, 20 speak French, 22 Spanish and 18 German. 8 speak French and Spanish, 7 French and German, 6 Spanish and German, and 3 speak all three (those 3 are included in every count). How many speak none?",
+      "back": "8",
+      "wrong": [
+        "11",
+        "14",
+        "42"
+      ],
+      "hint": "Add the singles, take away the pairs, then repair the middle.",
+      "why": "At least one: 60 − 21 + 3 = 42. So 50 − 42 = 8 speak none.",
+      "from": "Written for Card Room · Venn counting"
+    },
+    {
+      "id": "l2-neg-quant",
+      "lv": 2,
+      "front": "What is the negation of \"Every student solved at least one problem\"?",
+      "back": "Some student solved no problems.",
+      "wrong": [
+        "No student solved any problem.",
+        "Some student did not solve every problem.",
+        "Every student missed at least one problem."
+      ],
+      "hint": "Move the \"not\" inward, flipping each quantifier as you pass it.",
+      "why": "\"For all x there is y\" becomes \"there is x such that for no y\". One student with nothing solved is enough.",
+      "from": "Written for Card Room · Logic"
+    },
+    {
+      "id": "l2-imp-or",
+      "lv": 2,
+      "front": "Which statement is logically equivalent to \"if p then q\"?",
+      "back": "(not p) or q",
+      "wrong": [
+        "p or (not q)",
+        "(not p) and q",
+        "p and (not q)"
+      ],
+      "hint": "Find the one that is false only when p is true and q is false.",
+      "why": "(not p) or q fails in just one case, p true and q false, the same as the implication.",
+      "from": "Written for Card Room · Logic"
+    },
+    {
+      "id": "l2-cards-rule",
+      "lv": 2,
+      "front": "Four cards have a color on one side and a number on the other. You see red, blue, 14 and 6. Which cards must you turn over to test the rule \"if one side is red, the other side is more than 10\"?",
+      "back": "Red and 6",
+      "wrong": [
+        "Red and 14",
+        "Red only",
+        "Red, 14 and 6"
+      ],
+      "hint": "Which cards could turn out to break the rule?",
+      "why": "Red breaks it if its number is 10 or less, and 6 breaks it if its color is red. Nothing behind 14 or blue can break it.",
+      "from": "Written for Card Room · Logic"
+    },
+    {
+      "id": "l2-both-knaves",
+      "lv": 2,
+      "front": "On an island, knights always tell the truth and knaves always lie. Alma says, \"Bo and I are both knaves.\" What are they?",
+      "back": "Alma is a knave, Bo is a knight",
+      "wrong": [
+        "Alma is a knight, Bo is a knave",
+        "Both are knaves",
+        "Both are knights"
+      ],
+      "hint": "Could a knight ever say this?",
+      "why": "A knight cannot claim to be a knave, so Alma is a knave and her statement is false. They are not both knaves, so Bo is a knight.",
+      "from": "Written for Card Room · Logic"
+    },
+    {
+      "id": "l2-irr-sum",
+      "lv": 2,
+      "front": "Which pair is a counterexample to \"the sum of two irrational numbers is irrational\"?",
+      "back": "√2 and 3 − √2",
+      "wrong": [
+        "√2 and √3",
+        "√2 and √8",
+        "√2 and 1 + √2"
+      ],
+      "hint": "Look for something that cancels.",
+      "why": "√2 + (3 − √2) = 3, which is rational. The others give √2 + √3, 3√2 and 1 + 2√2, all irrational.",
+      "from": "Written for Card Room · Counterexamples"
+    },
+    {
+      "id": "l2-induct-start",
+      "lv": 2,
+      "front": "The inequality 2ⁿ > n² fails for some small n. What is the smallest N for which it holds for every integer n ≥ N?",
+      "back": "5",
+      "wrong": [
+        "1",
+        "3",
+        "4"
+      ],
+      "hint": "Test small values one at a time, and do not trust the first success.",
+      "why": "It holds for n = 0 and 1, fails for 2, 3 and 4 (16 = 16 at n = 4), and holds from 5 on, by induction.",
+      "from": "Written for Card Room · Induction"
+    },
+    {
+      "id": "l2-uncountable",
+      "lv": 2,
+      "front": "Which of these sets is uncountable?",
+      "back": "All infinite strings of 0s and 1s",
+      "wrong": [
+        "All finite strings of 0s and 1s",
+        "All fractions of two whole numbers",
+        "All pairs of whole numbers"
+      ],
+      "hint": "Which one could Cantor's diagonal argument be used on?",
+      "why": "Given any list of infinite strings, flip the nth digit of the nth string to build one that is not on the list. The other sets can all be listed.",
+      "from": "Written for Card Room · Infinite sets"
+    },
+    {
+      "id": "l2-grid-paths",
+      "lv": 2,
+      "front": "You walk along city blocks from one corner to another that is 4 blocks east and 3 blocks north, going only east or north. How many routes are there?",
+      "back": "35",
+      "wrong": [
+        "12",
+        "128",
+        "210"
+      ],
+      "hint": "A route is a string of Es and Ns.",
+      "why": "Of the 7 steps, choose which 3 go north: \\(\\binom73=35\\).",
+      "from": "Written for Card Room · Counting"
+    },
+    {
+      "id": "l2-months",
+      "lv": 2,
+      "front": "In any group of 40 people, some month must contain the birthdays of at least how many of them? Give the largest number that is always guaranteed.",
+      "back": "4",
+      "wrong": [
+        "3",
+        "5",
+        "12"
+      ],
+      "hint": "Spread the birthdays as evenly as you can.",
+      "why": "With at most 3 birthdays in each month there would be at most 36 people, so some month has at least 4. An even spread (4 months with 4, 8 months with 3) shows that 5 is not guaranteed.",
+      "from": "Written for Card Room · Pigeonhole"
+    },
+    {
+      "id": "l2-round-table",
+      "lv": 2,
+      "front": "In how many ways can 6 people sit around a round table, if seatings that differ only by a rotation count as the same?",
+      "back": "120",
+      "wrong": [
+        "720",
+        "60",
+        "36"
+      ],
+      "hint": "Seat one person first, anywhere.",
+      "why": "Fix one person to cancel the rotations. The other 5 can sit in 5! = 120 orders.",
+      "from": "Written for Card Room · Counting"
+    },
+    {
+      "id": "l2-not-adjacent",
+      "lv": 2,
+      "front": "Five people stand in a line. In how many orders are Ana and Ben not next to each other?",
+      "back": "72",
+      "wrong": [
+        "48",
+        "96",
+        "60"
+      ],
+      "hint": "Count the orders you do not want.",
+      "why": "Glue Ana and Ben together: 4! × 2 = 48 orders. The rest are 120 − 48 = 72.",
+      "from": "Written for Card Room · Counting"
+    },
+    {
+      "id": "l2-some-even",
+      "lv": 2,
+      "front": "How many subsets of {1, 2, 3, …, 10} contain at least one even number?",
+      "back": "992",
+      "wrong": [
+        "1023",
+        "512",
+        "31"
+      ],
+      "hint": "Which subsets fail?",
+      "why": "There are 2¹⁰ = 1024 subsets, and 2⁵ = 32 use only the five odd numbers. 1024 − 32 = 992.",
+      "from": "Written for Card Room · Counting"
+    },
+    {
+      "id": "l2-one-or-two",
+      "lv": 2,
+      "front": "How many 3-member subsets of {1, 2, …, 8} contain 1 or 2 or both?",
+      "back": "36",
+      "wrong": [
+        "42",
+        "30",
+        "21"
+      ],
+      "hint": "Count the subsets that contain neither.",
+      "why": "\\(\\binom83-\\binom63=56-20=36\\). Adding 21 with a 1 and 21 with a 2 counts the 6 with both twice.",
+      "from": "Written for Card Room · Counting"
+    },
+    {
+      "id": "l2-officers",
+      "lv": 2,
+      "front": "A club of 9 people chooses a president, a secretary, and 2 other members with no special role. In how many ways can this be done?",
+      "back": "1512",
+      "wrong": [
+        "3024",
+        "126",
+        "756"
+      ],
+      "hint": "Fill the named jobs first, then the unnamed ones.",
+      "why": "9 × 8 for the two offices, then \\(\\binom72=21\\) for the other two: 72 × 21 = 1512.",
+      "from": "Written for Card Room · Counting"
+    },
+    {
+      "id": "l2-apples",
+      "lv": 2,
+      "front": "In how many ways can 7 identical apples be shared among 3 children, if a child may get none?",
+      "back": "36",
+      "wrong": [
+        "15",
+        "21",
+        "343"
+      ],
+      "hint": "Lay the apples in a row and put in dividers.",
+      "why": "7 apples and 2 dividers fill 9 places: \\(\\binom92=36\\). The value 15 is for at least one apple each.",
+      "from": "Written for Card Room · Counting"
+    },
+    {
+      "id": "l2-onto42",
+      "lv": 2,
+      "front": "How many functions from a 4-member set onto a 2-member set are there? (Onto: both outputs are used.)",
+      "back": "14",
+      "wrong": [
+        "16",
+        "12",
+        "8"
+      ],
+      "hint": "Start from all functions and remove the bad ones.",
+      "why": "There are 2⁴ = 16 functions, and 2 of them send everything to a single output.",
+      "from": "Written for Card Room · Functions"
+    },
+    {
+      "id": "l2-divides-pairs",
+      "lv": 2,
+      "front": "The relation \"a divides b\" on {1, 2, 3, 4, 5, 6} is a set of ordered pairs (a, b). How many pairs does it contain?",
+      "back": "14",
+      "wrong": [
+        "8",
+        "15",
+        "21"
+      ],
+      "hint": "For each a, count its multiples up to 6. Does a divide itself?",
+      "why": "The multiples of 1 to 6 number 6, 3, 2, 1, 1 and 1, which add to 14.",
+      "from": "Written for Card Room · Relations"
+    },
+    {
+      "id": "l2-reflexive-count",
+      "lv": 2,
+      "front": "How many reflexive relations are there on a 3-member set?",
+      "back": "64",
+      "wrong": [
+        "512",
+        "8",
+        "256"
+      ],
+      "hint": "Which of the 9 ordered pairs are you free to choose?",
+      "why": "The 3 pairs (x, x) must be in. Each of the other 6 is in or out: 2⁶ = 64.",
+      "from": "Written for Card Room · Relations"
+    },
+    {
+      "id": "l2-partitions4",
+      "lv": 2,
+      "front": "How many equivalence relations are there on a 4-member set?",
+      "back": "15",
+      "wrong": [
+        "16",
+        "24",
+        "14"
+      ],
+      "hint": "An equivalence relation is the same thing as a way to split the set into groups.",
+      "why": "Splits by group sizes: 4 (1 way), 3+1 (4), 2+2 (3), 2+1+1 (6), 1+1+1+1 (1). The total is 15.",
+      "from": "Written for Card Room · Relations"
+    },
+    {
+      "id": "l2-order8",
+      "lv": 2,
+      "front": "In the integers modulo 12 under addition, what is the order of 8? (How many copies of 8 must you add to reach 0?)",
+      "back": "3",
+      "wrong": [
+        "4",
+        "6",
+        "2"
+      ],
+      "hint": "Keep adding 8 and reduce each time.",
+      "why": "8, 16 ≡ 4, 24 ≡ 0: three copies. In general the order is 12 ÷ gcd(8, 12).",
+      "from": "Written for Card Room · Groups"
+    },
+    {
+      "id": "l2-lagrange20",
+      "lv": 2,
+      "front": "A group has 20 elements. Which of these cannot be the size of a subgroup?",
+      "back": "8",
+      "wrong": [
+        "4",
+        "5",
+        "10"
+      ],
+      "hint": "Use Lagrange's theorem.",
+      "why": "A subgroup's size must divide 20, and 8 does not. The others all occur in the cyclic group of order 20.",
+      "from": "Written for Card Room · Groups"
+    },
+    {
+      "id": "l2-cycle-order",
+      "lv": 2,
+      "front": "A permutation of {1, 2, 3, 4, 5} sends 1→2→3→1 and swaps 4 and 5. How many times must you apply it to bring everything back for the first time?",
+      "back": "6",
+      "wrong": [
+        "5",
+        "3",
+        "2"
+      ],
+      "hint": "The two parts run on different clocks.",
+      "why": "The first part returns every 3 steps and the second every 2, so both return at the least common multiple, 6.",
+      "from": "Written for Card Room · Groups"
+    },
+    {
+      "id": "l2-gen12",
+      "lv": 2,
+      "front": "How many elements of the integers modulo 12 generate the whole group under addition?",
+      "back": "4",
+      "wrong": [
+        "11",
+        "6",
+        "1"
+      ],
+      "hint": "When does stepping by k reach every hour on a clock?",
+      "why": "k works when it shares no factor with 12: that is 1, 5, 7 and 11.",
+      "from": "Written for Card Room · Groups"
+    },
+    {
+      "id": "l2-inv7mod26",
+      "lv": 2,
+      "front": "What is the multiplicative inverse of 7 modulo 26?",
+      "back": "15",
+      "wrong": [
+        "19",
+        "11",
+        "3"
+      ],
+      "hint": "Look for a multiple of 7 that is one more than a multiple of 26.",
+      "why": "7 × 15 = 105 = 4 × 26 + 1. The number 11 gives 77 ≡ −1, and 19 is −7.",
+      "from": "Written for Card Room · Rings and fields"
+    },
+    {
+      "id": "l2-two-flips",
+      "lv": 2,
+      "front": "Reflect the plane in the x-axis, then reflect it in the line y = x. What single motion is this?",
+      "back": "Rotation by 90° counterclockwise",
+      "wrong": [
+        "Rotation by 90° clockwise",
+        "Rotation by 180°",
+        "Reflection in the y-axis"
+      ],
+      "hint": "Follow the point (1, 0), then the point (0, 1).",
+      "why": "(x, y) goes to (x, −y) and then to (−y, x). So (1, 0) goes to (0, 1), a quarter turn counterclockwise.",
+      "from": "Written for Card Room · Groups"
+    },
+    {
+      "id": "l2-planar-faces",
+      "lv": 2,
+      "front": "A connected graph is drawn in the plane with no crossings. It has 8 vertices and 12 edges. How many regions does it cut the plane into, counting the outside?",
+      "back": "6",
+      "wrong": [
+        "5",
+        "4",
+        "20"
+      ],
+      "hint": "Use Euler's formula for planar graphs.",
+      "why": "V − E + F = 2, so F = 2 − 8 + 12 = 6. A cube drawn flat is an example.",
+      "from": "Written for Card Room · Graphs"
+    },
+    {
+      "id": "l2-bad-degrees",
+      "lv": 2,
+      "front": "A simple graph has 5 vertices. Which list cannot be the degrees of its vertices?",
+      "back": "3, 3, 3, 2, 2",
+      "wrong": [
+        "3, 3, 2, 2, 2",
+        "4, 2, 2, 2, 2",
+        "2, 2, 2, 1, 1"
+      ],
+      "hint": "What must be true of the sum of the degrees?",
+      "why": "Every edge adds 2 to the sum, so it must be even. Here the sum is 13. The other three can all be drawn.",
+      "from": "Written for Card Room · Graphs"
+    },
+    {
+      "id": "l2-euler-complete",
+      "lv": 2,
+      "front": "In a complete graph every two vertices are joined. For which number of vertices can you trace every edge exactly once and finish where you started?",
+      "back": "5",
+      "wrong": [
+        "4",
+        "6",
+        "8"
+      ],
+      "hint": "Every time you enter a vertex you must also leave it.",
+      "why": "Every degree must be even. In the complete graph on n vertices each degree is n − 1, which is even only for n = 5 in this list.",
+      "from": "Written for Card Room · Graphs"
+    },
+    {
+      "id": "f4-separation",
+      "front": "How does ZFC's axiom of separation avoid Russell's paradox?",
+      "back": "You may only carve out \\(\\{x\\in A:P(x)\\}\\) inside a set A already built.",
+      "why": "Zermelo, 1908.",
+      "from": "Math Lab · Russell's paradox and the axioms of ZFC",
+      "wrong": [
+        "You may form \\(\\{x:P(x)\\}\\) for any property P, so long as the result is not empty.",
+        "You may form \\(\\{x:P(x)\\}\\) for any P, so long as the result is finite or countable.",
+        "You may only form \\(\\{x\\in A:P(x)\\}\\) when the set A is a member of itself."
+      ],
+      "lv": 3
+    },
+    {
+      "id": "f4-no-universal",
+      "front": "In standard set theory (ZFC), is there a set that contains every set?",
+      "back": "No.",
+      "from": "Math Lab · Russell's paradox and the axioms of ZFC",
+      "right": "No: it would let you carve out Russell's contradictory set.",
+      "wrong": [
+        "Yes: the union axiom builds it from all smaller sets.",
+        "Yes: it is the power set of the set of all ordinals.",
+        "No: a set can hold only countably many members."
+      ],
+      "lv": 3,
+      "hint": "What would separation let you do inside such a set?"
+    },
+    {
+      "id": "gate-zfc",
+      "front": "Name some of the ZFC axioms.",
+      "back": "Extensionality, pairing, union, power set, infinity, replacement, foundation, choice (and separation).",
+      "why": "Modern mathematics is formally built on them; \"independent of ZFC\" means ZFC can neither prove nor refute it.",
+      "from": "Number Lab · Glossary: ZFC axioms",
+      "right": "Extensionality, pairing, union, power set, infinity, replacement, foundation, choice.",
+      "wrong": [
+        "Closure, associativity, identity, inverses, commutativity, distributivity (and completeness).",
+        "Reflexivity, symmetry, transitivity, union, power set, induction, unrestricted comprehension.",
+        "Extensionality, pairing, union, power set, continuum hypothesis, universal set (and choice)."
+      ],
+      "lv": 3
     },
     {
       "id": "a8-finite-fields",
@@ -398,31 +1319,428 @@
         "\\(p\\): a prime, and no other size.",
         "\\(2^k\\): a power of two.",
         "\\(n\\): any whole number above 1."
-      ]
+      ],
+      "lv": 3
     },
     {
-      "id": "gate-induction",
-      "front": "How does proof by induction work?",
-      "back": "Prove P(0); prove P(n) implies P(n + 1); conclude P(n) for all n.",
-      "why": "Transfinite induction goes past ω by adding a case for limit ordinals.",
-      "from": "Number Lab · Glossary: induction",
+      "id": "l3-even-sum",
+      "lv": 3,
+      "front": "How many subsets of {1, 2, …, 9} have an even sum? (The empty set has sum 0.)",
+      "back": "256",
       "wrong": [
-        "Prove P(0); prove P(n + 1) implies P(n); conclude P(n) for all n.",
-        "Prove P(0), P(1) and P(2); see the pattern; conclude P(n) for all n.",
-        "Assume P(n) for all n; check that P(0) holds; conclude P(n + 1) for all n."
-      ]
+        "255",
+        "128",
+        "240"
+      ],
+      "hint": "What happens to the parity if you put 1 in or take it out?",
+      "why": "Adding or removing 1 pairs each even-sum subset with an odd-sum one. So exactly half of the 512 subsets are even.",
+      "from": "Written for Card Room · Subsets"
     },
     {
-      "id": "gate-contradiction",
-      "front": "How does proof by contradiction work?",
-      "back": "Assume the statement is false, derive something impossible, and conclude it is true.",
-      "why": "The standard tool for proving that something does not exist, such as a fraction equal to √2.",
-      "from": "Number Lab · Glossary: proof by contradiction",
+      "id": "l3-total-sum",
+      "lv": 3,
+      "front": "Write down every subset of {1, 2, …, 8}, and add up all the numbers in all of them. What is the total?",
+      "back": "4608",
       "wrong": [
-        "Assume the statement is true, derive something true, and conclude it is true.",
-        "Assume the statement is true, derive something impossible, and conclude it is true.",
-        "Assume the statement is false, fail to find an example of it, and conclude it is false."
-      ]
+        "9216",
+        "2304",
+        "1152"
+      ],
+      "hint": "How many of the subsets contain the number 5?",
+      "why": "Each number is in half of the 256 subsets, that is 128. So the total is 128 × (1 + 2 + … + 8) = 128 × 36 = 4608.",
+      "from": "Written for Card Room · Subsets"
+    },
+    {
+      "id": "l3-lying-crowd",
+      "lv": 3,
+      "front": "Twelve people each tell only truths or only lies. The first says \"At least 1 of us is a liar,\" the second \"At least 2 of us are liars,\" and so on up to the twelfth, \"At least 12 of us are liars.\" How many are liars?",
+      "back": "6",
+      "wrong": [
+        "1",
+        "11",
+        "12"
+      ],
+      "hint": "If there are k liars, which of the statements are true?",
+      "why": "With k liars, the first k statements are true and the rest are false. So the liars are the other 12 − k people: k = 12 − k and k = 6.",
+      "from": "Written for Card Room · Logic"
+    },
+    {
+      "id": "l3-horses",
+      "lv": 3,
+      "front": "\"All horses have the same color.\" Proof: true for 1 horse. In any group of n + 1, the first n match and the last n match, and these groups overlap, so all n + 1 match. Which step fails?",
+      "back": "Going from 1 horse to 2 horses",
+      "wrong": [
+        "Going from 2 horses to 3 horses",
+        "The starting case of 1 horse",
+        "Going from n to n + 1 for very large n"
+      ],
+      "hint": "Check that the two smaller groups really do overlap.",
+      "why": "With 2 horses, the first 1 and the last 1 share no horse, so nothing links their colors. Every other step is sound.",
+      "from": "Written for Card Room · Proof"
+    },
+    {
+      "id": "l3-star-chain",
+      "lv": 3,
+      "front": "On the positive real numbers define a ∗ b = a + b + ab. What is 1 ∗ ½ ∗ ⅓ ∗ … ∗ ⅑? (The operation is associative, so brackets do not matter.)",
+      "back": "9",
+      "wrong": [
+        "8",
+        "10",
+        "4½"
+      ],
+      "hint": "What do you get if you add 1 to a ∗ b?",
+      "why": "a ∗ b + 1 = (a + 1)(b + 1). So the result plus 1 is 2 × \\(\\frac{3}{2}\\) × \\(\\frac{4}{3}\\) × … × \\(\\frac{10}{9}\\) = 10, and the result is 9.",
+      "from": "Written for Card Room · Groups"
+    },
+    {
+      "id": "l3-banana",
+      "lv": 3,
+      "front": "How many arrangements of the letters in BANANA have no two As next to each other?",
+      "back": "12",
+      "wrong": [
+        "60",
+        "24",
+        "4"
+      ],
+      "hint": "Place the other three letters first.",
+      "why": "B, N, N can be ordered in 3 ways. They leave 4 gaps, and the three As take 3 different gaps in 4 ways: 3 × 4 = 12.",
+      "from": "Written for Card Room · Counting"
+    },
+    {
+      "id": "l3-onto53",
+      "lv": 3,
+      "front": "In how many ways can 5 different books be given to 3 children so that each child gets at least one?",
+      "back": "150",
+      "wrong": [
+        "243",
+        "60",
+        "147"
+      ],
+      "hint": "Start from all the ways and use inclusion–exclusion on who is left out.",
+      "why": "All ways: 3⁵ = 243. Leaving out a named child: 2⁵ = 32, three times. Put back the 3 ways where one child gets all: 243 − 96 + 3 = 150.",
+      "from": "Written for Card Room · Functions"
+    },
+    {
+      "id": "l3-no-neighbors",
+      "lv": 3,
+      "front": "How many subsets of {1, 2, …, 10}, including the empty set, contain no two consecutive numbers?",
+      "back": "144",
+      "wrong": [
+        "89",
+        "143",
+        "512"
+      ],
+      "hint": "Split the subsets by whether they contain the largest number.",
+      "why": "If a(n) is the count for {1, …, n}, then a(n) = a(n − 1) + a(n − 2). From 2 and 3 the sequence runs 5, 8, 13, 21, 34, 55, 89, 144.",
+      "from": "Written for Card Room · Subsets"
+    },
+    {
+      "id": "l3-tile-3x10",
+      "lv": 3,
+      "front": "In how many ways can a 3 × 10 rectangle be covered exactly by ten 1 × 3 tiles? Tiles may be turned, and each arrangement is counted separately.",
+      "back": "28",
+      "wrong": [
+        "19",
+        "41",
+        "89"
+      ],
+      "hint": "How can the left end of the rectangle be covered?",
+      "why": "The left end starts with one upright tile or a stack of three flat ones. So a(n) = a(n − 1) + a(n − 3), which runs 1, 1, 2, 3, 4, 6, 9, 13, 19, 28.",
+      "from": "Written for Card Room · Counting"
+    },
+    {
+      "id": "l3-rising-maps",
+      "lv": 3,
+      "front": "How many functions f from {1, 2, 3, 4} to {1, 2, 3, 4, 5} satisfy f(1) ≤ f(2) ≤ f(3) ≤ f(4)?",
+      "back": "70",
+      "wrong": [
+        "5",
+        "56",
+        "126"
+      ],
+      "hint": "If you know how often each output is used, do you know the function?",
+      "why": "Such a function is a choice of 4 outputs from 5 with repeats and no order: \\(\\binom84=70\\).",
+      "from": "Written for Card Room · Functions"
+    },
+    {
+      "id": "l3-round-trip",
+      "lv": 3,
+      "front": "Six cities are joined by a direct road between every two. How many round trips visit every city exactly once and return to the start, if starting point and direction do not matter?",
+      "back": "60",
+      "wrong": [
+        "120",
+        "360",
+        "720"
+      ],
+      "hint": "How many times does the same loop show up among the 6! orders?",
+      "why": "Each loop can be written from 6 starting points in 2 directions, so 720 ÷ 12 = 60.",
+      "from": "Written for Card Room · Graphs"
+    },
+    {
+      "id": "l3-pentagon-3",
+      "lv": 3,
+      "front": "Each corner of a pentagon is painted red, blue or green so that corners joined by a side have different colors. The corners are labeled. How many paintings are there?",
+      "back": "30",
+      "wrong": [
+        "48",
+        "32",
+        "15"
+      ],
+      "hint": "Paint around in order, then deal with the last side that closes the loop.",
+      "why": "Around an open path there are 3 × 2⁴ = 48 ways. Those with matching ends are paintings of a 4-cycle, 18 of them, so 48 − 18 = 30.",
+      "from": "Written for Card Room · Graphs"
+    },
+    {
+      "id": "l3-disconnected8",
+      "lv": 3,
+      "front": "A simple graph has 8 vertices and is not connected. What is the greatest number of edges it can have?",
+      "back": "21",
+      "wrong": [
+        "27",
+        "20",
+        "12"
+      ],
+      "hint": "Split the vertices into two groups with no edges between them. Which split wastes least?",
+      "why": "Cutting off a single vertex loses only 7 of the 28 possible edges. An even split of 4 and 4 leaves just 12.",
+      "from": "Written for Card Room · Graphs"
+    },
+    {
+      "id": "l3-four-wins",
+      "lv": 3,
+      "front": "Six teams each play every other team once, with no ties. What is the greatest number of teams that can win at least 4 games?",
+      "back": "3",
+      "wrong": [
+        "2",
+        "4",
+        "5"
+      ],
+      "hint": "Suppose k teams do it. How many games did they lose, and how many of those were to each other?",
+      "why": "The k teams play k(k − 1)/2 games among themselves, each a loss for one of them, but they may lose at most k in all. So k ≤ 3, and 3 teams beating each other in a cycle and beating the rest works.",
+      "from": "Written for Card Room · Graphs"
+    },
+    {
+      "id": "l3-no-triangle",
+      "lv": 3,
+      "front": "Nine people are at a party, and no three of them all know one another. What is the greatest possible number of pairs who know each other?",
+      "back": "20",
+      "wrong": [
+        "18",
+        "24",
+        "27"
+      ],
+      "hint": "Try two groups in which nobody knows anyone from their own group.",
+      "why": "Groups of 4 and 5 give 4 × 5 = 20 pairs and no triangle. Mantel's theorem says no triangle-free graph on n vertices has more than n²/4 edges, here 20.25.",
+      "from": "Written for Card Room · Graphs"
+    },
+    {
+      "id": "l3-hexagon-flips",
+      "lv": 3,
+      "front": "How many of the 12 symmetries of a regular hexagon are not the identity but give the identity when done twice?",
+      "back": "7",
+      "wrong": [
+        "6",
+        "11",
+        "8"
+      ],
+      "hint": "Reflections are not the only ones.",
+      "why": "All 6 reflections undo themselves, and so does the half turn: 6 + 1 = 7.",
+      "from": "Written for Card Room · Groups"
+    },
+    {
+      "id": "l3-subgroups36",
+      "lv": 3,
+      "front": "How many subgroups does the group of integers modulo 36 under addition have, counting the whole group and the one-element group?",
+      "back": "9",
+      "wrong": [
+        "4",
+        "8",
+        "36"
+      ],
+      "hint": "In a cyclic group, how many subgroups are there of each allowed size?",
+      "why": "There is exactly one subgroup for each divisor of 36, and 36 = 2² × 3² has 3 × 3 = 9 divisors.",
+      "from": "Written for Card Room · Groups"
+    },
+    {
+      "id": "l3-roots-of-one",
+      "lv": 3,
+      "front": "How many of the numbers 0, 1, 2, …, 23 satisfy x² ≡ 1 (mod 24)?",
+      "back": "8",
+      "wrong": [
+        "2",
+        "4",
+        "6"
+      ],
+      "hint": "Arithmetic modulo 24 is not a field. Look at modulo 8 and modulo 3 separately.",
+      "why": "Modulo 8 the solutions are 1, 3, 5, 7 and modulo 3 they are 1, 2. Each pair of choices gives one x modulo 24: 4 × 2 = 8.",
+      "from": "Written for Card Room · Rings and fields"
+    },
+    {
+      "id": "l3-swaps",
+      "lv": 3,
+      "front": "The list 4, 6, 1, 3, 2, 5 is to be sorted into 1, 2, 3, 4, 5, 6. One move swaps any two entries. What is the least number of moves?",
+      "back": "4",
+      "wrong": [
+        "3",
+        "5",
+        "8"
+      ],
+      "hint": "Trace where each entry wants to go, and look for loops.",
+      "why": "Place 1 holds 4, place 4 holds 3, place 3 holds 1: a loop of 3. Places 2, 6 and 5 form another. A swap adds at most one loop, and the sorted list has 6 loops, so 6 − 2 = 4 moves.",
+      "from": "Written for Card Room · Permutations"
+    },
+    {
+      "id": "l3-shuffle8",
+      "lv": 3,
+      "front": "Eight cards are cut into a top half and a bottom half, then perfectly interleaved so that the top card stays on top. How many such shuffles in a row first restore the original order?",
+      "back": "3",
+      "wrong": [
+        "4",
+        "7",
+        "8"
+      ],
+      "hint": "Number the places 0 to 7 and see where each card goes.",
+      "why": "The card in place k goes to place 2k modulo 7 (the last card stays put). Since 2³ = 8 ≡ 1 (mod 7), three shuffles restore the deck.",
+      "from": "Written for Card Room · Permutations"
+    },
+    {
+      "id": "l3-diff-or-sum",
+      "lv": 3,
+      "front": "What is the smallest k such that among any k different integers there must be two whose sum or difference is divisible by 10?",
+      "back": "7",
+      "wrong": [
+        "6",
+        "10",
+        "11"
+      ],
+      "hint": "Put last digits together when they would make a good pair.",
+      "why": "The last digits fall into 6 boxes: {0}, {1, 9}, {2, 8}, {3, 7}, {4, 6}, {5}. Seven integers force two into one box, while 0, 1, 2, 3, 4, 5 have no such pair.",
+      "from": "Written for Card Room · Pigeonhole"
+    },
+    {
+      "id": "l3-no-doubles",
+      "lv": 3,
+      "front": "What is the greatest number of members a subset of {1, 2, …, 20} can have if no member is twice another?",
+      "back": "14",
+      "wrong": [
+        "16",
+        "13",
+        "15"
+      ],
+      "hint": "Sort the numbers into chains in which each is double the one before.",
+      "why": "The chains are 1-2-4-8-16, 3-6-12, 5-10-20, 7-14, 9-18, and 11, 13, 15, 17, 19 alone. Taking every other number gives 3 + 2 + 2 + 1 + 1 + 5 = 14.",
+      "from": "Written for Card Room · Subsets"
+    },
+    {
+      "id": "l3-self-inverse",
+      "lv": 3,
+      "front": "How many functions f from {1, 2, 3, 4, 5} to itself satisfy f(f(x)) = x for every x?",
+      "back": "26",
+      "wrong": [
+        "25",
+        "16",
+        "11"
+      ],
+      "hint": "Such a function only leaves things alone or swaps them in pairs.",
+      "why": "No swaps: 1. One swap: 10. Two swaps: 5 × 3 = 15. The total is 26.",
+      "from": "Written for Card Room · Functions"
+    },
+    {
+      "id": "l3-idempotent",
+      "lv": 3,
+      "front": "How many functions f from {1, 2, 3, 4} to itself satisfy f(f(x)) = f(x) for every x?",
+      "back": "41",
+      "wrong": [
+        "40",
+        "24",
+        "65"
+      ],
+      "hint": "What does f do to a number that is one of its outputs?",
+      "why": "Every output must be fixed, and the other inputs go to any output. With k outputs there are \\(\\binom4k k^{4-k}\\) ways: 4 + 24 + 12 + 1 = 41.",
+      "from": "Written for Card Room · Functions"
+    },
+    {
+      "id": "l3-triple-empty",
+      "lv": 3,
+      "front": "How many ordered triples (A, B, C) of subsets of {1, 2, 3, 4} have A ∩ B ∩ C = ∅?",
+      "back": "2401",
+      "wrong": [
+        "256",
+        "1296",
+        "4095"
+      ],
+      "hint": "Decide the fate of each of the four numbers separately.",
+      "why": "Each number may be in any combination of the three sets except all three: 8 − 1 = 7 options. That gives 7⁴ = 2401.",
+      "from": "Written for Card Room · Subsets"
+    },
+    {
+      "id": "l3-overlapping",
+      "lv": 3,
+      "front": "You pick as many different subsets of {1, 2, 3, 4, 5, 6} as you can, so that every two of them share at least one member. What is the greatest number you can pick?",
+      "back": "32",
+      "wrong": [
+        "20",
+        "31",
+        "63"
+      ],
+      "hint": "Pair each subset with its complement.",
+      "why": "You can never take both a set and its complement, so at most half of the 64. Taking all sets that contain 1 reaches 32.",
+      "from": "Written for Card Room · Subsets"
+    },
+    {
+      "id": "l3-corners",
+      "lv": 3,
+      "front": "Each corner of a square tile is painted one of 3 colors. Tiles that match after a rotation count as the same, but the tile may not be flipped over. How many different tiles are there?",
+      "back": "24",
+      "wrong": [
+        "21",
+        "20",
+        "18"
+      ],
+      "hint": "Average, over the four rotations, the number of paintings each leaves unchanged.",
+      "why": "The rotations by 0°, 90°, 180° and 270° leave 81, 3, 9 and 3 paintings unchanged. By Burnside's lemma the count is 96 ÷ 4 = 24.",
+      "from": "Written for Card Room · Symmetry"
+    },
+    {
+      "id": "l3-blackboard",
+      "lv": 3,
+      "front": "The numbers 1, 2, 3, 4, 5, 6 are on a board. Repeatedly erase two numbers and write their positive difference (or 0 if they are equal), until one number is left. Which of these can it be?",
+      "back": "3",
+      "wrong": [
+        "0",
+        "2",
+        "4"
+      ],
+      "hint": "What does a move do to the sum of all the numbers, modulo 2?",
+      "why": "Replacing a and b by |a − b| never changes the parity of the sum, which starts at 21. So the last number is odd, and 3 can be reached: 6 − 3 = 3, 5 − 4 = 1, 2 − 1 = 1, then 1 − 1 = 0 and 3 − 0 = 3.",
+      "from": "Written for Card Room · Invariants"
+    },
+    {
+      "id": "l3-diagonal-bugs",
+      "lv": 3,
+      "front": "One bug sits on each square of a 5 × 5 board. At a signal every bug moves to a square diagonally touching its own. What is the least possible number of empty squares afterward?",
+      "back": "5",
+      "wrong": [
+        "0",
+        "1",
+        "4"
+      ],
+      "hint": "An ordinary chessboard coloring is not enough. Look at whether the row and the column are odd or even.",
+      "why": "The 9 squares in odd rows and odd columns can only be reached by bugs from the 4 squares in even rows and even columns. So at least 5 stay empty, and 5 can be achieved.",
+      "from": "Written for Card Room · Invariants"
+    },
+    {
+      "id": "l3-sum-mult3",
+      "lv": 3,
+      "front": "How many subsets of {1, 2, …, 9} have a sum divisible by 3? (The empty set has sum 0.)",
+      "back": "176",
+      "wrong": [
+        "170",
+        "171",
+        "168"
+      ],
+      "hint": "Group the numbers by remainder modulo 3, or track three running counts.",
+      "why": "Track the counts of sums with remainder 0, 1, 2. After 1, 2, 3 they are 4, 2, 2, and after six numbers 24, 20, 20. After nine they are 176, 168, 168.",
+      "from": "Written for Card Room · Subsets"
     }
   ]
 }

@@ -9,6 +9,11 @@
     "Engineering Lab",
     "Matter and Motion"
   ],
+  "levels": [
+    "Slopes, areas and simple limits",
+    "Rules, applications and series",
+    "Contest-style calculus puzzles"
+  ],
   "cards": [
     {
       "id": "c1-steeper",
@@ -21,7 +26,9 @@
         "You cannot tell from steepness"
       ],
       "answer": 0,
-      "from": "Math Lab · Speed in pictures"
+      "from": "Math Lab · Speed in pictures",
+      "lv": 1,
+      "hint": "Think about which line gains more distance in the same time."
     },
     {
       "id": "c1-average-speed",
@@ -33,7 +40,8 @@
         "Total distance ÷ moving time, stops left out.",
         "The average of the speeds on each leg of the trip.",
         "(Top speed + lowest speed) ÷ 2, stops included."
-      ]
+      ],
+      "lv": 1
     },
     {
       "id": "c2-tank",
@@ -46,43 +54,9 @@
         "25 litres per minute"
       ],
       "answer": 0,
-      "from": "Math Lab · Rates on graphs"
-    },
-    {
-      "id": "c2-average-rate",
-      "front": "Average rate of change of f from a to b? What is it on the graph?",
-      "back": "\\(\\frac{f(b)-f(a)}{b-a}\\): the slope of the secant line joining the two points.",
       "from": "Math Lab · Rates on graphs",
-      "wrong": [
-        "\\(\\frac{f(b)-f(a)}{b-a}\\): the slope of the tangent line at the midpoint.",
-        "\\(\\frac{f(a)+f(b)}{2}\\): the height halfway along the line joining the two points.",
-        "\\(\\frac{b-a}{f(b)-f(a)}\\): the slope of the secant line joining the two points."
-      ]
-    },
-    {
-      "id": "c2-x2-rate",
-      "front": "What is the average rate of change of \\(x^2\\) from a to b, and what does it become as b → a?",
-      "back": "\\(a+b\\), which becomes \\(2a\\).",
-      "why": "\\(\\frac{b^2-a^2}{b-a}=a+b\\). That limit is the derivative of \\(x^2\\) at a.",
-      "from": "Math Lab · Rates on graphs",
-      "wrong": [
-        "\\(2(a+b)\\), which becomes \\(4a\\).",
-        "\\(b-a\\), which becomes \\(0\\).",
-        "\\(\\frac{a+b}{2}\\), which becomes \\(a\\)."
-      ]
-    },
-    {
-      "id": "c3-sinx-over-x",
-      "front": "What happens to \\(\\sin x/x\\) as \\(x\\) approaches 0?",
-      "back": "It approaches 1",
-      "why": "At 0 itself the fraction is \\(0/0\\) and has no value. But near 0 it gets as close to 1 as you like. The limit is 1; the value at 0 is simply missing.",
-      "choices": [
-        "It approaches 0",
-        "It approaches 1",
-        "Nothing: at 0 it is 0/0"
-      ],
-      "answer": 1,
-      "from": "Math Lab · Limits: as close as you like"
+      "lv": 1,
+      "hint": "Compare the change in amount with the change in time."
     },
     {
       "id": "c3-approach",
@@ -94,19 +68,8 @@
         "No: a limit depends only on values far from the point.",
         "Yes: a limit exists only where f itself is defined.",
         "Yes: a limit is the value f takes on reaching the point itself."
-      ]
-    },
-    {
-      "id": "c3-epsilon-delta",
-      "front": "State the epsilon-delta definition of \\(\\lim_{x\\to a}f(x)=L\\).",
-      "back": "For every \\(\\varepsilon>0\\) there is a \\(\\delta>0\\) with \\(0\\lt|x-a|\\lt\\delta\\Rightarrow|f(x)-L|\\lt\\varepsilon\\).",
-      "why": "For every tolerance, a distance that works.",
-      "from": "Math Lab · Limits: as close as you like",
-      "wrong": [
-        "For every \\(\\delta>0\\) there is an \\(\\varepsilon>0\\) with \\(0\\lt|x-a|\\lt\\delta\\Rightarrow|f(x)-L|\\lt\\varepsilon\\).",
-        "For every \\(\\varepsilon>0\\) there is a \\(\\delta>0\\) with \\(|f(x)-L|\\lt\\varepsilon\\Rightarrow0\\lt|x-a|\\lt\\delta\\).",
-        "There is a \\(\\delta>0\\) that for every \\(\\varepsilon>0\\) has \\(0\\lt|x-a|\\lt\\delta\\Rightarrow|f(x)-L|\\lt\\varepsilon\\)."
-      ]
+      ],
+      "lv": 1
     },
     {
       "id": "pl-calc-limit",
@@ -119,19 +82,9 @@
         "4"
       ],
       "answer": 2,
-      "from": "Math Lab · Find my level: Calculus"
-    },
-    {
-      "id": "gate-limit-indeterminate",
-      "front": "Why are 0/0 and 0⁰ called indeterminate forms rather than numbers?",
-      "back": "Because different ways of approaching them give different limits.",
-      "why": "Example: along \\(x^0\\), \\(0^0\\) heads to 1; along \\(0^y\\) it heads to 0.",
-      "from": "Number Lab · Zero",
-      "wrong": [
-        "Because every way of approaching them grows without bound.",
-        "Because their limits are irrational and cannot be written exactly.",
-        "Because every way of approaching them gives a limit of zero."
-      ]
+      "from": "Math Lab · Find my level: Calculus",
+      "lv": 1,
+      "hint": "Factor the top."
     },
     {
       "id": "c4-slope-x2",
@@ -144,19 +97,9 @@
         "9"
       ],
       "answer": 1,
-      "from": "Math Lab · The derivative: secant to tangent"
-    },
-    {
-      "id": "c4-def",
-      "front": "Define the derivative of f at a.",
-      "back": "\\(f'(a)=\\lim_{h\\to0}\\frac{f(a+h)-f(a)}{h}\\)",
-      "why": "The slope of the line that just touches the curve there: the instantaneous rate.",
       "from": "Math Lab · The derivative: secant to tangent",
-      "wrong": [
-        "\\(f'(a)=\\lim_{h\\to\\infty}\\frac{f(a+h)-f(a)}{h}\\)",
-        "\\(f'(a)=\\lim_{h\\to0}\\frac{f(a+h)-f(h)}{a}\\)",
-        "\\(f'(a)=\\lim_{h\\to0}\\frac{f(a+h)+f(a)}{h}\\)"
-      ]
+      "lv": 1,
+      "hint": "Find the average rate from 3 to a nearby point, then slide that point in."
     },
     {
       "id": "c4-power-rule",
@@ -168,7 +111,8 @@
         "\\(nx^{n+1}\\)",
         "\\((n-1)x^n\\)",
         "\\(\\frac{x^{n+1}}{n+1}\\)"
-      ]
+      ],
+      "lv": 1
     },
     {
       "id": "c4-sin-deriv",
@@ -180,18 +124,8 @@
         "\\(-\\cos x\\), with x in radians.",
         "\\(\\cos x\\), with x in degrees.",
         "\\(-\\sin x\\), with x in radians."
-      ]
-    },
-    {
-      "id": "c4-corners",
-      "front": "Where does a continuous graph have no derivative?",
-      "back": "At a corner.",
-      "from": "Math Lab · The derivative: secant to tangent",
-      "wrong": [
-        "At a smooth peak.",
-        "At a level spot.",
-        "At a zero."
-      ]
+      ],
+      "lv": 1
     },
     {
       "id": "m5-max-min",
@@ -203,19 +137,8 @@
         "One.",
         "Infinite.",
         "Undefined."
-      ]
-    },
-    {
-      "id": "mm-sine-slope",
-      "front": "Between 0 and 2π, where is the slope of sin x zero, and what is it at π?",
-      "back": "Zero at π/2 and 3π/2 (peak and trough); about −1 at π.",
-      "why": "The slope of sine is cosine: cos π = −1.",
-      "from": "Matter and Motion · The derivative as slope",
-      "wrong": [
-        "Zero at 0, π and 2π (the axis crossings); about 1 at π/2.",
-        "Zero at π/2 and 3π/2 (peak and trough); about +1 at π.",
-        "Zero at π/4 and 3π/4 (either side of the peak); about −1 at π."
-      ]
+      ],
+      "lv": 1
     },
     {
       "id": "c5-area-y-x",
@@ -228,19 +151,9 @@
         "16"
       ],
       "answer": 1,
-      "from": "Math Lab · The integral: adding up strips"
-    },
-    {
-      "id": "c5-strips",
-      "front": "What is an integral, as a definition?",
-      "back": "The limit of sums of thin strips (rectangles) under the curve.",
-      "why": "\\(\\int_a^bf(x)\\,dx=\\lim_{N\\to\\infty}\\sum f(x_i)\\,\\Delta x\\), with \\(\\Delta x=(b-a)/N\\).",
       "from": "Math Lab · The integral: adding up strips",
-      "wrong": [
-        "The limit of slopes of shorter and shorter chords along the curve.",
-        "The sum of a fixed number of strips (rectangles) under the curve.",
-        "The average height of the curve, sampled at many points."
-      ]
+      "lv": 1,
+      "hint": "Sketch the region: it is a triangle."
     },
     {
       "id": "c5-x2-area",
@@ -251,7 +164,9 @@
         "\\(\\frac{b^3}{2}\\)",
         "\\(\\frac{b^2}{2}\\)",
         "\\(3b^3\\)"
-      ]
+      ],
+      "lv": 1,
+      "hint": "Look for a function whose derivative is x²."
     },
     {
       "id": "c5-below-axis",
@@ -262,19 +177,8 @@
         "As positive.",
         "As zero.",
         "As undefined."
-      ]
-    },
-    {
-      "id": "mm-x2-1-to-2",
-      "front": "Area under y = x² from x = 1 to x = 2?",
-      "back": "7/3 ≈ 2.333",
-      "why": "Take \\(x^3/3\\) at each end: \\(\\frac83-\\frac13=\\frac73\\).",
-      "from": "Matter and Motion · The integral and the fundamental theorem",
-      "wrong": [
-        "8/3 ≈ 2.667",
-        "5/3 ≈ 1.667",
-        "7/6 ≈ 1.167"
-      ]
+      ],
+      "lv": 1
     },
     {
       "id": "m6-tank-rates",
@@ -287,55 +191,9 @@
         "40 L"
       ],
       "answer": 1,
-      "from": "Engineering Lab · Integrals: adding up a rate"
-    },
-    {
-      "id": "m6-numerical",
-      "front": "No antiderivative formula? How do you estimate an integral, and which rules work best?",
-      "back": "Add up strips; the midpoint and trapezoid rules beat the left-edge rule by a wide margin.",
       "from": "Engineering Lab · Integrals: adding up a rate",
-      "wrong": [
-        "Add up strips; the left-edge rule beats the midpoint and trapezoid rules by a wide margin.",
-        "Add up slopes; the midpoint and trapezoid rules beat the left-edge rule by a wide margin.",
-        "Add up strips; the left-edge and right-edge rules beat the midpoint rule by a wide margin."
-      ]
-    },
-    {
-      "id": "c6-ftc-rate",
-      "front": "Let \\(A(x)\\) be the area under a curve \\(f\\) from 0 up to \\(x\\). As \\(x\\) moves right, how fast does \\(A\\) grow?",
-      "back": "At rate \\(f(x)\\), the height of the curve there",
-      "why": "Push \\(x\\) a tiny step \\(dx\\) and you add a thin strip of height \\(f(x)\\): new area \\(\\approx f(x)\\,dx\\). Rate of growth: \\(f(x)\\).",
-      "choices": [
-        "At rate \\(x\\)",
-        "At rate \\(f(x)\\), the height of the curve there",
-        "At rate \\(A(x)\\)"
-      ],
-      "answer": 1,
-      "from": "Math Lab · The fundamental theorem"
-    },
-    {
-      "id": "c6-ftc",
-      "front": "State the fundamental theorem of calculus (evaluation form).",
-      "back": "\\(\\int_a^bf(x)\\,dx=F(b)-F(a)\\), where \\(F'=f\\).",
-      "why": "Integrating and differentiating undo each other.",
-      "from": "Math Lab · The fundamental theorem",
-      "wrong": [
-        "\\(\\int_a^bf(x)\\,dx=F(a)-F(b)\\), where \\(F'=f\\).",
-        "\\(\\int_a^bf(x)\\,dx=F(b)-F(a)\\), where \\(F=f'\\).",
-        "\\(\\int_a^bf(x)\\,dx=\\frac{F(b)-F(a)}{b-a}\\), where \\(F'=f\\)."
-      ]
-    },
-    {
-      "id": "c-gaussian",
-      "front": "\\(\\int_{-\\infty}^{\\infty}e^{-x^2}\\,dx\\) = ?",
-      "back": "\\(\\sqrt\\pi\\)",
-      "why": "Square it, switch to polar coordinates (rings), and the double integral is π.",
-      "from": "Math Lab · Slopes on a surface",
-      "wrong": [
-        "\\(\\pi\\)",
-        "\\(\\sqrt{2\\pi}\\)",
-        "\\(\\frac{\\sqrt\\pi}{2}\\)"
-      ]
+      "lv": 1,
+      "hint": "Work out each five-minute stretch separately."
     },
     {
       "id": "c7-coffee",
@@ -348,41 +206,9 @@
         "At a steady rate the whole time"
       ],
       "answer": 0,
-      "from": "Math Lab · Rate set by amount: first-order equations"
-    },
-    {
-      "id": "c7-growth",
-      "front": "Solve \\(\\frac{dy}{dt}=ky\\).",
-      "back": "\\(y=y_0e^{kt}\\)",
-      "why": "Growth if k is positive, decay if k is negative.",
       "from": "Math Lab · Rate set by amount: first-order equations",
-      "wrong": [
-        "\\(y=y_0+e^{kt}\\)",
-        "\\(y=y_0e^{t/k}\\)",
-        "\\(y=y_0(1+kt)\\)"
-      ]
-    },
-    {
-      "id": "c7-cooling",
-      "front": "Newton's law of cooling: how does an object's temperature approach room temperature?",
-      "back": "The gap decays exponentially: \\(T(t)=T_{\\text{room}}+(T_0-T_{\\text{room}})e^{-kt}\\).",
-      "from": "Math Lab · Rate set by amount: first-order equations",
-      "wrong": [
-        "The gap shrinks at a steady rate: \\(T(t)=T_0-(T_0-T_{\\text{room}})kt\\) until it closes.",
-        "The gap decays exponentially: \\(T(t)=T_0+(T_{\\text{room}}-T_0)e^{-kt}\\).",
-        "The gap falls off as one over time: \\(T(t)=T_{\\text{room}}+\\frac{T_0-T_{\\text{room}}}{1+kt}\\)."
-      ]
-    },
-    {
-      "id": "c7-half-life",
-      "front": "For exponential decay at rate k, what are the time constant and the half-life?",
-      "back": "Time constant \\(\\tau=1/k\\); half-life \\(t_{1/2}=\\ln2/k\\).",
-      "from": "Math Lab · Rate set by amount: first-order equations",
-      "wrong": [
-        "Time constant \\(\\tau=\\ln2/k\\); half-life \\(t_{1/2}=1/k\\).",
-        "Time constant \\(\\tau=k\\); half-life \\(t_{1/2}=k\\ln2\\).",
-        "Time constant \\(\\tau=1/k\\); half-life \\(t_{1/2}=1/(k\\ln2)\\)."
-      ]
+      "lv": 1,
+      "hint": "What sets the rate of cooling?"
     },
     {
       "id": "pl-calc-ode1",
@@ -395,94 +221,9 @@
         "\\(-2e^{5t}\\)"
       ],
       "answer": 0,
-      "from": "Math Lab · Find my level: Calculus"
-    },
-    {
-      "id": "m7-time-constant",
-      "front": "Coffee at 90 °C sits in a 20 °C room. After one \"time constant\", how much of the 70° gap to room temperature has closed?",
-      "back": "About 63%",
-      "why": "Every first-order process covers 63.2% of the remaining gap in one time constant (1 − 1/e). After three it is 95% done, after five it is 99%.",
-      "choices": [
-        "About half",
-        "About 63%",
-        "About 90%"
-      ],
-      "answer": 1,
-      "from": "Engineering Lab · First-order differential equations"
-    },
-    {
-      "id": "m7-tau-everywhere",
-      "front": "Name the time constant τ for an RC circuit, a stirred tank, a first-order reaction and a cooling body.",
-      "back": "RC, V/Q, 1/k and mc/(hA).",
-      "why": "The same first-order equation turns up in every field.",
-      "from": "Engineering Lab · First-order differential equations",
-      "wrong": [
-        "R/C, V/Q, 1/k and hA/(mc).",
-        "RC, Q/V, k and mc/(hA).",
-        "1/(RC), Q/V, k and hA/(mc)."
-      ]
-    },
-    {
-      "id": "c8-spring",
-      "front": "A mass on a spring accelerates in proportion to minus its displacement. Its motion over time is:",
-      "back": "A sine wave",
-      "why": "Sine is the function whose second derivative is minus itself: \\((\\sin)''=-\\sin\\). So the spring traces the wheel's shadow.",
-      "choices": [
-        "An exponential decay",
-        "A sine wave",
-        "A straight line back to the middle"
-      ],
-      "answer": 1,
-      "from": "Math Lab · Second-order: the wheel returns"
-    },
-    {
-      "id": "c8-period",
-      "front": "Solutions of \\(\\ddot x=-\\omega^2x\\) repeat with what period?",
-      "back": "\\(2\\pi/\\omega\\)",
-      "why": "The solution is \\(x=A\\cos\\omega t+B\\sin\\omega t\\): sine is the function whose second derivative is minus itself.",
-      "from": "Math Lab · Second-order: the wheel returns",
-      "wrong": [
-        "\\(\\omega/2\\pi\\)",
-        "\\(2\\pi\\omega\\)",
-        "\\(2\\pi/\\omega^2\\)"
-      ]
-    },
-    {
-      "id": "c8-omega",
-      "front": "Natural frequency of a mass m on a spring of stiffness k?",
-      "back": "\\(\\omega=\\sqrt{k/m}\\)",
-      "why": "Stiffer is faster, heavier is slower.",
-      "from": "Math Lab · Second-order: the wheel returns",
-      "wrong": [
-        "\\(\\omega=\\sqrt{m/k}\\)",
-        "\\(\\omega=k/m\\)",
-        "\\(\\omega=\\sqrt{km}\\)"
-      ]
-    },
-    {
-      "id": "pl-calc-ode2",
-      "front": "Solutions of \\(\\ddot x=-9x\\) repeat with period:",
-      "back": "\\(2\\pi/3\\)",
-      "why": "\\(\\omega=3\\), period \\(2\\pi/3\\).",
-      "choices": [
-        "\\(2\\pi/9\\)",
-        "3",
-        "\\(2\\pi/3\\)"
-      ],
-      "answer": 2,
-      "from": "Math Lab · Find my level: Calculus"
-    },
-    {
-      "id": "c8-damping",
-      "front": "What does the damping ratio ζ tell you about an oscillator?",
-      "back": "Under 1 it rings, exactly 1 is critical, over 1 it crawls back.",
-      "why": "For a mass–spring–damper, \\(\\zeta=c/(2\\sqrt{km})\\).",
-      "from": "Math Lab · Second-order: the wheel returns",
-      "wrong": [
-        "Under 1 it crawls back, exactly 1 is critical, over 1 it rings.",
-        "Under 1 it dies away, exactly 1 rings steadily, over 1 it grows.",
-        "Under 1 it rings, exactly 1 is resonant, over 1 it rings faster."
-      ]
+      "from": "Math Lab · Find my level: Calculus",
+      "lv": 1,
+      "hint": "Check which option has the right value at t = 0 and the right rate."
     },
     {
       "id": "m8-shocks",
@@ -495,18 +236,8 @@
         "Stays displaced"
       ],
       "answer": 1,
-      "from": "Engineering Lab · Second-order systems and oscillation"
-    },
-    {
-      "id": "m8-rlc",
-      "front": "Which electrical circuit obeys the same equation as a mass–spring–damper?",
-      "back": "The RLC circuit.",
       "from": "Engineering Lab · Second-order systems and oscillation",
-      "wrong": [
-        "The RC circuit.",
-        "The RL circuit.",
-        "The LC circuit."
-      ]
+      "lv": 1
     },
     {
       "id": "c9-contours",
@@ -519,7 +250,9 @@
         "A summit"
       ],
       "answer": 1,
-      "from": "Math Lab · Slopes on a surface"
+      "from": "Math Lab · Slopes on a surface",
+      "lv": 1,
+      "hint": "Each line marks a fixed step in height."
     },
     {
       "id": "c9-partial",
@@ -530,7 +263,726 @@
         "The slope in the steepest direction, with both variables changing.",
         "The slope in one direction, with the function's value held still.",
         "Half the total slope, shared equally between the two variables."
-      ]
+      ],
+      "lv": 1
+    },
+    {
+      "id": "mm-fourier-idea",
+      "front": "What can any repeating shape be built from?",
+      "back": "Sine waves of whole-number frequencies, each with the right size and shift.",
+      "why": "That is a Fourier series. A constant sets the average height.",
+      "from": "Matter and Motion · Fourier series and transform",
+      "wrong": [
+        "Sine waves of whole-number frequencies, all of equal size and shift.",
+        "Sine waves of odd-number frequencies only, each with the right size and shift.",
+        "Sine waves of one shared frequency, each with the right size and shift."
+      ],
+      "lv": 1
+    },
+    {
+      "id": "l1-constant",
+      "lv": 1,
+      "front": "What is the derivative of the constant function f(x) = 7?",
+      "back": "0",
+      "wrong": [
+        "7",
+        "1",
+        "7x"
+      ],
+      "hint": "Picture the graph and ask how steep it is.",
+      "why": "The graph is a level line, so its slope is 0 everywhere.",
+      "from": "Written for Card Room · Derivatives"
+    },
+    {
+      "id": "l1-line-slope",
+      "lv": 1,
+      "front": "What is the derivative of f(x) = 5x + 3?",
+      "back": "5",
+      "wrong": [
+        "3",
+        "8",
+        "5x"
+      ],
+      "hint": "Think about what slope means for a straight line.",
+      "why": "A straight line has the same slope everywhere: the number multiplying x. The 3 only shifts the line up.",
+      "from": "Written for Card Room · Derivatives"
+    },
+    {
+      "id": "l1-plug-in",
+      "lv": 1,
+      "front": "\\(\\lim_{x\\to3}(2x+1)\\) = ?",
+      "back": "7",
+      "wrong": [
+        "8",
+        "6",
+        "3"
+      ],
+      "hint": "This function has no gaps or jumps, so nothing surprising happens at 3.",
+      "why": "The function is continuous, so substitute: 2×3 + 1 = 7.",
+      "from": "Written for Card Room · Limits"
+    },
+    {
+      "id": "l1-cube-rule",
+      "lv": 1,
+      "front": "What is the derivative of x³?",
+      "back": "3x²",
+      "wrong": [
+        "3x³",
+        "x²",
+        "x⁴/4"
+      ],
+      "hint": "The exponent does two jobs: one in front, one upstairs.",
+      "why": "Bring the exponent down in front and lower it by one: 3x².",
+      "from": "Written for Card Room · Derivatives"
+    },
+    {
+      "id": "l1-strip-area",
+      "lv": 1,
+      "front": "\\(\\int_2^7 3\\,dx\\) = ?",
+      "back": "15",
+      "wrong": [
+        "21",
+        "27",
+        "5"
+      ],
+      "hint": "Draw the region: it is a very simple shape.",
+      "why": "A rectangle of height 3 and width 7 − 2 = 5 has area 15.",
+      "from": "Written for Card Room · Integrals"
+    },
+    {
+      "id": "l1-velocity",
+      "lv": 1,
+      "front": "A cart's position is s = 4t² meters after t seconds. What is its velocity at t = 3?",
+      "back": "24 m/s",
+      "wrong": [
+        "36 m/s",
+        "48 m/s",
+        "72 m/s"
+      ],
+      "hint": "Velocity is the rate of change of position, not the position itself.",
+      "why": "ds/dt = 8t, and 8 × 3 = 24. (36 is the position in meters.)",
+      "from": "Written for Card Room · Rates"
+    },
+    {
+      "id": "l1-growth-rate",
+      "lv": 1,
+      "front": "A quantity obeys \\(\\frac{dy}{dt}=3y\\). How fast is y growing at the moment when y = 4?",
+      "back": "12",
+      "wrong": [
+        "7",
+        "3",
+        "4/3"
+      ],
+      "hint": "The equation tells you the rate directly from the amount.",
+      "why": "The rate is 3 times the present amount: 3 × 4 = 12.",
+      "from": "Written for Card Room · Differential equations"
+    },
+    {
+      "id": "l1-triangle-2x",
+      "lv": 1,
+      "front": "\\(\\int_0^3 2x\\,dx\\) = ?",
+      "back": "9",
+      "wrong": [
+        "6",
+        "18",
+        "3"
+      ],
+      "hint": "Find something whose derivative is 2x, or draw the triangle.",
+      "why": "An antiderivative is x², and 3² − 0² = 9.",
+      "from": "Written for Card Room · Integrals"
+    },
+    {
+      "id": "l1-antiderivative",
+      "lv": 1,
+      "front": "Which of these is an antiderivative of x⁴?",
+      "back": "x⁵/5",
+      "wrong": [
+        "4x³",
+        "x⁵",
+        "5x⁵"
+      ],
+      "hint": "Differentiate each option and see which one returns x⁴.",
+      "why": "The derivative of x⁵/5 is 5x⁴/5 = x⁴.",
+      "from": "Written for Card Room · Integrals"
+    },
+    {
+      "id": "l1-leading",
+      "lv": 1,
+      "front": "\\(\\lim_{x\\to\\infty}\\dfrac{3x+1}{x}\\) = ?",
+      "back": "3",
+      "wrong": [
+        "4",
+        "0",
+        "∞"
+      ],
+      "hint": "Split the fraction into two pieces.",
+      "why": "The fraction equals 3 + 1/x, and 1/x shrinks to 0.",
+      "from": "Written for Card Room · Limits"
+    },
+    {
+      "id": "l1-exp-slope",
+      "lv": 1,
+      "front": "What is the slope of y = eˣ at x = 0?",
+      "back": "1",
+      "wrong": [
+        "0",
+        "e",
+        "−1"
+      ],
+      "hint": "The function eˣ has a special relation to its own derivative.",
+      "why": "The derivative of eˣ is eˣ, and e⁰ = 1.",
+      "from": "Written for Card Room · Derivatives"
+    },
+    {
+      "id": "l1-log-slope",
+      "lv": 1,
+      "front": "What is the slope of y = ln x at x = 4?",
+      "back": "1/4",
+      "wrong": [
+        "4",
+        "ln 4",
+        "−1/16"
+      ],
+      "hint": "Recall what the derivative of the natural log is.",
+      "why": "The derivative of ln x is 1/x, which is 1/4 at x = 4.",
+      "from": "Written for Card Room · Derivatives"
+    },
+    {
+      "id": "l1-halving",
+      "lv": 1,
+      "front": "A sample of 80 g decays with a half-life of 5 days. How much is left after 15 days?",
+      "back": "10 g",
+      "wrong": [
+        "20 g",
+        "40 g",
+        "27 g"
+      ],
+      "hint": "Count how many half-lives have passed.",
+      "why": "Three half-lives: 80 → 40 → 20 → 10 g.",
+      "from": "Written for Card Room · Differential equations"
+    },
+    {
+      "id": "l1-halves",
+      "lv": 1,
+      "front": "\\(\\frac12+\\frac14+\\frac18+\\frac1{16}+\\cdots\\) = ?",
+      "back": "1",
+      "wrong": [
+        "1/2",
+        "2",
+        "It grows without limit"
+      ],
+      "hint": "After each term, look at how far the running total is from a round number.",
+      "why": "The gap to 1 is halved by each term, so the total settles on 1.",
+      "from": "Written for Card Room · Series"
+    },
+    {
+      "id": "l1-cosine-area",
+      "lv": 1,
+      "front": "\\(\\int_0^{\\pi/2}\\cos x\\,dx\\) = ?",
+      "back": "1",
+      "wrong": [
+        "0",
+        "−1",
+        "π/2"
+      ],
+      "hint": "Which function has cos x as its derivative?",
+      "why": "An antiderivative is sin x, and sin(π/2) − sin 0 = 1.",
+      "from": "Written for Card Room · Integrals"
+    },
+    {
+      "id": "l1-peak",
+      "lv": 1,
+      "front": "At what x does y = 6x − x² reach its greatest value?",
+      "back": "3",
+      "wrong": [
+        "6",
+        "9",
+        "−3"
+      ],
+      "hint": "At the top of a smooth hill the slope has a particular value.",
+      "why": "Set the slope 6 − 2x to 0: x = 3. (9 is the height there.)",
+      "from": "Written for Card Room · Optimization"
+    },
+    {
+      "id": "l1-second",
+      "lv": 1,
+      "front": "What is the second derivative of x³ at x = 3?",
+      "back": "18",
+      "wrong": [
+        "27",
+        "6",
+        "54"
+      ],
+      "hint": "Differentiate twice before putting in the number.",
+      "why": "First derivative 3x², second derivative 6x, and 6 × 3 = 18.",
+      "from": "Written for Card Room · Derivatives"
+    },
+    {
+      "id": "l1-odd-symmetry",
+      "lv": 1,
+      "front": "\\(\\int_{-2}^{2}x^3\\,dx\\) = ?",
+      "back": "0",
+      "wrong": [
+        "8",
+        "4",
+        "−8"
+      ],
+      "hint": "Compare the part left of zero with the part right of zero.",
+      "why": "x³ is odd: the area below the axis on the left (−4) cancels the area above on the right (+4).",
+      "from": "Written for Card Room · Integrals"
+    },
+    {
+      "id": "l1-small-step",
+      "lv": 1,
+      "front": "\\(\\lim_{h\\to0}\\dfrac{(1+h)^2-1}{h}\\) = ?",
+      "back": "2",
+      "wrong": [
+        "1",
+        "0",
+        "It does not exist"
+      ],
+      "hint": "Expand the square, then look for something to cancel.",
+      "why": "The top is 2h + h², so the fraction is 2 + h, which tends to 2. It is the slope of x² at 1.",
+      "from": "Written for Card Room · Limits"
+    },
+    {
+      "id": "l1-chain-sine",
+      "lv": 1,
+      "front": "What is the derivative of sin 3x?",
+      "back": "3cos 3x",
+      "wrong": [
+        "cos 3x",
+        "3cos x",
+        "−3cos 3x"
+      ],
+      "hint": "There is a function inside a function here.",
+      "why": "Chain rule: cos 3x times the derivative of 3x, which is 3.",
+      "from": "Written for Card Room · Derivatives"
+    },
+    {
+      "id": "l1-product",
+      "lv": 1,
+      "front": "What is the derivative of x·eˣ?",
+      "back": "eˣ(1 + x)",
+      "wrong": [
+        "eˣ",
+        "x·eˣ",
+        "eˣ(1 − x)"
+      ],
+      "hint": "Two factors both change, so there are two contributions.",
+      "why": "Product rule: 1·eˣ + x·eˣ = eˣ(1 + x).",
+      "from": "Written for Card Room · Derivatives"
+    },
+    {
+      "id": "l1-ftc-direct",
+      "lv": 1,
+      "front": "\\(\\frac{d}{dx}\\int_0^x\\cos(t^2)\\,dt\\) = ?",
+      "back": "cos(x²)",
+      "wrong": [
+        "−sin(x²)",
+        "2x·cos(x²)",
+        "sin(x²)"
+      ],
+      "hint": "You do not need to work out the integral.",
+      "why": "The area up to x grows at a rate equal to the height of the curve at x, which is cos(x²).",
+      "from": "Written for Card Room · Fundamental theorem"
+    },
+    {
+      "id": "l1-average-value",
+      "lv": 1,
+      "front": "What is the average value of f(x) = 2x over the interval from x = 0 to x = 6?",
+      "back": "6",
+      "wrong": [
+        "12",
+        "36",
+        "18"
+      ],
+      "hint": "Find the area, then share it evenly over the width.",
+      "why": "The integral is 6² = 36; divided by the width 6 that gives 6.",
+      "from": "Written for Card Room · Integrals"
+    },
+    {
+      "id": "l1-partial",
+      "lv": 1,
+      "front": "For f(x, y) = x²y, what is ∂f/∂x at the point (3, 5)?",
+      "back": "30",
+      "wrong": [
+        "9",
+        "6",
+        "15"
+      ],
+      "hint": "Treat one of the letters as a fixed number.",
+      "why": "Holding y fixed, ∂f/∂x = 2xy = 2×3×5 = 30.",
+      "from": "Written for Card Room · Several variables"
+    },
+    {
+      "id": "l1-absolute",
+      "lv": 1,
+      "front": "\\(\\int_{-1}^{3}|x|\\,dx\\) = ?",
+      "back": "5",
+      "wrong": [
+        "4",
+        "4.5",
+        "2"
+      ],
+      "hint": "Sketch it: two triangles sit side by side.",
+      "why": "The triangles have areas ½·1·1 = 0.5 and ½·3·3 = 4.5, total 5.",
+      "from": "Written for Card Room · Integrals"
+    },
+    {
+      "id": "l1-tangent-line",
+      "lv": 1,
+      "front": "The tangent line to y = x² at the point (1, 1) crosses the y-axis at what height?",
+      "back": "−1",
+      "wrong": [
+        "0",
+        "1",
+        "−2"
+      ],
+      "hint": "Find the slope at that point, then walk back one unit to the left.",
+      "why": "The slope at x = 1 is 2, so going back 1 unit drops the height from 1 to −1.",
+      "from": "Written for Card Room · Derivatives"
+    },
+    {
+      "id": "l1-linear-approx",
+      "lv": 1,
+      "front": "Use the tangent line to √x at x = 1 to estimate √1.02.",
+      "back": "1.01",
+      "wrong": [
+        "1.02",
+        "1.04",
+        "1.1"
+      ],
+      "hint": "How steep is the square root curve at 1?",
+      "why": "The slope of √x at 1 is ½, so a step of 0.02 raises the height by about 0.01.",
+      "from": "Written for Card Room · Taylor series"
+    },
+    {
+      "id": "l1-sine-period",
+      "lv": 1,
+      "front": "What is the smallest positive period of sin 5x?",
+      "back": "2π/5",
+      "wrong": [
+        "2π",
+        "5π",
+        "10π"
+      ],
+      "hint": "How far must x go for 5x to complete one full turn?",
+      "why": "5x must grow by 2π, so x grows by 2π/5.",
+      "from": "Written for Card Room · Fourier"
+    },
+    {
+      "id": "l1-sine-squared",
+      "lv": 1,
+      "front": "What is the average value of sin²x over one full period?",
+      "back": "1/2",
+      "wrong": [
+        "0",
+        "1",
+        "2/π"
+      ],
+      "hint": "Compare it with the average of cos²x, and recall what the two add up to.",
+      "why": "sin²x and cos²x have the same average and add up to 1, so each averages 1/2.",
+      "from": "Written for Card Room · Fourier"
+    },
+    {
+      "id": "l1-loop",
+      "lv": 1,
+      "front": "A closed loop of string of length 2π lies flat on a table. What is the largest area it can enclose?",
+      "back": "π",
+      "wrong": [
+        "π²/4",
+        "2π",
+        "4π"
+      ],
+      "hint": "Which shape encloses the most area for a given perimeter?",
+      "why": "The best shape is a circle. A circumference of 2π means radius 1, so the area is π. A square would give only π²/4 ≈ 2.47.",
+      "from": "Written for Card Room · Calculus of variations"
+    },
+    {
+      "id": "c2-average-rate",
+      "front": "Average rate of change of f from a to b? What is it on the graph?",
+      "back": "\\(\\frac{f(b)-f(a)}{b-a}\\): the slope of the secant line joining the two points.",
+      "from": "Math Lab · Rates on graphs",
+      "wrong": [
+        "\\(\\frac{f(b)-f(a)}{b-a}\\): the slope of the tangent line at the midpoint.",
+        "\\(\\frac{f(a)+f(b)}{2}\\): the height halfway along the line joining the two points.",
+        "\\(\\frac{b-a}{f(b)-f(a)}\\): the slope of the secant line joining the two points."
+      ],
+      "lv": 2
+    },
+    {
+      "id": "c2-x2-rate",
+      "front": "What is the average rate of change of \\(x^2\\) from a to b, and what does it become as b → a?",
+      "back": "\\(a+b\\), which becomes \\(2a\\).",
+      "why": "\\(\\frac{b^2-a^2}{b-a}=a+b\\). That limit is the derivative of \\(x^2\\) at a.",
+      "from": "Math Lab · Rates on graphs",
+      "wrong": [
+        "\\(2(a+b)\\), which becomes \\(4a\\).",
+        "\\(b-a\\), which becomes \\(0\\).",
+        "\\(\\frac{a+b}{2}\\), which becomes \\(a\\)."
+      ],
+      "lv": 2,
+      "hint": "Factor the difference of two squares."
+    },
+    {
+      "id": "c3-sinx-over-x",
+      "front": "What happens to \\(\\sin x/x\\) as \\(x\\) approaches 0?",
+      "back": "It approaches 1",
+      "why": "At 0 itself the fraction is \\(0/0\\) and has no value. But near 0 it gets as close to 1 as you like. The limit is 1; the value at 0 is simply missing.",
+      "choices": [
+        "It approaches 0",
+        "It approaches 1",
+        "Nothing: at 0 it is 0/0"
+      ],
+      "answer": 1,
+      "from": "Math Lab · Limits: as close as you like",
+      "lv": 2,
+      "hint": "Compare sin x with x itself for a very small angle in radians."
+    },
+    {
+      "id": "gate-limit-indeterminate",
+      "front": "Why are 0/0 and 0⁰ called indeterminate forms rather than numbers?",
+      "back": "Because different ways of approaching them give different limits.",
+      "why": "Example: along \\(x^0\\), \\(0^0\\) heads to 1; along \\(0^y\\) it heads to 0.",
+      "from": "Number Lab · Zero",
+      "wrong": [
+        "Because every way of approaching them grows without bound.",
+        "Because their limits are irrational and cannot be written exactly.",
+        "Because every way of approaching them gives a limit of zero."
+      ],
+      "lv": 2
+    },
+    {
+      "id": "c4-def",
+      "front": "Define the derivative of f at a.",
+      "back": "\\(f'(a)=\\lim_{h\\to0}\\frac{f(a+h)-f(a)}{h}\\)",
+      "why": "The slope of the line that just touches the curve there: the instantaneous rate.",
+      "from": "Math Lab · The derivative: secant to tangent",
+      "wrong": [
+        "\\(f'(a)=\\lim_{h\\to\\infty}\\frac{f(a+h)-f(a)}{h}\\)",
+        "\\(f'(a)=\\lim_{h\\to0}\\frac{f(a+h)-f(h)}{a}\\)",
+        "\\(f'(a)=\\lim_{h\\to0}\\frac{f(a+h)+f(a)}{h}\\)"
+      ],
+      "lv": 2
+    },
+    {
+      "id": "c4-corners",
+      "front": "Name two places where a continuous graph has no derivative.",
+      "back": "At a corner, or where its tangent is vertical.",
+      "from": "Math Lab · The derivative: secant to tangent",
+      "wrong": [
+        "At a smooth peak, or where its tangent is level.",
+        "At a zero, or where its slope is negative.",
+        "At a smooth valley, or where it crosses the y-axis."
+      ],
+      "why": "For example, |x| has a corner at 0, and the cube root of x has a vertical tangent there.",
+      "lv": 2
+    },
+    {
+      "id": "mm-sine-slope",
+      "front": "Between 0 and 2π, where is the slope of sin x zero, and what is it at π?",
+      "back": "Zero at π/2 and 3π/2 (peak and trough); −1 at π.",
+      "why": "The slope of sine is cosine: cos π = −1.",
+      "from": "Matter and Motion · The derivative as slope",
+      "wrong": [
+        "Zero at 0, π and 2π (the axis crossings); 1 at π/2.",
+        "Zero at π/2 and 3π/2 (peak and trough); +1 at π.",
+        "Zero at π/4 and 3π/4 (either side of the peak); −1 at π."
+      ],
+      "lv": 2,
+      "hint": "The slope of the sine curve is another familiar wave."
+    },
+    {
+      "id": "c5-strips",
+      "front": "What is an integral, as a definition?",
+      "back": "The limit of sums of thin strips (rectangles) under the curve.",
+      "why": "\\(\\int_a^bf(x)\\,dx=\\lim_{N\\to\\infty}\\sum f(x_i)\\,\\Delta x\\), with \\(\\Delta x=(b-a)/N\\).",
+      "from": "Math Lab · The integral: adding up strips",
+      "wrong": [
+        "The limit of slopes of shorter and shorter chords along the curve.",
+        "The sum of a fixed number of strips (rectangles) under the curve.",
+        "The average height of the curve, sampled at many points."
+      ],
+      "lv": 2
+    },
+    {
+      "id": "mm-x2-1-to-2",
+      "front": "Area under y = x² from x = 1 to x = 2?",
+      "back": "7/3 ≈ 2.333",
+      "why": "Take \\(x^3/3\\) at each end: \\(\\frac83-\\frac13=\\frac73\\).",
+      "from": "Matter and Motion · The integral and the fundamental theorem",
+      "wrong": [
+        "8/3 ≈ 2.667",
+        "5/3 ≈ 1.667",
+        "7/6 ≈ 1.167"
+      ],
+      "lv": 2,
+      "hint": "Evaluate an antiderivative at both ends and subtract."
+    },
+    {
+      "id": "m6-numerical",
+      "front": "No antiderivative formula? How do you estimate an integral, and which rules work best?",
+      "back": "Add up strips; the midpoint and trapezoid rules beat the left-edge rule by a wide margin.",
+      "from": "Engineering Lab · Integrals: adding up a rate",
+      "wrong": [
+        "Add up strips; the left-edge rule beats the midpoint and trapezoid rules by a wide margin.",
+        "Add up slopes; the midpoint and trapezoid rules beat the left-edge rule by a wide margin.",
+        "Add up strips; the left-edge and right-edge rules beat the midpoint rule by a wide margin."
+      ],
+      "lv": 2
+    },
+    {
+      "id": "c6-ftc-rate",
+      "front": "Let \\(A(x)\\) be the area under a curve \\(f\\) from 0 up to \\(x\\). As \\(x\\) moves right, how fast does \\(A\\) grow?",
+      "back": "At rate \\(f(x)\\), the height of the curve there",
+      "why": "Push \\(x\\) a tiny step \\(dx\\) and you add a thin strip of height \\(f(x)\\): new area \\(\\approx f(x)\\,dx\\). Rate of growth: \\(f(x)\\).",
+      "choices": [
+        "At rate \\(x\\)",
+        "At rate \\(f(x)\\), the height of the curve there",
+        "At rate \\(A(x)\\)"
+      ],
+      "answer": 1,
+      "from": "Math Lab · The fundamental theorem",
+      "lv": 2,
+      "hint": "Push x a tiny step and look at the strip you add."
+    },
+    {
+      "id": "c6-ftc",
+      "front": "State the fundamental theorem of calculus (evaluation form).",
+      "back": "\\(\\int_a^bf(x)\\,dx=F(b)-F(a)\\), where \\(F'=f\\).",
+      "why": "Integrating and differentiating undo each other.",
+      "from": "Math Lab · The fundamental theorem",
+      "wrong": [
+        "\\(\\int_a^bf(x)\\,dx=F(a)-F(b)\\), where \\(F'=f\\).",
+        "\\(\\int_a^bf(x)\\,dx=F(b)-F(a)\\), where \\(F=f'\\).",
+        "\\(\\int_a^bf(x)\\,dx=\\frac{F(b)-F(a)}{b-a}\\), where \\(F'=f\\)."
+      ],
+      "lv": 2
+    },
+    {
+      "id": "c7-growth",
+      "front": "Solve \\(\\frac{dy}{dt}=ky\\).",
+      "back": "\\(y=y_0e^{kt}\\)",
+      "why": "Growth if k is positive, decay if k is negative.",
+      "from": "Math Lab · Rate set by amount: first-order equations",
+      "wrong": [
+        "\\(y=y_0+e^{kt}\\)",
+        "\\(y=y_0e^{t/k}\\)",
+        "\\(y=y_0(1+kt)\\)"
+      ],
+      "lv": 2,
+      "hint": "Which function is proportional to its own derivative?"
+    },
+    {
+      "id": "c7-cooling",
+      "front": "Newton's law of cooling: how does an object's temperature approach room temperature?",
+      "back": "The gap decays exponentially: \\(T(t)=T_{\\text{room}}+(T_0-T_{\\text{room}})e^{-kt}\\).",
+      "from": "Math Lab · Rate set by amount: first-order equations",
+      "wrong": [
+        "The gap shrinks at a steady rate: \\(T(t)=T_0-(T_0-T_{\\text{room}})kt\\) until it closes.",
+        "The gap decays exponentially: \\(T(t)=T_0+(T_{\\text{room}}-T_0)e^{-kt}\\).",
+        "The gap falls off as one over time: \\(T(t)=T_{\\text{room}}+\\frac{T_0-T_{\\text{room}}}{1+kt}\\)."
+      ],
+      "lv": 2
+    },
+    {
+      "id": "c7-half-life",
+      "front": "For exponential decay at rate k, what are the time constant and the half-life?",
+      "back": "Time constant \\(\\tau=1/k\\); half-life \\(t_{1/2}=\\ln2/k\\).",
+      "from": "Math Lab · Rate set by amount: first-order equations",
+      "wrong": [
+        "Time constant \\(\\tau=\\ln2/k\\); half-life \\(t_{1/2}=1/k\\).",
+        "Time constant \\(\\tau=k\\); half-life \\(t_{1/2}=k\\ln2\\).",
+        "Time constant \\(\\tau=1/k\\); half-life \\(t_{1/2}=1/(k\\ln2)\\)."
+      ],
+      "lv": 2,
+      "hint": "Set the decaying exponential equal to one half."
+    },
+    {
+      "id": "m7-time-constant",
+      "front": "Coffee at 90 °C sits in a 20 °C room. After one \"time constant\", how much of the 70° gap to room temperature has closed?",
+      "back": "About 63%",
+      "why": "Every first-order process covers 63.2% of the remaining gap in one time constant (1 − 1/e). After three it is 95% done, after five it is 99%.",
+      "choices": [
+        "About half",
+        "About 63%",
+        "About 90%"
+      ],
+      "answer": 1,
+      "from": "Engineering Lab · First-order differential equations",
+      "lv": 2,
+      "hint": "Work out what fraction of the gap is left when t = τ."
+    },
+    {
+      "id": "c8-spring",
+      "front": "A mass on a spring accelerates in proportion to minus its displacement. Its motion over time is:",
+      "back": "A sine wave",
+      "why": "Sine is the function whose second derivative is minus itself: \\((\\sin)''=-\\sin\\). So the spring traces the wheel's shadow.",
+      "choices": [
+        "An exponential decay",
+        "A sine wave",
+        "A straight line back to the middle"
+      ],
+      "answer": 1,
+      "from": "Math Lab · Second-order: the wheel returns",
+      "lv": 2,
+      "hint": "Which function has a second derivative equal to minus itself?"
+    },
+    {
+      "id": "c8-period",
+      "front": "Solutions of \\(\\ddot x=-\\omega^2x\\) repeat with what period?",
+      "back": "\\(2\\pi/\\omega\\)",
+      "why": "The solution is \\(x=A\\cos\\omega t+B\\sin\\omega t\\): sine is the function whose second derivative is minus itself.",
+      "from": "Math Lab · Second-order: the wheel returns",
+      "wrong": [
+        "\\(\\omega/2\\pi\\)",
+        "\\(2\\pi\\omega\\)",
+        "\\(2\\pi/\\omega^2\\)"
+      ],
+      "lv": 2,
+      "hint": "When has the angle ωt gone once around?"
+    },
+    {
+      "id": "c8-omega",
+      "front": "Natural frequency of a mass m on a spring of stiffness k?",
+      "back": "\\(\\omega=\\sqrt{k/m}\\)",
+      "why": "Stiffer is faster, heavier is slower.",
+      "from": "Math Lab · Second-order: the wheel returns",
+      "wrong": [
+        "\\(\\omega=\\sqrt{m/k}\\)",
+        "\\(\\omega=k/m\\)",
+        "\\(\\omega=\\sqrt{km}\\)"
+      ],
+      "lv": 2,
+      "hint": "A stiffer spring should be faster and a heavier mass slower."
+    },
+    {
+      "id": "pl-calc-ode2",
+      "front": "Solutions of \\(\\ddot x=-9x\\) repeat with period:",
+      "back": "\\(2\\pi/3\\)",
+      "why": "\\(\\omega=3\\), period \\(2\\pi/3\\).",
+      "choices": [
+        "\\(2\\pi/9\\)",
+        "3",
+        "\\(2\\pi/3\\)"
+      ],
+      "answer": 2,
+      "from": "Math Lab · Find my level: Calculus",
+      "lv": 2,
+      "hint": "Compare with the standard form and read off ω."
+    },
+    {
+      "id": "m8-rlc",
+      "front": "Which electrical circuit obeys the same equation as a mass–spring–damper?",
+      "back": "The RLC circuit.",
+      "from": "Engineering Lab · Second-order systems and oscillation",
+      "wrong": [
+        "The RC circuit.",
+        "The RL circuit.",
+        "The LC circuit."
+      ],
+      "lv": 2
     },
     {
       "id": "c9-gradient",
@@ -542,7 +994,8 @@
         "Downhill (steepest descent), at right angles to the contour lines.",
         "Uphill (steepest ascent), at 45° to the contour lines.",
         "Sideways (constant height), along the contour lines."
-      ]
+      ],
+      "lv": 2
     },
     {
       "id": "pl-calc-grad",
@@ -555,19 +1008,9 @@
         "\\((1,2)\\)"
       ],
       "answer": 1,
-      "from": "Math Lab · Find my level: Calculus"
-    },
-    {
-      "id": "c9-saddle",
-      "front": "At a level spot of f(x, y), what does \\(D\\lt0\\) mean, where \\(D=f_{xx}f_{yy}-f_{xy}^2\\)?",
-      "back": "A saddle.",
-      "why": "Level spots are summits, hollows or saddles.",
-      "from": "Math Lab · Slopes on a surface",
-      "wrong": [
-        "A summit.",
-        "A hollow.",
-        "A flat plain."
-      ]
+      "from": "Math Lab · Find my level: Calculus",
+      "lv": 2,
+      "hint": "Take one partial derivative for each letter."
     },
     {
       "id": "t7-basel",
@@ -580,29 +1023,9 @@
         "Exactly 2"
       ],
       "answer": 1,
-      "from": "Math Lab · Euler's leap: pi squared over six"
-    },
-    {
-      "id": "t7-evens-odds",
-      "front": "Split \\(\\sum1/n^2=\\pi^2/6\\) into even and odd n. What does each part give?",
-      "back": "Evens: \\(\\pi^2/24\\). Odds: \\(\\pi^2/8\\).",
       "from": "Math Lab · Euler's leap: pi squared over six",
-      "wrong": [
-        "Evens: \\(\\pi^2/8\\). Odds: \\(\\pi^2/24\\).",
-        "Evens: \\(\\pi^2/12\\). Odds: \\(\\pi^2/12\\).",
-        "Evens: \\(\\pi^2/18\\). Odds: \\(\\pi^2/9\\)."
-      ]
-    },
-    {
-      "id": "t7-zeta4",
-      "front": "What is \\(\\zeta(4)=\\sum1/n^4\\)?",
-      "back": "\\(\\pi^4/90\\)",
-      "from": "Math Lab · Euler's leap: pi squared over six",
-      "wrong": [
-        "\\(\\pi^4/96\\)",
-        "\\(\\pi^4/36\\)",
-        "\\(\\pi^4/120\\)"
-      ]
+      "lv": 2,
+      "hint": "The terms shrink fast enough to settle; add the first few and allow for the tail."
     },
     {
       "id": "gate-geometric",
@@ -614,7 +1037,9 @@
         "\\(\\frac{1}{1+x}\\), for \\(|x|\\lt1\\).",
         "\\(\\frac{x}{1-x}\\), for \\(|x|\\lt1\\).",
         "\\(\\frac{1}{1-x}\\), for \\(|x|\\gt1\\)."
-      ]
+      ],
+      "lv": 2,
+      "hint": "Multiply the sum by x and subtract."
     },
     {
       "id": "gate-harmonic",
@@ -626,7 +1051,9 @@
         "No: it diverges, growing in step with n itself.",
         "Yes: its terms shrink to 0, so the sum settles.",
         "Yes: it converges to 2, but only very slowly."
-      ]
+      ],
+      "lv": 2,
+      "hint": "Group the terms in blocks that double in length."
     },
     {
       "id": "c-exp-series",
@@ -637,7 +1064,9 @@
         "\\(e^x=1+x+\\frac{x^2}{2}+\\frac{x^3}{3}+\\frac{x^4}{4}+\\cdots\\)",
         "\\(e^x=x+\\frac{x^2}{2!}+\\frac{x^3}{3!}+\\frac{x^4}{4!}+\\cdots\\)",
         "\\(e^x=1-x+\\frac{x^2}{2!}-\\frac{x^3}{3!}+\\cdots\\)"
-      ]
+      ],
+      "lv": 2,
+      "hint": "The series must be its own derivative."
     },
     {
       "id": "mm-taylor-idea",
@@ -649,42 +1078,8 @@
         "The heights of the curve at several evenly spaced points nearby.",
         "The height, area and arc length of the curve up to that point.",
         "The average height, slope and bend of the curve over its whole domain."
-      ]
-    },
-    {
-      "id": "mm-taylor-error",
-      "front": "Using two terms of the sine series, sin 0.5 ≈ 0.47917 (true 0.4794). How big is the error, roughly?",
-      "back": "About 0.00026: the size of the next term, 0.5⁵/120.",
-      "from": "Matter and Motion · Taylor series",
-      "wrong": [
-        "About 0.0026: the size of the skipped power, 0.5⁴/24.",
-        "About 0.021: the size of the last term kept, 0.5³/6.",
-        "About 0.00052: twice the size of the next term, 0.5⁵/60."
-      ]
-    },
-    {
-      "id": "mm-fourier-idea",
-      "front": "What can any repeating shape be built from?",
-      "back": "Sine waves of whole-number frequencies, each with the right size.",
-      "why": "That is a Fourier series.",
-      "from": "Matter and Motion · Fourier series and transform",
-      "wrong": [
-        "Sine waves of whole-number frequencies, all of equal size.",
-        "Sine waves of odd-number frequencies only, each with the right size.",
-        "Sine waves of one shared frequency, each with the right size."
-      ]
-    },
-    {
-      "id": "mm-fourier-square",
-      "front": "Write a square wave of height 1 as a Fourier series.",
-      "back": "\\(\\frac4\\pi\\left(\\sin x+\\frac{\\sin3x}{3}+\\frac{\\sin5x}{5}+\\cdots\\right)\\)",
-      "why": "Odd sine waves only, each sized one over its frequency.",
-      "from": "Matter and Motion · Fourier series and transform",
-      "wrong": [
-        "\\(\\frac4\\pi\\left(\\sin x+\\frac{\\sin2x}{2}+\\frac{\\sin3x}{3}+\\cdots\\right)\\)",
-        "\\(\\frac4\\pi\\left(\\sin x+\\frac{\\sin3x}{9}+\\frac{\\sin5x}{25}+\\cdots\\right)\\)",
-        "\\(\\frac4\\pi\\left(\\sin x-\\frac{\\sin3x}{3}+\\frac{\\sin5x}{5}-\\cdots\\right)\\)"
-      ]
+      ],
+      "lv": 2
     },
     {
       "id": "mm-fourier-overshoot",
@@ -695,19 +1090,8 @@
         "A small ripple in mid-plateau.",
         "A small error in the average height.",
         "A small shift in where each jump falls."
-      ]
-    },
-    {
-      "id": "mm-fourier-coeff",
-      "front": "How do you find the size of one sine wave inside a repeating shape?",
-      "back": "Multiply the shape by that wave and average over one period.",
-      "why": "Every other wave averages out to zero, so only its own size survives.",
-      "from": "Matter and Motion · Fourier series and transform",
-      "wrong": [
-        "Divide the shape by that wave and average over one period.",
-        "Subtract that wave from the shape and average over one period.",
-        "Multiply the shape by that wave and take the peak over one period."
-      ]
+      ],
+      "lv": 2
     },
     {
       "id": "mm-variations-idea",
@@ -718,19 +1102,8 @@
         "The single point where a total (a length, a travel time) is smallest, not a whole curve.",
         "The slope at every point of a given curve (its rate of change), not just at one point.",
         "The area under a whole family of curves (their combined total), not just under one."
-      ]
-    },
-    {
-      "id": "mm-euler-lagrange",
-      "front": "What equation must the best curve satisfy at every point?",
-      "back": "The Euler–Lagrange equation: \\(\\frac{\\partial F}{\\partial y}-\\frac{d}{dx}\\frac{\\partial F}{\\partial y'}=0\\).",
-      "why": "F is the piece added up along the curve.",
-      "from": "Matter and Motion · Calculus of variations",
-      "wrong": [
-        "The Euler–Lagrange equation: \\(\\frac{\\partial F}{\\partial y}+\\frac{d}{dx}\\frac{\\partial F}{\\partial y'}=0\\).",
-        "The Euler–Lagrange equation: \\(\\frac{\\partial F}{\\partial y'}-\\frac{d}{dx}\\frac{\\partial F}{\\partial y}=0\\).",
-        "The Euler–Lagrange equation: \\(\\frac{\\partial F}{\\partial x}-\\frac{d}{dy}\\frac{\\partial F}{\\partial y'}=0\\)."
-      ]
+      ],
+      "lv": 2
     },
     {
       "id": "mm-mirror",
@@ -742,7 +1115,993 @@
         "Travel time (here also path length); so the light strikes midway between lamp and eye.",
         "The angle at the mirror (here also travel time); so the light strikes as near head-on as it can.",
         "Distance from lamp to mirror; so the light strikes directly below the lamp."
-      ]
+      ],
+      "lv": 2,
+      "hint": "Reflect your eye in the mirror and draw the straight line."
+    },
+    {
+      "id": "l2-ladder",
+      "lv": 2,
+      "front": "A 10 m ladder leans on a wall. Its foot slides away from the wall at 1 m/s. How fast is the top sliding down when the foot is 6 m from the wall?",
+      "back": "3/4 m/s",
+      "wrong": [
+        "4/3 m/s",
+        "1 m/s",
+        "5/4 m/s"
+      ],
+      "hint": "The two distances are tied together by Pythagoras; differentiate that link with respect to time.",
+      "why": "From x² + y² = 100, x·x′ + y·y′ = 0. With x = 6, y = 8, x′ = 1: y′ = −6/8, so the top falls at 3/4 m/s.",
+      "from": "Written for Card Room · Related rates"
+    },
+    {
+      "id": "l2-fence",
+      "lv": 2,
+      "front": "A rectangular pen is built against a long straight wall, so only three sides need fence. With 120 m of fence, what is the largest possible area?",
+      "back": "1800 m²",
+      "wrong": [
+        "1600 m²",
+        "900 m²",
+        "1350 m²"
+      ],
+      "hint": "Write the area using only the length of the two equal sides.",
+      "why": "With two sides x and one side 120 − 2x, the area x(120 − 2x) peaks at x = 30: 30 × 60 = 1800.",
+      "from": "Written for Card Room · Optimization"
+    },
+    {
+      "id": "l2-area-between",
+      "lv": 2,
+      "front": "What is the area enclosed between y = x and y = x²?",
+      "back": "1/6",
+      "wrong": [
+        "1/3",
+        "1/2",
+        "5/6"
+      ],
+      "hint": "Find where the curves meet, then subtract the lower from the upper.",
+      "why": "They meet at 0 and 1. \\(\\int_0^1(x-x^2)\\,dx=\\frac12-\\frac13=\\frac16\\).",
+      "from": "Written for Card Room · Integrals"
+    },
+    {
+      "id": "l2-log-product",
+      "lv": 2,
+      "front": "What is the slope of y = x² ln x at x = e?",
+      "back": "3e",
+      "wrong": [
+        "2e",
+        "2",
+        "e²"
+      ],
+      "hint": "Two factors are changing, so use the rule for that before substituting.",
+      "why": "The derivative is 2x ln x + x²·(1/x) = 2x ln x + x. At x = e this is 2e + e = 3e.",
+      "from": "Written for Card Room · Derivatives"
+    },
+    {
+      "id": "l2-quotient",
+      "lv": 2,
+      "front": "What is the slope of \\(y=\\dfrac{x}{x^2+1}\\) at x = 2?",
+      "back": "−3/25",
+      "wrong": [
+        "3/25",
+        "1/4",
+        "13/25"
+      ],
+      "hint": "Use the quotient rule and watch the order of the subtraction.",
+      "why": "\\(y'=\\frac{(x^2+1)-x\\cdot2x}{(x^2+1)^2}=\\frac{1-x^2}{(x^2+1)^2}\\), which is −3/25 at x = 2.",
+      "from": "Written for Card Room · Derivatives"
+    },
+    {
+      "id": "l2-one-minus-cos",
+      "lv": 2,
+      "front": "\\(\\lim_{x\\to0}\\dfrac{1-\\cos x}{x^2}\\) = ?",
+      "back": "1/2",
+      "wrong": [
+        "0",
+        "1",
+        "2"
+      ],
+      "hint": "How does cos x behave close to 0, to second order?",
+      "why": "Near 0, cos x ≈ 1 − x²/2, so the top is about x²/2.",
+      "from": "Written for Card Room · Limits"
+    },
+    {
+      "id": "l2-compound",
+      "lv": 2,
+      "front": "\\(\\lim_{n\\to\\infty}\\left(1+\\dfrac2n\\right)^n\\) = ?",
+      "back": "e²",
+      "wrong": [
+        "1",
+        "e",
+        "√e"
+      ],
+      "hint": "Take the logarithm, or compare with the limit that defines e.",
+      "why": "n·ln(1 + 2/n) tends to 2, so the expression tends to e².",
+      "from": "Written for Card Room · Limits"
+    },
+    {
+      "id": "l2-root-gap",
+      "lv": 2,
+      "front": "\\(\\lim_{x\\to\\infty}\\left(\\sqrt{x^2+6x}-x\\right)\\) = ?",
+      "back": "3",
+      "wrong": [
+        "0",
+        "6",
+        "∞"
+      ],
+      "hint": "Complete the square under the root, or multiply by the conjugate.",
+      "why": "It equals \\(\\frac{6x}{\\sqrt{x^2+6x}+x}\\). For large x the bottom is about 2x, so the limit is 3.",
+      "from": "Written for Card Room · Limits"
+    },
+    {
+      "id": "l2-open-box",
+      "lv": 2,
+      "front": "Equal squares are cut from the corners of a 12 cm × 12 cm card and the sides are folded up to make an open box. What is the largest possible volume?",
+      "back": "128 cm³",
+      "wrong": [
+        "108 cm³",
+        "100 cm³",
+        "64 cm³"
+      ],
+      "hint": "Write the volume in terms of the side of the cut square, then set its derivative to zero.",
+      "why": "V = x(12 − 2x)², V′ = (12 − 2x)(12 − 6x), which is zero at x = 2. Then V = 2 × 8² = 128.",
+      "from": "Written for Card Room · Optimization"
+    },
+    {
+      "id": "l2-substitution",
+      "lv": 2,
+      "front": "\\(\\int_0^1 2x(x^2+1)^3\\,dx\\) = ?",
+      "back": "15/4",
+      "wrong": [
+        "4",
+        "15",
+        "1/4"
+      ],
+      "hint": "One factor is the derivative of something inside the other.",
+      "why": "With u = x² + 1 the limits become 1 and 2: \\(\\int_1^2u^3\\,du=\\frac{16-1}{4}=\\frac{15}4\\).",
+      "from": "Written for Card Room · Integrals"
+    },
+    {
+      "id": "l2-by-parts",
+      "lv": 2,
+      "front": "\\(\\int_0^1 x\\,e^x\\,dx\\) = ?",
+      "back": "1",
+      "wrong": [
+        "e − 1",
+        "e/2",
+        "e"
+      ],
+      "hint": "A product of two different kinds of function suggests integration by parts.",
+      "why": "An antiderivative is (x − 1)eˣ. At 1 it is 0 and at 0 it is −1, so the integral is 1.",
+      "from": "Written for Card Room · Integrals"
+    },
+    {
+      "id": "l2-sine-sq-area",
+      "lv": 2,
+      "front": "\\(\\int_0^{\\pi}\\sin^2x\\,dx\\) = ?",
+      "back": "π/2",
+      "wrong": [
+        "π",
+        "2",
+        "π/4"
+      ],
+      "hint": "Rewrite the square using the cosine of a double angle.",
+      "why": "\\(\\sin^2x=\\frac{1-\\cos2x}2\\), and the cosine part integrates to 0 over this range, leaving π/2.",
+      "from": "Written for Card Room · Integrals"
+    },
+    {
+      "id": "l2-improper",
+      "lv": 2,
+      "front": "\\(\\int_1^\\infty\\dfrac{dx}{x^3}\\) = ?",
+      "back": "1/2",
+      "wrong": [
+        "1",
+        "1/3",
+        "It diverges"
+      ],
+      "hint": "Integrate up to a large number b first, then let b grow.",
+      "why": "An antiderivative is \\(-\\frac1{2x^2}\\), which goes from −1/2 at x = 1 up to 0, a rise of 1/2.",
+      "from": "Written for Card Room · Integrals"
+    },
+    {
+      "id": "l2-implicit",
+      "lv": 2,
+      "front": "What is the slope of the curve x² + xy + y² = 7 at the point (1, 2)?",
+      "back": "−4/5",
+      "wrong": [
+        "−5/4",
+        "4/5",
+        "−1/2"
+      ],
+      "hint": "Differentiate both sides with y treated as a function of x; the middle term needs the product rule.",
+      "why": "2x + y + (x + 2y)y′ = 0. At (1, 2): 4 + 5y′ = 0, so y′ = −4/5.",
+      "from": "Written for Card Room · Derivatives"
+    },
+    {
+      "id": "l2-balloon",
+      "lv": 2,
+      "front": "Air enters a spherical balloon at 100 cm³ per second. How fast is the radius growing when the radius is 5 cm?",
+      "back": "1/π cm/s",
+      "wrong": [
+        "4/π cm/s",
+        "1/(5π) cm/s",
+        "3/(5π) cm/s"
+      ],
+      "hint": "How does the volume of a sphere change when its radius grows a little?",
+      "why": "dV/dt = 4πr²·dr/dt, so dr/dt = 100/(4π·25) = 1/π.",
+      "from": "Written for Card Room · Related rates"
+    },
+    {
+      "id": "l2-separable",
+      "lv": 2,
+      "front": "If \\(\\frac{dy}{dx}=2xy\\) and y(0) = 3, what is y(1)?",
+      "back": "3e",
+      "wrong": [
+        "3e²",
+        "3 + e",
+        "6e"
+      ],
+      "hint": "Put all the y on one side and all the x on the other.",
+      "why": "dy/y = 2x dx gives ln y = x² + C, so y = 3e^(x²) and y(1) = 3e.",
+      "from": "Written for Card Room · Differential equations"
+    },
+    {
+      "id": "l2-cooling",
+      "lv": 2,
+      "front": "Coffee at 90 °C is left in a 20 °C room and cools by Newton's law. After 10 minutes it is at 55 °C. What is it after 20 minutes?",
+      "back": "37.5 °C",
+      "wrong": [
+        "20 °C",
+        "27.5 °C",
+        "35 °C"
+      ],
+      "hint": "Follow the gap to room temperature rather than the temperature itself.",
+      "why": "The gap went from 70° to 35°, a halving. Another 10 minutes halves it again to 17.5°, so 20 + 17.5 = 37.5 °C.",
+      "from": "Written for Card Room · Differential equations"
+    },
+    {
+      "id": "l2-surface-of-area",
+      "lv": 2,
+      "front": "Let \\(G(x)=\\int_0^{x^2}\\sqrt{1+t^3}\\,dt\\). What is G′(1)?",
+      "back": "2√2",
+      "wrong": [
+        "√2",
+        "2√2 − 2",
+        "2"
+      ],
+      "hint": "The upper limit is itself a function of x, so a chain rule factor appears.",
+      "why": "\\(G'(x)=\\sqrt{1+x^6}\\cdot2x\\), which is 2√2 at x = 1.",
+      "from": "Written for Card Room · Fundamental theorem"
+    },
+    {
+      "id": "l2-solid",
+      "lv": 2,
+      "front": "The region under y = √x from x = 0 to x = 4 is spun about the x-axis. What is the volume of the solid?",
+      "back": "8π",
+      "wrong": [
+        "16π/3",
+        "16π",
+        "4π"
+      ],
+      "hint": "Slice it into thin discs and ask for the area of each one.",
+      "why": "Each disc has area \\(\\pi(\\sqrt x)^2=\\pi x\\), and \\(\\int_0^4\\pi x\\,dx=8\\pi\\).",
+      "from": "Written for Card Room · Integrals"
+    },
+    {
+      "id": "l2-partial-fractions",
+      "lv": 2,
+      "front": "\\(\\int_2^3\\dfrac{dx}{x(x-1)}\\) = ?",
+      "back": "ln(4/3)",
+      "wrong": [
+        "ln 3",
+        "ln(3/4)",
+        "ln 2"
+      ],
+      "hint": "Split the fraction into two simpler ones.",
+      "why": "\\(\\frac1{x(x-1)}=\\frac1{x-1}-\\frac1x\\), giving ln 2 − ln(3/2) = ln(4/3).",
+      "from": "Written for Card Room · Integrals"
+    },
+    {
+      "id": "l2-arc-length",
+      "lv": 2,
+      "front": "What is the length of the curve \\(y=\\frac23x^{3/2}\\) from x = 0 to x = 3?",
+      "back": "14/3",
+      "wrong": [
+        "16/3",
+        "8",
+        "7"
+      ],
+      "hint": "Work out the slope first; the expression under the square root becomes simple.",
+      "why": "\\(y'=\\sqrt x\\), so the length is \\(\\int_0^3\\sqrt{1+x}\\,dx=\\frac23(8-1)=\\frac{14}3\\).",
+      "from": "Written for Card Room · Integrals"
+    },
+    {
+      "id": "l2-amplitude",
+      "lv": 2,
+      "front": "A mass moves with \\(\\ddot x=-4x\\), starting at x = 3 with velocity 8. What is the largest value x reaches?",
+      "back": "5",
+      "wrong": [
+        "11",
+        "7",
+        "√73"
+      ],
+      "hint": "Write the motion as a cosine plus a sine, and take care with the size of the sine part.",
+      "why": "ω = 2, so x = 3cos 2t + 4sin 2t. The amplitude is √(3² + 4²) = 5.",
+      "from": "Written for Card Room · Differential equations"
+    },
+    {
+      "id": "l2-tank-mixing",
+      "lv": 2,
+      "front": "A stirred tank holds 100 L of pure water. Brine with 3 g of salt per liter flows in at 5 L/min and the mixture flows out at 5 L/min. After how long does the tank hold 150 g of salt?",
+      "back": "20 ln 2 min",
+      "wrong": [
+        "10 min",
+        "20 min",
+        "5 ln 2 min"
+      ],
+      "hint": "Find the final amount of salt first, then follow how the gap to it shrinks.",
+      "why": "The amount heads to 300 g with time constant 100/5 = 20 min. Reaching 150 g closes half the gap, which takes 20 ln 2 ≈ 13.9 min.",
+      "from": "Written for Card Room · Differential equations"
+    },
+    {
+      "id": "l2-directional",
+      "lv": 2,
+      "front": "For f(x, y) = x²y, what is the rate of change of f per unit distance at (1, 2), moving in the direction of the vector (3, 4)?",
+      "back": "16/5",
+      "wrong": [
+        "16",
+        "5",
+        "√17"
+      ],
+      "hint": "Combine the gradient with a direction arrow of length 1.",
+      "why": "The gradient (2xy, x²) is (4, 1). Dot it with the unit vector (3/5, 4/5): 12/5 + 4/5 = 16/5.",
+      "from": "Written for Card Room · Several variables"
+    },
+    {
+      "id": "l2-surface-min",
+      "lv": 2,
+      "front": "What is the value of f(x, y) = x³ − 3x + y² at its only local minimum?",
+      "back": "−2",
+      "wrong": [
+        "2",
+        "0",
+        "1"
+      ],
+      "hint": "Find the level points, then test which one curves upward both ways.",
+      "why": "Level points need 3x² = 3 and y = 0, so (1, 0) or (−1, 0). Only (1, 0) curves up both ways, and f = 1 − 3 = −2.",
+      "from": "Written for Card Room · Several variables"
+    },
+    {
+      "id": "l2-taylor-coeff",
+      "lv": 2,
+      "front": "What is the coefficient of x⁶ in the power series of \\(e^{-x^2}\\)?",
+      "back": "−1/6",
+      "wrong": [
+        "1/6",
+        "−1/720",
+        "−1/3"
+      ],
+      "hint": "Start from the series for eᵘ and substitute.",
+      "why": "Put u = −x² in Σuⁿ/n!. The x⁶ term is (−x²)³/3! = −x⁶/6.",
+      "from": "Written for Card Room · Taylor series"
+    },
+    {
+      "id": "l2-radius",
+      "lv": 2,
+      "front": "What is the radius of convergence of \\(\\sum_{n=1}^{\\infty}\\dfrac{n\\,x^n}{3^n}\\)?",
+      "back": "3",
+      "wrong": [
+        "1/3",
+        "1",
+        "∞"
+      ],
+      "hint": "Look at the ratio of one term to the one before it.",
+      "why": "The ratio of neighboring terms tends to |x|/3, which is below 1 exactly when |x| is below 3.",
+      "from": "Written for Card Room · Series"
+    },
+    {
+      "id": "l2-skip-telescope",
+      "lv": 2,
+      "front": "\\(\\sum_{n=1}^{\\infty}\\dfrac{1}{n(n+2)}\\) = ?",
+      "back": "3/4",
+      "wrong": [
+        "1/2",
+        "1",
+        "3/2"
+      ],
+      "hint": "Split each term into a difference and see what survives.",
+      "why": "\\(\\frac1{n(n+2)}=\\frac12\\left(\\frac1n-\\frac1{n+2}\\right)\\). Only 1 and ½ survive, giving ½ × 3/2 = 3/4.",
+      "from": "Written for Card Room · Series"
+    },
+    {
+      "id": "l2-weighted-halves",
+      "lv": 2,
+      "front": "\\(\\frac12+\\frac24+\\frac38+\\frac4{16}+\\cdots=\\sum_{n=1}^{\\infty}\\dfrac n{2^n}\\) = ?",
+      "back": "2",
+      "wrong": [
+        "1",
+        "3/2",
+        "4"
+      ],
+      "hint": "Call the sum S, write out S/2 underneath, and subtract.",
+      "why": "S − S/2 = 1/2 + 1/4 + 1/8 + … = 1, so S = 2.",
+      "from": "Written for Card Room · Series"
+    },
+    {
+      "id": "l2-sawtooth",
+      "lv": 2,
+      "front": "A shape equals f(x) = x for x between −π and π, and repeats with period 2π. What is the coefficient of sin x in its Fourier series?",
+      "back": "2",
+      "wrong": [
+        "1",
+        "−2",
+        "2π"
+      ],
+      "hint": "The coefficient is \\(\\frac1\\pi\\int_{-\\pi}^{\\pi}f(x)\\sin x\\,dx\\); integrate by parts.",
+      "why": "\\(\\int_{-\\pi}^{\\pi}x\\sin x\\,dx=2\\pi\\), and dividing by π gives 2.",
+      "from": "Written for Card Room · Fourier"
+    },
+    {
+      "id": "c3-epsilon-delta",
+      "front": "State the epsilon-delta definition of \\(\\lim_{x\\to a}f(x)=L\\).",
+      "back": "For every \\(\\varepsilon>0\\) there is a \\(\\delta>0\\) with \\(0\\lt|x-a|\\lt\\delta\\Rightarrow|f(x)-L|\\lt\\varepsilon\\).",
+      "why": "For every tolerance, a distance that works.",
+      "from": "Math Lab · Limits: as close as you like",
+      "wrong": [
+        "For every \\(\\delta>0\\) there is an \\(\\varepsilon>0\\) with \\(0\\lt|x-a|\\lt\\delta\\Rightarrow|f(x)-L|\\lt\\varepsilon\\).",
+        "For every \\(\\varepsilon>0\\) there is a \\(\\delta>0\\) with \\(|f(x)-L|\\lt\\varepsilon\\Rightarrow0\\lt|x-a|\\lt\\delta\\).",
+        "There is a \\(\\delta>0\\) that for every \\(\\varepsilon>0\\) has \\(0\\lt|x-a|\\lt\\delta\\Rightarrow|f(x)-L|\\lt\\varepsilon\\)."
+      ],
+      "lv": 3
+    },
+    {
+      "id": "c-gaussian",
+      "front": "\\(\\int_{-\\infty}^{\\infty}e^{-x^2}\\,dx\\) = ?",
+      "back": "\\(\\sqrt\\pi\\)",
+      "why": "Square it, switch to polar coordinates (rings), and the double integral is π.",
+      "from": "Math Lab · Slopes on a surface",
+      "wrong": [
+        "\\(\\pi\\)",
+        "\\(\\sqrt{2\\pi}\\)",
+        "\\(\\frac{\\sqrt\\pi}{2}\\)"
+      ],
+      "lv": 3,
+      "hint": "Square the integral and read it as a volume over the whole plane."
+    },
+    {
+      "id": "m7-tau-everywhere",
+      "front": "Name the time constant τ for an RC circuit, a stirred tank, a first-order reaction and a cooling body.",
+      "back": "RC, V/Q, 1/k and mc/(hA).",
+      "why": "The same first-order equation turns up in every field.",
+      "from": "Engineering Lab · First-order differential equations",
+      "wrong": [
+        "R/C, V/Q, 1/k and hA/(mc).",
+        "RC, Q/V, k and mc/(hA).",
+        "1/(RC), Q/V, k and hA/(mc)."
+      ],
+      "lv": 3,
+      "hint": "Each one must come out in units of time."
+    },
+    {
+      "id": "c8-damping",
+      "front": "What does the damping ratio ζ tell you about an oscillator?",
+      "back": "Under 1 it rings, exactly 1 is critical, over 1 it crawls back.",
+      "why": "For a mass–spring–damper, \\(\\zeta=c/(2\\sqrt{km})\\).",
+      "from": "Math Lab · Second-order: the wheel returns",
+      "wrong": [
+        "Under 1 it crawls back, exactly 1 is critical, over 1 it rings.",
+        "Under 1 it dies away, exactly 1 rings steadily, over 1 it grows.",
+        "Under 1 it rings, exactly 1 is resonant, over 1 it rings faster."
+      ],
+      "lv": 3
+    },
+    {
+      "id": "c9-saddle",
+      "front": "At a level spot of f(x, y), what does \\(D\\lt0\\) mean, where \\(D=f_{xx}f_{yy}-f_{xy}^2\\)?",
+      "back": "A saddle.",
+      "why": "Level spots are summits, hollows or saddles.",
+      "from": "Math Lab · Slopes on a surface",
+      "wrong": [
+        "A summit.",
+        "A hollow.",
+        "A flat plain."
+      ],
+      "lv": 3
+    },
+    {
+      "id": "t7-evens-odds",
+      "front": "Split \\(\\sum1/n^2=\\pi^2/6\\) into even and odd n. What does each part give?",
+      "back": "Evens: \\(\\pi^2/24\\). Odds: \\(\\pi^2/8\\).",
+      "from": "Math Lab · Euler's leap: pi squared over six",
+      "wrong": [
+        "Evens: \\(\\pi^2/8\\). Odds: \\(\\pi^2/24\\).",
+        "Evens: \\(\\pi^2/12\\). Odds: \\(\\pi^2/12\\).",
+        "Evens: \\(\\pi^2/18\\). Odds: \\(\\pi^2/9\\)."
+      ],
+      "lv": 3,
+      "hint": "Each even n is 2m, so its term is a quarter of the term for m."
+    },
+    {
+      "id": "t7-zeta4",
+      "front": "What is \\(\\zeta(4)=\\sum1/n^4\\)?",
+      "back": "\\(\\pi^4/90\\)",
+      "from": "Math Lab · Euler's leap: pi squared over six",
+      "wrong": [
+        "\\(\\pi^4/96\\)",
+        "\\(\\pi^4/36\\)",
+        "\\(\\pi^4/120\\)"
+      ],
+      "lv": 3
+    },
+    {
+      "id": "mm-taylor-error",
+      "front": "Using two terms of the sine series, sin 0.5 ≈ 0.47917 (true 0.4794). How big is the error, roughly?",
+      "back": "About 0.00026: the size of the next term, 0.5⁵/120.",
+      "from": "Matter and Motion · Taylor series",
+      "wrong": [
+        "About 0.0026: the size of the skipped power, 0.5⁴/24.",
+        "About 0.021: the size of the last term kept, 0.5³/6.",
+        "About 0.00052: twice the size of the next term, 0.5⁵/60."
+      ],
+      "lv": 3,
+      "hint": "In an alternating series, look at the first term you left out."
+    },
+    {
+      "id": "mm-fourier-square",
+      "front": "Write a square wave of height 1 as a Fourier series.",
+      "back": "\\(\\frac4\\pi\\left(\\sin x+\\frac{\\sin3x}{3}+\\frac{\\sin5x}{5}+\\cdots\\right)\\)",
+      "why": "Odd sine waves only, each sized one over its frequency.",
+      "from": "Matter and Motion · Fourier series and transform",
+      "wrong": [
+        "\\(\\frac4\\pi\\left(\\sin x+\\frac{\\sin2x}{2}+\\frac{\\sin3x}{3}+\\cdots\\right)\\)",
+        "\\(\\frac4\\pi\\left(\\sin x+\\frac{\\sin3x}{9}+\\frac{\\sin5x}{25}+\\cdots\\right)\\)",
+        "\\(\\frac4\\pi\\left(\\sin x-\\frac{\\sin3x}{3}+\\frac{\\sin5x}{5}-\\cdots\\right)\\)"
+      ],
+      "lv": 3
+    },
+    {
+      "id": "mm-fourier-coeff",
+      "front": "How do you find the size of one sine wave inside a repeating shape?",
+      "back": "Multiply the shape by that wave, average over one period, and double it.",
+      "why": "Every other wave averages out to zero. A sine wave times itself averages one half, so doubling gives its full size.",
+      "from": "Matter and Motion · Fourier series and transform",
+      "wrong": [
+        "Divide the shape by that wave, average over one period, and double it.",
+        "Multiply the shape by that wave, average over one period, and halve it.",
+        "Multiply the shape by that wave, take the peak over one period, and double it."
+      ],
+      "lv": 3
+    },
+    {
+      "id": "mm-euler-lagrange",
+      "front": "What equation must the best curve satisfy at every point?",
+      "back": "The Euler–Lagrange equation: \\(\\frac{\\partial F}{\\partial y}-\\frac{d}{dx}\\frac{\\partial F}{\\partial y'}=0\\).",
+      "why": "F is the piece added up along the curve.",
+      "from": "Matter and Motion · Calculus of variations",
+      "wrong": [
+        "The Euler–Lagrange equation: \\(\\frac{\\partial F}{\\partial y}+\\frac{d}{dx}\\frac{\\partial F}{\\partial y'}=0\\).",
+        "The Euler–Lagrange equation: \\(\\frac{\\partial F}{\\partial y'}-\\frac{d}{dx}\\frac{\\partial F}{\\partial y}=0\\).",
+        "The Euler–Lagrange equation: \\(\\frac{\\partial F}{\\partial x}-\\frac{d}{dy}\\frac{\\partial F}{\\partial y'}=0\\)."
+      ],
+      "lv": 3
+    },
+    {
+      "id": "l3-bell-rectangle",
+      "lv": 3,
+      "front": "A rectangle has its base on the x-axis and its two upper corners on the curve \\(y=e^{-x^2}\\). What is its largest possible area?",
+      "back": "\\(\\sqrt{2/e}\\)",
+      "wrong": [
+        "\\(2/e\\)",
+        "\\(\\sqrt{1/e}\\)",
+        "\\(\\sqrt{\\pi/2}\\)"
+      ],
+      "hint": "Use the symmetry to write the area with a single variable.",
+      "why": "The area is \\(2xe^{-x^2}\\). Its derivative vanishes when 2x² = 1, so \\(x=\\frac1{\\sqrt2}\\) and the area is \\(\\sqrt2\\,e^{-1/2}=\\sqrt{2/e}\\approx0.858\\).",
+      "from": "Written for Card Room · Optimization"
+    },
+    {
+      "id": "l3-best-window",
+      "lv": 3,
+      "front": "Over all choices of real numbers a ≤ b, what is the largest possible value of \\(\\int_a^b(6+x-x^2)\\,dx\\)?",
+      "back": "125/6",
+      "wrong": [
+        "27/2",
+        "25/4",
+        "34/3"
+      ],
+      "hint": "Decide which parts of the curve help the total and which parts hurt it.",
+      "why": "Take exactly the stretch where the curve is positive, from −2 to 3. For a parabola with leading coefficient −1 and roots 5 apart, that area is 5³/6 = 125/6.",
+      "from": "Written for Card Room · Integrals"
+    },
+    {
+      "id": "l3-hundredth",
+      "lv": 3,
+      "front": "What is the 100th derivative of x²eˣ at x = 0?",
+      "back": "9900",
+      "wrong": [
+        "9702",
+        "4950",
+        "0"
+      ],
+      "hint": "The 100th derivative at 0 is hidden inside one coefficient of the power series.",
+      "why": "The coefficient of x¹⁰⁰ in x²eˣ is 1/98!. Multiply by 100!: 100 × 99 = 9900.",
+      "from": "Written for Card Room · Derivatives"
+    },
+    {
+      "id": "l3-self-root",
+      "lv": 3,
+      "front": "For which positive integer n is \\(\\sqrt[n]{n}\\) largest?",
+      "back": "3",
+      "wrong": [
+        "1",
+        "2",
+        "4"
+      ],
+      "hint": "Replace n by a real number and see where the curve ln x / x peaks.",
+      "why": "ln x / x peaks at e ≈ 2.718, so only 2 and 3 compete. Since 2³ = 8 is less than 3² = 9, the cube root of 3 wins.",
+      "from": "Written for Card Room · Optimization"
+    },
+    {
+      "id": "l3-three-values",
+      "lv": 3,
+      "front": "A polynomial p of degree at most 3 has p(0) = 2, p(1) = 5 and p(2) = 14. What is \\(\\int_0^2p(x)\\,dx\\)?",
+      "back": "12",
+      "wrong": [
+        "13",
+        "14",
+        "It cannot be determined"
+      ],
+      "hint": "Center the interval at 0 and notice which powers contribute nothing.",
+      "why": "About the midpoint, the odd powers cancel, so Simpson's rule is exact for cubics: (2 + 4×5 + 14)/3 = 12, whatever the free coefficient is.",
+      "from": "Written for Card Room · Integrals"
+    },
+    {
+      "id": "l3-tiny-area",
+      "lv": 3,
+      "front": "\\(\\lim_{x\\to0}\\dfrac1{x^3}\\int_0^x\\sin(t^2)\\,dt\\) = ?",
+      "back": "1/3",
+      "wrong": [
+        "0",
+        "1/2",
+        "1"
+      ],
+      "hint": "Differentiate top and bottom, or replace the sine by its leading term.",
+      "why": "For small t, sin(t²) ≈ t², so the integral is about x³/3.",
+      "from": "Written for Card Room · Limits"
+    },
+    {
+      "id": "l3-two-walls",
+      "lv": 3,
+      "front": "What is the smallest value of \\(\\sqrt{x^2+4}+\\sqrt{(12-x)^2+9}\\) over real x?",
+      "back": "13",
+      "wrong": [
+        "2 + 3√17",
+        "17",
+        "√40 + √45"
+      ],
+      "hint": "Read each square root as the length of a segment, then make a broken path straight.",
+      "why": "It is the length of a path from (0, 2) to (x, 0) to (12, 3). Reflect the first point to (0, −2): the straight distance is √(12² + 5²) = 13.",
+      "from": "Written for Card Room · Optimization"
+    },
+    {
+      "id": "l3-squares-over-powers",
+      "lv": 3,
+      "front": "\\(\\sum_{n=1}^{\\infty}\\dfrac{n^2}{2^n}\\) = ?",
+      "back": "6",
+      "wrong": [
+        "4",
+        "3",
+        "2"
+      ],
+      "hint": "Differentiate the geometric series, multiply by x, and do it again.",
+      "why": "Applying \\(x\\frac{d}{dx}\\) twice to \\(\\frac1{1-x}\\) gives \\(\\frac{x(1+x)}{(1-x)^3}\\). At x = ½ that is (3/4)/(1/8) = 6.",
+      "from": "Written for Card Room · Series"
+    },
+    {
+      "id": "l3-double-tangent",
+      "lv": 3,
+      "front": "One straight line is tangent to the curve y = x⁴ − 8x² + 5x at two different points. At what height does that line cross the y-axis?",
+      "back": "−16",
+      "wrong": [
+        "−8",
+        "−4",
+        "16"
+      ],
+      "hint": "Curve minus line must be a polynomial that touches zero twice: a perfect square.",
+      "why": "x⁴ − 8x² + 16 = (x² − 4)², so the curve equals (5x − 16) + (x² − 4)². The line is y = 5x − 16, touching at x = ±2.",
+      "from": "Written for Card Room · Derivatives"
+    },
+    {
+      "id": "l3-functional",
+      "lv": 3,
+      "front": "A differentiable function satisfies f(x + y) = f(x) + f(y) + xy for all real x and y, and f′(0) = 3. What is f(4)?",
+      "back": "20",
+      "wrong": [
+        "12",
+        "28",
+        "24"
+      ],
+      "hint": "Hold x fixed and differentiate with respect to y, then set y = 0.",
+      "why": "That gives f′(x) = f′(0) + x = 3 + x. Also f(0) = 0, so f(x) = 3x + x²/2 and f(4) = 12 + 8 = 20.",
+      "from": "Written for Card Room · Differential equations"
+    },
+    {
+      "id": "l3-snowball",
+      "lv": 3,
+      "front": "A spherical snowball melts so that its volume shrinks at a rate proportional to its surface area. In the first 6 hours it loses 7/8 of its volume. How long does it take in total to vanish?",
+      "back": "12 hours",
+      "wrong": [
+        "48/7 hours",
+        "18 hours",
+        "It never vanishes"
+      ],
+      "hint": "Translate the rule for the volume into a rule for the radius.",
+      "why": "dV/dt = 4πr²·dr/dt is proportional to 4πr², so the radius shrinks steadily. Volume 1/8 means radius 1/2, reached in 6 hours; the other half takes 6 more.",
+      "from": "Written for Card Room · Differential equations"
+    },
+    {
+      "id": "l3-draining",
+      "lv": 3,
+      "front": "Water drains from a tank so that its depth falls at a rate proportional to the square root of the depth. The depth goes from 100 cm to 25 cm in 10 minutes. How many more minutes until the tank is empty?",
+      "back": "10",
+      "wrong": [
+        "5",
+        "10/3",
+        "20"
+      ],
+      "hint": "Find a function of the depth that falls at a steady rate.",
+      "why": "If h′ = −k√h, then √h falls at the steady rate k/2. It goes 10 → 5 in 10 minutes, so 5 → 0 takes another 10.",
+      "from": "Written for Card Room · Differential equations"
+    },
+    {
+      "id": "l3-base-touch",
+      "lv": 3,
+      "front": "What is the largest real number a for which the graphs of y = aˣ and y = x meet?",
+      "back": "\\(e^{1/e}\\)",
+      "wrong": [
+        "\\(\\sqrt2\\)",
+        "\\(e^{1/2}\\)",
+        "\\(e\\)"
+      ],
+      "hint": "Take logarithms and isolate ln a on one side.",
+      "why": "aˣ = x means ln a = ln x / x, whose largest value is 1/e, at x = e. So \\(a=e^{1/e}\\approx1.445\\).",
+      "from": "Written for Card Room · Derivatives"
+    },
+    {
+      "id": "l3-factorial-telescope",
+      "lv": 3,
+      "front": "\\(\\sum_{n=1}^{\\infty}\\dfrac{n}{(n+1)!}\\) = ?",
+      "back": "1",
+      "wrong": [
+        "e − 1",
+        "e − 2",
+        "1/2"
+      ],
+      "hint": "Write n as (n + 1) − 1.",
+      "why": "Each term is \\(\\frac1{n!}-\\frac1{(n+1)!}\\), so everything cancels except the first piece, 1/1! = 1.",
+      "from": "Written for Card Room · Series"
+    },
+    {
+      "id": "l3-mirror-average",
+      "lv": 3,
+      "front": "A continuous function satisfies 2f(x) + f(1 − x) = x² for all x in [0, 1]. What is \\(\\int_0^1f(x)\\,dx\\)?",
+      "back": "1/9",
+      "wrong": [
+        "1/3",
+        "1/6",
+        "2/9"
+      ],
+      "hint": "Integrate the whole equation instead of solving for f.",
+      "why": "\\(\\int_0^1f(1-x)\\,dx\\) equals \\(\\int_0^1f(x)\\,dx=I\\), so 3I = 1/3 and I = 1/9.",
+      "from": "Written for Card Room · Integrals"
+    },
+    {
+      "id": "l3-self-integral",
+      "lv": 3,
+      "front": "A continuous function satisfies \\(f(x)=x+\\int_0^1t\\,f(t)\\,dt\\) for all real x. What is f(1)?",
+      "back": "5/3",
+      "wrong": [
+        "4/3",
+        "3/2",
+        "1"
+      ],
+      "hint": "The integral is just a number; give it a name.",
+      "why": "Let c be the integral, so f(t) = t + c. Then \\(c=\\int_0^1t(t+c)\\,dt=\\frac13+\\frac c2\\), so c = 2/3 and f(1) = 5/3.",
+      "from": "Written for Card Room · Integrals"
+    },
+    {
+      "id": "l3-arctan-seventh",
+      "lv": 3,
+      "front": "What is the seventh derivative of arctan x at x = 0?",
+      "back": "−720",
+      "wrong": [
+        "720",
+        "5040",
+        "−1/7"
+      ],
+      "hint": "Get the power series by integrating a geometric series, then read off one coefficient.",
+      "why": "\\(\\arctan x=x-\\frac{x^3}3+\\frac{x^5}5-\\frac{x^7}7+\\cdots\\). Multiply the x⁷ coefficient by 7!: −5040/7 = −720.",
+      "from": "Written for Card Room · Taylor series"
+    },
+    {
+      "id": "l3-inverse-area",
+      "lv": 3,
+      "front": "Let g be the inverse of f(x) = x³ + x. What is \\(\\int_0^2g(y)\\,dy\\)?",
+      "back": "5/4",
+      "wrong": [
+        "3/4",
+        "1/6",
+        "1"
+      ],
+      "hint": "You need no formula for g: look at the same picture from the side.",
+      "why": "f runs from (0, 0) to (1, 2). The areas under f and under g fill the 1 × 2 rectangle, and the area under f is 1/4 + 1/2 = 3/4, leaving 2 − 3/4 = 5/4.",
+      "from": "Written for Card Room · Integrals"
+    },
+    {
+      "id": "l3-logistic-weight",
+      "lv": 3,
+      "front": "\\(\\int_{-1}^{1}\\dfrac{x^2}{1+e^x}\\,dx\\) = ?",
+      "back": "1/3",
+      "wrong": [
+        "2/3",
+        "1/6",
+        "0"
+      ],
+      "hint": "Add the values of the integrand at x and at −x.",
+      "why": "\\(\\frac1{1+e^x}+\\frac1{1+e^{-x}}=1\\), so the values at x and −x add to x². The integral is \\(\\int_0^1x^2\\,dx=\\frac13\\).",
+      "from": "Written for Card Room · Integrals"
+    },
+    {
+      "id": "l3-sine-share",
+      "lv": 3,
+      "front": "\\(\\int_0^{\\pi/2}\\dfrac{\\sin^7x}{\\sin^7x+\\cos^7x}\\,dx\\) = ?",
+      "back": "π/4",
+      "wrong": [
+        "π/2",
+        "π/14",
+        "1/2"
+      ],
+      "hint": "What happens to the integral if you replace x by π/2 − x?",
+      "why": "The swap turns sine into cosine but leaves the value unchanged. The two versions add up to the integral of 1, which is π/2, so each is π/4.",
+      "from": "Written for Card Room · Integrals"
+    },
+    {
+      "id": "l3-triple-cosine",
+      "lv": 3,
+      "front": "\\(\\int_0^{2\\pi}\\cos x\\cos2x\\cos3x\\,dx\\) = ?",
+      "back": "π/2",
+      "wrong": [
+        "0",
+        "π",
+        "π/4"
+      ],
+      "hint": "Turn the first two factors into a sum and compare with the third.",
+      "why": "\\(\\cos x\\cos2x=\\frac12(\\cos3x+\\cos x)\\). Only the cos 3x part matches the last factor: \\(\\frac12\\int_0^{2\\pi}\\cos^23x\\,dx=\\frac\\pi2\\).",
+      "from": "Written for Card Room · Fourier"
+    },
+    {
+      "id": "l3-riemann-hidden",
+      "lv": 3,
+      "front": "\\(\\lim_{n\\to\\infty}\\sum_{k=1}^{n}\\dfrac{n}{n^2+k^2}\\) = ?",
+      "back": "π/4",
+      "wrong": [
+        "0",
+        "1",
+        "ln 2"
+      ],
+      "hint": "Pull out a factor 1/n and see a sum of thin strips.",
+      "why": "The sum is \\(\\sum\\frac1n\\cdot\\frac1{1+(k/n)^2}\\), which tends to \\(\\int_0^1\\frac{dx}{1+x^2}=\\frac\\pi4\\).",
+      "from": "Written for Card Room · Limits"
+    },
+    {
+      "id": "l3-arctan-telescope",
+      "lv": 3,
+      "front": "\\(\\sum_{n=1}^{\\infty}\\arctan\\dfrac{1}{n^2+n+1}\\) = ? (angles in radians)",
+      "back": "π/4",
+      "wrong": [
+        "π/2",
+        "π/8",
+        "1"
+      ],
+      "hint": "Recall the formula for the tangent of a difference of two angles.",
+      "why": "Each term is arctan(n + 1) − arctan n, so the sum telescopes to π/2 − arctan 1 = π/4.",
+      "from": "Written for Card Room · Series"
+    },
+    {
+      "id": "l3-sinc-power",
+      "lv": 3,
+      "front": "\\(\\lim_{x\\to0}\\left(\\dfrac{\\sin x}{x}\\right)^{1/x^2}\\) = ?",
+      "back": "\\(e^{-1/6}\\)",
+      "wrong": [
+        "\\(1\\)",
+        "\\(e^{-1/3}\\)",
+        "\\(e^{1/6}\\)"
+      ],
+      "hint": "Take the logarithm and use two terms of the sine series.",
+      "why": "sin x / x ≈ 1 − x²/6, so its logarithm is about −x²/6. Dividing by x² leaves −1/6 in the exponent.",
+      "from": "Written for Card Room · Limits"
+    },
+    {
+      "id": "l3-floor-decay",
+      "lv": 3,
+      "front": "\\(\\int_0^\\infty\\lfloor x\\rfloor e^{-x}\\,dx\\) = ? (⌊x⌋ is the greatest integer not exceeding x.)",
+      "back": "\\(\\frac1{e-1}\\)",
+      "wrong": [
+        "\\(1\\)",
+        "\\(\\frac1e\\)",
+        "\\(\\frac e{e-1}\\)"
+      ],
+      "hint": "Build the staircase from steps of height 1, one starting at each positive integer.",
+      "why": "The step that starts at n contributes \\(\\int_n^\\infty e^{-x}\\,dx=e^{-n}\\). Summing over n ≥ 1 gives \\(\\frac{1/e}{1-1/e}=\\frac1{e-1}\\).",
+      "from": "Written for Card Room · Integrals"
+    },
+    {
+      "id": "l3-beta",
+      "lv": 3,
+      "front": "\\(\\int_0^1x^2(1-x)^8\\,dx\\) = ?",
+      "back": "1/495",
+      "wrong": [
+        "1/45",
+        "1/90",
+        "1/165"
+      ],
+      "hint": "Substitute to move the high power onto a single letter before expanding.",
+      "why": "With u = 1 − x it is \\(\\int_0^1(1-2u+u^2)u^8\\,du=\\frac19-\\frac2{10}+\\frac1{11}=\\frac1{495}\\).",
+      "from": "Written for Card Room · Integrals"
+    },
+    {
+      "id": "l3-factorial-root",
+      "lv": 3,
+      "front": "\\(\\lim_{n\\to\\infty}\\dfrac{\\sqrt[n]{n!}}{n}\\) = ?",
+      "back": "1/e",
+      "wrong": [
+        "0",
+        "1/2",
+        "1"
+      ],
+      "hint": "Take the logarithm; it becomes an average of ln(k/n).",
+      "why": "The logarithm is \\(\\frac1n\\sum_{k=1}^n\\ln\\frac kn\\), which tends to \\(\\int_0^1\\ln x\\,dx=-1\\). So the limit is \\(e^{-1}\\).",
+      "from": "Written for Card Room · Limits"
+    },
+    {
+      "id": "l3-log-under",
+      "lv": 3,
+      "front": "\\(\\int_0^1\\dfrac{x^7-1}{\\ln x}\\,dx\\) = ?",
+      "back": "ln 8",
+      "wrong": [
+        "ln 7",
+        "7/8",
+        "1/ln 8"
+      ],
+      "hint": "Replace the 7 by a variable a and differentiate with respect to a.",
+      "why": "If I(a) is the integral with xᵃ, then \\(I'(a)=\\int_0^1x^a\\,dx=\\frac1{a+1}\\) and I(0) = 0. So I(a) = ln(a + 1) and I(7) = ln 8.",
+      "from": "Written for Card Room · Integrals"
+    },
+    {
+      "id": "l3-log-balance",
+      "lv": 3,
+      "front": "\\(\\int_0^\\infty\\dfrac{\\ln x}{1+x^2}\\,dx\\) = ?",
+      "back": "0",
+      "wrong": [
+        "π/4",
+        "−1",
+        "It diverges"
+      ],
+      "hint": "Compare the part from 0 to 1 with the part from 1 to ∞.",
+      "why": "Substituting x → 1/x turns the integral into its own negative. It converges, so it must be 0.",
+      "from": "Written for Card Room · Integrals"
+    },
+    {
+      "id": "l3-least-bending",
+      "lv": 3,
+      "front": "A smooth curve has y(0) = y(1) = 0 and \\(\\int_0^1y\\,dx=1\\). What is the smallest possible value of \\(\\int_0^1(y')^2\\,dx\\)?",
+      "back": "12",
+      "wrong": [
+        "16",
+        "36",
+        "24"
+      ],
+      "hint": "The best curve has a constant second derivative; which kind of curve is that?",
+      "why": "The Euler–Lagrange equation with a fixed area makes y″ constant, so y = 6x(1 − x). Then \\(\\int_0^1 36(1-2x)^2\\,dx=12\\). (A tent shape gives 16.)",
+      "from": "Written for Card Room · Calculus of variations"
     }
   ]
 }

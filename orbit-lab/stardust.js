@@ -86,7 +86,8 @@ void main(){
   if(vPick>.5){o=vec4(r<.5||r>.76?uCyan:vec3(.02,.03,.1),1.);return;}
   float a=vCol.a*(1.-r*r);o=vec4(vCol.rgb*a,a*.75);
 }`;
-function sdGL(canvas,P,onLost){
+/* sets up one buffer of 12-number specks (four sets of three) and one pair of shaders, and frees it all again. Used by Stardust and the Big Bang. */
+function sdChip(canvas,{vert,frag,P,names},onLost){
   const gl=canvas.getContext('webgl2',{alpha:false,antialias:false,depth:true,stencil:false,powerPreference:'low-power'});if(!gl)return null;
   const made=[],keep=(o,del)=>{if(!o)throw new Error('Stardust: no graphics memory');SD_STATS.made++;made.push([o,del]);return o;};
   SD_STATS.made++; // the context itself
@@ -97,7 +98,7 @@ function sdGL(canvas,P,onLost){
     const x=gl.getExtension('WEBGL_lose_context');if(x&&!gl.isContextLost())x.loseContext();canvas.width=canvas.height=1;SD_STATS.freed++;};
   try{
     const prog=keep(gl.createProgram(),'deleteProgram');
-    for(const [type,src] of [[gl.VERTEX_SHADER,SD_VERT.replace(/SD_N/g,SD_DATA.shares)],[gl.FRAGMENT_SHADER,SD_FRAG]]){
+    for(const [type,src] of [[gl.VERTEX_SHADER,vert],[gl.FRAGMENT_SHADER,frag]]){
       const sh=keep(gl.createShader(type),'deleteShader');gl.shaderSource(sh,src);gl.compileShader(sh);
       if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw new Error('Stardust shader: '+gl.getShaderInfoLog(sh));gl.attachShader(prog,sh);}
     gl.linkProgram(prog);if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw new Error('Stardust program: '+gl.getProgramInfoLog(prog));
@@ -105,20 +106,24 @@ function sdGL(canvas,P,onLost){
     const vao=keep(gl.createVertexArray(),'deleteVertexArray');gl.bindVertexArray(vao);
     const buf=keep(gl.createBuffer(),'deleteBuffer');gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,P,gl.DYNAMIC_DRAW);
     for(let k=0;k<4;k++){gl.enableVertexAttribArray(k);gl.vertexAttribPointer(k,3,gl.FLOAT,false,SD_STRIDE*4,k*12);}
-    const U={};for(const n of ['uT','uPx','uGlow','uPick','uKeep','uStay','uDrift','uCyan'])U[n]=gl.getUniformLocation(prog,n);
+    const U={};for(const n of names)U[n]=gl.getUniformLocation(prog,n);
     /* the picked speck sits in front of the rest, so it stays plain to see even inside the white dwarf */
     gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);
-    gl.clearColor(.027,.039,.122,1);gl.uniform3fv(U.uCyan,sdRgb(SD_DATA.colors.pick));
-    const send=i=>gl.bufferSubData(gl.ARRAY_BUFFER,i*SD_STRIDE*4,P,i*SD_STRIDE,SD_STRIDE);
-    return {free,send,load(){gl.bufferSubData(gl.ARRAY_BUFFER,0,P);}, // a new star: same memory, new places
-      size(w,h){const r=Math.min(SD_DPR,window.devicePixelRatio||1),W=Math.max(1,Math.round(w*r)),H=Math.max(1,Math.round(h*r));if(canvas.width!==W||canvas.height!==H){canvas.width=W;canvas.height=H;}gl.viewport(0,0,W,H);},
+    return {gl,U,free,
+      size(w,h){const r=Math.min(SD_DPR,window.devicePixelRatio||1),W=Math.max(1,Math.round(w*r)),H=Math.max(1,Math.round(h*r));if(canvas.width!==W||canvas.height!==H){canvas.width=W;canvas.height=H;}gl.viewport(0,0,W,H);}};
+  }catch(e){free();return null;}
+}
+function sdGL(canvas,P,onLost){
+  const chip=sdChip(canvas,{vert:SD_VERT.replace(/SD_N/g,SD_DATA.shares),frag:SD_FRAG,P,names:['uT','uPx','uGlow','uPick','uKeep','uStay','uDrift','uCyan']},onLost);if(!chip)return null;
+  const {gl,U}=chip;gl.clearColor(.027,.039,.122,1);gl.uniform3fv(U.uCyan,sdRgb(SD_DATA.colors.pick));
+  return {free:chip.free,size:chip.size,send:i=>gl.bufferSubData(gl.ARRAY_BUFFER,i*SD_STRIDE*4,P,i*SD_STRIDE,SD_STRIDE),
+      load(){gl.bufferSubData(gl.ARRAY_BUFFER,0,P);}, // a new star: same memory, new places
       draw(t,count,pick,K){
         /* fewer specks: each one a little bigger and brighter, so the picture looks the same */
         const few=SD_STEPS[0]/count,spread=[.5,.42,.5,.6],leg=Math.min(2,Math.floor(t)),f=sdEase(t-leg);
         gl.uniform1f(U.uT,t);gl.uniform1f(U.uPx,canvas.height/560*Math.sqrt(Math.sqrt(few)));gl.uniform1f(U.uGlow,Math.min(1,(spread[leg]+(spread[leg+1]-spread[leg])*f)*Math.sqrt(few)));
         gl.uniform1i(U.uPick,pick);gl.uniform1i(U.uKeep,K.stay);gl.uniform3fv(U.uStay,sdColor(true,t,K));gl.uniform3fv(U.uDrift,sdColor(false,t,K));
         gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.drawArrays(gl.POINTS,0,count);}};
-  }catch(e){free();return null;}
 }
 
 /* ---------- the plain version: 100 dots, one for each share ---------- */
@@ -139,9 +144,11 @@ function sdStop(){if(sdLive){const s=sdLive;sdLive=null;s.stop();}}
 function startStardust(work){
   sdStop();work.textContent='';keyHandler=null;const again=()=>startStardust(work);
   const body=el('div',{class:'sd-body'});
-  work.append(modeTabs(SD_DATA.modes,SDMODE,k=>{SDMODE=k;again();}),body);
+  work.append(el('div',{class:'sd-tabs'},modeTabs(SD_DATA.modes,SDMODE,k=>{SDMODE=k;again();})),body);
   if(SDMODE==='ten')return sdScene(body,{ten:true});
   if(SDMODE==='hunt')return sdHunt(body,again);
+  if(SDMODE==='log')return startDustLog(body); // dust-log.js
+  if(SDMODE!=='sun')return startStarEnds(SDMODE,body); // black hole, supernova, nebula: star-ends.js
   const inp=numInput({max:3,goLabel:'My guess',onCheck:v=>{const g=parseInt(v,10);
     if(!(g>=0&&g<=SD_DATA.shares)){inp.clear();say('enc',SD_DATA.askTooBig);return;}
     keyHandler=null;SFX.ok();sdScene(body,{guess:g});}});

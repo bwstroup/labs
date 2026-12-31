@@ -65,6 +65,10 @@ for folder, info in rows.items():
     assert page.exists(), f"BATON.md lists {info['app']} but {page} is missing"
     changed = stamp(page, info)
     changed = stamp_assets(page, info) or changed
+    # An app's other pages (such as atlas-lab/globe-test) are stamped too, once they carry the marker.
+    for other in sorted((ROOT / folder).rglob("*.html")) if folder else []:
+        if other != page and START in other.read_text():
+            changed = stamp(other, info) or changed
     print(("stamped " if changed else "already up to date ") + f"{info['app']} {info['version']} {info['date']}")
 
 runpy.run_path(str(ROOT / "tools" / "share_copies.py"), run_name="__main__")

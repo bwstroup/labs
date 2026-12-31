@@ -5,9 +5,10 @@ const PIECE_LOOK = {
   w: { fill: 'url(#g-ivory)', line: '#3a2d22', detail: '#3a2d22', dot: '#3a2d22' },
   b: { fill: 'url(#g-ebony)', line: '#0d0a08', detail: '#e2d3bc', dot: '#efe2cc' }
 };
-function pieceMarkup(set, type, color) {
-  const c = PIECE_LOOK[color], S = PIECE_SETS[set];
-  const shape = ((S.base ? PIECE_BASE : '') + S.pieces[type])
+const pieceMarkup = (set, type, color) => paintShape((PIECE_SETS[set].base ? PIECE_BASE : '') + PIECE_SETS[set].pieces[type], color);
+function paintShape(markup, color) {
+  const c = PIECE_LOOK[color];
+  const shape = markup
     .replace(/class="d"/g, `fill="none" stroke="${c.detail}" stroke-width="2.6"`)
     .replace(/class="e"/g, `fill="${c.dot}" stroke="none"`)
     .replace(/class="u"/g, `fill="${c.detail}" stroke="none"`);
@@ -17,11 +18,15 @@ const drawnSets = new Set();
 function usePieces(set) {
   if (drawnSets.has(set)) return;
   const defs = document.getElementById('piece-defs');
-  let s = drawnSets.size ? '' : `<radialGradient id="g-ivory" cx="36%" cy="28%" r="80%"><stop offset="0" stop-color="#fffdf8"/><stop offset=".6" stop-color="#f1e7d6"/><stop offset="1" stop-color="#d9c7aa"/></radialGradient>
+  let s = document.getElementById('g-ivory') ? '' : `<radialGradient id="g-ivory" cx="36%" cy="28%" r="80%"><stop offset="0" stop-color="#fffdf8"/><stop offset=".6" stop-color="#f1e7d6"/><stop offset="1" stop-color="#d9c7aa"/></radialGradient>
   <radialGradient id="g-ebony" cx="36%" cy="28%" r="80%"><stop offset="0" stop-color="#6a5d53"/><stop offset=".55" stop-color="#352d28"/><stop offset="1" stop-color="#1a1512"/></radialGradient>`;
   for (const t of PIECE_TYPES) for (const c of ['w', 'b']) s += `<symbol id="P-${set}-${c}${t}" viewBox="0 0 100 100">${pieceMarkup(set, t, c)}</symbol>`;
   defs.insertAdjacentHTML('beforeend', s);
   drawnSets.add(set);
+}
+/* Piece Work calls this when a set of his changes, so the next board draws the new shapes. */
+function forgetPieces(set) {
+  if (drawnSets.delete(set)) document.querySelectorAll(`[id^="P-${set}-"]`).forEach(x => x.remove());
 }
 /* One piece on its flat shadow. x and y are the square's top left corner in units. */
 const pieceOn = (set, color, type, x, y) => `<ellipse cx="${x + 52}" cy="${y + 88}" rx="34" ry="6.5" fill="rgba(20,14,8,.3)"/><use class="pc" href="#P-${set}-${color}${type}" x="${x + 3}" y="${y + 3}" width="94" height="94"/>`;

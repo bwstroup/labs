@@ -14,13 +14,13 @@ The Systems Binder (SOP-012) holds the full register, including apps that are no
 | WGT-105 | Vehicle Lot forward page | `vehicle-lot` | Everett | MA, LK | v2 · 2026-12-12 | Merged into WGT-103 |
 | WGT-107 | Wellness Lab | `wellness-lab` | Everett | PE, LS | v7 · 2026-12-20 | Active |
 | WGT-108 | Relationships Lab | `relationships-lab` | Felix | PE | v5 · 2026-12-20 | Active |
-| WGT-109 | Orbit Lab | `orbit-lab` | Felix | MA, ES | v22 · 2026-12-26 | Active |
+| WGT-109 | Orbit Lab | `orbit-lab` | Felix | MA, ES | v27 · 2026-12-28 | Active |
 | WGT-110 | Data Lab | `data-lab` | Felix | MA | v2 · 2026-12-17 | Active |
-| WGT-111 | Time Lab | `time-lab` | Felix | MA, LK, ES | v3 · 2026-12-23 | Active |
-| WGT-112 | Money Lab | `money-lab` | Felix | LK, MA | v2 · 2026-12-13 | Active |
+| WGT-111 | Time Lab | `time-lab` | Felix | MA, LK, ES | v4 · 2026-12-27 | Active |
+| WGT-112 | Money Lab | `money-lab` | Felix | LK, MA | v3 · 2026-12-27 | Active |
 | WGT-114 | Science Lab | `science-exploration` | Felix | PS, ES | v1 · 2026-11-18 | Active |
 | WGT-115 | Energy Lab | `energy-lab` | Felix | PS | v1 · 2026-11-23 | Active |
-| WGT-116 | Earth Lab | `earth-lab` | Felix | ES | v6 · 2026-12-27 | Active |
+| WGT-116 | Earth Lab | `earth-lab` | Felix | ES | v8 · 2026-12-27 | Active |
 | WGT-117 | Gizmo Lab | `gizmo-lab` | Felix | EN, PS | v5 · 2026-11-04 | Active |
 | WGT-118 | Build Lab | `build-lab` | Felix | EN, MA | v1 · 2026-11-08 | Active |
 | WGT-119 | Wild Lab | `wild-lab` | Felix | LS | v12 · 2026-12-27 | Active |
@@ -30,14 +30,15 @@ The Systems Binder (SOP-012) holds the full register, including apps that are no
 | WGT-123 | Behavior Lab | `behavior-lab` | Felix | PE | v1 · 2026-11-23 | Active |
 | WGT-124 | Word Lab | `word-lab` | Felix | LA, WL | v2 · 2026-12-02 | Active |
 | WGT-125 | Logic Lab | `logic-lab` | Felix | LG | v1 · 2026-10-31 | Active |
-| WGT-126 | Chess Lab | `chess-lab` | Felix, Bryan | LG | v5 · 2026-12-26 | Active |
+| WGT-126 | Chess Lab | `chess-lab` | Felix, Bryan | LG | v6 · 2026-12-27 | Active |
 | WGT-127 | Engineering Lab | `engineering-lab` | Bryan | EN, PS, MA | v3 · 2026-12-10 | Active |
-| WGT-128 | Matter and Motion | `matter-and-motion` | Bryan | PS, MA | v12 · 2026-12-22 | Active |
-| WGT-129 | Code Lab | `code-lab` | Bryan | CS | v8 · 2026-12-23 | Active |
+| WGT-128 | Matter and Motion | `matter-and-motion` | Bryan | PS, MA | v13 · 2026-12-30 | Active |
+| WGT-129 | Code Lab | `code-lab` | Bryan | CS | v9 · 2026-12-30 | Active |
 | WGT-135 | Sound Atlas | `sound-atlas` | Bryan | WL | v5 · 2026-12-09 | Active |
-| WGT-145 | Life Lab | `life-lab` | Bryan | LS | v4 · 2026-12-20 | Active |
+| WGT-145 | Life Lab | `life-lab` | Bryan | LS | v5 · 2026-12-28 | Active |
 | WGT-146 | Pattern Lab | `pattern-lab` | Felix | MA | v2 · 2026-12-20 | Active |
-| WGT-147 | Card Room | `card-room` | Bryan | MA, WL, LA, AR, PS, LS, ES | v8 · 2026-12-27 | Active |
+| WGT-147 | Card Room | `card-room` | Bryan | MA, WL, LA, AR, PS, LS, ES | v15 · 2026-12-31 | Active |
+| WGT-148 | Atlas Lab | `atlas-lab` | Felix | HC, ES | v1 · 2026-12-28 | In test |
 
 ## Concept library
 

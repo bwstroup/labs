@@ -9,6 +9,11 @@
     "Matter and Motion",
     "Number Lab"
   ],
+  "levels": [
+    "Radians, ratios and familiar angles",
+    "Identities, equations and triangles",
+    "Puzzles, series and long sums"
+  ],
   "cards": [
     {
       "id": "t1-rolling-wheel",
@@ -21,7 +26,9 @@
         "360 metres"
       ],
       "answer": 1,
-      "from": "Math Lab · Turns, degrees and radians"
+      "from": "Math Lab · Turns, degrees and radians",
+      "lv": 1,
+      "hint": "One full turn lays the whole rim out along the ground."
     },
     {
       "id": "t1-radian",
@@ -32,7 +39,8 @@
         "The angle whose chord equals the radius (chord ÷ radius); a full turn is \\(6\\).",
         "The angle whose arc equals the diameter (arc ÷ diameter); a full turn is \\(\\pi\\).",
         "The angle whose arc equals the radius (arc ÷ radius); a full turn is \\(\\pi\\)."
-      ]
+      ],
+      "lv": 1
     },
     {
       "id": "t1-arc-length",
@@ -43,7 +51,9 @@
         "\\(s=r\\theta\\), with θ in degrees.",
         "\\(s=\\frac12r^2\\theta\\), with θ in radians.",
         "\\(s=2\\pi r\\theta\\), with θ in radians."
-      ]
+      ],
+      "lv": 1,
+      "hint": "Test it on a full turn."
     },
     {
       "id": "t1-deg-to-rad",
@@ -54,7 +64,9 @@
         "Multiply by \\(180/\\pi\\).",
         "Multiply by \\(\\pi/360\\).",
         "Multiply by \\(2\\pi/180\\)."
-      ]
+      ],
+      "lv": 1,
+      "hint": "Test the rule on 180°."
     },
     {
       "id": "pl-trig-quarter",
@@ -67,7 +79,9 @@
         "90"
       ],
       "answer": 2,
-      "from": "Math Lab · Find my level: Trigonometry"
+      "from": "Math Lab · Find my level: Trigonometry",
+      "lv": 1,
+      "hint": "Share 360 into four."
     },
     {
       "id": "pl-trig-180",
@@ -80,7 +94,9 @@
         "\\(\\pi/2\\)"
       ],
       "answer": 0,
-      "from": "Math Lab · Find my level: Trigonometry"
+      "from": "Math Lab · Find my level: Trigonometry",
+      "lv": 1,
+      "hint": "A full turn is 2π."
     },
     {
       "id": "t2-ladder",
@@ -93,7 +109,9 @@
         "10 m"
       ],
       "answer": 1,
-      "from": "Math Lab · Right triangles as shadows"
+      "from": "Math Lab · Right triangles as shadows",
+      "lv": 1,
+      "hint": "The height is opposite the 60° angle and the ladder is the hypotenuse."
     },
     {
       "id": "t2-sohcahtoa",
@@ -105,29 +123,8 @@
         "\\(\\sin\\theta=\\frac{\\text{adj}}{\\text{hyp}}\\), \\(\\cos\\theta=\\frac{\\text{opp}}{\\text{hyp}}\\), \\(\\tan\\theta=\\frac{\\text{opp}}{\\text{adj}}\\)",
         "\\(\\sin\\theta=\\frac{\\text{opp}}{\\text{hyp}}\\), \\(\\cos\\theta=\\frac{\\text{adj}}{\\text{hyp}}\\), \\(\\tan\\theta=\\frac{\\text{adj}}{\\text{opp}}\\)",
         "\\(\\sin\\theta=\\frac{\\text{hyp}}{\\text{opp}}\\), \\(\\cos\\theta=\\frac{\\text{hyp}}{\\text{adj}}\\), \\(\\tan\\theta=\\frac{\\text{opp}}{\\text{adj}}\\)"
-      ]
-    },
-    {
-      "id": "t2-similar",
-      "front": "Why do the trig ratios depend only on the angle, not on the size of the triangle?",
-      "back": "Triangles with the same angles are similar, so they share the same side ratios.",
-      "from": "Math Lab · Right triangles as shadows",
-      "wrong": [
-        "Triangles with the same angles are congruent, so they have exactly the same side lengths.",
-        "Triangles with the same angles have the same area, so their sides must balance out.",
-        "Triangles with the same hypotenuse are similar, so they share the same side ratios."
-      ]
-    },
-    {
-      "id": "t2-pythag-identity",
-      "front": "Where does \\(\\sin^2\\theta+\\cos^2\\theta=1\\) come from?",
-      "back": "Pythagoras, \\(a^2+b^2=c^2\\), divided by \\(c^2\\).",
-      "from": "Math Lab · Right triangles as shadows",
-      "wrong": [
-        "Pythagoras, \\(a^2+b^2=c^2\\), divided by \\(a^2\\).",
-        "Pythagoras, \\(a^2+b^2=c^2\\), multiplied by \\(c^2\\).",
-        "Pythagoras, \\(a+b=c\\), with both sides squared."
-      ]
+      ],
+      "lv": 1
     },
     {
       "id": "pl-trig-345",
@@ -140,19 +137,9 @@
         "0.6"
       ],
       "answer": 2,
-      "from": "Math Lab · Find my level: Trigonometry"
-    },
-    {
-      "id": "m2-components",
-      "front": "A force F acts at angle θ to the horizontal. What are its horizontal and vertical components?",
-      "back": "F cos θ across and F sin θ up.",
-      "why": "cos goes with the side next to the angle, sin with the side across from it.",
-      "from": "Engineering Lab · Trigonometry and the unit circle",
-      "wrong": [
-        "F sin θ across and F cos θ up.",
-        "F cos θ across and F tan θ up.",
-        "F / cos θ across and F / sin θ up."
-      ]
+      "from": "Math Lab · Find my level: Trigonometry",
+      "lv": 1,
+      "hint": "The hypotenuse is always the longest side."
     },
     {
       "id": "t3-three-quarters",
@@ -165,19 +152,9 @@
         "−1"
       ],
       "answer": 2,
-      "from": "Math Lab · The wheel: sine as a height"
-    },
-    {
-      "id": "t3-wheel-def",
-      "front": "A point rides a wheel of radius 1, turned through angle θ from three o'clock. Where is it?",
-      "back": "At \\((\\cos\\theta,\\sin\\theta)\\): cosine across, sine up.",
-      "why": "Plot its height against the angle and you draw the sine curve.",
       "from": "Math Lab · The wheel: sine as a height",
-      "wrong": [
-        "At \\((\\sin\\theta,\\cos\\theta)\\): sine across, cosine up.",
-        "At \\((\\cos\\theta,\\tan\\theta)\\): cosine across, tangent up.",
-        "At \\((\\theta,\\sin\\theta)\\): angle across, sine up."
-      ]
+      "lv": 1,
+      "hint": "Follow the point: top, left, then where?"
     },
     {
       "id": "t3-signs",
@@ -188,18 +165,9 @@
         "Sine in I and IV; cosine in I and II.",
         "Sine in I and III; cosine in I and IV.",
         "Sine in I and II; cosine in I and III."
-      ]
-    },
-    {
-      "id": "t3-arcsine",
-      "front": "Why does arcsine have to choose one answer?",
-      "back": "Every height is reached twice per turn.",
-      "from": "Math Lab · The wheel: sine as a height",
-      "wrong": [
-        "Some heights are never reached.",
-        "Every angle has two different sines.",
-        "Every height is reached just once per turn."
-      ]
+      ],
+      "lv": 1,
+      "hint": "Sine is the height and cosine is the across value."
     },
     {
       "id": "pl-trig-sin30",
@@ -212,7 +180,508 @@
         "\\(\\tfrac12\\)"
       ],
       "answer": 2,
-      "from": "Math Lab · Find my level: Trigonometry"
+      "from": "Math Lab · Find my level: Trigonometry",
+      "lv": 1,
+      "hint": "Change the angle to degrees and halve an equilateral triangle."
+    },
+    {
+      "id": "t3-period-2pi",
+      "front": "Why does \\(\\sin(\\theta+2\\pi)=\\sin\\theta\\)?",
+      "back": "One more full turn brings the point back to the same place.",
+      "from": "Math Lab · The wheel: sine as a height",
+      "wrong": [
+        "Half a turn more brings the point to the opposite side at the same height.",
+        "Sine is a linear function, and the sine of \\(2\\pi\\) adds nothing to it.",
+        "A full turn flips the sign of the height twice, once for each \\(\\pi/2\\)."
+      ],
+      "lv": 1,
+      "hint": "Think of the point on the wheel."
+    },
+    {
+      "id": "l1-cos0-sin0",
+      "lv": 1,
+      "front": "What is cos 0 + sin 0?",
+      "back": "1",
+      "wrong": [
+        "0",
+        "√2",
+        "2"
+      ],
+      "hint": "Where on the unit circle does the point start?",
+      "why": "The point starts at (1, 0), so cos 0 = 1 and sin 0 = 0.",
+      "from": "Written for Card Room · Unit circle"
+    },
+    {
+      "id": "l1-60-rad",
+      "lv": 1,
+      "front": "Write 60° in radians.",
+      "back": "\\(\\frac{\\pi}{3}\\)",
+      "wrong": [
+        "\\(\\frac{\\pi}{6}\\)",
+        "\\(\\frac{\\pi}{4}\\)",
+        "\\(\\frac{2\\pi}{3}\\)"
+      ],
+      "hint": "180° is π radians.",
+      "why": "60 is one third of 180, so it is one third of π.",
+      "from": "Written for Card Room · Radians and degrees"
+    },
+    {
+      "id": "l1-3pi4-deg",
+      "lv": 1,
+      "front": "Write \\(\\frac{3\\pi}{4}\\) radians in degrees.",
+      "back": "135°",
+      "wrong": [
+        "67.5°",
+        "120°",
+        "270°"
+      ],
+      "hint": "Put 180° in place of π.",
+      "why": "\\(\\frac34\\times180=135\\).",
+      "from": "Written for Card Room · Radians and degrees"
+    },
+    {
+      "id": "l1-cos180",
+      "lv": 1,
+      "front": "What is cos 180°?",
+      "back": "−1",
+      "wrong": [
+        "−½",
+        "0",
+        "1"
+      ],
+      "hint": "Cosine is the across value after half a turn.",
+      "why": "Half a turn takes the point to (−1, 0).",
+      "from": "Written for Card Room · Unit circle"
+    },
+    {
+      "id": "l1-cos60",
+      "lv": 1,
+      "front": "What is cos 60°?",
+      "back": "\\(\\frac12\\)",
+      "wrong": [
+        "0",
+        "\\(\\frac{\\sqrt2}{2}\\)",
+        "\\(\\frac{\\sqrt3}{2}\\)"
+      ],
+      "hint": "Cut an equilateral triangle in half and look at the flat side.",
+      "why": "Half of an equilateral triangle of side 1 has hypotenuse 1 and base ½ next to the 60° angle.",
+      "from": "Written for Card Room · Unit circle"
+    },
+    {
+      "id": "l1-tan45",
+      "lv": 1,
+      "front": "What is tan 45°?",
+      "back": "1",
+      "wrong": [
+        "½",
+        "\\(\\frac{\\sqrt2}{2}\\)",
+        "√2"
+      ],
+      "hint": "Draw a right triangle with two equal legs.",
+      "why": "The opposite and adjacent legs are equal, so their ratio is 1.",
+      "from": "Written for Card Room · Right triangles"
+    },
+    {
+      "id": "l1-cos-5-12-13",
+      "lv": 1,
+      "front": "A right triangle has legs 5 and 12 and hypotenuse 13. What is the cosine of the angle next to the leg of length 5?",
+      "back": "\\(\\frac{5}{13}\\)",
+      "wrong": [
+        "\\(\\frac{5}{12}\\)",
+        "\\(\\frac{12}{13}\\)",
+        "\\(\\frac{13}{5}\\)"
+      ],
+      "hint": "Cosine compares the leg beside the angle with the hypotenuse.",
+      "why": "Adjacent over hypotenuse is 5/13.",
+      "from": "Written for Card Room · Right triangles"
+    },
+    {
+      "id": "l1-tan-8-15-17",
+      "lv": 1,
+      "front": "A right triangle has legs 8 and 15 and hypotenuse 17. What is the tangent of the angle opposite the leg of length 8?",
+      "back": "\\(\\frac{8}{15}\\)",
+      "wrong": [
+        "\\(\\frac{8}{17}\\)",
+        "\\(\\frac{15}{17}\\)",
+        "\\(\\frac{15}{8}\\)"
+      ],
+      "hint": "Tangent does not use the hypotenuse.",
+      "why": "Opposite over adjacent is 8/15.",
+      "from": "Written for Card Room · Right triangles"
+    },
+    {
+      "id": "l1-hyp-20",
+      "lv": 1,
+      "front": "A right triangle has hypotenuse 20 and an angle of 30°. How long is the side opposite that angle?",
+      "back": "10",
+      "wrong": [
+        "10√2",
+        "10√3",
+        "40"
+      ],
+      "hint": "Which ratio links the opposite side and the hypotenuse?",
+      "why": "20 × sin 30° = 20 × ½ = 10.",
+      "from": "Written for Card Room · Right triangles"
+    },
+    {
+      "id": "l1-shadow",
+      "lv": 1,
+      "front": "On level ground, an upright 10 m pole casts a shadow 10 m long. How high is the sun above the horizon, in degrees?",
+      "back": "45°",
+      "wrong": [
+        "30°",
+        "60°",
+        "90°"
+      ],
+      "hint": "Compare the two legs of the triangle.",
+      "why": "tan θ = 10/10 = 1, so θ = 45°.",
+      "from": "Written for Card Room · Right triangles"
+    },
+    {
+      "id": "l1-cos-from-sin",
+      "lv": 1,
+      "front": "For an acute angle θ, \\(\\sin\\theta=\\frac{5}{13}\\). What is cos θ?",
+      "back": "\\(\\frac{12}{13}\\)",
+      "wrong": [
+        "\\(\\frac{5}{12}\\)",
+        "\\(\\frac{8}{13}\\)",
+        "\\(\\frac{144}{169}\\)"
+      ],
+      "hint": "Find the missing leg of the triangle.",
+      "why": "The other leg is √(169 − 25) = 12, so cos θ = 12/13.",
+      "from": "Written for Card Room · Right triangles"
+    },
+    {
+      "id": "l1-cofunction",
+      "lv": 1,
+      "front": "Sin 40° equals the cosine of which acute angle?",
+      "back": "50°",
+      "wrong": [
+        "40°",
+        "60°",
+        "80°"
+      ],
+      "hint": "In a right triangle the two acute angles share the same three sides.",
+      "why": "The side opposite 40° is adjacent to the other angle, 90° − 40° = 50°.",
+      "from": "Written for Card Room · Right triangles"
+    },
+    {
+      "id": "l1-squares-20-70",
+      "lv": 1,
+      "front": "What is sin² 20° + sin² 70°?",
+      "back": "1",
+      "wrong": [
+        "0",
+        "½",
+        "2"
+      ],
+      "hint": "Rewrite sin 70° as a cosine.",
+      "why": "sin 70° = cos 20°, and sin² 20° + cos² 20° = 1.",
+      "from": "Written for Card Room · Identities"
+    },
+    {
+      "id": "l1-max-wave",
+      "lv": 1,
+      "front": "What is the greatest value of 3 sin x + 2?",
+      "back": "5",
+      "wrong": [
+        "2",
+        "3",
+        "6"
+      ],
+      "hint": "What is the greatest value of sin x alone?",
+      "why": "sin x reaches 1 at most, giving 3 + 2 = 5.",
+      "from": "Written for Card Room · Waves"
+    },
+    {
+      "id": "l1-min-wave",
+      "lv": 1,
+      "front": "What is the least value of 5 − 2 cos x?",
+      "back": "3",
+      "wrong": [
+        "−2",
+        "5",
+        "7"
+      ],
+      "hint": "To make the result small, take away as much as you can.",
+      "why": "The most that can be taken away is 2 × 1, leaving 3.",
+      "from": "Written for Card Room · Waves"
+    },
+    {
+      "id": "l1-cos-minus60",
+      "lv": 1,
+      "front": "What is the cosine of −60°?",
+      "back": "\\(\\frac12\\)",
+      "wrong": [
+        "\\(-\\frac{\\sqrt3}{2}\\)",
+        "\\(-\\frac12\\)",
+        "\\(\\frac{\\sqrt3}{2}\\)"
+      ],
+      "hint": "Turning the other way changes the height. Does it change the across value?",
+      "why": "cos(−x) = cos x, so the answer is cos 60° = ½.",
+      "from": "Written for Card Room · Unit circle"
+    },
+    {
+      "id": "l1-sin150",
+      "lv": 1,
+      "front": "What is sin 150°?",
+      "back": "\\(\\frac12\\)",
+      "wrong": [
+        "\\(-\\frac{\\sqrt3}{2}\\)",
+        "\\(-\\frac12\\)",
+        "\\(\\frac{\\sqrt3}{2}\\)"
+      ],
+      "hint": "Which angle in the first quarter has the same height?",
+      "why": "150° is 30° short of half a turn, at the same height as 30°.",
+      "from": "Written for Card Room · Unit circle"
+    },
+    {
+      "id": "l1-cos120",
+      "lv": 1,
+      "front": "What is cos 120°?",
+      "back": "\\(-\\frac12\\)",
+      "wrong": [
+        "\\(-\\frac{\\sqrt3}{2}\\)",
+        "\\(\\frac12\\)",
+        "\\(\\frac{\\sqrt3}{2}\\)"
+      ],
+      "hint": "Is the point to the left or right of center, and how far is it from the half-turn position?",
+      "why": "120° is the mirror image of 60° in the vertical axis, so its cosine is −½.",
+      "from": "Written for Card Room · Unit circle"
+    },
+    {
+      "id": "l1-quadrant-500",
+      "lv": 1,
+      "front": "Angles are measured counterclockwise from the positive x-axis. In which quadrant does 500° point?",
+      "back": "II",
+      "wrong": [
+        "I",
+        "III",
+        "IV"
+      ],
+      "hint": "Take off full turns first.",
+      "why": "500 − 360 = 140, which is between 90 and 180.",
+      "from": "Written for Card Room · Unit circle"
+    },
+    {
+      "id": "l1-coterminal",
+      "lv": 1,
+      "front": "Which angle between 0° and 360° points the same way as −75°?",
+      "back": "285°",
+      "wrong": [
+        "75°",
+        "105°",
+        "255°"
+      ],
+      "hint": "Adding a full turn changes nothing.",
+      "why": "−75 + 360 = 285.",
+      "from": "Written for Card Room · Unit circle"
+    },
+    {
+      "id": "l1-arc",
+      "lv": 1,
+      "front": "A circle has radius 6 cm. How long is the arc cut off by a central angle of 1.5 radians?",
+      "back": "9 cm",
+      "wrong": [
+        "4 cm",
+        "18 cm",
+        "27 cm"
+      ],
+      "hint": "A radian marks off one radius of arc.",
+      "why": "1.5 radius-lengths of 6 cm each make 9 cm.",
+      "from": "Written for Card Room · Radians and degrees"
+    },
+    {
+      "id": "l1-sector",
+      "lv": 1,
+      "front": "A sector has radius 6 cm and angle 1 radian. What is its area?",
+      "back": "18 cm²",
+      "wrong": [
+        "3 cm²",
+        "6 cm²",
+        "36 cm²"
+      ],
+      "hint": "What fraction of the whole circle is 1 radian?",
+      "why": "The fraction is 1/(2π), and 36π/(2π) = 18.",
+      "from": "Written for Card Room · Radians and degrees"
+    },
+    {
+      "id": "l1-period-half",
+      "lv": 1,
+      "front": "What is the period of y = sin(x/2), with x in radians?",
+      "back": "4π",
+      "wrong": [
+        "\\(\\frac{\\pi}{2}\\)",
+        "π",
+        "2π"
+      ],
+      "hint": "Halving x makes the wave run at half speed.",
+      "why": "x/2 must grow by 2π, so x must grow by 4π.",
+      "from": "Written for Card Room · Waves"
+    },
+    {
+      "id": "l1-arcsin1",
+      "lv": 1,
+      "front": "What is arcsin 1, in radians?",
+      "back": "\\(\\frac{\\pi}{2}\\)",
+      "wrong": [
+        "\\(\\frac{\\pi}{4}\\)",
+        "1",
+        "π"
+      ],
+      "hint": "At which point of the wheel is the height 1?",
+      "why": "The height is 1 after a quarter turn, which is π/2.",
+      "from": "Written for Card Room · Inverse functions"
+    },
+    {
+      "id": "l1-arccos-minus1",
+      "lv": 1,
+      "front": "What is arccos(−1), in radians?",
+      "back": "π",
+      "wrong": [
+        "−π",
+        "0",
+        "\\(\\frac{\\pi}{2}\\)"
+      ],
+      "hint": "Arccos gives an angle from 0 to π.",
+      "why": "cos π = −1, and π is in the allowed range.",
+      "from": "Written for Card Room · Inverse functions"
+    },
+    {
+      "id": "l1-sec60",
+      "lv": 1,
+      "front": "Sec x means 1/cos x. What is sec 60°?",
+      "back": "2",
+      "wrong": [
+        "\\(\\frac12\\)",
+        "\\(\\frac{2}{\\sqrt3}\\)",
+        "√2"
+      ],
+      "hint": "Find the cosine first, then turn it over.",
+      "why": "cos 60° = ½, so sec 60° = 2.",
+      "from": "Written for Card Room · Right triangles"
+    },
+    {
+      "id": "l1-line-angle",
+      "lv": 1,
+      "front": "What acute angle does the line y = √3 x make with the x-axis?",
+      "back": "60°",
+      "wrong": [
+        "30°",
+        "45°",
+        "75°"
+      ],
+      "hint": "Slope is rise over run. Which ratio is that?",
+      "why": "The slope is tan θ = √3, so θ = 60°.",
+      "from": "Written for Card Room · Right triangles"
+    },
+    {
+      "id": "l1-count-half",
+      "lv": 1,
+      "front": "How many values of x with 0 ≤ x < 4π (radians) satisfy sin x = ½?",
+      "back": "4",
+      "wrong": [
+        "1",
+        "2",
+        "8"
+      ],
+      "hint": "Count for one turn, then see how many turns there are.",
+      "why": "The height ½ is reached twice per turn, and there are two turns.",
+      "from": "Written for Card Room · Equations"
+    },
+    {
+      "id": "l1-spin-rate",
+      "lv": 1,
+      "front": "A wheel makes 3 full turns every second. How many radians does it turn through each second?",
+      "back": "6π",
+      "wrong": [
+        "3π",
+        "9π",
+        "12π"
+      ],
+      "hint": "How many radians are in one turn?",
+      "why": "3 × 2π = 6π.",
+      "from": "Written for Card Room · Radians and degrees"
+    },
+    {
+      "id": "l1-double-15",
+      "lv": 1,
+      "front": "What is 2 sin 15° cos 15°?",
+      "back": "\\(\\frac12\\)",
+      "wrong": [
+        "\\(\\frac{1}{4}\\)",
+        "\\(\\frac{\\sqrt3}{2}\\)",
+        "1"
+      ],
+      "hint": "This is one side of the double-angle formula.",
+      "why": "2 sin a cos a = sin 2a, so this is sin 30° = ½.",
+      "from": "Written for Card Room · Identities"
+    },
+    {
+      "id": "t2-similar",
+      "front": "Why do the trig ratios depend only on the angle, not on the size of the triangle?",
+      "back": "Triangles with the same angles are similar, so they share the same side ratios.",
+      "from": "Math Lab · Right triangles as shadows",
+      "wrong": [
+        "Triangles with the same angles are congruent, so they have exactly the same side lengths.",
+        "Triangles with the same angles have the same area, so their sides must balance out.",
+        "Triangles with the same hypotenuse are similar, so they share the same side ratios."
+      ],
+      "lv": 2
+    },
+    {
+      "id": "t2-pythag-identity",
+      "front": "Where does \\(\\sin^2\\theta+\\cos^2\\theta=1\\) come from?",
+      "back": "Pythagoras, \\(a^2+b^2=c^2\\), divided by \\(c^2\\).",
+      "from": "Math Lab · Right triangles as shadows",
+      "wrong": [
+        "Pythagoras, \\(a^2+b^2=c^2\\), divided by \\(a^2\\).",
+        "Pythagoras, \\(a^2+b^2=c^2\\), multiplied by \\(c^2\\).",
+        "Pythagoras, \\(a+b=c\\), with both sides squared."
+      ],
+      "lv": 2,
+      "hint": "Which side do sine and cosine have on the bottom?"
+    },
+    {
+      "id": "m2-components",
+      "front": "A force F acts at angle θ to the horizontal. What are its horizontal and vertical components?",
+      "back": "F cos θ across and F sin θ up.",
+      "why": "cos goes with the side next to the angle, sin with the side across from it.",
+      "from": "Engineering Lab · Trigonometry and the unit circle",
+      "wrong": [
+        "F sin θ across and F cos θ up.",
+        "F cos θ across and F tan θ up.",
+        "F / cos θ across and F / sin θ up."
+      ],
+      "lv": 2,
+      "hint": "The force is the hypotenuse of a right triangle."
+    },
+    {
+      "id": "t3-wheel-def",
+      "front": "A point rides a wheel of radius 1, turned through angle θ from three o'clock. Where is it?",
+      "back": "At \\((\\cos\\theta,\\sin\\theta)\\): cosine across, sine up.",
+      "why": "Plot its height against the angle and you draw the sine curve.",
+      "from": "Math Lab · The wheel: sine as a height",
+      "wrong": [
+        "At \\((\\sin\\theta,\\cos\\theta)\\): sine across, cosine up.",
+        "At \\((\\cos\\theta,\\tan\\theta)\\): cosine across, tangent up.",
+        "At \\((\\theta,\\sin\\theta)\\): angle across, sine up."
+      ],
+      "lv": 2,
+      "hint": "Test it at θ = 0."
+    },
+    {
+      "id": "t3-arcsine",
+      "front": "Why does arcsine have to choose one answer?",
+      "back": "Almost every height is reached twice per turn.",
+      "from": "Math Lab · The wheel: sine as a height",
+      "wrong": [
+        "Some heights are never reached.",
+        "Every angle has two different sines.",
+        "Almost every height is reached once per turn."
+      ],
+      "lv": 2,
+      "hint": "Draw a level line across the wheel."
     },
     {
       "id": "mm-wheel-peak",
@@ -224,18 +693,9 @@
         "Height 1, and at that instant it is rising fastest.",
         "Height 0, and at that instant it is rising fastest.",
         "Height 0, and for that instant it is not changing."
-      ]
-    },
-    {
-      "id": "t3-period-2pi",
-      "front": "Why does \\(\\sin(\\theta+2\\pi)=\\sin\\theta\\)?",
-      "back": "One more full turn brings the point back to the same place.",
-      "from": "Math Lab · The wheel: sine as a height",
-      "wrong": [
-        "Half a turn more brings the point to the opposite side at the same height.",
-        "Sine is a linear function, and the sine of \\(2\\pi\\) adds nothing to it.",
-        "A full turn flips the sign of the height twice, once for each \\(\\pi/2\\)."
-      ]
+      ],
+      "lv": 2,
+      "hint": "Which way is the point moving at the top of the wheel?"
     },
     {
       "id": "t4-period-sin2x",
@@ -248,7 +708,9 @@
         "\\(4\\pi\\)"
       ],
       "answer": 1,
-      "from": "Math Lab · Unrolling the wheel: waves"
+      "from": "Math Lab · Unrolling the wheel: waves",
+      "lv": 2,
+      "hint": "How far must x go for 2x to cover a full turn?"
     },
     {
       "id": "t4-dials",
@@ -259,18 +721,22 @@
         "A the rate, B the size (amplitude), C the starting point.",
         "A the size (amplitude), B the starting point, C the rate.",
         "A the size (amplitude), B the rate, C the average height."
-      ]
+      ],
+      "lv": 2,
+      "hint": "Change one letter at a time and picture the curve."
     },
     {
       "id": "t4-period-shift",
-      "front": "Period and shift of \\(y=A\\sin(Bx+C)\\)?",
+      "front": "Period and shift of \\(y=A\\sin(Bx+C)\\), with B positive?",
       "back": "Period \\(2\\pi/B\\); shift \\(-C/B\\).",
       "from": "Math Lab · Unrolling the wheel: waves",
       "wrong": [
         "Period \\(B/2\\pi\\); shift \\(-C/B\\).",
         "Period \\(2\\pi B\\); shift \\(-C\\).",
         "Period \\(2\\pi/B\\); shift \\(C/A\\)."
-      ]
+      ],
+      "lv": 2,
+      "hint": "Find where Bx + C equals 0 and where it equals 2π."
     },
     {
       "id": "t4-cos-sine",
@@ -281,7 +747,9 @@
         "Cosine is sine started half a turn early.",
         "Cosine is sine started a quarter turn late.",
         "Cosine is sine turned upside down, with no shift."
-      ]
+      ],
+      "lv": 2,
+      "hint": "Compare the two waves at x = 0."
     },
     {
       "id": "gate-wave-speed",
@@ -292,7 +760,9 @@
         "speed = frequency ÷ wavelength, \\(c=\\nu/\\lambda\\); angular frequency \\(\\omega=2\\pi\\nu\\).",
         "speed = wavelength ÷ frequency, \\(c=\\lambda/\\nu\\); angular frequency \\(\\omega=2\\pi\\nu\\).",
         "speed = frequency × wavelength, \\(c=\\nu\\lambda\\); angular frequency \\(\\omega=\\nu/2\\pi\\)."
-      ]
+      ],
+      "lv": 2,
+      "hint": "Check the units: meters per second."
     },
     {
       "id": "t5-not-linear",
@@ -305,7 +775,9 @@
         "Only for special angles, for example when a or b is 0"
       ],
       "answer": 2,
-      "from": "Math Lab · Identities: turning twice"
+      "from": "Math Lab · Identities: turning twice",
+      "lv": 2,
+      "hint": "Try a = b = 90°, then try b = 0."
     },
     {
       "id": "t5-sin-sum",
@@ -316,7 +788,9 @@
         "\\(\\sin a\\cos b-\\cos a\\sin b\\)",
         "\\(\\cos a\\cos b-\\sin a\\sin b\\)",
         "\\(\\sin a\\sin b+\\cos a\\cos b\\)"
-      ]
+      ],
+      "lv": 2,
+      "hint": "Test your choice with b = 0, then with a = 0."
     },
     {
       "id": "pl-trig-cos-sum",
@@ -329,7 +803,9 @@
         "\\(\\cos a\\cos b-\\sin a\\sin b\\)"
       ],
       "answer": 2,
-      "from": "Math Lab · Find my level: Trigonometry"
+      "from": "Math Lab · Find my level: Trigonometry",
+      "lv": 2,
+      "hint": "Test your choice with a = b = 90°."
     },
     {
       "id": "t5-double",
@@ -341,19 +817,9 @@
         "\\(\\sin2a=2\\sin a\\cos a\\), \\(\\cos2a=\\cos^2a+\\sin^2a\\).",
         "\\(\\sin2a=\\sin a\\cos a\\), \\(\\cos2a=\\cos^2a-\\sin^2a\\).",
         "\\(\\sin2a=2\\sin a\\cos a\\), \\(\\cos2a=\\sin^2a-\\cos^2a\\)."
-      ]
-    },
-    {
-      "id": "nl-triple-cos",
-      "front": "Use Euler's formula to find \\(\\cos3\\theta\\) in terms of \\(\\cos\\theta\\).",
-      "back": "\\(\\cos3\\theta=4\\cos^3\\theta-3\\cos\\theta\\)",
-      "why": "\\(\\cos3\\theta+i\\sin3\\theta=(\\cos\\theta+i\\sin\\theta)^3\\); keep the real part and use \\(\\sin^2=1-\\cos^2\\).",
-      "from": "Number Lab · Euler's identity",
-      "wrong": [
-        "\\(\\cos3\\theta=3\\cos\\theta-4\\cos^3\\theta\\)",
-        "\\(\\cos3\\theta=4\\cos^3\\theta+3\\cos\\theta\\)",
-        "\\(\\cos3\\theta=3\\cos^3\\theta-4\\cos\\theta\\)"
-      ]
+      ],
+      "lv": 2,
+      "hint": "Set both angles equal in the addition formulas."
     },
     {
       "id": "t6-small-angle",
@@ -366,29 +832,9 @@
         "1"
       ],
       "answer": 1,
-      "from": "Math Lab · Crossings and the sine series"
-    },
-    {
-      "id": "t6-sine-series",
-      "front": "Write sin x as a power series.",
-      "back": "\\(\\sin x=x-\\frac{x^3}{3!}+\\frac{x^5}{5!}-\\frac{x^7}{7!}+\\cdots\\), x in radians.",
       "from": "Math Lab · Crossings and the sine series",
-      "wrong": [
-        "\\(\\sin x=x+\\frac{x^3}{3!}+\\frac{x^5}{5!}+\\frac{x^7}{7!}+\\cdots\\), x in radians.",
-        "\\(\\sin x=x-\\frac{x^3}{3}+\\frac{x^5}{5}-\\frac{x^7}{7}+\\cdots\\), x in radians.",
-        "\\(\\sin x=x-\\frac{x^2}{2!}+\\frac{x^3}{3!}-\\frac{x^4}{4!}+\\cdots\\), x in radians."
-      ]
-    },
-    {
-      "id": "t6-cos-series",
-      "front": "Write cos x as a power series.",
-      "back": "\\(\\cos x=1-\\frac{x^2}{2!}+\\frac{x^4}{4!}-\\cdots\\)",
-      "from": "Math Lab · Crossings and the sine series",
-      "wrong": [
-        "\\(\\cos x=1+\\frac{x^2}{2!}+\\frac{x^4}{4!}+\\cdots\\)",
-        "\\(\\cos x=1-\\frac{x^2}{2}+\\frac{x^4}{4}-\\cdots\\)",
-        "\\(\\cos x=x-\\frac{x^3}{3!}+\\frac{x^5}{5!}-\\cdots\\)"
-      ]
+      "lv": 2,
+      "hint": "Compare the height with the arc for a tiny turn."
     },
     {
       "id": "t6-zeros",
@@ -399,7 +845,469 @@
         "At \\(x=2n\\pi\\), and at no other values, for whole n.",
         "At \\(x=n\\pi+\\frac{\\pi}{2}\\), for every whole number n.",
         "At \\(x=\\frac{n\\pi}{2}\\), for every whole number n."
-      ]
+      ],
+      "lv": 2,
+      "hint": "When is the point on the wheel at height 0?"
+    },
+    {
+      "id": "l2-quadrant-tan",
+      "lv": 2,
+      "front": "\\(\\sin\\theta=\\frac35\\) and θ is between 90° and 180°. What is tan θ?",
+      "back": "\\(-\\frac{3}{4}\\)",
+      "wrong": [
+        "\\(-\\frac{4}{3}\\)",
+        "\\(-\\frac{3}{5}\\)",
+        "\\(\\frac{3}{4}\\)"
+      ],
+      "hint": "Find the size of the cosine first, then its sign in that quadrant.",
+      "why": "cos θ = −4/5 there, so tan θ = (3/5)/(−4/5) = −3/4.",
+      "from": "Written for Card Room · Unit circle"
+    },
+    {
+      "id": "l2-tan-arccos",
+      "lv": 2,
+      "front": "What is tan(arccos ⅓)?",
+      "back": "2√2",
+      "wrong": [
+        "\\(\\frac{\\sqrt2}{4}\\)",
+        "\\(\\frac{2\\sqrt2}{3}\\)",
+        "3"
+      ],
+      "hint": "Draw a right triangle with adjacent side 1 and hypotenuse 3.",
+      "why": "The opposite side is √(9 − 1) = 2√2, and tangent is 2√2/1.",
+      "from": "Written for Card Room · Inverse functions"
+    },
+    {
+      "id": "l2-simplify-tan",
+      "lv": 2,
+      "front": "Where it is defined, what does \\(\\frac{1-\\cos^2x}{\\sin x\\cos x}\\) simplify to?",
+      "back": "tan x",
+      "wrong": [
+        "cot x",
+        "sec x",
+        "sin x"
+      ],
+      "hint": "Rewrite the top using sin² x + cos² x = 1.",
+      "why": "The top is sin² x. Cancel one sin x to get sin x/cos x.",
+      "from": "Written for Card Room · Identities"
+    },
+    {
+      "id": "l2-area-150",
+      "lv": 2,
+      "front": "Two sides of a triangle are 8 and 10, and the angle between them is 150°. What is its area?",
+      "back": "20",
+      "wrong": [
+        "20√3",
+        "40",
+        "40√3"
+      ],
+      "hint": "Use half the product of the sides and one trig ratio.",
+      "why": "½ × 8 × 10 × sin 150° = 40 × ½ = 20.",
+      "from": "Written for Card Room · Triangles"
+    },
+    {
+      "id": "l2-cos2-third",
+      "lv": 2,
+      "front": "\\(\\cos\\theta=\\frac13\\). What is cos 2θ?",
+      "back": "\\(-\\frac{7}{9}\\)",
+      "wrong": [
+        "\\(-\\frac{1}{3}\\)",
+        "\\(\\frac{2}{3}\\)",
+        "\\(\\frac{7}{9}\\)"
+      ],
+      "hint": "There is a form of cos 2θ that uses only cos θ.",
+      "why": "2 cos² θ − 1 = 2/9 − 1 = −7/9.",
+      "from": "Written for Card Room · Identities"
+    },
+    {
+      "id": "l2-law-cosines",
+      "lv": 2,
+      "front": "Two sides of a triangle are 5 and 8, and the angle between them is 60°. How long is the third side?",
+      "back": "7",
+      "wrong": [
+        "3",
+        "√89",
+        "√129"
+      ],
+      "hint": "Use the law of cosines.",
+      "why": "25 + 64 − 2 × 5 × 8 × ½ = 49, and √49 = 7.",
+      "from": "Written for Card Room · Triangles"
+    },
+    {
+      "id": "l2-law-sines",
+      "lv": 2,
+      "front": "In triangle ABC, angle A = 30°, angle B = 45° and the side opposite A is 6. How long is the side opposite B?",
+      "back": "6√2",
+      "wrong": [
+        "3√2",
+        "6√3",
+        "12"
+      ],
+      "hint": "Each side divided by the sine of its opposite angle gives the same number.",
+      "why": "6/sin 30° = 12, and 12 × sin 45° = 6√2.",
+      "from": "Written for Card Room · Triangles"
+    },
+    {
+      "id": "l2-largest-angle",
+      "lv": 2,
+      "front": "A triangle has sides 3, 5 and 7. What is its largest angle?",
+      "back": "120°",
+      "wrong": [
+        "60°",
+        "90°",
+        "150°"
+      ],
+      "hint": "The largest angle faces the longest side.",
+      "why": "cos C = (9 + 25 − 49)/(2 × 3 × 5) = −½, so C = 120°.",
+      "from": "Written for Card Room · Triangles"
+    },
+    {
+      "id": "l2-sin75",
+      "lv": 2,
+      "front": "What is the exact value of sin 75°?",
+      "back": "\\(\\frac{\\sqrt6+\\sqrt2}{4}\\)",
+      "wrong": [
+        "\\(\\frac{\\sqrt6-\\sqrt2}{4}\\)",
+        "\\(\\frac{\\sqrt3+\\sqrt2}{4}\\)",
+        "\\(\\frac{\\sqrt2+1}{2}\\)"
+      ],
+      "hint": "Split 75° into two familiar angles.",
+      "why": "sin(45° + 30°) = sin 45° cos 30° + cos 45° sin 30° = \\(\\frac{\\sqrt6+\\sqrt2}{4}\\).",
+      "from": "Written for Card Room · Identities"
+    },
+    {
+      "id": "l2-tan15",
+      "lv": 2,
+      "front": "What is the exact value of tan 15°?",
+      "back": "2 − √3",
+      "wrong": [
+        "2 + √3",
+        "√3 − 1",
+        "√2 − 1"
+      ],
+      "hint": "Write 15° as 45° − 30°, or 60° − 45°.",
+      "why": "(√3 − 1)/(1 + √3) = (√3 − 1)²/2 = 2 − √3.",
+      "from": "Written for Card Room · Identities"
+    },
+    {
+      "id": "l2-tan-sum",
+      "lv": 2,
+      "front": "tan a = 2 and tan b = 3. What is tan(a + b)?",
+      "back": "−1",
+      "wrong": [
+        "\\(\\frac{5}{7}\\)",
+        "1",
+        "5"
+      ],
+      "hint": "Use the tangent addition formula and watch the sign of the bottom.",
+      "why": "(2 + 3)/(1 − 2 × 3) = 5/(−5) = −1.",
+      "from": "Written for Card Room · Identities"
+    },
+    {
+      "id": "l2-sin2x-from-tan",
+      "lv": 2,
+      "front": "tan x = 2. What is sin 2x?",
+      "back": "\\(\\frac{4}{5}\\)",
+      "wrong": [
+        "\\(-\\frac{3}{5}\\)",
+        "\\(\\frac{2}{5}\\)",
+        "\\(\\frac{3}{5}\\)"
+      ],
+      "hint": "Draw a right triangle with legs 1 and 2.",
+      "why": "sin x cos x = (2/√5)(1/√5) = 2/5, and twice that is 4/5.",
+      "from": "Written for Card Room · Identities"
+    },
+    {
+      "id": "l2-sum-to-product",
+      "lv": 2,
+      "front": "sin x + cos x = ½. What is sin 2x?",
+      "back": "\\(-\\frac{3}{4}\\)",
+      "wrong": [
+        "\\(-\\frac{3}{8}\\)",
+        "\\(\\frac{1}{4}\\)",
+        "\\(\\frac{3}{4}\\)"
+      ],
+      "hint": "Square both sides.",
+      "why": "1 + 2 sin x cos x = ¼, so sin 2x = ¼ − 1 = −¾.",
+      "from": "Written for Card Room · Identities"
+    },
+    {
+      "id": "l2-fourth-powers",
+      "lv": 2,
+      "front": "What does cos⁴ x − sin⁴ x equal for every x?",
+      "back": "cos 2x",
+      "wrong": [
+        "1",
+        "cos 4x",
+        "sin 2x"
+      ],
+      "hint": "Factor it as a difference of two squares.",
+      "why": "(cos² x − sin² x)(cos² x + sin² x) = cos 2x × 1.",
+      "from": "Written for Card Room · Identities"
+    },
+    {
+      "id": "l2-max-product",
+      "lv": 2,
+      "front": "What is the greatest value of sin x cos x?",
+      "back": "\\(\\frac12\\)",
+      "wrong": [
+        "\\(\\frac{1}{4}\\)",
+        "\\(\\frac{\\sqrt2}{2}\\)",
+        "1"
+      ],
+      "hint": "Turn the product into a single sine.",
+      "why": "sin x cos x = ½ sin 2x, which is at most ½.",
+      "from": "Written for Card Room · Greatest and least"
+    },
+    {
+      "id": "l2-max-5-12",
+      "lv": 2,
+      "front": "What is the greatest value of 5 sin x + 12 cos x?",
+      "back": "13",
+      "wrong": [
+        "12",
+        "√119",
+        "17"
+      ],
+      "hint": "The two waves do not peak together; combine them into one wave.",
+      "why": "It is a single wave of amplitude √(25 + 144) = 13.",
+      "from": "Written for Card Room · Greatest and least"
+    },
+    {
+      "id": "l2-one-wave",
+      "lv": 2,
+      "front": "Write sin x + cos x as a single sine wave.",
+      "back": "√2 sin(x + π/4)",
+      "wrong": [
+        "√2 sin(x − π/4)",
+        "2 sin(x + π/4)",
+        "√2 sin(x + π/2)"
+      ],
+      "hint": "Expand the sine of a sum and match the two parts.",
+      "why": "√2 sin(x + π/4) = √2(sin x × 1/√2 + cos x × 1/√2) = sin x + cos x.",
+      "from": "Written for Card Room · Waves"
+    },
+    {
+      "id": "l2-arcsin-sin",
+      "lv": 2,
+      "front": "What is \\(\\arcsin\\left(\\sin\\frac{5\\pi}{6}\\right)\\)?",
+      "back": "\\(\\frac{\\pi}{6}\\)",
+      "wrong": [
+        "\\(-\\frac{\\pi}{6}\\)",
+        "\\(\\frac{\\pi}{3}\\)",
+        "\\(\\frac{5\\pi}{6}\\)"
+      ],
+      "hint": "Arcsin only gives angles from −π/2 to π/2.",
+      "why": "sin(5π/6) = ½, and the angle in the allowed range with sine ½ is π/6.",
+      "from": "Written for Card Room · Inverse functions"
+    },
+    {
+      "id": "l2-solution-sum",
+      "lv": 2,
+      "front": "What is the sum of all solutions of 2 sin x = √3 with 0 ≤ x < 2π?",
+      "back": "π",
+      "wrong": [
+        "\\(\\frac{\\pi}{3}\\)",
+        "\\(\\frac{4\\pi}{3}\\)",
+        "2π"
+      ],
+      "hint": "Find both points of the circle at that height.",
+      "why": "The solutions are π/3 and 2π/3, which add to π.",
+      "from": "Written for Card Room · Equations"
+    },
+    {
+      "id": "l2-factor-cos",
+      "lv": 2,
+      "front": "How many solutions does 2 cos² x = cos x have with 0 ≤ x < 2π?",
+      "back": "4",
+      "wrong": [
+        "1",
+        "2",
+        "3"
+      ],
+      "hint": "Do not divide by cos x; factor instead.",
+      "why": "cos x (2 cos x − 1) = 0. cos x = 0 gives two solutions and cos x = ½ gives two more.",
+      "from": "Written for Card Room · Equations"
+    },
+    {
+      "id": "l2-common-period",
+      "lv": 2,
+      "front": "What is the smallest positive period of sin 4x + sin 6x, with x in radians?",
+      "back": "π",
+      "wrong": [
+        "\\(\\frac{\\pi}{6}\\)",
+        "\\(\\frac{\\pi}{2}\\)",
+        "2π"
+      ],
+      "hint": "Find the first moment when both waves have finished whole cycles.",
+      "why": "The periods are π/2 and π/3. Two of the first and three of the second both take π.",
+      "from": "Written for Card Room · Waves"
+    },
+    {
+      "id": "l2-ferris",
+      "lv": 2,
+      "front": "A Ferris wheel has radius 20 m and its center is 22 m above the ground. It turns steadily once every 12 minutes. You board at the lowest point. How high are you after 4 minutes?",
+      "back": "32 m",
+      "wrong": [
+        "12 m",
+        "22 + 10√3 m",
+        "42 m"
+      ],
+      "hint": "What angle have you turned through, measured from the bottom?",
+      "why": "4 minutes is 120° from the bottom. Height = 22 − 20 cos 120° = 22 + 10 = 32.",
+      "from": "Written for Card Room · Waves"
+    },
+    {
+      "id": "l2-rim-speed",
+      "lv": 2,
+      "front": "A wheel of radius 0.5 m makes 120 turns per minute. How fast does a point on its rim move, in m/s?",
+      "back": "2π",
+      "wrong": [
+        "π",
+        "4π",
+        "60"
+      ],
+      "hint": "Change to turns per second, then to distance per turn.",
+      "why": "2 turns per second, each a rim length of 2π × 0.5 = π m, gives 2π m/s.",
+      "from": "Written for Card Room · Radians and degrees"
+    },
+    {
+      "id": "l2-tower",
+      "lv": 2,
+      "front": "On level ground the top of a tower is seen at 30° above the horizontal. After walking 40 m straight toward it, you see the top at 60°. How tall is the tower, ignoring your own height?",
+      "back": "20√3 m",
+      "wrong": [
+        "20 m",
+        "40 m",
+        "40√3 m"
+      ],
+      "hint": "Look for an isosceles triangle between the two viewing points and the top.",
+      "why": "The angle at the top between the two sight lines is 30°, so the second sight line is also 40 m. Height = 40 sin 60° = 20√3.",
+      "from": "Written for Card Room · Right triangles"
+    },
+    {
+      "id": "l2-ambiguous",
+      "lv": 2,
+      "front": "In triangle ABC, angle A = 30°, side AB = 8 and side BC = 5. How many differently shaped triangles fit?",
+      "back": "2",
+      "wrong": [
+        "0",
+        "1",
+        "3"
+      ],
+      "hint": "Swing the side BC about B and see where it meets the ray from A.",
+      "why": "B is 8 sin 30° = 4 from the ray. Since 4 < 5 < 8, the swinging side meets the ray at two points.",
+      "from": "Written for Card Room · Triangles"
+    },
+    {
+      "id": "l2-sin2-22",
+      "lv": 2,
+      "front": "What is the exact value of sin²(π/8)?",
+      "back": "\\(\\frac{2-\\sqrt2}{4}\\)",
+      "wrong": [
+        "\\(\\frac{2-\\sqrt2}{2}\\)",
+        "\\(\\frac{\\sqrt2-1}{2}\\)",
+        "\\(\\frac{2+\\sqrt2}{4}\\)"
+      ],
+      "hint": "Write sin² x in terms of cos 2x.",
+      "why": "sin² x = (1 − cos 2x)/2 = (1 − √2/2)/2 = \\(\\frac{2-\\sqrt2}{4}\\).",
+      "from": "Written for Card Room · Identities"
+    },
+    {
+      "id": "l2-three-spokes",
+      "lv": 2,
+      "front": "What is \\(\\cos x+\\cos\\left(x+\\frac{2\\pi}{3}\\right)+\\cos\\left(x+\\frac{4\\pi}{3}\\right)\\) for every x?",
+      "back": "0",
+      "wrong": [
+        "1",
+        "\\(\\frac{3}{2}\\)",
+        "3 cos x"
+      ],
+      "hint": "Picture three equally spaced points on the unit circle.",
+      "why": "The points balance about the center, so their across values add to 0.",
+      "from": "Written for Card Room · Sums and products"
+    },
+    {
+      "id": "l2-moon",
+      "lv": 2,
+      "front": "A round moon is 380,000 km away and looks half a degree wide. About how wide is it?",
+      "back": "3,300 km",
+      "wrong": [
+        "1,700 km",
+        "6,600 km",
+        "190,000 km"
+      ],
+      "hint": "For a tiny angle, width is distance times angle in radians.",
+      "why": "0.5° is about 0.00873 radians, and 380,000 × 0.00873 is about 3,300.",
+      "from": "Written for Card Room · Small angles and series"
+    },
+    {
+      "id": "l2-sin-tenth",
+      "lv": 2,
+      "front": "With x = 0.1 radians, what do the first two nonzero terms of the sine series give for sin x, to six decimal places?",
+      "back": "0.099833",
+      "wrong": [
+        "0.099500",
+        "0.099667",
+        "0.100167"
+      ],
+      "hint": "The second term is x³ over 3 factorial, with a sign.",
+      "why": "0.1 − 0.001/6 = 0.1 − 0.000167 = 0.099833.",
+      "from": "Written for Card Room · Small angles and series"
+    },
+    {
+      "id": "l2-one-minus-cos",
+      "lv": 2,
+      "front": "As x in radians gets close to 0, what does \\(\\frac{1-\\cos x}{x^2}\\) get close to?",
+      "back": "\\(\\frac12\\)",
+      "wrong": [
+        "0",
+        "\\(\\frac{1}{6}\\)",
+        "1"
+      ],
+      "hint": "Use the start of the cosine series.",
+      "why": "1 − cos x is about x²/2, so the ratio approaches ½.",
+      "from": "Written for Card Room · Small angles and series"
+    },
+    {
+      "id": "nl-triple-cos",
+      "front": "Use Euler's formula to find \\(\\cos3\\theta\\) in terms of \\(\\cos\\theta\\).",
+      "back": "\\(\\cos3\\theta=4\\cos^3\\theta-3\\cos\\theta\\)",
+      "why": "\\(\\cos3\\theta+i\\sin3\\theta=(\\cos\\theta+i\\sin\\theta)^3\\); keep the real part and use \\(\\sin^2=1-\\cos^2\\).",
+      "from": "Number Lab · Euler's identity",
+      "wrong": [
+        "\\(\\cos3\\theta=3\\cos\\theta-4\\cos^3\\theta\\)",
+        "\\(\\cos3\\theta=4\\cos^3\\theta+3\\cos\\theta\\)",
+        "\\(\\cos3\\theta=3\\cos^3\\theta-4\\cos\\theta\\)"
+      ],
+      "lv": 3,
+      "hint": "Cube cos θ + i sin θ and keep the real part."
+    },
+    {
+      "id": "t6-sine-series",
+      "front": "Write sin x as a power series.",
+      "back": "\\(\\sin x=x-\\frac{x^3}{3!}+\\frac{x^5}{5!}-\\frac{x^7}{7!}+\\cdots\\), x in radians.",
+      "from": "Math Lab · Crossings and the sine series",
+      "wrong": [
+        "\\(\\sin x=x+\\frac{x^3}{3!}+\\frac{x^5}{5!}+\\frac{x^7}{7!}+\\cdots\\), x in radians.",
+        "\\(\\sin x=x-\\frac{x^3}{3}+\\frac{x^5}{5}-\\frac{x^7}{7}+\\cdots\\), x in radians.",
+        "\\(\\sin x=x-\\frac{x^2}{2!}+\\frac{x^3}{3!}-\\frac{x^4}{4!}+\\cdots\\), x in radians."
+      ],
+      "lv": 3,
+      "hint": "Sine is odd, and each derivative at 0 cycles through 0, 1, 0, −1."
+    },
+    {
+      "id": "t6-cos-series",
+      "front": "Write cos x as a power series.",
+      "back": "\\(\\cos x=1-\\frac{x^2}{2!}+\\frac{x^4}{4!}-\\cdots\\)",
+      "from": "Math Lab · Crossings and the sine series",
+      "wrong": [
+        "\\(\\cos x=1+\\frac{x^2}{2!}+\\frac{x^4}{4!}+\\cdots\\)",
+        "\\(\\cos x=1-\\frac{x^2}{2}+\\frac{x^4}{4}-\\cdots\\)",
+        "\\(\\cos x=x-\\frac{x^3}{3!}+\\frac{x^5}{5!}-\\cdots\\)"
+      ],
+      "lv": 3,
+      "hint": "Differentiate the sine series term by term."
     },
     {
       "id": "t6-sinc-series",
@@ -411,7 +1319,429 @@
         "\\(1-\\frac{x^2}{6}+\\frac{x^4}{120}-\\cdots\\); zeros at \\(0,\\pm\\pi,\\pm2\\pi,\\dots\\)",
         "\\(1-\\frac{x^2}{2}+\\frac{x^4}{24}-\\cdots\\); zeros at \\(\\pm\\pi,\\pm2\\pi,\\dots\\)",
         "\\(1+\\frac{x^2}{6}+\\frac{x^4}{120}+\\cdots\\); zeros at \\(\\pm\\frac{\\pi}{2},\\pm\\frac{3\\pi}{2},\\dots\\)"
-      ]
+      ],
+      "lv": 3,
+      "hint": "Divide the sine series by x, then check what happens at x = 0."
+    },
+    {
+      "id": "l3-tan-product",
+      "lv": 3,
+      "front": "cos(a − b) = 4 cos(a + b), and neither cos a nor cos b is 0. What is tan a tan b?",
+      "back": "\\(\\frac{3}{5}\\)",
+      "wrong": [
+        "\\(-\\frac{3}{5}\\)",
+        "\\(\\frac{4}{5}\\)",
+        "\\(\\frac{5}{3}\\)"
+      ],
+      "hint": "Expand both sides and collect the two kinds of product.",
+      "why": "cos a cos b + sin a sin b = 4 cos a cos b − 4 sin a sin b, so 5 sin a sin b = 3 cos a cos b.",
+      "from": "Written for Card Room · Identities"
+    },
+    {
+      "id": "l3-unit-vectors",
+      "lv": 3,
+      "front": "cos a + cos b + cos c = 0 and sin a + sin b + sin c = 0, for real a, b, c. What is cos(a − b)?",
+      "back": "\\(-\\frac12\\)",
+      "wrong": [
+        "−1",
+        "0",
+        "\\(\\frac12\\)"
+      ],
+      "hint": "Move the c terms to the other side, square both equations and add.",
+      "why": "(cos a + cos b)² + (sin a + sin b)² = 1, so 2 + 2 cos(a − b) = 1 and cos(a − b) = −½.",
+      "from": "Written for Card Room · Sums and products"
+    },
+    {
+      "id": "l3-cos-difference",
+      "lv": 3,
+      "front": "sin a + sin b = ½ and cos a + cos b = 1. What is cos(a − b)?",
+      "back": "\\(-\\frac{3}{8}\\)",
+      "wrong": [
+        "\\(-\\frac{3}{4}\\)",
+        "\\(\\frac{3}{8}\\)",
+        "\\(\\frac{5}{8}\\)"
+      ],
+      "hint": "Square both equations and add them.",
+      "why": "The sum is 2 + 2 cos(a − b) = ¼ + 1 = 5/4, so cos(a − b) = −3/8.",
+      "from": "Written for Card Room · Sums and products"
+    },
+    {
+      "id": "l3-cubes",
+      "lv": 3,
+      "front": "sin x + cos x = ½. What is sin³ x + cos³ x?",
+      "back": "\\(\\frac{11}{16}\\)",
+      "wrong": [
+        "\\(-\\frac{7}{16}\\)",
+        "\\(\\frac{1}{8}\\)",
+        "\\(\\frac{5}{16}\\)"
+      ],
+      "hint": "Find the product sin x cos x first, then factor the sum of cubes.",
+      "why": "sin x cos x = (¼ − 1)/2 = −3/8. Then the sum of cubes is ½ × (1 + 3/8) = 11/16.",
+      "from": "Written for Card Room · Identities"
+    },
+    {
+      "id": "l3-amgm-trap",
+      "lv": 3,
+      "front": "What is the least value of \\(\\sin^2x+\\frac{4}{\\sin^2x}\\) for real x with sin x ≠ 0?",
+      "back": "5",
+      "wrong": [
+        "2",
+        "4",
+        "6"
+      ],
+      "hint": "The usual equality case may ask for a value that sin² x cannot take.",
+      "why": "With t = sin² x, t + 4/t falls all the way up to t = 2, but t is at most 1. The least value is 1 + 4 = 5.",
+      "from": "Written for Card Room · Greatest and least"
+    },
+    {
+      "id": "l3-sixth-powers",
+      "lv": 3,
+      "front": "What is the least value of sin⁶ x + cos⁶ x?",
+      "back": "\\(\\frac{1}{4}\\)",
+      "wrong": [
+        "0",
+        "\\(\\frac{1}{8}\\)",
+        "\\(\\frac12\\)"
+      ],
+      "hint": "Factor it as a sum of cubes of sin² x and cos² x.",
+      "why": "It equals 1 − 3 sin² x cos² x = 1 − ¾ sin² 2x, which is least when sin² 2x = 1.",
+      "from": "Written for Card Room · Greatest and least"
+    },
+    {
+      "id": "l3-cos-squares",
+      "lv": 3,
+      "front": "What is cos² 5° + cos² 10° + cos² 15° + … + cos² 90° (steps of 5°)?",
+      "back": "8.5",
+      "wrong": [
+        "8",
+        "9",
+        "9.5"
+      ],
+      "hint": "Pair each angle with the one that completes 90°.",
+      "why": "The 8 pairs 5° and 85° up to 40° and 50° give 1 each. 45° gives ½ and 90° gives 0. Total 8.5.",
+      "from": "Written for Card Room · Sums and products"
+    },
+    {
+      "id": "l3-arctan-123",
+      "lv": 3,
+      "front": "What is arctan 1 + arctan 2 + arctan 3, in radians?",
+      "back": "π",
+      "wrong": [
+        "0",
+        "\\(\\frac{3\\pi}{4}\\)",
+        "\\(\\frac{3\\pi}{2}\\)"
+      ],
+      "hint": "Find the tangent of arctan 2 + arctan 3, then decide which angle that sum really is.",
+      "why": "arctan 2 + arctan 3 has tangent −1 and lies between 0 and π, so it is 3π/4. Adding π/4 gives π.",
+      "from": "Written for Card Room · Inverse functions"
+    },
+    {
+      "id": "l3-quadratic-sine",
+      "lv": 3,
+      "front": "How many pairs of real numbers (x, y) with 0 ≤ y < 2π satisfy x² − 2x sin y + 1 = 0?",
+      "back": "2",
+      "wrong": [
+        "0",
+        "1",
+        "4"
+      ],
+      "hint": "Treat it as a quadratic in x. When does it have a real root?",
+      "why": "Real roots need sin² y ≥ 1, so sin y = ±1. That gives (1, π/2) and (−1, 3π/2).",
+      "from": "Written for Card Room · Equations"
+    },
+    {
+      "id": "l3-crowded-zeros",
+      "lv": 3,
+      "front": "How many values of x with \\(\\frac{1}{50}\\le x\\le\\frac12\\) satisfy \\(\\sin\\frac{\\pi}{x}=0\\) (angle in radians)?",
+      "back": "49",
+      "wrong": [
+        "50",
+        "51",
+        "98"
+      ],
+      "hint": "For which x is 1/x a whole number?",
+      "why": "sin(π/x) = 0 exactly when x = 1/n. The range allows n = 2 to 50, which is 49 values.",
+      "from": "Written for Card Room · Equations"
+    },
+    {
+      "id": "l3-sin5x",
+      "lv": 3,
+      "front": "How many solutions does sin 5x = sin x have with 0 ≤ x ≤ π?",
+      "back": "5",
+      "wrong": [
+        "3",
+        "4",
+        "6"
+      ],
+      "hint": "Two sines are equal in two ways: equal angles, or angles adding to a half turn, up to full turns.",
+      "why": "4x = 2πk gives 0, π/2, π. 6x = π + 2πk gives π/6, π/2, 5π/6. π/2 appears twice, so there are 5.",
+      "from": "Written for Card Room · Equations"
+    },
+    {
+      "id": "l3-tenth-powers",
+      "lv": 3,
+      "front": "How many solutions does sin¹⁰ x + cos¹⁰ x = 1 have with 0 ≤ x < 2π?",
+      "back": "4",
+      "wrong": [
+        "5",
+        "8",
+        "10"
+      ],
+      "hint": "Compare each tenth power with the matching square.",
+      "why": "Tenth powers are at most the squares, which add to 1. Equality needs each of sin² x and cos² x to be 0 or 1, at 0, π/2, π and 3π/2.",
+      "from": "Written for Card Room · Equations"
+    },
+    {
+      "id": "l3-tan-58",
+      "lv": 3,
+      "front": "n is a whole number between 0 and 90, and \\(\\tan n^\\circ=\\frac{\\cos13^\\circ+\\sin13^\\circ}{\\cos13^\\circ-\\sin13^\\circ}\\). What is n?",
+      "back": "58",
+      "wrong": [
+        "32",
+        "71",
+        "77"
+      ],
+      "hint": "Divide the top and bottom by cos 13°.",
+      "why": "That gives (1 + tan 13°)/(1 − tan 13°) = tan(45° + 13°).",
+      "from": "Written for Card Room · Identities"
+    },
+    {
+      "id": "l3-line-wave",
+      "lv": 3,
+      "front": "With x in radians, how many real solutions does \\(\\sin x=\\frac{x}{10}\\) have?",
+      "back": "7",
+      "wrong": [
+        "3",
+        "5",
+        "6"
+      ],
+      "hint": "Sketch the line against the wave. Where must the line leave the band from −1 to 1?",
+      "why": "All solutions have |x| ≤ 10. For x > 0 the line meets the first hump once and the second (2π to 3π) twice. By symmetry there are 3 more, plus x = 0.",
+      "from": "Written for Card Room · Equations"
+    },
+    {
+      "id": "l3-sum-and-product",
+      "lv": 3,
+      "front": "What is the greatest value of sin x + cos x + sin x cos x?",
+      "back": "√2 + ½",
+      "wrong": [
+        "3/2",
+        "√2 + 1",
+        "5/2"
+      ],
+      "hint": "Call the sum s and write the product in terms of s.",
+      "why": "The product is (s² − 1)/2, so the total is s + (s² − 1)/2. It is greatest at s = √2, giving √2 + ½.",
+      "from": "Written for Card Room · Greatest and least"
+    },
+    {
+      "id": "l3-power-of-x",
+      "lv": 3,
+      "front": "A complex number x satisfies \\(x+\\frac1x=\\sqrt3\\). What is \\(x^7+\\frac{1}{x^7}\\)?",
+      "back": "−√3",
+      "wrong": [
+        "−1",
+        "0",
+        "√3"
+      ],
+      "hint": "Which point on the unit circle, added to its reciprocal, gives twice a cosine?",
+      "why": "x = cos 30° ± i sin 30°, so the value is 2 cos 210° = −√3.",
+      "from": "Written for Card Room · Sums and products"
+    },
+    {
+      "id": "l3-nested-roots",
+      "lv": 3,
+      "front": "What is \\(\\sqrt{2+\\sqrt{2+\\sqrt2}}\\)?",
+      "back": "\\(2\\cos\\frac{\\pi}{16}\\)",
+      "wrong": [
+        "\\(2\\cos\\frac{\\pi}{32}\\)",
+        "\\(2\\cos\\frac{\\pi}{8}\\)",
+        "\\(2\\sin\\frac{\\pi}{16}\\)"
+      ],
+      "hint": "Write √2 as twice a cosine and use 2 + 2 cos 2a = 4 cos² a.",
+      "why": "√2 = 2 cos(π/4). Each step √(2 + …) halves the angle: π/8, then π/16.",
+      "from": "Written for Card Room · Identities"
+    },
+    {
+      "id": "l3-double-angle-triangle",
+      "lv": 3,
+      "front": "In triangle ABC, angle B is twice angle A. The side opposite A is 4 and the side opposite B is 6. How long is the side opposite C?",
+      "back": "5",
+      "wrong": [
+        "2√5",
+        "2√7",
+        "8"
+      ],
+      "hint": "Use the law of sines with sin 2A to find cos A.",
+      "why": "6/4 = sin 2A/sin A = 2 cos A, so cos A = 3/4. Then c = a cos B + b cos A = 4 × 1/8 + 6 × 3/4 = 5.",
+      "from": "Written for Card Room · Triangles"
+    },
+    {
+      "id": "l3-cos-doubling",
+      "lv": 3,
+      "front": "What is cos 12° × cos 24° × cos 48° × cos 96°?",
+      "back": "\\(-\\frac{1}{16}\\)",
+      "wrong": [
+        "\\(-\\frac{1}{8}\\)",
+        "\\(-\\frac{1}{32}\\)",
+        "\\(\\frac{1}{16}\\)"
+      ],
+      "hint": "Multiply by sin 12° and use the double-angle formula again and again.",
+      "why": "Multiplying by 16 sin 12° gives sin 192° = −sin 12°. So the product is −1/16.",
+      "from": "Written for Card Room · Sums and products"
+    },
+    {
+      "id": "l3-18-54",
+      "lv": 3,
+      "front": "What is the exact value of sin 18° × sin 54°?",
+      "back": "\\(\\frac{1}{4}\\)",
+      "wrong": [
+        "\\(\\frac{1}{8}\\)",
+        "\\(\\frac{\\sqrt5}{8}\\)",
+        "\\(\\frac12\\)"
+      ],
+      "hint": "Write it with cos 36° and cos 72°, then multiply by a well-chosen sine.",
+      "why": "It equals cos 72° cos 36°. Multiplying by 4 sin 36° gives sin 144° = sin 36°, so the product is ¼.",
+      "from": "Written for Card Room · Sums and products"
+    },
+    {
+      "id": "l3-whole-tangents",
+      "lv": 3,
+      "front": "The tangents of the three angles of a triangle are three consecutive whole numbers. What is the cosine of the largest angle?",
+      "back": "\\(\\frac{1}{\\sqrt{10}}\\)",
+      "wrong": [
+        "\\(\\frac{1}{3}\\)",
+        "\\(\\frac{1}{\\sqrt5}\\)",
+        "\\(\\frac{3}{\\sqrt{10}}\\)"
+      ],
+      "hint": "In any triangle that is not right-angled, the three tangents have the same sum and product.",
+      "why": "(n − 1)n(n + 1) = 3n gives n = 2 (n = 0 and −2 are impossible in a triangle). The tangents are 1, 2, 3, and tan = 3 gives cos = 1/√10.",
+      "from": "Written for Card Room · Triangles"
+    },
+    {
+      "id": "l3-sine-squares-two",
+      "lv": 3,
+      "front": "The angles of triangle ABC satisfy sin² A + sin² B + sin² C = 2. What must be true?",
+      "back": "One angle is 90°.",
+      "wrong": [
+        "One angle is 45°.",
+        "One angle is 60°.",
+        "One angle is 120°."
+      ],
+      "hint": "Change the squares to double angles and look for a product of three cosines.",
+      "why": "For a triangle the sum equals 2 + 2 cos A cos B cos C. So one cosine is 0.",
+      "from": "Written for Card Room · Triangles"
+    },
+    {
+      "id": "l3-csc-sec",
+      "lv": 3,
+      "front": "What is \\(\\frac{1}{\\sin10^\\circ}-\\frac{\\sqrt3}{\\cos10^\\circ}\\)?",
+      "back": "4",
+      "wrong": [
+        "1",
+        "2",
+        "8"
+      ],
+      "hint": "Put it over one denominator and read the top as a single wave.",
+      "why": "The top is cos 10° − √3 sin 10° = 2 cos 70° = 2 sin 20°. The bottom is ½ sin 20°. The ratio is 4.",
+      "from": "Written for Card Room · Identities"
+    },
+    {
+      "id": "l3-sevenths",
+      "lv": 3,
+      "front": "What is \\(\\cos\\frac{2\\pi}{7}+\\cos\\frac{4\\pi}{7}+\\cos\\frac{6\\pi}{7}\\)?",
+      "back": "\\(-\\frac12\\)",
+      "wrong": [
+        "−1",
+        "0",
+        "\\(\\frac12\\)"
+      ],
+      "hint": "Place 7 equally spaced points on the unit circle.",
+      "why": "The across values of all 7 points add to 0. The point at 1 is alone and the rest come in equal pairs, so 1 + 2S = 0.",
+      "from": "Written for Card Room · Sums and products"
+    },
+    {
+      "id": "l3-sine-triple",
+      "lv": 3,
+      "front": "What is sin 20° × sin 40° × sin 80°?",
+      "back": "\\(\\frac{\\sqrt3}{8}\\)",
+      "wrong": [
+        "\\(\\frac{\\sqrt3}{16}\\)",
+        "\\(\\frac{1}{8}\\)",
+        "\\(\\frac{\\sqrt3}{4}\\)"
+      ],
+      "hint": "Note that 40 = 60 − 20 and 80 = 60 + 20.",
+      "why": "sin x sin(60° − x) sin(60° + x) = ¼ sin 3x. With x = 20° this is ¼ sin 60° = √3/8.",
+      "from": "Written for Card Room · Sums and products"
+    },
+    {
+      "id": "l3-cubic-root",
+      "lv": 3,
+      "front": "What is the largest real root of 8x³ − 6x − 1 = 0?",
+      "back": "cos 20°",
+      "wrong": [
+        "cos 10°",
+        "cos 40°",
+        "cos 60°"
+      ],
+      "hint": "Compare it with the formula for cos 3θ.",
+      "why": "With x = cos θ it says 2 cos 3θ = 1, so 3θ = 60°, 300° or 420°. The roots are cos 20°, cos 100° and cos 140°.",
+      "from": "Written for Card Room · Equations"
+    },
+    {
+      "id": "l3-sine-ladder",
+      "lv": 3,
+      "front": "What is sin 10° + sin 20° + sin 30° + … + sin 170° (steps of 10°)?",
+      "back": "cot 5°",
+      "wrong": [
+        "tan 5°",
+        "cot 10°",
+        "\\(\\frac{1}{\\sin5^\\circ}\\)"
+      ],
+      "hint": "Multiply by 2 sin 5° so that neighboring terms cancel.",
+      "why": "Each 2 sin 5° sin 10k° is cos(10k − 5)° − cos(10k + 5)°. The sum collapses to cos 5° − cos 175° = 2 cos 5°, so the total is cot 5°.",
+      "from": "Written for Card Room · Sums and products"
+    },
+    {
+      "id": "l3-arctan-series",
+      "lv": 3,
+      "front": "What is the infinite sum \\(\\sum_{n=1}^{\\infty}\\arctan\\frac{1}{n^2+n+1}\\)?",
+      "back": "\\(\\frac{\\pi}{4}\\)",
+      "wrong": [
+        "\\(\\frac{\\pi}{3}\\)",
+        "1",
+        "\\(\\frac{\\pi}{2}\\)"
+      ],
+      "hint": "Write each term as the difference of two arctangents.",
+      "why": "Each term is arctan(n + 1) − arctan n. The sum collapses to π/2 − arctan 1 = π/4.",
+      "from": "Written for Card Room · Inverse functions"
+    },
+    {
+      "id": "l3-chord-product",
+      "lv": 3,
+      "front": "A regular 12-sided polygon has its corners on a circle of radius 1. Multiply the distances from one corner to each of the other 11. What is the product?",
+      "back": "12",
+      "wrong": [
+        "1",
+        "11",
+        "2048"
+      ],
+      "hint": "Put the corners at the 12th roots of 1 and factor x¹² − 1.",
+      "why": "The product is |1 − w| over the other roots w. That is 1 + x + … + x¹¹ at x = 1, which is 12.",
+      "from": "Written for Card Room · Sums and products"
+    },
+    {
+      "id": "l3-nested-trig",
+      "lv": 3,
+      "front": "With x in radians, how many real solutions does sin(cos x) = cos(sin x) have with 0 ≤ x < 2π?",
+      "back": "0",
+      "wrong": [
+        "1",
+        "2",
+        "4"
+      ],
+      "hint": "Write cos(sin x) as a sine and ask how large sin x + cos x would need to be.",
+      "why": "Equality needs cos x ± sin x = π/2 up to full turns. But |cos x ± sin x| ≤ √2, which is less than π/2.",
+      "from": "Written for Card Room · Equations"
     }
   ]
 }
