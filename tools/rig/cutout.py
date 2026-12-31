@@ -276,6 +276,34 @@ def main():
         im = np.array(Image.open(kit_dir / r["src"]).convert("RGB")).astype(np.float32)
         report = []
         a, meas = KINDS[r["kind"]](im, r, report)
+        if r.get("round_end"):
+            # A round end centred on a joint (a hip or shoulder): looks the same at every angle, so the
+            # part pivots without its square end showing. Pixels past the joint, outside the disc, are
+            # dropped; the disc is filled with the part's main colour and outlined like the art.
+            re_ = r["round_end"]
+            jx, jy = meas["points"][re_["at"]]
+            other = [v for k, v in meas["points"].items() if k != re_["at"]][0]
+            ux, uy = other[0] - jx, other[1] - jy
+            n = math.hypot(ux, uy); ux, uy = ux / n, uy / n
+            h, w, _ = im.shape
+            yy, xx = np.mgrid[0:h, 0:w]
+            rr = np.hypot(xx - jx, yy - jy)
+            behind = (xx - jx) * ux + (yy - jy) * uy < 0
+            R, line = re_["radius"], re_.get("outline", 9)
+            solid = (a > 0.9) & (im.max(2) > 70)
+            fill = np.median(im[solid], axis=0)
+            ink = np.median(im[(a > 0.9) & (im.max(2) <= 50)], axis=0)
+            a = np.where(behind & (rr > R), 0, a)
+            disc = rr <= R
+            ring = disc & (rr > R - line)
+            body = disc & ~ring
+            inside_part = (a > 0.9) & ~behind
+            im = np.where((body & ~inside_part)[..., None], fill, im)
+            im = np.where((ring & ~inside_part)[..., None], ink, im)
+            a = np.where(disc, 1.0, a)
+            edge = (rr > R) & (rr <= R + 1.5)
+            a = np.where(edge & behind, np.maximum(a, np.clip(R + 1.5 - rr, 0, 1)), a)
+            report.append(f"round end at {re_['at']}, radius {R} px")
         if r.get("match"):
             # Shift one colour to the rest of the kit's: pixels near "from" are scaled channel by channel
             # toward "to", fading out with distance so outlines and edges stay as they were.

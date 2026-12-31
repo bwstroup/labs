@@ -14,7 +14,7 @@
    Units: kit units, y down. The bike's rear axle is at (0, 0). Angles in degrees unless named *Rad. */
 (function (root) {
   'use strict';
-  var Rig = { VERSION: '1.2.4' };
+  var Rig = { VERSION: '1.2.5' };
   var D2R = Math.PI / 180;
 
   /* ---------- geometry ---------- */

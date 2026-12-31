@@ -303,6 +303,11 @@
    "within": 60,
    "note": "Playground navy shifted to the trouser navy"
   },
-  "note": "Knee: centre of the round end (measured). Hip: 50 px in from the flat end: thickness then matches the cut thigh (about 90 units) and the end stays under the torso."
+  "note": "Knee: centre of the round end (measured). Hip: 50 px in from the flat end: thickness then matches the cut thigh (about 90 units) and the end stays under the torso.",
+  "round_end": {
+   "at": "hip",
+   "radius": 170,
+   "note": "A seat: round end at the hip, a little wider than the leg, so the trousers fill up to the shirt"
+  }
  }
 }

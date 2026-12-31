@@ -2,6 +2,8 @@
 
 Newest first. One line per change: date, who (Code or Chat), what changed.
 
+- 2026-12-31 · Code · v8 (release 1.2.5). Bryan: "he has no hips". The Playground thigh ended square, leaving a gap under the shirt. `cutout.py` gains `round_end`: a round end centred on a joint, the same at every angle; the thigh now has a seat at the hip, a little wider than the leg, that fills up to the shirt.
+
 - 2026-12-31 · Code · v7 (release 1.2.4). Playground thigh (run 3a, from a tapered drawn reference) fitted in `kit-playground-body.json`, colour-matched. The dark specks at the knee are gone. Only the torso and upper arm are still cut from the original picture. All motion checks pass.
 
 - 2026-12-31 · Code · v6 (release 1.2.3). Playground shin (run 3, from a thicker drawn reference) fitted in `kit-playground-body.json`, colour-matched to the thigh. Right thickness now; the knee joint is cleaner. A few dark specks remain at the knee from the cut thigh. All motion checks pass.
