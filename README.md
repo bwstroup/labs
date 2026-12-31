@@ -81,7 +81,7 @@ Open the test at https://bwstroup.github.io/labs/atlas-lab/globe-test/
 
 # Setup
 
-Bryan's DIY app, phase 1. **Fastener finder:** up to four questions, safety first, then the fastener, its length with the sum shown, the hole, the tool and the coating. Jobs that could hurt someone stop with no size. **Set up the job:** his seven setup principles on a bench with seven troubles to spot and fix. Runs on the shared study engine. Sizes, loads and rules live in `setup/content/fasteners.json`, each with its source; a number with no source shows as "not checked". What he owns is a tick list saved on the device, never in this repository. Checks: `node setup/tests/check.js`. The plan is in `briefs/2026-12-30-setup-phase-1.md`.
+Bryan's DIY app, phase 1. **Fastener finder:** up to four questions, safety first, then the fastener, its length with the sum shown, the hole, the tool and the coating. Jobs that could hurt someone stop with no size. **Set up the job:** his seven setup principles on a bench with seven troubles to spot and fix. Runs on the shared study engine. Sizes, loads and rules live in `setup/content/fasteners.json`, each with its source; a number with no source shows as "not checked". What he owns is a tick list saved on the device, never in this repository. Checks: `node setup/tests/check.js`. The plan is in `briefs/2026-12-30-WGT-149-setup-phase-1.md`.
 
 Open it at https://bwstroup.github.io/labs/setup/ or straight at the finder: https://bwstroup.github.io/labs/setup/#/c/f1-finder
 

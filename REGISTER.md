@@ -14,7 +14,7 @@ The Systems Binder (SOP-012) holds the full register, including apps that are no
 | WGT-105 | Vehicle Lot forward page | `vehicle-lot` | Everett | MA, LK | v2 · 2026-12-12 | Merged into WGT-103 |
 | WGT-107 | Wellness Lab | `wellness-lab` | Everett | PE, LS | v7 · 2026-12-20 | Active |
 | WGT-108 | Relationships Lab | `relationships-lab` | Felix | PE | v5 · 2026-12-20 | Active |
-| WGT-109 | Orbit Lab | `orbit-lab` | Felix | MA, ES | v27 · 2026-12-28 | Active |
+| WGT-109 | Orbit Lab | `orbit-lab` | Felix | MA, ES | v28 · 2026-12-31 | Active |
 | WGT-110 | Data Lab | `data-lab` | Felix | MA | v2 · 2026-12-17 | Active |
 | WGT-111 | Time Lab | `time-lab` | Felix | MA, LK, ES | v4 · 2026-12-27 | Active |
 | WGT-112 | Money Lab | `money-lab` | Felix | LK, MA | v3 · 2026-12-27 | Active |
@@ -39,6 +39,7 @@ The Systems Binder (SOP-012) holds the full register, including apps that are no
 | WGT-146 | Pattern Lab | `pattern-lab` | Felix | MA | v2 · 2026-12-20 | Active |
 | WGT-147 | Card Room | `card-room` | Bryan | MA, WL, LA, AR, PS, LS, ES | v15 · 2026-12-31 | Active |
 | WGT-148 | Atlas Lab | `atlas-lab` | Felix | HC, ES | v1 · 2026-12-28 | In test |
+| WGT-149 | Setup | `setup` | Bryan | EN | v2 · 2026-12-30 | Active |
 
 ## Concept library
 

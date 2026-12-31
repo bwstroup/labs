@@ -1,6 +1,6 @@
 # Setup, phase 1: build brief
 
-Date: 2026-12-30. From: Claude chat. Approved by Bryan the same day ("Start build"). App number: **not given yet**. Numbers are Bryan's to give; when he does, add it to `BATON.md`, add `setup/view.json`, and rename this file to match.
+Date: 2026-12-30. From: Claude chat. Approved by Bryan the same day ("Start build"). App number: **WGT-149**, given by Bryan on 2026-12-30.
 
 **Learner:** Bryan, a competent novice at DIY. Phone in the garage, iPad for study.
 **I can:** pick and size a fastener for a real job, and spot which setup principle a job breaks.

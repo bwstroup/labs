@@ -53,9 +53,9 @@ function ntClaim(id,btn){const s=NTS(),a=ntAnom(id);if(!a)return;
 function ntLogged(id){return !!NTS().log[id];}
 
 /* ---------- the zone ---------- */
-const NT_TABS=[['cadet','Cadet'],['pilot','Pilot'],['cmd','Commander'],['light','Light Board'],['spiral','Spiral'],['facts','Number Facts'],['log','Anomaly Log'],['dad','Show Dad']];
+const NT_TABS=[['cadet','Cadet'],['pilot','Pilot'],['cmd','Commander'],['light','Light Board'],['spiral','Spiral'],['facts','Number Facts'],['big','Big Numbers'],['log','Anomaly Log'],['dad','Show Dad']];
 /* tabs in three groups (2026-12-20). Fractals moved to Pattern Lab: a small card stands in the Explore group. */
-const NT_GROUPS=[['Hunt',['cadet','pilot','cmd']],['Explore',['light','spiral','facts'],true],['Collect',['log','dad']]];
+const NT_GROUPS=[['Hunt',['cadet','pilot','cmd']],['Explore',['light','spiral','facts','big'],true],['Collect',['log','dad']]];
 function startNT(){
   keyHandler=null;stopTimers();ntUnobserve();const st=$('#stage');st.textContent='';const s=NTS();
   $('#dial').hidden=true;$('#peek').textContent='';$('#peek').append(el('b',{},'Rank: '+ntRank()+'. '),'Every section is open: start anywhere. The level dial is not used here.');
@@ -73,7 +73,7 @@ function startNT(){
   const k=s.tab;
   if(!ntUnlocked(k)){const P=NT_DATA.pix;say('hint',k==='pilot'?P.lockedPilot:k==='cmd'?P.lockedCmd:P.lockedSpiral);
     box.append(el('div',{class:'panel nt-lockpanel'},el('h2',{},NT_TABS.find(t=>t[0]===k)[1]+' is locked'),el('p',{},k==='pilot'?P.lockedPilot:k==='cmd'?`${P.lockedCmd} Cleared so far: ${s.pilot.clears.length} of 3.`:P.lockedSpiral)));return;}
-  ({cadet:ntCadet,pilot:ntPilot,cmd:ntCmd,light:ntLight,spiral:ntSpiralView,facts:ntFacts,log:ntLogView,dad:ntDadView})[k](box);
+  ({cadet:ntCadet,pilot:ntPilot,cmd:ntCmd,light:ntLight,spiral:ntSpiralView,facts:ntFacts,big:ntBig,log:ntLogView,dad:ntDadView})[k](box);
 }
 function ntDone({title,lines,stars,next,nextLabel}){
   const before=rankOf(S.stars);award(stars);SFX.win();S.done=S.done||{};S.done.nt=(S.done.nt||0)+1;save();

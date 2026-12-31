@@ -412,6 +412,50 @@ async function run(browser, base, size) {
   await page.click('.nf-card button:has-text("Show Dad: save this")'); await page.click('#overlay .chip:has-text("I have a question")'); await audit(page, W + ' / fact Show Dad dialog'); await overlayBtn(page, 'Save card');
   await page.click('.nt-tabs button:has-text("Show Dad")');
   if ((await page.$$('.nt-dad')).length !== 2) fail(W, 'Show Dad should now list two saved cards');
+  /* Big Numbers: ladder, rice, name the zeros, sand */
+  await page.click('.nt-tabs button:has-text("Big Numbers")'); await page.waitForSelector('.bn-parts');
+  await page.waitForSelector('.bn-card h2');
+  if ((await page.textContent('.bn-card h2')).trim() !== '1,000,000') fail(W, 'Big Numbers should open on a million');
+  await page.click('.bn-rung[aria-label^="10¹⁰⁰"]'); await page.waitForTimeout(150);
+  { const t = await page.textContent('.bn-card'); if (!/googol/.test(t) || !/101 digits/.test(t) || !/2¹⁰⁰ × 5¹⁰⁰/.test(t)) fail(W, 'the googol card: ' + t.slice(0, 200)); }
+  await audit(page, W + ' / Big Numbers ladder'); await shot(page, size, '14-bigladder');
+  await page.click('button:has-text("Bigger ▶")'); await page.waitForTimeout(150);
+  if (!/centillion/.test(await page.textContent('.bn-card'))) fail(W, 'Bigger from a googol should be a centillion');
+  await page.click('.bn-rung[aria-label^="2¹³⁶²⁷⁹⁸⁴¹"]'); await page.waitForTimeout(150);
+  { const t = await page.textContent('.bn-card'); if (!/41,024,320 digits/.test(t) || !/prime/.test(t)) fail(W, 'the biggest prime card: ' + t.slice(0, 200)); }
+  await page.click('.bn-card button:has-text("Show Dad: save this")'); await page.click('#overlay .chip:has-text("I have a question")'); await overlayBtn(page, 'Save card');
+  /* rice */
+  await page.click('.bn-parts button:has-text("Rice on the chessboard")'); await page.waitForSelector('.bn-rice');
+  if ((await page.$$('.bn-sq')).length !== 64) fail(W, 'the chessboard should have 64 squares');
+  await page.click('.bn-sq[data-sq="1"]'); await page.click('button:has-text("Next square ▶")'); await page.click('button:has-text("Next square ▶")'); await page.waitForTimeout(150);
+  { const t = await page.textContent('.bn-read'); if (!/Square3of64/.test(t.replace(/\s+/g, '')) || !/On this square\s*4 grains/.test(t) || !/Grains so far\s*7/.test(t)) fail(W, 'rice after three squares: ' + t.slice(0, 200)); }
+  await page.click('.bn-sq[data-sq="32"]'); await page.waitForTimeout(150);
+  if (!/2,147,483,648/.test(await page.textContent('.bn-read'))) fail(W, 'square 32 should hold 2,147,483,648');
+  await page.click('button:has-text("Fill the whole board")'); await page.waitForTimeout(150);
+  { const t = await page.textContent('.bn-read'); if (!/18,446,744,073,709,551,615/.test(t) || !/600 years/.test(t)) fail(W, 'the full board: ' + t.slice(0, 260)); }
+  if ((await page.$$('.bn-sq.on')).length !== 64) fail(W, 'all 64 squares should be lit');
+  await audit(page, W + ' / Rice'); await shot(page, size, '15-rice');
+  /* name the zeros: answer every number right, then check the win */
+  await page.click('.bn-parts button:has-text("Name the zeros")'); await page.waitForSelector('.bn-choice');
+  await audit(page, W + ' / Name the zeros'); await shot(page, size, '16-zeros');
+  for (let q = 0; q < 8; q++) {
+    const Q = await page.evaluate(() => { const d = document.querySelector('.bn-digits.bn-big').textContent.replace(/,/g, ''); const z = d.length - 1; const n = window.BN_DATA.names.find(x => x[1] === z); return { z, name: n[0], askName: /called/.test(document.querySelector('.bn-q').textContent) }; });
+    if (q === 0) { const wrong = await page.$$eval('.bn-choice', (bs, Q) => bs.findIndex(b => Q.askName ? b.textContent !== Q.name : b.textContent !== Q.z + ' zeros'), Q); await (await page.$$('.bn-choice'))[wrong].click(); await page.waitForTimeout(450); }
+    await page.click(Q.askName ? `.bn-choice:text-is("${Q.name}")` : `.bn-choice:text-is("${Q.z} zeros")`); await page.waitForSelector('.bn-after .btn');
+    await page.click(q === 7 ? '.bn-after .btn:has-text("Finish")' : '.bn-after .btn:has-text("Next number")');
+  }
+  await page.waitForSelector('#overlay:not([hidden])');
+  if (!/1 wrong try/.test(await page.textContent('#overlay'))) fail(W, 'the zeros win should count the one wrong try');
+  await overlayBtn(page, 'Stay here');
+  /* sand */
+  await page.click('.bn-parts button:has-text("Archimedes")'); await page.waitForSelector('.nt-range');
+  await page.click('.bn-landmarks button:has-text("Archimedes")'); await page.waitForTimeout(150);
+  { const t = await page.textContent('.bn-read'); if ((await page.getAttribute('.bn-read h2 span', 'aria-label')) !== '10⁶³' || !/Archimedes/.test(t)) fail(W, 'sand at 10⁶³: ' + t.slice(0, 160)); }
+  await page.click('button:has-text("One zero more ▶")'); await page.waitForTimeout(150);
+  if (!/Between landmarks/.test(await page.textContent('.bn-read'))) fail(W, '10⁶⁴ should be between landmarks');
+  await audit(page, W + ' / Sand'); await shot(page, size, '17-sand');
+  await page.click('.nt-tabs button:has-text("Show Dad")');
+  if ((await page.$$('.nt-dad')).length !== 3) fail(W, 'Show Dad should now list three saved cards');
   await page.click('#homeBtn'); await page.waitForSelector('#v-home:not([hidden])');
   const badge = await page.textContent('.planet:has-text("Number Telescope") .lvl'); if (badge !== 'Primes cleared') fail(W, 'map badge: ' + badge);
   /* old fractal Show Dad cards: a pointer until Pattern Lab copies them, then they leave */
