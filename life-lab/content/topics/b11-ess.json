@@ -1,0 +1,73 @@
+{
+ "id": "b11-ess",
+ "module": "B11",
+ "title": "Hawks, doves and stable strategies",
+ "level": "L2",
+ "prereqs": [
+  {
+   "id": "b11-selection",
+   "label": "Selection"
+  }
+ ],
+ "interactive": {
+  "tool": "graph",
+  "model": "hawk-dove",
+  "caption": "Fig. 1 · Average payoff of a hawk and a dove against the share of hawks. Set the prize and the cost of a fight.",
+  "eqCaption": "The stable share of hawks."
+ },
+ "idea": [
+  "When the best thing to do depends on what everyone else does, selection settles on a stable mix, not on the strongest player.",
+  "A stable strategy is one that no rare newcomer can beat."
+ ],
+ "mechanism": {
+  "text": [
+   "Hawks fight for a prize V; doves display and back down. A hawk against a hawk wins half the time and pays the cost C of losing a fight half the time.",
+   "When hawks are rare they meet doves and win easily, so they spread. When they are common they mostly fight each other and lose. The two earn the same when the share of hawks is V over C.",
+   "If the prize is worth more than a lost fight, V at least C, hawks win outright."
+  ],
+  "equation": {
+   "tex": "h^* = \\frac{V}{C}\\quad (V < C)",
+   "caption": "Stable share of hawks (Maynard Smith and Price, 1973)."
+  }
+ },
+ "try": {
+  "q": "With V = 2 and C = 10, the stable share of hawks is 20%. What happens to it if fights become less costly, C = 4?",
+  "a": [
+   "It rises to 2/4 = 50%. Cheaper fights mean more fighters."
+  ]
+ },
+ "mission": {
+  "task": "For V = 2 and C = 10, write the four payoffs of the hawk-dove game, then find the share of hawks where hawks and doves earn the same. Sketch both payoff lines. Then check.",
+  "answer": {
+   "src": "figures/hawk-dove-answer.svg",
+   "alt": "The payoff table with −4, 2, 0 and 1, and two payoff lines crossing at 20% hawks",
+   "caption": "Payoffs −4, 2, 0, 1; the lines cross at 20% hawks.",
+   "credit": "Hand-built SVG for Life Lab · Code"
+  }
+ },
+ "threads": [
+  {
+   "id": "b11-hamilton",
+   "label": "Helping relatives"
+  },
+  {
+   "id": "b11-sex-ratio",
+   "label": "Fisher's sex ratio"
+  },
+  {
+   "id": "b11-red-queen",
+   "label": "The Red Queen"
+  }
+ ],
+ "reading": [
+  {
+   "cite": "John Maynard Smith and George Price, The logic of animal conflict, Nature 246 (1973) 15–18.",
+   "url": "https://doi.org/10.1038/246015a0",
+   "note": "The paper that brought game theory into biology."
+  },
+  {
+   "cite": "John Maynard Smith, Evolution and the Theory of Games (Cambridge University Press, 1982).",
+   "note": "The full treatment."
+  }
+ ]
+}

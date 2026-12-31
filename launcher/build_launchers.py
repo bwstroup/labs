@@ -11,6 +11,7 @@ APPS = [
  ("word-lab",            "Word Lab",     "Homophones, palindromes, word origins and alphabets", "felix", "icon-180.png"),
  ("build-lab",           "Build Lab",    "Blueprints, rooms, maps and a whole city",            "felix", "icon-180.png"),
  ("orbit-lab",           "Orbit Lab",    "Space-station math and the Solar System Tour",        "felix", "apple-touch-icon.png"),
+ ("pattern-lab",         "Pattern Lab",  "Shapes, the digits of pi and fractals at a field station", "felix", "apple-touch-icon.png"),
  ("logic-lab",           "Logic Lab",    "Clue grids, riddles and dragon games",                "felix", "apple-touch-icon.png"),
  ("gizmo-lab",           "Gizmo Lab",    "How machines work, room by room",                     "felix", "apple-touch-icon.png"),
  ("culture-lab",         "Culture Lab",  "Letters from nine pen pals around the world",         "felix", "apple-touch-icon.png"),
@@ -22,26 +23,26 @@ APPS = [
  ("body-lab",            "Body Lab",     "A road trip through the human body",                  "felix", "apple-touch-icon.png"),
  ("chess-lab",           "Chess Lab",    "Chess ideas to play with Dad",                        "felix", "apple-touch-icon.png"),
  ("energy-lab",          "Energy Lab",   "Power the town: sun, wind, water, atoms and more",   "felix", "apple-touch-icon.png"),
+ ("earth-lab",           "Earth Lab",    "Weather, farms, energy, water and wildlife aboard Skyship Earthwatch", "felix", "apple-touch-icon.png"),
  ("behavior-lab",        "Behavior Lab", "Alien scientists study the strangest creatures: humans", "felix", "apple-touch-icon.png"),
- ("money-lab",           "Money Lab",    "Earn, save, give and run a smoothie stand in Las Veritas", "felix", "apple-touch-icon.png"),
+ ("money-lab",           "Money Lab",    "Gigs, a smoothie stand and a stock in Las Veritas", "felix", "apple-touch-icon.png"),
  ("relationships-lab",   "Relationships Lab", "Feelings and friendship with the Pod", "felix", "apple-touch-icon.png", "?kid=felix"),
  ("vroom-garage",        "Vroom Garage", "", "everett", "apple-touch-icon.png"),
  ("dino-world",          "Dino World",   "", "everett", "apple-touch-icon.png"),
- ("everetts-observatory","Observatory",  "", "everett", "apple-touch-icon.png"),
- ("vehicle-lot",         "Vehicle Lot",  "", "everett", "apple-touch-icon.png"),
- ("alphabet-zoo",        "Alphabet Zoo", "", "everett", "apple-touch-icon.png"),
- ("relationships-lab",   "Relationships Lab", "", "everett", "apple-touch-icon.png", "?kid=everett"),
+ ("alphabet-zoo",        "Letter Lookout", "", "everett", "apple-touch-icon.png"),
+ ("wellness-lab",        "Wellness Lab", "", "everett", "apple-touch-icon.png"),
 ]
 APPS = [r if len(r) == 6 else r + ("",) for r in APPS]
 for f, n, b, w, i, q in APPS:
     assert (ROOT / f / i).exists(), f"missing icon {f}/{i}"
     assert (ROOT / f / "index.html").exists(), f"missing app {f}"
     assert f in BATON, f"{n} ({f or 'top level'}) has no row in BATON.md"
-apps = [dict(id=f or "word-lab", href=f"../{f}/{q}" if f else "../", icon=f"../{f}/{i}" if f else f"../{i}", name=n, blurb=b, who=w, version=BATON[f]["version"], date=BATON[f]["date"]) for f, n, b, w, i, q in APPS]
+apps = [dict(id=f or "word-lab", href=f"../{f}/{q}" if f else "../", icon=f"../{f}/{i}" if f else f"../{i}", name=n, blurb=b, who=w, code=BATON[f]["code"], version=BATON[f]["version"], date=BATON[f]["date"]) for f, n, b, w, i, q in APPS]
 TPL = (ROOT / "launcher" / "template.html").read_text()
 for who, title, short in [("felix", "Felix's Apps", "Felix"), ("everett", "Everett's Apps", "Everett")]:
     out = TPL.replace("__WHO__", who).replace("__TITLE__", html.escape(title)).replace("__SHORT__", short)
-    out = out.replace("__APPS__", json.dumps(apps, ensure_ascii=False))
+    # One app per line: when two changes update different apps, git can merge them without a conflict.
+    out = out.replace("__APPS__", "[\n" + ",\n".join(json.dumps(a, ensure_ascii=False) for a in apps) + "\n]")
     out = out.replace("__LAUNCHER_VERSION__", html.escape(f'{BATON["launcher"]["version"]} · {BATON["launcher"]["date"]}'))
     d = ROOT / who; d.mkdir(exist_ok=True)
     (d / "index.html").write_text(out)

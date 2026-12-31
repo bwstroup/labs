@@ -1,0 +1,21 @@
+{
+  "code": "WGT-147",
+  "name": "Card Room",
+  "world": "Card Room",
+  "learners": [
+    "bryan"
+  ],
+  "domains": [
+    "MA",
+    "WL",
+    "LA",
+    "AR",
+    "PS",
+    "LS",
+    "ES"
+  ],
+  "engine": null,
+  "status": "Active",
+  "mergedInto": null,
+  "concepts": []
+}

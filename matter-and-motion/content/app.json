@@ -11,7 +11,7 @@
     "A study app for the physical sciences: mathematics, physics, chemistry, earth science, astronomy and cosmology.",
     "Each card opens on something to drag. Then comes the idea in two lines, then how it works with the equation boxed beside its graph, a question to try, a Pencil mission, threads to other modules and reading.",
     "Prerequisite chips are suggestions, never locks. Any module opens from any rung.",
-    "Stage 1 has the M2 Calculus cards and the P1 Mechanics, P2 Thermodynamics and P3 Waves and electromagnetism cards. Modules M1 and M3 to M5 open Math Lab, the home for all mathematics. The other modules arrive in later stages."
+    "Stage 1 has the M2 Calculus cards and the P1 Mechanics, P2 Thermodynamics, P3 Waves and electromagnetism, P4 Quantum physics and P5 Relativity cards, and the C1 Atoms and bonds, C2 Energy, equilibrium and rate, and C3 Solutions, electrochemistry and analytical methods cards. Modules M1 and M3 to M5 open Math Lab, the home for all mathematics. The other modules arrive in later stages."
   ],
   "rungs": [
     {
@@ -202,23 +202,68 @@
     },
     "P4": {
       "title": "Quantum physics",
-      "start": "L2"
+      "start": "L2",
+      "intro": "Light in lumps, electrons that build up waves one dot at a time, the uncertainty rule, standing waves in the atom, Schrödinger's equation, and Feynman's sum over paths.",
+      "cards": [
+        "p4-quanta",
+        "p4-double-slit",
+        "p4-uncertainty",
+        "p4-atoms",
+        "p4-hamiltonian",
+        "p4-path-integral"
+      ]
     },
     "P5": {
       "title": "Relativity and the limits of nature",
-      "start": "L2"
+      "start": "L2",
+      "intro": "Light's fixed speed, then spacetime and the relativity of now, mass as energy, clocks slowed by gravity, curved spacetime, and the floor that black holes and quantum blur set together.",
+      "cards": [
+        "p5-light-speed",
+        "p5-spacetime",
+        "p5-mass-energy",
+        "p5-gravity-clocks",
+        "p5-geodesics",
+        "p5-limits"
+      ]
     },
     "C1": {
       "title": "Atoms and bonds",
-      "start": "L3"
+      "start": "L3",
+      "intro": "Shells and the periodic table, then why atoms bond, ionic and polar bonds, bonds as springs, the shapes molecules take, and the weak pulls between molecules.",
+      "cards": [
+        "c1-orbitals",
+        "c1-bonds",
+        "c1-ionic",
+        "c1-bond-spring",
+        "c1-shapes",
+        "c1-between"
+      ]
     },
     "C2": {
       "title": "Energy, equilibrium and rate",
-      "start": "L3"
+      "start": "L3",
+      "intro": "Heat from bonds, then free energy and what goes on its own, equilibrium as the bottom of a valley, pushing it (Haber), and how fast it gets there: rate laws and catalysts.",
+      "cards": [
+        "c2-enthalpy",
+        "c2-gibbs",
+        "c2-equilibrium",
+        "c2-le-chatelier",
+        "c2-rates",
+        "c2-catalysts"
+      ]
     },
     "C3": {
       "title": "Solutions, electrochemistry and analytical methods",
-      "start": "L3"
+      "start": "L3",
+      "intro": "Acids, bases and buffers, why salt melts ice, batteries and the Nernst equation, fuel cells against the Carnot limit, then reading molecules with infrared light and the Fourier transform.",
+      "cards": [
+        "c3-acids",
+        "c3-colligative",
+        "c3-cells",
+        "c3-fuel-cells",
+        "c3-ir-spectroscopy",
+        "c3-ft-spectroscopy"
+      ]
     },
     "C4": {
       "title": "Materials science",

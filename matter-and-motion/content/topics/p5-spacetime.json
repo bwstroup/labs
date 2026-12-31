@@ -1,0 +1,86 @@
+{
+ "id": "p5-spacetime",
+ "module": "P5",
+ "title": "Spacetime and the relativity of now",
+ "level": "L2",
+ "prereqs": [
+  {
+   "id": "p5-light-speed",
+   "label": "Light's speed for everyone"
+  }
+ ],
+ "interactive": {
+  "tool": "graph",
+  "model": "spacetime",
+  "b": 0.3,
+  "caption": "Fig. 1 · Seconds up, light-seconds across, light at 45 degrees. Two flashes at once on the platform, seen from a train.",
+  "eqCaption": "When each flash happens by the train's clocks."
+ },
+ "idea": [
+  "Two events at the same moment for one observer happen at different moments for another moving past.",
+  "What everyone agrees on is the interval between events, a distance in spacetime that mixes time and space."
+ ],
+ "mechanism": {
+  "text": [
+   "A moving observer's time axis tilts toward the light line, and their line of now tilts the same amount. Events on the platform's line of now fall above or below the train's."
+  ],
+  "equation": {
+   "tex": "\\begin{gathered}t' = \\gamma\\,(t - vx/c^2)\\\\ s^2 = (ct)^2 - x^2 = (ct')^2 - x'^2\\end{gathered}",
+   "caption": "Times mix with places; the interval does not change."
+  },
+  "figure": {
+   "tool": "graph",
+   "model": "spacetime",
+   "b": 0.5,
+   "caption": "At half light speed: the right flash is at the train's time zero, the left 2.31 s later.",
+   "alt": "Tilted axes with a sloping line of now through the right flash"
+  }
+ },
+ "try": {
+  "q": "If the order of events can change for a moving observer, could an effect ever come before its cause?",
+  "a": [
+   "Only for events no signal could link: they are further apart in space than light can cross in the time between, and their interval is negative, as here.",
+   "For events light could link, every observer agrees on the order. Causes come first for everyone."
+  ]
+ },
+ "mission": {
+  "task": "With c = 1, take t' = gamma (t minus v x) and x' = gamma (x minus v t). Show that t' squared minus x' squared equals t squared minus x squared.",
+  "solution": [
+   {
+    "eq": {
+     "tex": "\\begin{gathered}t'^2 - x'^2\\\\ = \\gamma^2\\left[(t - vx)^2 - (x - vt)^2\\right]\\\\ = \\gamma^2(1 - v^2)(t^2 - x^2)\\end{gathered}",
+     "caption": "The cross terms, minus 2 t v x, cancel."
+    }
+   },
+   {
+    "eq": {
+     "tex": "\\gamma^2(1 - v^2) = 1",
+     "caption": "By the definition of gamma, so the interval is unchanged."
+    }
+   }
+  ]
+ },
+ "threads": [
+  {
+   "id": "p5-mass-energy",
+   "label": "Mass is energy"
+  },
+  {
+   "id": "p1-noether",
+   "label": "Conservation and symmetry"
+  }
+ ],
+ "reading": [
+  {
+   "cite": "Richard Feynman, The Feynman Lectures on Physics, Volume I, chapter 17: Space-Time.",
+   "url": "https://www.feynmanlectures.caltech.edu/I_17.html",
+   "note": "Free to read online."
+  }
+ ],
+ "extend": {
+  "text": [
+   "Hermann Minkowski drew these diagrams in 1908 and said that space by itself and time by itself would fade into shadows; only a union of the two would stay real.",
+   "The interval is Pythagoras with a minus sign. Turning the axes of a flat map keeps distances; tilting spacetime axes keeps intervals. A boost is a rotation in spacetime."
+  ]
+ }
+}

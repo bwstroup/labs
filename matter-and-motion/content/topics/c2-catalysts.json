@@ -1,0 +1,102 @@
+{
+ "id": "c2-catalysts",
+ "module": "C2",
+ "title": "Barriers and catalysts",
+ "level": "L3",
+ "prereqs": [
+  {
+   "id": "p2-boltzmann",
+   "label": "The Boltzmann factor and reaction rates"
+  },
+  {
+   "id": "c2-rates",
+   "label": "Rate laws and half-lives"
+  }
+ ],
+ "interactive": {
+  "tool": "graph",
+  "model": "energy-profile",
+  "Ea": 100,
+  "c": 30,
+  "dH": -40,
+  "caption": "Fig. 1 · Energy (kJ/mol) along the reaction path; faint: without the catalyst. Drag the peak down.",
+  "eqCaption": "How much faster the catalysed path runs at 25 °C."
+ },
+ "idea": [
+  "Between reactants and products lies a pass: the activation energy. Only the few molecules with that much energy get over.",
+  "A catalyst offers a lower pass. It speeds the forward and backward reactions by the same factor, so it reaches the same equilibrium sooner and is left unchanged."
+ ],
+ "mechanism": {
+  "text": [
+   "The rate falls by the Boltzmann factor for the barrier. Lowering the barrier multiplies that factor; the start and end levels, and so K, stay put."
+  ],
+  "equation": {
+   "tex": "\\begin{gathered}k = A\\,e^{-E_a/RT}\\\\ K = \\frac{k_{\\text{fwd}}}{k_{\\text{back}}} = e^{-\\Delta G^\\circ/RT}\\end{gathered}",
+   "caption": "Arrhenius, and why both directions must speed up together."
+  },
+  "figure": {
+   "tool": "graph",
+   "model": "energy-profile",
+   "Ea": 120,
+   "c": 60,
+   "dH": -60,
+   "caption": "An enzyme-sized drop of 60 kJ/mol: more than 10 billion times as fast.",
+   "alt": "Two humped curves, the lower one much lower"
+  }
+ },
+ "try": {
+  "q": "A catalyst lowers the barrier by 20 kJ/mol at 25 °C. How much faster is the reaction? What does it do to the yield at equilibrium?",
+  "a": [
+   "e to the 20 000 over (8.314 × 298) is e to the 8.07: about 3200 times as fast.",
+   "Nothing. The backward reaction speeds up by the same factor, so the equilibrium mixture is the same; it is just reached sooner."
+  ]
+ },
+ "mission": {
+  "task": "Show from detailed balance that a catalyst cannot change K: at equilibrium the forward and backward rates are equal along every path. Then explain why a catalyst that sped only the forward reaction would make a perpetual-motion machine.",
+  "solution": [
+   {
+    "eq": {
+     "tex": "\\begin{gathered}k_f[A] = k_b[B]\\\\ \\Rightarrow \\frac{[B]}{[A]} = \\frac{k_f}{k_b} = K\\end{gathered}",
+     "caption": "At equilibrium the two rates match."
+    }
+   },
+   {
+    "eq": {
+     "tex": "\\begin{gathered}\\frac{k_f'}{k_b'} = \\frac{k_f\\,e^{\\Delta E_a/RT}}{k_b\\,e^{\\Delta E_a/RT}} = K\\end{gathered}",
+     "caption": "Both barriers drop by the same amount, because the start and end levels do not move."
+    }
+   },
+   {
+    "t": "If a catalyst shifted K, dropping it in and pulling it out would push the mixture back and forth by itself, and you could run an engine on the swing at one temperature. The second law forbids that."
+   }
+  ]
+ },
+ "threads": [
+  {
+   "id": "c2-le-chatelier",
+   "label": "Le Chatelier and the Haber process"
+  },
+  {
+   "id": "c2-equilibrium",
+   "label": "Equilibrium: the bottom of the free-energy valley"
+  }
+ ],
+ "reading": [
+  {
+   "cite": "Richard Feynman, The Feynman Lectures on Physics, Volume I, chapter 42: Applications of Kinetic Theory.",
+   "url": "https://www.feynmanlectures.caltech.edu/I_42.html",
+   "note": "Free to read online."
+  },
+  {
+   "cite": "Peter Atkins and Julio de Paula, Physical Chemistry, chapters on thermochemistry, chemical equilibrium and kinetics.",
+   "note": "The standard textbook; any recent edition."
+  }
+ ],
+ "extend": {
+  "text": [
+   "Jöns Jacob Berzelius named catalysis in 1835. Wilhelm Ostwald showed that catalysts change rates but not equilibria, and won the 1909 Nobel prize for it.",
+   "Enzymes can speed reactions by factors of 10 to the 17 or more. They hold the reactants in the right shape and stabilise the top of the pass, which lowers it.",
+   "The car's catalytic converter uses platinum, palladium and rhodium to burn carbon monoxide and unburnt fuel and to split nitrogen oxides, all within a fraction of a second as the exhaust passes."
+  ]
+ }
+}

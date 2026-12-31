@@ -1,0 +1,6 @@
+[
+ { "what": "The bench scene, the joint drawings and the icon", "credit": "Hand-built SVG for Setup · Code", "license": "Same as this repository" },
+ { "what": "The seven setup principles", "credit": "Bryan, December 24, 2026", "license": "Same as this repository" },
+ { "what": "Screw sizes, depth and hole rules", "credit": "USDA Forest Products Laboratory, Wood Handbook, chapter 8", "license": "US government work, public domain", "url": "https://www.fpl.fs.usda.gov/documnts/fplgtr/fplgtr282/chapter_08_fpl_gtr282.pdf" },
+ { "what": "Every other number", "credit": "Named under the answer that uses it, and listed in content/fasteners.json" }
+]

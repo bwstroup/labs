@@ -1,0 +1,16 @@
+{
+  "code": "WGT-122",
+  "name": "Culture Lab",
+  "world": "Culture Lab",
+  "learners": [
+    "felix"
+  ],
+  "domains": [
+    "HC",
+    "WL"
+  ],
+  "engine": null,
+  "status": "Active",
+  "mergedInto": null,
+  "concepts": []
+}

@@ -1,5 +1,5 @@
 {
- "version": 1,
+ "version": 2,
  "cast": {
   "echo": {
    "name": "Echo",
@@ -298,14 +298,6 @@
    "body": "Quiet and heavy, watching others play.",
    "helps": "Ask to join, or look for someone else who is alone. Lots of people hide lonely."
   }
- ],
- "everett": [
-  "happy",
-  "sad",
-  "angry",
-  "afraid",
-  "surprised",
-  "calm"
  ],
  "scenes": [
   {
@@ -715,124 +707,6 @@
    ]
   }
  ],
- "lines": {
-  "home_everett": "Hi! I'm Echo. Tap Nana or Ollie to play.",
-  "home_felix": "Welcome to the Lagoon. Nana's and Ollie's stations are open.",
-  "feel_menu_everett": "I'm Nana. Find the face, or tell me how you feel.",
-  "find_done": "You found them all! Here is a tile.",
-  "checkin_ask": "How do you feel? Tap a face.",
-  "breathe_start": "Let's breathe together. Watch the circle.",
-  "breathe_in": "Breathe in.",
-  "breathe_out": "Breathe out.",
-  "breathe_done": "All done. Good breathing.",
-  "find_happy": "Find happy.",
-  "yes_happy": "Yes! That's happy.",
-  "no_happy": "That one is happy. Try again.",
-  "checkin_happy": "You feel happy. Yay!",
-  "find_sad": "Find sad.",
-  "yes_sad": "Yes! That's sad.",
-  "no_sad": "That one is sad. Try again.",
-  "checkin_sad": "You feel sad. That's okay. Want to breathe with me?",
-  "find_angry": "Find angry.",
-  "yes_angry": "Yes! That's angry.",
-  "no_angry": "That one is angry. Try again.",
-  "checkin_angry": "You feel angry. That's okay. Want to breathe with me?",
-  "find_afraid": "Find scared.",
-  "yes_afraid": "Yes! That's scared.",
-  "no_afraid": "That one is scared. Try again.",
-  "checkin_afraid": "You feel scared. That's okay. A grown-up can give you a hug. Want to breathe with me?",
-  "find_surprised": "Find surprised.",
-  "yes_surprised": "Yes! That's surprised.",
-  "no_surprised": "That one is surprised. Try again.",
-  "checkin_surprised": "You feel surprised. Wow!",
-  "find_calm": "Find calm.",
-  "yes_calm": "Yes! That's calm.",
-  "no_calm": "That one is calm. Try again.",
-  "checkin_calm": "You feel calm. Nice and easy.",
-  "conn_menu_everett": "I'm Ollie! Look with me, or help me.",
-  "look_ask": "Look! Look what I found!",
-  "look_away": "Hey, over here! Will you look?",
-  "look_done": "You looked every time! Here is a tile.",
-  "help_done": "You helped me five times! Here is a tile.",
-  "look_starfish": "A starfish! Thanks for looking.",
-  "look_shell": "A shell! Thanks for looking.",
-  "look_fish": "A little fish! Thanks for looking.",
-  "look_pebble": "A heart pebble! Thanks for looking.",
-  "look_crab": "A tiny crab! Thanks for looking.",
-  "helped_hug": "Thanks for the hug.",
-  "helped_five": "High five! Yay!",
-  "helped_bandage": "A bandage! That feels better.",
-  "helped_paws": "Holding paws helps. Thank you.",
-  "help_sad": "I dropped my ice cream. I feel sad.",
-  "hint_sad": "I'm sad. A hug would help.",
-  "help_happy": "I won the race! I feel happy!",
-  "hint_happy": "I'm happy! Give me a high five!",
-  "help_pain": "Ow! I bumped my paw.",
-  "hint_pain": "My paw hurts. A bandage would help.",
-  "help_worried": "The storm is so loud. I feel worried.",
-  "hint_worried": "I'm worried. Will you hold my paw?",
-  "help_shy": "There are so many new otters here. I feel shy.",
-  "hint_shy": "I'm shy. Will you hold my paw?"
- },
- "speaker": {
-  "home_everett": "echo",
-  "home_felix": "echo",
-  "feel_menu_everett": "nana",
-  "find_done": "nana",
-  "checkin_ask": "nana",
-  "breathe_start": "nana",
-  "breathe_in": "nana",
-  "breathe_out": "nana",
-  "breathe_done": "nana",
-  "find_happy": "nana",
-  "yes_happy": "nana",
-  "no_happy": "nana",
-  "checkin_happy": "nana",
-  "find_sad": "nana",
-  "yes_sad": "nana",
-  "no_sad": "nana",
-  "checkin_sad": "nana",
-  "find_angry": "nana",
-  "yes_angry": "nana",
-  "no_angry": "nana",
-  "checkin_angry": "nana",
-  "find_afraid": "nana",
-  "yes_afraid": "nana",
-  "no_afraid": "nana",
-  "checkin_afraid": "nana",
-  "find_surprised": "nana",
-  "yes_surprised": "nana",
-  "no_surprised": "nana",
-  "checkin_surprised": "nana",
-  "find_calm": "nana",
-  "yes_calm": "nana",
-  "no_calm": "nana",
-  "checkin_calm": "nana",
-  "conn_menu_everett": "ollie",
-  "look_ask": "ollie",
-  "look_away": "ollie",
-  "look_done": "ollie",
-  "help_done": "ollie",
-  "look_starfish": "ollie",
-  "look_shell": "ollie",
-  "look_fish": "ollie",
-  "look_pebble": "ollie",
-  "look_crab": "ollie",
-  "helped_hug": "ollie",
-  "helped_five": "ollie",
-  "helped_bandage": "ollie",
-  "helped_paws": "ollie",
-  "help_sad": "ollie",
-  "hint_sad": "ollie",
-  "help_happy": "ollie",
-  "hint_happy": "ollie",
-  "help_pain": "ollie",
-  "hint_pain": "ollie",
-  "help_worried": "ollie",
-  "hint_worried": "ollie",
-  "help_shy": "ollie",
-  "hint_shy": "ollie"
- },
  "bids": [
   {
    "id": "sky",
@@ -1191,80 +1065,6 @@
   {
    "head": "Why it matters",
    "text": "Dr. John Gottman, who studies relationships, watched couples talk in his lab and counted their bids. Six years later, the couples still happily together had turned toward each other about 86 times out of 100. The couples who had split up: about 33. Small moments add up, in families and friendships too."
-  }
- ],
- "looks": [
-  {
-   "id": "starfish"
-  },
-  {
-   "id": "shell"
-  },
-  {
-   "id": "fish"
-  },
-  {
-   "id": "pebble"
-  },
-  {
-   "id": "crab"
-  }
- ],
- "help_items": [
-  {
-   "id": "hug",
-   "name": "Hug"
-  },
-  {
-   "id": "five",
-   "name": "High five"
-  },
-  {
-   "id": "bandage",
-   "name": "Bandage"
-  },
-  {
-   "id": "paws",
-   "name": "Hold paws"
-  }
- ],
- "help": [
-  {
-   "feeling": "sad",
-   "img": "otter-sad",
-   "ok": [
-    "hug",
-    "paws"
-   ]
-  },
-  {
-   "feeling": "happy",
-   "img": "otter-happy",
-   "ok": [
-    "five"
-   ]
-  },
-  {
-   "feeling": "pain",
-   "img": "otter-pain",
-   "ok": [
-    "bandage"
-   ]
-  },
-  {
-   "feeling": "worried",
-   "img": "otter-worried",
-   "ok": [
-    "paws",
-    "hug"
-   ]
-  },
-  {
-   "feeling": "shy",
-   "img": "otter-shy",
-   "ok": [
-    "paws"
-   ]
   }
  ]
 }

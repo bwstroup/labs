@@ -1,0 +1,1278 @@
+{
+  "id": "lang-kanji-n4",
+  "tile": "language",
+  "name": "Kanji N4",
+  "blurb": "The next 181 kanji after N5: give the meaning.",
+  "sources": [
+    "Kana & Kanji Study"
+  ],
+  "cards": [
+    {
+      "id": "n4-19981",
+      "front": "不",
+      "back": "not, un-",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-19990",
+      "front": "世",
+      "back": "world, generation",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-20027",
+      "front": "主",
+      "back": "master, main",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-20055",
+      "front": "乗",
+      "back": "ride",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-20107",
+      "front": "事",
+      "back": "thing, matter",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-20140",
+      "front": "京",
+      "back": "capital",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-20181",
+      "front": "仕",
+      "back": "serve, do",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-20195",
+      "front": "代",
+      "back": "era, fee, replace",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-20197",
+      "front": "以",
+      "back": "by means of",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-20302",
+      "front": "低",
+      "back": "low",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-20303",
+      "front": "住",
+      "back": "live, reside",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-20307",
+      "front": "体",
+      "back": "body",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-20316",
+      "front": "作",
+      "back": "make",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-20351",
+      "front": "使",
+      "back": "use",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-20415",
+      "front": "便",
+      "back": "convenience, mail",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-20511",
+      "front": "借",
+      "back": "borrow",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-20685",
+      "front": "働",
+      "back": "work",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-20803",
+      "front": "元",
+      "back": "origin",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-20804",
+      "front": "兄",
+      "back": "older brother",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-20809",
+      "front": "光",
+      "back": "light",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-20889",
+      "front": "写",
+      "back": "copy, photo",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-20908",
+      "front": "冬",
+      "back": "winter",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-20999",
+      "front": "切",
+      "back": "cut",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-21029",
+      "front": "別",
+      "back": "separate",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-21147",
+      "front": "力",
+      "back": "power",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-21193",
+      "front": "勉",
+      "back": "effort",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-21205",
+      "front": "動",
+      "back": "move",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-21306",
+      "front": "区",
+      "back": "ward",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-21307",
+      "front": "医",
+      "back": "doctor",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-21435",
+      "front": "去",
+      "back": "leave, past",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-21488",
+      "front": "台",
+      "back": "stand, platform",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-21512",
+      "front": "合",
+      "back": "fit, join",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-21516",
+      "front": "同",
+      "back": "same",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-21619",
+      "front": "味",
+      "back": "taste",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-21697",
+      "front": "品",
+      "back": "goods",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-21729",
+      "front": "員",
+      "back": "member",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-21839",
+      "front": "問",
+      "back": "question",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-22238",
+      "front": "回",
+      "back": "times, turn",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-22259",
+      "front": "図",
+      "back": "map, drawing",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-22320",
+      "front": "地",
+      "back": "ground",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-22530",
+      "front": "堂",
+      "back": "hall",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-22580",
+      "front": "場",
+      "back": "place",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-22768",
+      "front": "声",
+      "back": "voice",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-22770",
+      "front": "売",
+      "back": "sell",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-22799",
+      "front": "夏",
+      "back": "summer",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-22805",
+      "front": "夕",
+      "back": "evening",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-22812",
+      "front": "夜",
+      "back": "night",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-22826",
+      "front": "太",
+      "back": "fat, thick",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-22909",
+      "front": "好",
+      "back": "like",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-22969",
+      "front": "妹",
+      "back": "younger sister",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-22985",
+      "front": "姉",
+      "back": "older sister",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-22987",
+      "front": "始",
+      "back": "begin",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-23383",
+      "front": "字",
+      "back": "character",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-23460",
+      "front": "室",
+      "back": "room",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-23478",
+      "front": "家",
+      "back": "house",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-23506",
+      "front": "寒",
+      "back": "cold",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-23627",
+      "front": "屋",
+      "back": "shop, roof",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-24037",
+      "front": "工",
+      "back": "craft",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-24066",
+      "front": "市",
+      "back": "city",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-24112",
+      "front": "帰",
+      "back": "return home",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-24195",
+      "front": "広",
+      "back": "wide",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-24230",
+      "front": "度",
+      "back": "degree, times",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-24314",
+      "front": "建",
+      "back": "build",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-24341",
+      "front": "引",
+      "back": "pull",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-24351",
+      "front": "弟",
+      "back": "younger brother",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-24369",
+      "front": "弱",
+      "back": "weak",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-24375",
+      "front": "強",
+      "back": "strong",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-24453",
+      "front": "待",
+      "back": "wait",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-24515",
+      "front": "心",
+      "back": "heart",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-24605",
+      "front": "思",
+      "back": "think",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-24613",
+      "front": "急",
+      "back": "hurry",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-24746",
+      "front": "悪",
+      "back": "bad",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-24847",
+      "front": "意",
+      "back": "meaning, mind",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-25152",
+      "front": "所",
+      "back": "place",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-25345",
+      "front": "持",
+      "back": "hold",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-25945",
+      "front": "教",
+      "back": "teach",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-25991",
+      "front": "文",
+      "back": "sentence",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-26009",
+      "front": "料",
+      "back": "fee, material",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-26041",
+      "front": "方",
+      "back": "direction, way",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-26053",
+      "front": "旅",
+      "back": "trip",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-26063",
+      "front": "族",
+      "back": "family, tribe",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-26089",
+      "front": "早",
+      "back": "early",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-26126",
+      "front": "明",
+      "back": "bright",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-26144",
+      "front": "映",
+      "back": "reflect, project",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-26149",
+      "front": "春",
+      "back": "spring",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-26172",
+      "front": "昼",
+      "back": "noon, daytime",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-26257",
+      "front": "暑",
+      "back": "hot (weather)",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-26263",
+      "front": "暗",
+      "back": "dark",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-26332",
+      "front": "曜",
+      "back": "weekday",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-26377",
+      "front": "有",
+      "back": "have, exist",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-26381",
+      "front": "服",
+      "back": "clothes",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-26397",
+      "front": "朝",
+      "back": "morning",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-26449",
+      "front": "村",
+      "back": "village",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-26519",
+      "front": "林",
+      "back": "woods",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-26862",
+      "front": "森",
+      "back": "forest",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-26989",
+      "front": "業",
+      "back": "business",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-27005",
+      "front": "楽",
+      "back": "fun, music",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-27468",
+      "front": "歌",
+      "back": "song",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-27490",
+      "front": "止",
+      "back": "stop",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-27491",
+      "front": "正",
+      "back": "correct",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-27497",
+      "front": "歩",
+      "back": "walk",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-27515",
+      "front": "死",
+      "back": "death",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-27665",
+      "front": "民",
+      "back": "people",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-27744",
+      "front": "池",
+      "back": "pond",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-27880",
+      "front": "注",
+      "back": "pour, note",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-27915",
+      "front": "洋",
+      "back": "ocean, Western",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-27927",
+      "front": "洗",
+      "back": "wash",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-28023",
+      "front": "海",
+      "back": "sea",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-28450",
+      "front": "漢",
+      "back": "China (Han)",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-29275",
+      "front": "牛",
+      "back": "cow",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-29289",
+      "front": "物",
+      "back": "thing",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-29305",
+      "front": "特",
+      "back": "special",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-29356",
+      "front": "犬",
+      "back": "dog",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-29702",
+      "front": "理",
+      "back": "reason, logic",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-29987",
+      "front": "産",
+      "back": "produce",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-29992",
+      "front": "用",
+      "back": "use, errand",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-30000",
+      "front": "田",
+      "back": "rice field",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-30010",
+      "front": "町",
+      "back": "town",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-30011",
+      "front": "画",
+      "back": "picture",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-30028",
+      "front": "界",
+      "back": "world, boundary",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-30149",
+      "front": "病",
+      "back": "illness",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-30330",
+      "front": "発",
+      "back": "depart, emit",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-30476",
+      "front": "県",
+      "back": "prefecture",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-30495",
+      "front": "真",
+      "back": "true",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-30528",
+      "front": "着",
+      "back": "wear, arrive",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-30693",
+      "front": "知",
+      "back": "know",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-30701",
+      "front": "短",
+      "back": "short",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-30740",
+      "front": "研",
+      "back": "polish, study",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-31169",
+      "front": "私",
+      "back": "I, private",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-31179",
+      "front": "秋",
+      "back": "autumn",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-31350",
+      "front": "究",
+      "back": "research",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-31572",
+      "front": "答",
+      "back": "answer",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-32025",
+      "front": "紙",
+      "back": "paper",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-32066",
+      "front": "終",
+      "back": "end",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-32722",
+      "front": "習",
+      "back": "learn",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-32771",
+      "front": "考",
+      "back": "consider",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-32773",
+      "front": "者",
+      "back": "person",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-32905",
+      "front": "肉",
+      "back": "meat",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-33258",
+      "front": "自",
+      "back": "self",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-33394",
+      "front": "色",
+      "back": "color",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-33521",
+      "front": "英",
+      "back": "England, English",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-33590",
+      "front": "茶",
+      "back": "tea",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-33756",
+      "front": "菜",
+      "back": "vegetable",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-34220",
+      "front": "薬",
+      "back": "medicine",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-35242",
+      "front": "親",
+      "back": "parent",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-35336",
+      "front": "計",
+      "back": "measure",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-35430",
+      "front": "試",
+      "back": "test",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-35500",
+      "front": "説",
+      "back": "explain",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-36024",
+      "front": "貸",
+      "back": "lend",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-36074",
+      "front": "質",
+      "back": "quality",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-36196",
+      "front": "赤",
+      "back": "red",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-36208",
+      "front": "走",
+      "back": "run",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-36215",
+      "front": "起",
+      "back": "wake up",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-36578",
+      "front": "転",
+      "back": "turn, roll",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-36605",
+      "front": "軽",
+      "back": "light (weight)",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-36817",
+      "front": "近",
+      "back": "near",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-36865",
+      "front": "送",
+      "back": "send",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-36890",
+      "front": "通",
+      "back": "pass through",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-36914",
+      "front": "進",
+      "back": "advance",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-36939",
+      "front": "運",
+      "back": "carry, luck",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-36960",
+      "front": "遠",
+      "back": "far",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-37117",
+      "front": "都",
+      "back": "capital city",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-37325",
+      "front": "重",
+      "back": "heavy",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-37326",
+      "front": "野",
+      "back": "field",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-37504",
+      "front": "銀",
+      "back": "silver",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-38272",
+      "front": "門",
+      "back": "gate",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-38283",
+      "front": "開",
+      "back": "open",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-38498",
+      "front": "院",
+      "back": "institution",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-38598",
+      "front": "集",
+      "back": "gather",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-38738",
+      "front": "青",
+      "back": "blue",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-38899",
+      "front": "音",
+      "back": "sound",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-38957",
+      "front": "頭",
+      "back": "head",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-38988",
+      "front": "題",
+      "back": "topic",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-38996",
+      "front": "顔",
+      "back": "face",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-39080",
+      "front": "風",
+      "back": "wind",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-39151",
+      "front": "飯",
+      "back": "meal, rice",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-39208",
+      "front": "館",
+      "back": "building, hall",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-39318",
+      "front": "首",
+      "back": "neck",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-39443",
+      "front": "験",
+      "back": "test",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-40165",
+      "front": "鳥",
+      "back": "bird",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    },
+    {
+      "id": "n4-40658",
+      "front": "黒",
+      "back": "black",
+      "pool": "kanji-meaning",
+      "from": "Kana & Kanji Study · Kanji N4"
+    }
+  ]
+}

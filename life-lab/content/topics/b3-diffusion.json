@@ -1,0 +1,93 @@
+{
+ "id": "b3-diffusion",
+ "module": "B3",
+ "title": "Diffusion and cell size",
+ "level": "L1",
+ "prereqs": [
+  {
+   "id": "b3-membranes",
+   "label": "Membranes and transport"
+  }
+ ],
+ "interactive": {
+  "tool": "graph",
+  "model": "cell-size",
+  "caption": "Fig. 1 · Time to spread across the radius, on log scales: about r²/2D in one dimension, r²/6D in three.",
+  "eqCaption": "Surface over volume, and the time to spread."
+ },
+ "idea": [
+  "Inside a cell, molecules get around by diffusion: random jostling that is quick over a few micrometres and hopelessly slow over a millimetre.",
+  "As a cell grows, its volume outpaces its surface, and the time to spread across it grows with the square of its size: two reasons cells stay small."
+ ],
+ "mechanism": {
+  "text": [
+   "A molecule takes a random walk: on average, the square of its distance from the start grows in step with time. So ten times the distance takes a hundred times as long.",
+   "A cell feeds and breathes through its surface, but its needs grow with its volume. For a sphere, surface over volume is 3 over the radius."
+  ],
+  "after": [
+   "With D = 1000 µm²/s and r = 10 µm: 100 / 2000 = 0.05 s. A small protein in cytoplasm, D about 25 µm²/s, needs 2 s, and over 3 minutes for 100 µm."
+  ],
+  "equation": {
+   "tex": "\\begin{gathered}\\frac{SA}{V} = \\frac{3}{r}\\qquad \\langle x^2 \\rangle = 2Dt\\\\ t \\approx \\frac{r^2}{2D}\\ \\text{(1D)},\\quad \\frac{r^2}{6D}\\ \\text{(3D)}\\end{gathered}",
+   "caption": "Surface over volume falls as a sphere grows. The mean squared distance grows in step with time, so the time to spread grows with the radius squared; D is the diffusion coefficient."
+  }
+ },
+ "try": [
+  {
+   "q": "For r = 10 µm, what is SA:V? With D = 1000 µm²/s, how long does a molecule take to spread across r in one dimension?",
+   "a": [
+    "SA:V = 3 / 10 = 0.3 per µm.",
+    "t = 10² / (2 × 1000) = 0.05 s."
+   ]
+  },
+  {
+   "q": "A nerve cell's axon can be 1 m long. Roughly how long would a protein with D = 25 µm²/s take to diffuse that far?",
+   "a": [
+    "1 m is a million µm, so t ≈ (10⁶)² / (2 × 25) = 2 × 10¹⁰ s: about 600 years. That is why axons carry cargo on motor proteins instead."
+   ]
+  }
+ ],
+ "mission": {
+  "task": "From memory, sketch on log scales the time to spread across a cell against its radius, for D = 1000 µm²/s. Mark the times at 1, 10 and 100 µm. Then check.",
+  "answer": {
+   "src": "figures/diffusion-answer.svg",
+   "alt": "A straight rising line on log scales through 0.5 ms at 1 µm, 50 ms at 10 µm and 5 s at 100 µm.",
+   "caption": "The answer: 0.5 ms, 50 ms and 5 s; ten times the radius, a hundred times the time.",
+   "credit": "Hand-built SVG for Life Lab · Code"
+  }
+ },
+ "threads": [
+  {
+   "id": "b7-kleiber",
+   "label": "Kleiber's law and allometry: scaling"
+  },
+  {
+   "id": "b7-body-plans",
+   "label": "Body plans"
+  },
+  {
+   "id": "b10-nutrient-cycles",
+   "label": "Nutrient cycles"
+  },
+  {
+   "id": "matter-and-motion/P2/p2-entropy",
+   "label": "Entropy counts the ways"
+  },
+  {
+   "id": "b3-motors",
+   "label": "Motor proteins"
+  }
+ ],
+ "reading": [
+  {
+   "cite": "Ron Milo and Rob Phillips, Cell Biology by the Numbers (Garland Science, 2015): What are the time scales for diffusion in cells?",
+   "url": "https://book.bionumbers.org/what-are-the-time-scales-for-diffusion-in-cells/",
+   "note": "The same estimate, with measured values of D."
+  },
+  {
+   "cite": "BioNumbers 101997: diffusion of GFP in the cytoplasm of a cultured cell, 27 µm²/s.",
+   "url": "https://bionumbers.hms.harvard.edu/bionumber.aspx?id=101997",
+   "note": "The source of the small-protein value; oxygen is BioNumbers 100615 and glucose 109504."
+  }
+ ]
+}

@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en" data-theme="dusk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="robots" content="noindex">
+<title>Globe test</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<link rel="stylesheet" href="../../shared/engine/v1/tokens.css">
+<link rel="stylesheet" href="../../shared/vendor/maplibre/maplibre-gl.css?v=6.23.1">
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{color-scheme:dark}
+html,body{margin:0;height:100%}
+body{background:var(--t-mat);color:var(--t-ink);font:16px/24px "Atkinson Hyperlegible",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+/* The museum mat. Rows inside the frame: bar, globe, credits. Because the credits have their own row, no panel can cover them. */
+#mat{height:100dvh;min-height:480px;padding:max(var(--t-space-4),env(safe-area-inset-top)) max(var(--mat-side),env(safe-area-inset-right)) max(var(--t-space-4),env(safe-area-inset-bottom)) max(var(--mat-side),env(safe-area-inset-left));--mat-side:var(--t-space-9)}
+#frame{height:100%;display:grid;grid-template:auto minmax(0,1fr) auto/minmax(0,1fr);border:1px solid var(--t-ink);background:var(--t-paper)}
+#bar{padding:var(--t-space-2) var(--t-space-3);display:grid;gap:var(--t-space-2);border-bottom:1px solid var(--t-line)}
+button,input{font:inherit;color:inherit;border-radius:var(--t-radius-control);min-height:44px}
+button{background:var(--t-paper);border:1px solid var(--t-patina);padding:var(--t-space-1) var(--t-space-3);line-height:20px;touch-action:manipulation}
+button.main,button[aria-pressed=true]{background:var(--t-patina);color:var(--t-paper);font-weight:700}
+button:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid var(--t-glow);outline-offset:-3px}
+#stops{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--t-space-2)}
+.row{display:flex;gap:var(--t-space-3);align-items:center}
+#readout{flex:1;margin:0;display:grid;grid-template-columns:1fr .7fr 1fr 1.7fr 1.5fr;gap:var(--t-space-1) var(--t-space-3);font-variant-numeric:tabular-nums}
+#readout dt{font-size:13px;line-height:18px;color:var(--t-ink-muted)}
+#readout dd{margin:0;line-height:20px}
+#say p{flex:1;margin:0}
+#stage{position:relative;overflow:hidden;background:var(--t-mat)}
+#globe{position:absolute;inset:0}
+#panel{position:absolute;top:0;right:0;width:min(380px,100%);max-height:100%;overflow:auto;padding:var(--t-space-4);background:var(--t-paper);border:1px solid var(--t-ink);z-index:2}
+#panel h1{font-size:18px;line-height:27px;margin:0;flex:1}
+#panel p{margin:var(--t-space-2) 0}
+#panel label{display:block;margin-top:var(--t-space-3)}
+#panel input{display:block;width:100%;margin:var(--t-space-1) 0 var(--t-space-2);padding:0 var(--t-space-3);background:var(--t-mat);border:1px solid var(--t-ink-muted)}
+#key{-webkit-text-security:disc}
+.quiet{color:var(--t-ink-muted)}
+#credits{border-top:1px solid var(--t-line);padding:var(--t-space-1) var(--t-space-3);font-size:13px;line-height:18px}
+#credits p{flex:1;margin:0;min-width:0;overflow-wrap:anywhere}
+#credits button{display:none}
+@media (max-width:699px){
+  #mat{--mat-side:var(--t-space-4)}
+  #stops{display:flex;overflow-x:auto}
+  #stops button{flex:none;max-width:150px}
+  #readout{grid-template-columns:repeat(3,1fr)}
+  #credits button{display:block}
+  #credits:not(.open) p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
+</style>
+</head>
+<body>
+<div id="mat"><div id="frame">
+  <div id="bar">
+    <nav id="stops" aria-label="Stops"></nav>
+    <div class="row">
+      <dl id="readout">
+        <div><dt>Pictures</dt><dd id="r-pics">None yet</dd></div>
+        <div><dt>Zoom</dt><dd id="r-zoom">–</dd></div>
+        <div><dt>Feet per dot</dt><dd id="r-feet">–</dd></div>
+        <div><dt>Finished loading</dt><dd id="r-load">–</dd></div>
+        <div><dt>Frames a second</dt><dd id="r-fps">–</dd></div>
+      </dl>
+      <button id="grown" aria-expanded="false" aria-controls="panel">Grown-ups</button>
+    </div>
+    <div class="row" id="say"><p role="status"></p><button id="again" class="main" hidden>Try again</button></div>
+  </div>
+  <div id="stage">
+    <div id="globe"></div>
+    <section id="panel" aria-labelledby="panel-title" hidden>
+      <div class="row"><h1 id="panel-title">Grown-ups</h1><button id="close">Close</button></div>
+      <form id="add">
+        <label for="key">Esri key</label>
+        <input id="key" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+        <button class="main">Save</button>
+      </form>
+      <div id="saved" hidden>
+        <p id="saved-text"></p>
+        <div class="row"><button id="check" class="main">Check key</button><button id="remove">Remove key</button></div>
+      </div>
+      <p id="key-result" role="status"></p>
+      <label for="ends">Key's end date (optional)</label>
+      <input id="ends" type="date">
+      <p class="quiet" id="stamp"></p>
+    </section>
+  </div>
+  <footer id="credits" class="row"><p></p><button aria-expanded="false">All credits</button></footer>
+</div></div>
+<!-- app-version: start -->
+<!-- Kept in step with BATON.md. To change it, change BATON.md and run tools/sync_versions.py. -->
+<script>window.APP_VERSION={"app": "Atlas Lab", "code": "WGT-148", "version": "v1", "date": "2026-12-28"};</script>
+<!-- app-version: end -->
+<script type="module">
+const $ = id => document.getElementById(id);
+const VENDOR = new URL('../../shared/vendor/maplibre/', location.href).href, RELEASE = '?v=6.23.1';
+const ESRI_HOST = 'ibasemaps-api.arcgis.com';
+const ESRI = `https://${ESRI_HOST}/arcgis/rest/services/World_Imagery/MapServer`;
+
+const TEXT = {
+  noKey: 'Showing the free pictures. A grown-up can add the Esri key for sharper ones.',
+  refused: "The Esri key didn't work. It may have run out or been copied wrong. Showing the free pictures.",
+  other: "Esri's pictures aren't loading right now. Showing the free pictures.",
+  offline: 'The globe needs the internet. Check the Wi-Fi, then tap Try again.',
+  freeDown: "The free pictures aren't loading right now. Wait a minute, then tap Try again.",
+  noEngine: "The globe can't start in this browser."
+};
+const FREE_CREDITS = 'EOxCloudless https://cloudless.eox.at by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016), CC BY 4.0 · USGS The National Map';
+
+/* MapLibre asks for pictures one level deeper than its own zoom, because these are 256-pixel tiles. */
+const PICTURES = {
+  esri: {tiles: [`${ESRI}/tile/{z}/{y}/{x}`], maxzoom: 19},
+  // The 2016 pictures: whole Earth, CC BY 4.0. The 2017 set is blank white outside Europe and North Africa,
+  // and 2018 and later are not free for commercial use.
+  world: {tiles: ['https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg'], maxzoom: 14},
+  us: {tiles: ['https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/tile/{z}/{y}/{x}'], maxzoom: 16, minzoom: 9, bounds: [-125, 24.4, -66.9, 49.4]}
+};
+const SETS = {esri: ['esri'], free: ['world', 'us']};
+
+/* ---------- The key: kept only in this browser, never shown, never printed ---------- */
+const KEY = 'atlas-lab.esri-key.v1', ENDS = 'atlas-lab.esri-key-ends.v1';
+const read = k => { try { return localStorage.getItem(k) || ''; } catch { return ''; } };
+const write = (k, v) => { try { v ? localStorage.setItem(k, v) : localStorage.removeItem(k); return true; } catch { return false; } };
+let key = read(KEY), keptOnDevice = true;
+
+/* Adds the key to Esri requests only, so it is never part of the map style. */
+function addKey(url) {
+  const u = new URL(url, location.href);
+  if (u.hostname === ESRI_HOST && key) u.searchParams.set('token', key);
+  return {url: u.href};
+}
+
+async function online() {
+  if (!navigator.onLine) return false;
+  try {
+    await fetch(`stops.json?ping=${Date.now()}`, {method: 'HEAD', cache: 'no-store', signal: AbortSignal.timeout(6000)});
+    return true;
+  } catch { return false; }
+}
+
+/* Esri answers a bad key with status 200 and the error in the body, so the body is what counts.
+   Returns 'ok', 'refused', 'other' or 'offline'. Errors are dropped on purpose: their text can hold the address, and so the key. */
+let esriCredits = '';
+async function askEsri() {
+  try {
+    const res = await fetch(addKey(`${ESRI}?f=json`).url, {cache: 'no-store', signal: AbortSignal.timeout(10000)});
+    if ([498, 499].includes(res.status)) return 'refused';
+    const body = await res.json();
+    if (body.error) return [498, 499].includes(Number(body.error.code)) ? 'refused' : 'other';
+    if (!res.ok || !body.tileInfo) return 'other';
+    esriCredits = ['Powered by Esri', body.copyrightText].filter(Boolean).join(' · ');
+    return 'ok';
+  } catch {
+    return await online() ? 'other' : 'offline';
+  }
+}
+
+/* ---------- Messages and credits ---------- */
+function say(text, canRetry = false) {
+  $('say').firstElementChild.textContent = text;
+  $('say').hidden = !text;
+  $('again').hidden = !canRetry;
+}
+function credit(text) { $('credits').firstElementChild.textContent = text; }
+$('credits').lastElementChild.onclick = e => {
+  const open = $('credits').classList.toggle('open');
+  e.target.textContent = open ? 'Fewer' : 'All credits';
+  e.target.setAttribute('aria-expanded', open);
+};
+
+/* ---------- Which pictures are on the globe ---------- */
+let map, showing = null, run = 0, failed = {}, looking = false;
+
+function show(set) {
+  for (const id of Object.keys(PICTURES)) if (map.getSource(id)) { map.removeLayer(id); map.removeSource(id); }
+  for (const id of SETS[set]) {
+    map.addSource(id, {type: 'raster', tileSize: 256, ...PICTURES[id]});
+    map.addLayer({id, type: 'raster', source: id, paint: {'raster-fade-duration': 0}});
+  }
+  showing = set;
+  failed = {};
+  credit(set === 'esri' ? esriCredits : FREE_CREDITS);
+  $('r-pics').textContent = set === 'esri' ? 'Esri' : 'No-key';
+  startClock();
+  readView();
+}
+
+/* Decides the pictures from scratch: on opening, Save, Check key, Remove key and Try again. */
+async function begin() {
+  const mine = ++run;
+  if (!key) {
+    show('free');
+    const up = await online();
+    if (mine === run) say(up ? TEXT.noKey : TEXT.offline, !up);
+    return 'noKey';
+  }
+  const answer = await askEsri();
+  if (mine !== run) return null;
+  if (answer === 'ok') { show('esri'); say(''); }
+  else if (answer === 'offline') say(TEXT.offline, true);
+  else { show('free'); say(TEXT[answer]); }
+  return answer;
+}
+
+/* Three pictures failing in one view counts as "failing"; one alone can be a hiccup, and the globe enlarges the
+   picture above it. (A 404 only means no picture that deep; MapLibre handles it and does not report it.) */
+async function onTileError(source) {
+  failed[source] = (failed[source] || 0) + 1;
+  if (looking || Object.values(failed).reduce((a, b) => a + b) < 3) return;
+  looking = true;
+  const mine = run, was = showing;
+  const answer = was === 'esri' ? await askEsri() : await online() ? 'online' : 'offline';
+  looking = false;
+  if (mine !== run || was !== showing) return;
+  if (answer === 'offline') say(TEXT.offline, true);
+  else if (was === 'esri') { show('free'); say(answer === 'refused' ? TEXT.refused : TEXT.other); }
+  else if (failed.world) say(TEXT.freeDown, true);
+}
+
+/* ---------- The readout (for the test only) ---------- */
+let landedAt = 0, tappedAt = 0, waiting = false, lastView = '';
+const seconds = ms => (Math.max(0, ms) / 1000).toFixed(1);
+const viewNow = () => { const c = map.getCenter(); return [c.lng, c.lat, map.getZoom()].map(n => n.toFixed(6)).join(); };
+
+function startClock() { landedAt = performance.now(); waiting = true; $('r-load').textContent = 'Loading…'; }
+
+function readView() {
+  const z = map.getZoom(), {lat, lng} = map.getCenter();
+  $('r-zoom').textContent = z.toFixed(1);
+  if (!showing) return;
+  const inside = ([w, s, e, n]) => lng > w && lng < e && lat > s && lat < n;
+  const level = Math.round(z + 1);
+  const p = showing === 'esri' ? PICTURES.esri : level >= PICTURES.us.minzoom && inside(PICTURES.us.bounds) ? PICTURES.us : PICTURES.world;
+  // Ground size of one dot in the picture at the middle of the view.
+  const feet = 40075016.686 * 3.28084 * Math.cos(lat * Math.PI / 180) / (256 * 2 ** Math.max(0, Math.min(p.maxzoom, level)));
+  $('r-feet').textContent = feet < 10 ? feet.toFixed(1) : Math.round(feet).toLocaleString('en-US');
+}
+
+function watchLoading() {
+  map.on('moveend', () => {
+    const v = viewNow();
+    if (v === lastView) return; // the page changed size; the view did not move
+    lastView = v;
+    failed = {};
+    startClock();
+  });
+  map.on('idle', () => {
+    if (!waiting || !showing) return;
+    waiting = false;
+    const now = performance.now();
+    $('r-load').textContent = Object.keys(failed).length ? 'Some pictures are missing'
+      : `${seconds(now - landedAt)} s${tappedAt ? ` after landing, ${seconds(now - tappedAt)} s after the tap` : ''}`;
+    tappedAt = 0;
+  });
+}
+
+function watchFrames() {
+  let moving = false, times = [];
+  const tick = t => {
+    if (!moving) return;
+    times.push(t);
+    const recent = times.filter(x => x > t - 1000);
+    if (recent.length > 10) $('r-fps').textContent = `${Math.round((recent.length - 1) * 1000 / (t - recent[0]))} now`;
+    requestAnimationFrame(tick);
+  };
+  map.on('movestart', () => { if (!moving) { moving = true; times = []; requestAnimationFrame(tick); } });
+  map.on('moveend', () => {
+    moving = false;
+    if (times.length < 20) return;
+    const gaps = times.slice(1).map((t, i) => t - times[i]);
+    const average = 1000 * gaps.length / (times.at(-1) - times[0]);
+    $('r-fps').textContent = `${Math.round(average)} last move, slowest ${Math.round(1000 / Math.max(...gaps))}`;
+  });
+}
+
+/* ---------- Stops ---------- */
+function goTo(stop, button) {
+  for (const b of $('stops').children) b.setAttribute('aria-pressed', b === button);
+  const view = {center: [stop.lon, stop.lat], zoom: showing === 'free' && stop.freeZoom || stop.zoom};
+  tappedAt = performance.now();
+  $('r-load').textContent = 'On the way…';
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) map.jumpTo(view);
+  else map.flyTo({...view, duration: 5000, essential: true});
+}
+
+/* ---------- Grown-ups ---------- */
+function drawKey() {
+  $('add').hidden = !!key;
+  $('saved').hidden = !key;
+  $('saved-text').textContent = key ? `${keptOnDevice ? 'Key saved on this iPad' : 'This browser would not save the key. It works until this page closes'}. Ends in ${key.slice(-4)}.` : '';
+  $('ends').value = read(ENDS);
+}
+const RESULT = {ok: "The key works. Showing Esri's pictures.", refused: TEXT.refused, other: TEXT.other, offline: TEXT.offline};
+async function checkAndTell() {
+  $('key-result').textContent = 'Checking the key…';
+  const answer = await begin();
+  if (answer) $('key-result').textContent = RESULT[answer] || '';
+}
+function openPanel(open) {
+  $('panel').hidden = !open;
+  $('grown').setAttribute('aria-expanded', open);
+  $('key-result').textContent = '';
+  $('key').value = '';
+  if (open) { drawKey(); $('close').focus(); } else $('grown').focus();
+}
+function wireGrownUps() {
+  $('grown').onclick = () => openPanel($('panel').hidden);
+  $('close').onclick = () => openPanel(false);
+  $('panel').onkeydown = e => { if (e.key === 'Escape') openPanel(false); };
+  $('add').onsubmit = e => {
+    e.preventDefault();
+    const typed = $('key').value.trim();
+    $('key').value = '';
+    if (!typed) { $('key-result').textContent = 'Paste the key first, then tap Save.'; return; }
+    key = typed;
+    keptOnDevice = write(KEY, key);
+    drawKey();
+    checkAndTell();
+  };
+  $('check').onclick = checkAndTell;
+  $('remove').onclick = () => { key = ''; write(KEY, ''); write(ENDS, ''); drawKey(); begin(); $('key-result').textContent = 'Key removed from this iPad.'; };
+  $('ends').onchange = e => write(ENDS, e.target.value);
+  const v = window.APP_VERSION;
+  $('stamp').textContent = `${v.app} globe test · ${v.version} · ${v.date}`;
+}
+
+/* ---------- Start ---------- */
+document.title = `${window.APP_VERSION.app}: globe test`;
+wireGrownUps();
+try {
+  const [{Map: GlobeMap, setWorkerUrl}, stops] = await Promise.all([
+    import(`${VENDOR}maplibre-gl.mjs${RELEASE}`),
+    fetch('stops.json', {cache: 'no-cache'}).then(r => r.json())
+  ]);
+  setWorkerUrl(`${VENDOR}maplibre-gl-worker.mjs${RELEASE}`);
+  const lat = 25, box = $('globe').getBoundingClientRect();
+  map = new GlobeMap({
+    container: 'globe',
+    style: {version: 8, projection: {type: 'globe'}, sources: {}, layers: [
+      // The bare globe, seen only until pictures arrive.
+      {id: 'bare', type: 'background', paint: {'background-color': getComputedStyle(document.documentElement).getPropertyValue('--t-line').trim()}}
+    ]},
+    center: [-40, lat],
+    // The whole Earth just fits the frame (1.14 allows for perspective, which draws it smaller).
+    zoom: Math.log2(Math.min(box.width, box.height) * 1.14 * Math.PI / 512 * Math.cos(lat * Math.PI / 180)),
+    minZoom: -1,
+    maxZoom: 20,
+    attributionControl: false, // the credits have their own row under the globe
+    dragRotate: false,
+    touchPitch: false,
+    transformRequest: addKey
+  });
+  map.touchZoomRotate.disableRotation();
+  map.getCanvas().setAttribute('aria-label', 'Globe. Drag to turn it, pinch to zoom.');
+  // Handled here so that MapLibre does not print the failed address, which holds the key.
+  map.on('error', e => { if (e.sourceId) onTileError(e.sourceId); });
+  map.on('move', readView);
+  watchLoading();
+  watchFrames();
+  for (const stop of stops) {
+    const b = document.createElement('button');
+    b.textContent = stop.name;
+    b.setAttribute('aria-pressed', 'false');
+    b.onclick = () => goTo(stop, b);
+    $('stops').append(b);
+  }
+  map.on('dragstart', () => { tappedAt = 0; for (const b of $('stops').children) b.setAttribute('aria-pressed', 'false'); });
+  $('again').onclick = begin;
+  addEventListener('offline', () => say(TEXT.offline, true));
+  map.once('load', () => { lastView = viewNow(); begin(); });
+} catch {
+  say(await online() ? TEXT.noEngine : TEXT.offline);
+}
+</script>
+</body>
+</html>

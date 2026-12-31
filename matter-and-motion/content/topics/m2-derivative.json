@@ -3,6 +3,7 @@
  "module": "M2",
  "title": "The derivative as slope",
  "level": "L1",
+ "concepts": ["MA.CHG.01"],
  "prereqs": [
   {
    "id": "m2-limits",
@@ -85,7 +86,7 @@
    "label": "Velocity is the slope of position against time"
   },
   {
-   "id": "c2-rate",
+   "id": "c2-rates",
    "label": "Reaction rate is the slope of concentration against time"
   },
   {

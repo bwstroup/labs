@@ -1,0 +1,2120 @@
+{
+  "id": "math-special",
+  "tile": "math",
+  "name": "Special numbers",
+  "blurb": "Zero and infinity, π, e, i, φ, √2, γ, 1729, giant numbers, and the constants that define the SI units.",
+  "sources": [
+    "Number Lab"
+  ],
+  "levels": [
+    "Meet the numbers: one-step questions",
+    "Working with them: sums, powers, patterns",
+    "Contest puzzles and deep ideas"
+  ],
+  "cards": [
+    {
+      "id": "zero-brahmagupta",
+      "front": "Who first treated zero as a number with rules, and when?",
+      "back": "Brahmagupta, in India, in 628 CE.",
+      "why": "His rules included a + 0 = a, a − a = 0 and a · 0 = 0. Earlier, Babylon used zero only as a placeholder.",
+      "from": "Number Lab · Zero",
+      "wrong": [
+        "Aryabhata, in India, in 499 CE.",
+        "Al-Khwarizmi, in Baghdad, in 825 CE.",
+        "Fibonacci, in Italy, in 1202 CE."
+      ],
+      "lv": 1
+    },
+    {
+      "id": "pi-def",
+      "front": "Define π, and give it to 10 decimals.",
+      "back": "The ratio of a circle's circumference to its diameter: 3.14159 26535…",
+      "from": "Number Lab · Pi",
+      "wrong": [
+        "The ratio of a circle's circumference to its radius: 3.14159 26535…",
+        "The ratio of a circle's circumference to its diameter: 3.14159 62535…",
+        "The ratio of a circle's area to its diameter squared: 3.14159 26535…"
+      ],
+      "lv": 1
+    },
+    {
+      "id": "pi-symbol",
+      "front": "Who introduced the symbol π, and who made it popular?",
+      "back": "William Jones in 1706; Euler popularized it.",
+      "from": "Number Lab · Pi",
+      "wrong": [
+        "Euler in 1737; Gauss popularized it.",
+        "John Wallis in 1655; Newton popularized it.",
+        "Johann Lambert in 1761; Lagrange popularized it."
+      ],
+      "lv": 1
+    },
+    {
+      "id": "sqrt2-def",
+      "front": "What is √2 geometrically, and its value to 5 decimals?",
+      "back": "The diagonal of a unit square; 1.41421…",
+      "why": "The first number proved not to be a fraction.",
+      "from": "Number Lab · Square root of 2",
+      "wrong": [
+        "The diagonal of a unit square; 1.41241…",
+        "The diagonal of a unit cube; 1.73205…",
+        "The height of a unit equilateral triangle; 1.41421…"
+      ],
+      "lv": 1
+    },
+    {
+      "id": "phi-def",
+      "front": "What equation defines the golden ratio φ, and what is its value?",
+      "back": "\\(\\varphi^2=\\varphi+1\\); \\(\\varphi=\\frac{1+\\sqrt5}{2}=1.618034\\ldots\\)",
+      "why": "It is one more than its own reciprocal.",
+      "from": "Number Lab · Golden ratio",
+      "wrong": [
+        "\\(\\varphi^2=\\varphi-1\\); \\(\\varphi=\\frac{1+\\sqrt5}{2}=1.618034\\ldots\\)",
+        "\\(\\varphi^2=1-\\varphi\\); \\(\\varphi=\\frac{\\sqrt5-1}{2}=1.618034\\ldots\\)",
+        "\\(\\varphi^2=2\\varphi+1\\); \\(\\varphi=1+\\sqrt2=2.414214\\ldots\\)"
+      ],
+      "lv": 1
+    },
+    {
+      "id": "e-hermite",
+      "front": "Who first proved e transcendental, and when?",
+      "back": "Hermite, in 1873.",
+      "why": "It was the first \"natural\" constant proved transcendental.",
+      "from": "Number Lab · e",
+      "wrong": [
+        "Lindemann, in 1882.",
+        "Liouville, in 1844.",
+        "Euler, in 1737."
+      ],
+      "lv": 1
+    },
+    {
+      "id": "i-imaginary",
+      "front": "Who coined the word \"imaginary\" for numbers like i, and how was it meant?",
+      "back": "Descartes, in 1637, as a put-down.",
+      "from": "Number Lab · i",
+      "wrong": [
+        "Euler, in 1777, as a neutral label.",
+        "Gauss, in 1831, as a word of praise.",
+        "Cardano, in 1545, as a put-down."
+      ],
+      "lv": 1
+    },
+    {
+      "id": "euler-identity",
+      "front": "State Euler's identity.",
+      "back": "\\(e^{i\\pi}+1=0\\)",
+      "why": "Five constants, three operations, one equation.",
+      "from": "Number Lab · Euler's identity",
+      "wrong": [
+        "\\(e^{i\\pi}-1=0\\)",
+        "\\(e^{\\pi}+i=0\\)",
+        "\\(e^{i\\pi}+i=0\\)"
+      ],
+      "lv": 1
+    },
+    {
+      "id": "euler-formula",
+      "front": "State Euler's formula.",
+      "back": "\\(e^{i\\theta}=\\cos\\theta+i\\sin\\theta\\)",
+      "why": "Exponentials of imaginary numbers are rotations; it turns trigonometry into algebra.",
+      "from": "Number Lab · Euler's identity",
+      "wrong": [
+        "\\(e^{i\\theta}=\\sin\\theta+i\\cos\\theta\\)",
+        "\\(e^{i\\theta}=\\cos\\theta-i\\sin\\theta\\)",
+        "\\(e^{\\theta}=\\cos\\theta+i\\sin\\theta\\)"
+      ],
+      "lv": 1
+    },
+    {
+      "id": "trans-def",
+      "front": "What is a transcendental number?",
+      "back": "One that is not a root of any nonzero polynomial with integer coefficients.",
+      "from": "Number Lab · Transcendental numbers",
+      "wrong": [
+        "One that is not a ratio of any two integers with a nonzero denominator.",
+        "One that is a root of some nonzero polynomial with integer coefficients.",
+        "One that is not a root of any quadratic polynomial with rational coefficients."
+      ],
+      "lv": 1
+    },
+    {
+      "id": "c-light",
+      "front": "What is the speed of light c, and why is it exact?",
+      "back": "299 792 458 m/s, exact since 1983.",
+      "why": "It now defines the metre.",
+      "from": "Number Lab · Speed of light c",
+      "wrong": [
+        "299 792 485 m/s, exact since 1983.",
+        "299 729 458 m/s, exact since 1983.",
+        "299 792 458 km/s, exact since 1983."
+      ],
+      "lv": 1
+    },
+    {
+      "id": "c-sunlight",
+      "front": "How long does sunlight take to reach Earth?",
+      "back": "About 499 s: 8 minutes 19 seconds.",
+      "why": "1 au = 149 597 870 700 m divided by c.",
+      "from": "Number Lab · Speed of light c",
+      "wrong": [
+        "About 1.3 s: just over 1 second.",
+        "About 499 s: 4 minutes 59 seconds.",
+        "About 899 s: 14 minutes 59 seconds."
+      ],
+      "lv": 1,
+      "hint": "Divide about 150 million km by about 300,000 km/s."
+    },
+    {
+      "id": "si-2019",
+      "front": "Which seven constants, with exact fixed values, define the 2019 SI?",
+      "back": "Δν_Cs, c, h, e, k, N_A and K_cd.",
+      "why": "Since then every base unit is tied to a constant of nature; the kilogram is no longer a lump of metal.",
+      "from": "Number Lab · The 2019 SI redefinition",
+      "wrong": [
+        "Δν_Cs, c, G, e, k, N_A and K_cd.",
+        "Δν_Cs, c, h, e, k, R and μ₀.",
+        "α, c, h, e, k, N_A and ε₀."
+      ],
+      "lv": 1
+    },
+    {
+      "id": "planck-h",
+      "front": "Value of the Planck constant h?",
+      "back": "6.626 070 15 × 10⁻³⁴ J s, exact since 2019.",
+      "why": "ħ = h/2π ≈ 1.054 571 817 × 10⁻³⁴ J s. h now defines the kilogram.",
+      "from": "Number Lab · Planck constant h and ħ",
+      "wrong": [
+        "1.054 571 817 × 10⁻³⁴ J s, exact since 2019.",
+        "6.626 070 15 × 10⁻²⁷ J s, exact since 2019.",
+        "6.022 140 76 × 10⁻³⁴ J s, exact since 1983."
+      ],
+      "lv": 1
+    },
+    {
+      "id": "charge-e",
+      "front": "Value of the elementary charge e?",
+      "back": "1.602 176 634 × 10⁻¹⁹ C, exact since 2019.",
+      "why": "Every free charge is a whole multiple of e.",
+      "from": "Number Lab · Elementary charge e",
+      "wrong": [
+        "1.602 176 634 × 10⁻¹⁶ C, exact since 2019.",
+        "1.380 649 × 10⁻¹⁹ C, exact since 2019.",
+        "9.109 383 7 × 10⁻³¹ C, measured, not exact."
+      ],
+      "lv": 1
+    },
+    {
+      "id": "avogadro",
+      "front": "Value of the Avogadro constant?",
+      "back": "6.022 140 76 × 10²³ per mole, exact since 2019.",
+      "from": "Number Lab · Avogadro constant",
+      "wrong": [
+        "6.022 140 76 × 10²⁶ per mole, exact since 2019.",
+        "6.626 070 15 × 10²³ per mole, exact since 2019.",
+        "6.022 140 76 × 10²² per mole, exact since 2019."
+      ],
+      "lv": 1
+    },
+    {
+      "id": "mu-ratio",
+      "front": "About how many times heavier is a proton than an electron?",
+      "back": "About 1836.",
+      "why": "The reason atoms have tiny heavy nuclei and chemistry is about electrons.",
+      "from": "Number Lab · Proton to electron mass ratio",
+      "wrong": [
+        "About 137.",
+        "About 207.",
+        "About 3672."
+      ],
+      "lv": 1
+    },
+    {
+      "id": "l1-zero-order",
+      "lv": 1,
+      "front": "What is 5 + 0 × 8?",
+      "back": "5",
+      "wrong": [
+        "8",
+        "13",
+        "40"
+      ],
+      "hint": "Which operation is done first?",
+      "why": "Multiplication comes first: 0 × 8 = 0, and 5 + 0 = 5.",
+      "from": "Written for Card Room · Zero"
+    },
+    {
+      "id": "l1-zero-product",
+      "lv": 1,
+      "front": "What is the product of all the integers from −4 to 6, inclusive?",
+      "back": "0",
+      "wrong": [
+        "17,280",
+        "−17,280",
+        "11"
+      ],
+      "hint": "Read the list of factors before multiplying anything.",
+      "why": "The integer 0 is one of the factors, so the whole product is 0.",
+      "from": "Written for Card Room · Zero"
+    },
+    {
+      "id": "l1-fib-next",
+      "lv": 1,
+      "front": "What number comes next: 1, 1, 2, 3, 5, 8, 13, …?",
+      "back": "21",
+      "wrong": [
+        "16",
+        "18",
+        "20"
+      ],
+      "hint": "Look at how each term is made from the two before it.",
+      "why": "Each term is the sum of the previous two: 8 + 13 = 21.",
+      "from": "Written for Card Room · Fibonacci"
+    },
+    {
+      "id": "l1-tri-rows",
+      "lv": 1,
+      "front": "Bowling pins are set in rows of 1, 2, 3, 4 and 5. How many pins are there?",
+      "back": "15",
+      "wrong": [
+        "10",
+        "21",
+        "25"
+      ],
+      "hint": "Add the rows.",
+      "why": "1 + 2 + 3 + 4 + 5 = 15, the fifth triangular number.",
+      "from": "Written for Card Room · Triangular numbers"
+    },
+    {
+      "id": "l1-prime-pick",
+      "lv": 1,
+      "front": "Which of these numbers is prime?",
+      "back": "53",
+      "wrong": [
+        "51",
+        "57",
+        "91"
+      ],
+      "hint": "Test each one for the factors 3 and 7.",
+      "why": "51 = 3 · 17, 57 = 3 · 19 and 91 = 7 · 13. No prime up to 7 divides 53.",
+      "from": "Written for Card Room · Primes"
+    },
+    {
+      "id": "l1-even-primes",
+      "lv": 1,
+      "front": "How many prime numbers are even?",
+      "back": "Exactly one: the number 2.",
+      "right": "One",
+      "wrong": [
+        "None",
+        "Two",
+        "Infinitely many"
+      ],
+      "hint": "What does being even say about the divisors of a number?",
+      "why": "Every even number above 2 has 2 as a proper divisor, so only 2 itself is prime.",
+      "from": "Written for Card Room · Primes"
+    },
+    {
+      "id": "l1-i-cubed",
+      "lv": 1,
+      "front": "What is i³?",
+      "back": "−i",
+      "wrong": [
+        "i",
+        "−1",
+        "1"
+      ],
+      "hint": "Split off i² first.",
+      "why": "i³ = i² · i = (−1) · i = −i.",
+      "from": "Written for Card Room · The number i"
+    },
+    {
+      "id": "l1-ln-e-cubed",
+      "lv": 1,
+      "front": "What is ln(e³)?",
+      "back": "3",
+      "wrong": [
+        "e³",
+        "3e",
+        "⅓"
+      ],
+      "hint": "The natural logarithm undoes the exponential.",
+      "why": "ln asks which power of e gives e³, and that power is 3.",
+      "from": "Written for Card Room · The number e"
+    },
+    {
+      "id": "l1-e-exponents",
+      "lv": 1,
+      "front": "What is \\(e^2\\cdot e^3\\div e^4\\)?",
+      "back": "e",
+      "wrong": [
+        "e²",
+        "e⁹",
+        "√(e³)"
+      ],
+      "hint": "Combine the exponents one step at a time.",
+      "why": "Multiplying adds exponents and dividing subtracts them: 2 + 3 − 4 = 1.",
+      "from": "Written for Card Room · The number e"
+    },
+    {
+      "id": "l1-root2-fourth",
+      "lv": 1,
+      "front": "What is (√2)⁴?",
+      "back": "4",
+      "wrong": [
+        "2",
+        "8",
+        "4√2"
+      ],
+      "hint": "Square it, then square again.",
+      "why": "(√2)² = 2, and 2² = 4.",
+      "from": "Written for Card Room · Root 2"
+    },
+    {
+      "id": "l1-pi-circumference",
+      "lv": 1,
+      "front": "A circular plate is 10 cm across. Using π ≈ 3.14, what is its circumference?",
+      "back": "31.4 cm",
+      "wrong": [
+        "15.7 cm",
+        "62.8 cm",
+        "78.5 cm"
+      ],
+      "hint": "The width across is the diameter, not the radius.",
+      "why": "Circumference = π × diameter ≈ 3.14 × 10 = 31.4 cm.",
+      "from": "Written for Card Room · Pi"
+    },
+    {
+      "id": "l1-pi-area",
+      "lv": 1,
+      "front": "What is the exact area of a circle of radius 3?",
+      "back": "9π",
+      "wrong": [
+        "3π",
+        "6π",
+        "36π"
+      ],
+      "hint": "Area uses the square of the radius.",
+      "why": "Area = πr² = π · 3² = 9π.",
+      "from": "Written for Card Room · Pi"
+    },
+    {
+      "id": "l1-primes-below-20",
+      "lv": 1,
+      "front": "How many prime numbers are less than 20?",
+      "back": "8",
+      "wrong": [
+        "7",
+        "9",
+        "10"
+      ],
+      "hint": "List them, and decide carefully about 1 and 2.",
+      "why": "They are 2, 3, 5, 7, 11, 13, 17 and 19. The number 1 is not prime.",
+      "from": "Written for Card Room · Primes"
+    },
+    {
+      "id": "l1-divisor-sum-28",
+      "lv": 1,
+      "front": "Add up all the positive divisors of 28 that are smaller than 28. What is the total?",
+      "back": "28",
+      "wrong": [
+        "21",
+        "24",
+        "27"
+      ],
+      "hint": "Find the divisors in pairs, and remember 1.",
+      "why": "1 + 2 + 4 + 7 + 14 = 28. A number equal to this sum is called perfect.",
+      "from": "Written for Card Room · Perfect numbers"
+    },
+    {
+      "id": "l1-half-quarter-eighth",
+      "lv": 1,
+      "front": "What is the infinite sum ½ + ¼ + ⅛ + 1⁄16 + ⋯?",
+      "back": "1",
+      "wrong": [
+        "¾",
+        "2",
+        "It grows without limit"
+      ],
+      "hint": "After each term, how far are you from a whole?",
+      "why": "After n terms the gap to 1 is 1/2ⁿ, which shrinks to 0. So the sum is 1.",
+      "from": "Written for Card Room · Infinity"
+    },
+    {
+      "id": "l1-diagonal-five",
+      "lv": 1,
+      "front": "A square has sides of length 5. How long is its diagonal?",
+      "back": "5√2",
+      "wrong": [
+        "10",
+        "√10",
+        "5√3"
+      ],
+      "hint": "Use the Pythagorean theorem on half of the square.",
+      "why": "The diagonal is √(5² + 5²) = √50 = 5√2.",
+      "from": "Written for Card Room · Root 2"
+    },
+    {
+      "id": "l1-gauss-twenty",
+      "lv": 1,
+      "front": "What is 1 + 2 + 3 + ⋯ + 20?",
+      "back": "210",
+      "wrong": [
+        "190",
+        "200",
+        "205"
+      ],
+      "hint": "Pair the first number with the last.",
+      "why": "Ten pairs, each adding to 21, give 210.",
+      "from": "Written for Card Room · Triangular numbers"
+    },
+    {
+      "id": "l1-factorials-small",
+      "lv": 1,
+      "front": "What is 0! + 1! + 2!?",
+      "back": "4",
+      "wrong": [
+        "2",
+        "3",
+        "6"
+      ],
+      "hint": "There is exactly one way to arrange no objects.",
+      "why": "0! = 1, 1! = 1 and 2! = 2, so the total is 4.",
+      "from": "Written for Card Room · Zero"
+    },
+    {
+      "id": "l1-hotel-shift-five",
+      "lv": 1,
+      "front": "In Hilbert’s hotel the rooms are numbered 1, 2, 3, … and all are full. Every guest moves from room n to room n + 5. How many rooms are now empty?",
+      "back": "5",
+      "wrong": [
+        "4",
+        "6",
+        "Infinitely many"
+      ],
+      "hint": "Where does the guest from room 1 end up?",
+      "why": "The guest from room 1 is now in room 6, and every later room is filled. Rooms 1 to 5 are empty.",
+      "from": "Written for Card Room · Infinity"
+    },
+    {
+      "id": "l1-fib-tenth",
+      "lv": 1,
+      "front": "With F₁ = F₂ = 1 and each later term the sum of the two before it, what is F₁₀?",
+      "back": "55",
+      "wrong": [
+        "34",
+        "45",
+        "89"
+      ],
+      "hint": "Write the list out and count the places.",
+      "why": "1, 1, 2, 3, 5, 8, 13, 21, 34, 55. The tenth is 55.",
+      "from": "Written for Card Room · Fibonacci"
+    },
+    {
+      "id": "l1-one-plus-i-one-minus-i",
+      "lv": 1,
+      "front": "What is (1 + i)(1 − i)?",
+      "back": "2",
+      "wrong": [
+        "0",
+        "1",
+        "2i"
+      ],
+      "hint": "It is a difference of two squares.",
+      "why": "1² − i² = 1 − (−1) = 2.",
+      "from": "Written for Card Room · The number i"
+    },
+    {
+      "id": "l1-googol-squared",
+      "lv": 1,
+      "front": "A googol is 10¹⁰⁰. What is a googol times a googol?",
+      "back": "10²⁰⁰",
+      "wrong": [
+        "2 × 10¹⁰⁰",
+        "10¹⁰¹",
+        "10¹⁰⁰⁰⁰"
+      ],
+      "hint": "What happens to exponents when powers of the same base are multiplied?",
+      "why": "Exponents add: 100 + 100 = 200. A googol squared is a 1 followed by 200 zeros.",
+      "from": "Written for Card Room · Big numbers"
+    },
+    {
+      "id": "l1-phi-squared",
+      "lv": 1,
+      "front": "The golden ratio φ ≈ 1.618 satisfies φ² = φ + 1. What is φ² to three decimals?",
+      "back": "2.618",
+      "wrong": [
+        "2.236",
+        "2.718",
+        "3.236"
+      ],
+      "hint": "You do not need to multiply.",
+      "why": "φ² = φ + 1 ≈ 1.618 + 1 = 2.618.",
+      "from": "Written for Card Room · Golden ratio"
+    },
+    {
+      "id": "l1-phi-reciprocal",
+      "lv": 1,
+      "front": "The golden ratio φ ≈ 1.618 satisfies φ² = φ + 1. What is 1/φ to three decimals?",
+      "back": "0.618",
+      "wrong": [
+        "0.236",
+        "0.309",
+        "0.382"
+      ],
+      "hint": "Divide the equation φ² = φ + 1 by φ.",
+      "why": "Dividing by φ gives φ = 1 + 1/φ, so 1/φ = φ − 1 ≈ 0.618.",
+      "from": "Written for Card Room · Golden ratio"
+    },
+    {
+      "id": "l1-mersenne-odd-one-out",
+      "lv": 1,
+      "front": "Which of these numbers is <b>not</b> prime?",
+      "back": "2⁴ − 1",
+      "wrong": [
+        "2³ − 1",
+        "2⁵ − 1",
+        "2⁷ − 1"
+      ],
+      "hint": "Work out each value.",
+      "why": "The values are 7, 15, 31 and 127. Only 15 = 3 · 5 is composite; the exponent 4 is itself composite.",
+      "from": "Written for Card Room · Primes"
+    },
+    {
+      "id": "l1-handshakes-eight",
+      "lv": 1,
+      "front": "Eight people meet, and each pair shakes hands once. How many handshakes are there?",
+      "back": "28",
+      "wrong": [
+        "36",
+        "56",
+        "64"
+      ],
+      "hint": "Each handshake involves two people, so watch for double counting.",
+      "why": "8 · 7 counts each handshake twice, so there are 56/2 = 28, the seventh triangular number.",
+      "from": "Written for Card Room · Triangular numbers"
+    },
+    {
+      "id": "l1-two-primes-25",
+      "lv": 1,
+      "front": "Two prime numbers add up to 25. What is their product?",
+      "back": "46",
+      "wrong": [
+        "66",
+        "84",
+        "150"
+      ],
+      "hint": "One of the two must be even.",
+      "why": "An odd sum needs one even number, and the only even prime is 2. So the primes are 2 and 23, with product 46.",
+      "from": "Written for Card Room · Primes"
+    },
+    {
+      "id": "l1-integers-minus-pi-pi",
+      "lv": 1,
+      "front": "How many integers lie strictly between −π and π?",
+      "back": "7",
+      "wrong": [
+        "3",
+        "4",
+        "6"
+      ],
+      "hint": "Count the negative side, the positive side and what is left.",
+      "why": "They are −3, −2, −1, 0, 1, 2 and 3.",
+      "from": "Written for Card Room · Pi"
+    },
+    {
+      "id": "l1-pi-largest",
+      "lv": 1,
+      "front": "Which of these numbers is the largest?",
+      "back": "22/7",
+      "wrong": [
+        "π",
+        "3.14",
+        "3.1416"
+      ],
+      "hint": "Write each one out to four decimals.",
+      "why": "22/7 = 3.1428…, while π = 3.14159… and 3.1416 is just above π.",
+      "from": "Written for Card Room · Pi"
+    },
+    {
+      "id": "l1-billion-seconds",
+      "lv": 1,
+      "front": "About how long is one billion (10⁹) seconds?",
+      "back": "32 years",
+      "wrong": [
+        "116 days",
+        "3.2 years",
+        "320 years"
+      ],
+      "hint": "A year is about 31.5 million seconds.",
+      "why": "10⁹ ÷ (3.15 × 10⁷) ≈ 31.7 years.",
+      "from": "Written for Card Room · Big numbers"
+    },
+    {
+      "id": "zero-div",
+      "front": "Why do 1/0 and 0/0 fail in different ways?",
+      "back": "1/0 has no candidate answer; 0/0 has too many.",
+      "why": "a/b means \"the x with b·x = a\". \\(0\\cdot x=1\\) has no solution; \\(0\\cdot x=0\\) is solved by every x. Neither is \"infinity\".",
+      "from": "Number Lab · Zero",
+      "wrong": [
+        "1/0 has too many candidate answers; 0/0 has none.",
+        "1/0 equals infinity; 0/0 has no candidate answer.",
+        "1/0 has two answers, +∞ and −∞; 0/0 has only one, 0."
+      ],
+      "lv": 2,
+      "hint": "Read a/b as the x that solves b · x = a."
+    },
+    {
+      "id": "zero-zero-zero",
+      "front": "What value is \\(0^0\\) usually given, and why?",
+      "back": "1, by convention.",
+      "why": "As a limit it is indeterminate, but \\(0^0=1\\) makes the binomial theorem and power series at x = 0 (such as \\(e^x=\\sum x^n/n!\\)) come out right.",
+      "from": "Number Lab · Zero",
+      "wrong": [
+        "0, by convention.",
+        "∞, by convention.",
+        "e, by convention."
+      ],
+      "lv": 2,
+      "hint": "Think of the x⁰ term of a power series at x = 0."
+    },
+    {
+      "id": "hilbert-idea",
+      "front": "What fact about infinite sets does Hilbert's hotel illustrate?",
+      "back": "An infinite set can be matched one-to-one with a proper part of itself.",
+      "why": "Dedekind made that the definition of infinite.",
+      "from": "Number Lab · Hilbert's hotel",
+      "wrong": [
+        "An infinite set can never be matched one-to-one with a proper part of itself.",
+        "Any two infinite sets can be matched one-to-one with each other.",
+        "An infinite set has more members than any proper part of itself."
+      ],
+      "lv": 2
+    },
+    {
+      "id": "cantor-sizes",
+      "front": "Which is bigger, the set of whole numbers or the set of real numbers?",
+      "back": "The reals: \\(|\\mathbb R|=2^{\\aleph_0}>\\aleph_0=|\\mathbb N|\\).",
+      "why": "The reals are uncountable; ℕ, ℤ and ℚ are all countable.",
+      "from": "Number Lab · Infinity and Cantor",
+      "wrong": [
+        "Neither: \\(|\\mathbb R|=|\\mathbb N|=\\aleph_0\\), since both are infinite.",
+        "The whole numbers: \\(|\\mathbb N|=2^{\\aleph_0}>\\aleph_0=|\\mathbb R|\\).",
+        "The reals: \\(|\\mathbb R|=\\aleph_0>|\\mathbb N|\\), which is finite."
+      ],
+      "lv": 2,
+      "hint": "Can each set be written as a list?"
+    },
+    {
+      "id": "pi-355",
+      "front": "How good an approximation of π is 355/113, and who found it?",
+      "back": "Correct to six decimals; Zu Chongzhi, 5th century CE.",
+      "why": "It is a convergent of π's continued fraction [3; 7, 15, 1, 292, …]; the large next term 292 makes it unusually good.",
+      "from": "Number Lab · Pi",
+      "wrong": [
+        "Correct to two decimals; Archimedes, 3rd century BCE.",
+        "Correct to four decimals; Liu Hui, 3rd century CE.",
+        "Correct to ten decimals; Madhava, 14th century CE."
+      ],
+      "lv": 2
+    },
+    {
+      "id": "pi-circle-squaring",
+      "front": "Why is \"squaring the circle\" with compass and straightedge impossible?",
+      "back": "Because π is transcendental (Lindemann, 1882).",
+      "from": "Number Lab · Transcendental numbers",
+      "wrong": [
+        "Because π is irrational (Lambert, 1761).",
+        "Because π is a root of a cubic (Wantzel, 1837).",
+        "Because π is not a computable number (Turing, 1936)."
+      ],
+      "lv": 2
+    },
+    {
+      "id": "sqrt2-plus-sqrt3",
+      "front": "Is √2 + √3 rational?",
+      "back": "No, it is irrational (but algebraic).",
+      "why": "If it equalled r, then \\(r^2=5+2\\sqrt6\\) would make √6 rational. It is a root of \\(x^4-10x^2+1\\).",
+      "from": "Number Lab · Square root of 2",
+      "wrong": [
+        "No, it is irrational (and transcendental).",
+        "Yes, it is rational (it equals √5).",
+        "Yes, it is rational (its square is a whole number)."
+      ],
+      "lv": 2,
+      "hint": "Suppose it is rational, and square it."
+    },
+    {
+      "id": "phi-powers",
+      "front": "Write \\(\\varphi^5\\) as \\(a+b\\varphi\\) with whole numbers a and b.",
+      "back": "\\(5\\varphi+3\\)",
+      "why": "Replace \\(\\varphi^2\\) by \\(\\varphi+1\\) each time. In general \\(\\varphi^n=F_n\\varphi+F_{n-1}\\), with Fibonacci numbers.",
+      "from": "Number Lab · Golden ratio",
+      "wrong": [
+        "\\(3\\varphi+5\\)",
+        "\\(3\\varphi+2\\)",
+        "\\(8\\varphi+5\\)"
+      ],
+      "lv": 2,
+      "hint": "Replace φ² by φ + 1, again and again."
+    },
+    {
+      "id": "e-defs",
+      "front": "Give two definitions of e and its value.",
+      "back": "\\(e=\\lim_{n\\to\\infty}(1+\\frac1n)^n=\\sum_{k\\ge0}\\frac1{k!}=2.71828\\,18284\\ldots\\)",
+      "from": "Number Lab · e",
+      "wrong": [
+        "\\(e=\\lim_{n\\to\\infty}(1+n)^{1/n}=\\sum_{k\\ge0}\\frac1{k!}=2.71828\\,18284\\ldots\\)",
+        "\\(e=\\lim_{n\\to\\infty}(1+\\frac1n)^n=\\sum_{k\\ge1}\\frac1{k!}=2.71828\\,18284\\ldots\\)",
+        "\\(e=\\lim_{n\\to\\infty}(1+\\frac1n)^n=\\sum_{k\\ge0}\\frac1{2^k}=2.71828\\,18284\\ldots\\)"
+      ],
+      "lv": 2
+    },
+    {
+      "id": "e-special",
+      "front": "What makes e the natural base for exponentials?",
+      "back": "\\(e^x\\) is the only exponential that is its own derivative: growth rate equals size.",
+      "from": "Number Lab · e",
+      "wrong": [
+        "\\(e^x\\) is the only exponential that passes through (0, 1): it starts at one unit.",
+        "\\(e^x\\) is the only exponential whose derivative is constant: it grows at a steady rate.",
+        "\\(e^x\\) is the only exponential that is its own inverse: applying it twice gives x back."
+      ],
+      "lv": 2
+    },
+    {
+      "id": "e-drug",
+      "front": "A drug has a half-life of 6 hours. What fraction remains after 24 hours?",
+      "back": "1/16, about 6.25%.",
+      "why": "24 hours is four half-lives. Rate constant \\(k=\\ln2/6\\ \\text{h}=0.1155\\ \\text{h}^{-1}\\).",
+      "from": "Number Lab · e",
+      "wrong": [
+        "1/4, about 25%.",
+        "1/8, about 12.5%.",
+        "1/32, about 3.13%."
+      ],
+      "lv": 2,
+      "hint": "How many half-lives fit into 24 hours?"
+    },
+    {
+      "id": "gamma-def",
+      "front": "Define the Euler–Mascheroni constant γ.",
+      "back": "\\(\\gamma=\\lim_{n\\to\\infty}\\Big(\\sum_{k=1}^n\\frac1k-\\ln n\\Big)=0.57721\\ldots\\)",
+      "why": "The gap between the harmonic series and the logarithm.",
+      "from": "Number Lab · Euler-Mascheroni γ",
+      "wrong": [
+        "\\(\\gamma=\\lim_{n\\to\\infty}\\Big(\\sum_{k=1}^n\\frac1{k^2}-\\ln n\\Big)=0.57721\\ldots\\)",
+        "\\(\\gamma=\\lim_{n\\to\\infty}\\Big(\\ln n-\\sum_{k=1}^n\\frac1k\\Big)=0.57721\\ldots\\)",
+        "\\(\\gamma=\\lim_{n\\to\\infty}\\Big(\\frac{1}{\\ln n}\\sum_{k=1}^n\\frac1k\\Big)=0.57721\\ldots\\)"
+      ],
+      "lv": 2
+    },
+    {
+      "id": "gamma-h1000",
+      "front": "Estimate \\(H_{1000}=1+\\frac12+\\cdots+\\frac1{1000}\\) without adding.",
+      "back": "\\(\\ln1000+\\gamma+\\frac1{2000}\\approx7.4855\\)",
+      "why": "The true value is 7.48547.",
+      "from": "Number Lab · Euler-Mascheroni γ",
+      "wrong": [
+        "\\(\\ln1000-\\gamma+\\frac1{2000}\\approx6.3310\\)",
+        "\\(\\ln1000+\\frac1{2000}\\approx6.9083\\)",
+        "\\(\\log_{10}1000+\\gamma+\\frac1{2000}\\approx3.5777\\)"
+      ],
+      "lv": 2,
+      "hint": "The harmonic sum stays close to a logarithm plus a constant."
+    },
+    {
+      "id": "taxicab-1729",
+      "front": "Why is 1729 famous?",
+      "back": "It is the smallest number that is a sum of two positive cubes in two ways: \\(1^3+12^3=9^3+10^3\\).",
+      "why": "Hardy called his taxi's number dull; Ramanujan replied that it was very interesting.",
+      "from": "Number Lab · 1729 and taxicab numbers",
+      "wrong": [
+        "It is the smallest number that is a sum of two positive squares in two ways: \\(1^2+12^2=9^2+10^2\\).",
+        "It is the largest number that is a sum of two positive cubes in two ways: \\(1^3+12^3=9^3+10^3\\).",
+        "It is the smallest number that is a sum of three positive cubes in two ways: \\(1^3+12^3=9^3+10^3\\)."
+      ],
+      "lv": 2
+    },
+    {
+      "id": "knuth-tower",
+      "front": "What is \\(3\\uparrow\\uparrow3\\) in Knuth's arrows?",
+      "back": "\\(3^{3^3}=3^{27}\\approx7.6\\times10^{12}\\)",
+      "why": "Towers are evaluated from the top down, so it is not \\((3^3)^3=3^9=19\\,683\\).",
+      "from": "Number Lab · Graham's number and TREE(3)",
+      "wrong": [
+        "\\((3^3)^3=3^9=19\\,683\\)",
+        "\\(3^{3}=27\\)",
+        "\\(3^{3^{3^3}}\\approx10^{3.6\\times10^{12}}\\)"
+      ],
+      "lv": 2,
+      "hint": "Two arrows mean a power tower; work from the top down."
+    },
+    {
+      "id": "knuth-compare",
+      "front": "Which is bigger: \\(2\\uparrow\\uparrow4\\) or \\(4\\uparrow\\uparrow2\\)?",
+      "back": "\\(2\\uparrow\\uparrow4=2^{16}=65\\,536\\), far bigger than \\(4\\uparrow\\uparrow2=256\\).",
+      "from": "Number Lab · Graham's number and TREE(3)",
+      "wrong": [
+        "\\(4\\uparrow\\uparrow2=4^{16}\\approx4.3\\times10^9\\), far bigger than \\(2\\uparrow\\uparrow4=65\\,536\\).",
+        "\\(4\\uparrow\\uparrow2=256\\), four times as big as \\(2\\uparrow\\uparrow4=2^6=64\\).",
+        "Neither: \\(2\\uparrow\\uparrow4=2^8\\) and \\(4\\uparrow\\uparrow2=4^4\\) both equal 256."
+      ],
+      "lv": 2,
+      "hint": "Write each one as a tower and count its floors."
+    },
+    {
+      "id": "gate-ramsey",
+      "front": "Ramsey theory: among any 6 people, what must be true?",
+      "back": "Some 3 are mutual friends or some 3 are mutual strangers.",
+      "why": "Complete disorder is impossible.",
+      "from": "Number Lab · Glossary: Ramsey theory",
+      "wrong": [
+        "Some 3 are mutual friends and some 3 are mutual strangers.",
+        "Some 4 are mutual friends or some 4 are mutual strangers.",
+        "Some 3 are mutual friends, whatever the others do."
+      ],
+      "lv": 2,
+      "hint": "Pick one person and sort the other five into two groups."
+    },
+    {
+      "id": "photon-rule",
+      "front": "Quick rule for a photon's energy in eV from its wavelength in nm?",
+      "back": "E ≈ 1240 / λ",
+      "why": "Green light at 500 nm: about 2.48 eV. Visible photons carry 1.6 to 3.3 eV.",
+      "from": "Number Lab · Planck constant h and ħ",
+      "wrong": [
+        "E ≈ λ / 1240",
+        "E ≈ 1240 × λ",
+        "E ≈ 1986 / λ"
+      ],
+      "lv": 2,
+      "hint": "Shorter wavelength means more energy."
+    },
+    {
+      "id": "boltzmann-k",
+      "front": "Value of the Boltzmann constant k, and what is kT at body temperature?",
+      "back": "1.380 649 × 10⁻²³ J/K; kT ≈ 26.7 meV at 310 K.",
+      "why": "k is the exchange rate between temperature and energy.",
+      "from": "Number Lab · Boltzmann constant k",
+      "wrong": [
+        "1.380 649 × 10⁻²³ J/K; kT ≈ 267 meV at 310 K.",
+        "1.602 176 634 × 10⁻²³ J/K; kT ≈ 2.67 meV at 310 K.",
+        "8.617 333 × 10⁻²³ J/K; kT ≈ 26.7 meV at 310 K."
+      ],
+      "lv": 2,
+      "hint": "At room temperature kT is about 1/40 of an electronvolt."
+    },
+    {
+      "id": "big-g",
+      "front": "Value of the gravitational constant G, and what is notable about it?",
+      "back": "6.674 30 × 10⁻¹¹ m³ kg⁻¹ s⁻²; it is the least precisely known fundamental constant.",
+      "from": "Number Lab · Gravitational constant G",
+      "wrong": [
+        "6.674 30 × 10⁻¹¹ m³ kg⁻¹ s⁻²; it has been fixed exactly since the 2019 SI revision.",
+        "6.674 30 × 10⁻⁸ m³ kg⁻¹ s⁻²; it is the least precisely known fundamental constant.",
+        "9.806 65 × 10⁻¹¹ m³ kg⁻¹ s⁻²; it is the most precisely known fundamental constant."
+      ],
+      "lv": 2
+    },
+    {
+      "id": "alpha",
+      "front": "What is the fine-structure constant α?",
+      "back": "About 1/137.036: the dimensionless strength of electromagnetism.",
+      "why": "\\(\\alpha=\\frac{e^2}{4\\pi\\varepsilon_0\\hbar c}\\). The electron in hydrogen's ground state moves at αc, about 0.73% of c.",
+      "from": "Number Lab · Fine-structure constant α",
+      "wrong": [
+        "About 1/137.036: the dimensionless strength of the strong nuclear force.",
+        "About 137.036: the dimensionless ratio of electric to magnetic force.",
+        "About 1/1836.15: the dimensionless strength of electromagnetism."
+      ],
+      "lv": 2
+    },
+    {
+      "id": "eps-mu-c",
+      "front": "How are ε₀, μ₀ and the speed of light related?",
+      "back": "\\(\\varepsilon_0\\mu_0c^2=1\\), so \\(c=1/\\sqrt{\\mu_0\\varepsilon_0}\\).",
+      "from": "Number Lab · Vacuum permittivity and permeability",
+      "wrong": [
+        "\\(\\varepsilon_0\\mu_0c=1\\), so \\(c=1/(\\mu_0\\varepsilon_0)\\).",
+        "\\(\\varepsilon_0\\mu_0=c^2\\), so \\(c=\\sqrt{\\mu_0\\varepsilon_0}\\).",
+        "\\(\\varepsilon_0c^2=\\mu_0\\), so \\(c=\\sqrt{\\mu_0/\\varepsilon_0}\\)."
+      ],
+      "lv": 2,
+      "hint": "Light is an electromagnetic wave; which combination has units of speed?"
+    },
+    {
+      "id": "gas-r",
+      "front": "What is the gas constant R, in terms of other constants, and its value?",
+      "back": "\\(R=N_Ak\\approx8.314\\ \\text{J mol}^{-1}\\text{K}^{-1}\\)",
+      "from": "Number Lab · Gas constant R",
+      "wrong": [
+        "\\(R=k/N_A\\approx8.314\\ \\text{J mol}^{-1}\\text{K}^{-1}\\)",
+        "\\(R=N_Ae\\approx8.314\\ \\text{J mol}^{-1}\\text{K}^{-1}\\)",
+        "\\(R=N_Ak\\approx1.987\\ \\text{J mol}^{-1}\\text{K}^{-1}\\)"
+      ],
+      "lv": 2,
+      "hint": "Go from one molecule to one mole."
+    },
+    {
+      "id": "faraday",
+      "front": "What is the Faraday constant F?",
+      "back": "The charge on a mole of electrons: \\(F=N_Ae\\approx96\\,485\\ \\text{C/mol}\\).",
+      "from": "Number Lab · Faraday constant F",
+      "wrong": [
+        "The charge on a single electron: \\(F=R/N_A\\approx96\\,485\\ \\text{C}\\).",
+        "The charge on a mole of electrons: \\(F=e/N_A\\approx96\\,485\\ \\text{C/mol}\\).",
+        "The energy of a mole of electrons at 1 V: \\(F=N_Ak\\approx96\\,485\\ \\text{J/mol}\\)."
+      ],
+      "lv": 2,
+      "hint": "Go from one electron to one mole of them."
+    },
+    {
+      "id": "l2-zeros-written",
+      "lv": 2,
+      "front": "You write out all the integers from 1 to 200. How many times do you write the digit 0?",
+      "back": "31",
+      "wrong": [
+        "20",
+        "30",
+        "40"
+      ],
+      "hint": "Count zeros in the units place and in the tens place separately.",
+      "why": "Units place: 10, 20, …, 200 gives 20. Tens place: 100 to 109 gives 10, and 200 gives 1 more. Total 31.",
+      "from": "Written for Card Room · Zero"
+    },
+    {
+      "id": "l2-third-perfect",
+      "lv": 2,
+      "front": "If 2ᵖ − 1 is prime, then 2ᵖ⁻¹(2ᵖ − 1) is perfect. Which perfect number comes from p = 5?",
+      "back": "496",
+      "wrong": [
+        "120",
+        "248",
+        "480"
+      ],
+      "hint": "Work out the two factors separately.",
+      "why": "2⁴ · (2⁵ − 1) = 16 · 31 = 496.",
+      "from": "Written for Card Room · Perfect numbers"
+    },
+    {
+      "id": "l2-tri-300",
+      "lv": 2,
+      "front": "The number 300 is triangular: 300 = 1 + 2 + ⋯ + n. What is n?",
+      "back": "24",
+      "wrong": [
+        "25",
+        "26",
+        "30"
+      ],
+      "hint": "Double 300 and look for two consecutive factors.",
+      "why": "n(n + 1) = 600 = 24 · 25, so n = 24.",
+      "from": "Written for Card Room · Triangular numbers"
+    },
+    {
+      "id": "l2-i-long-sum",
+      "lv": 2,
+      "front": "What is i + i² + i³ + ⋯ + i²⁰²⁶?",
+      "back": "−1 + i",
+      "wrong": [
+        "0",
+        "i",
+        "−1"
+      ],
+      "hint": "What do any four consecutive powers of i add up to?",
+      "why": "Each block of four powers sums to 0. Since 2026 = 4 · 506 + 2, what is left is i + i² = −1 + i.",
+      "from": "Written for Card Room · The number i"
+    },
+    {
+      "id": "l2-one-plus-i-tenth",
+      "lv": 2,
+      "front": "What is (1 + i)¹⁰?",
+      "back": "32i",
+      "wrong": [
+        "−32i",
+        "32",
+        "1024i"
+      ],
+      "hint": "Square 1 + i first.",
+      "why": "(1 + i)² = 2i, so (1 + i)¹⁰ = (2i)⁵ = 32i⁵ = 32i.",
+      "from": "Written for Card Room · The number i"
+    },
+    {
+      "id": "l2-root-minus-one-squared",
+      "lv": 2,
+      "front": "Simplify \\(\\dfrac{1}{(\\sqrt2-1)^2}\\).",
+      "back": "3 + 2√2",
+      "wrong": [
+        "3 − 2√2",
+        "1 + 2√2",
+        "3 + √2"
+      ],
+      "hint": "First find the reciprocal of √2 − 1.",
+      "why": "1/(√2 − 1) = √2 + 1, because (√2 − 1)(√2 + 1) = 1. Squaring gives 3 + 2√2.",
+      "from": "Written for Card Room · Root 2"
+    },
+    {
+      "id": "l2-paper-ratio",
+      "lv": 2,
+      "front": "A sheet of paper is cut in half across its long side, and each half has the same shape as the whole sheet. The short side of the whole sheet is 21.0 cm. How long is the long side?",
+      "back": "29.7 cm",
+      "wrong": [
+        "31.5 cm",
+        "34.0 cm",
+        "42.0 cm"
+      ],
+      "hint": "Let the ratio of long to short be r, and write the ratio for a half sheet.",
+      "why": "A half sheet has sides 1 and r/2, so r = 1/(r/2), giving r² = 2. The long side is 21√2 ≈ 29.7 cm.",
+      "from": "Written for Card Room · Root 2"
+    },
+    {
+      "id": "l2-circle-minus-square",
+      "lv": 2,
+      "front": "A square is inscribed in a circle of radius 2. What is the area inside the circle but outside the square?",
+      "back": "4π − 8",
+      "wrong": [
+        "4π − 4",
+        "2π − 4",
+        "16 − 4π"
+      ],
+      "hint": "The diagonal of the square is a diameter.",
+      "why": "The circle has area 4π. The square has diagonal 4, so its area is 4²/2 = 8.",
+      "from": "Written for Card Room · Pi"
+    },
+    {
+      "id": "l2-rope-lift",
+      "lv": 2,
+      "front": "A rope fits tightly around the equator of a perfectly round planet. It is made 10 m longer and lifted to an even height all the way around. About how high is it?",
+      "back": "1.59 m",
+      "wrong": [
+        "3.18 m",
+        "5.00 m",
+        "6.28 m"
+      ],
+      "hint": "Compare the two circumference formulas; does the radius of the planet matter?",
+      "why": "2π(R + h) − 2πR = 2πh = 10, so h = 10/(2π) ≈ 1.59 m, whatever R is.",
+      "from": "Written for Card Room · Pi"
+    },
+    {
+      "id": "l2-fib-sum-ten",
+      "lv": 2,
+      "front": "With F₁ = F₂ = 1, what is the sum of the first ten Fibonacci numbers?",
+      "back": "143",
+      "wrong": [
+        "88",
+        "133",
+        "142"
+      ],
+      "hint": "Add up the first few terms and compare each total with the Fibonacci list.",
+      "why": "The sum of the first n terms is Fₙ₊₂ − 1. Here that is F₁₂ − 1 = 144 − 1 = 143.",
+      "from": "Written for Card Room · Fibonacci"
+    },
+    {
+      "id": "l2-stairs-eight",
+      "lv": 2,
+      "front": "You climb 8 steps, taking either 1 or 2 steps at a time. In how many different orders can you do it?",
+      "back": "34",
+      "wrong": [
+        "55",
+        "64",
+        "128"
+      ],
+      "hint": "Think about what the last move was.",
+      "why": "If W(n) counts the ways, the last move gives W(n) = W(n − 1) + W(n − 2), with W(1) = 1 and W(2) = 2. The list runs 1, 2, 3, 5, 8, 13, 21, 34.",
+      "from": "Written for Card Room · Fibonacci"
+    },
+    {
+      "id": "l2-phi-cubed",
+      "lv": 2,
+      "front": "The golden ratio is \\(\\varphi=\\frac{1+\\sqrt5}{2}\\). What is \\(\\varphi^3\\)?",
+      "back": "2 + √5",
+      "wrong": [
+        "1 + 2√5",
+        "3 + √5",
+        "4 + √5"
+      ],
+      "hint": "Use φ² = φ + 1 twice before putting in the value.",
+      "why": "φ³ = φ² + φ = 2φ + 1 = (1 + √5) + 1 = 2 + √5.",
+      "from": "Written for Card Room · Golden ratio"
+    },
+    {
+      "id": "l2-phi-fourth-sum",
+      "lv": 2,
+      "front": "For the golden ratio φ, what is \\(\\varphi^4+\\varphi^{-4}\\)?",
+      "back": "7",
+      "wrong": [
+        "9",
+        "11",
+        "3√5"
+      ],
+      "hint": "Start from φ − 1/φ = 1 and square, then square again.",
+      "why": "Squaring φ − 1/φ = 1 gives φ² + φ⁻² = 3. Squaring that gives φ⁴ + φ⁻⁴ + 2 = 9, so the value is 7.",
+      "from": "Written for Card Room · Golden ratio"
+    },
+    {
+      "id": "l2-nested-root-two",
+      "lv": 2,
+      "front": "What is the value of the endless expression \\(\\sqrt{2+\\sqrt{2+\\sqrt{2+\\cdots}}}\\)?",
+      "back": "2",
+      "wrong": [
+        "4",
+        "√2",
+        "1 + √2"
+      ],
+      "hint": "The expression contains a copy of itself.",
+      "why": "If x is the value, then x² = 2 + x, so (x − 2)(x + 1) = 0. The value is positive, so x = 2.",
+      "from": "Written for Card Room · Infinity"
+    },
+    {
+      "id": "l2-bouncing-ball",
+      "lv": 2,
+      "front": "A ball is dropped from 10 m. After each bounce it rises to 3/5 of its previous height, forever. What total distance does it travel?",
+      "back": "40 m",
+      "wrong": [
+        "25 m",
+        "30 m",
+        "50 m"
+      ],
+      "hint": "Every height after the first is traveled twice.",
+      "why": "The rebound heights are 6 + 3.6 + ⋯ = 6/(1 − 3/5) = 15 m. Total: 10 + 2 · 15 = 40 m.",
+      "from": "Written for Card Room · Infinity"
+    },
+    {
+      "id": "l2-continuous-interest",
+      "lv": 2,
+      "front": "$1,000 grows at 5% a year, compounded continuously, for 20 years. About how much is it then?",
+      "back": "$2,718",
+      "wrong": [
+        "$2,000",
+        "$2,653",
+        "$7,389"
+      ],
+      "hint": "Multiply the rate by the time and look at the exponent.",
+      "why": "The amount is 1000 · e^(0.05 · 20) = 1000e ≈ $2,718. Compounding once a year would give $2,653.",
+      "from": "Written for Card Room · The number e"
+    },
+    {
+      "id": "l2-four-letters",
+      "lv": 2,
+      "front": "Four letters are put at random into four addressed envelopes, one in each. What is the probability that <b>no</b> letter is in its correct envelope?",
+      "back": "3/8",
+      "wrong": [
+        "1/4",
+        "11/24",
+        "5/8"
+      ],
+      "hint": "Count the arrangements of 4 things that leave nothing in its own place.",
+      "why": "9 of the 24 arrangements leave no letter in place, and 9/24 = 3/8. As the number of letters grows, this tends to 1/e.",
+      "from": "Written for Card Room · The number e"
+    },
+    {
+      "id": "l2-n-over-n-factorial",
+      "lv": 2,
+      "front": "What is the infinite sum \\(\\frac{1}{1!}+\\frac{2}{2!}+\\frac{3}{3!}+\\frac{4}{4!}+\\cdots\\)?",
+      "back": "e",
+      "wrong": [
+        "e − 1",
+        "e + 1",
+        "2e"
+      ],
+      "hint": "Cancel one factor in each term.",
+      "why": "n/n! = 1/(n − 1)!, so the sum is 1/0! + 1/1! + 1/2! + ⋯ = e.",
+      "from": "Written for Card Room · The number e"
+    },
+    {
+      "id": "l2-factor-4095",
+      "lv": 2,
+      "front": "What is the largest prime factor of 2¹² − 1?",
+      "back": "13",
+      "wrong": [
+        "7",
+        "17",
+        "31"
+      ],
+      "hint": "Treat it as a difference of two squares.",
+      "why": "(2⁶ − 1)(2⁶ + 1) = 63 · 65 = 3² · 7 · 5 · 13.",
+      "from": "Written for Card Room · Primes"
+    },
+    {
+      "id": "l2-composite-no-small",
+      "lv": 2,
+      "front": "What is the smallest composite number that is not divisible by 2, 3, 5 or 7?",
+      "back": "121",
+      "wrong": [
+        "113",
+        "119",
+        "143"
+      ],
+      "hint": "What is the smallest prime that its factors could be?",
+      "why": "Every prime factor must be at least 11, so the smallest such composite is 11 · 11 = 121.",
+      "from": "Written for Card Room · Primes"
+    },
+    {
+      "id": "l2-divisors-720",
+      "lv": 2,
+      "front": "How many positive divisors does 720 have?",
+      "back": "30",
+      "wrong": [
+        "8",
+        "24",
+        "28"
+      ],
+      "hint": "Write 720 as a product of prime powers.",
+      "why": "720 = 2⁴ · 3² · 5. A divisor picks each exponent independently: 5 · 3 · 2 = 30.",
+      "from": "Written for Card Room · Primes"
+    },
+    {
+      "id": "l2-factorial-130-zeros",
+      "lv": 2,
+      "front": "How many zeros does 130! end in?",
+      "back": "32",
+      "wrong": [
+        "26",
+        "30",
+        "31"
+      ],
+      "hint": "Count the factors of 5, remembering that some numbers supply more than one.",
+      "why": "Multiples of 5: 26. Multiples of 25 give 5 more, and 125 gives 1 more. There are plenty of 2s, so the count is 32.",
+      "from": "Written for Card Room · Zero"
+    },
+    {
+      "id": "l2-consecutive-tri-2025",
+      "lv": 2,
+      "front": "Two consecutive triangular numbers add up to 2025. What is the larger one?",
+      "back": "1035",
+      "wrong": [
+        "990",
+        "1013",
+        "1081"
+      ],
+      "hint": "Try adding neighbors in the list 1, 3, 6, 10, 15 and look at the totals.",
+      "why": "T(n − 1) + T(n) = n², and 2025 = 45². So the larger is T(45) = 45 · 46/2 = 1035.",
+      "from": "Written for Card Room · Triangular numbers"
+    },
+    {
+      "id": "l2-reciprocals-496",
+      "lv": 2,
+      "front": "The number 496 is perfect. What is the sum of 1/d over all positive divisors d of 496, including 1 and 496?",
+      "back": "2",
+      "wrong": [
+        "1",
+        "31/16",
+        "63/32"
+      ],
+      "hint": "Put every fraction over the denominator 496.",
+      "why": "As d runs over the divisors, so does 496/d. The sum is (sum of all divisors)/496 = 992/496 = 2.",
+      "from": "Written for Card Room · Perfect numbers"
+    },
+    {
+      "id": "l2-telescope-gap-two",
+      "lv": 2,
+      "front": "What is the infinite sum \\(\\frac{1}{1\\cdot3}+\\frac{1}{2\\cdot4}+\\frac{1}{3\\cdot5}+\\cdots\\)?",
+      "back": "3/4",
+      "wrong": [
+        "1/2",
+        "1",
+        "3/2"
+      ],
+      "hint": "Split each term into a difference of two simpler fractions.",
+      "why": "1/(n(n + 2)) = ½(1/n − 1/(n + 2)). Everything cancels except ½(1 + ½) = 3/4.",
+      "from": "Written for Card Room · Infinity"
+    },
+    {
+      "id": "l2-root-of-i",
+      "lv": 2,
+      "front": "Which number with positive real part is a square root of i?",
+      "back": "\\(\\dfrac{1+i}{\\sqrt2}\\)",
+      "wrong": [
+        "\\(\\dfrac{1-i}{\\sqrt2}\\)",
+        "\\(\\dfrac{1+i}{2}\\)",
+        "\\(\\dfrac{\\sqrt3+i}{2}\\)"
+      ],
+      "hint": "Squaring doubles the angle, and i sits at 90°.",
+      "why": "The root has length 1 and angle 45°. Check: (1 + i)² = 2i, and 2i/2 = i.",
+      "from": "Written for Card Room · The number i"
+    },
+    {
+      "id": "l2-digits-2-100",
+      "lv": 2,
+      "front": "Given log₁₀ 2 ≈ 0.30103, how many digits does 2¹⁰⁰ have?",
+      "back": "31",
+      "wrong": [
+        "30",
+        "32",
+        "50"
+      ],
+      "hint": "How many digits does a number between 10ᵏ and 10ᵏ⁺¹ have?",
+      "why": "log₁₀ 2¹⁰⁰ ≈ 30.1, so 2¹⁰⁰ lies between 10³⁰ and 10³¹ and has 31 digits.",
+      "from": "Written for Card Room · Big numbers"
+    },
+    {
+      "id": "l2-largest-power",
+      "lv": 2,
+      "front": "Which of these four powers has the greatest value?",
+      "back": "2⁷⁰",
+      "wrong": [
+        "3⁴⁰",
+        "5³⁰",
+        "10²⁰"
+      ],
+      "hint": "Take the tenth root of each one.",
+      "why": "The tenth roots are 2⁷ = 128, 3⁴ = 81, 5³ = 125 and 10² = 100. The largest is 128.",
+      "from": "Written for Card Room · Big numbers"
+    },
+    {
+      "id": "l2-odd-squares-basel",
+      "lv": 2,
+      "front": "Euler showed that \\(1+\\frac14+\\frac19+\\frac1{16}+\\cdots=\\frac{\\pi^2}{6}\\). What is the sum over odd squares only, \\(1+\\frac19+\\frac1{25}+\\cdots\\)?",
+      "back": "π²/8",
+      "wrong": [
+        "π²/9",
+        "π²/12",
+        "π²/24"
+      ],
+      "hint": "What fraction of the full sum do the even squares make up?",
+      "why": "The even squares give ¼ of the full sum, since (2n)² = 4n². The odd ones are ¾ · π²/6 = π²/8.",
+      "from": "Written for Card Room · Pi"
+    },
+    {
+      "id": "l2-harmonic-ten",
+      "lv": 2,
+      "front": "The sum 1 + ½ + ⅓ + ⋯ + 1/n is about ln n + 0.577 for large n. Given e¹⁰ ≈ 22,000 and e^(−0.577) ≈ 0.56, about how many terms does it take to reach 10?",
+      "back": "12,400",
+      "wrong": [
+        "1,240",
+        "22,000",
+        "39,200"
+      ],
+      "hint": "Set the approximation equal to 10 and solve for ln n.",
+      "why": "ln n ≈ 10 − 0.577, so n ≈ e¹⁰ · e^(−0.577) ≈ 22,000 · 0.56 ≈ 12,400. The constant 0.577… is the Euler–Mascheroni constant γ.",
+      "from": "Written for Card Room · Famous constants"
+    },
+    {
+      "id": "zero-times",
+      "front": "Why must a · 0 = 0 in any ring?",
+      "back": "Distributivity forces it: \\(a\\cdot0=a\\cdot(0+0)=a\\cdot0+a\\cdot0\\), so \\(a\\cdot0=0\\).",
+      "why": "Nothing about \"nothingness\" is needed.",
+      "from": "Number Lab · Zero",
+      "wrong": [
+        "Commutativity forces it: \\(a\\cdot0=0\\cdot a\\), and swapping the factors gives \\(a\\cdot0=0\\).",
+        "Associativity forces it: \\(a\\cdot(0\\cdot0)=(a\\cdot0)\\cdot0\\), so \\(a\\cdot0=0\\).",
+        "It is a separate ring axiom: \\(a\\cdot0=0\\) is assumed, just as \\(a\\cdot1=a\\) is assumed."
+      ],
+      "lv": 3,
+      "hint": "Write 0 as 0 + 0."
+    },
+    {
+      "id": "hilbert-rationals",
+      "front": "Hilbert's hotel is full. Infinitely many new guests arrive, one for each rational number. Can they all be housed?",
+      "back": "Yes: the rationals are countable.",
+      "why": "List fractions p/q in lowest terms by increasing p + q, move current guests to room 2n, and the new guests fill the odd rooms.",
+      "from": "Number Lab · Hilbert's hotel",
+      "wrong": [
+        "No: the rationals are uncountable.",
+        "No: the rationals are dense, so they cannot be listed.",
+        "Yes: any infinite set of guests would fit."
+      ],
+      "lv": 3,
+      "hint": "Can the fractions be put in a single list?"
+    },
+    {
+      "id": "cantor-diagonal",
+      "front": "How does the diagonal argument show no list contains every infinite binary sequence?",
+      "back": "Build a new sequence that differs from the nth listed sequence in its nth place; it is not on the list.",
+      "why": "\\(t(n)=1-s_n(n)\\). The same move proves the halting problem and Russell's paradox.",
+      "from": "Number Lab · Infinity and Cantor",
+      "wrong": [
+        "Build a new sequence that agrees with the nth listed sequence in its nth place; it is not on the list.",
+        "Build a new sequence that differs from every listed sequence in its first place; it is not on the list.",
+        "Show that two different listed sequences must agree in their nth place, so the list repeats itself."
+      ],
+      "lv": 3,
+      "hint": "Make something that disagrees with each listed sequence somewhere."
+    },
+    {
+      "id": "ordinals-1-omega",
+      "front": "Are the ordinals 1 + ω and ω + 1 the same?",
+      "back": "No: 1 + ω = ω, but ω + 1 comes after ω.",
+      "why": "A point put in front of ω is swallowed by it; a point added after ω is not.",
+      "from": "Number Lab · Ordinal numbers",
+      "wrong": [
+        "No: ω + 1 = ω, but 1 + ω comes after ω.",
+        "Yes: both equal ω, because one extra point changes nothing.",
+        "Yes: both come just after ω, because addition commutes."
+      ],
+      "lv": 3,
+      "hint": "Does the extra point have infinitely many points before it?"
+    },
+    {
+      "id": "ordinals-vs-cardinals",
+      "front": "What do cardinals measure, and what do ordinals measure?",
+      "back": "Cardinals measure size; ordinals measure order.",
+      "why": "ω and ω·2 are the same size but different shapes.",
+      "from": "Number Lab · Ordinal numbers",
+      "wrong": [
+        "Cardinals measure order; ordinals measure size.",
+        "Cardinals measure finite sets; ordinals measure infinite sets.",
+        "Cardinals measure size; ordinals measure density."
+      ],
+      "lv": 3
+    },
+    {
+      "id": "aleph-ch",
+      "front": "What does the continuum hypothesis say?",
+      "back": "\\(2^{\\aleph_0}=\\aleph_1\\): no size of infinity lies strictly between ℕ and ℝ.",
+      "from": "Number Lab · Aleph numbers and the continuum hypothesis",
+      "wrong": [
+        "\\(2^{\\aleph_0}=\\aleph_0\\): the sets ℕ and ℝ have the same size of infinity.",
+        "\\(2^{\\aleph_0}=\\aleph_2\\): exactly one size of infinity lies strictly between ℕ and ℝ.",
+        "\\(2^{\\aleph_0}>\\aleph_1\\): some size of infinity lies strictly between ℕ and ℝ."
+      ],
+      "lv": 3
+    },
+    {
+      "id": "aleph-independent",
+      "front": "What is the status of the continuum hypothesis?",
+      "back": "Independent of ZFC: neither provable nor refutable.",
+      "why": "Settled by Gödel (1940) and Cohen (1963). Cohen's method, forcing, became the standard tool of set theory.",
+      "from": "Number Lab · Aleph numbers and the continuum hypothesis",
+      "wrong": [
+        "True: provable in ZFC, by a method called forcing.",
+        "False: refuted in ZFC by the diagonal argument.",
+        "Open: nobody knows whether ZFC settles it."
+      ],
+      "lv": 3
+    },
+    {
+      "id": "surreal-rule",
+      "front": "What is Conway's one rule for building the surreal numbers?",
+      "back": "\\(x=\\{L\\mid R\\}\\), where every member of L is less than every member of R.",
+      "why": "From nothing it builds 0, ½, ω, 1/ω and every real.",
+      "from": "Number Lab · Surreal numbers",
+      "wrong": [
+        "\\(x=\\{L\\mid R\\}\\), where every member of L is greater than every member of R.",
+        "\\(x=\\{L\\mid R\\}\\), where L and R are sets of rationals that together contain every rational.",
+        "\\(x=\\{L\\mid R\\}\\), where some member of L equals some member of R."
+      ],
+      "lv": 3
+    },
+    {
+      "id": "phi-hardest",
+      "front": "In what sense is φ an extreme number?",
+      "back": "It is the hardest number to approximate by fractions.",
+      "from": "Number Lab · Golden ratio",
+      "wrong": [
+        "It is the easiest irrational number to approximate by fractions.",
+        "It is the smallest irrational number that is greater than 1.",
+        "It is the first number that was proved to be transcendental."
+      ],
+      "lv": 3
+    },
+    {
+      "id": "i-to-i",
+      "front": "What is \\(i^i\\)?",
+      "back": "A real number: \\(e^{-\\pi/2}\\approx0.2079\\) (principal value).",
+      "why": "\\(i=e^{i\\pi/2}\\), so \\(i^i=e^{i\\cdot i\\pi/2}=e^{-\\pi/2}\\).",
+      "from": "Number Lab · i",
+      "wrong": [
+        "A real number: \\(e^{\\pi/2}\\approx4.8105\\) (principal value).",
+        "A real number: \\(-1\\), because it equals \\(i\\cdot i\\).",
+        "An imaginary number: \\(i\\,e^{-\\pi/2}\\approx0.2079\\,i\\) (principal value)."
+      ],
+      "lv": 3,
+      "hint": "Write the base i as a power of e."
+    },
+    {
+      "id": "trans-most",
+      "front": "Are most real numbers algebraic or transcendental?",
+      "back": "Transcendental: almost all of them.",
+      "why": "The algebraic numbers (every rational, √2, φ, i, …) form a countable set; Cantor showed this in 1874.",
+      "from": "Number Lab · Transcendental numbers",
+      "wrong": [
+        "Algebraic: almost all of them.",
+        "Neither: the two sets are the same size.",
+        "Algebraic: all but a countable set."
+      ],
+      "lv": 3,
+      "hint": "Can the algebraic numbers be listed?"
+    },
+    {
+      "id": "trans-ln2",
+      "front": "Is ln 2 transcendental?",
+      "back": "Yes.",
+      "why": "By Lindemann–Weierstrass, if ln 2 were algebraic then e^(ln 2) = 2 would be transcendental, which it is not.",
+      "from": "Number Lab · Transcendental numbers",
+      "right": "Yes: if it were algebraic, e^(ln 2) = 2 would be transcendental.",
+      "wrong": [
+        "No: it is irrational, but it is a root of an integer polynomial.",
+        "No: it is a limit of rational numbers, so it must be algebraic.",
+        "Nobody knows: only its irrationality has been proved."
+      ],
+      "lv": 3,
+      "hint": "What is e raised to this number?"
+    },
+    {
+      "id": "trans-e-plus-pi",
+      "front": "Is e + π known to be irrational?",
+      "back": "No: nobody has proved it.",
+      "from": "Number Lab · Transcendental numbers",
+      "wrong": [
+        "Yes: Lindemann proved it in 1882.",
+        "Yes: a sum of two irrationals is irrational.",
+        "No: it has been proved rational."
+      ],
+      "lv": 3
+    },
+    {
+      "id": "feigenbaum-delta",
+      "front": "What is Feigenbaum's constant δ?",
+      "back": "About 4.6692: the ratio by which successive period-doubling intervals shrink on the way to chaos.",
+      "why": "It is universal: dripping faucets, convection and circuits all show it.",
+      "from": "Number Lab · Feigenbaum constants",
+      "wrong": [
+        "About 2.5029: the ratio by which successive period-doubling intervals shrink on the way to chaos.",
+        "About 4.6692: the value of r at which the logistic map first becomes chaotic.",
+        "About 3.5699: the ratio by which the period grows at each doubling on the way to chaos."
+      ],
+      "lv": 3
+    },
+    {
+      "id": "feigenbaum-logistic",
+      "front": "For the logistic map x → rx(1 − x), at what r does the fixed point lose stability?",
+      "back": "r = 3.",
+      "why": "The fixed point is \\(x^*=1-1/r\\) with slope \\(2-r\\); at r = 3 the slope reaches −1 and a 2-cycle is born.",
+      "from": "Number Lab · Feigenbaum constants",
+      "wrong": [
+        "r = 2.",
+        "r = 3.57.",
+        "r = 4."
+      ],
+      "lv": 3,
+      "hint": "Find the fixed point, then the slope of the map there."
+    },
+    {
+      "id": "taxicab-carmichael",
+      "front": "1729 = 7 · 13 · 19 is what special kind of number?",
+      "back": "A Carmichael number.",
+      "why": "It is squarefree and 6, 12 and 18 all divide 1728 (Korselt's criterion).",
+      "from": "Number Lab · 1729 and taxicab numbers",
+      "wrong": [
+        "A perfect number.",
+        "A Mersenne number.",
+        "A Fermat number."
+      ],
+      "lv": 3,
+      "hint": "Compare 6, 12 and 18 with 1728."
+    },
+    {
+      "id": "minus12",
+      "front": "In what sense does 1 + 2 + 3 + ⋯ \"equal\" −1/12?",
+      "back": "The zeta function, analytically continued, gives \\(\\zeta(-1)=-\\frac1{12}\\).",
+      "why": "The series itself diverges; −1/12 is the finite information the continuation extracts.",
+      "from": "Number Lab · −1/12",
+      "wrong": [
+        "The partial sums, averaged in Cesàro's way, converge to \\(-\\frac1{12}\\).",
+        "The zeta function, analytically continued, gives \\(\\zeta(1)=-\\frac1{12}\\).",
+        "The geometric series formula, evaluated at x = 1, gives \\(-\\frac1{12}\\)."
+      ],
+      "lv": 3
+    },
+    {
+      "id": "minus12-zeta0",
+      "front": "By the same zeta method, what is the \"sum\" 1 + 1 + 1 + ⋯?",
+      "back": "\\(\\zeta(0)=-\\frac12\\)",
+      "from": "Number Lab · −1/12",
+      "wrong": [
+        "\\(\\zeta(0)=\\frac12\\)",
+        "\\(\\zeta(0)=-1\\)",
+        "\\(\\zeta(0)=-\\frac1{12}\\)"
+      ],
+      "lv": 3,
+      "hint": "Which value of s turns every term 1/nˢ into 1?"
+    },
+    {
+      "id": "graham-def",
+      "front": "How is Graham's number G defined?",
+      "back": "\\(g_1=3\\uparrow\\uparrow\\uparrow\\uparrow3\\), \\(g_{n+1}=3\\uparrow^{g_n}3\\), and \\(G=g_{64}\\).",
+      "from": "Number Lab · Graham's number and TREE(3)",
+      "wrong": [
+        "\\(g_1=3\\uparrow\\uparrow\\uparrow\\uparrow3\\), \\(g_{n+1}=g_n\\uparrow3\\), and \\(G=g_{64}\\).",
+        "\\(g_1=3\\uparrow\\uparrow3\\), \\(g_{n+1}=3\\uparrow\\uparrow g_n\\), and \\(G=g_{64}\\).",
+        "\\(g_1=3\\uparrow\\uparrow\\uparrow\\uparrow3\\), \\(g_{n+1}=3\\uparrow^{g_n}3\\), and \\(G=g_{3}\\)."
+      ],
+      "lv": 3
+    },
+    {
+      "id": "bb-def",
+      "front": "What is the busy beaver number BB(n)?",
+      "back": "The most steps an n-state, 2-symbol Turing machine can run and still halt.",
+      "from": "Number Lab · Busy beaver",
+      "wrong": [
+        "The most steps an n-state, 2-symbol Turing machine can run without ever halting.",
+        "The number of n-state, 2-symbol Turing machines that eventually halt.",
+        "The fewest steps an n-state, 2-symbol Turing machine needs before it halts."
+      ],
+      "lv": 3
+    },
+    {
+      "id": "bb-values",
+      "front": "Give the known busy beaver values BB(1) to BB(5).",
+      "back": "1, 6, 21, 107 and 47,176,870.",
+      "why": "BB(5) was confirmed in 2024 by the bbchallenge online collaboration.",
+      "from": "Number Lab · Busy beaver",
+      "wrong": [
+        "1, 6, 21, 107 and 4098.",
+        "1, 6, 21, 107 and 65,536.",
+        "1, 6, 24, 120 and 47,176,870."
+      ],
+      "lv": 3
+    },
+    {
+      "id": "bb-uncomputable",
+      "front": "Why can no program compute BB(n)?",
+      "back": "Knowing BB(n) would decide halting for every n-state machine.",
+      "why": "No program can decide halting in general (Turing, 1936).",
+      "from": "Number Lab · Busy beaver",
+      "wrong": [
+        "BB(n) is infinite for every n above 5, so no output exists.",
+        "Every n-state machine would have to be run, and there are infinitely many.",
+        "BB(n) grows exponentially, so any program would run out of time."
+      ],
+      "lv": 3,
+      "hint": "If you knew the maximum running time, what could you decide?"
+    },
+    {
+      "id": "planck-length",
+      "front": "What is the Planck length?",
+      "back": "\\(\\ell_P=\\sqrt{\\hbar G/c^3}\\approx1.616\\times10^{-35}\\) m",
+      "why": "The scale where gravity and quantum mechanics both matter.",
+      "from": "Number Lab · Planck units",
+      "wrong": [
+        "\\(\\ell_P=\\sqrt{Gc^3/\\hbar}\\approx1.616\\times10^{-35}\\) m",
+        "\\(\\ell_P=\\sqrt{\\hbar G/c^5}\\approx5.391\\times10^{-44}\\) m",
+        "\\(\\ell_P=\\sqrt{\\hbar c/G}\\approx2.176\\times10^{-8}\\) m"
+      ],
+      "lv": 3,
+      "hint": "Check which combination has units of length."
+    },
+    {
+      "id": "l3-digits-2-5",
+      "lv": 3,
+      "front": "How many digits does the number 2²⁰²⁶ · 5²⁰²⁰ have?",
+      "back": "2022",
+      "wrong": [
+        "2020",
+        "2021",
+        "2026"
+      ],
+      "hint": "Pair off as many 2s with 5s as you can.",
+      "why": "It equals 2⁶ · 10²⁰²⁰ = 64 followed by 2020 zeros, which is 2 + 2020 = 2022 digits.",
+      "from": "Written for Card Room · Big numbers"
+    },
+    {
+      "id": "l3-fib-multiples-of-six",
+      "lv": 3,
+      "front": "How many of the first 1000 Fibonacci numbers (1, 1, 2, 3, 5, …) are divisible by 6?",
+      "back": "83",
+      "wrong": [
+        "125",
+        "166",
+        "250"
+      ],
+      "hint": "Find how often a multiple of 2 appears, and how often a multiple of 3.",
+      "why": "Every 3rd term is even and every 4th is divisible by 3, so every 12th is divisible by 6. That gives 83, since 1000/12 = 83.3….",
+      "from": "Written for Card Room · Fibonacci"
+    },
+    {
+      "id": "l3-tri-reciprocals",
+      "lv": 3,
+      "front": "What is the sum of the reciprocals of the first 99 triangular numbers, 1/1 + 1/3 + 1/6 + 1/10 + ⋯?",
+      "back": "99/50",
+      "wrong": [
+        "99/100",
+        "197/100",
+        "200/101"
+      ],
+      "hint": "Write 2/(n(n + 1)) as a difference.",
+      "why": "1/T(n) = 2(1/n − 1/(n + 1)). The sum telescopes to 2(1 − 1/100) = 99/50.",
+      "from": "Written for Card Room · Triangular numbers"
+    },
+    {
+      "id": "l3-perfect-mod-nine",
+      "lv": 3,
+      "front": "Every even perfect number except 6 leaves the same remainder when divided by 9. What is it?",
+      "back": "1",
+      "wrong": [
+        "0",
+        "4",
+        "7"
+      ],
+      "hint": "You only need one example.",
+      "why": "28 = 27 + 1. In general p is odd, so 2ᵖ⁻¹ is 1, 4 or 7 mod 9, and 2ᵖ⁻¹(2ᵖ − 1) is 1 · 1, 4 · 7 or 7 · 4, each leaving 1.",
+      "from": "Written for Card Room · Perfect numbers"
+    },
+    {
+      "id": "l3-roots-distance-product",
+      "lv": 3,
+      "front": "The five complex numbers z with z⁵ = 1 are marked in the plane. Multiply together the distances from the point 2 to each of the five. What is the product?",
+      "back": "31",
+      "wrong": [
+        "32",
+        "33",
+        "63"
+      ],
+      "hint": "Factor z⁵ − 1 using its roots.",
+      "why": "z⁵ − 1 is the product of (z − r) over the five roots r. At z = 2 it equals 2⁵ − 1 = 31, and its size is the product of the distances.",
+      "from": "Written for Card Room · The number i"
+    },
+    {
+      "id": "l3-arctan-trio",
+      "lv": 3,
+      "front": "What is arctan(1/2) + arctan(1/5) + arctan(1/8), in radians?",
+      "back": "π/4",
+      "wrong": [
+        "π/3",
+        "π/5",
+        "π/6"
+      ],
+      "hint": "Each angle belongs to a complex number; what does multiplying them do to angles?",
+      "why": "(2 + i)(5 + i)(8 + i) = (9 + 7i)(8 + i) = 65 + 65i, which points at 45°. Angles add under multiplication, so the sum is π/4.",
+      "from": "Written for Card Room · The number i"
+    },
+    {
+      "id": "l3-weighted-i-sum",
+      "lv": 3,
+      "front": "What is i + 2i² + 3i³ + 4i⁴ + ⋯ + 100i¹⁰⁰?",
+      "back": "50 − 50i",
+      "wrong": [
+        "50 + 50i",
+        "−50 + 50i",
+        "100 − 100i"
+      ],
+      "hint": "Group the terms in fours.",
+      "why": "Four terms starting at k = 4m + 1 give ki − (k + 1) − (k + 2)i + (k + 3) = 2 − 2i. There are 25 blocks, so the sum is 50 − 50i.",
+      "from": "Written for Card Room · The number i"
+    },
+    {
+      "id": "l3-prime-14p2",
+      "lv": 3,
+      "front": "For how many primes p is 14p² + 1 also prime?",
+      "back": "Exactly one: p = 3, giving 127.",
+      "right": "One",
+      "wrong": [
+        "None",
+        "Two",
+        "Infinitely many"
+      ],
+      "hint": "Look at remainders on division by 3.",
+      "why": "If p is not 3, then p² leaves remainder 1 mod 3, so 14p² + 1 leaves 15 mod 3 = 0 and is divisible by 3. For p = 3 the value is 127, which is prime.",
+      "from": "Written for Card Room · Primes"
+    },
+    {
+      "id": "l3-max-product-twenty",
+      "lv": 3,
+      "front": "Positive integers add up to 20. You may use as many as you like, and repeats are allowed. What is the largest possible product?",
+      "back": "1458",
+      "wrong": [
+        "1024",
+        "1296",
+        "2187"
+      ],
+      "hint": "When is it worth splitting a number into smaller parts?",
+      "why": "Parts of 5 or more should be split, a 4 is the same as 2 · 2, and 3 · 3 beats 2 · 2 · 2. So use 3⁶ · 2 = 1458. The best real-valued part size would be e.",
+      "from": "Written for Card Room · The number e"
+    },
+    {
+      "id": "l3-root2-tower",
+      "lv": 3,
+      "front": "Start with √2, and repeatedly replace x by \\((\\sqrt2)^{x}\\). What value do the numbers approach?",
+      "back": "2",
+      "wrong": [
+        "4",
+        "2√2",
+        "They grow without limit"
+      ],
+      "hint": "Find the values that the step leaves unchanged, then check which one the numbers can reach.",
+      "why": "A limit x satisfies (√2)ˣ = x, which holds for x = 2 and x = 4. If x < 2 then (√2)ˣ < 2, so the numbers rise but never pass 2.",
+      "from": "Written for Card Room · Root 2"
+    },
+    {
+      "id": "l3-square-triangular",
+      "lv": 3,
+      "front": "The number 36 is both a perfect square and a triangular number. What is the next number with both properties?",
+      "back": "1225",
+      "wrong": [
+        "1176",
+        "1296",
+        "2025"
+      ],
+      "hint": "If n(n + 1)/2 is a square, what must be true of the two coprime factors?",
+      "why": "One of n, n + 1 is a square and the other is twice a square. After 8 and 9 (giving 36) comes 49 and 50: 49 · 50/2 = 1225 = 35².",
+      "from": "Written for Card Room · Triangular numbers"
+    },
+    {
+      "id": "l3-divisor-product-8128",
+      "lv": 3,
+      "front": "The perfect number 8128 equals 2⁶ · 127. The product of all its positive divisors, including 8128, is 8128ᵏ. What is k?",
+      "back": "7",
+      "wrong": [
+        "8",
+        "13",
+        "14"
+      ],
+      "hint": "Pair each divisor d with 8128/d.",
+      "why": "There are 7 · 2 = 14 divisors, forming 7 pairs that each multiply to 8128.",
+      "from": "Written for Card Room · Perfect numbers"
+    },
+    {
+      "id": "l3-fib-over-powers-of-three",
+      "lv": 3,
+      "front": "With F₁ = F₂ = 1, what is the infinite sum \\(\\frac{F_1}{3}+\\frac{F_2}{3^2}+\\frac{F_3}{3^3}+\\cdots\\)?",
+      "back": "3/5",
+      "wrong": [
+        "3/7",
+        "3/11",
+        "9/5"
+      ],
+      "hint": "Call the sum S and compare S with S/3 and S/9.",
+      "why": "The rule Fₙ = Fₙ₋₁ + Fₙ₋₂ gives S = 1/3 + S/3 + S/9. So 5S/9 = 1/3 and S = 3/5.",
+      "from": "Written for Card Room · Fibonacci"
+    },
+    {
+      "id": "l3-factorial-twelve-power",
+      "lv": 3,
+      "front": "What is the largest whole number k for which 12ᵏ is a divisor of 100!?",
+      "back": "48",
+      "wrong": [
+        "49",
+        "50",
+        "97"
+      ],
+      "hint": "Count the factors of 2 and of 3 in 100! separately.",
+      "why": "100! contains 97 factors of 2 and 48 factors of 3. Each 12 needs two 2s and one 3; the 2s allow 48 and the 3s allow 48, so k = 48.",
+      "from": "Written for Card Room · Primes"
+    },
+    {
+      "id": "l3-tower-of-sevens",
+      "lv": 3,
+      "front": "What are the last two digits of \\(7^{7^7}\\)?",
+      "back": "43",
+      "wrong": [
+        "01",
+        "07",
+        "49"
+      ],
+      "hint": "Look for a repeating cycle in the last two digits of the powers of 7.",
+      "why": "7⁴ = 2401 ends in 01, so only the exponent mod 4 matters. 7⁷ leaves 3 mod 4, and 7³ = 343 ends in 43.",
+      "from": "Written for Card Room · Big numbers"
+    },
+    {
+      "id": "l3-golden-always-positive",
+      "lv": 3,
+      "front": "A sequence starts 1, x, and each later term is the term two places back minus the term just before it (so the third term is 1 − x). For which real x are all the terms positive?",
+      "back": "\\(\\dfrac{\\sqrt5-1}{2}\\)",
+      "wrong": [
+        "\\(\\dfrac{3-\\sqrt5}{2}\\)",
+        "\\(\\dfrac{\\sqrt5+1}{4}\\)",
+        "\\(\\dfrac{\\sqrt5-1}{4}\\)"
+      ],
+      "hint": "Try a sequence in which every term is the same multiple of the one before.",
+      "why": "The general term is Arⁿ + Bsⁿ, where r = (√5 − 1)/2 and s = −(√5 + 1)/2. Since |s| > 1 and s is negative, any B ≠ 0 forces a sign change. So the terms are rⁿ and x = r.",
+      "from": "Written for Card Room · Golden ratio"
+    },
+    {
+      "id": "l3-floor-phi-twelve",
+      "lv": 3,
+      "front": "For the golden ratio φ, what is the largest integer not exceeding φ¹²?",
+      "back": "321",
+      "wrong": [
+        "143",
+        "320",
+        "322"
+      ],
+      "hint": "Add the 12th power of the other root of x² = x + 1.",
+      "why": "φⁿ + (−1/φ)ⁿ runs through the Lucas numbers 1, 3, 4, 7, 11, …, and the 12th is 322. So φ¹² = 322 − φ⁻¹², just under 322.",
+      "from": "Written for Card Room · Golden ratio"
+    },
+    {
+      "id": "l3-triangular-ending-zero",
+      "lv": 3,
+      "front": "The triangular numbers are 1, 3, 6, 10, 15, …. How many of the first 99 of them end in the digit 0?",
+      "back": "19",
+      "wrong": [
+        "9",
+        "10",
+        "20"
+      ],
+      "hint": "For which n is n(n + 1) a multiple of 20?",
+      "why": "n(n + 1) must be divisible by 4 and by 5, which means n leaves 0, 4, 15 or 19 mod 20. From 0 to 99 that is 20 values; removing n = 0 leaves 19.",
+      "from": "Written for Card Room · Triangular numbers"
+    },
+    {
+      "id": "l3-missing-zeros",
+      "lv": 3,
+      "front": "As n runs over the positive integers, n! can end in 0, 1, 2, 3, 4 or 6 zeros, but never in exactly 5. How many of the numbers from 1 to 30 can never be the number of zeros at the end of n!?",
+      "back": "6",
+      "wrong": [
+        "3",
+        "4",
+        "5"
+      ],
+      "hint": "Which values of n make the count jump by more than one?",
+      "why": "The count jumps by 2 at n = 25, 50, 75 and 100, skipping 5, 11, 17 and 23. At n = 125 it jumps by 3, from 28 to 31, skipping 29 and 30.",
+      "from": "Written for Card Room · Zero"
+    },
+    {
+      "id": "l3-base-exponent-one",
+      "lv": 3,
+      "front": "How many integers x satisfy \\((x^2-9x+19)^{x^2-4x-12}=1\\)?",
+      "back": "4",
+      "wrong": [
+        "1",
+        "2",
+        "3"
+      ],
+      "hint": "There are three different ways for a power to equal 1.",
+      "why": "Base 1: x = 3 or 6. Exponent 0: x = 6 or −2, with nonzero base. Base −1: x = 4 or 5, but only x = 4 has an even exponent. The solutions are −2, 3, 4 and 6.",
+      "from": "Written for Card Room · Zero"
+    },
+    {
+      "id": "l3-product-four-over-square",
+      "lv": 3,
+      "front": "What is the infinite product \\(\\left(1-\\frac{4}{3^2}\\right)\\left(1-\\frac{4}{4^2}\\right)\\left(1-\\frac{4}{5^2}\\right)\\cdots\\)?",
+      "back": "1/6",
+      "wrong": [
+        "0",
+        "1/3",
+        "1/2"
+      ],
+      "hint": "Factor each term as a difference of squares and see what cancels.",
+      "why": "Each term is (n − 2)(n + 2)/n². The factors (n − 2)/n leave 1 · 2/((N − 1)N), and the factors (n + 2)/n leave (N + 1)(N + 2)/(3 · 4). The limit is 2/12 = 1/6.",
+      "from": "Written for Card Room · Infinity"
+    },
+    {
+      "id": "l3-circle-of-chairs",
+      "lv": 3,
+      "front": "Ten numbered chairs stand in a circle. In how many ways can you choose a set of chairs, possibly empty, with no two chosen chairs next to each other?",
+      "back": "123",
+      "wrong": [
+        "76",
+        "89",
+        "122"
+      ],
+      "hint": "Consider one particular chair: it is either chosen or not.",
+      "why": "A row of n chairs allows Fₙ₊₂ choices. If chair 1 is empty, a row of 9 remains: 89. If it is chosen, a row of 7 remains: 34. Total 123.",
+      "from": "Written for Card Room · Fibonacci"
+    },
+    {
+      "id": "l3-buffon-half",
+      "lv": 3,
+      "front": "A floor has parallel lines 6 cm apart. A needle 3 cm long is dropped on it at random. What is the probability that it crosses a line?",
+      "back": "1/π",
+      "wrong": [
+        "1/2",
+        "1/(2π)",
+        "2/π"
+      ],
+      "hint": "Fix the angle first, then average the needle’s reach across the lines over all angles.",
+      "why": "At angle θ to the lines, the needle spans 3 sin θ, so it crosses with probability (3 sin θ)/6. The average of sin θ from 0 to π is 2/π, giving ½ · 2/π = 1/π.",
+      "from": "Written for Card Room · Pi"
+    },
+    {
+      "id": "l3-random-obtuse",
+      "lv": 3,
+      "front": "Numbers x and y are chosen at random, uniformly and independently, between 0 and 1. What is the probability that x, y and 1 are the side lengths of an <b>obtuse</b> triangle?",
+      "back": "π/4 − 1/2",
+      "wrong": [
+        "π/4",
+        "1/2",
+        "1 − π/4"
+      ],
+      "hint": "Turn the two conditions into regions of the unit square.",
+      "why": "A triangle needs x + y > 1, and it is obtuse when x² + y² < 1. The region is a quarter circle minus a right triangle: π/4 − 1/2.",
+      "from": "Written for Card Room · Pi"
+    },
+    {
+      "id": "l3-squares-over-factorials",
+      "lv": 3,
+      "front": "What is the infinite sum \\(\\frac{1^2}{1!}+\\frac{2^2}{2!}+\\frac{3^2}{3!}+\\cdots\\)?",
+      "back": "2e",
+      "wrong": [
+        "e",
+        "3e",
+        "e²"
+      ],
+      "hint": "Cancel an n, then write the remaining n as (n − 1) + 1.",
+      "why": "n²/n! = n/(n − 1)! = 1/(n − 2)! + 1/(n − 1)! for n ≥ 2. Each part sums to e, so the total is 2e.",
+      "from": "Written for Card Room · The number e"
+    },
+    {
+      "id": "l3-tangent-exponential",
+      "lv": 3,
+      "front": "For exactly one base a > 1, the curve y = aˣ touches the line y = x without crossing it. What is a?",
+      "back": "\\(e^{1/e}\\)",
+      "wrong": [
+        "\\(e^{1/2}\\)",
+        "\\(e^{e}\\)",
+        "\\(e^{2/e}\\)"
+      ],
+      "hint": "At the point of contact, both the heights and the slopes agree.",
+      "why": "Contact needs aˣ = x and aˣ ln a = 1, so x ln a = 1. Then aˣ = e, so x = e and a = e^(1/e).",
+      "from": "Written for Card Room · The number e"
+    },
+    {
+      "id": "l3-gamma-series",
+      "lv": 3,
+      "front": "Let γ = 0.577… be the limit of 1 + ½ + ⋯ + 1/n − ln n. What is the infinite sum of \\(\\frac1n-\\ln\\left(1+\\frac1n\\right)\\) over n = 1, 2, 3, …?",
+      "back": "γ",
+      "wrong": [
+        "1",
+        "ln 2",
+        "1 − γ"
+      ],
+      "hint": "Write the logarithm as a difference of two logarithms.",
+      "why": "ln(1 + 1/n) = ln(n + 1) − ln n, so the first N terms give 1 + ½ + ⋯ + 1/N − ln(N + 1). This tends to γ, since ln(N + 1) − ln N tends to 0.",
+      "from": "Written for Card Room · Famous constants"
+    },
+    {
+      "id": "l3-uncountable-pick",
+      "lv": 3,
+      "front": "Exactly one of these sets is uncountable. Which one?",
+      "back": "Infinite 0–1 sequences with no two 1s adjacent",
+      "wrong": [
+        "Infinite 0–1 sequences with only finitely many 1s",
+        "Infinite 0–1 sequences that repeat from some point on",
+        "All finite 0–1 strings, of every possible length"
+      ],
+      "hint": "Which kind of member still leaves infinitely many free choices?",
+      "why": "Send each 0–1 sequence to a new one by replacing 1 with 10 and 0 with 00. No two 1s are adjacent and different inputs stay different, so the set is as large as all 0–1 sequences. Members of the other sets have finite descriptions.",
+      "from": "Written for Card Room · Infinity"
+    },
+    {
+      "id": "l3-nines-run",
+      "lv": 3,
+      "front": "Given log₁₀(√2 − 1) ≈ −0.383, how many 9s in a row come directly after the decimal point of (1 + √2)²⁰?",
+      "back": "7",
+      "wrong": [
+        "6",
+        "8",
+        "20"
+      ],
+      "hint": "Add (1 − √2)²⁰ and see what kind of number appears.",
+      "why": "(1 + √2)²⁰ + (1 − √2)²⁰ is an integer. The second term is 10^(−7.66) ≈ 0.00000002, so the first is an integer minus that: its decimals start .99999997.",
+      "from": "Written for Card Room · Root 2"
+    },
+    {
+      "id": "l3-factor-100010001",
+      "lv": 3,
+      "front": "What is the largest prime factor of 100,010,001?",
+      "back": "9,901",
+      "wrong": [
+        "101",
+        "3,367",
+        "10,101"
+      ],
+      "hint": "Write it as x⁴ + x² + 1 with a suitable x.",
+      "why": "x⁴ + x² + 1 = (x² + x + 1)(x² − x + 1). With x = 100 this is 10,101 · 9,901. The first is 3 · 7 · 13 · 37, and 9,901 is prime.",
+      "from": "Written for Card Room · Primes"
+    }
+  ]
+}

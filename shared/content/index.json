@@ -2,7 +2,9 @@
  "about": "The address book of the study apps. Built by tools/build_index.py: edit only \"outside\" by hand.",
  "apps": {
   "code-lab": "Code Lab",
-  "matter-and-motion": "Matter and Motion"
+  "life-lab": "Life Lab",
+  "matter-and-motion": "Matter and Motion",
+  "setup": "Setup"
  },
  "cards": {
   "code-lab/A0/a0-deep-blue": {
@@ -87,6 +89,12 @@
    "file": "code-lab/content/topics/g0-commits.json",
    "title": "Commits are save states",
    "level": "L1",
+   "app": "Code Lab"
+  },
+  "code-lab/G0/g0-housekeeping": {
+   "file": "code-lab/content/topics/g0-housekeeping.json",
+   "title": "Housekeeping: branches, repos and access",
+   "level": "L2",
    "app": "Code Lab"
   },
   "code-lab/G0/g0-merge-and-conflicts": {
@@ -203,6 +211,36 @@
    "level": "L2",
    "app": "Code Lab"
   },
+  "code-lab/S1/s1-codes-and-keys": {
+   "file": "code-lab/content/topics/s1-codes-and-keys.json",
+   "title": "Secret codes and keys",
+   "level": "L1",
+   "app": "Code Lab"
+  },
+  "code-lab/S1/s1-hashes-and-passwords": {
+   "file": "code-lab/content/topics/s1-hashes-and-passwords.json",
+   "title": "Fingerprints: hashes and passwords",
+   "level": "L2",
+   "app": "Code Lab"
+  },
+  "code-lab/S1/s1-public-key": {
+   "file": "code-lab/content/topics/s1-public-key.json",
+   "title": "Agreeing a secret in public",
+   "level": "L3",
+   "app": "Code Lab"
+  },
+  "code-lab/S1/s1-secrets-in-repos": {
+   "file": "code-lab/content/topics/s1-secrets-in-repos.json",
+   "title": "Keeping secrets out of git",
+   "level": "L2",
+   "app": "Code Lab"
+  },
+  "code-lab/S1/s1-xor-and-pads": {
+   "file": "code-lab/content/topics/s1-xor-and-pads.json",
+   "title": "XOR and the one-time pad",
+   "level": "L2",
+   "app": "Code Lab"
+  },
   "code-lab/T1/t1-conventions": {
    "file": "code-lab/content/topics/t1-conventions.json",
    "title": "Conventions: code others can read",
@@ -220,6 +258,264 @@
    "title": "Python on a real computer",
    "level": "L2",
    "app": "Code Lab"
+  },
+  "code-lab/W1/w1-css": {
+   "file": "code-lab/content/topics/w1-css.json",
+   "title": "How it looks: CSS",
+   "level": "L2",
+   "app": "Code Lab"
+  },
+  "code-lab/W1/w1-data": {
+   "file": "code-lab/content/topics/w1-data.json",
+   "title": "Content from a data file",
+   "level": "L2",
+   "app": "Code Lab"
+  },
+  "code-lab/W1/w1-html": {
+   "file": "code-lab/content/topics/w1-html.json",
+   "title": "A page is a text file",
+   "level": "L1",
+   "app": "Code Lab"
+  },
+  "code-lab/W1/w1-js": {
+   "file": "code-lab/content/topics/w1-js.json",
+   "title": "Making it do something: JavaScript",
+   "level": "L2",
+   "app": "Code Lab"
+  },
+  "code-lab/W1/w1-your-apps": {
+   "file": "code-lab/content/topics/w1-your-apps.json",
+   "title": "How your Labs apps load",
+   "level": "L2",
+   "app": "Code Lab"
+  },
+  "life-lab/B11/b11-coalescent": {
+   "file": "life-lab/content/topics/b11-coalescent.json",
+   "title": "The coalescent",
+   "level": "L3",
+   "app": "Life Lab"
+  },
+  "life-lab/B11/b11-convergence": {
+   "file": "life-lab/content/topics/b11-convergence.json",
+   "title": "Convergent evolution",
+   "level": "L1",
+   "app": "Life Lab"
+  },
+  "life-lab/B11/b11-counting-trees": {
+   "file": "life-lab/content/topics/b11-counting-trees.json",
+   "title": "Counting trees",
+   "level": "L2",
+   "app": "Life Lab"
+  },
+  "life-lab/B11/b11-drift": {
+   "file": "life-lab/content/topics/b11-drift.json",
+   "title": "Drift: evolution by chance",
+   "level": "L1",
+   "app": "Life Lab"
+  },
+  "life-lab/B11/b11-ess": {
+   "file": "life-lab/content/topics/b11-ess.json",
+   "title": "Hawks, doves and stable strategies",
+   "level": "L2",
+   "app": "Life Lab"
+  },
+  "life-lab/B11/b11-hamilton": {
+   "file": "life-lab/content/topics/b11-hamilton.json",
+   "title": "Hamilton's rule: helping relatives",
+   "level": "L1",
+   "app": "Life Lab"
+  },
+  "life-lab/B11/b11-hardy-weinberg": {
+   "file": "life-lab/content/topics/b11-hardy-weinberg.json",
+   "title": "Hardy-Weinberg",
+   "level": "L1",
+   "app": "Life Lab"
+  },
+  "life-lab/B11/b11-molecular-clock": {
+   "file": "life-lab/content/topics/b11-molecular-clock.json",
+   "title": "The molecular clock",
+   "level": "L1",
+   "app": "Life Lab"
+  },
+  "life-lab/B11/b11-red-queen": {
+   "file": "life-lab/content/topics/b11-red-queen.json",
+   "title": "The Red Queen",
+   "level": "L1",
+   "app": "Life Lab"
+  },
+  "life-lab/B11/b11-rna-world": {
+   "file": "life-lab/content/topics/b11-rna-world.json",
+   "title": "The RNA world",
+   "level": "L1",
+   "app": "Life Lab"
+  },
+  "life-lab/B11/b11-selection": {
+   "file": "life-lab/content/topics/b11-selection.json",
+   "title": "Selection and fixation",
+   "level": "L2",
+   "app": "Life Lab"
+  },
+  "life-lab/B11/b11-sex-ratio": {
+   "file": "life-lab/content/topics/b11-sex-ratio.json",
+   "title": "Fisher's sex ratio: why 1 to 1",
+   "level": "L1",
+   "app": "Life Lab"
+  },
+  "life-lab/B3/b3-apoptosis": {
+   "file": "life-lab/content/topics/b3-apoptosis.json",
+   "title": "Apoptosis: dying on purpose",
+   "level": "L1",
+   "app": "Life Lab"
+  },
+  "life-lab/B3/b3-cell-cycle": {
+   "file": "life-lab/content/topics/b3-cell-cycle.json",
+   "title": "The cell cycle",
+   "level": "L1",
+   "app": "Life Lab"
+  },
+  "life-lab/B3/b3-cytoskeleton": {
+   "file": "life-lab/content/topics/b3-cytoskeleton.json",
+   "title": "The cytoskeleton",
+   "level": "L1",
+   "app": "Life Lab"
+  },
+  "life-lab/B3/b3-diffusion": {
+   "file": "life-lab/content/topics/b3-diffusion.json",
+   "title": "Diffusion and cell size",
+   "level": "L1",
+   "app": "Life Lab"
+  },
+  "life-lab/B3/b3-membranes": {
+   "file": "life-lab/content/topics/b3-membranes.json",
+   "title": "Membranes and transport",
+   "level": "L1",
+   "app": "Life Lab"
+  },
+  "life-lab/B3/b3-motors": {
+   "file": "life-lab/content/topics/b3-motors.json",
+   "title": "Motor proteins",
+   "level": "L1",
+   "app": "Life Lab"
+  },
+  "life-lab/B3/b3-organelles": {
+   "file": "life-lab/content/topics/b3-organelles.json",
+   "title": "Organelles: the cell's rooms",
+   "level": "L1",
+   "app": "Life Lab"
+  },
+  "life-lab/B3/b3-signaling": {
+   "file": "life-lab/content/topics/b3-signaling.json",
+   "title": "Signalling: one molecule, a big answer",
+   "level": "L1",
+   "app": "Life Lab"
+  },
+  "matter-and-motion/C1/c1-between": {
+   "file": "matter-and-motion/content/topics/c1-between.json",
+   "title": "Between molecules: hydrogen bonds",
+   "level": "L3",
+   "app": "Matter and Motion"
+  },
+  "matter-and-motion/C1/c1-bond-spring": {
+   "file": "matter-and-motion/content/topics/c1-bond-spring.json",
+   "title": "A bond as a spring",
+   "level": "L3",
+   "app": "Matter and Motion"
+  },
+  "matter-and-motion/C1/c1-bonds": {
+   "file": "matter-and-motion/content/topics/c1-bonds.json",
+   "title": "Why atoms bond: electrons in a bigger box",
+   "level": "L3",
+   "app": "Matter and Motion"
+  },
+  "matter-and-motion/C1/c1-ionic": {
+   "file": "matter-and-motion/content/topics/c1-ionic.json",
+   "title": "Ionic and polar bonds",
+   "level": "L3",
+   "app": "Matter and Motion"
+  },
+  "matter-and-motion/C1/c1-orbitals": {
+   "file": "matter-and-motion/content/topics/c1-orbitals.json",
+   "title": "Orbitals and the periodic table",
+   "level": "L2",
+   "app": "Matter and Motion"
+  },
+  "matter-and-motion/C1/c1-shapes": {
+   "file": "matter-and-motion/content/topics/c1-shapes.json",
+   "title": "Shapes from repulsion",
+   "level": "L2",
+   "app": "Matter and Motion"
+  },
+  "matter-and-motion/C2/c2-catalysts": {
+   "file": "matter-and-motion/content/topics/c2-catalysts.json",
+   "title": "Barriers and catalysts",
+   "level": "L3",
+   "app": "Matter and Motion"
+  },
+  "matter-and-motion/C2/c2-enthalpy": {
+   "file": "matter-and-motion/content/topics/c2-enthalpy.json",
+   "title": "Enthalpy: bonds broken, bonds made",
+   "level": "L2",
+   "app": "Matter and Motion"
+  },
+  "matter-and-motion/C2/c2-equilibrium": {
+   "file": "matter-and-motion/content/topics/c2-equilibrium.json",
+   "title": "Equilibrium: the bottom of the free-energy valley",
+   "level": "L3",
+   "app": "Matter and Motion"
+  },
+  "matter-and-motion/C2/c2-gibbs": {
+   "file": "matter-and-motion/content/topics/c2-gibbs.json",
+   "title": "Free energy: heat against spreading",
+   "level": "L3",
+   "app": "Matter and Motion"
+  },
+  "matter-and-motion/C2/c2-le-chatelier": {
+   "file": "matter-and-motion/content/topics/c2-le-chatelier.json",
+   "title": "Le Chatelier and the Haber process",
+   "level": "L3",
+   "app": "Matter and Motion"
+  },
+  "matter-and-motion/C2/c2-rates": {
+   "file": "matter-and-motion/content/topics/c2-rates.json",
+   "title": "Rate laws and half-lives",
+   "level": "L2",
+   "app": "Matter and Motion"
+  },
+  "matter-and-motion/C3/c3-acids": {
+   "file": "matter-and-motion/content/topics/c3-acids.json",
+   "title": "Acids, bases and pH",
+   "level": "L2",
+   "app": "Matter and Motion"
+  },
+  "matter-and-motion/C3/c3-cells": {
+   "file": "matter-and-motion/content/topics/c3-cells.json",
+   "title": "Cells and the Nernst equation",
+   "level": "L3",
+   "app": "Matter and Motion"
+  },
+  "matter-and-motion/C3/c3-colligative": {
+   "file": "matter-and-motion/content/topics/c3-colligative.json",
+   "title": "Salt on ice: freezing points",
+   "level": "L2",
+   "app": "Matter and Motion"
+  },
+  "matter-and-motion/C3/c3-ft-spectroscopy": {
+   "file": "matter-and-motion/content/topics/c3-ft-spectroscopy.json",
+   "title": "FT-IR and FT-NMR turn a time signal into a spectrum",
+   "level": "L3",
+   "app": "Matter and Motion"
+  },
+  "matter-and-motion/C3/c3-fuel-cells": {
+   "file": "matter-and-motion/content/topics/c3-fuel-cells.json",
+   "title": "Fuel cells: work from chemistry without the Carnot limit",
+   "level": "L3",
+   "app": "Matter and Motion"
+  },
+  "matter-and-motion/C3/c3-ir-spectroscopy": {
+   "file": "matter-and-motion/content/topics/c3-ir-spectroscopy.json",
+   "title": "Infrared spectra: reading the bonds",
+   "level": "L3",
+   "app": "Matter and Motion"
   },
   "matter-and-motion/M2/m2-derivative": {
    "file": "matter-and-motion/content/topics/m2-derivative.json",
@@ -370,6 +666,90 @@
    "title": "Waves: a shape that travels",
    "level": "L2",
    "app": "Matter and Motion"
+  },
+  "matter-and-motion/P4/p4-atoms": {
+   "file": "matter-and-motion/content/topics/p4-atoms.json",
+   "title": "Standing waves in the atom",
+   "level": "L2",
+   "app": "Matter and Motion"
+  },
+  "matter-and-motion/P4/p4-double-slit": {
+   "file": "matter-and-motion/content/topics/p4-double-slit.json",
+   "title": "One electron at a time through two slits",
+   "level": "L2",
+   "app": "Matter and Motion"
+  },
+  "matter-and-motion/P4/p4-hamiltonian": {
+   "file": "matter-and-motion/content/topics/p4-hamiltonian.json",
+   "title": "From the Lagrangian to the Hamiltonian of quantum physics",
+   "level": "L3",
+   "app": "Matter and Motion"
+  },
+  "matter-and-motion/P4/p4-path-integral": {
+   "file": "matter-and-motion/content/topics/p4-path-integral.json",
+   "title": "Feynman's sum over paths",
+   "level": "L3",
+   "app": "Matter and Motion"
+  },
+  "matter-and-motion/P4/p4-quanta": {
+   "file": "matter-and-motion/content/topics/p4-quanta.json",
+   "title": "Energy in whole units: Planck and Einstein",
+   "level": "L2",
+   "app": "Matter and Motion"
+  },
+  "matter-and-motion/P4/p4-uncertainty": {
+   "file": "matter-and-motion/content/topics/p4-uncertainty.json",
+   "title": "Position and momentum as a Fourier pair",
+   "level": "L3",
+   "app": "Matter and Motion"
+  },
+  "matter-and-motion/P5/p5-geodesics": {
+   "file": "matter-and-motion/content/topics/p5-geodesics.json",
+   "title": "Geodesics: the straightest paths in curved spacetime",
+   "level": "L3",
+   "app": "Matter and Motion"
+  },
+  "matter-and-motion/P5/p5-gravity-clocks": {
+   "file": "matter-and-motion/content/topics/p5-gravity-clocks.json",
+   "title": "Gravity slows time: clocks in orbit",
+   "level": "L2",
+   "app": "Matter and Motion"
+  },
+  "matter-and-motion/P5/p5-light-speed": {
+   "file": "matter-and-motion/content/topics/p5-light-speed.json",
+   "title": "Why light's speed is the same for everyone",
+   "level": "L2",
+   "app": "Matter and Motion"
+  },
+  "matter-and-motion/P5/p5-limits": {
+   "file": "matter-and-motion/content/topics/p5-limits.json",
+   "title": "The limits of nature: black holes and the Planck scale",
+   "level": "L3",
+   "app": "Matter and Motion"
+  },
+  "matter-and-motion/P5/p5-mass-energy": {
+   "file": "matter-and-motion/content/topics/p5-mass-energy.json",
+   "title": "Mass is energy",
+   "level": "L2",
+   "app": "Matter and Motion"
+  },
+  "matter-and-motion/P5/p5-spacetime": {
+   "file": "matter-and-motion/content/topics/p5-spacetime.json",
+   "title": "Spacetime and the relativity of now",
+   "level": "L2",
+   "app": "Matter and Motion"
+  },
+  "setup/F1/f1-finder": {
+   "file": "setup/content/topics/f1-finder.json",
+   "title": "Fastener finder",
+   "level": "L1",
+   "app": "Setup"
+  },
+  "setup/S1/s1-setup": {
+   "file": "setup/content/topics/s1-setup.json",
+   "title": "Set up the job",
+   "level": "L1",
+   "app": "Setup"
   }
  },
  "outside": {
@@ -421,6 +801,16 @@
   "engineering-lab/EE/ee9": {
    "url": "https://bwstroup.github.io/labs/engineering-lab/#ee9",
    "title": "The transistor: a switch with no moving parts",
+   "app": "Engineering Lab"
+  },
+  "engineering-lab/ME/me4": {
+   "url": "https://bwstroup.github.io/labs/engineering-lab/#me4",
+   "title": "Mechanics of materials: stress, strain and stiffness",
+   "app": "Engineering Lab"
+  },
+  "engineering-lab/SV/s11": {
+   "url": "https://bwstroup.github.io/labs/engineering-lab/#s11",
+   "title": "Design, risk and the factor of safety",
    "app": "Engineering Lab"
   },
   "math-lab/MATH/disc": {

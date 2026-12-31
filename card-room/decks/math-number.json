@@ -1,0 +1,1965 @@
+{
+  "id": "math-number",
+  "tile": "math",
+  "name": "Fractions and number sense",
+  "blurb": "Place value, fractions, negatives, exponents, decimals, primes and divisibility, clock arithmetic, complex numbers and the ladder of number systems.",
+  "sources": [
+    "Math Lab",
+    "Number Lab",
+    "Engineering Lab"
+  ],
+  "levels": [
+    "Everyday number facts, one step each",
+    "Working it out: two or three steps",
+    "Number puzzles that need an idea"
+  ],
+  "cards": [
+    {
+      "id": "n1-505",
+      "front": "In the number 505, do the two 5s mean the same amount?",
+      "back": "No: one means five hundred, the other five",
+      "why": "The left 5 sits in the hundreds column and means 500; the right one means 5. Same symbol, different worth: that is place value. The 0 in the middle holds the tens column open so the digits stay in their places.",
+      "choices": [
+        "Yes, both mean five",
+        "No: one means five hundred, the other five",
+        "Only if you read right to left"
+      ],
+      "answer": 1,
+      "from": "Math Lab · Place value: where a digit sits",
+      "lv": 1
+    },
+    {
+      "id": "n1-digit-worth",
+      "front": "In base b, what is a digit worth?",
+      "back": "The digit times b raised to its column number (columns counted from 0 on the right).",
+      "why": "A numeral is a sum of digits times powers of the base: \\(d_k\\cdots d_1d_0=\\sum d_i\\,b^{\\,i}\\), with \\(0\\le d_i<b\\).",
+      "from": "Math Lab · Place value: where a digit sits",
+      "wrong": [
+        "The digit times b raised to its column number (columns counted from 1 on the right).",
+        "The digit times b multiplied by its column number (columns counted from 0 on the right).",
+        "The digit times its column number raised to b (columns counted from 0 on the right)."
+      ],
+      "lv": 1
+    },
+    {
+      "id": "n1-100-base",
+      "front": "In any base b, what does the numeral 100 equal?",
+      "back": "\\(b^2\\)",
+      "why": "\\(100_b=1\\cdot b^2+0\\cdot b+0=b^2\\). In base 10 that is 100; in base 2 it is 4.",
+      "from": "Math Lab · Place value: where a digit sits",
+      "wrong": [
+        "\\(2b\\)",
+        "\\(b^3\\)",
+        "\\(10b\\)"
+      ],
+      "lv": 1,
+      "hint": "Read off the columns: which one holds the 1, and what is it worth?"
+    },
+    {
+      "id": "n1-zero-job",
+      "front": "What job does the digit 0 do in place-value notation?",
+      "back": "It holds an empty column open, so the other digits stay in their places.",
+      "from": "Math Lab · Place value: where a digit sits",
+      "wrong": [
+        "It marks where the number ends, so the other digits can be read in order.",
+        "It cancels the digit on its left, so that column counts for nothing.",
+        "It splits the whole part from the fraction, so neither is misread."
+      ],
+      "lv": 1
+    },
+    {
+      "id": "pl-num-base2",
+      "front": "In base 2, the numeral 101 means:",
+      "back": "5",
+      "why": "4 + 0 + 1 = 5.",
+      "choices": [
+        "5",
+        "101",
+        "3"
+      ],
+      "answer": 0,
+      "from": "Math Lab · Find my level: Number and operations",
+      "lv": 1,
+      "hint": "The columns, from the right, are worth 1, 2 and 4."
+    },
+    {
+      "id": "n2-distributive",
+      "front": "Why does \\(23\\times17\\) equal \\(20\\times17+3\\times17\\)?",
+      "back": "A rectangle 23 wide can be cut into one 20 wide and one 3 wide",
+      "why": "Cut the 23-by-17 rectangle into a 20-wide part and a 3-wide part. The area does not change when you cut it. That is the distributive law, and long multiplication is nothing else.",
+      "choices": [
+        "A trick that happens to work",
+        "A rectangle 23 wide can be cut into one 20 wide and one 3 wide",
+        "Only because 17 is prime"
+      ],
+      "answer": 1,
+      "from": "Math Lab · The four operations as one picture",
+      "lv": 1
+    },
+    {
+      "id": "n2-distributive-law",
+      "front": "Picture a product as the area of a rectangle. Which law of arithmetic is \"cut the rectangle in two\"?",
+      "back": "The distributive law: \\(a(b+c)=ab+ac\\).",
+      "why": "It is the bridge between adding and multiplying.",
+      "from": "Math Lab · The four operations as one picture",
+      "wrong": [
+        "The associative law: \\(a(bc)=(ab)c\\).",
+        "The commutative law: \\(a\\times b=b\\times a\\).",
+        "The distributive law: \\(a+bc=(a+b)(a+c)\\)."
+      ],
+      "lv": 1
+    },
+    {
+      "id": "n2-remainder",
+      "front": "Division with remainder: how is n written in terms of a divisor d?",
+      "back": "\\(n=qd+r\\), with \\(0\\le r\\lt d\\).",
+      "why": "q is the quotient and r the remainder, always smaller than d.",
+      "from": "Math Lab · The four operations as one picture",
+      "wrong": [
+        "\\(n=qd+r\\), with \\(0\\le r\\lt q\\).",
+        "\\(n=qd+r\\), with \\(0\\le r\\le d\\).",
+        "\\(n=q(d+r)\\), with \\(0\\le r\\lt d\\)."
+      ],
+      "lv": 1
+    },
+    {
+      "id": "n3-half-third",
+      "front": "What is \\(\\tfrac12+\\tfrac13\\)?",
+      "back": "\\(\\tfrac56\\)",
+      "why": "Halves and thirds are different sizes. Cut both into sixths: \\(\\tfrac36+\\tfrac26=\\tfrac56\\). Adding tops and bottoms, \\(\\tfrac25\\), gives less than \\(\\tfrac12\\) alone, which cannot be right.",
+      "choices": [
+        "\\(\\tfrac25\\)",
+        "\\(\\tfrac56\\)",
+        "\\(\\tfrac23\\)"
+      ],
+      "answer": 1,
+      "from": "Math Lab · Fractions: cutting the same whole",
+      "lv": 1,
+      "hint": "Cut both into pieces of the same size."
+    },
+    {
+      "id": "n3-top-bottom",
+      "front": "In a fraction, what do the bottom and the top tell you?",
+      "back": "The bottom names the piece size; the top counts the pieces.",
+      "from": "Math Lab · Fractions: cutting the same whole",
+      "wrong": [
+        "The bottom counts the pieces; the top names the piece size.",
+        "The bottom counts the wholes; the top counts the pieces.",
+        "The bottom counts pieces taken; the top counts pieces left over."
+      ],
+      "lv": 1
+    },
+    {
+      "id": "n3-add-rule",
+      "front": "What is the general rule for \\(\\frac ab+\\frac cd\\)?",
+      "back": "\\(\\frac ab+\\frac cd=\\frac{ad+bc}{bd}\\)",
+      "why": "Multiply tops and bottoms only when multiplying: \\(\\frac ab\\cdot\\frac cd=\\frac{ac}{bd}\\).",
+      "from": "Math Lab · Fractions: cutting the same whole",
+      "wrong": [
+        "\\(\\frac ab+\\frac cd=\\frac{a+c}{b+d}\\)",
+        "\\(\\frac ab+\\frac cd=\\frac{ac+bd}{bd}\\)",
+        "\\(\\frac ab+\\frac cd=\\frac{ad+bc}{b+d}\\)"
+      ],
+      "lv": 1,
+      "hint": "Give both fractions the bottom bd first."
+    },
+    {
+      "id": "n3-equal",
+      "front": "How can you tell whether \\(\\frac ab=\\frac cd\\) without dividing?",
+      "back": "Check whether \\(ad=bc\\).",
+      "from": "Math Lab · Fractions: cutting the same whole",
+      "wrong": [
+        "Check whether \\(ac=bd\\).",
+        "Check whether \\(ab=cd\\).",
+        "Check whether \\(a+d=b+c\\)."
+      ],
+      "lv": 1,
+      "hint": "Give both fractions the bottom bd and compare the tops."
+    },
+    {
+      "id": "pl-num-frac",
+      "front": "\\(\\tfrac23+\\tfrac14\\) equals:",
+      "back": "\\(\\tfrac{11}{12}\\)",
+      "why": "\\(\\tfrac8{12}+\\tfrac3{12}\\).",
+      "choices": [
+        "\\(\\tfrac34\\)",
+        "\\(\\tfrac{11}{12}\\)",
+        "\\(\\tfrac37\\)"
+      ],
+      "answer": 1,
+      "from": "Math Lab · Find my level: Number and operations",
+      "lv": 1,
+      "hint": "Turn both into twelfths."
+    },
+    {
+      "id": "n4-flip",
+      "front": "What does multiplying by a negative number do to the number line?",
+      "back": "It flips the line over, about 0.",
+      "from": "Math Lab · Negatives: why minus times minus is plus",
+      "wrong": [
+        "It slides the line left, past 0.",
+        "It flips the line over, about 1.",
+        "It stretches the line, with no flip."
+      ],
+      "lv": 1
+    },
+    {
+      "id": "n4-inequality",
+      "front": "What happens to an inequality when you multiply both sides by a negative number?",
+      "back": "It reverses: \"less than\" becomes \"greater than\".",
+      "from": "Math Lab · Negatives: why minus times minus is plus",
+      "wrong": [
+        "It holds: \"less than\" stays \"less than\".",
+        "It softens: \"less than\" becomes \"at most\".",
+        "It collapses: \"less than\" becomes \"equal to\"."
+      ],
+      "lv": 1,
+      "hint": "Try it on 2 < 3 with −1."
+    },
+    {
+      "id": "pl-num-neg",
+      "front": "\\((-3)(-4)-15\\) equals:",
+      "back": "\\(-3\\)",
+      "why": "12 − 15.",
+      "choices": [
+        "\\(-3\\)",
+        "27",
+        "\\(-27\\)"
+      ],
+      "answer": 0,
+      "from": "Math Lab · Find my level: Number and operations",
+      "lv": 1,
+      "hint": "Do the product first and settle its sign."
+    },
+    {
+      "id": "n5-two-zero",
+      "front": "What must \\(2^0\\) be, if \\(2^a\\cdot2^b=2^{a+b}\\) is to keep working?",
+      "back": "1",
+      "why": "\\(2^0\\cdot2^3=2^{0+3}=2^3\\), so multiplying by \\(2^0\\) changes nothing: \\(2^0=1\\). Not a convention; the rule decides it.",
+      "choices": [
+        "0",
+        "1",
+        "2"
+      ],
+      "answer": 1,
+      "from": "Math Lab · Exponents: repeated multiplying, then beyond",
+      "lv": 1,
+      "hint": "Multiply it by 2³ and use the rule."
+    },
+    {
+      "id": "gate-irrational",
+      "front": "What is an irrational number?",
+      "back": "A real number that is not a ratio of two integers.",
+      "why": "Its decimal never ends and never repeats.",
+      "from": "Number Lab · Glossary: irrational numbers",
+      "wrong": [
+        "A real number whose decimal expansion never ends.",
+        "A real number that is not a root of any integer.",
+        "A real number that solves no polynomial equation."
+      ],
+      "lv": 1
+    },
+    {
+      "id": "n8-clock",
+      "front": "It is 9 o'clock. What time will it be in 50 hours?",
+      "back": "11 o'clock",
+      "why": "Only the remainder matters on a clock: \\(50=4\\times12+2\\), so 50 hours is 4 full laps and 2 hours more. \\(9+2=11\\).",
+      "choices": [
+        "11 o'clock",
+        "7 o'clock",
+        "59 o'clock"
+      ],
+      "answer": 0,
+      "from": "Math Lab · Modular arithmetic: numbers on a clock",
+      "lv": 1,
+      "hint": "Throw away the full laps of 12."
+    },
+    {
+      "id": "n9-fractions-forced",
+      "front": "Which equation forced the invention of fractions?",
+      "back": "\\(3x=2\\)",
+      "why": "No whole number times 3 gives 2. Insisting that \\(3x=2\\) has an answer gives \\(\\tfrac23\\). Negatives answer the first equation; the reals answer the third.",
+      "choices": [
+        "\\(x+5=2\\)",
+        "\\(3x=2\\)",
+        "\\(x^2=2\\)"
+      ],
+      "answer": 1,
+      "from": "Math Lab · The ladder: from counting to the complex numbers",
+      "lv": 1
+    },
+    {
+      "id": "n9-ladder",
+      "front": "Name the ladder of number systems, from counting numbers to the complex numbers.",
+      "back": "\\(\\mathbb N\\subset\\mathbb Z\\subset\\mathbb Q\\subset\\mathbb R\\subset\\mathbb C\\)",
+      "why": "Naturals, integers, rationals, reals, complex numbers.",
+      "from": "Math Lab · The ladder: from counting to the complex numbers",
+      "wrong": [
+        "\\(\\mathbb N\\subset\\mathbb Q\\subset\\mathbb Z\\subset\\mathbb R\\subset\\mathbb C\\)",
+        "\\(\\mathbb N\\subset\\mathbb Z\\subset\\mathbb R\\subset\\mathbb Q\\subset\\mathbb C\\)",
+        "\\(\\mathbb Z\\subset\\mathbb N\\subset\\mathbb Q\\subset\\mathbb R\\subset\\mathbb C\\)"
+      ],
+      "lv": 1
+    },
+    {
+      "id": "l1-neg-add",
+      "lv": 1,
+      "front": "What is −7 + 12?",
+      "back": "5",
+      "wrong": [
+        "−19",
+        "−5",
+        "19"
+      ],
+      "hint": "Start at −7 on the number line and walk 12 steps to the right.",
+      "why": "Seven steps bring you to 0, and the remaining 5 take you to 5.",
+      "from": "Written for Card Room · Negatives"
+    },
+    {
+      "id": "l1-neg-sub",
+      "lv": 1,
+      "front": "What is 5 − (−3)?",
+      "back": "8",
+      "wrong": [
+        "2",
+        "−2",
+        "−8"
+      ],
+      "hint": "Taking away a debt leaves you better off.",
+      "why": "Subtracting −3 is the same as adding 3: 5 + 3 = 8.",
+      "from": "Written for Card Room · Negatives"
+    },
+    {
+      "id": "l1-order-ops",
+      "lv": 1,
+      "front": "What is 2 + 3 × 4?",
+      "back": "14",
+      "wrong": [
+        "20",
+        "24",
+        "9"
+      ],
+      "hint": "One of the two operations goes first, wherever it stands.",
+      "why": "Multiply before adding: 3 × 4 = 12, then 2 + 12 = 14.",
+      "from": "Written for Card Room · Order of operations"
+    },
+    {
+      "id": "l1-tens-in",
+      "lv": 1,
+      "front": "How many whole tens are there in 4,730?",
+      "back": "473",
+      "wrong": [
+        "3",
+        "73",
+        "47"
+      ],
+      "hint": "Count all the tens, not only the ones shown in the tens column.",
+      "why": "4,730 ÷ 10 = 473. The digit 3 is only the tens left over after the hundreds are taken out.",
+      "from": "Written for Card Room · Place value"
+    },
+    {
+      "id": "l1-round-100",
+      "lv": 1,
+      "front": "What is 3,476 rounded to the nearest hundred?",
+      "back": "3,500",
+      "wrong": [
+        "3,400",
+        "3,480",
+        "3,000"
+      ],
+      "hint": "Which two hundreds does it lie between, and which is closer?",
+      "why": "3,476 lies between 3,400 and 3,500. It is 24 from 3,500 and 76 from 3,400.",
+      "from": "Written for Card Room · Place value"
+    },
+    {
+      "id": "l1-simplify",
+      "lv": 1,
+      "front": "What is \\(\\tfrac{18}{24}\\) in lowest terms?",
+      "back": "\\(\\tfrac{3}{4}\\)",
+      "wrong": [
+        "\\(\\tfrac{2}{3}\\)",
+        "\\(\\tfrac{3}{8}\\)",
+        "\\(\\tfrac{4}{3}\\)"
+      ],
+      "hint": "Find the largest number that divides both top and bottom.",
+      "why": "Both are multiples of 6: 18 ÷ 6 = 3 and 24 ÷ 6 = 4.",
+      "from": "Written for Card Room · Fractions"
+    },
+    {
+      "id": "l1-frac-mult",
+      "lv": 1,
+      "front": "What is \\(\\tfrac{2}{3}\\) × \\(\\tfrac{3}{5}\\)?",
+      "back": "\\(\\tfrac{2}{5}\\)",
+      "wrong": [
+        "\\(\\tfrac{10}{9}\\)",
+        "\\(\\tfrac{19}{15}\\)",
+        "\\(\\tfrac{5}{8}\\)"
+      ],
+      "hint": "Multiply tops together and bottoms together, and look for something to cancel.",
+      "why": "The 3s cancel, leaving 2 over 5.",
+      "from": "Written for Card Room · Fractions"
+    },
+    {
+      "id": "l1-frac-div",
+      "lv": 1,
+      "front": "What is \\(\\tfrac{3}{4}\\) ÷ \\(\\tfrac{1}{2}\\)?",
+      "back": "\\(\\tfrac{3}{2}\\)",
+      "wrong": [
+        "\\(\\tfrac{3}{8}\\)",
+        "\\(\\tfrac{2}{3}\\)",
+        "\\(\\tfrac{5}{4}\\)"
+      ],
+      "hint": "Ask how many halves fit into three quarters.",
+      "why": "Dividing by \\(\\tfrac{1}{2}\\) is multiplying by 2: \\(\\tfrac{3}{4}\\) × 2 = \\(\\tfrac{3}{2}\\).",
+      "from": "Written for Card Room · Fractions"
+    },
+    {
+      "id": "l1-times-25",
+      "lv": 1,
+      "front": "What is 48 × 25?",
+      "back": "1,200",
+      "wrong": [
+        "1,000",
+        "1,250",
+        "960"
+      ],
+      "hint": "25 is a quarter of 100.",
+      "why": "48 × 100 = 4,800, and a quarter of that is 1,200.",
+      "from": "Written for Card Room · Mental arithmetic"
+    },
+    {
+      "id": "l1-percent-of",
+      "lv": 1,
+      "front": "What is 15% of 60?",
+      "back": "9",
+      "wrong": [
+        "4",
+        "90",
+        "45"
+      ],
+      "hint": "Find 10% first, then half of that.",
+      "why": "10% of 60 is 6 and 5% is 3, so 15% is 9.",
+      "from": "Written for Card Room · Percents"
+    },
+    {
+      "id": "l1-dec-mult",
+      "lv": 1,
+      "front": "What is 0.3 × 0.2?",
+      "back": "0.06",
+      "wrong": [
+        "0.6",
+        "0.5",
+        "0.006"
+      ],
+      "hint": "Think of it as three tenths of two tenths.",
+      "why": "3 × 2 = 6, and tenths times tenths are hundredths: 0.06.",
+      "from": "Written for Card Room · Decimals"
+    },
+    {
+      "id": "l1-eighths",
+      "lv": 1,
+      "front": "What is \\(\\tfrac{3}{8}\\) as a decimal?",
+      "back": "0.375",
+      "wrong": [
+        "0.38",
+        "0.625",
+        "0.125"
+      ],
+      "hint": "Halve a quarter to get one eighth, then take three of them.",
+      "why": "One eighth is 0.125, and 3 × 0.125 = 0.375.",
+      "from": "Written for Card Room · Decimals"
+    },
+    {
+      "id": "l1-sci-not",
+      "lv": 1,
+      "front": "What is 0.00045 in scientific notation?",
+      "back": "4.5 × 10⁻⁴",
+      "wrong": [
+        "4.5 × 10⁻³",
+        "4.5 × 10⁻⁵",
+        "4.5 × 10⁴"
+      ],
+      "hint": "Count how many places the point must move to sit just after the 4.",
+      "why": "Moving the point 4 places right gives 4.5, so the power is −4.",
+      "from": "Written for Card Room · Powers of ten"
+    },
+    {
+      "id": "l1-pow-product",
+      "lv": 1,
+      "front": "Write 2³ × 2⁴ as a single power.",
+      "back": "2⁷",
+      "wrong": [
+        "2¹²",
+        "4⁷",
+        "2¹"
+      ],
+      "hint": "Count how many 2s are being multiplied altogether.",
+      "why": "Three 2s times four 2s is seven 2s, so the exponents add.",
+      "from": "Written for Card Room · Exponents"
+    },
+    {
+      "id": "l1-pow-power",
+      "lv": 1,
+      "front": "Write (3²)³ as a power of 3.",
+      "back": "3⁶",
+      "wrong": [
+        "3⁵",
+        "3⁸",
+        "3⁹"
+      ],
+      "hint": "Write out 3² three times and count the 3s.",
+      "why": "3² × 3² × 3² has 2 × 3 = 6 threes.",
+      "from": "Written for Card Room · Exponents"
+    },
+    {
+      "id": "l1-neg-square",
+      "lv": 1,
+      "front": "What is −3², written with no brackets?",
+      "back": "−9",
+      "wrong": [
+        "9",
+        "−6",
+        "6"
+      ],
+      "hint": "Decide which is done first, the square or the minus sign.",
+      "why": "The exponent applies only to the 3: −(3²) = −9. With brackets, (−3)² would be 9.",
+      "from": "Written for Card Room · Exponents"
+    },
+    {
+      "id": "l1-neg-exp",
+      "lv": 1,
+      "front": "What is 5⁻²?",
+      "back": "\\(\\tfrac{1}{25}\\)",
+      "wrong": [
+        "−25",
+        "−10",
+        "\\(\\tfrac{1}{10}\\)"
+      ],
+      "hint": "A negative exponent means a reciprocal, not a negative number.",
+      "why": "5⁻² = 1/5² = 1/25.",
+      "from": "Written for Card Room · Exponents"
+    },
+    {
+      "id": "l1-cube-root",
+      "lv": 1,
+      "front": "What is \\(125^{1/3}\\)?",
+      "back": "5",
+      "wrong": [
+        "25",
+        "375",
+        "\\(41\\tfrac23\\)"
+      ],
+      "hint": "The exponent one third asks for a cube root.",
+      "why": "5 × 5 × 5 = 125.",
+      "from": "Written for Card Room · Roots"
+    },
+    {
+      "id": "l1-root-sum",
+      "lv": 1,
+      "front": "What is \\(\\sqrt{36+64}\\)?",
+      "back": "10",
+      "wrong": [
+        "14",
+        "100",
+        "50"
+      ],
+      "hint": "Finish what is under the root before taking it.",
+      "why": "36 + 64 = 100, and √100 = 10. Roots do not split over addition, so 6 + 8 is wrong.",
+      "from": "Written for Card Room · Roots"
+    },
+    {
+      "id": "l1-which-prime",
+      "lv": 1,
+      "front": "Which of these numbers is prime?",
+      "back": "59",
+      "wrong": [
+        "51",
+        "57",
+        "87"
+      ],
+      "hint": "Add the digits of each to test for a factor of 3.",
+      "why": "51 = 3 × 17, 57 = 3 × 19 and 87 = 3 × 29. No prime up to 7 divides 59.",
+      "from": "Written for Card Room · Primes"
+    },
+    {
+      "id": "l1-factor-60",
+      "lv": 1,
+      "front": "What is the prime factorization of 60?",
+      "back": "2² × 3 × 5",
+      "wrong": [
+        "2 × 3 × 5",
+        "2 × 3² × 5",
+        "2³ × 3 × 5"
+      ],
+      "hint": "Split it as 6 × 10 and break each part down.",
+      "why": "60 = 6 × 10 = (2 × 3)(2 × 5) = 2² × 3 × 5.",
+      "from": "Written for Card Room · Primes"
+    },
+    {
+      "id": "l1-gcd",
+      "lv": 1,
+      "front": "What is the greatest common divisor of 18 and 30?",
+      "back": "6",
+      "wrong": [
+        "3",
+        "90",
+        "2"
+      ],
+      "hint": "List the divisors of 18 and see which is the largest that also divides 30.",
+      "why": "18 = 6 × 3 and 30 = 6 × 5, and 3 and 5 share nothing more.",
+      "from": "Written for Card Room · Divisibility"
+    },
+    {
+      "id": "l1-lcm",
+      "lv": 1,
+      "front": "What is the least common multiple of 6 and 8?",
+      "back": "24",
+      "wrong": [
+        "48",
+        "2",
+        "14"
+      ],
+      "hint": "Go up the multiples of 8 until one is also a multiple of 6.",
+      "why": "8 and 16 are not multiples of 6, but 24 = 6 × 4 is.",
+      "from": "Written for Card Room · Divisibility"
+    },
+    {
+      "id": "l1-div-by-9",
+      "lv": 1,
+      "front": "Which of these numbers is divisible by 9?",
+      "back": "4,572",
+      "wrong": [
+        "3,913",
+        "5,239",
+        "2,219"
+      ],
+      "hint": "The last digit does not help here; the digit sum does.",
+      "why": "4 + 5 + 7 + 2 = 18, a multiple of 9. The others have digit sums 16, 19 and 14.",
+      "from": "Written for Card Room · Divisibility"
+    },
+    {
+      "id": "l1-unit-digit",
+      "lv": 1,
+      "front": "What is the last digit of 347 × 268?",
+      "back": "6",
+      "wrong": [
+        "5",
+        "8",
+        "4"
+      ],
+      "hint": "Only the last digits of the two factors matter.",
+      "why": "7 × 8 = 56, which ends in 6. All other partial products end in 0.",
+      "from": "Written for Card Room · Divisibility"
+    },
+    {
+      "id": "l1-mod-7",
+      "lv": 1,
+      "front": "What is the remainder when 100 is divided by 7?",
+      "back": "2",
+      "wrong": [
+        "14",
+        "5",
+        "1"
+      ],
+      "hint": "Find the largest multiple of 7 that does not pass 100.",
+      "why": "7 × 14 = 98, and 100 − 98 = 2.",
+      "from": "Written for Card Room · Modular arithmetic"
+    },
+    {
+      "id": "l1-weekday",
+      "lv": 1,
+      "front": "Today is Tuesday. What day of the week is it 30 days from now?",
+      "back": "Thursday",
+      "wrong": [
+        "Wednesday",
+        "Friday",
+        "Tuesday"
+      ],
+      "hint": "Whole weeks change nothing, so throw them away.",
+      "why": "30 = 4 × 7 + 2, so move 2 days on from Tuesday.",
+      "from": "Written for Card Room · Modular arithmetic"
+    },
+    {
+      "id": "l1-binary",
+      "lv": 1,
+      "front": "What is the binary number 1101 in base 10?",
+      "back": "13",
+      "wrong": [
+        "11",
+        "3",
+        "15"
+      ],
+      "hint": "The columns, from the left, are worth 8, 4, 2 and 1.",
+      "why": "8 + 4 + 0 + 1 = 13.",
+      "from": "Written for Card Room · Number bases"
+    },
+    {
+      "id": "l1-larger-frac",
+      "lv": 1,
+      "front": "Which of these fractions is the largest?",
+      "back": "\\(\\tfrac{5}{8}\\)",
+      "wrong": [
+        "\\(\\tfrac{3}{5}\\)",
+        "\\(\\tfrac{4}{7}\\)",
+        "\\(\\tfrac{1}{2}\\)"
+      ],
+      "hint": "Turn each into a decimal, or cross-multiply in pairs.",
+      "why": "The decimals are 0.625, 0.6, about 0.571 and 0.5.",
+      "from": "Written for Card Room · Fractions"
+    },
+    {
+      "id": "l1-i-cubed",
+      "lv": 1,
+      "front": "What is i³, where i² = −1?",
+      "back": "−i",
+      "wrong": [
+        "i",
+        "1",
+        "−1"
+      ],
+      "hint": "Split off one i² and replace it.",
+      "why": "i³ = i² × i = −1 × i = −i.",
+      "from": "Written for Card Room · Complex numbers"
+    },
+    {
+      "id": "gate-decimal-two",
+      "front": "Can one real number have two different decimal expansions?",
+      "back": "Yes: for example 0.4999… = 0.5.",
+      "why": "Cantor's diagonal argument has to dodge this.",
+      "from": "Number Lab · Glossary: decimal expansions",
+      "wrong": [
+        "Yes: for example 0.3333… = 0.34.",
+        "No: 0.4999… is just below 0.5.",
+        "No: rounding always picks one of them."
+      ],
+      "lv": 2,
+      "hint": "Think about what an endless tail of 9s adds up to."
+    },
+    {
+      "id": "n2-div-zero",
+      "front": "Why is division by zero undefined?",
+      "back": "Because a/0 has no answer when a ≠ 0, and 0/0 has every answer.",
+      "why": "\\(a/b\\) means \"the x with \\(b\\cdot x=a\\)\". With b = 0, \\(0\\cdot x=a\\) has no solution if a ≠ 0 and every x is a solution if a = 0.",
+      "from": "Math Lab · The four operations as one picture",
+      "wrong": [
+        "Because a/0 has every answer when a ≠ 0, and 0/0 has no answer.",
+        "Because a/0 is infinite when a ≠ 0, and 0/0 is exactly 1.",
+        "Because a/0 has two answers when a ≠ 0, and 0/0 has only one."
+      ],
+      "lv": 2
+    },
+    {
+      "id": "n4-minus-minus",
+      "front": "Why is \\((-1)\\times(-1)=1\\)?",
+      "back": "Anything else would break the distributive law",
+      "why": "If \\((-1)(-1)\\) were anything but 1, the distributive law would fail: \\(0=(-1)\\cdot0=(-1)(1+(-1))=(-1)+(-1)(-1)\\), so \\((-1)(-1)=1\\).",
+      "choices": [
+        "It is a rule that was agreed on",
+        "Anything else would break the distributive law",
+        "Because two wrongs make a right"
+      ],
+      "answer": 1,
+      "from": "Math Lab · Negatives: why minus times minus is plus",
+      "lv": 2
+    },
+    {
+      "id": "n5-master-rule",
+      "front": "Which one exponent rule decides what zero, negative and fractional powers must mean?",
+      "back": "\\(a^ma^n=a^{m+n}\\)",
+      "from": "Math Lab · Exponents: repeated multiplying, then beyond",
+      "wrong": [
+        "\\(a^ma^n=a^{mn}\\)",
+        "\\(a^m+a^n=a^{m+n}\\)",
+        "\\(a^nb^n=(ab)^n\\)"
+      ],
+      "lv": 2
+    },
+    {
+      "id": "n5-neg-frac",
+      "front": "What do \\(a^{-n}\\) and \\(a^{1/n}\\) mean?",
+      "back": "\\(a^{-n}=1/a^n\\) and \\(a^{1/n}=\\sqrt[n]{a}\\).",
+      "why": "Together: \\(a^{m/n}=(\\sqrt[n]{a})^m\\). All of it is forced by \\(a^ma^n=a^{m+n}\\).",
+      "from": "Math Lab · Exponents: repeated multiplying, then beyond",
+      "wrong": [
+        "\\(a^{-n}=-a^n\\) and \\(a^{1/n}=\\sqrt[n]{a}\\).",
+        "\\(a^{-n}=1/a^n\\) and \\(a^{1/n}=a/n\\).",
+        "\\(a^{-n}=\\sqrt[n]{a}\\) and \\(a^{1/n}=1/a^n\\)."
+      ],
+      "lv": 2
+    },
+    {
+      "id": "n5-positive-base",
+      "front": "For fractional powers such as \\(a^{1/2}\\), what should be true of the base?",
+      "back": "Keep it positive.",
+      "from": "Math Lab · Exponents: repeated multiplying, then beyond",
+      "wrong": [
+        "Keep it rational.",
+        "Keep it below one.",
+        "Keep it whole."
+      ],
+      "lv": 2
+    },
+    {
+      "id": "pl-num-exp",
+      "front": "\\(16^{-1/2}\\) equals:",
+      "back": "\\(\\tfrac14\\)",
+      "why": "One over the square root of 16.",
+      "choices": [
+        "\\(-4\\)",
+        "8",
+        "\\(\\tfrac14\\)"
+      ],
+      "answer": 2,
+      "from": "Math Lab · Find my level: Number and operations",
+      "lv": 2,
+      "hint": "The minus sign means a reciprocal and the half means a square root."
+    },
+    {
+      "id": "n6-decimals-repeat",
+      "front": "The decimal of \\(\\tfrac17\\) is 0.142857142857... Must every fraction's decimal end or repeat?",
+      "back": "Yes, always",
+      "why": "In long division by 7 the remainder is always 0 to 6. After at most 7 steps a remainder comes back, and from then on the digits repeat. The same holds for any bottom.",
+      "choices": [
+        "Yes, always",
+        "No, some go on forever without a pattern",
+        "Only when the bottom is prime"
+      ],
+      "answer": 0,
+      "from": "Math Lab · Rational and irrational: decimals that repeat",
+      "lv": 2,
+      "hint": "How many different remainders can long division by 7 leave?"
+    },
+    {
+      "id": "n6-repeat-to-fraction",
+      "front": "How do you turn a repeating decimal into a fraction?",
+      "back": "Multiply by \\(10^k\\) (k = length of the repeating block) and subtract the original.",
+      "why": "Example: \\(0.\\overline{27}\\): 100x − x = 27, so x = 27/99 = 3/11.",
+      "from": "Math Lab · Rational and irrational: decimals that repeat",
+      "wrong": [
+        "Multiply by \\(10^k\\) (k = length of the repeating block) and add the original.",
+        "Multiply by \\(10k\\) (k = length of the repeating block) and subtract the original.",
+        "Multiply by \\(10^k\\) (k = first digit of the repeating block) and subtract the original."
+      ],
+      "lv": 2
+    },
+    {
+      "id": "pl-num-repeat",
+      "front": "\\(0.\\overline{27}\\) as a fraction in lowest terms is:",
+      "back": "\\(\\tfrac3{11}\\)",
+      "why": "27/99 = 3/11.",
+      "choices": [
+        "\\(\\tfrac3{11}\\)",
+        "\\(\\tfrac{27}{100}\\)",
+        "\\(\\tfrac{27}{90}\\)"
+      ],
+      "answer": 0,
+      "from": "Math Lab · Find my level: Number and operations",
+      "lv": 2,
+      "hint": "Call it x and compare 100x with x."
+    },
+    {
+      "id": "n6-sqrt2-method",
+      "front": "Which kind of proof shows that √2 is irrational?",
+      "back": "Proof by contradiction.",
+      "why": "Assume √2 = p/q in lowest terms and derive something impossible.",
+      "from": "Math Lab · Rational and irrational: decimals that repeat",
+      "wrong": [
+        "Proof by exhaustion.",
+        "Proof by construction.",
+        "Proof by counterexample."
+      ],
+      "lv": 2
+    },
+    {
+      "id": "n7-quarter-turn",
+      "front": "Multiplying by \\(-1\\) turns the number line half way round. What does a number \\(i\\) with \\(i^2=-1\\) do?",
+      "back": "A quarter turn, off the line",
+      "why": "Two of whatever \\(i\\) does must make a half turn. Half of a half turn is a quarter turn, which leaves the line for the plane. That is where \\(i\\) lives.",
+      "choices": [
+        "Nothing; no such number exists",
+        "A quarter turn, off the line",
+        "A half turn, the same as \\(-1\\)"
+      ],
+      "answer": 1,
+      "from": "Math Lab · Complex numbers: the quarter turn",
+      "lv": 2,
+      "hint": "Doing it twice must give a half turn."
+    },
+    {
+      "id": "n7-multiply",
+      "front": "When you multiply two complex numbers, what happens to their lengths and angles?",
+      "back": "Lengths multiply, angles add.",
+      "why": "\\(r_1e^{i\\theta_1}\\cdot r_2e^{i\\theta_2}=r_1r_2\\,e^{i(\\theta_1+\\theta_2)}\\)",
+      "from": "Math Lab · Complex numbers: the quarter turn",
+      "wrong": [
+        "Lengths add, angles multiply.",
+        "Lengths multiply, angles multiply.",
+        "Lengths add, angles add."
+      ],
+      "lv": 2
+    },
+    {
+      "id": "n7-parts",
+      "front": "Multiply out \\((a+bi)(c+di)\\).",
+      "back": "\\((ac-bd)+(ad+bc)\\,i\\)",
+      "from": "Math Lab · Complex numbers: the quarter turn",
+      "wrong": [
+        "\\((ac+bd)+(ad+bc)\\,i\\)",
+        "\\((ac-bd)+(ad-bc)\\,i\\)",
+        "\\((ac-bd)+(ab+cd)\\,i\\)"
+      ],
+      "lv": 2,
+      "hint": "Multiply out as usual, then replace i² by −1."
+    },
+    {
+      "id": "pl-num-complex",
+      "front": "\\((2+i)(2-i)\\) equals:",
+      "back": "5",
+      "why": "4 − i squared = 5.",
+      "choices": [
+        "4 − i",
+        "5",
+        "3"
+      ],
+      "answer": 1,
+      "from": "Math Lab · Find my level: Number and operations",
+      "lv": 2,
+      "hint": "It is a difference of squares, and i² = −1."
+    },
+    {
+      "id": "m4-two-forms",
+      "front": "What are the two ways of describing the same complex number?",
+      "back": "Rectangular, a + bi, and polar, r∠θ (a length and an angle).",
+      "from": "Engineering Lab · Complex numbers and phasors",
+      "wrong": [
+        "Rectangular, a + bi, and polar, a∠b (a real part and an angle).",
+        "Rectangular, a + bi, and conjugate, a − bi (its mirror image).",
+        "Rectangular, r + θi, and polar, a∠b (a length and an angle)."
+      ],
+      "lv": 2
+    },
+    {
+      "id": "n8-congruence",
+      "front": "What does \\(a\\equiv b\\pmod n\\) mean?",
+      "back": "n divides a − b.",
+      "why": "Arithmetic with remainders: numbers on a clock with n hours.",
+      "from": "Math Lab · Modular arithmetic: numbers on a clock",
+      "wrong": [
+        "n divides a + b.",
+        "a − b divides n.",
+        "n divides ab."
+      ],
+      "lv": 2
+    },
+    {
+      "id": "pl-num-mod12",
+      "front": "Which number has a partner (multiplicative inverse) modulo 12?",
+      "back": "5",
+      "why": "5 shares no factor with 12; 5 × 5 = 25 = 1 mod 12.",
+      "choices": [
+        "5",
+        "4",
+        "6"
+      ],
+      "answer": 0,
+      "from": "Math Lab · Find my level: Number and operations",
+      "lv": 2,
+      "hint": "A partner needs a number that shares no factor with 12."
+    },
+    {
+      "id": "gate-fta",
+      "front": "What does the fundamental theorem of arithmetic say?",
+      "back": "Every integer above 1 factors into primes in exactly one way, apart from order.",
+      "why": "So, for example, the number of 2s in a factorization is well defined.",
+      "from": "Number Lab · Glossary: fundamental theorem of arithmetic",
+      "wrong": [
+        "Every integer above 1 factors into distinct primes, with no prime used twice.",
+        "Every integer above 1 is a sum of primes in exactly one way, apart from order.",
+        "Every integer above 1 factors into primes, sometimes in more than one way."
+      ],
+      "lv": 2
+    },
+    {
+      "id": "f5-divisor-count",
+      "front": "How many divisors does \\(n=2^a3^b5^c\\) have?",
+      "back": "\\((a+1)(b+1)(c+1)\\)",
+      "why": "Each prime can appear 0 to a times, 0 to b times, 0 to c times, independently.",
+      "from": "Math Lab · Orders: before, after, and incomparable",
+      "wrong": [
+        "\\(abc\\)",
+        "\\((a+1)+(b+1)+(c+1)\\)",
+        "\\((2a+1)(2b+1)(2c+1)\\)"
+      ],
+      "lv": 2,
+      "hint": "Count the choices for the exponent of each prime, zero included."
+    },
+    {
+      "id": "pl-sets-divisors36",
+      "front": "How many divisors does 36 = 2² × 3² have?",
+      "back": "9",
+      "why": "(2 + 1)(2 + 1) = 9.",
+      "choices": [
+        "4",
+        "9",
+        "6"
+      ],
+      "answer": 1,
+      "from": "Math Lab · Find my level: Sets and foundations",
+      "lv": 2,
+      "hint": "Choose an exponent for 2 and an exponent for 3."
+    },
+    {
+      "id": "n9-equations",
+      "front": "Which equation does each step up the number ladder make solvable?",
+      "back": "\\(x+5=2\\) (integers), \\(3x=2\\) (rationals), \\(x^2=2\\) (reals), \\(x^2=-1\\) (complex).",
+      "from": "Math Lab · The ladder: from counting to the complex numbers",
+      "wrong": [
+        "\\(x+5=2\\) (integers), \\(x^2=2\\) (rationals), \\(3x=2\\) (reals), \\(x^2=-1\\) (complex).",
+        "\\(x+2=5\\) (integers), \\(3x=6\\) (rationals), \\(x^2=4\\) (reals), \\(x^2=2\\) (complex).",
+        "\\(3x=2\\) (integers), \\(x+5=2\\) (rationals), \\(x^2=-1\\) (reals), \\(x^2=2\\) (complex)."
+      ],
+      "lv": 2
+    },
+    {
+      "id": "l2-frac-sub",
+      "lv": 2,
+      "front": "What is \\(\\tfrac{5}{6}\\) − \\(\\tfrac{3}{8}\\)?",
+      "back": "\\(\\tfrac{11}{24}\\)",
+      "wrong": [
+        "\\(\\tfrac{29}{24}\\)",
+        "\\(\\tfrac{1}{12}\\)",
+        "\\(\\tfrac{7}{24}\\)"
+      ],
+      "hint": "24 is a common multiple of the two bottoms.",
+      "why": "\\(\\tfrac{20}{24}\\) − \\(\\tfrac{9}{24}\\) = \\(\\tfrac{11}{24}\\).",
+      "from": "Written for Card Room · Fractions"
+    },
+    {
+      "id": "l2-mixed-div",
+      "lv": 2,
+      "front": "What is 3⅓ ÷ 1¼?",
+      "back": "\\(2\\tfrac23\\)",
+      "wrong": [
+        "\\(4\\tfrac16\\)",
+        "\\(2\\tfrac1{12}\\)",
+        "\\(\\tfrac38\\)"
+      ],
+      "hint": "Turn both mixed numbers into single fractions first.",
+      "why": "\\(\\tfrac{10}{3}\\) ÷ \\(\\tfrac{5}{4}\\) = \\(\\tfrac{10}{3}\\) × \\(\\tfrac{4}{5}\\) = \\(\\tfrac{8}{3}\\) = 2⅔.",
+      "from": "Written for Card Room · Fractions"
+    },
+    {
+      "id": "l2-cont-frac",
+      "lv": 2,
+      "front": "What is \\(1+\\cfrac{1}{2+\\cfrac13}\\) as a single fraction?",
+      "back": "\\(\\tfrac{10}{7}\\)",
+      "wrong": [
+        "\\(\\tfrac{7}{10}\\)",
+        "\\(\\tfrac{10}{3}\\)",
+        "\\(\\tfrac{11}{6}\\)"
+      ],
+      "hint": "Work from the bottom up.",
+      "why": "2 + \\(\\tfrac{1}{3}\\) = \\(\\tfrac{7}{3}\\), its reciprocal is \\(\\tfrac{3}{7}\\), and 1 + \\(\\tfrac{3}{7}\\) = \\(\\tfrac{10}{7}\\).",
+      "from": "Written for Card Room · Fractions"
+    },
+    {
+      "id": "l2-up-down",
+      "lv": 2,
+      "front": "A price goes up by 20%, and then the new price goes down by 20%. What is the overall change?",
+      "back": "4% decrease",
+      "wrong": [
+        "No change",
+        "4% increase",
+        "2% decrease"
+      ],
+      "hint": "The second 20% is taken from a bigger number than the first.",
+      "why": "1.2 × 0.8 = 0.96, which is 4% below the start.",
+      "from": "Written for Card Room · Percents"
+    },
+    {
+      "id": "l2-discount-back",
+      "lv": 2,
+      "front": "After a 25% discount a coat costs $90. What was the price before the discount?",
+      "back": "$120",
+      "wrong": [
+        "$112.50",
+        "$115",
+        "$360"
+      ],
+      "hint": "The $90 is three quarters of something.",
+      "why": "0.75 × price = 90, so price = 90 ÷ 0.75 = 120. Adding 25% to $90 uses the wrong base.",
+      "from": "Written for Card Room · Percents"
+    },
+    {
+      "id": "l2-avg-speed",
+      "lv": 2,
+      "front": "You drive to a town at 60 km/h and return by the same road at 40 km/h. What is your average speed for the whole trip?",
+      "back": "48 km/h",
+      "wrong": [
+        "50 km/h",
+        "52 km/h",
+        "45 km/h"
+      ],
+      "hint": "Pick a convenient distance and find the total time.",
+      "why": "For 120 km each way the times are 2 h and 3 h, so 240 km in 5 h is 48 km/h.",
+      "from": "Written for Card Room · Rates"
+    },
+    {
+      "id": "l2-neg-frac-exp",
+      "lv": 2,
+      "front": "What is \\(27^{-2/3}\\)?",
+      "back": "\\(\\tfrac{1}{9}\\)",
+      "wrong": [
+        "−18",
+        "\\(\\tfrac{1}{18}\\)",
+        "−9"
+      ],
+      "hint": "The three parts of the exponent mean root, power and reciprocal.",
+      "why": "The cube root of 27 is 3, its square is 9, and the minus sign takes the reciprocal.",
+      "from": "Written for Card Room · Exponents"
+    },
+    {
+      "id": "l2-same-base",
+      "lv": 2,
+      "front": "Write 8⁴ ÷ 4³ as a power of 2.",
+      "back": "2⁶",
+      "wrong": [
+        "2¹",
+        "2³",
+        "2¹⁸"
+      ],
+      "hint": "Rewrite both numbers as powers of 2 before dividing.",
+      "why": "8⁴ = 2¹² and 4³ = 2⁶, so the quotient is 2¹²⁻⁶ = 2⁶.",
+      "from": "Written for Card Room · Exponents"
+    },
+    {
+      "id": "l2-largest-power",
+      "lv": 2,
+      "front": "Which of these is the largest: 2⁶⁰, 3⁴⁰, 7²⁰ or 80¹⁰?",
+      "back": "3⁴⁰",
+      "wrong": [
+        "2⁶⁰",
+        "7²⁰",
+        "80¹⁰"
+      ],
+      "hint": "Rewrite them all with the same exponent, 10.",
+      "why": "As tenth powers the bases are 2⁶ = 64, 3⁴ = 81, 7² = 49 and 80.",
+      "from": "Written for Card Room · Exponents"
+    },
+    {
+      "id": "l2-surds",
+      "lv": 2,
+      "front": "Simplify √50 + √18.",
+      "back": "8√2",
+      "wrong": [
+        "√68",
+        "15√2",
+        "34√2"
+      ],
+      "hint": "Pull the largest square out of each root.",
+      "why": "√50 = 5√2 and √18 = 3√2, which add to 8√2.",
+      "from": "Written for Card Room · Roots"
+    },
+    {
+      "id": "l2-rationalize",
+      "lv": 2,
+      "front": "Simplify \\(\\dfrac{6}{3-\\sqrt3}\\).",
+      "back": "3 + √3",
+      "wrong": [
+        "3 − √3",
+        "2 − √3",
+        "2 − 2√3"
+      ],
+      "hint": "Multiply top and bottom by the conjugate of the bottom.",
+      "why": "The bottom becomes 9 − 3 = 6, so 6(3 + √3)/6 = 3 + √3.",
+      "from": "Written for Card Room · Roots"
+    },
+    {
+      "id": "l2-repeat-tail",
+      "lv": 2,
+      "front": "What fraction equals 0.41666…, where only the 6 repeats?",
+      "back": "\\(\\tfrac{5}{12}\\)",
+      "wrong": [
+        "\\(\\tfrac{416}{999}\\)",
+        "\\(\\tfrac{41}{99}\\)",
+        "\\(\\tfrac{5}{11}\\)"
+      ],
+      "hint": "Multiply by 100 and by 1000, then subtract.",
+      "why": "1000x − 100x = 416.66… − 41.66… = 375, so x = 375/900 = 5/12.",
+      "from": "Written for Card Room · Decimals"
+    },
+    {
+      "id": "l2-digit-11",
+      "lv": 2,
+      "front": "The four-digit number 52d8 has one unknown digit d. Which d makes the number divisible by 11?",
+      "back": "5",
+      "wrong": [
+        "3",
+        "6",
+        "7"
+      ],
+      "hint": "Use the alternating sum of the digits.",
+      "why": "5 − 2 + d − 8 = d − 5 must be a multiple of 11, so d = 5. Check: 5258 = 11 × 478.",
+      "from": "Written for Card Room · Divisibility"
+    },
+    {
+      "id": "l2-euclid",
+      "lv": 2,
+      "front": "What is the greatest common divisor of 986 and 374?",
+      "back": "34",
+      "wrong": [
+        "2",
+        "17",
+        "68"
+      ],
+      "hint": "Replace the larger number by its remainder on division by the smaller, and repeat.",
+      "why": "986 = 2 × 374 + 238, 374 − 238 = 136, 238 − 136 = 102, 136 − 102 = 34, and 34 divides 102.",
+      "from": "Written for Card Room · Divisibility"
+    },
+    {
+      "id": "l2-gcd-lcm",
+      "lv": 2,
+      "front": "Two positive integers have greatest common divisor 6 and least common multiple 180. One of them is 36. What is the other?",
+      "back": "30",
+      "wrong": [
+        "5",
+        "90",
+        "60"
+      ],
+      "hint": "The product of two numbers equals the product of their gcd and lcm.",
+      "why": "6 × 180 = 1,080, and 1,080 ÷ 36 = 30.",
+      "from": "Written for Card Room · Divisibility"
+    },
+    {
+      "id": "l2-divisors-360",
+      "lv": 2,
+      "front": "How many positive divisors does 360 have?",
+      "back": "24",
+      "wrong": [
+        "6",
+        "9",
+        "23"
+      ],
+      "hint": "Factor 360 into primes and count the choices for each exponent.",
+      "why": "360 = 2³ × 3² × 5, giving 4 × 3 × 2 = 24 divisors, with 1 and 360 included.",
+      "from": "Written for Card Room · Primes"
+    },
+    {
+      "id": "l2-sum-divisors",
+      "lv": 2,
+      "front": "What is the sum of all positive divisors of 72, including 1 and 72?",
+      "back": "195",
+      "wrong": [
+        "123",
+        "194",
+        "12"
+      ],
+      "hint": "Every divisor is a power of 2 times a power of 3, so the sum factors.",
+      "why": "72 = 2³ × 3², so the sum is (1 + 2 + 4 + 8)(1 + 3 + 9) = 15 × 13 = 195.",
+      "from": "Written for Card Room · Primes"
+    },
+    {
+      "id": "l2-trailing-50",
+      "lv": 2,
+      "front": "How many zeros does 50! end in?",
+      "back": "12",
+      "wrong": [
+        "10",
+        "5",
+        "11"
+      ],
+      "hint": "Each final zero needs a factor 5, and some numbers supply two.",
+      "why": "There are 10 multiples of 5 up to 50, and 25 and 50 each give one extra: 10 + 2 = 12.",
+      "from": "Written for Card Room · Primes"
+    },
+    {
+      "id": "l2-coprime-60",
+      "lv": 2,
+      "front": "How many integers from 1 to 60 share no factor greater than 1 with 60?",
+      "back": "16",
+      "wrong": [
+        "17",
+        "14",
+        "44"
+      ],
+      "hint": "Keep the numbers that avoid each of the primes 2, 3 and 5.",
+      "why": "The fractions kept multiply: 60 × ½ × ⅔ × ⅘ = 16.",
+      "from": "Written for Card Room · Primes"
+    },
+    {
+      "id": "l2-four-or-six",
+      "lv": 2,
+      "front": "How many integers from 1 to 200 are divisible by 4 or by 6 (or both)?",
+      "back": "67",
+      "wrong": [
+        "83",
+        "75",
+        "99"
+      ],
+      "hint": "Numbers divisible by both get counted twice.",
+      "why": "50 multiples of 4 plus 33 of 6, minus the 16 multiples of 12: 67.",
+      "from": "Written for Card Room · Counting multiples"
+    },
+    {
+      "id": "l2-digit-sum",
+      "lv": 2,
+      "front": "What is the sum of the digits of 10²⁰ − 20?",
+      "back": "170",
+      "wrong": [
+        "180",
+        "179",
+        "162"
+      ],
+      "hint": "Try 1,000 − 20 and 10,000 − 20 and watch the pattern.",
+      "why": "The number is eighteen 9s followed by 80, so the sum is 18 × 9 + 8 = 170.",
+      "from": "Written for Card Room · Place value"
+    },
+    {
+      "id": "l2-base-7",
+      "lv": 2,
+      "front": "How is the base-10 number 200 written in base 7?",
+      "back": "404",
+      "wrong": [
+        "44",
+        "440",
+        "413"
+      ],
+      "hint": "The columns in base 7 are worth 49, 7 and 1.",
+      "why": "200 = 4 × 49 + 0 × 7 + 4 × 1. The empty sevens column still needs its 0.",
+      "from": "Written for Card Room · Number bases"
+    },
+    {
+      "id": "l2-which-base",
+      "lv": 2,
+      "front": "In which base is 24 + 35 = 62 a true statement?",
+      "back": "Base 7",
+      "wrong": [
+        "Base 6",
+        "Base 8",
+        "Base 9"
+      ],
+      "hint": "Look at the units column: what was carried?",
+      "why": "In base b, 5b + 9 = 6b + 2, so b = 7. In the units column, 9 is one 7 and 2 over.",
+      "from": "Written for Card Room · Number bases"
+    },
+    {
+      "id": "l2-last-digit-7",
+      "lv": 2,
+      "front": "What is the last digit of 7²⁰²⁶?",
+      "back": "9",
+      "wrong": [
+        "7",
+        "1",
+        "3"
+      ],
+      "hint": "Write out the last digits of 7, 7², 7³, 7⁴ and look for a cycle.",
+      "why": "The last digits cycle 7, 9, 3, 1. Since 2026 leaves remainder 2 on division by 4, the digit is the second one.",
+      "from": "Written for Card Room · Modular arithmetic"
+    },
+    {
+      "id": "l2-two-100-mod7",
+      "lv": 2,
+      "front": "What is the remainder when 2¹⁰⁰ is divided by 7?",
+      "back": "2",
+      "wrong": [
+        "1",
+        "4",
+        "0"
+      ],
+      "hint": "Find a small power of 2 that is one more than a multiple of 7.",
+      "why": "2³ = 8 leaves remainder 1, and 100 = 3 × 33 + 1, so 2¹⁰⁰ leaves the same remainder as 2¹.",
+      "from": "Written for Card Room · Modular arithmetic"
+    },
+    {
+      "id": "l2-inverse-26",
+      "lv": 2,
+      "front": "Which number is the multiplicative inverse of 7 modulo 26?",
+      "back": "15",
+      "wrong": [
+        "19",
+        "11",
+        "14"
+      ],
+      "hint": "Look for a multiple of 7 that is one more than a multiple of 26.",
+      "why": "7 × 15 = 105 = 4 × 26 + 1.",
+      "from": "Written for Card Room · Modular arithmetic"
+    },
+    {
+      "id": "l2-lin-cong",
+      "lv": 2,
+      "front": "What is the smallest positive integer x with 5x ≡ 3 (mod 11)?",
+      "back": "5",
+      "wrong": [
+        "9",
+        "6",
+        "7"
+      ],
+      "hint": "Go up through 3, 14, 25, … until a multiple of 5 appears.",
+      "why": "25 leaves remainder 3 on division by 11, and 25 = 5 × 5.",
+      "from": "Written for Card Room · Modular arithmetic"
+    },
+    {
+      "id": "l2-crt",
+      "lv": 2,
+      "front": "What is the smallest positive integer that leaves remainder 2 on division by 5 and remainder 3 on division by 7?",
+      "back": "17",
+      "wrong": [
+        "52",
+        "10",
+        "37"
+      ],
+      "hint": "List the numbers that fit the second condition and test each on the first.",
+      "why": "3, 10, 17, … leave remainder 3 on division by 7, and 17 is the first that ends in 2 or 7.",
+      "from": "Written for Card Room · Modular arithmetic"
+    },
+    {
+      "id": "l2-complex-div",
+      "lv": 2,
+      "front": "Write \\(\\dfrac{3+2i}{1-i}\\) in the form a + bi.",
+      "back": "\\(\\tfrac{1}{2}\\) + \\(\\tfrac{5}{2}\\)i",
+      "wrong": [
+        "\\(\\tfrac{5}{2}\\) − \\(\\tfrac{1}{2}\\)i",
+        "1 + 5i",
+        "3 − 2i"
+      ],
+      "hint": "Multiply top and bottom by the conjugate of the bottom.",
+      "why": "(3 + 2i)(1 + i) = 1 + 5i, and (1 − i)(1 + i) = 2.",
+      "from": "Written for Card Room · Complex numbers"
+    },
+    {
+      "id": "l2-one-plus-i-8",
+      "lv": 2,
+      "front": "What is (1 + i)⁸?",
+      "back": "16",
+      "wrong": [
+        "2",
+        "−16",
+        "16i"
+      ],
+      "hint": "Square it once and see how simple it becomes.",
+      "why": "(1 + i)² = 2i, so (1 + i)⁸ = (2i)⁴ = 16i⁴ = 16.",
+      "from": "Written for Card Room · Complex numbers"
+    },
+    {
+      "id": "n6-period",
+      "front": "The decimal of p/q repeats. At most how long is the repeating block?",
+      "back": "q − 1 digits.",
+      "why": "In long division the remainders can only be 1 to q − 1, so one must come back within q − 1 steps.",
+      "from": "Math Lab · Rational and irrational: decimals that repeat",
+      "wrong": [
+        "p − 1 digits.",
+        "p digits.",
+        "q ÷ 2 digits."
+      ],
+      "lv": 3,
+      "hint": "Count the nonzero remainders that long division by q can leave."
+    },
+    {
+      "id": "n7-no-order",
+      "front": "What do the complex numbers give up compared with the real numbers?",
+      "back": "Order: there is no consistent \"less than\" for them.",
+      "from": "Math Lab · Complex numbers: the quarter turn",
+      "wrong": [
+        "Division: some nonzero ones have no reciprocal.",
+        "Commutativity: zw and wz can be different numbers.",
+        "Completeness: some Cauchy sequences have no limit."
+      ],
+      "lv": 3
+    },
+    {
+      "id": "m4-phasor",
+      "front": "What is a phasor?",
+      "back": "A snapshot of a spinning arrow: its length is the amplitude, its angle the phase.",
+      "from": "Engineering Lab · Complex numbers and phasors",
+      "wrong": [
+        "A snapshot of a spinning arrow: its length is the phase, its angle the amplitude.",
+        "A snapshot of a spinning arrow: its length is the frequency, its angle the phase.",
+        "A snapshot of a travelling wave: its height is the phase, its width the amplitude."
+      ],
+      "lv": 3
+    },
+    {
+      "id": "n8-partner",
+      "front": "When does a have a multiplicative partner (inverse) modulo n?",
+      "back": "Exactly when \\(\\gcd(a,n)=1\\).",
+      "from": "Math Lab · Modular arithmetic: numbers on a clock",
+      "wrong": [
+        "Exactly when \\(\\gcd(a,n)=a\\).",
+        "Exactly when \\(\\gcd(a,n)>1\\).",
+        "Exactly when \\(1\\lt a\\lt n\\)."
+      ],
+      "lv": 3
+    },
+    {
+      "id": "n8-prime-clock",
+      "front": "On a prime clock (arithmetic mod p), which numbers can you divide by?",
+      "back": "Every nonzero number.",
+      "from": "Math Lab · Modular arithmetic: numbers on a clock",
+      "wrong": [
+        "Every odd number.",
+        "Only 1 and p − 1.",
+        "Only the primes below p."
+      ],
+      "lv": 3
+    },
+    {
+      "id": "n8-fermat",
+      "front": "State Fermat's little theorem.",
+      "back": "\\(a^{p-1}\\equiv1\\pmod p\\) for p prime and p not dividing a.",
+      "from": "Math Lab · Modular arithmetic: numbers on a clock",
+      "wrong": [
+        "\\(a^{p}\\equiv1\\pmod p\\) for p prime and p not dividing a.",
+        "\\(a^{p-1}\\equiv0\\pmod p\\) for p prime and p not dividing a.",
+        "\\(a^{p-1}\\equiv a\\pmod p\\) for p prime and p not dividing a."
+      ],
+      "lv": 3
+    },
+    {
+      "id": "pl-num-ladder",
+      "front": "Which step up the ladder cannot be made by pairing numbers from the step below?",
+      "back": "Rationals to reals",
+      "why": "The reals need Dedekind cuts (or limits of sequences).",
+      "choices": [
+        "Rationals to reals",
+        "Naturals to integers",
+        "Reals to complex"
+      ],
+      "answer": 0,
+      "from": "Math Lab · Find my level: Number and operations",
+      "lv": 3
+    },
+    {
+      "id": "n9-costs",
+      "front": "Each step up ℕ → ℤ → ℚ → ℝ → ℂ costs something. What, in order?",
+      "back": "A smallest element, next-ness, countability, then order.",
+      "why": "The integers have no smallest member; between two rationals there is no \"next\" one; the reals cannot be listed; the complex numbers cannot be ordered.",
+      "from": "Math Lab · The ladder: from counting to the complex numbers",
+      "wrong": [
+        "A smallest element, countability, next-ness, then order.",
+        "Next-ness, a smallest element, order, then countability.",
+        "A smallest element, next-ness, order, then countability."
+      ],
+      "lv": 3
+    },
+    {
+      "id": "l3-three-divisors",
+      "lv": 3,
+      "front": "How many positive integers below 1,000 have exactly three positive divisors?",
+      "back": "11",
+      "wrong": [
+        "31",
+        "10",
+        "12"
+      ],
+      "hint": "What must the prime factorization look like for the divisor count to be 3?",
+      "why": "Only squares of primes have exactly three divisors: 1, p and p². The primes with p² < 1,000 are the 11 primes up to 31.",
+      "from": "Written for Card Room · Primes"
+    },
+    {
+      "id": "l3-split-million",
+      "lv": 3,
+      "front": "Two positive integers multiply to 1,000,000, and neither is a multiple of 10. What is their sum?",
+      "back": "15,689",
+      "wrong": [
+        "2,000",
+        "1,000,001",
+        "15,561"
+      ],
+      "hint": "Ask where the 2s and the 5s must go.",
+      "why": "If one number held both a 2 and a 5 it would be a multiple of 10. So the numbers are 2⁶ = 64 and 5⁶ = 15,625.",
+      "from": "Written for Card Room · Primes"
+    },
+    {
+      "id": "l3-digit-count",
+      "lv": 3,
+      "front": "How many digits does 16⁹ × 5³⁰ have?",
+      "back": "32",
+      "wrong": [
+        "31",
+        "30",
+        "36"
+      ],
+      "hint": "Pair up 2s and 5s to make tens.",
+      "why": "16⁹ = 2³⁶, so the product is 2⁶ × 10³⁰ = 64 followed by 30 zeros.",
+      "from": "Written for Card Room · Powers of ten"
+    },
+    {
+      "id": "l3-end-in-one",
+      "lv": 3,
+      "front": "In how many bases b ≥ 2 does the base-10 number 100 end in the digit 1?",
+      "back": "5",
+      "wrong": [
+        "6",
+        "4",
+        "9"
+      ],
+      "hint": "The last digit is a remainder.",
+      "why": "Ending in 1 means b divides 99. The divisors of 99 above 1 are 3, 9, 11, 33 and 99.",
+      "from": "Written for Card Room · Number bases"
+    },
+    {
+      "id": "l3-missing-zeros",
+      "lv": 3,
+      "front": "For one of these numbers, no factorial n! ends in exactly that many zeros. Which one?",
+      "back": "5",
+      "wrong": [
+        "4",
+        "6",
+        "10"
+      ],
+      "hint": "Follow the number of factors 5 as n goes from 20 to 25.",
+      "why": "24! ends in 4 zeros, but 25 brings two factors of 5 at once, so 25! ends in 6. The count jumps over 5.",
+      "from": "Written for Card Room · Primes"
+    },
+    {
+      "id": "l3-tele-prod",
+      "lv": 3,
+      "front": "What is \\(\\left(1-\\tfrac1{2^2}\\right)\\left(1-\\tfrac1{3^2}\\right)\\cdots\\left(1-\\tfrac1{50^2}\\right)\\)?",
+      "back": "\\(\\tfrac{51}{100}\\)",
+      "wrong": [
+        "\\(\\tfrac{1}{50}\\)",
+        "\\(\\tfrac{1}{2}\\)",
+        "\\(\\tfrac{49}{100}\\)"
+      ],
+      "hint": "Factor each bracket as a difference of squares and look for cancelling.",
+      "why": "Each bracket is \\(\\tfrac{k−1}{k}\\) × \\(\\tfrac{k+1}{k}\\). The first factors multiply to \\(\\tfrac{1}{50}\\) and the second to \\(\\tfrac{51}{2}\\), so the product is \\(\\tfrac{51}{100}\\).",
+      "from": "Written for Card Room · Fractions"
+    },
+    {
+      "id": "l3-tele-odd",
+      "lv": 3,
+      "front": "What is \\(\\tfrac1{1\\cdot3}+\\tfrac1{3\\cdot5}+\\tfrac1{5\\cdot7}+\\cdots+\\tfrac1{99\\cdot101}\\)?",
+      "back": "\\(\\tfrac{50}{101}\\)",
+      "wrong": [
+        "\\(\\tfrac{100}{101}\\)",
+        "\\(\\tfrac{49}{99}\\)",
+        "\\(\\tfrac{25}{101}\\)"
+      ],
+      "hint": "Write each term as a difference of two simpler fractions.",
+      "why": "Each term is ½ × (1/(2k−1) − 1/(2k+1)). Everything cancels except ½(1 − \\(\\tfrac{1}{101}\\)) = \\(\\tfrac{50}{101}\\).",
+      "from": "Written for Card Room · Fractions"
+    },
+    {
+      "id": "l3-consec-45",
+      "lv": 3,
+      "front": "In how many ways can 45 be written as a sum of two or more consecutive positive integers? (Order does not matter.)",
+      "back": "5",
+      "wrong": [
+        "6",
+        "4",
+        "2"
+      ],
+      "hint": "A run of consecutive numbers has length times average equal to 45.",
+      "why": "There is one way for each odd divisor of 45 above 1: 3, 5, 9, 15 and 45. They are 22+23, 14+15+16, 7+…+11, 5+…+10 and 1+…+9.",
+      "from": "Written for Card Room · Divisibility"
+    },
+    {
+      "id": "l3-square-cube",
+      "lv": 3,
+      "front": "What is the smallest positive integer n such that n/2 is a perfect square and n/3 is a perfect cube?",
+      "back": "648",
+      "wrong": [
+        "72",
+        "432",
+        "5,832"
+      ],
+      "hint": "Write n = 2ᵃ × 3ᵇ and list what a and b must satisfy.",
+      "why": "a must be odd and a multiple of 3, so a = 3; b must be even and one more than a multiple of 3, so b = 4. Then 2³ × 3⁴ = 648.",
+      "from": "Written for Card Room · Exponents"
+    },
+    {
+      "id": "l3-fourteen-div",
+      "lv": 3,
+      "front": "What is the smallest positive integer with exactly 14 positive divisors?",
+      "back": "192",
+      "wrong": [
+        "320",
+        "8,192",
+        "144"
+      ],
+      "hint": "14 can be a product of (exponent + 1) factors in only two ways.",
+      "why": "Either p¹³ or p⁶q. The smallest are 2¹³ = 8,192 and 2⁶ × 3 = 192.",
+      "from": "Written for Card Room · Primes"
+    },
+    {
+      "id": "l3-divisor-product",
+      "lv": 3,
+      "front": "What is the product of all positive divisors of 100?",
+      "back": "10⁹",
+      "wrong": [
+        "10⁸",
+        "10¹⁰",
+        "10¹⁸"
+      ],
+      "hint": "Pair each divisor d with 100/d.",
+      "why": "There are 9 divisors. Four pairs each multiply to 10², and the unpaired 10 gives one more factor: 10⁸ × 10 = 10⁹.",
+      "from": "Written for Card Room · Primes"
+    },
+    {
+      "id": "l3-nested-pair",
+      "lv": 3,
+      "front": "What is \\(\\sqrt{11+6\\sqrt2}+\\sqrt{11-6\\sqrt2}\\)?",
+      "back": "6",
+      "wrong": [
+        "2√2",
+        "√22",
+        "2√11"
+      ],
+      "hint": "Try to write 11 + 6√2 as the square of something like a + b√2.",
+      "why": "(3 ± √2)² = 11 ± 6√2, so the sum is (3 + √2) + (3 − √2) = 6.",
+      "from": "Written for Card Room · Roots"
+    },
+    {
+      "id": "l3-square-plus-105",
+      "lv": 3,
+      "front": "For how many positive integers n is n² + 105 a perfect square?",
+      "back": "4",
+      "wrong": [
+        "8",
+        "3",
+        "1"
+      ],
+      "hint": "Set it equal to m² and factor.",
+      "why": "(m − n)(m + n) = 105 has one solution for each factor pair of 105: 1·105, 3·35, 5·21 and 7·15, all odd.",
+      "from": "Written for Card Room · Divisibility"
+    },
+    {
+      "id": "l3-n-plus-3",
+      "lv": 3,
+      "front": "For how many positive integers n does n + 3 divide n² + 27?",
+      "back": "6",
+      "wrong": [
+        "9",
+        "5",
+        "3"
+      ],
+      "hint": "Replace n by −3 to find the remainder.",
+      "why": "n² + 27 = (n + 3)(n − 3) + 36, so n + 3 must divide 36. The divisors of 36 that are at least 4 are 4, 6, 9, 12, 18 and 36.",
+      "from": "Written for Card Room · Divisibility"
+    },
+    {
+      "id": "l3-unit-fractions",
+      "lv": 3,
+      "front": "How many ordered pairs (x, y) of positive integers satisfy \\(\\tfrac{1}{x}\\) + \\(\\tfrac{1}{y}\\) = \\(\\tfrac{1}{12}\\)?",
+      "back": "15",
+      "wrong": [
+        "8",
+        "6",
+        "14"
+      ],
+      "hint": "Clear the fractions and add a constant so that one side factors.",
+      "why": "It becomes (x − 12)(y − 12) = 144, and 144 has 15 divisors, one pair for each. Negative factors would make x or y zero or negative.",
+      "from": "Written for Card Room · Fractions"
+    },
+    {
+      "id": "l3-nineteen-times",
+      "lv": 3,
+      "front": "How many three-digit numbers are equal to 19 times the sum of their digits?",
+      "back": "11",
+      "wrong": [
+        "10",
+        "5",
+        "9"
+      ],
+      "hint": "Write the number as 100a + 10b + c and simplify the equation.",
+      "why": "100a + 10b + c = 19(a + b + c) reduces to 9a = b + 2c. That gives 5 solutions for a = 1, 5 for a = 2 and 1 for a = 3.",
+      "from": "Written for Card Room · Place value"
+    },
+    {
+      "id": "l3-fifth-minus",
+      "lv": 3,
+      "front": "What is the largest integer that divides n⁵ − n for every positive integer n?",
+      "back": "30",
+      "wrong": [
+        "10",
+        "60",
+        "120"
+      ],
+      "hint": "Test n = 2 for an upper limit, then factor n⁵ − n.",
+      "why": "n = 2 gives 30, so nothing larger works. n⁵ − n contains (n − 1)n(n + 1), a multiple of 6, and is a multiple of 5 by Fermat.",
+      "from": "Written for Card Room · Divisibility"
+    },
+    {
+      "id": "l3-stamps",
+      "lv": 3,
+      "front": "You have unlimited 7-cent and 11-cent stamps. What is the largest whole number of cents you cannot make exactly?",
+      "back": "59",
+      "wrong": [
+        "77",
+        "60",
+        "48"
+      ],
+      "hint": "Sort the amounts by their remainder on division by 7.",
+      "why": "For coprime a and b the largest gap is ab − a − b: 77 − 7 − 11 = 59.",
+      "from": "Written for Card Room · Divisibility"
+    },
+    {
+      "id": "l3-repunit-99",
+      "lv": 3,
+      "front": "A number is written using only the digit 1, and it is divisible by 99. What is the smallest number of digits it can have?",
+      "back": "18",
+      "wrong": [
+        "9",
+        "11",
+        "99"
+      ],
+      "hint": "Test separately for 9 and for 11.",
+      "why": "Divisibility by 9 needs the number of 1s to be a multiple of 9, and by 11 needs it to be even. The least such count is 18.",
+      "from": "Written for Card Room · Divisibility"
+    },
+    {
+      "id": "l3-floor-roots",
+      "lv": 3,
+      "front": "⌊x⌋ means x rounded down to an integer. What is ⌊√1⌋ + ⌊√2⌋ + ⌊√3⌋ + … + ⌊√99⌋?",
+      "back": "615",
+      "wrong": [
+        "625",
+        "570",
+        "660"
+      ],
+      "hint": "Group the terms that have the same value.",
+      "why": "The value k appears 2k + 1 times, for k = 1 to 9. The sum of k(2k + 1) is 2 × 285 + 45 = 615.",
+      "from": "Written for Card Room · Roots"
+    },
+    {
+      "id": "l3-period-two",
+      "lv": 3,
+      "front": "For how many positive integers q does the decimal of 1/q repeat from the first place after the point, with a shortest repeating block of exactly 2 digits?",
+      "back": "3",
+      "wrong": [
+        "6",
+        "2",
+        "5"
+      ],
+      "hint": "Such a decimal is a whole number over 99.",
+      "why": "q must divide 99 but not 9, since divisors of 9 give a block of one digit (or none). That leaves 11, 33 and 99.",
+      "from": "Written for Card Room · Decimals"
+    },
+    {
+      "id": "l3-i-sum",
+      "lv": 3,
+      "front": "What is i + 2i² + 3i³ + 4i⁴ + … + 100i¹⁰⁰?",
+      "back": "50 − 50i",
+      "wrong": [
+        "0",
+        "50 + 50i",
+        "−50 + 50i"
+      ],
+      "hint": "Take the terms four at a time.",
+      "why": "Each block of four gives 2 − 2i; the first is i − 2 − 3i + 4. There are 25 blocks.",
+      "from": "Written for Card Room · Complex numbers"
+    },
+    {
+      "id": "l3-root3-i",
+      "lv": 3,
+      "front": "What is the smallest positive integer n for which (√3 + i)ⁿ is a positive real number?",
+      "back": "12",
+      "wrong": [
+        "6",
+        "3",
+        "24"
+      ],
+      "hint": "Find the angle that √3 + i makes with the real axis.",
+      "why": "The angle is 30°, and powers multiply angles. A positive real number needs 30n to be a multiple of 360. At n = 6 the result is negative.",
+      "from": "Written for Card Room · Complex numbers"
+    },
+    {
+      "id": "l3-reduced-60",
+      "lv": 3,
+      "front": "Add up all fractions k/60 between 0 and 1 that are already in lowest terms. What is the total?",
+      "back": "8",
+      "wrong": [
+        "16",
+        "4",
+        "29½"
+      ],
+      "hint": "Match each fraction with its distance from 1.",
+      "why": "If k/60 is in lowest terms, so is (60 − k)/60, and the two add to 1. There are 16 such fractions, so 8 pairs.",
+      "from": "Written for Card Room · Fractions"
+    },
+    {
+      "id": "l3-sq-one-24",
+      "lv": 3,
+      "front": "How many integers x from 0 to 23 satisfy x² ≡ 1 (mod 24)?",
+      "back": "8",
+      "wrong": [
+        "2",
+        "4",
+        "12"
+      ],
+      "hint": "Split the condition into one modulo 8 and one modulo 3.",
+      "why": "x² ≡ 1 holds mod 8 for all 4 odd classes and mod 3 for 2 classes. By the Chinese remainder theorem 4 × 2 = 8.",
+      "from": "Written for Card Room · Modular arithmetic"
+    },
+    {
+      "id": "l3-seventh-sum",
+      "lv": 3,
+      "front": "What is the remainder when 1⁷ + 2⁷ + 3⁷ + … + 12⁷ is divided by 13?",
+      "back": "0",
+      "wrong": [
+        "1",
+        "7",
+        "12"
+      ],
+      "hint": "Pair the first term with the last.",
+      "why": "12 ≡ −1, 11 ≡ −2 and so on. Odd powers keep the sign, so the pairs k⁷ + (13 − k)⁷ cancel modulo 13.",
+      "from": "Written for Card Room · Modular arithmetic"
+    },
+    {
+      "id": "l3-tower",
+      "lv": 3,
+      "front": "What is the last digit of \\(3^{7^{11}}\\)? (The exponent is 7¹¹.)",
+      "back": "7",
+      "wrong": [
+        "3",
+        "9",
+        "1"
+      ],
+      "hint": "Last digits of powers of 3 repeat every 4, so only 7¹¹ modulo 4 matters.",
+      "why": "7 ≡ −1 (mod 4), so 7¹¹ ≡ −1 ≡ 3. The last digit is that of 3³ = 27.",
+      "from": "Written for Card Room · Modular arithmetic"
+    },
+    {
+      "id": "l3-ninety-nine",
+      "lv": 3,
+      "front": "What are the last three digits of 99⁹⁹?",
+      "back": "899",
+      "wrong": [
+        "999",
+        "901",
+        "099"
+      ],
+      "hint": "Write 99 as 100 − 1 and expand.",
+      "why": "Modulo 1,000 only two terms of (100 − 1)⁹⁹ survive: 99 × 100 − 1 = 9,899.",
+      "from": "Written for Card Room · Modular arithmetic"
+    },
+    {
+      "id": "l3-power-of-two",
+      "lv": 3,
+      "front": "What is the highest power of 2 that divides 3¹⁶ − 1?",
+      "back": "64",
+      "wrong": [
+        "16",
+        "32",
+        "128"
+      ],
+      "hint": "Factor it repeatedly as a difference of squares.",
+      "why": "3¹⁶ − 1 = (3 − 1)(3 + 1)(3² + 1)(3⁴ + 1)(3⁸ + 1). These give factors 2, 4, 2, 2 and 2, and 2 × 4 × 2 × 2 × 2 = 64.",
+      "from": "Written for Card Room · Divisibility"
+    },
+    {
+      "id": "l3-wilson",
+      "lv": 3,
+      "front": "31 is prime. What is the remainder when 28! is divided by 31?",
+      "back": "15",
+      "wrong": [
+        "30",
+        "1",
+        "16"
+      ],
+      "hint": "Wilson's theorem gives 30! modulo 31; work back from there.",
+      "why": "30! ≡ −1 and 30 ≡ −1, so 29! ≡ 1. Then 28! × 29 ≡ 28! × (−2) ≡ 1, and 15 × (−2) = −30 ≡ 1.",
+      "from": "Written for Card Room · Modular arithmetic"
+    }
+  ]
+}

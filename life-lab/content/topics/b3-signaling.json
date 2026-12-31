@@ -1,0 +1,72 @@
+{
+ "id": "b3-signaling",
+ "module": "B3",
+ "title": "Signalling: one molecule, a big answer",
+ "level": "L1",
+ "prereqs": [
+  {
+   "id": "b3-membranes",
+   "label": "Membranes and transport"
+  }
+ ],
+ "interactive": {
+  "tool": "graph",
+  "model": "cascade",
+  "caption": "Fig. 1 · A cascade: each molecule switched on switches on many of the next. Set the gain and the number of steps.",
+  "eqCaption": "The output grows as the gain to the power of the number of steps."
+ },
+ "idea": [
+  "A cell hears a hormone through a receptor protein in its membrane, and the message passes down a chain of molecules inside.",
+  "Each link switches on many of the next, so a few hormone molecules outside can change millions of molecules within seconds."
+ ],
+ "mechanism": {
+  "text": [
+   "Adrenaline cannot cross the membrane. It fits a receptor on the outside of a liver cell; the receptor changes shape on the inside and switches on a G protein. The G protein switches on an enzyme, adenylyl cyclase, which makes many molecules of a small messenger, cyclic AMP.",
+   "Cyclic AMP switches on protein kinase A, which adds phosphate groups to other enzymes, switching them on in turn. The last of them break down glycogen, and glucose leaves the cell for the muscles."
+  ],
+  "equation": {
+   "tex": "\\text{output} = \\text{gain}^{\\,\\text{steps}}",
+   "caption": "With a gain of 10 at each of 3 steps, one signal becomes 1000."
+  },
+  "after": [
+   "In the eye, one rhodopsin hit by light switches on hundreds of transducin molecules: that is how a rod cell can answer a single photon. Enzymes that undo each step keep the signal brief."
+  ]
+ },
+ "try": {
+  "q": "A cascade has 4 steps with a gain of 10 at each. How many molecules are switched on at the end? What if one step's gain drops to 1?",
+  "a": [
+   "10 × 10 × 10 × 10 = 10 000.",
+   "Then that step passes the signal on without multiplying it: 1000. Many drugs work by damping one step."
+  ]
+ },
+ "mission": {
+  "task": "From memory, draw the pathway from adrenaline at the surface of a liver cell to glucose leaving it. Mark the membrane and the steps that multiply the signal. Then check.",
+  "answer": {
+   "src": "figures/signaling-answer.svg",
+   "alt": "Boxes from adrenaline to receptor, G protein, adenylyl cyclase making cyclic AMP, protein kinase A, glycogen breakdown and glucose leaving the cell.",
+   "caption": "The answer: seven steps, three of them multiplying.",
+   "credit": "Hand-built SVG for Life Lab · Code"
+  }
+ },
+ "threads": [
+  {
+   "id": "b8-homeostasis-loops",
+   "label": "Homeostasis loops: feedback"
+  },
+  {
+   "id": "b8-endocrine-control",
+   "label": "Endocrine control"
+  },
+  {
+   "id": "b1-allostery-and-hill",
+   "label": "Allostery and Hill"
+  }
+ ],
+ "reading": [
+  {
+   "cite": "Bruce Alberts and others, Molecular Biology of the Cell, 4th edition (Garland Science, 2002), chapter 15: Signaling through G-Protein-Linked Cell-Surface Receptors.",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK26912/",
+   "note": "The adrenaline pathway and the rod cell's cascade."
+  }
+ ]
+}

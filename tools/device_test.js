@@ -98,7 +98,7 @@ const fail = m => { fails++; console.log('  FAIL ' + m); };
 (async () => {
   let apps = process.argv.slice(2);
   if (!apps.length) {
-    apps = fs.readdirSync(ROOT).filter(d => { const p = path.join(ROOT, d, 'index.html'); return fs.existsSync(p) && fs.readFileSync(p, 'utf8').includes('shared/engine/'); });
+    apps = fs.readdirSync(ROOT).filter(d => { const p = path.join(ROOT, d, 'index.html'); return fs.existsSync(p) && /shared\/engine\/v\d+\/engine\.js/.test(fs.readFileSync(p, 'utf8')); });
     if (fs.existsSync(path.join(ROOT, 'tools/engine-specimen'))) apps.push('tools/engine-specimen');
   }
   const srv = await serve();

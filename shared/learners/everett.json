@@ -1,0 +1,9 @@
+{
+  "id": "everett",
+  "name": "Everett",
+  "updated": "2026-12-12",
+  "levels": {"MA": 0},
+  "interests": ["vehicles", "animals", "dinosaurs", "space"],
+  "access": {"touchOnly": true, "reads": false, "motionMs": 400},
+  "notes": "Levels not listed are not set yet. Nothing private goes in this file: the repository is public."
+}

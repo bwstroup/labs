@@ -1,0 +1,16 @@
+{
+  "code": "WGT-107",
+  "name": "Wellness Lab",
+  "world": "Wellness Lab",
+  "learners": [
+    "everett"
+  ],
+  "domains": [
+    "PE",
+    "LS"
+  ],
+  "engine": null,
+  "status": "Active",
+  "mergedInto": null,
+  "concepts": []
+}

@@ -1,0 +1,15 @@
+{
+  "code": "WGT-110",
+  "name": "Data Lab",
+  "world": "Data Lab",
+  "learners": [
+    "felix"
+  ],
+  "domains": [
+    "MA"
+  ],
+  "engine": null,
+  "status": "Active",
+  "mergedInto": null,
+  "concepts": []
+}

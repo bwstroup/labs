@@ -1,0 +1,16 @@
+{
+  "code": "WGT-114",
+  "name": "Science Lab",
+  "world": "Science Lab",
+  "learners": [
+    "felix"
+  ],
+  "domains": [
+    "PS",
+    "ES"
+  ],
+  "engine": null,
+  "status": "Active",
+  "mergedInto": null,
+  "concepts": []
+}

@@ -1,0 +1,98 @@
+{
+ "id": "c2-rates",
+ "module": "C2",
+ "title": "Rate laws and half-lives",
+ "level": "L2",
+ "prereqs": [
+  {
+   "id": "m2-derivative",
+   "label": "The derivative as a rate"
+  }
+ ],
+ "interactive": {
+  "tool": "graph",
+  "model": "rate-decay",
+  "n": "1",
+  "k": 0.1,
+  "t": 10,
+  "caption": "Fig. 1 · Concentration (mol/L) against time. The tangent's slope is the rate. Drag the dot; pick the order.",
+  "eqCaption": "The rate law at the chosen moment."
+ },
+ "idea": [
+  "A reaction's rate is how fast a concentration changes: the slope of concentration against time.",
+  "How that slope depends on concentration, the order, is found by experiment. First order loses the same share each minute, so its half-life never changes."
+ ],
+ "mechanism": {
+  "text": [
+   "Write the rate law as a differential equation and solve it. First order gives an exponential; second order gives one over concentration rising in a straight line."
+  ],
+  "equation": {
+   "tex": "\\begin{gathered}-\\frac{d[A]}{dt} = k[A]\\\\ [A] = [A]_0\\,e^{-kt}\\\\ t_{1/2} = \\frac{\\ln 2}{k}\\end{gathered}",
+   "caption": "First order: exponential fall, fixed half-life."
+  },
+  "figure": {
+   "tool": "graph",
+   "model": "rate-decay",
+   "n": "2",
+   "k": 0.1,
+   "t": 10,
+   "caption": "Second order: each half-life is twice the one before.",
+   "alt": "A curve that falls quickly then flattens slowly"
+  }
+ },
+ "try": {
+  "q": "Caffeine leaves the blood with a half-life of about 5 hours, first order. A 200 mg coffee at 8 am leaves how much at 11 pm?",
+  "a": [
+   "15 hours is 3 half-lives, so an eighth is left.",
+   "200 mg over 8 is 25 mg, about a quarter of a cup's worth still in the blood at bedtime."
+  ]
+ },
+ "mission": {
+  "task": "For second order, −d[A]/dt = k[A]², solve for [A] with starting value [A]₀, find the first half-life, and show the next one is twice as long.",
+  "solution": [
+   {
+    "eq": {
+     "tex": "\\begin{gathered}\\frac{d[A]}{[A]^2} = -k\\,dt\\\\ \\Rightarrow \\frac{1}{[A]} = \\frac{1}{[A]_0} + kt\\end{gathered}",
+     "caption": "Separate and integrate."
+    }
+   },
+   {
+    "eq": {
+     "tex": "\\begin{gathered}t_{1/2} = \\frac{1}{k[A]_0}\\end{gathered}",
+     "caption": "Set [A] to half of [A]₀."
+    }
+   },
+   {
+    "t": "The next half-life starts from half the concentration, so it is 1 over k times half of [A]₀: twice as long. Two molecules must meet, and meetings get rarer as they thin out."
+   }
+  ]
+ },
+ "threads": [
+  {
+   "id": "c2-catalysts",
+   "label": "Barriers and catalysts"
+  },
+  {
+   "id": "p2-boltzmann",
+   "label": "The Boltzmann factor and reaction rates"
+  }
+ ],
+ "reading": [
+  {
+   "cite": "OpenStax, Chemistry 2e, chapters 5 (thermochemistry), 13 (equilibrium), 16 (thermodynamics) and 12 (kinetics).",
+   "url": "https://openstax.org/details/books/chemistry-2e",
+   "note": "Free to read online."
+  },
+  {
+   "cite": "Peter Atkins and Julio de Paula, Physical Chemistry, chapters on thermochemistry, chemical equilibrium and kinetics.",
+   "note": "The standard textbook; any recent edition."
+  }
+ ],
+ "extend": {
+  "text": [
+   "The order need not match the balanced equation, because most reactions run through several steps; the slowest step sets the rate law.",
+   "Alcohol is cleared at nearly zero order: the liver enzyme is saturated, so about 7 g leave each hour however much is in the blood. Try the zero-order choice.",
+   "Radioactive decay is first order because each nucleus decays on its own, which is why carbon-14's half-life of 5730 years works as a clock."
+  ]
+ }
+}

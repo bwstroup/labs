@@ -1,0 +1,100 @@
+{
+ "id": "c1-ionic",
+ "module": "C1",
+ "title": "Ionic and polar bonds",
+ "level": "L3",
+ "prereqs": [
+  {
+   "id": "c1-orbitals",
+   "label": "Orbitals and the periodic table"
+  },
+  {
+   "id": "p3-fields",
+   "label": "Electric charge and the field"
+  }
+ ],
+ "interactive": {
+  "tool": "graph",
+  "model": "ion-pair",
+  "salt": "nacl",
+  "r": 3.5,
+  "caption": "Fig. 1 · Energy of an ion pair (hundreds of kJ/mol) against distance, from neutral atoms far apart. Drag the dot.",
+  "eqCaption": "Cost of making the ions, Coulomb's pull, and the short-range push."
+ },
+ "idea": [
+  "Taking sodium's loose electron costs 496 kJ/mol; chlorine gives back only 349 when it takes one. Making ions costs energy.",
+  "The ions' electric pull pays the difference many times over once they are close. Most bonds sit between this and equal sharing: the electron spends more time on one atom, and the bond is polar."
+ ],
+ "mechanism": {
+  "text": [
+   "Coulomb's law gives the pull; the push comes from the electron clouds overlapping and rises steeply. The bond sits where the two forces balance."
+  ],
+  "equation": {
+   "tex": "\\begin{gathered}E(r) = (I - A)\\\\ - \\frac{e^2}{4\\pi\\varepsilon_0 r} + B\\,e^{-r/\\rho}\\end{gathered}",
+   "caption": "Ionization energy I, electron affinity A, and a Born-Mayer push."
+  },
+  "figure": {
+   "tool": "graph",
+   "model": "ion-pair",
+   "salt": "lif",
+   "r": 1.56,
+   "caption": "LiF: smaller ions sit closer, so the pull is stronger and the well deeper.",
+   "alt": "A deeper, narrower well for lithium fluoride"
+  }
+ },
+ "try": {
+  "q": "HCl has a dipole moment of 1.08 debye with a bond 1.275 Å long. A full electron charge across that distance would give 6.12 debye. How ionic is the bond?",
+  "a": [
+   "1.08 over 6.12 is 0.18: the bond behaves as if about 18% of an electron had moved to chlorine.",
+   "Pauling's estimate from the electronegativity difference (3.16 − 2.20 = 0.96) gives 1 − e to the −0.96 squared over 4, about 21%."
+  ]
+ },
+ "mission": {
+  "task": "Born-Haber cycle for solid salt: forming NaCl from sodium metal and chlorine gas releases 411 kJ/mol. Steps: vaporize sodium +107, ionize it +496, split half a mole of Cl₂ +122, add the electron to chlorine −349. Find the lattice energy released when the gaseous ions build the crystal.",
+  "solution": [
+   {
+    "eq": {
+     "tex": "\\begin{gathered}-411 = 107 + 496\\\\ + 122 - 349 + U\\end{gathered}",
+     "caption": "Hess's law around the cycle."
+    }
+   },
+   {
+    "eq": {
+     "tex": "\\begin{gathered}U = -411 - 376\\\\ = -787\\ \\text{kJ/mol}\\end{gathered}",
+     "caption": "The crystal releases 787 kJ per mole of ion pairs."
+    }
+   },
+   {
+    "t": "The crystal gains more than a single pair's 589 kJ/mol because each ion is pulled by all its neighbours. Summing over the lattice multiplies a pair's pull by 1.748, the Madelung constant, even though the crystal's ions sit farther apart, 2.82 Å."
+   }
+  ]
+ },
+ "threads": [
+  {
+   "id": "c1-between",
+   "label": "Between molecules: hydrogen bonds"
+  },
+  {
+   "id": "c2-enthalpy",
+   "label": "Enthalpy: bonds broken, bonds made"
+  }
+ ],
+ "reading": [
+  {
+   "cite": "Linus Pauling, The Nature of the Chemical Bond (Cornell, 1939; third edition 1960).",
+   "note": "The classic; electronegativity and resonance start here."
+  },
+  {
+   "cite": "OpenStax, Chemistry 2e, chapters 6 (electronic structure), 7 (bonding and molecular geometry), 8 (advanced bonding theories) and 10 (liquids and solids).",
+   "url": "https://openstax.org/details/books/chemistry-2e",
+   "note": "Free to read online."
+  }
+ ],
+ "extend": {
+  "text": [
+   "Linus Pauling defined electronegativity in 1932 from bond energies: a bond between unlike atoms is stronger than the average of the like ones, and the excess grows with the difference.",
+   "The pull pays for making Na⁺ and Cl⁻ once they are within 9.5 Å, far beyond the bond. A sodium atom meeting a chlorine molecule throws its electron across at that range and reels the ion in, the harpoon mechanism, so the reaction runs fast.",
+   "The model's push is a fitted shape. With it the pair sits 367 kJ/mol below the separate atoms."
+  ]
+ }
+}

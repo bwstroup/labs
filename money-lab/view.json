@@ -1,0 +1,16 @@
+{
+  "code": "WGT-112",
+  "name": "Money Lab",
+  "world": "Money Lab",
+  "learners": [
+    "felix"
+  ],
+  "domains": [
+    "LK",
+    "MA"
+  ],
+  "engine": null,
+  "status": "Active",
+  "mergedInto": null,
+  "concepts": []
+}

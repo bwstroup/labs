@@ -1,0 +1,45 @@
+{
+ "title": "Setup",
+ "subtitle": "Build or fix without frustration",
+ "comingText": "Coming in a later phase",
+ "levels": {
+  "L1": "first jobs",
+  "L2": "technique",
+  "L3": "why it works"
+ },
+ "about": [
+  "Setup does two things: it picks a fastener for a job in under a minute, and it teaches how to set the job up so it goes right the first time.",
+  "The finder asks about safety first. If a failure could hurt someone or damage the house, it stops and sends you to the code, the maker or a pro.",
+  "Every size and load comes with its source. Where I found no source, it says not checked and shows no number.",
+  "What you own is a tick list saved on this device only. Your phone and iPad each keep their own.",
+  "This is phase 1: the finder and Set up the job. Drilling and driving, walls, bolts, concrete and metal come later."
+ ],
+ "rungs": [
+  {
+   "id": "bench",
+   "name": "Start here",
+   "modules": [
+    "F1",
+    "S1"
+   ]
+  }
+ ],
+ "modules": {
+  "F1": {
+   "title": "Pick the fastener",
+   "start": "L1",
+   "intro": "Up to four questions, then a size, a hole and a coating.",
+   "cards": [
+    "f1-finder"
+   ]
+  },
+  "S1": {
+   "title": "Set up the job",
+   "start": "L1",
+   "intro": "Seven things to get right before the first screw.",
+   "cards": [
+    "s1-setup"
+   ]
+  }
+ }
+}

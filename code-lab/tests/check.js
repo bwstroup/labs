@@ -4,7 +4,7 @@
 const path = require('path'), fs = require('fs');
 const ROOT = path.join(__dirname, '..');
 global.window = {};
-const { parseFs, resolve, lookup, Repo, replay } = require(path.join(ROOT, 'tools.js'));
+const { parseFs, resolve, lookup, Repo, replay, webDoc } = require(path.join(ROOT, 'tools.js'));
 const HW = require(path.join(ROOT, 'hw.js'));
 let fails = 0, passes = 0;
 const ok = (name, cond) => { if (cond) passes++; else { fails++; console.log('FAIL ' + name); } };
@@ -106,7 +106,7 @@ for (const id of ids) {
 }
 const files = fs.readdirSync(path.join(ROOT, 'content/topics')).filter(f => f.endsWith('.json'));
 eq('no stray card files', files.length, ids.length);
-const TOOLS = ['sorter', 'tree', 'terminal', 'git', 'remote', 'pr', 'python', 'gates', 'binary', 'adder', 'latch', 'calc', 'cpu', 'chase', 'ttt', 'noise'];
+const TOOLS = ['sorter', 'tree', 'terminal', 'git', 'remote', 'pr', 'python', 'web', 'gates', 'binary', 'adder', 'latch', 'calc', 'cpu', 'chase', 'ttt', 'noise'];
 const INDEX = JSON.parse(require('fs').readFileSync(require('path').join(__dirname, '..', '..', 'shared', 'content', 'index.json'), 'utf8'));
 // An id with slashes is an address in another app: it must be in the shared address book (a card, or an outside link).
 const linkOk = r => r.id.includes('/') ? (INDEX.cards[r.id] || INDEX.outside[r.id]) : (cards[r.id] || app.modules[r.id.split('-')[0].toUpperCase()]);
@@ -157,6 +157,12 @@ for (const [id, t] of Object.entries(cards)) {
       if (cfg.demo) { replay(R, cfg.demo); ok(`${id}: git demo ends clean`, !R.S.conflict); }
       cfg.edits.forEach((e, i) => ok(`${id}: edit ${i + 1} line in range`, e.line >= 0 && e.line < cfg.lines.length));
     }
+  }
+  if (L.tool === 'web') {
+    ok(`${id}: web lab has starter and solution`, !!L.code && !!L.solution);
+    L.tasks.forEach((k, i) => ok(`${id}: web task ${i + 1} has a test`, !!(k.check && k.check.test)));
+    const doc = webDoc(L.code, ['true'], 'n');
+    ok(`${id}: web checks go after the page`, doc.indexOf('tests') > doc.indexOf('</html>'));
   }
   if (L.tool === 'pr') ok(`${id}: pr has a part for each section`, ['title', 'state', 'body', 'commits', 'files', 'checks', 'merge'].every(k => L.parts.find(p => p.k === k)));
 }

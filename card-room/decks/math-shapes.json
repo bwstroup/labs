@@ -1,0 +1,1822 @@
+{
+  "id": "math-shapes",
+  "tile": "math",
+  "name": "Shapes: area and volume",
+  "blurb": "Symmetry, perimeter and area, angles, scaling of area and volume, Pythagoras, moves on coordinates, circles, solids and Euler's formula, and triangles on a sphere.",
+  "sources": [
+    "Math Lab",
+    "Number Lab"
+  ],
+  "levels": [
+    "One-step angles, lengths and areas",
+    "Circles, solids and similar shapes",
+    "Puzzles and curved space"
+  ],
+  "cards": [
+    {
+      "id": "g1-square-mirrors",
+      "front": "How many mirror lines does a square have?",
+      "back": "4",
+      "why": "Two through the middles of opposite sides, and two through opposite corners: 4. A square also has 4 turns that leave it looking the same (0, 90, 180 and 270 degrees).",
+      "choices": [
+        "2",
+        "4",
+        "8"
+      ],
+      "answer": 1,
+      "from": "Math Lab · Shapes and symmetry",
+      "lv": 1,
+      "hint": "Look for folds through sides and folds through corners."
+    },
+    {
+      "id": "g1-regular-symmetry",
+      "front": "How many mirror lines and how many symmetric turns does a regular n-sided shape have?",
+      "back": "n mirror lines and n turns.",
+      "from": "Math Lab · Shapes and symmetry",
+      "wrong": [
+        "n mirror lines and 2n turns.",
+        "2n mirror lines and n turns.",
+        "n/2 mirror lines and n turns."
+      ],
+      "lv": 1,
+      "hint": "Try a triangle and a square and look for the pattern."
+    },
+    {
+      "id": "g1-smallest-turn",
+      "front": "What is the smallest turn that leaves a regular n-sided shape looking the same?",
+      "back": "\\(360^\\circ/n\\)",
+      "from": "Math Lab · Shapes and symmetry",
+      "wrong": [
+        "\\(180^\\circ/n\\)",
+        "\\(360^\\circ/(n-1)\\)",
+        "\\(180^\\circ-360^\\circ/n\\)"
+      ],
+      "lv": 1,
+      "hint": "All the turns together make one full turn."
+    },
+    {
+      "id": "g2-fence",
+      "front": "You have 24 m of fence for a rectangular pen. Which encloses the most ground?",
+      "back": "A 6 m by 6 m pen",
+      "why": "All three use 24 m of fence. Areas: \\(10\\times2=20\\), \\(8\\times4=32\\), \\(6\\times6=36\\) square metres. The square wins.",
+      "choices": [
+        "A 10 m by 2 m pen",
+        "An 8 m by 4 m pen",
+        "A 6 m by 6 m pen"
+      ],
+      "answer": 2,
+      "from": "Math Lab · Perimeter and area: fence and field",
+      "lv": 1,
+      "hint": "Work out the area of each pen."
+    },
+    {
+      "id": "g2-rect-formulas",
+      "front": "Perimeter and area of a rectangle of width w and length l?",
+      "back": "\\(P=2w+2l\\), \\(A=w\\times l\\)",
+      "from": "Math Lab · Perimeter and area: fence and field",
+      "wrong": [
+        "\\(P=w+l\\), \\(A=w\\times l\\)",
+        "\\(P=2w+2l\\), \\(A=2w\\times2l\\)",
+        "\\(P=w\\times l\\), \\(A=2w+2l\\)"
+      ],
+      "lv": 1
+    },
+    {
+      "id": "g3-third-angle",
+      "front": "A triangle has angles of 50 and 60 degrees. What is the third angle?",
+      "back": "70 degrees",
+      "why": "The three angles of a triangle add to 180 degrees: \\(180-50-60=70\\).",
+      "choices": [
+        "70 degrees",
+        "90 degrees",
+        "110 degrees"
+      ],
+      "answer": 0,
+      "from": "Math Lab · Angles: why a triangle makes 180",
+      "lv": 1,
+      "hint": "The three angles together make a straight line."
+    },
+    {
+      "id": "g4-photo",
+      "front": "A photo is enlarged to twice its width and twice its height. How much more paper does it cover?",
+      "back": "Four times as much",
+      "why": "Each unit square of the photo becomes a 2 by 2 block of four squares. So the area is multiplied by \\(2\\times2=4\\).",
+      "choices": [
+        "Twice as much",
+        "Four times as much",
+        "Eight times as much"
+      ],
+      "answer": 1,
+      "from": "Math Lab · Scaling: why area grows faster than length",
+      "lv": 1,
+      "hint": "Picture what happens to one small square of the photo."
+    },
+    {
+      "id": "g4-similar",
+      "front": "What makes two shapes similar?",
+      "back": "The same angles, with sides in one fixed ratio.",
+      "from": "Math Lab · Scaling: why area grows faster than length",
+      "wrong": [
+        "The same angles, with sides in any ratio.",
+        "The same area, with sides of any length.",
+        "Equal sides, with angles in one fixed ratio."
+      ],
+      "lv": 1
+    },
+    {
+      "id": "g5-3-4-5",
+      "front": "How far is the point (3, 4) from the origin (0, 0)?",
+      "back": "5",
+      "why": "Walk 3 across and 4 up: a right triangle with legs 3 and 4. The straight-line distance is \\(\\sqrt{3^2+4^2}=\\sqrt{25}=5\\).",
+      "choices": [
+        "5",
+        "7",
+        "12"
+      ],
+      "answer": 0,
+      "from": "Math Lab · Pythagoras and distance",
+      "lv": 1,
+      "hint": "Walk across, then up, and look at the right triangle."
+    },
+    {
+      "id": "g5-pythagoras",
+      "front": "State Pythagoras' theorem.",
+      "back": "In a right triangle with legs a, b and hypotenuse c: \\(a^2+b^2=c^2\\).",
+      "why": "One proof: the altitude splits the triangle into two similar copies of itself.",
+      "from": "Math Lab · Pythagoras and distance",
+      "wrong": [
+        "In a right triangle with legs a, b and hypotenuse c: \\((a+b)^2=c^2\\).",
+        "In a right triangle with legs a, b and hypotenuse c: \\(a^2-b^2=c^2\\).",
+        "In any triangle with sides a, b and longest side c: \\(a^2+b^2=c^2\\)."
+      ],
+      "lv": 1
+    },
+    {
+      "id": "gate-unit-diagonal",
+      "front": "How long is the diagonal of a square of side 1?",
+      "back": "√2.",
+      "why": "Pythagoras: \\(1^2+1^2=2\\).",
+      "from": "Number Lab · Glossary: Pythagorean theorem",
+      "wrong": [
+        "√3.",
+        "2.",
+        "1.5."
+      ],
+      "lv": 1,
+      "hint": "The diagonal is the hypotenuse of a right triangle."
+    },
+    {
+      "id": "g6-reflect-x",
+      "front": "Reflect the point (2, 5) in the x-axis. Where does it land?",
+      "back": "(2, −5)",
+      "why": "Reflecting in the x-axis keeps the across value and flips the up value: \\((x,y)\\to(x,-y)\\), so \\((2,5)\\to(2,-5)\\).",
+      "choices": [
+        "(2, −5)",
+        "(−2, 5)",
+        "(5, 2)"
+      ],
+      "answer": 0,
+      "from": "Math Lab · Moves as rules on coordinates",
+      "lv": 1,
+      "hint": "The x-axis is the mirror, so distance above it becomes distance below it."
+    },
+    {
+      "id": "g6-translate",
+      "front": "Slide (translate) the point (x, y) by (a, b).",
+      "back": "(x + a, y + b)",
+      "from": "Math Lab · Moves as rules on coordinates",
+      "wrong": [
+        "(x − a, y − b)",
+        "(x + b, y + a)",
+        "(ax, by)"
+      ],
+      "lv": 1,
+      "hint": "Move across by the first number and up by the second."
+    },
+    {
+      "id": "g7-isosceles",
+      "front": "What is special about the base angles of an isosceles triangle?",
+      "back": "They are equal.",
+      "why": "The two equal sides meet at the top; the angles opposite them match. Thales' proof uses two such triangles.",
+      "from": "Math Lab · Proof: the angle in a semicircle",
+      "wrong": [
+        "They add to 90°.",
+        "They are both 60°.",
+        "They add to 180°."
+      ],
+      "lv": 1
+    },
+    {
+      "id": "gate-circle",
+      "front": "Circumference and area of a circle of radius r?",
+      "back": "\\(C=2\\pi r\\), \\(A=\\pi r^2\\)",
+      "from": "Number Lab · Glossary: circles and radians",
+      "wrong": [
+        "\\(C=\\pi r\\), \\(A=2\\pi r^2\\)",
+        "\\(C=\\pi r^2\\), \\(A=2\\pi r\\)",
+        "\\(C=2\\pi r\\), \\(A=2\\pi r^2\\)"
+      ],
+      "lv": 1
+    },
+    {
+      "id": "g8-cube-edges",
+      "front": "A cube has 8 corners and 6 faces. How many edges?",
+      "back": "12",
+      "why": "4 edges around the top, 4 around the bottom, 4 upright: 12. Check Euler's rule, corners minus edges plus faces: \\(8-12+6=2\\).",
+      "choices": [
+        "10",
+        "12",
+        "14"
+      ],
+      "answer": 1,
+      "from": "Math Lab · Solids: corners, edges and faces",
+      "lv": 1,
+      "hint": "Count the top, the bottom, then the uprights."
+    },
+    {
+      "id": "l1-triangle-area",
+      "lv": 1,
+      "front": "A triangle has base 10 cm and height 6 cm. What is its area?",
+      "back": "30 cm²",
+      "wrong": [
+        "60 cm²",
+        "16 cm²",
+        "15 cm²"
+      ],
+      "hint": "A triangle is half of a rectangle with the same base and height.",
+      "why": "\\(\\frac12\\times10\\times6=30\\).",
+      "from": "Written for Card Room · Area"
+    },
+    {
+      "id": "l1-rect-side",
+      "lv": 1,
+      "front": "A rectangle has area 48 cm² and one side 6 cm. How long is the side next to it?",
+      "back": "8 cm",
+      "wrong": [
+        "18 cm",
+        "42 cm",
+        "288 cm"
+      ],
+      "hint": "Area is one side times the other, so undo the multiplication.",
+      "why": "\\(48\\div6=8\\).",
+      "from": "Written for Card Room · Area"
+    },
+    {
+      "id": "l1-straight-line",
+      "lv": 1,
+      "front": "Two angles sit side by side and together make a straight line. One is 118°. What is the other?",
+      "back": "62°",
+      "wrong": [
+        "28°",
+        "72°",
+        "242°"
+      ],
+      "hint": "A straight line is half of a full turn.",
+      "why": "A straight line is 180°, and 180 − 118 = 62.",
+      "from": "Written for Card Room · Angles"
+    },
+    {
+      "id": "l1-crossing-lines",
+      "lv": 1,
+      "front": "Two straight lines cross. One of the four angles is 35°. What is the largest of the four angles?",
+      "back": "145°",
+      "wrong": [
+        "55°",
+        "105°",
+        "125°"
+      ],
+      "hint": "Neighboring angles at the crossing share a straight line.",
+      "why": "Opposite angles are equal and neighbors add to 180°, so the angles are 35°, 145°, 35°, 145°.",
+      "from": "Written for Card Room · Angles"
+    },
+    {
+      "id": "l1-isosceles-top",
+      "lv": 1,
+      "front": "An isosceles triangle has two base angles of 40° each. What is the third angle?",
+      "back": "100°",
+      "wrong": [
+        "60°",
+        "70°",
+        "80°"
+      ],
+      "hint": "Take both base angles away from the total.",
+      "why": "180 − 40 − 40 = 100.",
+      "from": "Written for Card Room · Angles"
+    },
+    {
+      "id": "l1-square-perimeter",
+      "lv": 1,
+      "front": "A square has area 49 cm². What is its perimeter?",
+      "back": "28 cm",
+      "wrong": [
+        "7 cm",
+        "14 cm",
+        "196 cm"
+      ],
+      "hint": "Find the side first.",
+      "why": "The side is √49 = 7 cm, and 4 × 7 = 28.",
+      "from": "Written for Card Room · Area"
+    },
+    {
+      "id": "l1-circumference",
+      "lv": 1,
+      "front": "A circle has diameter 10 cm. What is its circumference?",
+      "back": "10π cm",
+      "wrong": [
+        "5π cm",
+        "20π cm",
+        "25π cm"
+      ],
+      "hint": "Check whether you were given the radius or the diameter.",
+      "why": "Circumference is π times the diameter: 10π.",
+      "from": "Written for Card Room · Circles"
+    },
+    {
+      "id": "l1-circle-area",
+      "lv": 1,
+      "front": "A circle has radius 3 cm. What is its area?",
+      "back": "9π cm²",
+      "wrong": [
+        "3π cm²",
+        "4.5π cm²",
+        "6π cm²"
+      ],
+      "hint": "Square the radius before multiplying.",
+      "why": "\\(\\pi r^2=\\pi\\times3^2=9\\pi\\).",
+      "from": "Written for Card Room · Circles"
+    },
+    {
+      "id": "l1-box-volume",
+      "lv": 1,
+      "front": "A box measures 2 cm by 3 cm by 5 cm. What is its volume?",
+      "back": "30 cm³",
+      "wrong": [
+        "31 cm³",
+        "60 cm³",
+        "62 cm³"
+      ],
+      "hint": "Count the 1 cm cubes in one layer, then count the layers.",
+      "why": "One layer holds 2 × 3 = 6 cubes, and 5 layers make 30.",
+      "from": "Written for Card Room · Solids"
+    },
+    {
+      "id": "l1-cube-surface",
+      "lv": 1,
+      "front": "A cube has edges 3 cm long. What is its total surface area?",
+      "back": "54 cm²",
+      "wrong": [
+        "9 cm²",
+        "27 cm²",
+        "36 cm²"
+      ],
+      "hint": "Count the faces, and do not forget the top and bottom.",
+      "why": "Each of the 6 faces has area 9 cm²: 6 × 9 = 54.",
+      "from": "Written for Card Room · Solids"
+    },
+    {
+      "id": "l1-hyp-5-12",
+      "lv": 1,
+      "front": "A right triangle has legs 5 and 12. How long is the hypotenuse?",
+      "back": "13",
+      "wrong": [
+        "7",
+        "√119",
+        "17"
+      ],
+      "hint": "Square the legs, combine, then take the root.",
+      "why": "25 + 144 = 169 = 13².",
+      "from": "Written for Card Room · Pythagoras"
+    },
+    {
+      "id": "l1-parallelogram",
+      "lv": 1,
+      "front": "A parallelogram has base 8 cm and slanted sides 5 cm. The height, measured at a right angle to the base, is 4 cm. What is its area?",
+      "back": "32 cm²",
+      "wrong": [
+        "16 cm²",
+        "26 cm²",
+        "40 cm²"
+      ],
+      "hint": "Slice a triangle off one end and slide it to the other end to make a rectangle.",
+      "why": "Area is base times upright height: 8 × 4 = 32. The slanted side is not used.",
+      "from": "Written for Card Room · Area"
+    },
+    {
+      "id": "l1-midpoint",
+      "lv": 1,
+      "front": "What is the midpoint of the segment from (2, 7) to (8, −1)?",
+      "back": "(5, 3)",
+      "wrong": [
+        "(3, −4)",
+        "(5, 4)",
+        "(10, 6)"
+      ],
+      "hint": "Average the across values, then average the up values.",
+      "why": "(2 + 8)/2 = 5 and (7 − 1)/2 = 3.",
+      "from": "Written for Card Room · Coordinates"
+    },
+    {
+      "id": "l1-rect-mirrors",
+      "lv": 1,
+      "front": "How many mirror lines does a rectangle have if it is not a square?",
+      "back": "2",
+      "wrong": [
+        "0",
+        "1",
+        "4"
+      ],
+      "hint": "Try folding along a diagonal and see whether the corners meet.",
+      "why": "Only the two lines through the midpoints of opposite sides work. Folding along a diagonal does not match the corners.",
+      "from": "Written for Card Room · Symmetry and moves"
+    },
+    {
+      "id": "l1-letter-half-turn",
+      "lv": 1,
+      "front": "Which of these capital letters, in plain block form, looks the same after a half turn but has no mirror line?",
+      "back": "S",
+      "wrong": [
+        "A",
+        "E",
+        "H"
+      ],
+      "hint": "Test each letter twice: once upside down, once in a mirror.",
+      "why": "S maps onto itself under a half turn only. H has mirror lines as well, and A and E each have a mirror line but no half turn.",
+      "from": "Written for Card Room · Symmetry and moves"
+    },
+    {
+      "id": "l1-pentagon-diagonals",
+      "lv": 1,
+      "front": "How many diagonals does a convex pentagon have?",
+      "back": "5",
+      "wrong": [
+        "2",
+        "7",
+        "10"
+      ],
+      "hint": "Each corner joins to the corners that are not its neighbors; watch for double counting.",
+      "why": "Each of 5 corners has 2 diagonals, and each diagonal is counted twice: 5 × 2 ÷ 2 = 5.",
+      "from": "Written for Card Room · Polygons"
+    },
+    {
+      "id": "l1-outside-turn",
+      "lv": 1,
+      "front": "Walking round a regular polygon, you turn 40° at each corner. How many sides does it have?",
+      "back": "9",
+      "wrong": [
+        "7",
+        "8",
+        "10"
+      ],
+      "hint": "By the time you are back at the start you have made one full turn.",
+      "why": "360 ÷ 40 = 9.",
+      "from": "Written for Card Room · Polygons"
+    },
+    {
+      "id": "l1-similar-longest",
+      "lv": 1,
+      "front": "A triangle has sides 4, 6 and 7. A similar triangle has shortest side 12. How long is its longest side?",
+      "back": "21",
+      "wrong": [
+        "15",
+        "18",
+        "28"
+      ],
+      "hint": "Find what the shortest side was multiplied by.",
+      "why": "The scale factor is 12/4 = 3, and 7 × 3 = 21.",
+      "from": "Written for Card Room · Scaling"
+    },
+    {
+      "id": "l1-cube-tripled",
+      "lv": 1,
+      "front": "The edges of a cube are made 3 times as long. What is its volume multiplied by?",
+      "back": "27",
+      "wrong": [
+        "3",
+        "6",
+        "9"
+      ],
+      "hint": "Volume grows in three directions at once.",
+      "why": "3 × 3 × 3 = 27.",
+      "from": "Written for Card Room · Scaling"
+    },
+    {
+      "id": "l1-pizza",
+      "lv": 1,
+      "front": "How many times the area of an 8-inch round pizza is a 12-inch round pizza? (Sizes are diameters.)",
+      "back": "2.25 times",
+      "wrong": [
+        "1.5 times",
+        "2 times",
+        "3.375 times"
+      ],
+      "hint": "Find the ratio of the widths, then remember that area is two-dimensional.",
+      "why": "The widths are in ratio 1.5, so the areas are in ratio 1.5² = 2.25.",
+      "from": "Written for Card Room · Scaling"
+    },
+    {
+      "id": "l1-reflect-diagonal",
+      "lv": 1,
+      "front": "Reflect the point (3, −4) in the line y = x. Where does it land?",
+      "back": "(−4, 3)",
+      "wrong": [
+        "(−3, −4)",
+        "(3, 4)",
+        "(4, −3)"
+      ],
+      "hint": "This mirror exchanges the across and up directions.",
+      "why": "Reflecting in y = x swaps the coordinates: (3, −4) becomes (−4, 3).",
+      "from": "Written for Card Room · Symmetry and moves"
+    },
+    {
+      "id": "l1-angle-at-circle",
+      "lv": 1,
+      "front": "A and B lie on a circle with center O, and angle AOB is 80°. C is a point on the longer arc AB. What is angle ACB?",
+      "back": "40°",
+      "wrong": [
+        "80°",
+        "100°",
+        "160°"
+      ],
+      "hint": "Compare an angle at the edge with the angle at the center on the same arc.",
+      "why": "The angle at the circle is half the angle at the center: 80/2 = 40.",
+      "from": "Written for Card Room · Circles"
+    },
+    {
+      "id": "l1-pyramid-edges",
+      "lv": 1,
+      "front": "How many edges does a pyramid with a square base have?",
+      "back": "8",
+      "wrong": [
+        "9",
+        "10",
+        "12"
+      ],
+      "hint": "Count the edges round the base, then those that climb to the top.",
+      "why": "4 around the base and 4 rising to the tip.",
+      "from": "Written for Card Room · Solids"
+    },
+    {
+      "id": "l1-cylinder",
+      "lv": 1,
+      "front": "A cylinder has radius 2 cm and height 5 cm. What is its volume?",
+      "back": "20π cm³",
+      "wrong": [
+        "28π cm³",
+        "40π cm³",
+        "50π cm³"
+      ],
+      "hint": "Volume is the area of the base times the height.",
+      "why": "The base has area 4π cm², and 4π × 5 = 20π.",
+      "from": "Written for Card Room · Solids"
+    },
+    {
+      "id": "l1-cone-cylinder",
+      "lv": 1,
+      "front": "A cylinder holds 60 cm³. How much does a cone hold if it has the same base and the same height?",
+      "back": "20 cm³",
+      "wrong": [
+        "15 cm³",
+        "30 cm³",
+        "180 cm³"
+      ],
+      "hint": "Compare the two volume formulas; only one number differs.",
+      "why": "A cone holds one third of the cylinder around it: 60/3 = 20.",
+      "from": "Written for Card Room · Solids"
+    },
+    {
+      "id": "l1-trapezoid",
+      "lv": 1,
+      "front": "A trapezoid has parallel sides 5 cm and 9 cm, which are 4 cm apart. What is its area?",
+      "back": "28 cm²",
+      "wrong": [
+        "18 cm²",
+        "56 cm²",
+        "180 cm²"
+      ],
+      "hint": "Use the average of the two parallel sides as the width.",
+      "why": "The average width is 7 cm, and 7 × 4 = 28.",
+      "from": "Written for Card Room · Area"
+    },
+    {
+      "id": "l1-quarter-circle",
+      "lv": 1,
+      "front": "What is the area of a quarter of a circle of radius 4 cm?",
+      "back": "4π cm²",
+      "wrong": [
+        "2π cm²",
+        "8π cm²",
+        "16π cm²"
+      ],
+      "hint": "Find the whole circle first.",
+      "why": "The whole circle is 16π cm², and a quarter of that is 4π cm².",
+      "from": "Written for Card Room · Circles"
+    },
+    {
+      "id": "l1-third-side",
+      "lv": 1,
+      "front": "A triangle has sides 4 and 9. Which of these could be the length of its third side?",
+      "back": "7",
+      "wrong": [
+        "4",
+        "5",
+        "13"
+      ],
+      "hint": "The two shorter sides together must reach further than the longest side.",
+      "why": "The third side must lie strictly between 9 − 4 = 5 and 9 + 4 = 13. At exactly 5 or 13 the triangle goes flat.",
+      "from": "Written for Card Room · Polygons"
+    },
+    {
+      "id": "l1-tangent-distance",
+      "lv": 1,
+      "front": "A circle has radius 8. A line from the point P touches the circle at T, and PT = 15. How far is P from the center?",
+      "back": "17",
+      "wrong": [
+        "7",
+        "√161",
+        "23"
+      ],
+      "hint": "A tangent meets the radius to its touching point at a right angle.",
+      "why": "The radius and tangent are legs of a right triangle: 64 + 225 = 289 = 17².",
+      "from": "Written for Card Room · Circles"
+    },
+    {
+      "id": "l1-sphere-octants",
+      "lv": 1,
+      "front": "Three great circles on a sphere, each at right angles to the other two, cut the surface into identical triangles. How many triangles?",
+      "back": "8",
+      "wrong": [
+        "4",
+        "6",
+        "7"
+      ],
+      "hint": "Think of the equator and two full north-south circles, then count above and below the equator.",
+      "why": "The two north-south circles make 4 pieces in each half: 4 × 2 = 8.",
+      "from": "Written for Card Room · Spheres and curved space"
+    },
+    {
+      "id": "g1-inside-angle",
+      "front": "What is each inside angle of a regular n-sided shape?",
+      "back": "\\(180^\\circ-\\frac{360^\\circ}{n}\\)",
+      "why": "The turn at each corner is 360°/n, and the inside angle and the turn make a straight line.",
+      "from": "Math Lab · Shapes and symmetry",
+      "wrong": [
+        "\\(180^\\circ-\\frac{180^\\circ}{n}\\)",
+        "\\(360^\\circ-\\frac{360^\\circ}{n}\\)",
+        "\\(90^\\circ+\\frac{360^\\circ}{n}\\)"
+      ],
+      "lv": 2,
+      "hint": "Start from how far you turn at each corner."
+    },
+    {
+      "id": "g2-max-area",
+      "front": "For a fixed perimeter P, which rectangle encloses the most area, and how much?",
+      "back": "The square, with side P/4 and area \\((P/4)^2\\).",
+      "from": "Math Lab · Perimeter and area: fence and field",
+      "wrong": [
+        "The square, with side P/2 and area \\((P/2)^2\\).",
+        "The 2 : 1 rectangle, with short side P/6 and area \\(P^2/18\\).",
+        "The square, with side P/4 and area \\(P^2/4\\)."
+      ],
+      "lv": 2,
+      "hint": "Try a few rectangles with the same perimeter and see which way the area moves."
+    },
+    {
+      "id": "g2-cost-d",
+      "front": "A rectangle with the same perimeter as a square has sides d longer and d shorter than the square. How much area does it lose?",
+      "back": "\\(d^2\\)",
+      "why": "With a 6 m square: \\((6+d)(6-d)=36-d^2\\).",
+      "from": "Math Lab · Perimeter and area: fence and field",
+      "wrong": [
+        "\\(2d\\)",
+        "\\(2d^2\\)",
+        "\\(4d\\)"
+      ],
+      "lv": 2,
+      "hint": "Multiply out (s + d)(s − d)."
+    },
+    {
+      "id": "g3-polygon-sum",
+      "front": "What do the inside angles of an n-sided shape add up to?",
+      "back": "\\((n-2)\\times180^\\circ\\)",
+      "why": "It splits into n − 2 triangles. A pentagon: 3 × 180° = 540°.",
+      "from": "Math Lab · Angles: why a triangle makes 180",
+      "wrong": [
+        "\\((n-1)\\times180^\\circ\\)",
+        "\\((n-2)\\times360^\\circ\\)",
+        "\\(n\\times180^\\circ\\)"
+      ],
+      "lv": 2,
+      "hint": "Cut the shape into triangles from one corner."
+    },
+    {
+      "id": "g4-scale-rule",
+      "front": "Scale a shape by k in every direction. What happens to lengths, areas and volumes?",
+      "back": "Lengths × k, areas × \\(k^2\\), volumes × \\(k^3\\).",
+      "from": "Math Lab · Scaling: why area grows faster than length",
+      "wrong": [
+        "Lengths × k, areas × \\(2k\\), volumes × \\(3k\\).",
+        "Lengths × k, areas × \\(k^3\\), volumes × \\(k^2\\).",
+        "Lengths × k, areas × \\(k\\), volumes × \\(k^2\\)."
+      ],
+      "lv": 2,
+      "hint": "Try a cube with k = 2."
+    },
+    {
+      "id": "g4-animal",
+      "front": "Double an animal's size in every direction. How do its weight and the strength of its bones change?",
+      "back": "Weight grows 8 times; bone strength (cross-section area) only 4 times.",
+      "why": "Weight goes with volume (k³), strength with cross-section area (k²).",
+      "from": "Math Lab · Scaling: why area grows faster than length",
+      "wrong": [
+        "Weight grows 4 times; bone strength (cross-section area) grows 8 times.",
+        "Weight grows 8 times; bone strength (bone volume) also grows 8 times.",
+        "Weight grows 4 times; bone strength (bone width) only 2 times."
+      ],
+      "lv": 2,
+      "hint": "One of these is a volume and the other is an area."
+    },
+    {
+      "id": "g4-area-to-length",
+      "front": "A similar shape has m times the area. By what factor did its lengths grow?",
+      "back": "\\(\\sqrt m\\)",
+      "from": "Math Lab · Scaling: why area grows faster than length",
+      "wrong": [
+        "\\(m\\)",
+        "\\(m^2\\)",
+        "\\(\\sqrt[3]m\\)"
+      ],
+      "lv": 2,
+      "hint": "Undo the rule for how area grows with length."
+    },
+    {
+      "id": "g5-distance",
+      "front": "Distance between \\((x_1,y_1)\\) and \\((x_2,y_2)\\)?",
+      "back": "\\(d=\\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}\\)",
+      "why": "Pythagoras on the across and up differences.",
+      "from": "Math Lab · Pythagoras and distance",
+      "wrong": [
+        "\\(d=\\sqrt{(x_2+x_1)^2+(y_2+y_1)^2}\\)",
+        "\\(d=\\sqrt{(x_2-x_1)^2-(y_2-y_1)^2}\\)",
+        "\\(d=\\sqrt{(x_2-x_1)+(y_2-y_1)}\\)"
+      ],
+      "lv": 2,
+      "hint": "Make a right triangle from the across and up differences."
+    },
+    {
+      "id": "g5-law-cosines",
+      "front": "What replaces Pythagoras when the angle C is not a right angle?",
+      "back": "The law of cosines: \\(c^2=a^2+b^2-2ab\\cos C\\).",
+      "from": "Math Lab · Pythagoras and distance",
+      "wrong": [
+        "The law of cosines: \\(c^2=a^2+b^2+2ab\\cos C\\).",
+        "The law of cosines: \\(c^2=a^2+b^2-ab\\cos C\\).",
+        "The law of cosines: \\(c^2=a^2+b^2-2ab\\sin C\\)."
+      ],
+      "lv": 2
+    },
+    {
+      "id": "g6-reflections",
+      "front": "Reflect (x, y) in the y-axis, and in the line y = x.",
+      "back": "y-axis: (−x, y). Line y = x: (y, x).",
+      "from": "Math Lab · Moves as rules on coordinates",
+      "wrong": [
+        "y-axis: (x, −y). Line y = x: (y, x).",
+        "y-axis: (−x, y). Line y = x: (−y, −x).",
+        "y-axis: (−x, −y). Line y = x: (y, x)."
+      ],
+      "lv": 2,
+      "hint": "Try both mirrors on the point (1, 2)."
+    },
+    {
+      "id": "pl-geo-turn90",
+      "front": "Turning (x, y) by 90 degrees counterclockwise about the origin gives:",
+      "back": "(−y, x)",
+      "why": "(1, 0) goes to (0, 1): (−y, x).",
+      "choices": [
+        "(−x, −y)",
+        "(−y, x)",
+        "(y, −x)"
+      ],
+      "answer": 1,
+      "from": "Math Lab · Find my level: Geometry",
+      "lv": 2,
+      "hint": "Follow the point (1, 0)."
+    },
+    {
+      "id": "g6-turn180",
+      "front": "Turn (x, y) by 180° about the origin.",
+      "back": "(−x, −y)",
+      "from": "Math Lab · Moves as rules on coordinates",
+      "wrong": [
+        "(−y, x)",
+        "(−y, −x)",
+        "(x, −y)"
+      ],
+      "lv": 2,
+      "hint": "A half turn sends each point straight through the origin."
+    },
+    {
+      "id": "g6-two-reflections",
+      "front": "Two reflections, one after the other, in lines that cross at an angle θ. What single move is that?",
+      "back": "A turn by 2θ (twice the angle between the lines).",
+      "from": "Math Lab · Moves as rules on coordinates",
+      "wrong": [
+        "A turn by θ (the same as the angle between the lines).",
+        "A turn by θ/2 (half the angle between the lines).",
+        "A reflection in the line midway between the two lines."
+      ],
+      "lv": 2,
+      "hint": "Follow a point that lies on the first mirror."
+    },
+    {
+      "id": "g7-thales",
+      "front": "Draw a circle and a diameter. Pick any point on the circle and join it to both ends of the diameter. The angle at that point is:",
+      "back": "Always 90 degrees",
+      "why": "Always 90 degrees, wherever the point is (except at the ends of the diameter, where there is no triangle). This is Thales' theorem; the proof is two isosceles triangles.",
+      "choices": [
+        "Always 90 degrees",
+        "Depends on where the point is",
+        "Always 60 degrees"
+      ],
+      "answer": 0,
+      "from": "Math Lab · Proof: the angle in a semicircle",
+      "lv": 2,
+      "hint": "Join the point to the center and look for isosceles triangles."
+    },
+    {
+      "id": "g7-inscribed",
+      "front": "How does an angle at the circle compare with the angle at the centre on the same arc?",
+      "back": "It is half the angle at the centre.",
+      "from": "Math Lab · Proof: the angle in a semicircle",
+      "wrong": [
+        "It is twice the angle at the centre.",
+        "It is equal to the angle at the centre.",
+        "It is a third of the angle at the centre."
+      ],
+      "lv": 2,
+      "hint": "Test it with a diameter, where the angle at the center is a straight line."
+    },
+    {
+      "id": "g8-euler",
+      "front": "State Euler's formula for a solid without holes (V corners, E edges, F faces).",
+      "back": "\\(V-E+F=2\\)",
+      "from": "Math Lab · Solids: corners, edges and faces",
+      "wrong": [
+        "\\(V+E-F=2\\)",
+        "\\(E-V+F=2\\)",
+        "\\(V-E+F=0\\)"
+      ],
+      "lv": 2,
+      "hint": "Test it on a cube: 8 corners, 12 edges, 6 faces."
+    },
+    {
+      "id": "g8-prism",
+      "front": "A prism has an n-sided base. How many corners, edges and faces?",
+      "back": "\\(V=2n\\), \\(E=3n\\), \\(F=n+2\\).",
+      "why": "Check with Euler: 2n − 3n + (n + 2) = 2.",
+      "from": "Math Lab · Solids: corners, edges and faces",
+      "wrong": [
+        "\\(V=n+2\\), \\(E=3n\\), \\(F=2n\\).",
+        "\\(V=2n\\), \\(E=2n\\), \\(F=n+2\\).",
+        "\\(V=n+1\\), \\(E=2n\\), \\(F=n+1\\)."
+      ],
+      "lv": 2,
+      "hint": "Try a box, where n = 4."
+    },
+    {
+      "id": "g9-sphere-path",
+      "front": "From the North Pole walk south to the equator, turn left 90°, walk a quarter of the way round the equator, turn left 90° and walk north. What do the three angles add to?",
+      "back": "270 degrees",
+      "why": "You turned through three right angles: 90 at the equator twice, and 90 at the pole between the two north-south lines. \\(90+90+90=270\\) degrees, 90 more than on a flat sheet.",
+      "choices": [
+        "180 degrees",
+        "270 degrees",
+        "360 degrees"
+      ],
+      "answer": 1,
+      "from": "Math Lab · Curved space: triangles on a sphere",
+      "lv": 2,
+      "hint": "Add the two turns at the equator to the angle at the pole."
+    },
+    {
+      "id": "g9-great-circles",
+      "front": "On a sphere, what plays the part of straight lines, and are there parallels?",
+      "back": "Great circles; there are no parallels.",
+      "from": "Math Lab · Curved space: triangles on a sphere",
+      "wrong": [
+        "Great circles; some pairs are parallel.",
+        "Circles of latitude; all of them are parallel.",
+        "Small circles; there are no parallels."
+      ],
+      "lv": 2
+    },
+    {
+      "id": "g9-sphere-area",
+      "front": "Surface area of a sphere of radius R?",
+      "back": "\\(4\\pi R^2\\)",
+      "from": "Math Lab · Curved space: triangles on a sphere",
+      "wrong": [
+        "\\(2\\pi R^2\\)",
+        "\\(\\pi R^2\\)",
+        "\\(\\frac43\\pi R^3\\)"
+      ],
+      "lv": 2
+    },
+    {
+      "id": "l2-equilateral",
+      "lv": 2,
+      "front": "What is the area of an equilateral triangle with side 6?",
+      "back": "9√3",
+      "wrong": [
+        "18",
+        "18√3",
+        "36√3"
+      ],
+      "hint": "Drop the height; it cuts the base in half.",
+      "why": "The height is √(36 − 9) = 3√3, so the area is ½ × 6 × 3√3 = 9√3.",
+      "from": "Written for Card Room · Area"
+    },
+    {
+      "id": "l2-isosceles-area",
+      "lv": 2,
+      "front": "A triangle has sides 13, 13 and 10. What is its area?",
+      "back": "60",
+      "wrong": [
+        "65",
+        "120",
+        "130"
+      ],
+      "hint": "Drop the height onto the side of length 10.",
+      "why": "The height is √(169 − 25) = 12, so the area is ½ × 10 × 12 = 60.",
+      "from": "Written for Card Room · Area"
+    },
+    {
+      "id": "l2-polygon-1980",
+      "lv": 2,
+      "front": "The inside angles of a convex polygon add to 1980°. How many sides does it have?",
+      "back": "13",
+      "wrong": [
+        "10",
+        "11",
+        "12"
+      ],
+      "hint": "The number of triangles it splits into is not the number of sides.",
+      "why": "1980/180 = 11 triangles, and a polygon with n sides splits into n − 2, so n = 13.",
+      "from": "Written for Card Room · Polygons"
+    },
+    {
+      "id": "l2-ladder",
+      "lv": 2,
+      "front": "A 25 ft ladder leans on an upright wall with its foot 7 ft from the wall. The top slips down 4 ft. How far does the foot slide out?",
+      "back": "8 ft",
+      "wrong": [
+        "4 ft",
+        "11 ft",
+        "15 ft"
+      ],
+      "hint": "The ladder keeps its length, so solve one right triangle before and one after.",
+      "why": "The top starts at 24 ft and drops to 20 ft. The foot is then √(625 − 400) = 15 ft out, which is 8 ft more than 7.",
+      "from": "Written for Card Room · Pythagoras"
+    },
+    {
+      "id": "l2-space-diagonal",
+      "lv": 2,
+      "front": "A box measures 2 by 3 by 6. How far is it in a straight line from one corner to the opposite corner, through the inside?",
+      "back": "7",
+      "wrong": [
+        "√13",
+        "√40",
+        "11"
+      ],
+      "hint": "Use Pythagoras once across the floor and once upward.",
+      "why": "√(4 + 9 + 36) = √49 = 7.",
+      "from": "Written for Card Room · Pythagoras"
+    },
+    {
+      "id": "l2-clock",
+      "lv": 2,
+      "front": "What is the smaller angle between the hour and minute hands of a clock at 3:40?",
+      "back": "130°",
+      "wrong": [
+        "110°",
+        "120°",
+        "150°"
+      ],
+      "hint": "The hour hand does not wait at the 3.",
+      "why": "From 12, the minute hand is at 240° and the hour hand is at 90 + 20 = 110°. The gap is 130°.",
+      "from": "Written for Card Room · Angles"
+    },
+    {
+      "id": "l2-square-in-circle",
+      "lv": 2,
+      "front": "A square has all four corners on a circle of radius 5. What is the area of the square?",
+      "back": "50",
+      "wrong": [
+        "25",
+        "25√2",
+        "100"
+      ],
+      "hint": "The diagonal of the square is something you know about the circle.",
+      "why": "The diagonal is the diameter, 10. The area is half the diagonal squared: 100/2 = 50.",
+      "from": "Written for Card Room · Circles"
+    },
+    {
+      "id": "l2-diagonals-44",
+      "lv": 2,
+      "front": "A convex polygon has 44 diagonals. How many sides does it have?",
+      "back": "11",
+      "wrong": [
+        "8",
+        "13",
+        "22"
+      ],
+      "hint": "Each corner sends a diagonal to every corner except itself and its two neighbors.",
+      "why": "n(n − 3)/2 = 44 gives n(n − 3) = 88 = 11 × 8, so n = 11.",
+      "from": "Written for Card Room · Polygons"
+    },
+    {
+      "id": "l2-hexagon",
+      "lv": 2,
+      "front": "What is the area of a regular hexagon with side 4?",
+      "back": "24√3",
+      "wrong": [
+        "12√3",
+        "16√3",
+        "18√3"
+      ],
+      "hint": "Cut it from the center into triangles.",
+      "why": "It is 6 equilateral triangles of side 4, each of area 4√3: 6 × 4√3 = 24√3.",
+      "from": "Written for Card Room · Area"
+    },
+    {
+      "id": "l2-rect-diagonal",
+      "lv": 2,
+      "front": "A rectangle has perimeter 34 and diagonal 13. What is its area?",
+      "back": "60",
+      "wrong": [
+        "30",
+        "120",
+        "221"
+      ],
+      "hint": "You know the sum of the sides and the sum of their squares; square the first.",
+      "why": "The sides satisfy a + b = 17 and a² + b² = 169. Then 2ab = 289 − 169 = 120, so ab = 60.",
+      "from": "Written for Card Room · Pythagoras"
+    },
+    {
+      "id": "l2-cyclic-quad",
+      "lv": 2,
+      "front": "ABCD is a quadrilateral with all four corners on a circle, in that order. Angle A is (2x + 10)° and angle C is (3x + 20)°. What is angle A?",
+      "back": "70°",
+      "wrong": [
+        "30°",
+        "110°",
+        "142°"
+      ],
+      "hint": "Opposite corners of such a quadrilateral look at the two arcs that make up the whole circle.",
+      "why": "Opposite angles add to 180°: 5x + 30 = 180, so x = 30 and angle A = 70°.",
+      "from": "Written for Card Room · Angles"
+    },
+    {
+      "id": "l2-crossing-chords",
+      "lv": 2,
+      "front": "A chord of a circle is cut at the point P into pieces of length 4 and 9. A second chord is cut exactly in half at P. How long is the second chord?",
+      "back": "12",
+      "wrong": [
+        "6",
+        "13",
+        "36"
+      ],
+      "hint": "The two pieces of each chord through P have the same product.",
+      "why": "4 × 9 = 36 = x², so each half is 6 and the chord is 12.",
+      "from": "Written for Card Room · Circles"
+    },
+    {
+      "id": "l2-tangent-pair",
+      "lv": 2,
+      "front": "Two tangents from a point P to a circle of radius 6 meet at an angle of 60°. How far is P from the center?",
+      "back": "12",
+      "wrong": [
+        "4√3",
+        "6√3",
+        "9"
+      ],
+      "hint": "The line from P to the center splits the angle in half.",
+      "why": "That line makes a right triangle with a 30° angle at P opposite the radius 6, so the hypotenuse is 12.",
+      "from": "Written for Card Room · Circles"
+    },
+    {
+      "id": "l2-ring",
+      "lv": 2,
+      "front": "Two circles share a center. A chord of the larger circle is 14 cm long and just touches the smaller circle. What is the area of the ring between the circles?",
+      "back": "49π cm²",
+      "wrong": [
+        "14π cm²",
+        "98π cm²",
+        "196π cm²"
+      ],
+      "hint": "You do not need either radius, only the difference of their squares.",
+      "why": "Half the chord, 7, is a leg of a right triangle with hypotenuse R and other leg r. So R² − r² = 49 and the ring is 49π.",
+      "from": "Written for Card Room · Circles"
+    },
+    {
+      "id": "l2-cone-surface",
+      "lv": 2,
+      "front": "A solid cone has base radius 5 and height 12. What is its total surface area, including the base?",
+      "back": "90π",
+      "wrong": [
+        "65π",
+        "85π",
+        "100π"
+      ],
+      "hint": "The curved side uses the slant length, not the height.",
+      "why": "The slant is 13. The side is π × 5 × 13 = 65π and the base is 25π, total 90π.",
+      "from": "Written for Card Room · Solids"
+    },
+    {
+      "id": "l2-sphere-cylinder",
+      "lv": 2,
+      "front": "A ball fits exactly inside a cylinder, touching the top, the bottom and the side all round. What fraction of the cylinder does it fill?",
+      "back": "\\(\\frac23\\)",
+      "wrong": [
+        "\\(\\frac12\\)",
+        "\\(\\frac34\\)",
+        "\\(\\frac{\\pi}{4}\\)"
+      ],
+      "hint": "Write the height of the cylinder in terms of the radius.",
+      "why": "The cylinder has volume πr² × 2r = 2πr³, and the ball \\(\\frac43\\pi r^3\\). The ratio is \\(\\frac23\\).",
+      "from": "Written for Card Room · Solids"
+    },
+    {
+      "id": "l2-half-full-cone",
+      "lv": 2,
+      "front": "A cone-shaped glass stands with its point down. It is filled to half its height. What fraction of its full volume is that?",
+      "back": "\\(\\frac18\\)",
+      "wrong": [
+        "\\(\\frac12\\)",
+        "\\(\\frac14\\)",
+        "\\(\\frac16\\)"
+      ],
+      "hint": "The liquid is a small copy of the whole cone.",
+      "why": "The liquid cone has every length halved, so its volume is \\((\\frac12)^3=\\frac18\\).",
+      "from": "Written for Card Room · Scaling"
+    },
+    {
+      "id": "l2-similar-jars",
+      "lv": 2,
+      "front": "Two jars have exactly the same shape. Their surface areas are in the ratio 4 : 9. The smaller holds 16 fl oz. How much does the larger hold?",
+      "back": "54 fl oz",
+      "wrong": [
+        "24 fl oz",
+        "36 fl oz",
+        "81 fl oz"
+      ],
+      "hint": "Go from area ratio back to length ratio before going up to volume.",
+      "why": "Lengths are in ratio 2 : 3, so volumes are in ratio 8 : 27, and 16 × 27/8 = 54.",
+      "from": "Written for Card Room · Scaling"
+    },
+    {
+      "id": "l2-circles-on-line",
+      "lv": 2,
+      "front": "Two circles with radii 2 and 8 touch each other from outside, and both rest on the same flat line. How far apart are the points where they touch the line?",
+      "back": "8",
+      "wrong": [
+        "4",
+        "6",
+        "10"
+      ],
+      "hint": "Join the centers and look at how much higher one center is than the other.",
+      "why": "The centers are 10 apart and one is 6 higher, so the horizontal gap is √(100 − 36) = 8.",
+      "from": "Written for Card Room · Circles"
+    },
+    {
+      "id": "l2-incircle",
+      "lv": 2,
+      "front": "What is the radius of the largest circle that fits inside a triangle with sides 8, 15 and 17?",
+      "back": "3",
+      "wrong": [
+        "4",
+        "6",
+        "8.5"
+      ],
+      "hint": "Join the center to the corners: the triangle splits into three triangles with the same height.",
+      "why": "The triangle is right-angled with area 60. That equals ½ × r × 40, so r = 3.",
+      "from": "Written for Card Room · Circles"
+    },
+    {
+      "id": "l2-area-pieces",
+      "lv": 2,
+      "front": "Triangle ABC has area 36. D is on side BC with BD twice as long as DC. E is the midpoint of AD. What is the area of triangle ABE?",
+      "back": "12",
+      "wrong": [
+        "6",
+        "9",
+        "18"
+      ],
+      "hint": "Triangles with the same height have areas in the ratio of their bases.",
+      "why": "ABD has two thirds of the area, 24. BE cuts ABD into two equal halves, so ABE has area 12.",
+      "from": "Written for Card Room · Area"
+    },
+    {
+      "id": "l2-angle-bisector",
+      "lv": 2,
+      "front": "In triangle ABC, AB = 6, AC = 9 and BC = 10. The line that halves angle A meets BC at D. How long is BD?",
+      "back": "4",
+      "wrong": [
+        "5",
+        "6",
+        "\\(\\frac{20}{3}\\)"
+      ],
+      "hint": "The bisector cuts the opposite side in the ratio of the two sides next to it.",
+      "why": "BD : DC = 6 : 9 = 2 : 3, so BD is two fifths of 10, which is 4.",
+      "from": "Written for Card Room · Angles"
+    },
+    {
+      "id": "l2-shoelace",
+      "lv": 2,
+      "front": "A quadrilateral has corners (0, 0), (4, 1), (6, 5) and (2, 5), in that order. What is its area?",
+      "back": "17",
+      "wrong": [
+        "15",
+        "30",
+        "34"
+      ],
+      "hint": "Box it in with a 6 by 5 rectangle, or cut it along a diagonal.",
+      "why": "Cut from (0, 0) to (6, 5). The triangles have areas ½|4 × 5 − 6 × 1| = 7 and ½|6 × 5 − 2 × 5| = 10, total 17.",
+      "from": "Written for Card Room · Coordinates"
+    },
+    {
+      "id": "l2-turn-about-point",
+      "lv": 2,
+      "front": "Turn the point (5, 1) by 90° counterclockwise about the point (2, 3). Where does it land?",
+      "back": "(4, 6)",
+      "wrong": [
+        "(0, 0)",
+        "(−1, 5)",
+        "(2, 3)"
+      ],
+      "hint": "Work with the arrow from the turning point to the moving point.",
+      "why": "The arrow is (3, −2). Turned 90° counterclockwise it is (2, 3), and (2, 3) + (2, 3) = (4, 6).",
+      "from": "Written for Card Room · Symmetry and moves"
+    },
+    {
+      "id": "l2-parallel-mirrors",
+      "lv": 2,
+      "front": "Reflect a shape in the line x = 2, then reflect the result in the line x = 7. What single move has the same effect?",
+      "back": "A slide 10 to the right",
+      "wrong": [
+        "A slide 5 to the right",
+        "A slide 10 to the left",
+        "A half turn about (4.5, 0)"
+      ],
+      "hint": "Follow a single point, for example (0, 0), through both mirrors.",
+      "why": "A point x goes to 4 − x, then to 14 − (4 − x) = x + 10. The slide is twice the gap between the mirrors.",
+      "from": "Written for Card Room · Symmetry and moves"
+    },
+    {
+      "id": "l2-solid-corners",
+      "lv": 2,
+      "front": "A convex solid has 26 faces: 8 triangles and 18 squares. How many corners does it have?",
+      "back": "24",
+      "wrong": [
+        "22",
+        "48",
+        "96"
+      ],
+      "hint": "Count the edges first; each edge belongs to two faces.",
+      "why": "Edges: (8 × 3 + 18 × 4)/2 = 48. Euler: V = 2 + 48 − 26 = 24.",
+      "from": "Written for Card Room · Solids"
+    },
+    {
+      "id": "l2-reflect-path",
+      "lv": 2,
+      "front": "What is the shortest path from (0, 2) to (9, 10) that touches the x-axis on the way?",
+      "back": "15",
+      "wrong": [
+        "√145",
+        "17",
+        "21"
+      ],
+      "hint": "Reflect one of the points in the x-axis and look for a straight line.",
+      "why": "Reflect (0, 2) to (0, −2). The straight distance to (9, 10) is √(81 + 144) = 15.",
+      "from": "Written for Card Room · Shortest paths"
+    },
+    {
+      "id": "l2-leaf",
+      "lv": 2,
+      "front": "A square has side 4. Two quarter circles of radius 4 are drawn inside it, centered at two opposite corners. What is the area of the leaf shape where they overlap?",
+      "back": "8π − 16",
+      "wrong": [
+        "4π − 8",
+        "16 − 4π",
+        "16π − 32"
+      ],
+      "hint": "Add the two quarter circles and see how much of the square is counted twice.",
+      "why": "Each quarter circle has area 4π, and together they cover the whole square, counting the leaf twice. So the leaf is 8π − 16.",
+      "from": "Written for Card Room · Area"
+    },
+    {
+      "id": "l2-star",
+      "lv": 2,
+      "front": "A, B, C, D, E lie in that order round a circle. Draw the five-pointed star AC, CE, EB, BD, DA. What do the five angles at its tips add to?",
+      "back": "180°",
+      "wrong": [
+        "225°",
+        "360°",
+        "540°"
+      ],
+      "hint": "Each tip looks at one of the five arcs between neighboring points.",
+      "why": "Each tip angle is half the arc facing it. The five arcs make up 360°, so the tips add to 180°.",
+      "from": "Written for Card Room · Angles"
+    },
+    {
+      "id": "l2-sphere-triangle",
+      "lv": 2,
+      "front": "A triangle on a sphere of radius 6 has angles 90°, 90° and 60°. What is its area?",
+      "back": "12π",
+      "wrong": [
+        "18π",
+        "24π",
+        "36π"
+      ],
+      "hint": "The area comes from how far the angle sum goes past 180°, in radians.",
+      "why": "The excess is 60° = π/3, and area = excess × R² = (π/3) × 36 = 12π.",
+      "from": "Written for Card Room · Spheres and curved space"
+    },
+    {
+      "id": "g3-parallel",
+      "front": "The proof that a triangle's angles add to 180° rests on which assumption of Euclid?",
+      "back": "The parallel postulate.",
+      "why": "Draw the line through the top corner parallel to the base; alternate angles do the rest. On a sphere, with no parallels, the sum is bigger.",
+      "from": "Math Lab · Angles: why a triangle makes 180",
+      "wrong": [
+        "The right-angle postulate.",
+        "The circle postulate.",
+        "The line-segment postulate."
+      ],
+      "lv": 3,
+      "hint": "Think about which line is drawn in the usual proof."
+    },
+    {
+      "id": "g8-holes",
+      "front": "How does Euler's count V − E + F change for a solid with g holes?",
+      "back": "It becomes \\(2-2g\\).",
+      "why": "A doughnut-shaped solid (one hole) gives 0.",
+      "from": "Math Lab · Solids: corners, edges and faces",
+      "wrong": [
+        "It becomes \\(2-g\\).",
+        "It becomes \\(2+2g\\).",
+        "It becomes \\(2g-2\\)."
+      ],
+      "lv": 3,
+      "hint": "A doughnut shape gives 0, and no holes gives 2."
+    },
+    {
+      "id": "g9-girard",
+      "front": "Girard's theorem: what is the angle excess of a triangle on a sphere of radius R?",
+      "back": "\\(A+B+C-\\pi=\\frac{\\text{area}}{R^2}\\), angles in radians.",
+      "why": "Example: a triangle with three right angles has excess π/2.",
+      "from": "Math Lab · Curved space: triangles on a sphere",
+      "wrong": [
+        "\\(A+B+C-\\pi=\\frac{\\text{area}}{R}\\), angles in radians.",
+        "\\(A+B+C-\\pi=\\frac{\\text{area}}{4\\pi R^2}\\), angles in radians.",
+        "\\(A+B+C-2\\pi=\\frac{\\text{area}}{R^2}\\), angles in radians."
+      ],
+      "lv": 3,
+      "hint": "Test it on the triangle with three right angles, one eighth of the sphere."
+    },
+    {
+      "id": "g9-lune",
+      "front": "Area of a lune (orange-segment slice) of angle θ on a sphere of radius R?",
+      "back": "\\(2\\theta R^2\\)",
+      "why": "It is \\(\\frac{\\theta}{2\\pi}\\) of the whole surface \\(4\\pi R^2\\).",
+      "from": "Math Lab · Curved space: triangles on a sphere",
+      "wrong": [
+        "\\(\\theta R^2\\)",
+        "\\(4\\theta R^2\\)",
+        "\\(\\frac12\\theta R^2\\)"
+      ],
+      "lv": 3,
+      "hint": "What fraction of a full turn is θ?"
+    },
+    {
+      "id": "l3-band",
+      "lv": 3,
+      "front": "Three coins of radius 1 lie flat, each touching the other two. A rubber band is stretched tightly round all three. How long is the band?",
+      "back": "6 + 2π",
+      "wrong": [
+        "3 + 2π",
+        "6 + π",
+        "6 + 6π"
+      ],
+      "hint": "Separate the straight parts from the curved parts and put the curved parts together.",
+      "why": "The straight parts match the triangle joining the centers: 3 × 2 = 6. The curved parts together make one full turn of radius 1: 2π.",
+      "from": "Written for Card Room · Circles"
+    },
+    {
+      "id": "l3-flag",
+      "lv": 3,
+      "front": "P is a point inside rectangle ABCD. The distances are PA = 1, PB = 4 and PC = 8. How long is PD?",
+      "back": "7",
+      "wrong": [
+        "5",
+        "√47",
+        "9"
+      ],
+      "hint": "Split each distance into an across part and an up part, and compare opposite corners.",
+      "why": "For opposite corners the squared parts match: PA² + PC² = PB² + PD². So 1 + 64 = 16 + PD², giving PD = 7.",
+      "from": "Written for Card Room · Pythagoras"
+    },
+    {
+      "id": "l3-pentagon-square",
+      "lv": 3,
+      "front": "ABCDE is a regular pentagon. A square ABFG is drawn on side AB, on the same side as the pentagon. What is angle AEG?",
+      "back": "81°",
+      "wrong": [
+        "63°",
+        "72°",
+        "99°"
+      ],
+      "hint": "Look for a triangle with two equal sides at A.",
+      "why": "Angle EAG = 108° − 90° = 18°. AE = AB = AG, so triangle EAG is isosceles and angle AEG = (180° − 18°)/2 = 81°.",
+      "from": "Written for Card Room · Angles"
+    },
+    {
+      "id": "l3-right-triangle",
+      "lv": 3,
+      "front": "A right triangle has perimeter 40 and area 60. How long is its hypotenuse?",
+      "back": "17",
+      "wrong": [
+        "15",
+        "16",
+        "20"
+      ],
+      "hint": "Write the sum of the legs as 40 − c, then square it.",
+      "why": "a + b = 40 − c and ab = 120. Squaring: c² + 240 = 1600 − 80c + c², so 80c = 1360 and c = 17.",
+      "from": "Written for Card Room · Pythagoras"
+    },
+    {
+      "id": "l3-ladder-midpoint",
+      "lv": 3,
+      "front": "A 10 m ladder stands flat against a wall. Its foot slides out along level ground until the ladder lies flat, with the top always on the wall. How far does the midpoint of the ladder travel?",
+      "back": "\\(\\frac{5\\pi}{2}\\) m",
+      "wrong": [
+        "5 m",
+        "\\(5\\sqrt2\\) m",
+        "\\(5\\pi\\) m"
+      ],
+      "hint": "How far is the midpoint from the corner where the wall meets the ground?",
+      "why": "The midpoint of a hypotenuse is always half its length from the right angle, here 5 m. So it moves on a quarter circle of radius 5: 5π/2 m.",
+      "from": "Written for Card Room · Circles"
+    },
+    {
+      "id": "l3-circle-in-square",
+      "lv": 3,
+      "front": "A square has side 8. A circle passes through two neighboring corners and touches the side opposite them. What is its radius?",
+      "back": "5",
+      "wrong": [
+        "4",
+        "4√2",
+        "\\(\\frac{16}{3}\\)"
+      ],
+      "hint": "Put the center on the line of symmetry and write its distance to a corner and to the far side.",
+      "why": "The center is r from the far side, so 8 − r from the near one. Then r² = 4² + (8 − r)², which gives 16r = 80 and r = 5.",
+      "from": "Written for Card Room · Circles"
+    },
+    {
+      "id": "l3-viviani",
+      "lv": 3,
+      "front": "A point inside an equilateral triangle is at distances 2, 3 and 4 from the three sides. What is the area of the triangle?",
+      "back": "27√3",
+      "wrong": [
+        "9√3",
+        "\\(\\frac{81\\sqrt3}{4}\\)",
+        "54√3"
+      ],
+      "hint": "Join the point to the corners and add up three areas.",
+      "why": "The three small triangles show that 2 + 3 + 4 = 9 is the height. The side is 9 × 2/√3 = 6√3, and the area is ½ × 6√3 × 9 = 27√3.",
+      "from": "Written for Card Room · Area"
+    },
+    {
+      "id": "l3-lunes",
+      "lv": 3,
+      "front": "A right triangle has legs 6 and 8. Semicircles are drawn outward on both legs. A third semicircle, on the hypotenuse, passes through the right-angle corner. What total area of the two smaller semicircles lies outside the third?",
+      "back": "24",
+      "wrong": [
+        "12",
+        "\\(\\frac{25\\pi}{2}\\)",
+        "48"
+      ],
+      "hint": "Add the triangle and the two small semicircles, then subtract the large one.",
+      "why": "The small semicircles have total area \\(\\frac{\\pi}{8}(36+64)\\), equal to the large one. So triangle + small − large leaves just the triangle: 24.",
+      "from": "Written for Card Room · Circles"
+    },
+    {
+      "id": "l3-coin-roll",
+      "lv": 3,
+      "front": "A coin of radius 1 rolls without slipping once round the outside of a fixed coin of radius 3, back to its starting place. How many full turns does the rolling coin make, seen from above?",
+      "back": "4",
+      "wrong": [
+        "2",
+        "3",
+        "6"
+      ],
+      "hint": "Follow the center of the moving coin and compare its path with the coin's own rim.",
+      "why": "The center travels round a circle of radius 4, a path of 8π. Rolling speed matches the center's speed, so the turns are 8π/2π = 4.",
+      "from": "Written for Card Room · Circles"
+    },
+    {
+      "id": "l3-trapezoid-areas",
+      "lv": 3,
+      "front": "AB and CD are the parallel sides of a trapezoid ABCD. Its diagonals meet at P. Triangle ABP has area 9 and triangle CDP has area 25. What is the area of the trapezoid?",
+      "back": "64",
+      "wrong": [
+        "34",
+        "49",
+        "68"
+      ],
+      "hint": "The two given triangles are similar, and the other two have equal areas.",
+      "why": "Lengths are in ratio 3 : 5, so BP : PD = 3 : 5 and triangle ADP = 9 × 5/3 = 15, as is BCP. Total 9 + 25 + 15 + 15 = 64.",
+      "from": "Written for Card Room · Area"
+    },
+    {
+      "id": "l3-tetra-in-cube",
+      "lv": 3,
+      "front": "A cube has edge 6. Four of its corners, no two joined by an edge, are the corners of a tetrahedron. What is the volume of the tetrahedron?",
+      "back": "72",
+      "wrong": [
+        "108",
+        "144",
+        "180"
+      ],
+      "hint": "Look at what is left over when you cut the tetrahedron out of the cube.",
+      "why": "Four corner pieces are cut off, each of volume 6³/6 = 36. That leaves 216 − 144 = 72.",
+      "from": "Written for Card Room · Solids"
+    },
+    {
+      "id": "l3-grid-points",
+      "lv": 3,
+      "front": "A polygon that does not cross itself has all its corners at grid points (whole-number coordinates). Its area is 20, and exactly 12 grid points lie on its boundary. How many grid points lie strictly inside it?",
+      "back": "15",
+      "wrong": [
+        "9",
+        "13",
+        "14"
+      ],
+      "hint": "Test small grid rectangles to see how area, boundary points and inside points are related.",
+      "why": "Pick's theorem: area = inside + boundary/2 − 1. So 20 = I + 6 − 1 and I = 15.",
+      "from": "Written for Card Room · Coordinates"
+    },
+    {
+      "id": "l3-twice-perimeter",
+      "lv": 3,
+      "front": "How many different rectangles have whole-number sides and an area equal in number to twice the perimeter? (Turning a rectangle on its side does not make it different.)",
+      "back": "3",
+      "wrong": [
+        "4",
+        "5",
+        "6"
+      ],
+      "hint": "Write ab = 4a + 4b and make the left side factor.",
+      "why": "(a − 4)(b − 4) = 16 = 1 × 16 = 2 × 8 = 4 × 4. The rectangles are 5 by 20, 6 by 12 and 8 by 8.",
+      "from": "Written for Card Room · Integer sides"
+    },
+    {
+      "id": "l3-perimeter-15",
+      "lv": 3,
+      "front": "How many different triangles have whole-number sides and perimeter 15? (Count triangles with the same three sides once.)",
+      "back": "7",
+      "wrong": [
+        "8",
+        "9",
+        "19"
+      ],
+      "hint": "Go through the possible longest sides; how long can the longest one be?",
+      "why": "The longest side is 5, 6 or 7: 555; 663, 654; 771, 762, 753, 744. That is 7.",
+      "from": "Written for Card Room · Integer sides"
+    },
+    {
+      "id": "l3-square-midpoints",
+      "lv": 3,
+      "front": "Square ABCD has side 10. M, N, P, Q are the midpoints of BC, CD, DA, AB. The lines AM, BN, CP and DQ enclose a smaller square in the middle. What is its area?",
+      "back": "20",
+      "wrong": [
+        "12.5",
+        "16",
+        "25"
+      ],
+      "hint": "Move the small triangles round to build copies of the middle square.",
+      "why": "The triangles cut off can be rearranged into 4 more squares equal to the middle one, so it is one fifth of the total: 100/5 = 20.",
+      "from": "Written for Card Room · Area"
+    },
+    {
+      "id": "l3-fold",
+      "lv": 3,
+      "front": "A sheet of paper measures 9 by 12. It is folded so that two opposite corners meet. How long is the crease?",
+      "back": "\\(\\frac{45}{4}\\)",
+      "wrong": [
+        "\\(\\frac{75}{8}\\)",
+        "12",
+        "15"
+      ],
+      "hint": "The crease crosses the middle of a diagonal at a right angle.",
+      "why": "The half diagonal is 15/2. By similar triangles the half crease is \\(\\frac{15}{2}\\times\\frac{9}{12}=\\frac{45}{8}\\), so the crease is \\(\\frac{45}{4}\\).",
+      "from": "Written for Card Room · Pythagoras"
+    },
+    {
+      "id": "l3-ant-box",
+      "lv": 3,
+      "front": "An ant walks on the outside of a solid 3 by 4 by 5 block from one corner to the opposite corner. How long is its shortest path?",
+      "back": "√74",
+      "wrong": [
+        "√50",
+        "√80",
+        "√90"
+      ],
+      "hint": "Unfold two faces so that they lie flat; there is more than one way to do it.",
+      "why": "Unfolding gives √((3 + 4)² + 5²) = √74, √((3 + 5)² + 4²) = √80 or √((4 + 5)² + 3²) = √90. The shortest is √74.",
+      "from": "Written for Card Room · Shortest paths"
+    },
+    {
+      "id": "l3-cone-walk",
+      "lv": 3,
+      "front": "A cone has base radius 2 and slant length 6. An ant starts at a point on the base rim and walks once round the curved side, back to where it started. How long is the shortest such path?",
+      "back": "6√3",
+      "wrong": [
+        "6√2",
+        "4π",
+        "12"
+      ],
+      "hint": "Cut the cone along the line from the start to the tip and roll it flat.",
+      "why": "The flat side is a sector of radius 6 with arc 4π, so its angle is 120°. The straight line between its ends is 2 × 6 × sin 60° = 6√3.",
+      "from": "Written for Card Room · Shortest paths"
+    },
+    {
+      "id": "l3-wedge-perimeter",
+      "lv": 3,
+      "front": "Two rays leave the point O at an angle of 30°. P is a point between them with OP = 10. A triangle has one corner at P and one corner on each ray. What is the smallest perimeter it can have?",
+      "back": "10",
+      "wrong": [
+        "5√3",
+        "10√3",
+        "20"
+      ],
+      "hint": "Reflect P in both rays and straighten out the perimeter.",
+      "why": "The two reflections of P are both 10 from O and 60° apart, so they are 10 apart. The perimeter is a path between them, so 10 is the least.",
+      "from": "Written for Card Room · Shortest paths"
+    },
+    {
+      "id": "l3-three-circles",
+      "lv": 3,
+      "front": "Three circles with radii 2, 3 and 10 each touch the other two from outside. A fourth circle passes through the three touching points. What is its radius?",
+      "back": "2",
+      "wrong": [
+        "2.5",
+        "3",
+        "6.5"
+      ],
+      "hint": "Look at the triangle joining the centers and where the touching points sit on its sides.",
+      "why": "The centers form a triangle with sides 5, 12, 13. The touching points are where its inscribed circle meets the sides, and that circle has radius (5 + 12 − 13)/2 = 2.",
+      "from": "Written for Card Room · Circles"
+    },
+    {
+      "id": "l3-rays",
+      "lv": 3,
+      "front": "An equilateral triangle has area 30. Two rays leave its center with 120° between them. The pair can be turned to any position. What is the smallest area the 120° wedge can cut from the triangle?",
+      "back": "10",
+      "wrong": [
+        "5",
+        "\\(\\frac{20}{3}\\)",
+        "7.5"
+      ],
+      "hint": "Add a third ray so that the whole turn is shared equally.",
+      "why": "A third ray gives three 120° wedges. Turning by 120° maps the triangle to itself and one wedge to the next, so all three are equal in every position: 30/3 = 10.",
+      "from": "Written for Card Room · Area"
+    },
+    {
+      "id": "l3-square-on-hyp",
+      "lv": 3,
+      "front": "A right triangle has sides 3, 4 and 5. A square stands inside it with one whole side on the hypotenuse and its other two corners on the legs. What is the side of the square?",
+      "back": "\\(\\frac{60}{37}\\)",
+      "wrong": [
+        "\\(\\frac{30}{37}\\)",
+        "\\(\\frac{12}{7}\\)",
+        "\\(\\frac{12}{5}\\)"
+      ],
+      "hint": "Write the hypotenuse as three pieces, each in terms of the side of the square.",
+      "why": "The small triangles at the ends are similar to the whole, so the hypotenuse is \\(\\frac43s+s+\\frac34s=\\frac{37}{12}s=5\\). So \\(s=\\frac{60}{37}\\).",
+      "from": "Written for Card Room · Area"
+    },
+    {
+      "id": "l3-tunnels",
+      "lv": 3,
+      "front": "A 5 by 5 by 5 cube is built from unit cubes. Three straight 1 by 1 tunnels are bored through it, joining the centers of opposite faces. What is the total surface area now, inside and out?",
+      "back": "192",
+      "wrong": [
+        "198",
+        "204",
+        "210"
+      ],
+      "hint": "Treat the outside and the tunnel walls separately; what happens where the tunnels cross?",
+      "why": "Outside: 150 − 6 = 144. The crossing cube in the middle has no walls, and each of the 6 arms is 2 long with 4 walls: 6 × 8 = 48. Total 192.",
+      "from": "Written for Card Room · Solids"
+    },
+    {
+      "id": "l3-square-hexagon-solid",
+      "lv": 3,
+      "front": "Every face of a convex solid is a square or a hexagon, and exactly three faces meet at each corner. How many of the faces are squares?",
+      "back": "6",
+      "wrong": [
+        "4",
+        "8",
+        "12"
+      ],
+      "hint": "Count edges and corners in terms of the numbers of squares and hexagons, then use Euler.",
+      "why": "With s squares and h hexagons, E = (4s + 6h)/2 and V = (4s + 6h)/3. Then V − E + F = 2 becomes s/3 = 2, so s = 6 whatever h is.",
+      "from": "Written for Card Room · Solids"
+    },
+    {
+      "id": "l3-five-great-circles",
+      "lv": 3,
+      "front": "Five great circles are drawn on a sphere, with no three passing through the same point. Into how many regions do they cut the surface?",
+      "back": "22",
+      "wrong": [
+        "16",
+        "20",
+        "21"
+      ],
+      "hint": "Add the circles one at a time and count the arcs each new one is cut into.",
+      "why": "The first circle makes 2 regions. Each new one crosses every earlier circle twice and adds that many regions: 2 + 2 + 4 + 6 + 8 = 22.",
+      "from": "Written for Card Room · Spheres and curved space"
+    },
+    {
+      "id": "l3-cube-section",
+      "lv": 3,
+      "front": "A cube has edge 4. A plane passes through its center at a right angle to one of its long diagonals. What is the area of the cross-section?",
+      "back": "12√3",
+      "wrong": [
+        "8√3",
+        "16√2",
+        "24√3"
+      ],
+      "hint": "Which edges does the plane cut, and where along them?",
+      "why": "The plane cuts six edges at their midpoints, giving a regular hexagon of side 2√2. Its area is \\(\\frac{3\\sqrt3}{2}\\times8=12\\sqrt3\\).",
+      "from": "Written for Card Room · Solids"
+    },
+    {
+      "id": "l3-sphere-twenty",
+      "lv": 3,
+      "front": "A sphere is covered, with no gaps or overlaps, by 20 identical triangles. Their sides are arcs of great circles, and all three angles of each triangle are equal. How big is each angle?",
+      "back": "72°",
+      "wrong": [
+        "60°",
+        "66°",
+        "108°"
+      ],
+      "hint": "Each triangle has one twentieth of the sphere; turn that area into extra angle.",
+      "why": "Area on a unit sphere is 4π/20 = π/5, or 36° of excess. So the angles add to 216°, and each is 72°.",
+      "from": "Written for Card Room · Spheres and curved space"
+    },
+    {
+      "id": "l3-two-cevians",
+      "lv": 3,
+      "front": "In triangle ABC, D lies on BC and E lies on CA. AD and BE cross at P. The areas are ABP = 12, BDP = 6 and AEP = 8. What is the area of quadrilateral CDPE?",
+      "back": "19",
+      "wrong": [
+        "14",
+        "16",
+        "26"
+      ],
+      "hint": "Draw CP and use the ratios AP : PD and BP : PE.",
+      "why": "Let CDP = x and CEP = y. AP : PD = 2 gives 8 + y = 2x, and BP : PE = 3/2 gives 6 + x = 1.5y. So x = 9, y = 10, total 19.",
+      "from": "Written for Card Room · Area"
+    },
+    {
+      "id": "l3-second-circle",
+      "lv": 3,
+      "front": "A semicircle has radius 6. A first circle inside it touches the diameter at its midpoint and touches the arc. A second circle touches the diameter, the arc and the first circle. What is the radius of the second circle?",
+      "back": "1.5",
+      "wrong": [
+        "1",
+        "1.8",
+        "2"
+      ],
+      "hint": "Put the origin at the middle of the diameter and write one distance equation for each touching.",
+      "why": "The first radius is 3. With second center (x, r): x² + (3 − r)² = (3 + r)² gives x² = 12r, and x² + r² = (6 − r)² gives x² = 36 − 12r. So 24r = 36 and r = 1.5.",
+      "from": "Written for Card Room · Circles"
+    },
+    {
+      "id": "l3-ball-stack",
+      "lv": 3,
+      "front": "Three balls of radius 1 rest on a table, each touching the other two. A fourth ball of radius 1 sits on top, touching all three. How high above the table is its highest point?",
+      "back": "\\(2+\\frac{2\\sqrt6}{3}\\)",
+      "wrong": [
+        "\\(2+\\frac{2\\sqrt3}{3}\\)",
+        "\\(2+\\sqrt3\\)",
+        "\\(2+\\frac{4\\sqrt6}{3}\\)"
+      ],
+      "hint": "The four centers make a regular tetrahedron.",
+      "why": "The tetrahedron has edge 2 and height \\(\\sqrt{4-\\frac43}=\\frac{2\\sqrt6}{3}\\). Add one radius below and one above.",
+      "from": "Written for Card Room · Solids"
+    }
+  ]
+}

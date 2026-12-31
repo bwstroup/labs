@@ -11,6 +11,8 @@ Usage:
     Text between slashes, like /bˈʌ/, is spoken exactly as written in Kokoro's
     phoneme letters (used for letter names and letter sounds).
     The key defaults to the text when "lines" is a list.
+    "gap" (seconds, default 0.6) is the silence put between sentences. Each sentence
+    is recorded on its own, so one sentence doesn't run into the next.
 
 voice.json maps each key to "data:audio/mp4;base64,..." (AAC, 24 kHz mono).
 With --raw (or "raw": true) it stores bare base64, the form Alphabet Zoo reads.
@@ -48,10 +50,31 @@ def phonemes(k, text, lang):
             out.append(part)
     return re.sub(r"\s+", " ", "".join(out)).strip()
 
-def clip(k, text, voice, speed, raw):
+def sentences(text):
+    """Split after . ! or ? (and a closing quote) when more text follows; /phoneme/ parts stay whole."""
+    parts, buf, inside = [], "", False
+    for i, ch in enumerate(text):
+        buf += ch
+        if ch == "/":
+            inside = not inside
+        nxt = text[i + 1:i + 2]
+        if not inside and ch in ".!?" and nxt in ("", " ") or (not inside and ch == '"' and buf[-2:-1] in (".", "!", "?") and nxt == " "):
+            if nxt == " ":
+                parts.append(buf.strip()); buf = ""
+    if buf.strip():
+        parts.append(buf.strip())
+    return [p for p in parts if p]
+
+def clip(k, text, voice, speed, raw, gap=0.6):
     lang = "en-us" if voice[0] == "a" else "en-gb"
-    samples, sr = k.create(phonemes(k, text, lang), voice=voice, speed=speed, lang=lang, is_phonemes=True)
-    samples = trim(samples, sr)
+    pieces, sr = [], 24000
+    for s in sentences(text):
+        samples, sr = k.create(phonemes(k, s, lang), voice=voice, speed=speed, lang=lang, is_phonemes=True)
+        pieces.append(trim(samples, sr))
+    silence = np.zeros(int(gap * sr), dtype=np.float32)
+    samples = pieces[0]
+    for p in pieces[1:]:
+        samples = np.concatenate([samples, silence, p])
     with tempfile.TemporaryDirectory() as d:
         wav, m4a = os.path.join(d, "a.wav"), os.path.join(d, "a.m4a")
         sf.write(wav, samples, sr)
@@ -74,12 +97,13 @@ def main():
     voice = a.voice or s.get("voice", "af_bella")
     speed = a.speed or s.get("speed", 0.95)
     raw = a.raw or s.get("raw", False)
+    gap = s.get("gap", 0.6)
     d = os.environ.get("KOKORO_DIR", ".")
     k = Kokoro(os.path.join(d, "kokoro-v1.0.onnx"), os.path.join(d, "voices-v1.0.bin"))
     out, used = {}, {}
     for key, v in lines.items():
         text, who = (v[0], v[1]) if isinstance(v, list) else (v, voice)
-        out[key] = clip(k, text, who, speed, raw)
+        out[key] = clip(k, text, who, speed, raw, gap)
         used[who] = used.get(who, 0) + 1
     json.dump(out, open(a.out, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     print(f"{len(out)} clips -> {a.out}; voices: " + ", ".join(f"{v} {n}" for v, n in used.items()))

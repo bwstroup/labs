@@ -1,0 +1,712 @@
+{
+ "id": "lang-phrases-3",
+ "tile": "language",
+ "name": "First letters: level 3",
+ "blurb": "Shakespeare, poetry, novels and speeches, shown as first letters only.",
+ "recall": true,
+ "sources": [
+  "Card Room"
+ ],
+ "cards": [
+  {
+   "id": "ph-tis-better-to-have-loved-and-lost-than-never-to-have-loved-a",
+   "front": "TBTHLALTNTHLAA",
+   "back": "Tis better to have loved and lost than never to have loved at all.",
+   "why": "Tennyson, In Memoriam.",
+   "from": "Famous phrases · Level 3"
+  },
+  {
+   "id": "ph-never-send-to-know-for-whom-the-bell-tolls-it-tolls-for-thee",
+   "front": "NSTKFWTBTITFT",
+   "back": "Never send to know for whom the bell tolls; it tolls for thee.",
+   "why": "John Donne, Meditation 17.",
+   "from": "Famous phrases · Level 3"
+  },
+  {
+   "id": "ph-lord-what-fools-these-mortals-be",
+   "front": "LWFTMB",
+   "back": "Lord, what fools these mortals be.",
+   "why": "A Midsummer Night's Dream.",
+   "from": "Famous phrases · Level 3"
+  },
+  {
+   "id": "ph-the-proper-study-of-mankind-is-man",
+   "front": "TPSOMIM",
+   "back": "The proper study of mankind is man.",
+   "why": "Alexander Pope.",
+   "from": "Famous phrases · Level 3"
+  },
+  {
+   "id": "ph-had-we-but-world-enough-and-time",
+   "front": "HWBWEAT",
+   "back": "Had we but world enough, and time.",
+   "why": "Andrew Marvell, To His Coy Mistress.",
+   "from": "Famous phrases · Level 3"
+  },
+  {
+   "id": "ph-it-is-a-far-far-better-thing-that-i-do-than-i-have-ever-done",
+   "front": "IIAFFBTTIDTIHED",
+   "back": "It is a far, far better thing that I do, than I have ever done.",
+   "why": "A Tale of Two Cities.",
+   "from": "Famous phrases · Level 3"
+  },
+  {
+   "id": "ph-all-happy-families-are-alike",
+   "front": "AHFAA",
+   "back": "All happy families are alike.",
+   "why": "The opening of Anna Karenina.",
+   "from": "Famous phrases · Level 3"
+  },
+  {
+   "id": "ph-in-xanadu-did-kubla-khan-a-stately-pleasure-dome-decree",
+   "front": "IXDKKASPDD",
+   "back": "In Xanadu did Kubla Khan a stately pleasure dome decree.",
+   "why": "Coleridge.",
+   "from": "Famous phrases · Level 3"
+  },
+  {
+   "id": "ph-shall-i-compare-thee-to-a-summers-day",
+   "front": "SICTTASD",
+   "back": "Shall I compare thee to a summer's day.",
+   "why": "Sonnet 18.",
+   "from": "Famous phrases · Level 3"
+  },
+  {
+   "id": "ph-the-unexamined-life-is-not-worth-living",
+   "front": "TULINWL",
+   "back": "The unexamined life is not worth living.",
+   "why": "Socrates, in Plato's Apology.",
+   "from": "Famous phrases · Level 3"
+  },
+  {
+   "id": "ph-the-fault-dear-brutus-is-not-in-our-stars-but-in-ourselves",
+   "front": "TFDBINIOSBIO",
+   "back": "The fault, dear Brutus, is not in our stars, but in ourselves.",
+   "why": "Julius Caesar.",
+   "from": "Famous phrases · Level 3"
+  },
+  {
+   "id": "ph-the-arc-of-the-moral-universe-is-long-but-it-bends-toward-ju",
+   "front": "TAOTMUILBIBTJ",
+   "back": "The arc of the moral universe is long, but it bends toward justice.",
+   "why": "Martin Luther King Jr., adapting Theodore Parker.",
+   "from": "Famous phrases · Level 3"
+  },
+  {
+   "id": "ph-beware-the-ides-of-march",
+   "front": "BTIOM",
+   "back": "Beware the Ides of March.",
+   "why": "Julius Caesar.",
+   "from": "Famous phrases · Level 3"
+  },
+  {
+   "id": "ph-the-child-is-father-of-the-man",
+   "front": "TCIFOTM",
+   "back": "The child is father of the man.",
+   "why": "William Wordsworth.",
+   "from": "Famous phrases · Level 3"
+  },
+  {
+   "id": "ph-look-on-my-works-ye-mighty-and-despair",
+   "front": "LOMWYMAD",
+   "back": "Look on my Works, ye Mighty, and despair.",
+   "why": "Shelley, Ozymandias.",
+   "from": "Famous phrases · Level 3"
+  },
+  {
+   "id": "ph-something-is-rotten-in-the-state-of-denmark",
+   "front": "SIRITSOD",
+   "back": "Something is rotten in the state of Denmark.",
+   "why": "Hamlet.",
+   "from": "Famous phrases · Level 3"
+  },
+  {
+   "id": "ph-man-is-born-free-and-everywhere-he-is-in-chains",
+   "front": "MIBFAEHIIC",
+   "back": "Man is born free, and everywhere he is in chains.",
+   "why": "Rousseau, The Social Contract.",
+   "from": "Famous phrases · Level 3"
+  },
+  {
+   "id": "ph-never-in-the-field-of-human-conflict-was-so-much-owed-by-so-",
+   "front": "NITFOHCWSMOBSMTSF",
+   "back": "Never in the field of human conflict was so much owed by so many to so few.",
+   "why": "Winston Churchill, 1940.",
+   "from": "Famous phrases · Level 3"
+  },
+  {
+   "id": "ph-we-are-such-stuff-as-dreams-are-made-on",
+   "front": "WASSADAMO",
+   "back": "We are such stuff as dreams are made on.",
+   "why": "The Tempest.",
+   "from": "Famous phrases · Level 3"
+  },
+  {
+   "id": "ph-this-above-all-to-thine-own-self-be-true",
+   "front": "TAATTOSBT",
+   "back": "This above all: to thine own self be true.",
+   "why": "Polonius in Hamlet.",
+   "from": "Famous phrases · Level 3"
+  },
+  {
+   "id": "ph-once-more-unto-the-breach-dear-friends-once-more",
+   "front": "OMUTBDFOM",
+   "back": "Once more unto the breach, dear friends, once more.",
+   "why": "Henry V.",
+   "from": "Famous phrases · Level 3"
+  },
+  {
+   "id": "ph-if-you-can-keep-your-head-when-all-about-you-are-losing-thei",
+   "front": "IYCKYHWAAYALT",
+   "back": "If you can keep your head when all about you are losing theirs.",
+   "why": "Rudyard Kipling, If.",
+   "from": "Famous phrases · Level 3"
+  },
+  {
+   "id": "ph-these-are-the-times-that-try-mens-souls",
+   "front": "TATTTTMS",
+   "back": "These are the times that try men's souls.",
+   "why": "Thomas Paine, 1776.",
+   "from": "Famous phrases · Level 3"
+  },
+  {
+   "id": "ph-what-happens-to-a-dream-deferred",
+   "front": "WHTADD",
+   "back": "What happens to a dream deferred.",
+   "why": "Langston Hughes, Harlem.",
+   "from": "Famous phrases · Level 3"
+  },
+  {
+   "id": "ph-so-we-beat-on-boats-against-the-current",
+   "front": "SWBOBATC",
+   "back": "So we beat on, boats against the current.",
+   "why": "The Great Gatsby.",
+   "from": "Famous phrases · Level 3"
+  },
+  {
+   "id": "ph-all-animals-are-equal-but-some-animals-are-more-equal-than-o",
+   "front": "AAAEBSAAMETO",
+   "back": "All animals are equal, but some animals are more equal than others.",
+   "why": "Animal Farm.",
+   "from": "Famous phrases · Level 3"
+  },
+  {
+   "id": "ph-i-have-not-yet-begun-to-fight",
+   "front": "IHNYBTF",
+   "back": "I have not yet begun to fight.",
+   "why": "Attributed to John Paul Jones, 1779.",
+   "from": "Famous phrases · Level 3"
+  },
+  {
+   "id": "ph-do-i-dare-to-eat-a-peach",
+   "front": "DIDTEAP",
+   "back": "Do I dare to eat a peach.",
+   "why": "T. S. Eliot, The Love Song of J. Alfred Prufrock.",
+   "from": "Famous phrases · Level 3"
+  },
+  {
+   "id": "ph-give-me-your-tired-your-poor-your-huddled-masses",
+   "front": "GMYTYPYHM",
+   "back": "Give me your tired, your poor, your huddled masses.",
+   "why": "Emma Lazarus, The New Colossus. The poem reads \"your poor, / Your huddled masses yearning to breathe free\".",
+   "from": "Famous phrases · Level 3"
+  },
+  {
+   "id": "ph-two-roads-diverged-in-a-yellow-wood",
+   "front": "TRDIAYW",
+   "back": "Two roads diverged in a yellow wood.",
+   "why": "Robert Frost, The Road Not Taken.",
+   "from": "Famous phrases · Level 3"
+  },
+  {
+   "id": "ph-a-foolish-consistency-is-the-hobgoblin-of-little-minds",
+   "front": "AFCITHOLM",
+   "back": "A foolish consistency is the hobgoblin of little minds.",
+   "why": "Emerson, Self-Reliance.",
+   "from": "Famous phrases · Level 3"
+  },
+  {
+   "id": "ph-with-malice-toward-none-with-charity-for-all",
+   "front": "WMTNWCFA",
+   "back": "With malice toward none, with charity for all.",
+   "why": "Lincoln's Second Inaugural Address, 1865.",
+   "from": "Famous phrases · Level 3"
+  },
+  {
+   "id": "ph-beauty-is-truth-truth-beauty",
+   "front": "BITTB",
+   "back": "Beauty is truth, truth beauty.",
+   "why": "Keats, Ode on a Grecian Urn.",
+   "from": "Famous phrases · Level 3"
+  },
+  {
+   "id": "ph-theirs-not-to-reason-why-theirs-but-to-do-and-die",
+   "front": "TNTRWTBTDAD",
+   "back": "Theirs not to reason why, theirs but to do and die.",
+   "why": "Tennyson, The Charge of the Light Brigade.",
+   "from": "Famous phrases · Level 3"
+  },
+  {
+   "id": "ph-alas-poor-yorick-i-knew-him-horatio",
+   "front": "APYIKHH",
+   "back": "Alas, poor Yorick! I knew him, Horatio.",
+   "why": "Hamlet. Often misquoted as \"I knew him well\".",
+   "from": "Famous phrases · Level 3"
+  },
+  {
+   "id": "ph-tomorrow-and-tomorrow-and-tomorrow-creeps-in-this-petty-pace",
+   "front": "TATATCITPPFDTD",
+   "back": "Tomorrow, and tomorrow, and tomorrow, creeps in this petty pace from day to day.",
+   "why": "Macbeth.",
+   "from": "Famous phrases · Level 3"
+  },
+  {
+   "id": "ph-last-night-i-dreamt-i-went-to-manderley-again",
+   "front": "LNIDIWTMA",
+   "back": "Last night I dreamt I went to Manderley again.",
+   "why": "Rebecca.",
+   "from": "Famous phrases · Level 3"
+  },
+  {
+   "id": "ph-cry-havoc-and-let-slip-the-dogs-of-war",
+   "front": "CHALSTDOW",
+   "back": "Cry havoc, and let slip the dogs of war.",
+   "why": "Julius Caesar.",
+   "from": "Famous phrases · Level 3"
+  },
+  {
+   "id": "ph-a-horse-a-horse-my-kingdom-for-a-horse",
+   "front": "AHAHMKFAH",
+   "back": "A horse! A horse! My kingdom for a horse.",
+   "why": "Richard III.",
+   "from": "Famous phrases · Level 3"
+  },
+  {
+   "id": "ph-let-me-not-to-the-marriage-of-true-minds-admit-impediments",
+   "front": "LMNTTMOTMAI",
+   "back": "Let me not to the marriage of true minds admit impediments.",
+   "why": "Sonnet 116.",
+   "from": "Famous phrases · Level 3"
+  },
+  {
+   "id": "ph-please-sir-i-want-some-more",
+   "front": "PSIWSM",
+   "back": "Please, sir, I want some more.",
+   "why": "Oliver Twist.",
+   "from": "Famous phrases · Level 3"
+  },
+  {
+   "id": "ph-the-mass-of-men-lead-lives-of-quiet-desperation",
+   "front": "TMOMLLOQD",
+   "back": "The mass of men lead lives of quiet desperation.",
+   "why": "Thoreau, Walden.",
+   "from": "Famous phrases · Level 3"
+  },
+  {
+   "id": "ph-she-walks-in-beauty-like-the-night",
+   "front": "SWIBLTN",
+   "back": "She walks in beauty, like the night.",
+   "why": "Lord Byron.",
+   "from": "Famous phrases · Level 3"
+  },
+  {
+   "id": "ph-a-rose-by-any-other-name-would-smell-as-sweet",
+   "front": "ARBAONWSAS",
+   "back": "A rose by any other name would smell as sweet.",
+   "why": "Romeo and Juliet. An early printing has \"word\" for \"name\".",
+   "from": "Famous phrases · Level 3"
+  },
+  {
+   "id": "ph-the-die-is-cast",
+   "front": "TDIC",
+   "back": "The die is cast.",
+   "why": "Attributed to Julius Caesar at the Rubicon.",
+   "from": "Famous phrases · Level 3"
+  },
+  {
+   "id": "ph-now-is-the-winter-of-our-discontent",
+   "front": "NITWOOD",
+   "back": "Now is the winter of our discontent.",
+   "why": "Richard III.",
+   "from": "Famous phrases · Level 3"
+  },
+  {
+   "id": "ph-give-me-a-lever-long-enough-and-i-shall-move-the-world",
+   "front": "GMALLEAISMTW",
+   "back": "Give me a lever long enough and I shall move the world.",
+   "why": "Attributed to Archimedes; the wording varies.",
+   "from": "Famous phrases · Level 3"
+  },
+  {
+   "id": "ph-was-this-the-face-that-launched-a-thousand-ships",
+   "front": "WTTFTLATS",
+   "back": "Was this the face that launched a thousand ships.",
+   "why": "Doctor Faustus, by Christopher Marlowe.",
+   "from": "Famous phrases · Level 3"
+  },
+  {
+   "id": "ph-we-must-all-hang-together-or-we-shall-all-hang-separately",
+   "front": "WMAHTOWSAHS",
+   "back": "We must all hang together, or we shall all hang separately.",
+   "why": "Attributed to Benjamin Franklin; the wording varies.",
+   "from": "Famous phrases · Level 3"
+  },
+  {
+   "id": "ph-it-was-a-bright-cold-day-in-april-and-the-clocks-were-striki",
+   "front": "IWABCDIAATCWST",
+   "back": "It was a bright cold day in April, and the clocks were striking thirteen.",
+   "why": "Nineteen Eighty-Four.",
+   "from": "Famous phrases · Level 3"
+  },
+  {
+   "id": "ph-the-past-is-a-foreign-country-they-do-things-differently-the",
+   "front": "TPIAFCTDTDT",
+   "back": "The past is a foreign country: they do things differently there.",
+   "why": "L. P. Hartley, The Go-Between.",
+   "from": "Famous phrases · Level 3"
+  },
+  {
+   "id": "ph-hope-is-the-thing-with-feathers",
+   "front": "HITTWF",
+   "back": "Hope is the thing with feathers.",
+   "why": "Emily Dickinson.",
+   "from": "Famous phrases · Level 3"
+  },
+  {
+   "id": "ph-we-shall-fight-on-the-beaches-we-shall-fight-on-the-landing-",
+   "front": "WSFOTBWSFOTLG",
+   "back": "We shall fight on the beaches, we shall fight on the landing grounds.",
+   "why": "Winston Churchill, 1940.",
+   "from": "Famous phrases · Level 3"
+  },
+  {
+   "id": "ph-that-which-does-not-kill-us-makes-us-stronger",
+   "front": "TWDNKUMUS",
+   "back": "That which does not kill us makes us stronger.",
+   "why": "Friedrich Nietzsche.",
+   "from": "Famous phrases · Level 3"
+  },
+  {
+   "id": "ph-a-plague-on-both-your-houses",
+   "front": "APOBYH",
+   "back": "A plague on both your houses.",
+   "why": "Romeo and Juliet. Printed texts have \"o' both your houses\".",
+   "from": "Famous phrases · Level 3"
+  },
+  {
+   "id": "ph-they-also-serve-who-only-stand-and-wait",
+   "front": "TASWOSAW",
+   "back": "They also serve who only stand and wait.",
+   "why": "John Milton, on being blind.",
+   "from": "Famous phrases · Level 3"
+  },
+  {
+   "id": "ph-if-music-be-the-food-of-love-play-on",
+   "front": "IMBTFOLPO",
+   "back": "If music be the food of love, play on.",
+   "why": "Twelfth Night.",
+   "from": "Famous phrases · Level 3"
+  },
+  {
+   "id": "ph-and-miles-to-go-before-i-sleep",
+   "front": "AMTGBIS",
+   "back": "And miles to go before I sleep.",
+   "why": "Robert Frost, Stopping by Woods on a Snowy Evening.",
+   "from": "Famous phrases · Level 3"
+  },
+  {
+   "id": "ph-old-soldiers-never-die-they-just-fade-away",
+   "front": "OSNDTJFA",
+   "back": "Old soldiers never die; they just fade away.",
+   "why": "Quoted by Douglas MacArthur, 1951.",
+   "from": "Famous phrases · Level 3"
+  },
+  {
+   "id": "ph-dont-fire-until-you-see-the-whites-of-their-eyes",
+   "front": "DFUYSTWOTE",
+   "back": "Don't fire until you see the whites of their eyes.",
+   "why": "Attributed to officers at Bunker Hill, 1775.",
+   "from": "Famous phrases · Level 3"
+  },
+  {
+   "id": "ph-do-not-go-gentle-into-that-good-night",
+   "front": "DNGGITGN",
+   "back": "Do not go gentle into that good night.",
+   "why": "Dylan Thomas.",
+   "from": "Famous phrases · Level 3"
+  },
+  {
+   "id": "ph-if-i-have-seen-further-it-is-by-standing-on-the-shoulders-of",
+   "front": "IIHSFIIBSOTSOG",
+   "back": "If I have seen further, it is by standing on the shoulders of giants.",
+   "why": "Isaac Newton, 1675.",
+   "from": "Famous phrases · Level 3"
+  },
+  {
+   "id": "ph-to-see-a-world-in-a-grain-of-sand",
+   "front": "TSAWIAGOS",
+   "back": "To see a world in a grain of sand.",
+   "why": "William Blake.",
+   "from": "Famous phrases · Level 3"
+  },
+  {
+   "id": "ph-how-sharper-than-a-serpents-tooth-it-is-to-have-a-thankless-",
+   "front": "HSTASTIITHATC",
+   "back": "How sharper than a serpent's tooth it is to have a thankless child.",
+   "why": "King Lear.",
+   "from": "Famous phrases · Level 3"
+  },
+  {
+   "id": "ph-a-thing-of-beauty-is-a-joy-for-ever",
+   "front": "ATOBIAJFE",
+   "back": "A thing of beauty is a joy for ever.",
+   "why": "Keats, Endymion.",
+   "from": "Famous phrases · Level 3"
+  },
+  {
+   "id": "ph-out-damned-spot-out-i-say",
+   "front": "ODSOIS",
+   "back": "Out, damned spot! Out, I say.",
+   "why": "Lady Macbeth.",
+   "from": "Famous phrases · Level 3"
+  },
+  {
+   "id": "ph-uneasy-lies-the-head-that-wears-a-crown",
+   "front": "ULTHTWAC",
+   "back": "Uneasy lies the head that wears a crown.",
+   "why": "Henry IV, Part 2.",
+   "from": "Famous phrases · Level 3"
+  },
+  {
+   "id": "ph-water-water-everywhere-nor-any-drop-to-drink",
+   "front": "WWENADTD",
+   "back": "Water, water, everywhere, nor any drop to drink.",
+   "why": "Coleridge, The Rime of the Ancient Mariner.",
+   "from": "Famous phrases · Level 3"
+  },
+  {
+   "id": "ph-though-this-be-madness-yet-there-is-method-in-it",
+   "front": "TTBMYTIMII",
+   "back": "Though this be madness, yet there is method in it.",
+   "why": "Hamlet. The text has \"in't\".",
+   "from": "Famous phrases · Level 3"
+  },
+  {
+   "id": "ph-by-the-rude-bridge-that-arched-the-flood",
+   "front": "BTRBTATF",
+   "back": "By the rude bridge that arched the flood.",
+   "why": "Ralph Waldo Emerson, Concord Hymn.",
+   "from": "Famous phrases · Level 3"
+  },
+  {
+   "id": "ph-how-do-i-love-thee-let-me-count-the-ways",
+   "front": "HDILTLMCTW",
+   "back": "How do I love thee? Let me count the ways.",
+   "why": "Elizabeth Barrett Browning.",
+   "from": "Famous phrases · Level 3"
+  },
+  {
+   "id": "ph-brevity-is-the-soul-of-wit",
+   "front": "BITSOW",
+   "back": "Brevity is the soul of wit.",
+   "why": "Polonius in Hamlet.",
+   "from": "Famous phrases · Level 3"
+  },
+  {
+   "id": "ph-vanity-of-vanities-saith-the-preacher-all-is-vanity",
+   "front": "VOVSTPAIV",
+   "back": "Vanity of vanities, saith the Preacher; all is vanity.",
+   "why": "Ecclesiastes 1:2, King James Version.",
+   "from": "Famous phrases · Level 3"
+  },
+  {
+   "id": "ph-a-little-learning-is-a-dangerous-thing",
+   "front": "ALLIADT",
+   "back": "A little learning is a dangerous thing.",
+   "why": "Alexander Pope.",
+   "from": "Famous phrases · Level 3"
+  },
+  {
+   "id": "ph-come-live-with-me-and-be-my-love",
+   "front": "CLWMABML",
+   "back": "Come live with me and be my love.",
+   "why": "Christopher Marlowe.",
+   "from": "Famous phrases · Level 3"
+  },
+  {
+   "id": "ph-the-quality-of-mercy-is-not-strained",
+   "front": "TQOMINS",
+   "back": "The quality of mercy is not strained.",
+   "why": "The Merchant of Venice.",
+   "from": "Famous phrases · Level 3"
+  },
+  {
+   "id": "ph-i-only-regret-that-i-have-but-one-life-to-lose-for-my-countr",
+   "front": "IORTIHBOLTLFMC",
+   "back": "I only regret that I have but one life to lose for my country.",
+   "why": "Attributed to Nathan Hale.",
+   "from": "Famous phrases · Level 3"
+  },
+  {
+   "id": "ph-april-is-the-cruellest-month",
+   "front": "AITCM",
+   "back": "April is the cruellest month.",
+   "why": "T. S. Eliot, The Waste Land.",
+   "from": "Famous phrases · Level 3"
+  },
+  {
+   "id": "ph-the-course-of-true-love-never-did-run-smooth",
+   "front": "TCOTLNDRS",
+   "back": "The course of true love never did run smooth.",
+   "why": "A Midsummer Night's Dream.",
+   "from": "Famous phrases · Level 3"
+  },
+  {
+   "id": "ph-o-captain-my-captain-our-fearful-trip-is-done",
+   "front": "OCMCOFTID",
+   "back": "O Captain! my Captain! our fearful trip is done.",
+   "why": "Walt Whitman, on the death of Lincoln.",
+   "from": "Famous phrases · Level 3"
+  },
+  {
+   "id": "ph-something-there-is-that-doesnt-love-a-wall",
+   "front": "STITDLAW",
+   "back": "Something there is that doesn't love a wall.",
+   "why": "Robert Frost, Mending Wall.",
+   "from": "Famous phrases · Level 3"
+  },
+  {
+   "id": "ph-it-is-a-truth-universally-acknowledged",
+   "front": "IIATUA",
+   "back": "It is a truth universally acknowledged.",
+   "why": "The opening of Pride and Prejudice.",
+   "from": "Famous phrases · Level 3"
+  },
+  {
+   "id": "ph-gather-ye-rosebuds-while-ye-may",
+   "front": "GYRWYM",
+   "back": "Gather ye rosebuds while ye may.",
+   "why": "Robert Herrick.",
+   "from": "Famous phrases · Level 3"
+  },
+  {
+   "id": "ph-tyger-tyger-burning-bright-in-the-forests-of-the-night",
+   "front": "TTBBITFOTN",
+   "back": "Tyger Tyger, burning bright, in the forests of the night.",
+   "why": "William Blake.",
+   "from": "Famous phrases · Level 3"
+  },
+  {
+   "id": "ph-we-few-we-happy-few-we-band-of-brothers",
+   "front": "WFWHFWBOB",
+   "back": "We few, we happy few, we band of brothers.",
+   "why": "Henry V.",
+   "from": "Famous phrases · Level 3"
+  },
+  {
+   "id": "ph-better-to-reign-in-hell-than-serve-in-heaven",
+   "front": "BTRIHTSIH",
+   "back": "Better to reign in Hell than serve in Heaven.",
+   "why": "John Milton, Paradise Lost.",
+   "from": "Famous phrases · Level 3"
+  },
+  {
+   "id": "ph-reader-i-married-him",
+   "front": "RIMH",
+   "back": "Reader, I married him.",
+   "why": "Jane Eyre.",
+   "from": "Famous phrases · Level 3"
+  },
+  {
+   "id": "ph-those-who-cannot-remember-the-past-are-condemned-to-repeat-i",
+   "front": "TWCRTPACTRI",
+   "back": "Those who cannot remember the past are condemned to repeat it.",
+   "why": "George Santayana.",
+   "from": "Famous phrases · Level 3"
+  },
+  {
+   "id": "ph-listen-my-children-and-you-shall-hear",
+   "front": "LMCAYSH",
+   "back": "Listen, my children, and you shall hear.",
+   "why": "Longfellow, Paul Revere's Ride.",
+   "from": "Famous phrases · Level 3"
+  },
+  {
+   "id": "ph-i-wandered-lonely-as-a-cloud",
+   "front": "IWLAAC",
+   "back": "I wandered lonely as a cloud.",
+   "why": "William Wordsworth.",
+   "from": "Famous phrases · Level 3"
+  },
+  {
+   "id": "ph-because-i-could-not-stop-for-death-he-kindly-stopped-for-me",
+   "front": "BICNSFDHKSFM",
+   "back": "Because I could not stop for Death, he kindly stopped for me.",
+   "why": "Emily Dickinson.",
+   "from": "Famous phrases · Level 3"
+  },
+  {
+   "id": "ph-i-have-nothing-to-offer-but-blood-toil-tears-and-sweat",
+   "front": "IHNTOBBTTAS",
+   "back": "I have nothing to offer but blood, toil, tears and sweat.",
+   "why": "Winston Churchill, 1940.",
+   "from": "Famous phrases · Level 3"
+  },
+  {
+   "id": "ph-things-fall-apart-the-centre-cannot-hold",
+   "front": "TFATCCH",
+   "back": "Things fall apart; the centre cannot hold.",
+   "why": "W. B. Yeats, The Second Coming.",
+   "from": "Famous phrases · Level 3"
+  },
+  {
+   "id": "ph-cowards-die-many-times-before-their-deaths",
+   "front": "CDMTBTD",
+   "back": "Cowards die many times before their deaths.",
+   "why": "Julius Caesar.",
+   "from": "Famous phrases · Level 3"
+  },
+  {
+   "id": "ph-not-with-a-bang-but-a-whimper",
+   "front": "NWABBAW",
+   "back": "Not with a bang but a whimper.",
+   "why": "T. S. Eliot, The Hollow Men.",
+   "from": "Famous phrases · Level 3"
+  },
+  {
+   "id": "ph-some-are-born-great-some-achieve-greatness",
+   "front": "SABGSAG",
+   "back": "Some are born great, some achieve greatness.",
+   "why": "Twelfth Night.",
+   "from": "Famous phrases · Level 3"
+  },
+  {
+   "id": "ph-death-be-not-proud",
+   "front": "DBNP",
+   "back": "Death be not proud.",
+   "why": "John Donne, Holy Sonnet 10.",
+   "from": "Famous phrases · Level 3"
+  },
+  {
+   "id": "ph-if-winter-comes-can-spring-be-far-behind",
+   "front": "IWCCSBFB",
+   "back": "If winter comes, can spring be far behind.",
+   "why": "Shelley, Ode to the West Wind.",
+   "from": "Famous phrases · Level 3"
+  },
+  {
+   "id": "ph-to-strive-to-seek-to-find-and-not-to-yield",
+   "front": "TSTSTFANTY",
+   "back": "To strive, to seek, to find, and not to yield.",
+   "why": "Tennyson, Ulysses.",
+   "from": "Famous phrases · Level 3"
+  },
+  {
+   "id": "ph-good-night-sweet-prince",
+   "front": "GNSP",
+   "back": "Good night, sweet prince.",
+   "why": "Hamlet.",
+   "from": "Famous phrases · Level 3"
+  }
+ ]
+}

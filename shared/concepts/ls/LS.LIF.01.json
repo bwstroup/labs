@@ -1,0 +1,45 @@
+{
+  "code": "LS.LIF.01",
+  "title": "Babies come from eggs",
+  "domain": "LS",
+  "strand": "LIF",
+  "status": "pilot",
+  "updated": "2026-12-12",
+  "idea": "Many animals, like dinosaurs and birds, start as babies inside eggs. The baby grows in the egg and hatches.",
+  "prereqs": [],
+  "leadsTo": [],
+  "modes": [
+    "pictures of eggs and babies",
+    "a nest to count",
+    "real eggs at the store or a bird's nest outside",
+    "spoken: egg, hatch, baby"
+  ],
+  "mixups": [
+    {
+      "id": "all-eggs",
+      "text": "Thinks every animal hatches from an egg.",
+      "hint": "Dinosaurs and birds lay eggs. Puppies and people don't."
+    }
+  ],
+  "levels": {
+    "0": {
+      "ican": "I can tell you dinosaur babies hatch from eggs."
+    },
+    "1": {
+      "ican": "I can put the stages of a life cycle in order (egg, baby, grown-up)."
+    },
+    "2": {
+      "ican": "I can compare life cycles of different animals."
+    },
+    "3": {
+      "ican": "I can explain metamorphosis and growth stages."
+    },
+    "4": {
+      "ican": "I can explain reproduction strategies and their trade-offs."
+    },
+    "5": {
+      "ican": "Developmental biology and life history theory."
+    }
+  },
+  "credits": []
+}

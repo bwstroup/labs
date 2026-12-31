@@ -1,0 +1,183 @@
+{
+  "id": "s1-public-key",
+  "module": "S1",
+  "title": "Agreeing a secret in public",
+  "level": "L3",
+  "prereqs": [
+    {
+      "id": "s1-xor-and-pads",
+      "label": "XOR and the one-time pad"
+    }
+  ],
+  "predict": {
+    "q": "Two people who have never met want a shared secret key, but every word they exchange is overheard. Can they do it?",
+    "opts": [
+      "No, it is impossible",
+      "Yes, with a method published in 1976",
+      "Only by meeting in person",
+      "Only if they share a password first"
+    ],
+    "a": 1,
+    "why": "Whitfield Diffie and Martin Hellman published it in 1976. Your browser does it every time it shows the padlock."
+  },
+  "interactive": {
+    "tool": "python",
+    "goal": "Play Alice and Bob: agree a shared key while everything you send is public.",
+    "caption": "Fig. 1 · pow(g, a, p) is g to the power a, keeping only the remainder after dividing by p. Easy forwards, very hard backwards.",
+    "code": "p, g = 23, 5          # public: everyone knows these\na = 6                 # Alice's secret\nA = pow(g, a, p)      # Alice says this out loud\nprint(\"Alice sends\", A)\n",
+    "solution": "p, g = 23, 5          # public: everyone knows these\na = 6                 # Alice's secret\nA = pow(g, a, p)      # Alice says this out loud\nprint(\"Alice sends\", A)\nb = 15                # Bob's secret\nB = pow(g, b, p)\nprint(\"Bob sends\", B)\nprint(pow(B, a, p), pow(A, b, p))\n",
+    "tasks": [
+      {
+        "text": "Run it: Alice's public number.",
+        "check": {
+          "out": "^Alice sends 8$"
+        }
+      },
+      {
+        "text": "Be Bob: pick the secret b = 15, make B = pow(g, b, p) and print \"Bob sends\" with B.",
+        "check": {
+          "out": "^Bob sends 19$"
+        }
+      },
+      {
+        "text": "Each makes the key from the other's public number and their own secret: Alice pow(B, a, p), Bob pow(A, b, p). Print both on one line.",
+        "check": {
+          "out": "^2 2$",
+          "test": "pow(B, a, p) == pow(A, b, p)"
+        }
+      }
+    ]
+  },
+  "idea": [
+    "Some steps are easy forwards and practically impossible backwards. Public-key methods use them so two strangers can agree a secret over an open line.",
+    "Your browser's padlock means it checked the site's certificate, agreed a fresh key with it this way, and now encrypts everything with that key."
+  ],
+  "mechanism": {
+    "text": [
+      "Both end with g to the power a times b, remainder p, without either secret ever being sent. An eavesdropper sees p, g, A and B. To get the key they need a or b, which means undoing pow: the discrete logarithm problem.",
+      "With p = 23 that takes 22 tries. Real systems use a p over 600 digits long, or elliptic curves, and no known method finishes in any useful time.",
+      "Agreeing a key does not prove who you are talking to. A certificate does: the site's public key, signed by a certificate authority your device already trusts. Tap the padlock to see who signed it.",
+      "Your GitHub SSH key works the same way round: the public half sits on GitHub, the private half never leaves your computer, and proving you hold it is your login."
+    ],
+    "equation": {
+      "code": "A = g^a mod p          Alice sends A\nB = g^b mod p          Bob sends B\nB^a mod p = A^b mod p = g^(a·b) mod p   the shared key",
+      "caption": "Each side raises the other's public number to its own secret. Same answer, never sent."
+    },
+    "figure": {
+      "tool": "python",
+      "code": "p, g, A = 23, 5, 8\nprint([x for x in range(1, 23) if pow(g, x, p) == A])",
+      "output": "[6]",
+      "caption": "With p = 23 an eavesdropper finds Alice's secret by trying all 22. With a 617-digit p, never."
+    }
+  },
+  "try": {
+    "q": "The eavesdropper knows p, g, A and B. Why can they not make the key?",
+    "a": [
+      "The key needs a or b, and getting a from A means undoing modular powers, the discrete logarithm, which has no fast method for big p.",
+      "Multiplying A and B, or any other mix of the public numbers, does not give g to the power a times b."
+    ]
+  },
+  "practice": {
+    "need": 3,
+    "bank": [
+      {
+        "q": "What is pow(5, 2, 23)?",
+        "opts": [
+          "25",
+          "2",
+          "10",
+          "23"
+        ],
+        "a": 1,
+        "why": "5 squared is 25; 25 divided by 23 leaves 2."
+      },
+      {
+        "q": "In Diffie-Hellman, what is sent in the open?",
+        "opts": [
+          "Both secrets",
+          "p, g, A and B",
+          "The shared key",
+          "Nothing"
+        ],
+        "a": 1,
+        "why": "The secrets a and b, and the key, are never sent."
+      },
+      {
+        "q": "What does the padlock's certificate prove?",
+        "opts": [
+          "The site is safe to use",
+          "The public key really belongs to that site's name",
+          "The site has no bugs",
+          "Your password is strong"
+        ],
+        "a": 1,
+        "why": "It proves identity, not honesty: a scam site can have a valid certificate for its own name."
+      },
+      {
+        "q": "The hard problem that protects Diffie-Hellman is...",
+        "opts": [
+          "Sorting",
+          "The discrete logarithm",
+          "Adding large numbers",
+          "Hashing"
+        ],
+        "a": 1,
+        "why": "Easy to compute pow forwards; hard to recover the exponent."
+      },
+      {
+        "q": "With a GitHub SSH key, which half do you give GitHub?",
+        "opts": [
+          "The private half",
+          "The public half",
+          "Both",
+          "Neither"
+        ],
+        "a": 1,
+        "why": "The private half never leaves your computer."
+      },
+      {
+        "q": "Who published public-key agreement in 1976?",
+        "opts": [
+          "Rivest, Shamir and Adleman",
+          "Diffie and Hellman",
+          "Turing and Shannon",
+          "Caesar"
+        ],
+        "a": 1,
+        "why": "RSA followed in 1977."
+      }
+    ]
+  },
+  "mission": {
+    "heading": "Bench mission",
+    "task": "Mix paint (or felt-tip colours) to act it out: a shared yellow is public; each of you adds a secret colour and swaps the mixtures; each adds their own secret again. Do you both end with the same colour? Then, in Safari on a Mac, open bwstroup.github.io, click the padlock and find who issued its certificate.",
+    "solution": [
+      {
+        "t": "Both end with yellow plus both secrets: the same brown. An onlooker saw only the two half-mixes, and unmixing paint is the hard step."
+      },
+      {
+        "t": "The certificate names a certificate authority, a company your Mac already trusts, not GitHub itself."
+      }
+    ]
+  },
+  "threads": [
+    {
+      "id": "s1-secrets-in-repos",
+      "label": "Keeping keys out of git"
+    },
+    {
+      "id": "g0-repo-and-github",
+      "label": "Your computer and GitHub"
+    }
+  ],
+  "reading": [
+    {
+      "cite": "Whitfield Diffie and Martin Hellman, \"New Directions in Cryptography\", IEEE Transactions on Information Theory 22 (1976).",
+      "note": "The paper that started public-key cryptography."
+    },
+    {
+      "cite": "Simon Singh, The Code Book (1999).",
+      "note": "The story of public keys, told for non-specialists."
+    }
+  ]
+}

@@ -1,0 +1,178 @@
+{
+  "id": "s1-codes-and-keys",
+  "module": "S1",
+  "title": "Secret codes and keys",
+  "level": "L1",
+  "prereqs": [
+    {
+      "id": "p1-loops",
+      "label": "Loops"
+    }
+  ],
+  "predict": {
+    "q": "Julius Caesar shifted each letter 3 along: HELLO became KHOOR. If a spy knows the method but not the shift, how many shifts must they try to crack any such message?",
+    "opts": [
+      "3",
+      "25",
+      "About 400 million",
+      "It cannot be cracked without the key"
+    ],
+    "a": 1,
+    "why": "Only shifts 1 to 25 change anything, so a spy just tries all 25. A loop does it in a blink."
+  },
+  "interactive": {
+    "tool": "python",
+    "goal": "Encrypt, decrypt, then crack a message without its key.",
+    "caption": "Fig. 1 · Letters become numbers 0 to 25. Add the key, wrap past Z with % 26, and turn back into letters.",
+    "code": "def shift(text, key):\n    out = \"\"\n    for ch in text:\n        if ch.isalpha():\n            out += chr((ord(ch) - 65 + key) % 26 + 65)\n        else:\n            out += ch\n    return out\n\nprint(shift(\"HELLO\", 3))\n",
+    "solution": "def shift(text, key):\n    out = \"\"\n    for ch in text:\n        if ch.isalpha():\n            out += chr((ord(ch) - 65 + key) % 26 + 65)\n        else:\n            out += ch\n    return out\n\nprint(shift(\"HELLO\", 3))\nprint(shift(\"WKH GRJ EDUNV\", -3))\nfor k in range(1, 26):\n    print(k, shift(\"MJQQT\", -k))\n",
+    "tasks": [
+      {
+        "text": "Run it: HELLO with key 3.",
+        "check": {
+          "out": "^KHOOR$"
+        }
+      },
+      {
+        "text": "Decrypt WKH GRJ EDUNV: it was made with key 3, so shift by -3.",
+        "check": {
+          "out": "^THE DOG BARKS$"
+        }
+      },
+      {
+        "text": "Crack MJQQT with no key: loop k from 1 to 25 and print k with shift(\"MJQQT\", -k). Which line reads as English?",
+        "check": {
+          "out": "^5 HELLO$",
+          "code": "for "
+        }
+      }
+    ]
+  },
+  "idea": [
+    "A cipher turns a message into nonsense with a method and a key; only someone with the key turns it back.",
+    "Assume the enemy knows the method. Security rests on the key, so there must be far too many keys to try."
+  ],
+  "mechanism": {
+    "text": [
+      "The Caesar cipher has 25 useful keys, so trying every one (a brute-force attack) cracks it at once. Swapping letters at random instead gives about 400 million billion billion keys, yet it still falls to letter counting: E is the commonest letter in English text.",
+      "This is Kerckhoffs's principle (1883): a cipher must stay safe even when everything except the key is public. Modern ciphers such as AES are published in full and studied by everyone.",
+      "AES-128 has a 128-bit key: 2 to the power 128 keys. At a trillion guesses a second, trying them all takes about 10 billion billion years, around a billion times the age of the universe."
+    ],
+    "equation": {
+      "code": "chr((ord(ch) - 65 + key) % 26 + 65)\n# ord(\"A\") is 65: subtract it to get 0-25, add the key,\n# % 26 wraps past Z back to A, add 65 to get a letter again",
+      "caption": "The whole Caesar cipher in one line: letters as numbers, shifted and wrapped."
+    },
+    "figure": {
+      "tool": "python",
+      "code": "print(2 ** 128)",
+      "output": "340282366920938463463374607431768211456",
+      "caption": "How many keys a 128-bit key allows. Compare 25."
+    }
+  },
+  "try": {
+    "q": "Nobody knew Caesar's key. So why does his cipher fail?",
+    "a": [
+      "There are only 25 keys, so the key does not need to be known: trying them all takes minutes by hand and a blink by loop.",
+      "A good cipher has so many keys that trying them all would outlast the universe, and leaves no pattern like letter counts to shortcut it."
+    ]
+  },
+  "practice": {
+    "need": 3,
+    "bank": [
+      {
+        "q": "What does % 26 do in the Caesar code?",
+        "opts": [
+          "Divides by 26",
+          "Wraps past Z back to A",
+          "Makes capitals",
+          "Counts letters"
+        ],
+        "a": 1,
+        "why": "The remainder after dividing by 26 keeps the number between 0 and 25."
+      },
+      {
+        "q": "Kerckhoffs's principle says a cipher should be safe even if the enemy knows...",
+        "opts": [
+          "The key",
+          "Everything except the key",
+          "Nothing",
+          "The message"
+        ],
+        "a": 1,
+        "why": "Methods leak; keys can be changed."
+      },
+      {
+        "q": "Trying every possible key is called...",
+        "opts": [
+          "A brute-force attack",
+          "Hashing",
+          "Phishing",
+          "A merge"
+        ],
+        "a": 0,
+        "why": "It works whenever the keys are few enough."
+      },
+      {
+        "q": "Why does a random letter-swap cipher fall, despite its huge number of keys?",
+        "opts": [
+          "It is too slow",
+          "Letter frequencies show through: the commonest letter is probably E",
+          "The key is printed on it",
+          "It only works on numbers"
+        ],
+        "a": 1,
+        "why": "A huge key count is necessary, not enough: the output must also hide patterns."
+      },
+      {
+        "q": "How many keys does a 128-bit key allow?",
+        "opts": [
+          "128",
+          "128 squared",
+          "2 to the power 128",
+          "1 million"
+        ],
+        "a": 2,
+        "why": "Each extra bit doubles the count: about 3.4 times 10 to the 38."
+      },
+      {
+        "q": "shift(\"KHOOR\", -3) returns...",
+        "opts": [
+          "NKRRU",
+          "HELLO",
+          "KHOOR",
+          "An error"
+        ],
+        "a": 1,
+        "why": "Shifting back by the key undoes it."
+      }
+    ]
+  },
+  "mission": {
+    "heading": "Pencil mission",
+    "task": "Write a short sentence with a Caesar shift of your choosing and hand it to someone with only the word Caesar. Time how long they take to crack it. Then draw a letter-frequency bar chart of your secret: which letter is tallest, and which plain letter does it stand for?",
+    "solution": [
+      {
+        "t": "Most people crack a short Caesar message in a few minutes by trying shifts on the first word."
+      },
+      {
+        "t": "The tallest bar is usually the letter that E was shifted to. That one clue gives away the key."
+      }
+    ]
+  },
+  "threads": [
+    {
+      "id": "s1-xor-and-pads",
+      "label": "A cipher with as many keys as you like"
+    },
+    {
+      "id": "h0-bits",
+      "label": "Bits and binary"
+    }
+  ],
+  "reading": [
+    {
+      "cite": "Simon Singh, The Code Book (1999).",
+      "note": "The history of secret writing from Caesar to public keys, very readable."
+    }
+  ]
+}

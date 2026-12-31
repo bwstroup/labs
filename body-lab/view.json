@@ -1,0 +1,15 @@
+{
+  "code": "WGT-120",
+  "name": "Body Lab",
+  "world": "Body Lab",
+  "learners": [
+    "felix"
+  ],
+  "domains": [
+    "LS"
+  ],
+  "engine": null,
+  "status": "Active",
+  "mergedInto": null,
+  "concepts": []
+}

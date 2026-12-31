@@ -1,0 +1,16 @@
+{
+  "code": "WGT-126",
+  "name": "Chess Lab",
+  "world": "Chess Lab",
+  "learners": [
+    "felix",
+    "bryan"
+  ],
+  "domains": [
+    "LG"
+  ],
+  "engine": null,
+  "status": "Active",
+  "mergedInto": null,
+  "concepts": []
+}

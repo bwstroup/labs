@@ -1,0 +1,102 @@
+{
+ "id": "p4-double-slit",
+ "module": "P4",
+ "title": "One electron at a time through two slits",
+ "level": "L2",
+ "prereqs": [
+  {
+   "id": "p3-interference",
+   "label": "Interference: light through two slits"
+  },
+  {
+   "id": "p4-quanta",
+   "label": "Energy in whole units"
+  }
+ ],
+ "interactive": {
+  "tool": "graph",
+  "model": "electron-hits",
+  "n": 300,
+  "watch": "no",
+  "caption": "Fig. 1 · Electrons through two slits, one at a time. Below: the count, and the prediction.",
+  "eqCaption": "Chance of landing at each place on the screen."
+ },
+ "idea": [
+  "Each electron arrives at one spot, like a particle. Yet thousands of them, sent one at a time, build up the bands of a wave.",
+  "Look to see which slit each one uses, and the bands vanish."
+ ],
+ "mechanism": {
+  "text": [
+   "Each possible route has a number, its amplitude. The chance of landing at a place is the size of the summed amplitudes, squared. With two routes the cross term makes bands; finding out the route removes it."
+  ],
+  "equation": {
+   "tex": "\\begin{gathered}P = |\\psi_1 + \\psi_2|^2\\\\ \\text{seen: } P = |\\psi_1|^2 + |\\psi_2|^2\\end{gathered}",
+   "caption": "Add the amplitudes, then square, when nothing records the route; add the chances when something does."
+  },
+  "figure": {
+   "tool": "graph",
+   "model": "electron-hits",
+   "n": 3000,
+   "watch": "yes",
+   "caption": "Detector on, 3000 electrons: one smooth hump, no bands.",
+   "alt": "A screen of evenly scattered dots and a single smooth hump below"
+  }
+ },
+ "try": {
+  "q": "The electrons are sent with a second or more between them, so only one is ever in the apparatus. Could the bands come from electrons getting in each other's way?",
+  "a": [
+   "No. There is never a second electron to interfere with.",
+   "Each electron's amplitude goes through both slits and interferes with itself; the bands only show once many single dots are added up."
+  ]
+ },
+ "mission": {
+  "task": "An electron is accelerated through 100 V. Find its wavelength, then the spacing of the bands it would make through slits 1 micrometre apart onto a screen 1 m away.",
+  "solution": [
+   {
+    "eq": {
+     "tex": "\\begin{gathered}p = \\sqrt{2meV}\\\\ = 5.40\\times10^{-24}\\ \\text{kg m/s}\\end{gathered}",
+     "caption": "Motion energy eV equals p squared over 2m, with m = 9.11e-31 kg, e = 1.60e-19 C and V = 100 V."
+    }
+   },
+   {
+    "eq": {
+     "tex": "\\begin{gathered}\\lambda = \\frac{h}{p} = \\frac{6.63\\times10^{-34}}{5.40\\times10^{-24}}\\\\ = 0.123\\ \\text{nm}\\end{gathered}",
+     "caption": "De Broglie's rule: the wavelength of a particle is h over its momentum."
+    }
+   },
+   {
+    "eq": {
+     "tex": "\\begin{gathered}\\Delta y = \\frac{\\lambda D}{d}\\\\ = \\frac{(0.123\\ \\text{nm})(1\\ \\text{m})}{1\\ \\mu\\text{m}}\\\\ = 0.12\\ \\text{mm}\\end{gathered}",
+     "caption": "The same band spacing as for light."
+    }
+   }
+  ]
+ },
+ "threads": [
+  {
+   "id": "p4-uncertainty",
+   "label": "Why watching the slit blurs the bands"
+  },
+  {
+   "id": "p4-path-integral",
+   "label": "Every route counts: the sum over paths"
+  }
+ ],
+ "reading": [
+  {
+   "cite": "Richard Feynman, The Feynman Lectures on Physics, Volume III, chapter 1: Quantum Behavior.",
+   "url": "https://www.feynmanlectures.caltech.edu/III_01.html",
+   "note": "Free to read online. The whole card in Feynman's words."
+  },
+  {
+   "cite": "Akira Tonomura and others, Demonstration of single-electron buildup of an interference pattern, American Journal of Physics 57, 117 (1989).",
+   "note": "The real experiment, with photographs after 10, 200, 6000 and 70 000 electrons."
+  }
+ ],
+ "extend": {
+  "text": [
+   "Tonomura's team at Hitachi used electrons at 50 kV, with a wavelength of 5.4 picometres, and an electron biprism in place of two slits. Fewer than one electron was in the column at a time.",
+   "Feynman called this the only mystery of quantum mechanics. Nobody explains how the electron goes through; the rule of adding amplitudes simply predicts every result."
+  ]
+ }
+}

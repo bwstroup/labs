@@ -1,0 +1,50 @@
+{
+  "code": "LS.ANM.01",
+  "title": "Animal tracks",
+  "domain": "LS",
+  "strand": "ANM",
+  "status": "pilot",
+  "updated": "2026-12-12",
+  "idea": "Animals leave footprints, and the shape of a footprint tells you what kind of animal walked there. Flying animals leave none in the air.",
+  "prereqs": [],
+  "leadsTo": [],
+  "modes": [
+    "footprints to look at",
+    "his own footprints in sand or snow",
+    "toy animal feet pressed in play-dough",
+    "spoken: three toes, round foot"
+  ],
+  "mixups": [
+    {
+      "id": "size-only",
+      "text": "Matches by size, not shape.",
+      "hint": "Count the toes. Is it round or pointy?"
+    },
+    {
+      "id": "fliers",
+      "text": "Expects a flying animal to leave tracks in the air.",
+      "hint": "It flies, so it leaves no footprints up there."
+    }
+  ],
+  "levels": {
+    "0": {
+      "ican": "I can find who made the footprints."
+    },
+    "1": {
+      "ican": "I can read a trail: walking or running, one animal or two."
+    },
+    "2": {
+      "ican": "I can identify common local animal tracks."
+    },
+    "3": {
+      "ican": "I can infer size and speed from a trackway."
+    },
+    "4": {
+      "ican": "I can use trace fossils as evidence of behaviour."
+    },
+    "5": {
+      "ican": "Ichnology: trace fossils and what they record."
+    }
+  },
+  "credits": []
+}

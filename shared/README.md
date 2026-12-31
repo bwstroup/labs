@@ -5,9 +5,11 @@ Parts that more than one app uses, kept once. Apps link to them with `../shared/
 | Folder | What it is | Used by |
 |---|---|---|
 | `engine/` | The study-app engine, by version (`engine/v1/`): shell, card blocks, graph playground and slider models, Pencil pad with label-the-diagram, KaTeX equations, the Lab Design Sheet look. Its own `README.md`, `CHANGELOG.md` and `VERSION`. | Matter and Motion, Code Lab; Life Lab next |
+| `concepts/` | The concept library: one file per concept (`ma/MA.CHG.01.json`), with its idea, an I-can line per level 0 to 5, practice numbers, common mix-ups and credits. `concepts/concepts.js` loads concepts and a learner for an app. The single source of truth for what is taught (SOP-012). | Vroom Garage, Orbit Lab (pilot) |
+| `learners/` | One small file per learner: level per domain, interests, access needs. Public, so nothing private. | The concept loader |
 | `content/index.json` | The address book: every study card's address (`app/module/card`) mapped to its file or an outside link. Built by `tools/build_index.py`. | The engine, for chips between apps |
+| `vendor/` | Third-party code, copied in with its licence, never loaded from a CDN. `vendor/katex/` (MIT), `vendor/maplibre/` (BSD-3-Clause). | The engine (KaTeX), Atlas Lab (MapLibre) |
 | `rig/` | The parts rig: rigid parts and a joint map, assembled and animated on a canvas (`rig/v1/rig.js`), with kits of parts (`rig/kits/bike-rider/`). Its own `README.md`, `CHANGELOG.md`, `VERSION` and baton row. | Energy Lab next (Pedal Power rider) |
-| `vendor/` | Third-party code, copied in with its licence, never loaded from a CDN. `vendor/katex/` (MIT). | The engine |
 
 More folders (core, kids, art) come later, one step at a time, following the shared architecture plan.
 

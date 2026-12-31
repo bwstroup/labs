@@ -1,0 +1,106 @@
+{
+ "id": "b3-organelles",
+ "module": "B3",
+ "title": "Organelles: the cell's rooms",
+ "level": "L1",
+ "prereqs": [],
+ "figure": {
+  "src": "figures/cell.svg",
+  "alt": "An animal cell with its nucleus, nucleolus, rough ER, Golgi apparatus, mitochondria, lysosomes and plasma membrane labelled.",
+  "caption": "Fig. 1 · An animal cell, simplified. In a real cell, proteins crowd the space between the organelles.",
+  "credit": "Hand-built SVG for Life Lab · Code"
+ },
+ "idea": [
+  "The cell of an animal, plant or fungus is divided into rooms walled by membrane, each with its own chemistry.",
+  "The nucleus keeps the DNA, mitochondria make most of the ATP, and the ER and Golgi build, finish and ship proteins."
+ ],
+ "mechanism": {
+  "text": [
+   "The nucleus holds the DNA and copies it into RNA; the nucleolus inside it makes ribosomes. Ribosomes on the rough ER build proteins that will be shipped out or set into membranes.",
+   "The Golgi apparatus finishes those proteins, adds sugars and sorts them into small bags called vesicles. Lysosomes are bags of digestive enzymes that work only in acid, about pH 5; the cytoplasm is near pH 7.2, so a leak does little harm.",
+   "Mitochondria burn sugar and fat with oxygen to make most of a cell's ATP. They carry their own small loop of DNA, a sign that they began as bacteria living inside another cell."
+  ],
+  "after": [
+   "For scale: a typical animal cell is 10 to 20 µm across. A mitochondrion is about as wide as the bacterium E. coli, which is about 1 µm wide and 2 to 3 µm long."
+  ]
+ },
+ "try": {
+  "q": "A pancreas cell makes digestive enzymes and exports them. Which organelles would you expect it to have plenty of?",
+  "a": [
+   "Rough ER and Golgi apparatus, to build the proteins and package them for export, and plenty of mitochondria to pay for it in ATP."
+  ]
+ },
+ "mission": {
+  "task": "Label the cell from memory: drag each label onto its box, then check.",
+  "mode": "label",
+  "figure": {
+   "src": "figures/cell-blank.svg",
+   "alt": "An animal cell with empty label boxes.",
+   "aspect": 1.7
+  },
+  "labels": [
+   {
+    "text": "nucleus",
+    "x": 0.125,
+    "y": 0.412
+   },
+   {
+    "text": "nucleolus",
+    "x": 0.5,
+    "y": 0.065
+   },
+   {
+    "text": "mitochondrion",
+    "x": 0.14,
+    "y": 0.863
+   },
+   {
+    "text": "rough ER",
+    "x": 0.868,
+    "y": 0.15
+   },
+   {
+    "text": "Golgi apparatus",
+    "x": 0.86,
+    "y": 0.637
+   },
+   {
+    "text": "lysosome",
+    "x": 0.831,
+    "y": 0.912
+   },
+   {
+    "text": "plasma membrane",
+    "x": 0.169,
+    "y": 0.113
+   }
+  ],
+  "answer": {
+   "src": "figures/cell.svg",
+   "alt": "The cell labelled: nucleus, nucleolus, mitochondrion, rough ER, Golgi apparatus, lysosome and plasma membrane.",
+   "caption": "The answer: the seven parts named.",
+   "credit": "Hand-built SVG for Life Lab · Code"
+  }
+ },
+ "threads": [
+  {
+   "id": "b1-electron-transport",
+   "label": "Electron transport"
+  },
+  {
+   "id": "b2-translation",
+   "label": "Translation"
+  },
+  {
+   "id": "b10-food-webs",
+   "label": "Food webs: where the energy goes"
+  }
+ ],
+ "reading": [
+  {
+   "cite": "Bruce Alberts and others, Molecular Biology of the Cell, 4th edition (Garland Science, 2002), chapter 12: The Compartmentalization of Cells.",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK26907/",
+   "note": "A tour of the compartments and how proteins reach them."
+  }
+ ]
+}

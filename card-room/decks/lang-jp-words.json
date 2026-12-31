@@ -1,0 +1,922 @@
+{
+  "id": "lang-jp-words",
+  "tile": "language",
+  "name": "Japanese words",
+  "blurb": "Everyday Japanese words and phrases: give the English, then check the kana and romaji.",
+  "sources": [
+    "Kana & Kanji Study"
+  ],
+  "cards": [
+    {
+      "id": "w-kodomo",
+      "front": "子ども",
+      "back": "child<br>こども · kodomo",
+      "pool": "jp-word",
+      "from": "Kana & Kanji Study · Vocabulary · People"
+    },
+    {
+      "id": "w-okasan",
+      "front": "お母さん",
+      "back": "mother<br>おかあさん · okāsan",
+      "why": "Your own mother, to others: 母 (はは).",
+      "pool": "jp-word",
+      "from": "Kana & Kanji Study · Vocabulary · People"
+    },
+    {
+      "id": "w-otosan",
+      "front": "お父さん",
+      "back": "father<br>おとうさん · otōsan",
+      "why": "Your own father, to others: 父 (ちち).",
+      "pool": "jp-word",
+      "from": "Kana & Kanji Study · Vocabulary · People"
+    },
+    {
+      "id": "w-obasan",
+      "front": "おばあさん",
+      "back": "grandmother<br>obāsan",
+      "why": "Warmer: おばあちゃん.",
+      "pool": "jp-word",
+      "from": "Kana & Kanji Study · Vocabulary · People"
+    },
+    {
+      "id": "w-ojisan",
+      "front": "おじいさん",
+      "back": "grandfather<br>ojīsan",
+      "why": "Warmer: おじいちゃん.",
+      "pool": "jp-word",
+      "from": "Kana & Kanji Study · Vocabulary · People"
+    },
+    {
+      "id": "w-akachan",
+      "front": "赤ちゃん",
+      "back": "baby<br>あかちゃん · akachan",
+      "pool": "jp-word",
+      "from": "Kana & Kanji Study · Vocabulary · People"
+    },
+    {
+      "id": "w-tomodachi",
+      "front": "友達",
+      "back": "friend<br>ともだち · tomodachi",
+      "pool": "jp-word",
+      "from": "Kana & Kanji Study · Vocabulary · People"
+    },
+    {
+      "id": "w-sensei",
+      "front": "先生",
+      "back": "teacher<br>せんせい · sensei",
+      "why": "Also used for doctors.",
+      "pool": "jp-word",
+      "from": "Kana & Kanji Study · Vocabulary · People"
+    },
+    {
+      "id": "w-joshi",
+      "front": "上司",
+      "back": "boss<br>じょうし · jōshi",
+      "why": "Addressed by title, e.g. 部長 (buchō).",
+      "pool": "jp-word",
+      "from": "Kana & Kanji Study · Vocabulary · People"
+    },
+    {
+      "id": "w-oishasan",
+      "front": "お医者さん",
+      "back": "doctor<br>おいしゃさん · oishasan",
+      "pool": "jp-word",
+      "from": "Kana & Kanji Study · Vocabulary · People"
+    },
+    {
+      "id": "w-ten-in",
+      "front": "店員",
+      "back": "shop clerk<br>てんいん · ten'in",
+      "pool": "jp-word",
+      "from": "Kana & Kanji Study · Vocabulary · People"
+    },
+    {
+      "id": "w-ohayo-gozaimasu",
+      "front": "おはようございます",
+      "back": "Good morning<br>ohayō gozaimasu",
+      "pool": "jp-word",
+      "from": "Kana & Kanji Study · Vocabulary · Greetings"
+    },
+    {
+      "id": "w-konnichiwa",
+      "front": "こんにちは",
+      "back": "Hello / good afternoon<br>konnichiwa",
+      "why": "The final は is read “wa.”.",
+      "pool": "jp-word",
+      "from": "Kana & Kanji Study · Vocabulary · Greetings"
+    },
+    {
+      "id": "w-konbanwa",
+      "front": "こんばんは",
+      "back": "Good evening<br>konbanwa",
+      "pool": "jp-word",
+      "from": "Kana & Kanji Study · Vocabulary · Greetings"
+    },
+    {
+      "id": "w-oyasuminasai",
+      "front": "おやすみなさい",
+      "back": "Good night<br>oyasuminasai",
+      "pool": "jp-word",
+      "from": "Kana & Kanji Study · Vocabulary · Greetings"
+    },
+    {
+      "id": "w-arigato-gozaimasu",
+      "front": "ありがとうございます",
+      "back": "Thank you (polite)<br>arigatō gozaimasu",
+      "pool": "jp-word",
+      "from": "Kana & Kanji Study · Vocabulary · Greetings"
+    },
+    {
+      "id": "w-sumimasen",
+      "front": "すみません",
+      "back": "Excuse me / sorry<br>sumimasen",
+      "pool": "jp-word",
+      "from": "Kana & Kanji Study · Vocabulary · Greetings"
+    },
+    {
+      "id": "w-kyo",
+      "front": "今日",
+      "back": "today<br>きょう · kyō",
+      "pool": "jp-word",
+      "from": "Kana & Kanji Study · Vocabulary · Time words"
+    },
+    {
+      "id": "w-kino",
+      "front": "昨日",
+      "back": "yesterday<br>きのう · kinō",
+      "pool": "jp-word",
+      "from": "Kana & Kanji Study · Vocabulary · Time words"
+    },
+    {
+      "id": "w-ashita",
+      "front": "明日",
+      "back": "tomorrow<br>あした · ashita",
+      "pool": "jp-word",
+      "from": "Kana & Kanji Study · Vocabulary · Time words"
+    },
+    {
+      "id": "w-kesa",
+      "front": "今朝",
+      "back": "this morning<br>けさ · kesa",
+      "pool": "jp-word",
+      "from": "Kana & Kanji Study · Vocabulary · Time words"
+    },
+    {
+      "id": "w-kon-ya",
+      "front": "今夜",
+      "back": "tonight<br>こんや · kon'ya",
+      "pool": "jp-word",
+      "from": "Kana & Kanji Study · Vocabulary · Time words"
+    },
+    {
+      "id": "w-ima",
+      "front": "今",
+      "back": "now<br>いま · ima",
+      "pool": "jp-word",
+      "from": "Kana & Kanji Study · Vocabulary · Time words"
+    },
+    {
+      "id": "w-atode",
+      "front": "後で",
+      "back": "later<br>あとで · atode",
+      "pool": "jp-word",
+      "from": "Kana & Kanji Study · Vocabulary · Time words"
+    },
+    {
+      "id": "w-mae-ni",
+      "front": "前に",
+      "back": "previously<br>まえに · mae ni",
+      "pool": "jp-word",
+      "from": "Kana & Kanji Study · Vocabulary · Time words"
+    },
+    {
+      "id": "w-saikin",
+      "front": "最近",
+      "back": "recently<br>さいきん · saikin",
+      "pool": "jp-word",
+      "from": "Kana & Kanji Study · Vocabulary · Time words"
+    },
+    {
+      "id": "w-itsuka",
+      "front": "いつか",
+      "back": "someday<br>itsuka",
+      "pool": "jp-word",
+      "from": "Kana & Kanji Study · Vocabulary · Time words"
+    },
+    {
+      "id": "w-mada",
+      "front": "まだ",
+      "back": "still / not yet<br>mada",
+      "pool": "jp-word",
+      "from": "Kana & Kanji Study · Vocabulary · Time words"
+    },
+    {
+      "id": "w-sugu-ni",
+      "front": "すぐに",
+      "back": "soon, right away<br>sugu ni",
+      "pool": "jp-word",
+      "from": "Kana & Kanji Study · Vocabulary · Time words"
+    },
+    {
+      "id": "w-tokidoki",
+      "front": "時々",
+      "back": "sometimes<br>ときどき · tokidoki",
+      "pool": "jp-word",
+      "from": "Kana & Kanji Study · Vocabulary · How often"
+    },
+    {
+      "id": "w-tsujo",
+      "front": "通常",
+      "back": "normally<br>つうじょう · tsūjō",
+      "pool": "jp-word",
+      "from": "Kana & Kanji Study · Vocabulary · How often"
+    },
+    {
+      "id": "w-tabun",
+      "front": "多分",
+      "back": "probably<br>たぶん · tabun",
+      "pool": "jp-word",
+      "from": "Kana & Kanji Study · Vocabulary · How often"
+    },
+    {
+      "id": "w-mainichi",
+      "front": "毎日",
+      "back": "every day<br>まいにち · mainichi",
+      "pool": "jp-word",
+      "from": "Kana & Kanji Study · Vocabulary · How often"
+    },
+    {
+      "id": "w-chodo",
+      "front": "丁度",
+      "back": "exactly<br>ちょうど · chōdo",
+      "pool": "jp-word",
+      "from": "Kana & Kanji Study · Vocabulary · How often"
+    },
+    {
+      "id": "w-daitai",
+      "front": "大体",
+      "back": "mostly, roughly<br>だいたい · daitai",
+      "pool": "jp-word",
+      "from": "Kana & Kanji Study · Vocabulary · How often"
+    },
+    {
+      "id": "w-maishu",
+      "front": "毎週",
+      "back": "every week<br>まいしゅう · maishū",
+      "pool": "jp-word",
+      "from": "Kana & Kanji Study · Vocabulary · How often"
+    },
+    {
+      "id": "w-maitoshi",
+      "front": "毎年",
+      "back": "every year<br>まいとし · maitoshi",
+      "pool": "jp-word",
+      "from": "Kana & Kanji Study · Vocabulary · How often"
+    },
+    {
+      "id": "w-maitsuki",
+      "front": "毎月",
+      "back": "every month<br>まいつき · maitsuki",
+      "pool": "jp-word",
+      "from": "Kana & Kanji Study · Vocabulary · How often"
+    },
+    {
+      "id": "w-daibu",
+      "front": "大分",
+      "back": "considerably, much<br>だいぶ · daibu",
+      "pool": "jp-word",
+      "from": "Kana & Kanji Study · Vocabulary · How often"
+    },
+    {
+      "id": "w-maikai",
+      "front": "毎回",
+      "back": "every time<br>まいかい · maikai",
+      "pool": "jp-word",
+      "from": "Kana & Kanji Study · Vocabulary · How often"
+    },
+    {
+      "id": "w-kanarazu",
+      "front": "必ず",
+      "back": "definitely, without fail<br>かならず · kanarazu",
+      "pool": "jp-word",
+      "from": "Kana & Kanji Study · Vocabulary · How often"
+    },
+    {
+      "id": "w-okii",
+      "front": "大きい",
+      "back": "big<br>おおきい · ōkii",
+      "pool": "jp-word",
+      "from": "Kana & Kanji Study · Vocabulary · Adjectives"
+    },
+    {
+      "id": "w-chiisai",
+      "front": "小さい",
+      "back": "small<br>ちいさい · chiisai",
+      "pool": "jp-word",
+      "from": "Kana & Kanji Study · Vocabulary · Adjectives"
+    },
+    {
+      "id": "w-hiroi",
+      "front": "広い",
+      "back": "wide, spacious<br>ひろい · hiroi",
+      "pool": "jp-word",
+      "from": "Kana & Kanji Study · Vocabulary · Adjectives"
+    },
+    {
+      "id": "w-semai",
+      "front": "狭い",
+      "back": "narrow, cramped<br>せまい · semai",
+      "pool": "jp-word",
+      "from": "Kana & Kanji Study · Vocabulary · Adjectives"
+    },
+    {
+      "id": "w-omoi",
+      "front": "重い",
+      "back": "heavy<br>おもい · omoi",
+      "pool": "jp-word",
+      "from": "Kana & Kanji Study · Vocabulary · Adjectives"
+    },
+    {
+      "id": "w-karui",
+      "front": "軽い",
+      "back": "light<br>かるい · karui",
+      "pool": "jp-word",
+      "from": "Kana & Kanji Study · Vocabulary · Adjectives"
+    },
+    {
+      "id": "w-takai",
+      "front": "高い",
+      "back": "tall, high; expensive<br>たかい · takai",
+      "pool": "jp-word",
+      "from": "Kana & Kanji Study · Vocabulary · Adjectives"
+    },
+    {
+      "id": "w-hikui",
+      "front": "低い",
+      "back": "low, short<br>ひくい · hikui",
+      "pool": "jp-word",
+      "from": "Kana & Kanji Study · Vocabulary · Adjectives"
+    },
+    {
+      "id": "w-yoi-ii",
+      "front": "良い",
+      "back": "good<br>よい / いい · yoi / ii",
+      "why": "いい is the everyday spoken form.",
+      "pool": "jp-word",
+      "from": "Kana & Kanji Study · Vocabulary · Adjectives"
+    },
+    {
+      "id": "w-warui",
+      "front": "悪い",
+      "back": "bad<br>わるい · warui",
+      "pool": "jp-word",
+      "from": "Kana & Kanji Study · Vocabulary · Adjectives"
+    },
+    {
+      "id": "w-chikai",
+      "front": "近い",
+      "back": "close<br>ちかい · chikai",
+      "pool": "jp-word",
+      "from": "Kana & Kanji Study · Vocabulary · Adjectives"
+    },
+    {
+      "id": "w-toi",
+      "front": "遠い",
+      "back": "far<br>とおい · tōi",
+      "pool": "jp-word",
+      "from": "Kana & Kanji Study · Vocabulary · Adjectives"
+    },
+    {
+      "id": "w-oi",
+      "front": "多い",
+      "back": "many<br>おおい · ōi",
+      "pool": "jp-word",
+      "from": "Kana & Kanji Study · Vocabulary · Adjectives"
+    },
+    {
+      "id": "w-sukunai",
+      "front": "少ない",
+      "back": "few<br>すくない · sukunai",
+      "pool": "jp-word",
+      "from": "Kana & Kanji Study · Vocabulary · Adjectives"
+    },
+    {
+      "id": "w-utsukushii",
+      "front": "美しい",
+      "back": "beautiful<br>うつくしい · utsukushii",
+      "pool": "jp-word",
+      "from": "Kana & Kanji Study · Vocabulary · Adjectives"
+    },
+    {
+      "id": "w-minikui",
+      "front": "醜い",
+      "back": "ugly<br>みにくい · minikui",
+      "pool": "jp-word",
+      "from": "Kana & Kanji Study · Vocabulary · Adjectives"
+    },
+    {
+      "id": "w-subarashii",
+      "front": "素晴らしい",
+      "back": "wonderful, great<br>すばらしい · subarashii",
+      "pool": "jp-word",
+      "from": "Kana & Kanji Study · Vocabulary · Adjectives"
+    },
+    {
+      "id": "w-hidoi",
+      "front": "酷い",
+      "back": "awful, cruel<br>ひどい · hidoi",
+      "pool": "jp-word",
+      "from": "Kana & Kanji Study · Vocabulary · Adjectives"
+    },
+    {
+      "id": "w-koka-na",
+      "front": "高価な",
+      "back": "expensive<br>こうかな · kōka na",
+      "why": "な-adjective.",
+      "pool": "jp-word",
+      "from": "Kana & Kanji Study · Vocabulary · Adjectives"
+    },
+    {
+      "id": "w-yasui",
+      "front": "安い",
+      "back": "cheap<br>やすい · yasui",
+      "pool": "jp-word",
+      "from": "Kana & Kanji Study · Vocabulary · Adjectives"
+    },
+    {
+      "id": "w-taberu",
+      "front": "食べる",
+      "back": "to eat<br>たべる · taberu",
+      "why": "Ru-verb (ichidan, group 2): drop る and add ます.",
+      "pool": "jp-word",
+      "from": "Kana & Kanji Study · Vocabulary · Verbs: ru-verbs"
+    },
+    {
+      "id": "w-miru",
+      "front": "見る",
+      "back": "to see<br>みる · miru",
+      "why": "Ru-verb (ichidan, group 2): drop る and add ます.",
+      "pool": "jp-word",
+      "from": "Kana & Kanji Study · Vocabulary · Verbs: ru-verbs"
+    },
+    {
+      "id": "w-neru",
+      "front": "寝る",
+      "back": "to sleep<br>ねる · neru",
+      "why": "Ru-verb (ichidan, group 2): drop る and add ます.",
+      "pool": "jp-word",
+      "from": "Kana & Kanji Study · Vocabulary · Verbs: ru-verbs"
+    },
+    {
+      "id": "w-okiru",
+      "front": "起きる",
+      "back": "to wake up; to occur<br>おきる · okiru",
+      "why": "Ru-verb (ichidan, group 2): drop る and add ます.",
+      "pool": "jp-word",
+      "from": "Kana & Kanji Study · Vocabulary · Verbs: ru-verbs"
+    },
+    {
+      "id": "w-kangaeru",
+      "front": "考える",
+      "back": "to think<br>かんがえる · kangaeru",
+      "why": "Ru-verb (ichidan, group 2): drop る and add ます.",
+      "pool": "jp-word",
+      "from": "Kana & Kanji Study · Vocabulary · Verbs: ru-verbs"
+    },
+    {
+      "id": "w-oshieru",
+      "front": "教える",
+      "back": "to teach; to tell<br>おしえる · oshieru",
+      "why": "Ru-verb (ichidan, group 2): drop る and add ます.",
+      "pool": "jp-word",
+      "from": "Kana & Kanji Study · Vocabulary · Verbs: ru-verbs"
+    },
+    {
+      "id": "w-deru",
+      "front": "出る",
+      "back": "to come out, leave<br>でる · deru",
+      "why": "Ru-verb (ichidan, group 2): drop る and add ます.",
+      "pool": "jp-word",
+      "from": "Kana & Kanji Study · Vocabulary · Verbs: ru-verbs"
+    },
+    {
+      "id": "w-iru",
+      "front": "いる",
+      "back": "to exist (people, animals)<br>iru",
+      "why": "Ru-verb (ichidan, group 2): drop る and add ます.",
+      "pool": "jp-word",
+      "from": "Kana & Kanji Study · Vocabulary · Verbs: ru-verbs"
+    },
+    {
+      "id": "w-hanasu",
+      "front": "話す",
+      "back": "to speak<br>はなす · hanasu",
+      "why": "U-verb (godan, group 1): the last sound shifts to the i-row before ます.",
+      "pool": "jp-word",
+      "from": "Kana & Kanji Study · Vocabulary · Verbs: u-verbs"
+    },
+    {
+      "id": "w-kiku",
+      "front": "聞く",
+      "back": "to listen; to ask<br>きく · kiku",
+      "why": "U-verb (godan, group 1): the last sound shifts to the i-row before ます.",
+      "pool": "jp-word",
+      "from": "Kana & Kanji Study · Vocabulary · Verbs: u-verbs"
+    },
+    {
+      "id": "w-oyogu",
+      "front": "泳ぐ",
+      "back": "to swim<br>およぐ · oyogu",
+      "why": "U-verb (godan, group 1): the last sound shifts to the i-row before ます.",
+      "pool": "jp-word",
+      "from": "Kana & Kanji Study · Vocabulary · Verbs: u-verbs"
+    },
+    {
+      "id": "w-asobu",
+      "front": "遊ぶ",
+      "back": "to play<br>あそぶ · asobu",
+      "why": "U-verb (godan, group 1): the last sound shifts to the i-row before ます.",
+      "pool": "jp-word",
+      "from": "Kana & Kanji Study · Vocabulary · Verbs: u-verbs"
+    },
+    {
+      "id": "w-matsu",
+      "front": "待つ",
+      "back": "to wait<br>まつ · matsu",
+      "why": "U-verb (godan, group 1): the last sound shifts to the i-row before ます.",
+      "pool": "jp-word",
+      "from": "Kana & Kanji Study · Vocabulary · Verbs: u-verbs"
+    },
+    {
+      "id": "w-nomu",
+      "front": "飲む",
+      "back": "to drink<br>のむ · nomu",
+      "why": "U-verb (godan, group 1): the last sound shifts to the i-row before ます.",
+      "pool": "jp-word",
+      "from": "Kana & Kanji Study · Vocabulary · Verbs: u-verbs"
+    },
+    {
+      "id": "w-kau",
+      "front": "買う",
+      "back": "to buy<br>かう · kau",
+      "why": "U-verb (godan, group 1): the last sound shifts to the i-row before ます.",
+      "pool": "jp-word",
+      "from": "Kana & Kanji Study · Vocabulary · Verbs: u-verbs"
+    },
+    {
+      "id": "w-iku",
+      "front": "行く",
+      "back": "to go<br>いく · iku",
+      "why": "U-verb (godan, group 1): the last sound shifts to the i-row before ます.",
+      "pool": "jp-word",
+      "from": "Kana & Kanji Study · Vocabulary · Verbs: u-verbs"
+    },
+    {
+      "id": "w-iru-2",
+      "front": "要る",
+      "back": "to need<br>いる · iru",
+      "why": "Same sound as いる (exist), different verb. Ends in る but is a u-verb (godan, group 1): 帰ります.",
+      "pool": "jp-word",
+      "from": "Kana & Kanji Study · Vocabulary · Verbs: u-verbs"
+    },
+    {
+      "id": "w-kaeru",
+      "front": "帰る",
+      "back": "to go home<br>かえる · kaeru",
+      "why": "Ends in る but is a u-verb (godan, group 1): 帰ります.",
+      "pool": "jp-word",
+      "from": "Kana & Kanji Study · Vocabulary · Verbs: u-verbs"
+    },
+    {
+      "id": "w-kiru",
+      "front": "切る",
+      "back": "to cut<br>きる · kiru",
+      "why": "Ends in る but is a u-verb (godan, group 1): 帰ります.",
+      "pool": "jp-word",
+      "from": "Kana & Kanji Study · Vocabulary · Verbs: u-verbs"
+    },
+    {
+      "id": "w-wakaru",
+      "front": "分かる",
+      "back": "to understand<br>わかる · wakaru",
+      "why": "U-verb (godan, group 1): the last sound shifts to the i-row before ます.",
+      "pool": "jp-word",
+      "from": "Kana & Kanji Study · Vocabulary · Verbs: u-verbs"
+    },
+    {
+      "id": "w-nihon",
+      "front": "日本",
+      "back": "Japan<br>にほん · nihon",
+      "pool": "jp-word",
+      "from": "Kana & Kanji Study · Vocabulary · Places"
+    },
+    {
+      "id": "w-tokyo",
+      "front": "東京",
+      "back": "Tokyo<br>とうきょう · tōkyō",
+      "pool": "jp-word",
+      "from": "Kana & Kanji Study · Vocabulary · Places"
+    },
+    {
+      "id": "w-osaka",
+      "front": "大阪",
+      "back": "Osaka<br>おおさか · ōsaka",
+      "pool": "jp-word",
+      "from": "Kana & Kanji Study · Vocabulary · Places"
+    },
+    {
+      "id": "w-hokkaido",
+      "front": "北海道",
+      "back": "Hokkaido<br>ほっかいどう · hokkaidō",
+      "pool": "jp-word",
+      "from": "Kana & Kanji Study · Vocabulary · Places"
+    },
+    {
+      "id": "w-yama",
+      "front": "山",
+      "back": "mountain<br>やま · yama",
+      "pool": "jp-word",
+      "from": "Kana & Kanji Study · Vocabulary · Nature"
+    },
+    {
+      "id": "w-kawa",
+      "front": "川",
+      "back": "river<br>かわ · kawa",
+      "pool": "jp-word",
+      "from": "Kana & Kanji Study · Vocabulary · Nature"
+    },
+    {
+      "id": "w-ame",
+      "front": "雨",
+      "back": "rain<br>あめ · ame",
+      "pool": "jp-word",
+      "from": "Kana & Kanji Study · Vocabulary · Nature"
+    },
+    {
+      "id": "w-mizu",
+      "front": "水",
+      "back": "water<br>みず · mizu",
+      "pool": "jp-word",
+      "from": "Kana & Kanji Study · Vocabulary · Nature"
+    },
+    {
+      "id": "w-hi",
+      "front": "火",
+      "back": "fire<br>ひ · hi",
+      "pool": "jp-word",
+      "from": "Kana & Kanji Study · Vocabulary · Nature"
+    },
+    {
+      "id": "w-tanbo",
+      "front": "田んぼ",
+      "back": "rice paddy<br>たんぼ · tanbo",
+      "pool": "jp-word",
+      "from": "Kana & Kanji Study · Vocabulary · Nature"
+    },
+    {
+      "id": "w-kome",
+      "front": "米",
+      "back": "rice (uncooked)<br>こめ · kome",
+      "pool": "jp-word",
+      "from": "Kana & Kanji Study · Vocabulary · Food & drink"
+    },
+    {
+      "id": "w-sakana",
+      "front": "魚",
+      "back": "fish<br>さかな · sakana",
+      "pool": "jp-word",
+      "from": "Kana & Kanji Study · Vocabulary · Food & drink"
+    },
+    {
+      "id": "w-sushi",
+      "front": "寿司",
+      "back": "sushi<br>すし · sushi",
+      "pool": "jp-word",
+      "from": "Kana & Kanji Study · Vocabulary · Food & drink"
+    },
+    {
+      "id": "w-niku",
+      "front": "肉",
+      "back": "meat<br>にく · niku",
+      "pool": "jp-word",
+      "from": "Kana & Kanji Study · Vocabulary · Food & drink"
+    },
+    {
+      "id": "w-sake",
+      "front": "酒",
+      "back": "alcohol; sake<br>さけ · sake",
+      "pool": "jp-word",
+      "from": "Kana & Kanji Study · Vocabulary · Food & drink"
+    },
+    {
+      "id": "w-ocha",
+      "front": "お茶",
+      "back": "tea (green tea)<br>おちゃ · ocha",
+      "pool": "jp-word",
+      "from": "Kana & Kanji Study · Vocabulary · Food & drink"
+    },
+    {
+      "id": "w-kuruma",
+      "front": "車",
+      "back": "car<br>くるま · kuruma",
+      "pool": "jp-word",
+      "from": "Kana & Kanji Study · Vocabulary · Things & getting around"
+    },
+    {
+      "id": "w-denki",
+      "front": "電気",
+      "back": "electricity; the lights<br>でんき · denki",
+      "pool": "jp-word",
+      "from": "Kana & Kanji Study · Vocabulary · Things & getting around"
+    },
+    {
+      "id": "w-jitensha",
+      "front": "自転車",
+      "back": "bicycle<br>じてんしゃ · jitensha",
+      "pool": "jp-word",
+      "from": "Kana & Kanji Study · Vocabulary · Things & getting around"
+    },
+    {
+      "id": "w-hikoki",
+      "front": "飛行機",
+      "back": "airplane<br>ひこうき · hikōki",
+      "pool": "jp-word",
+      "from": "Kana & Kanji Study · Vocabulary · Things & getting around"
+    },
+    {
+      "id": "w-otoko",
+      "front": "男",
+      "back": "man<br>おとこ · otoko",
+      "pool": "jp-word",
+      "from": "Kana & Kanji Study · Vocabulary · Things & getting around"
+    },
+    {
+      "id": "w-onna",
+      "front": "女",
+      "back": "woman<br>おんな · onna",
+      "pool": "jp-word",
+      "from": "Kana & Kanji Study · Vocabulary · Things & getting around"
+    },
+    {
+      "id": "w-kimono",
+      "front": "着物",
+      "back": "kimono (formal, silk, layered)<br>きもの · kimono",
+      "pool": "jp-word",
+      "from": "Kana & Kanji Study · Vocabulary · Clothing"
+    },
+    {
+      "id": "w-yukata",
+      "front": "浴衣",
+      "back": "summer cotton robe, single layer<br>ゆかた · yukata",
+      "pool": "jp-word",
+      "from": "Kana & Kanji Study · Vocabulary · Clothing"
+    },
+    {
+      "id": "w-nagajuban",
+      "front": "長襦袢",
+      "back": "under-robe; its collar shows<br>ながじゅばん · nagajuban",
+      "pool": "jp-word",
+      "from": "Kana & Kanji Study · Vocabulary · Clothing"
+    },
+    {
+      "id": "w-obi",
+      "front": "帯",
+      "back": "sash<br>おび · obi",
+      "pool": "jp-word",
+      "from": "Kana & Kanji Study · Vocabulary · Clothing"
+    },
+    {
+      "id": "w-geta",
+      "front": "下駄",
+      "back": "wooden sandals<br>げた · geta",
+      "pool": "jp-word",
+      "from": "Kana & Kanji Study · Vocabulary · Clothing"
+    },
+    {
+      "id": "w-kitsuke",
+      "front": "着付け",
+      "back": "the art of dressing in kimono<br>きつけ · kitsuke",
+      "pool": "jp-word",
+      "from": "Kana & Kanji Study · Vocabulary · Clothing"
+    },
+    {
+      "id": "w-homongi",
+      "front": "訪問着",
+      "back": "semi-formal visiting kimono<br>ほうもんぎ · hōmongi",
+      "pool": "jp-word",
+      "from": "Kana & Kanji Study · Vocabulary · Clothing"
+    },
+    {
+      "id": "w-yabai",
+      "front": "やばい",
+      "back": "awful / amazing / wow<br>yabai",
+      "why": "Casual speech only.",
+      "pool": "jp-word",
+      "from": "Kana & Kanji Study · Vocabulary · Slang"
+    },
+    {
+      "id": "w-majide",
+      "front": "マジで？",
+      "back": "seriously?<br>majide?",
+      "why": "Casual speech only.",
+      "pool": "jp-word",
+      "from": "Kana & Kanji Study · Vocabulary · Slang"
+    },
+    {
+      "id": "w-kimoi",
+      "front": "キモい",
+      "back": "gross, creepy<br>kimoi",
+      "why": "Casual speech only.",
+      "pool": "jp-word",
+      "from": "Kana & Kanji Study · Vocabulary · Slang"
+    },
+    {
+      "id": "w-nja",
+      "front": "んじゃ",
+      "back": "well then…<br>nja",
+      "why": "Casual speech only.",
+      "pool": "jp-word",
+      "from": "Kana & Kanji Study · Vocabulary · Slang"
+    },
+    {
+      "id": "w-sorena",
+      "front": "それな！",
+      "back": "exactly!<br>sorena!",
+      "why": "Casual speech only.",
+      "pool": "jp-word",
+      "from": "Kana & Kanji Study · Vocabulary · Slang"
+    },
+    {
+      "id": "w-ikemen",
+      "front": "イケメン",
+      "back": "handsome guy<br>ikemen",
+      "why": "Casual speech only.",
+      "pool": "jp-word",
+      "from": "Kana & Kanji Study · Vocabulary · Slang"
+    },
+    {
+      "id": "w-hidoi-2",
+      "front": "ひどい",
+      "back": "that's mean<br>hidoi",
+      "why": "Casual speech only.",
+      "pool": "jp-word",
+      "from": "Kana & Kanji Study · Vocabulary · Slang"
+    },
+    {
+      "id": "w-ossu",
+      "front": "オッス",
+      "back": "hey, what's up (guys)<br>ossu",
+      "why": "Casual speech only.",
+      "pool": "jp-word",
+      "from": "Kana & Kanji Study · Vocabulary · Slang"
+    },
+    {
+      "id": "w-saiko",
+      "front": "サイコー",
+      "back": "the best<br>saikō",
+      "why": "Casual speech only.",
+      "pool": "jp-word",
+      "from": "Kana & Kanji Study · Vocabulary · Slang"
+    },
+    {
+      "id": "w-ukeru",
+      "front": "ウケる",
+      "back": "that's hilarious<br>ukeru",
+      "why": "Casual speech only.",
+      "pool": "jp-word",
+      "from": "Kana & Kanji Study · Vocabulary · Slang"
+    },
+    {
+      "id": "w-okini",
+      "front": "おおきに",
+      "back": "thank you<br>ōkini",
+      "why": "Kansai (Osaka) dialect, casual speech.",
+      "pool": "jp-word",
+      "from": "Kana & Kanji Study · Vocabulary · Slang"
+    },
+    {
+      "id": "w-omoroi",
+      "front": "おもろい",
+      "back": "interesting, funny<br>omoroi",
+      "why": "Kansai (Osaka) dialect, casual speech.",
+      "pool": "jp-word",
+      "from": "Kana & Kanji Study · Vocabulary · Slang"
+    },
+    {
+      "id": "w-aho",
+      "front": "あほ",
+      "back": "idiot<br>aho",
+      "why": "Kansai (Osaka) dialect, casual speech.",
+      "pool": "jp-word",
+      "from": "Kana & Kanji Study · Vocabulary · Slang"
+    },
+    {
+      "id": "w-honma",
+      "front": "ほんま？",
+      "back": "really?<br>honma?",
+      "why": "Kansai (Osaka) dialect, casual speech.",
+      "pool": "jp-word",
+      "from": "Kana & Kanji Study · Vocabulary · Slang"
+    }
+  ]
+}

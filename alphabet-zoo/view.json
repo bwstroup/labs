@@ -1,0 +1,16 @@
+{
+  "code": "WGT-101",
+  "name": "Letter Lookout",
+  "world": "Letter Lookout",
+  "learners": [
+    "everett"
+  ],
+  "domains": [
+    "LA",
+    "ES"
+  ],
+  "engine": null,
+  "status": "Active",
+  "mergedInto": null,
+  "concepts": []
+}

@@ -1,0 +1,95 @@
+{
+ "id": "c2-le-chatelier",
+ "module": "C2",
+ "title": "Le Chatelier and the Haber process",
+ "level": "L3",
+ "prereqs": [
+  {
+   "id": "c2-equilibrium",
+   "label": "Equilibrium: the bottom of the free-energy valley"
+  }
+ ],
+ "interactive": {
+  "tool": "graph",
+  "model": "haber",
+  "C": 450,
+  "P": 200,
+  "caption": "Fig. 1 · Ammonia (%) at equilibrium against temperature; faint: 200 bar, a typical plant. Drag the dot.",
+  "eqCaption": "The equilibrium condition for the Haber reaction."
+ },
+ "idea": [
+  "Push an equilibrium and it shifts to take up part of the push. Squeeze it and it moves to the side with fewer gas molecules; heat it and it moves the way that takes in heat.",
+  "Ammonia synthesis turns four gas molecules into two and gives off heat. So high pressure and low temperature both favour ammonia."
+ ],
+ "mechanism": {
+  "text": [
+   "Pressure changes Q, not K: the P squared in the equation falls as P rises, so more ammonia is needed to match K. Temperature changes K itself."
+  ],
+  "equation": {
+   "tex": "\\begin{gathered}\\frac{d\\ln K}{dT} = \\frac{\\Delta H^\\circ}{RT^2}\\end{gathered}",
+   "caption": "Van 't Hoff: K falls with temperature when the reaction gives off heat."
+  },
+  "figure": {
+   "tool": "graph",
+   "model": "haber",
+   "C": 450,
+   "P": 20,
+   "caption": "At 20 bar and 450 °C under 4% ammonia: pressure is what makes the process pay.",
+   "alt": "A falling curve, low, at 20 bar"
+  }
+ },
+ "try": {
+  "q": "Low temperature gives more ammonia at equilibrium. Why do plants run at about 450 °C instead of 300 °C?",
+  "a": [
+   "At 300 °C the reaction on an iron catalyst is far too slow; equilibrium would take days.",
+   "450 °C is a trade between how much you could get and how fast you get it. The gas passes through, ammonia is condensed out, and the rest is recycled."
+  ]
+ },
+ "mission": {
+  "task": "Use the van 't Hoff equation with the enthalpy change −92.2 kJ (for 2 NH₃) to estimate how much K falls from 400 °C to 450 °C, treating the enthalpy change as constant.",
+  "solution": [
+   {
+    "eq": {
+     "tex": "\\begin{gathered}\\ln\\frac{K_2}{K_1} = -\\frac{\\Delta H^\\circ}{R}\\\\ \\times\\left(\\frac{1}{T_2} - \\frac{1}{T_1}\\right)\\end{gathered}",
+     "caption": "Integrate van 't Hoff between the two temperatures."
+    }
+   },
+   {
+    "eq": {
+     "tex": "\\begin{gathered}= \\frac{92\\,200}{8.314}\\left(\\frac{1}{723} - \\frac{1}{673}\\right)\\\\ = -1.14,\\quad \\frac{K_2}{K_1} = 0.32\\end{gathered}",
+     "caption": "A 50 K rise cuts K to about a third."
+    }
+   },
+   {
+    "t": "The full fit in the model gives 0.28, because the enthalpy change grows more negative at high temperature. Either way, the yield at 200 bar falls from 34.5% to 24.3%."
+   }
+  ]
+ },
+ "threads": [
+  {
+   "id": "c2-catalysts",
+   "label": "Barriers and catalysts"
+  },
+  {
+   "id": "c2-gibbs",
+   "label": "Free energy: heat against spreading"
+  }
+ ],
+ "reading": [
+  {
+   "cite": "Vaclav Smil, Enriching the Earth: Fritz Haber, Carl Bosch, and the Transformation of World Food Production (MIT Press, 2001).",
+   "note": "How the process came to feed about half the world."
+  },
+  {
+   "cite": "Peter Atkins and Julio de Paula, Physical Chemistry, chapters on thermochemistry, chemical equilibrium and kinetics.",
+   "note": "The standard textbook; any recent edition."
+  }
+ ],
+ "extend": {
+  "text": [
+   "Henry Le Chatelier stated the principle in 1884. Fritz Haber made ammonia from the air in 1909; Carl Bosch scaled it up at BASF by 1913. Both won Nobel prizes.",
+   "Fertiliser from the process now grows the food for roughly half the people alive, and the process uses about 1% of the world's energy.",
+   "The model treats the gases as ideal. At 200 bar real gases crowd each other, and measured yields run a few points higher than the curve."
+  ]
+ }
+}

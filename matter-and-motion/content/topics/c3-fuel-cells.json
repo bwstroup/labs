@@ -1,0 +1,92 @@
+{
+ "id": "c3-fuel-cells",
+ "module": "C3",
+ "title": "Fuel cells: work from chemistry without the Carnot limit",
+ "level": "L3",
+ "prereqs": [
+  {
+   "id": "c3-cells",
+   "label": "Cells and the Nernst equation"
+  },
+  {
+   "id": "p2-engines",
+   "label": "Heat engines and the Carnot limit"
+  }
+ ],
+ "interactive": {
+  "tool": "graph",
+  "model": "fuel-cell",
+  "T": 350,
+  "caption": "Fig. 1 · Most work possible (%): fuel cell dark, heat engine copper (heat out at 300 K). Drag the dot.",
+  "eqCaption": "A fuel cell's limit is free energy over heat."
+ },
+ "idea": [
+  "Burn hydrogen and run an engine on the heat, and Carnot caps the work. A fuel cell skips the heat: the electrons go round the wire as in a battery.",
+  "Its limit is the free energy over the heat of reaction. At room temperature that is over 80%, far above an engine; the two limits meet only near 1280 K."
+ ],
+ "mechanism": {
+  "text": [
+   "Even a perfect cell must shed T times the entropy change as heat, and that share grows with temperature."
+  ],
+  "equation": {
+   "tex": "\\begin{gathered}\\eta_{\\text{cell}} = \\frac{\\Delta G}{\\Delta H} = 1 - \\frac{T\\Delta S}{\\Delta H}\\\\ \\eta_{\\text{Carnot}} = 1 - \\frac{T_c}{T}\\end{gathered}",
+   "caption": "The two ceilings."
+  },
+  "figure": {
+   "tool": "graph",
+   "model": "fuel-cell",
+   "T": 1280,
+   "caption": "Near 1280 K the two ceilings meet: hot solid-oxide cells give up much of their advantage.",
+   "alt": "Two curves crossing near 1280 K"
+  }
+ },
+ "try": {
+  "q": "For hydrogen making liquid water at 25 °C, the free energy is −237.1 kJ/mol and the heat −285.8 kJ/mol, with 2 electrons per molecule. Find the ideal voltage and efficiency.",
+  "a": [
+   "E = 237 100 over (2 × 96 485) = 1.229 V.",
+   "Efficiency at most 237.1 over 285.8 = 83%."
+  ]
+ },
+ "mission": {
+  "task": "A real cell runs at 0.7 V under load. What share of hydrogen's heat of burning (285.8 kJ/mol, equivalent to 1.48 V) does it deliver as electricity, and where does the rest go?",
+  "solution": [
+   {
+    "eq": {
+     "tex": "\\begin{gathered}\\frac{0.7}{1.48} = 47\\%\\end{gathered}",
+     "caption": "Each electron carries 0.7 eV of work instead of 1.48 eV."
+    }
+   },
+   {
+    "t": "The 0.53 V between 1.23 and 0.7 is lost driving the reactions fast (activation), pushing current through the membrane (resistance) and moving gas to the catalyst. The 0.25 V between 1.48 and 1.23 is the T times entropy share no cell can avoid. All of it leaves as heat."
+   }
+  ]
+ },
+ "threads": [
+  {
+   "id": "p2-engines",
+   "label": "Heat engines and the Carnot limit"
+  },
+  {
+   "id": "c2-catalysts",
+   "label": "Barriers and catalysts"
+  }
+ ],
+ "reading": [
+  {
+   "cite": "Peter Atkins, Four Laws That Drive the Universe (Oxford, 2007).",
+   "note": "Free energy as the work a reaction can do."
+  },
+  {
+   "cite": "OpenStax, Chemistry 2e, chapters 11 (solutions), 14 (acid-base equilibria) and 17 (electrochemistry).",
+   "url": "https://openstax.org/details/books/chemistry-2e",
+   "note": "Free to read online."
+  }
+ ],
+ "extend": {
+  "text": [
+   "William Grove built the first fuel cell in 1839. Alkaline fuel cells powered the Apollo spacecraft and gave the crews their drinking water.",
+   "The catalyst matters as much as the thermodynamics: oxygen's half-reaction is slow, and platinum is used to lower its barrier. Much of a cell's lost voltage is that barrier.",
+   "Run backwards, the same cell is an electrolyser that splits water with electricity, one way to store surplus solar or wind power as hydrogen."
+  ]
+ }
+}

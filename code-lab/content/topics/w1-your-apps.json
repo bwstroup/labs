@@ -1,0 +1,219 @@
+{
+  "id": "w1-your-apps",
+  "module": "W1",
+  "title": "How your Labs apps load",
+  "level": "L2",
+  "prereqs": [
+    {
+      "id": "w1-data",
+      "label": "Content from a data file"
+    }
+  ],
+  "predict": {
+    "q": "You open bwstroup.github.io/labs/code-lab/ on the iPad. Where do the files come from?",
+    "opts": [
+      "They were installed on the iPad",
+      "GitHub Pages sends them from the main branch of the labs repo",
+      "Claude makes them fresh each time",
+      "iCloud"
+    ],
+    "a": 1,
+    "why": "Pages publishes main. That is why a change is live only once its pull request is merged."
+  },
+  "interactive": {
+    "tool": "sorter",
+    "goal": "For nine real changes, choose the kind of file you would change.",
+    "caption": "Fig. 1 · Four kinds of file, four jobs. Knowing which one to open is most of the work.",
+    "prompt": "Which file would you change?",
+    "bins": [
+      "The content (.json)",
+      "The look (CSS)",
+      "The behaviour (JavaScript)",
+      "The page itself (index.html)"
+    ],
+    "items": [
+      {
+        "name": "Add a new card to Code Lab",
+        "sub": "content",
+        "a": 0,
+        "why": "A new file in content/topics/, and its id in content/app.json. No code changes."
+      },
+      {
+        "name": "Fix a wrong answer in a practice question",
+        "sub": "content",
+        "a": 0,
+        "why": "Questions, answers and reasons are all in the card's JSON file."
+      },
+      {
+        "name": "Add a credit line for a picture",
+        "sub": "content",
+        "a": 0,
+        "why": "Credits are content. Your rules keep them in data files."
+      },
+      {
+        "name": "Make every button at least 44px tall",
+        "sub": "look",
+        "a": 1,
+        "why": "Sizes, colours and spacing are CSS: app.css in Code Lab."
+      },
+      {
+        "name": "Change the heading colour",
+        "sub": "look",
+        "a": 1,
+        "why": "Colour is CSS. Your design rules say it should come from the design tokens."
+      },
+      {
+        "name": "Make a new kind of lab, like this unit's page editor",
+        "sub": "behaviour",
+        "a": 2,
+        "why": "New behaviour is code: tools.js in Code Lab."
+      },
+      {
+        "name": "Change what happens when a button is tapped",
+        "sub": "behaviour",
+        "a": 2,
+        "why": "Taps are events, and events are handled in JavaScript."
+      },
+      {
+        "name": "Change the name on the browser tab",
+        "sub": "page",
+        "a": 3,
+        "why": "That is the <title> in the head of index.html."
+      },
+      {
+        "name": "Add a new script or style file to the app",
+        "sub": "page",
+        "a": 3,
+        "why": "index.html lists every file the page loads, one <script> or <link> line each."
+      }
+    ]
+  },
+  "idea": [
+    "Opening one of your apps is a chain: GitHub Pages sends index.html, its lines ask for the style and script files, and the scripts fetch the content.",
+    "Your progress never goes back to GitHub. It stays in localStorage in that one browser, which keeps the family's progress private and separate on each device."
+  ],
+  "mechanism": {
+    "text": [
+      "Typing the address makes the browser look up bwstroup.github.io and connect over HTTPS, the padlock from Unit 2. GitHub Pages then sends code-lab/index.html from the labs repo's main branch.",
+      "The browser reads index.html from the top. Each <link> and <script> line asks for another file: the shared engine, app.css, tools.js, hw.js. Then the engine fetches content/app.json and every card file.",
+      "Browsers keep copies of files (a cache) so pages load faster next time. Each address ends in a version such as ?v=v7-2026-12-23, which changes with every release, so a phone holding old copies must fetch the new ones. The content files are fetched with no-cache, so they are always fresh.",
+      "After a merge, Pages usually takes a minute or two to publish. Reload after that and the change is there."
+    ],
+    "equation": {
+      "code": "1  code-lab/index.html          sent by GitHub Pages from main\n2  engine, app.css, tools.js    one <link> or <script> line each\n3  content/app.json             fetched by the engine\n4  content/topics/*.json        one file per card\n5  localStorage                 your progress, on this device only",
+      "caption": "What arrives, in order, when you open Code Lab."
+    }
+  },
+  "try": {
+    "q": "A change to a card was merged a minute ago, and the iPad still shows the old card. Why, and what do you do?",
+    "a": [
+      "Pages may still be publishing: it usually takes a minute or two after the merge.",
+      "Wait, then reload. Card files are fetched fresh each time, and the code files carry a new version in their address, so nothing old is kept."
+    ]
+  },
+  "practice": {
+    "need": 3,
+    "bank": [
+      {
+        "q": "Which file lists every script and style the page loads?",
+        "opts": [
+          "app.json",
+          "index.html",
+          "app.css",
+          "README.md"
+        ],
+        "a": 1,
+        "why": "One <script> or <link> line per file."
+      },
+      {
+        "q": "What is the ?v=... at the end of a file's address for?",
+        "opts": [
+          "Security",
+          "Making the browser fetch a new copy when the version changes",
+          "Tracking visitors",
+          "Nothing"
+        ],
+        "a": 1,
+        "why": "A new address cannot come from an old cached copy."
+      },
+      {
+        "q": "Where is your Code Lab progress saved?",
+        "opts": [
+          "On GitHub",
+          "In localStorage in this browser",
+          "In iCloud",
+          "In app.json"
+        ],
+        "a": 1,
+        "why": "It never leaves the device."
+      },
+      {
+        "q": "Which branch does GitHub Pages publish for labs?",
+        "opts": [
+          "Any branch",
+          "main",
+          "The newest branch",
+          "gh-pages only"
+        ],
+        "a": 1,
+        "why": "That is why work goes live only when it is merged."
+      },
+      {
+        "q": "To add a new word to an app, you change...",
+        "opts": [
+          "The CSS",
+          "The JavaScript",
+          "The content JSON",
+          "index.html"
+        ],
+        "a": 2,
+        "why": "Content lives in data files."
+      },
+      {
+        "q": "Why don't the phone and the iPad share progress?",
+        "opts": [
+          "A bug",
+          "Each browser keeps its own localStorage",
+          "GitHub blocks it",
+          "Progress is not saved"
+        ],
+        "a": 1,
+        "why": "There is no server holding it; that keeps it private."
+      }
+    ]
+  },
+  "mission": {
+    "heading": "Bench mission",
+    "task": "On the Mac, with Safari's developer features on, open bwstroup.github.io/labs/code-lab/, then Develop, Show Web Inspector, the Network tab, and reload. Write down the first five files and find content/app.json.",
+    "solution": [
+      {
+        "t": "index.html comes first, then the files its <link> and <script> lines name: the engine's files, app.css, tools.js, hw.js."
+      },
+      {
+        "t": "content/app.json and the card files come after, because the engine's script asks for them once it runs."
+      }
+    ]
+  },
+  "threads": [
+    {
+      "id": "s1-public-key",
+      "label": "The padlock"
+    },
+    {
+      "id": "g0-tour",
+      "label": "A tour of your own repo"
+    }
+  ],
+  "reading": [
+    {
+      "cite": "GitHub Docs, \"What is GitHub Pages?\".",
+      "note": "How a repo becomes a website.",
+      "url": "https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages"
+    },
+    {
+      "cite": "MDN Web Docs, \"Window: localStorage property\".",
+      "note": "What a page can keep, and where.",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage"
+    }
+  ]
+}

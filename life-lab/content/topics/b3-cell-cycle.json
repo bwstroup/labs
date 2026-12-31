@@ -1,0 +1,73 @@
+{
+ "id": "b3-cell-cycle",
+ "module": "B3",
+ "title": "The cell cycle",
+ "level": "L1",
+ "prereqs": [
+  {
+   "id": "b3-organelles",
+   "label": "Organelles"
+  }
+ ],
+ "interactive": {
+  "tool": "graph",
+  "model": "cell-cycle",
+  "caption": "Fig. 1 · One turn of the cycle for a human cell in culture that divides once a day. Drag the hand round, or use the slider.",
+  "eqCaption": "The four phases add up to one day."
+ },
+ "idea": [
+  "A dividing cell runs a fixed loop: grow, copy its DNA, grow again, then split evenly in two.",
+  "Checkpoints between the stages stop the loop when something is wrong, such as damaged DNA or a chromosome not yet attached."
+ ],
+ "mechanism": {
+  "text": [
+   "For a human cell in culture dividing once a day, G1 takes about 11 hours, S (DNA synthesis) 8, G2 4 and mitosis about 1. G1 varies the most: cells that stop dividing rest in a state called G0, in some cases for years.",
+   "DNA is counted in C, the amount in one set of chromosomes. A body cell starts at 2C, copies up to 4C during S, and each daughter is back to 2C. The chromosome number, 2n (46 in people), stays the same throughout: each copied chromosome stays as two joined sister chromatids until mitosis pulls them apart."
+  ],
+  "after": [
+   "The cell checks at the end of G1 (is it big enough, is the DNA undamaged, is there a signal to divide?), at the end of G2 (is all the DNA copied?), and in mitosis (is every chromosome attached to the spindle?). Many cancers begin when these brakes fail."
+  ]
+ },
+ "try": {
+  "q": "A cell is halfway through S phase. What is its DNA content, and how many chromosomes does it have?",
+  "a": [
+   "3C: halfway from 2C to 4C.",
+   "Still 2n, 46 in a human cell. Copying doubles the DNA in each chromosome, not the number of chromosomes."
+  ]
+ },
+ "mission": {
+  "task": "From memory, draw the cycle as a clock: the four phases with their hours, where the DNA doubles, and where the checkpoints sit. Then check against the answer figure.",
+  "answer": {
+   "src": "figures/cell-cycle-answer.svg",
+   "alt": "A ring split into G1 11 hours, S 8, G2 4 and M 1, with checkpoints at G1 to S and G2 to M.",
+   "caption": "The answer: 11, 8, 4 and 1 hours, with two checkpoints marked.",
+   "credit": "Hand-built SVG for Life Lab · Code"
+  }
+ },
+ "threads": [
+  {
+   "id": "b2-replication-fidelity",
+   "label": "Replication fidelity"
+  },
+  {
+   "id": "b4-stem-cells",
+   "label": "Stem cells"
+  },
+  {
+   "id": "b3-apoptosis",
+   "label": "Apoptosis"
+  }
+ ],
+ "reading": [
+  {
+   "cite": "Geoffrey M. Cooper, The Cell: A Molecular Approach, 2nd edition (Sinauer, 2000): The Eukaryotic Cell Cycle.",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK9876/",
+   "note": "The source of the 11, 8, 4 and 1 hours (also BioNumbers 112260)."
+  },
+  {
+   "cite": "Bruce Alberts and others, Molecular Biology of the Cell, 4th edition (Garland Science, 2002), chapter 17: The Cell Cycle and Programmed Cell Death.",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK26824/",
+   "note": "How the checkpoints work."
+  }
+ ]
+}

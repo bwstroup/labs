@@ -1,0 +1,106 @@
+{
+ "id": "b11-convergence",
+ "module": "B11",
+ "title": "Convergent evolution",
+ "level": "L1",
+ "prereqs": [
+  {
+   "id": "b11-selection",
+   "label": "Selection"
+  }
+ ],
+ "figure": {
+  "src": "figures/convergence.svg",
+  "alt": "Wings of a bird, a bat and an insect, and the camera eyes of a human, with a blind spot, and an octopus, without one",
+  "caption": "Fig. 1 · Three wings and two camera eyes, each evolved on its own.",
+  "credit": "Hand-built SVG for Life Lab · Code"
+ },
+ "idea": [
+  "Unrelated lineages facing the same problem often find the same answer: wings for flying, camera eyes for seeing.",
+  "Look-alike parts can come from separate starts. The details often give it away."
+ ],
+ "mechanism": {
+  "text": [
+   "Bird and bat wings are built on the same arm bones, inherited from a shared four-legged ancestor. But flight evolved separately: birds fly on feathers, bats on skin stretched over long fingers. Insect wings have no bones at all.",
+   "Human and octopus eyes are both cameras with a lens and a retina. In ours the nerve fibres run in front of the retina and leave through it, making a blind spot. In the octopus they run behind, so it has none.",
+   "Parts shared by descent are homologous; parts that look alike from separate starts are convergent."
+  ]
+ },
+ "try": {
+  "q": "Are a bird's wing and a bat's wing homologous or convergent?",
+  "a": [
+   "Both, at different levels. As forelimbs they are homologous: the same bones by descent. As wings they are convergent: flight evolved twice."
+  ]
+ },
+ "mission": {
+  "task": "Label the figure from memory: what each wing is made of, and which eye has a blind spot. Then check.",
+  "mode": "label",
+  "figure": {
+   "src": "figures/convergence-blank.svg",
+   "alt": "Three wings and two eyes with empty label boxes.",
+   "aspect": 1.619
+  },
+  "labels": [
+   {
+    "text": "feathers",
+    "x": 0.118,
+    "y": 0.433
+   },
+   {
+    "text": "skin on long fingers",
+    "x": 0.485,
+    "y": 0.124
+   },
+   {
+    "text": "no bones",
+    "x": 0.912,
+    "y": 0.357
+   },
+   {
+    "text": "arm bones",
+    "x": 0.162,
+    "y": 0.157
+   },
+   {
+    "text": "blind spot",
+    "x": 0.382,
+    "y": 0.619
+   },
+   {
+    "text": "no blind spot",
+    "x": 0.882,
+    "y": 0.607
+   }
+  ],
+  "answer": {
+   "src": "figures/convergence.svg",
+   "alt": "The figure labelled: feathers and arm bones on the bird, skin on long fingers on the bat, no bones in the insect wing, a blind spot in the human eye and none in the octopus eye",
+   "caption": "The answer: six parts named.",
+   "credit": "Hand-built SVG for Life Lab · Code"
+  }
+ },
+ "threads": [
+  {
+   "id": "b11-selection",
+   "label": "Selection"
+  },
+  {
+   "id": "b11-counting-trees",
+   "label": "Building family trees"
+  },
+  {
+   "id": "b7-body-plans",
+   "label": "Body plans"
+  }
+ ],
+ "reading": [
+  {
+   "cite": "Jonathan Losos, Improbable Destinies: Fate, Chance, and the Future of Evolution (Riverhead, 2017).",
+   "note": "How often evolution repeats itself, with lizards and more."
+  },
+  {
+   "cite": "Simon Conway Morris, Life's Solution: Inevitable Humans in a Lonely Universe (Cambridge University Press, 2003).",
+   "note": "A catalogue of convergence."
+  }
+ ]
+}

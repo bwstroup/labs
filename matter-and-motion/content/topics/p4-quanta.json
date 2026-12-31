@@ -1,0 +1,99 @@
+{
+ "id": "p4-quanta",
+ "module": "P4",
+ "title": "Energy in whole units: Planck and Einstein",
+ "level": "L2",
+ "prereqs": [
+  {
+   "id": "p3-light",
+   "label": "Light as a wave of fields"
+  },
+  {
+   "id": "p2-entropy",
+   "label": "Entropy as counting"
+  }
+ ],
+ "interactive": {
+  "tool": "graph",
+  "model": "photoelectric",
+  "m": "sodium",
+  "lam": 450,
+  "caption": "Fig. 1 · Light on a metal. The dot marks the fastest electrons that come out.",
+  "eqCaption": "Energy of one photon, and what the electron keeps."
+ },
+ "idea": [
+  "Light arrives in lumps, photons, and each one carries an energy fixed by its frequency alone.",
+  "Brighter light means more photons, not bigger ones. So dim ultraviolet frees electrons from a metal, and bright red light frees none."
+ ],
+ "mechanism": {
+  "text": [
+   "One photon gives all its energy to one electron. The electron spends a fixed amount, the work function, to get out of the metal and keeps the rest as motion energy. Below that amount nothing comes out, whatever the brightness."
+  ],
+  "equation": {
+   "tex": "\\begin{gathered}E = hf\\\\ K_{\\max} = hf - W\\end{gathered}",
+   "caption": "Photon energy rises in a straight line with frequency; h is Planck's constant, W the work function of the metal."
+  },
+  "figure": {
+   "tool": "graph",
+   "model": "photoelectric",
+   "m": "zinc",
+   "lam": 250,
+   "caption": "Zinc under ultraviolet at 250 nm: photons of 4.96 eV, electrons out with up to 0.63 eV.",
+   "alt": "Three parallel rising lines, one per metal, with a dot on the zinc line"
+  }
+ },
+ "try": {
+  "q": "A dim ultraviolet lamp at 250 nm and a bright red laser at 650 nm both shine on zinc, which needs 4.33 eV. Which one frees electrons, and how fast are the fastest?",
+  "a": [
+   "Only the lamp. Its photons carry 4.96 eV, so electrons leave with up to 0.63 eV, about 470 km/s.",
+   "A red photon carries 1.91 eV. A brighter laser sends more of them, but none is big enough on its own."
+  ]
+ },
+ "mission": {
+  "task": "Robert Millikan stopped the electrons from sodium with 1.85 V under light at 300 nm and with 0.82 V at 400 nm. From these two numbers, find Planck's constant and sodium's work function.",
+  "solution": [
+   {
+    "t": "Turn each wavelength into a frequency with f = c divided by the wavelength: 999 THz and 749 THz. The stopping voltage rises 1.03 V while the frequency rises 250 THz."
+   },
+   {
+    "eq": {
+     "tex": "\\begin{gathered}\\frac{h}{e} = \\frac{1.03\\ \\text{V}}{2.50\\times10^{14}\\ \\text{Hz}}\\\\ = 4.13\\times10^{-15}\\ \\text{V s}\\\\ h = 4.13\\times10^{-15} \\times e\\\\ = 6.62\\times10^{-34}\\ \\text{J s}\\end{gathered}",
+     "caption": "The stopping voltage times the electron's charge is the electron's energy, so the slope of voltage against frequency is h over e."
+    }
+   },
+   {
+    "eq": {
+     "tex": "\\begin{gathered}W = hf - eV_{\\text{stop}}\\\\ = 4.13 - 1.85 = 2.28\\ \\text{eV}\\end{gathered}",
+     "caption": "Work function from either point; the 400 nm point gives the same."
+    }
+   }
+  ]
+ },
+ "threads": [
+  {
+   "id": "p4-atoms",
+   "label": "Why atoms give off only certain colours"
+  },
+  {
+   "id": "p2-boltzmann",
+   "label": "The Boltzmann factor"
+  }
+ ],
+ "reading": [
+  {
+   "cite": "Richard Feynman, QED: The Strange Theory of Light and Matter (Princeton University Press, 1985), chapter 1.",
+   "note": "Photons as lumps, explained without equations."
+  },
+  {
+   "cite": "Richard Feynman, The Feynman Lectures on Physics, Volume I, chapter 42: Applications of Kinetic Theory (sections 42-5 and 42-6, Einstein's laws of radiation).",
+   "url": "https://www.feynmanlectures.caltech.edu/I_42.html",
+   "note": "Free to read online."
+  }
+ ],
+ "extend": {
+  "text": [
+   "Max Planck brought in h in 1900 to fix the colour of glowing hot objects: he had to count energy in whole units of hf, and the counting gave the right curve where smooth energy gave an infinite one. He treated it as a trick.",
+   "Einstein took it literally in 1905: light itself comes in these units. Millikan set out to disprove him and by 1916 had measured h to within half a percent. Einstein's Nobel Prize was for this, not for relativity."
+  ]
+ }
+}

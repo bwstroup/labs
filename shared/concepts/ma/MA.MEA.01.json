@@ -1,0 +1,50 @@
+{
+  "code": "MA.MEA.01",
+  "title": "Compare and order sizes",
+  "domain": "MA",
+  "strand": "MEA",
+  "status": "pilot",
+  "updated": "2026-12-12",
+  "idea": "Things can be compared by size: smaller, bigger, the same. Three or more things can be put in order from smallest to biggest.",
+  "prereqs": [],
+  "leadsTo": [],
+  "modes": [
+    "real objects side by side",
+    "pictures drawn to the same scale",
+    "words: small, middle, big",
+    "hands held apart"
+  ],
+  "mixups": [
+    {
+      "id": "first-only",
+      "text": "Finds the biggest but not the middle one.",
+      "hint": "Find the smallest, then the biggest. The one left is in the middle."
+    },
+    {
+      "id": "scale",
+      "text": "Thinks a picture shown larger is the bigger animal.",
+      "hint": "Look at them standing side by side."
+    }
+  ],
+  "levels": {
+    "0": {
+      "ican": "I can put three things in order, small to big."
+    },
+    "1": {
+      "ican": "I can order things by length or height and use words like taller and shorter."
+    },
+    "2": {
+      "ican": "I can measure with units (blocks, inches) and compare the numbers."
+    },
+    "3": {
+      "ican": "I can use scale drawings and ratios to compare sizes."
+    },
+    "4": {
+      "ican": "I can compare quantities across orders of magnitude."
+    },
+    "5": {
+      "ican": "Measurement, scale and dimensional analysis."
+    }
+  },
+  "credits": []
+}

@@ -1,0 +1,394 @@
+{
+ "checked": "2026-12-23",
+ "clocks": {
+  "shadow": {
+   "ph": {
+    "f": "shadow-ph.jpg",
+    "alt": "A broken stone sundial from ancient Egypt with lines scratched on it",
+    "cap": "A real sundial from ancient Egypt, about 3,300 years old, found in the Valley of the Kings. A peg stood in the hole at the top, and its shadow fell across the lines."
+   },
+   "how": {
+    "f": "shadow-how",
+    "video": true,
+    "alt": "An animated sundial whose shadow sweeps around the dial",
+    "cap": "Watch the shadow move. As the Sun crosses the sky, the pointer’s shadow sweeps around the dial from morning (AM) to evening (PM)."
+   }
+  },
+  "water": {
+   "ph": {
+    "f": "water-ph.jpg",
+    "alt": "Two clay pots, one above the other, from ancient Athens",
+    "cap": "A real water clock from Athens, Greece, about 2,400 years old. Water ran out of a hole near the bottom of the top pot. It timed speeches in court: when the pot was empty, your time was up."
+   },
+   "how": {
+    "f": "water-how.jpg",
+    "alt": "An old drawing of a water clock with a float and a little figure pointing at a column",
+    "cap": "An old drawing of a water clock invented by Ctesibius in Egypt about 2,200 years ago. Water drips in at a steady speed, a float rises, and the little figure on top points to the hour on the tall column."
+   }
+  },
+  "candle": {
+   "ph": {
+    "f": "candle-ph.jpg",
+    "alt": "A candle in a metal holder with hour marks beside it",
+    "cap": "A candle clock in a metal holder. The numbers beside the candle show how many hours have burned away."
+   },
+   "how": {
+    "f": "candle-how.jpg",
+    "alt": "A painted page from an old book showing a candle clock machine",
+    "cap": "A page from a 1315 copy of al-Jazari’s book of machines, first written in 1206. As the candle burned shorter, a weight moved a little at a time, and each hour a ball dropped out to show the time."
+   }
+  },
+  "incense": {
+   "ph": {
+    "f": "incense-ph.jpg",
+    "alt": "A long dragon-shaped tray holding a stick of incense, with bells hanging on threads",
+    "cap": "A copy of a dragon-shaped incense alarm. A stick of incense lies along the dragon’s back, with bells hung across it on threads. When the glowing end reaches a thread, the thread burns through and the bells drop: clang!",
+    "tag": "Model"
+   }
+  },
+  "suSong": {
+   "ph": {
+    "f": "suSong-ph.jpg",
+    "alt": "A tall wooden model of Su Song’s clock tower",
+    "cap": "A model of Su Song’s clock tower, built from the plans in his book of 1092. The real tower was taller than a three-story house.",
+    "tag": "Model"
+   },
+   "how": {
+    "f": "suSong-how.jpg",
+    "alt": "An old Chinese drawing of the machinery inside the clock tower, with a big water wheel",
+    "cap": "A drawing from Su Song’s own book. Water from the tanks on the right filled scoops on the big wheel. Each full scoop let the wheel turn one step. The ring machine for watching the sky sits on the roof."
+   }
+  },
+  "tower": {
+   "ph": {
+    "f": "tower-ph.jpg",
+    "alt": "An iron clock frame full of gears, with no clock face",
+    "cap": "The clock in Salisbury Cathedral, England, from about 1386. It has no face at all. It was made to ring a bell each hour, and it still works today."
+   },
+   "how": {
+    "f": "tower-how",
+    "video": true,
+    "alt": "An animation of a toothed crown wheel and a rocking rod",
+    "cap": "The verge escapement, the ticking part of the first mechanical clocks. The toothed wheel tries to spin, but the two little paddles on the rod catch it one tooth at a time: tick, tock."
+   }
+  },
+  "hourglass": {
+   "ph": {
+    "f": "hourglass-ph.jpg",
+    "alt": "A fancy gold-colored half-hour sand glass",
+    "cap": "A fancy half-hour sand glass, made hundreds of years ago. It is now in the Metropolitan Museum of Art in New York."
+   },
+   "how": {
+    "f": "hourglass-how.jpg",
+    "alt": "A plastic sand timer with sand falling into the bottom bulb",
+    "cap": "Sand falls through the narrow neck at a steady speed. The narrower the neck, the longer the glass takes to empty."
+   }
+  },
+  "spring": {
+   "ph": {
+    "f": "spring-ph.jpg",
+    "alt": "A coiled steel spring inside an old alarm clock",
+    "cap": "The mainspring inside an old alarm clock. Winding the key curls it up tight. As it slowly uncoils, it pushes the gears around."
+   },
+   "how": {
+    "f": "spring-how.jpg",
+    "alt": "A drawing of a round drum joined by a cord to a cone with a spiral groove",
+    "cap": "The mainspring sits inside the drum on the left. As it unwinds, it pulls a cord off the cone on the right, called a fusee. The cone’s shape evens out the pull, so the clock doesn’t slow down as the spring gets weak."
+   }
+  },
+  "pendulum": {
+   "ph": {
+    "f": "pendulum-ph.jpg",
+    "alt": "A wooden wall clock with a brass pendulum below the face",
+    "cap": "A pendulum clock made around 1904 by the Ansonia Clock Company. The round brass pendulum hangs below the face."
+   },
+   "how": {
+    "f": "pendulum-how",
+    "video": true,
+    "alt": "An animation of an anchor rocking over a toothed wheel",
+    "cap": "The anchor escapement. Each swing of the pendulum rocks the anchor, which lets the toothed wheel move forward exactly one tooth. Tick, tock."
+   }
+  },
+  "chrono": {
+   "ph": {
+    "f": "chrono-ph.jpg",
+    "alt": "The gold works of Harrison’s H4 watch",
+    "cap": "The inside of Harrison’s real H4 watch, kept at the Royal Observatory in Greenwich, London. The whole watch is only about 13 centimeters across."
+   },
+   "how": {
+    "f": "chrono-how.jpg",
+    "alt": "Old engraved drawings of the gears inside H4",
+    "cap": "Drawings of H4’s gears, printed in 1767 so that other clockmakers could learn how Harrison built it."
+   }
+  },
+  "wrist": {
+   "ph": {
+    "f": "wrist-ph.jpg",
+    "alt": "A gold watch with a black and white face, an open cover and wire loops for a strap",
+    "cap": "A gold wristwatch from 1916, the kind soldiers and pilots wore in World War I. A strap went through the wire loops. It looks like a pocket watch that moved to the wrist."
+   },
+   "how": {
+    "f": "wrist-how",
+    "video": true,
+    "alt": "An animation of a rocking lever catching the teeth of a wheel",
+    "cap": "The lever escapement, the ticking part of most wind-up watches. A swinging wheel above it (not drawn here) rocks the blue lever back and forth. Each rock lets the toothed wheel move on a little. Tick, tock."
+   }
+  },
+  "quartz": {
+   "ph": {
+    "f": "quartz-ph.jpg",
+    "alt": "The inside of a quartz clock: a copper coil and white gears",
+    "cap": "Inside a quartz clock: a coil of copper wire and a chain of plastic gears that turn the hands. The ruler shows it is only about 4 centimeters wide."
+   },
+   "how": {
+    "f": "quartz-how.jpg",
+    "alt": "A tiny tuning-fork-shaped quartz crystal with its metal can opened",
+    "cap": "The tiny quartz crystal from a watch, with its metal can opened. It is shaped like a tuning fork, and it buzzes 32,768 times every second."
+   }
+  },
+  "atomic": {
+   "ph": {
+    "f": "atomic-ph.jpg",
+    "alt": "Two men in suits beside a long metal machine",
+    "cap": "Jack Parry (left) and Louis Essen with the first cesium atomic clock, in England in 1955."
+   },
+   "how": {
+    "f": "atomic-how.jpg",
+    "alt": "A diagram of boxes joined by arrows",
+    "cap": "A real plan of how a cesium clock works. A quartz part makes a steady beat. The cesium chamber checks that beat against the atoms, and the control box nudges the beat back on time.",
+    "tag": "Diagram"
+   }
+  },
+  "gps": {
+   "ph": {
+    "f": "gps-ph.jpg",
+    "alt": "A GPS satellite with two wing-like solar panels above Earth",
+    "cap": "A GPS satellite above Earth, drawn by the U.S. Air Force. Its wing-like solar panels make power from sunlight.",
+    "tag": "Artist’s picture"
+   },
+   "how": {
+    "f": "gps-how",
+    "video": true,
+    "alt": "An animation of 24 satellites circling Earth on six tilted paths",
+    "cap": "Twenty-four GPS satellites circle Earth on six paths. The green dashed lines join one spot on Earth to every satellite it can “see.” The number shows how many that is. A phone needs at least four."
+   }
+  },
+  "optical": {
+   "ph": {
+    "f": "optical-ph.jpg",
+    "alt": "A lab table crowded with lenses, wires and metal tubes",
+    "cap": "An optical clock at a U.S. government lab in 2013. It uses atoms of a metal called ytterbium. No hands, no face, and it fills the whole table."
+   },
+   "how": {
+    "f": "optical-how.jpg",
+    "alt": "Purple laser light crossing inside an atomic clock",
+    "cap": "Lasers cross to hold thousands of strontium atoms in a grid made of light. Then another laser counts how fast the atoms tick."
+   }
+  }
+ },
+ "credits": [
+  {
+   "where": "Shadow clock (photo)",
+   "file": "Ancient-egyptian-sundial.jpg",
+   "by": "University of Basel",
+   "lic": "Public domain",
+   "changed": "Resized."
+  },
+  {
+   "where": "Shadow clock (how it works)",
+   "file": "Equatorial sundial topview.gif",
+   "by": "WillowW",
+   "lic": "CC BY 3.0",
+   "changed": "Resized; animation turned into a short video."
+  },
+  {
+   "where": "Water clock (photo)",
+   "file": "AGMA Clepsydre.jpg",
+   "by": "Marsyas",
+   "lic": "CC BY-SA 2.5",
+   "changed": "Resized."
+  },
+  {
+   "where": "Water clock (how it works)",
+   "file": "Clepsydra-Diagram-Fancy.jpeg",
+   "by": "John Farey Jr. (for Rees’s Cyclopaedia)",
+   "lic": "Public domain",
+   "changed": "Resized."
+  },
+  {
+   "where": "Candle clock (photo)",
+   "file": "Kerzenuhr.jpg",
+   "by": "Flyout (German Wikipedia)",
+   "lic": "GFDL",
+   "changed": "Resized."
+  },
+  {
+   "where": "Candle clock (how it works)",
+   "file": "Al-Jazari - A Candle Clock.jpg",
+   "by": "Farrukh ibn Abd al-Latif (copyist)",
+   "lic": "Public domain",
+   "changed": "Resized."
+  },
+  {
+   "where": "Incense clock (photo)",
+   "file": "IncenseAlarmClock.JPG",
+   "by": "Kowloonese (English Wikipedia)",
+   "lic": "GFDL",
+   "changed": "Resized."
+  },
+  {
+   "where": "Su Song’s clock tower (photo)",
+   "file": "SuSongClock1.JPG",
+   "by": "Kowloonese (English Wikipedia)",
+   "lic": "GFDL",
+   "changed": "Resized."
+  },
+  {
+   "where": "Su Song’s clock tower (how it works)",
+   "file": "Clock Tower from Su Song's Book desmear.JPG",
+   "by": "Su Song",
+   "lic": "Public domain",
+   "changed": "Resized."
+  },
+  {
+   "where": "Mechanical tower clock (photo)",
+   "file": "Salisbury Cathedral, medieval clock.JPG",
+   "by": "Rwendland",
+   "lic": "CC BY-SA 3.0",
+   "changed": "Resized."
+  },
+  {
+   "where": "Mechanical tower clock (how it works)",
+   "file": "VergeEscapementCycle.gif",
+   "by": "AlienAtSystem",
+   "lic": "CC BY-SA 4.0",
+   "changed": "Resized; animation turned into a short video."
+  },
+  {
+   "where": "Hourglass (photo)",
+   "file": "Half-hour sand glass MET ES268.jpg",
+   "by": "The Metropolitan Museum of Art",
+   "lic": "CC0",
+   "changed": "Resized."
+  },
+  {
+   "where": "Hourglass (how it works)",
+   "file": "Sand Clock.jpg",
+   "by": "Thamizhpparithi Maari",
+   "lic": "CC BY-SA 3.0",
+   "changed": "Resized."
+  },
+  {
+   "where": "Spring-wound clock (photo)",
+   "file": "Alarm clock mainspring.JPG",
+   "by": "Chetvorno",
+   "lic": "CC0",
+   "changed": "Resized."
+  },
+  {
+   "where": "Spring-wound clock (how it works)",
+   "file": "Fusee With Cord.png",
+   "by": "Thomas Minchin Goodeve (1897)",
+   "lic": "Public domain",
+   "changed": "Resized."
+  },
+  {
+   "where": "Pendulum clock (photo)",
+   "file": "Reloj de pendulo Ansonia C-1904.jpg",
+   "by": "Ivan2010",
+   "lic": "CC BY-SA 4.0",
+   "changed": "Resized."
+  },
+  {
+   "where": "Pendulum clock (how it works)",
+   "file": "Anchor escapement animation 217x328px.gif",
+   "by": "Chetvorno",
+   "lic": "CC0",
+   "changed": "Resized; animation turned into a short video."
+  },
+  {
+   "where": "Marine chronometer (photo)",
+   "file": "Harrison H4 clockwork 1.jpg",
+   "by": "Mike Peel (www.mikepeel.net)",
+   "lic": "CC BY-SA 4.0",
+   "changed": "Resized."
+  },
+  {
+   "where": "Marine chronometer (how it works)",
+   "file": "Harrison H4 clock in The principles of Mr Harrison's time-keeper 1767.jpg",
+   "by": "From The Principles of Mr Harrison’s Time-keeper (1767)",
+   "lic": "Public domain",
+   "changed": "Resized."
+  },
+  {
+   "where": "Wristwatch (photo)",
+   "file": "Trench watch 1916 gold.jpg",
+   "by": "Sergei Gutnikov",
+   "lic": "Public domain",
+   "changed": "Resized."
+  },
+  {
+   "where": "Wristwatch (how it works)",
+   "file": "Paletteankerhemmung.gif",
+   "by": "Mario Frasca",
+   "lic": "CC BY-SA 3.0",
+   "changed": "Resized; animation turned into a short video."
+  },
+  {
+   "where": "Quartz clock (photo)",
+   "file": "Quartz Clockwork (disassembled).jpg",
+   "by": "Medvedev",
+   "lic": "CC BY-SA 3.0",
+   "changed": "Resized."
+  },
+  {
+   "where": "Quartz clock (how it works)",
+   "file": "Inside QuartzCrystal-Tuningfork.jpg",
+   "by": "Chribbe76",
+   "lic": "Public domain",
+   "changed": "Resized."
+  },
+  {
+   "where": "Cesium atomic clock (photo)",
+   "file": "Atomic Clock-Louis Essen.jpg",
+   "by": "National Physical Laboratory",
+   "lic": "Public domain",
+   "changed": "Resized."
+  },
+  {
+   "where": "Cesium atomic clock (how it works)",
+   "file": "Caesium clock block.svg",
+   "by": "Constant314",
+   "lic": "CC0",
+   "changed": "Resized."
+  },
+  {
+   "where": "GPS satellites (photo)",
+   "file": "GPS Block IIIA.jpg",
+   "by": "U.S. Air Force",
+   "lic": "Public domain",
+   "changed": "Resized."
+  },
+  {
+   "where": "GPS satellites (how it works)",
+   "file": "ConstellationGPS.gif",
+   "by": "El pak",
+   "lic": "Public domain",
+   "changed": "Resized and sped up; animation turned into a short video."
+  },
+  {
+   "where": "Optical clock (photo)",
+   "file": "Ytterbium Lattice Atomic Clock (10444764266).jpg",
+   "by": "National Institute of Standards and Technology (Burrus/NIST)",
+   "lic": "Public domain",
+   "changed": "Resized."
+  },
+  {
+   "where": "Optical clock (how it works)",
+   "file": "17jila003 3d strontium atomic clock.jpg",
+   "by": "National Institute of Standards and Technology",
+   "lic": "Public domain",
+   "changed": "Resized."
+  }
+ ]
+}

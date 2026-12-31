@@ -1,0 +1,89 @@
+{
+ "id": "p5-limits",
+ "module": "P5",
+ "title": "The limits of nature: black holes and the Planck scale",
+ "level": "L3",
+ "prereqs": [
+  {
+   "id": "p5-geodesics",
+   "label": "Geodesics"
+  },
+  {
+   "id": "p4-uncertainty",
+   "label": "Uncertainty"
+  }
+ ],
+ "interactive": {
+  "tool": "graph",
+  "model": "limits",
+  "lm": 30.3,
+  "caption": "Fig. 1 · Size in metres against mass in kg, both in powers of ten. Real things sit above both lines.",
+  "eqCaption": "The two smallest sizes for this mass."
+ },
+ "idea": [
+  "Squeeze a mass small enough and it becomes a black hole. Confine a small mass tightly and quantum blur spreads it out.",
+  "Together they set a floor on how small anything can be: the Planck scale, near 10 to the minus 35 m, where neither theory works alone."
+ ],
+ "mechanism": {
+  "text": [
+   "The black-hole size grows with mass; the quantum blur shrinks with it. The two lines cross at a few hundredths of a milligram, at a size built from G, h and c alone."
+  ],
+  "equation": {
+   "tex": "\\begin{gathered}r_s = \\frac{2GM}{c^2},\\quad \\lambda = \\frac{h}{Mc}\\\\ \\ell_P = \\sqrt{\\frac{\\hbar G}{c^3}} = 1.6\\times10^{-35}\\ \\text{m}\\end{gathered}",
+   "caption": "Black-hole size, quantum blur, and the Planck length."
+  },
+  "figure": {
+   "tool": "graph",
+   "model": "limits",
+   "lm": -7.4,
+   "caption": "Near 40 micrograms the lines cross: both sizes about 6 times 10 to the minus 35 m.",
+   "alt": "Two crossing straight lines with a dot at the crossing"
+  }
+ },
+ "try": {
+  "q": "How small would Earth have to be squeezed to become a black hole?",
+  "a": [
+   "To a radius of 8.9 mm: the size of a marble.",
+   "The Sun would have to shrink to 3 km. Only far heavier dying stars collapse that far on their own."
+  ]
+ },
+ "mission": {
+  "task": "Set the black-hole size 2 G M over c squared equal to the quantum blur h over M c. Find the mass and the size where they meet, and compare them with the Planck mass and length.",
+  "solution": [
+   {
+    "eq": {
+     "tex": "\\begin{gathered}\\frac{2GM}{c^2} = \\frac{h}{Mc}\\\\ M = \\sqrt{\\frac{hc}{2G}}\\\\ = 3.9\\times10^{-8}\\ \\text{kg}\\end{gathered}",
+     "caption": "About 39 micrograms."
+    }
+   },
+   {
+    "eq": {
+     "tex": "\\begin{gathered}r = \\frac{2GM}{c^2}\\\\ = 5.7\\times10^{-35}\\ \\text{m}\\\\ M = \\sqrt{\\pi}\\,m_P\\end{gathered}",
+     "caption": "Within a factor of 2 of the Planck mass, 21.8 micrograms, and about 3.5 Planck lengths."
+    }
+   }
+  ]
+ },
+ "threads": [
+  {
+   "id": "p4-uncertainty",
+   "label": "Uncertainty"
+  },
+  {
+   "id": "a3-black-holes",
+   "label": "Black holes in the sky"
+  }
+ ],
+ "reading": [
+  {
+   "cite": "Kip Thorne, Black Holes and Time Warps: Einstein's Outrageous Legacy (W. W. Norton, 1994).",
+   "note": "The history and physics of black holes, by a builder of LIGO."
+  }
+ ],
+ "extend": {
+  "text": [
+   "Karl Schwarzschild found the black-hole solution in 1916, weeks after Einstein's equations appeared, while serving on the Russian front.",
+   "Hawking showed in 1974 that quantum physics gives a black hole a temperature. For one of the Sun's mass it is about 60 billionths of a degree, far colder than the sky around it."
+  ]
+ }
+}

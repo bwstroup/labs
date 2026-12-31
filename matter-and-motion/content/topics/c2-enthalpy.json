@@ -1,0 +1,96 @@
+{
+ "id": "c2-enthalpy",
+ "module": "C2",
+ "title": "Enthalpy: bonds broken, bonds made",
+ "level": "L2",
+ "prereqs": [
+  {
+   "id": "p2-first-law",
+   "label": "The first law: heat, work and energy"
+  }
+ ],
+ "interactive": {
+  "tool": "graph",
+  "model": "bond-ledger",
+  "fuel": "ch4",
+  "g": 10,
+  "caption": "Fig. 1 · kJ per mole: up to loose atoms, then down to the products. Pick a fuel and an amount.",
+  "eqCaption": "The heat released is what bond making gives back beyond what breaking cost."
+ },
+ "idea": [
+  "Breaking a bond always costs energy; making one always releases it.",
+  "A reaction gives off heat when the bonds it makes are stronger than the bonds it breaks. At constant pressure that heat is the enthalpy change."
+ ],
+ "mechanism": {
+  "text": [
+   "Enthalpy is internal energy plus pressure times volume. At constant pressure, the heat in equals its change, so a coffee-cup or a stove measures it directly."
+  ],
+  "equation": {
+   "tex": "\\begin{gathered}H = U + PV\\\\ \\Delta H \\approx \\sum E_{\\text{broken}}\\\\ - \\sum E_{\\text{made}}\\end{gathered}",
+   "caption": "The definition, and the estimate from average bond enthalpies."
+  },
+  "figure": {
+   "tool": "graph",
+   "model": "bond-ledger",
+   "fuel": "h2",
+   "g": 10,
+   "caption": "Hydrogen gives 120 kJ per gram, more than twice methane: light atoms, strong O–H bonds.",
+   "alt": "Energy ladder for hydrogen burning to water"
+  }
+ },
+ "try": {
+  "q": "Bond enthalpies: H–H 436, Cl–Cl 243, H–Cl 432 kJ/mol. Estimate the heat of H₂ + Cl₂ → 2 HCl. Is it given off or taken in?",
+  "a": [
+   "Broken: 436 + 243 = 679 kJ. Made: 2 × 432 = 864 kJ.",
+   "The change is 679 − 864 = −185 kJ per mole: 185 kJ is given off. The measured value is −184.6 kJ."
+  ]
+ },
+ "mission": {
+  "task": "Hess's law: enthalpy is a state function, so any route between the same start and end gives the same change. Use formation enthalpies (CO₂ −393.5, H₂O gas −241.8, CH₄ −74.6 kJ/mol) to find the heat of burning methane, and compare with the bond estimate.",
+  "solution": [
+   {
+    "eq": {
+     "tex": "\\begin{gathered}\\Delta H = \\sum \\Delta H_f\\,\\text{(products)}\\\\ - \\sum \\Delta H_f\\,\\text{(reactants)}\\end{gathered}",
+     "caption": "Go down to the elements and back up: the route does not matter."
+    }
+   },
+   {
+    "eq": {
+     "tex": "\\begin{gathered}= (-393.5) + 2(-241.8)\\\\ - (-74.6)\\\\ = -802.5\\ \\text{kJ/mol}\\end{gathered}",
+     "caption": "Oxygen is an element, so its formation enthalpy is zero."
+    }
+   },
+   {
+    "t": "The bond estimate gives −802 kJ/mol. Close here because the same kinds of bond appear on both sides; for unusual molecules the average bond values can be off by tens of kJ."
+   }
+  ]
+ },
+ "threads": [
+  {
+   "id": "c2-gibbs",
+   "label": "Free energy: heat against spreading"
+  },
+  {
+   "id": "p2-first-law",
+   "label": "The first law"
+  }
+ ],
+ "reading": [
+  {
+   "cite": "Peter Atkins, Four Laws That Drive the Universe (Oxford, 2007).",
+   "note": "Short and plain; the chapters on enthalpy and free energy fit this module."
+  },
+  {
+   "cite": "OpenStax, Chemistry 2e, chapters 5 (thermochemistry), 13 (equilibrium), 16 (thermodynamics) and 12 (kinetics).",
+   "url": "https://openstax.org/details/books/chemistry-2e",
+   "note": "Free to read online."
+  }
+ ],
+ "extend": {
+  "text": [
+   "Germain Hess stated the law of constant heat sums in 1840, before energy conservation was a general principle; it is the first law applied to chemistry.",
+   "Bond enthalpies are averages over many molecules, so they estimate. Formation enthalpies are measured for each compound, so they give exact values for any reaction you can write from them.",
+   "Water's heat of vaporization explains the gap between the two values for fuels: with liquid water as the product, methane gives 890 kJ/mol, because condensing the steam gives back 44 kJ per mole of water."
+  ]
+ }
+}
