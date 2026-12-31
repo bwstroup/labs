@@ -59,7 +59,7 @@ rows = read_baton()
 for folder, info in rows.items():
     if folder == "launcher":
         continue  # the launchers get their stamp from build_launchers.py
-    if folder in ("shared", "shared/engine"):
+    if folder in ("shared", "shared/engine", "shared/rig"):
         continue  # the shared engine has no page; its release number is in shared/engine/VERSION
     page = ROOT / folder / "index.html"
     assert page.exists(), f"BATON.md lists {info['app']} but {page} is missing"

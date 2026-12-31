@@ -1,0 +1,1093 @@
+{
+ "about": "Markers for taking source/whole-rider.png apart. All coordinates are pixels in that picture, placed by eye on a 10 px grid (the mocap-dot step). Shapes say which pixels a part may claim; classes say which colours it may claim. Where shapes overlap, the higher z wins. Wheel centres were refined by fitting the dark tyre (the eye was 2 to 7 px off).",
+ "source": "source/whole-rider.png",
+ "palette": {
+  "bg": [
+   242,
+   216,
+   181
+  ],
+  "green": [
+   88,
+   148,
+   52
+  ],
+  "navy": [
+   20,
+   40,
+   76
+  ],
+  "skin": [
+   249,
+   175,
+   128
+  ],
+  "brown": [
+   120,
+   52,
+   22
+  ],
+  "hair": [
+   145,
+   78,
+   34
+  ],
+  "dark": [
+   12,
+   12,
+   16
+  ],
+  "cap": [
+   60,
+   61,
+   70
+  ],
+  "grey": [
+   110,
+   110,
+   112
+  ]
+ },
+ "joints": {
+  "rear_axle": [
+   234,
+   737
+  ],
+  "front_axle": [
+   778,
+   737
+  ],
+  "bb": [
+   486,
+   748
+  ],
+  "saddle": [
+   368,
+   490
+  ],
+  "bar": [
+   740,
+   428
+  ],
+  "hip": [
+   390,
+   463
+  ],
+  "knee": [
+   568,
+   503
+  ],
+  "ankle": [
+   513,
+   647
+  ],
+  "pedal": [
+   540,
+   698
+  ],
+  "far_pedal": [
+   480,
+   826
+  ],
+  "shoulder": [
+   543,
+   300
+  ],
+  "elbow": [
+   612,
+   390
+  ],
+  "hand": [
+   740,
+   428
+  ],
+  "neck": [
+   586,
+   282
+  ]
+ },
+ "parts": {
+  "01-wheel": {
+   "z": 1,
+   "classes": [
+    "dark",
+    "cap",
+    "grey"
+   ],
+   "shapes": [
+    {
+     "circle": [
+      778,
+      737
+     ],
+     "r": 159
+    }
+   ],
+   "origin": "front_axle",
+   "complete": "rotate",
+   "true_round": true
+  },
+  "rear-wheel": {
+   "z": 1,
+   "drop": true,
+   "classes": [
+    "dark",
+    "cap",
+    "grey"
+   ],
+   "shapes": [
+    {
+     "circle": [
+      234,
+      737
+     ],
+     "r": 159
+    }
+   ],
+   "why": "The rig draws both wheels from 01-wheel, the less covered one."
+  },
+  "02-frame": {
+   "z": 2,
+   "classes": [
+    "brown",
+    "hair",
+    "dark",
+    "cap",
+    "grey"
+   ],
+   "origin": "rear_axle",
+   "complete": "tubes",
+   "shapes": [
+    {
+     "tube": [
+      [
+       234,
+       737
+      ],
+      [
+       486,
+       748
+      ]
+     ],
+     "r": 12
+    },
+    {
+     "tube": [
+      [
+       234,
+       737
+      ],
+      [
+       403,
+       515
+      ]
+     ],
+     "r": 11
+    },
+    {
+     "tube": [
+      [
+       403,
+       512
+      ],
+      [
+       486,
+       748
+      ]
+     ],
+     "r": 13
+    },
+    {
+     "tube": [
+      [
+       403,
+       520
+      ],
+      [
+       695,
+       495
+      ]
+     ],
+     "r": 13
+    },
+    {
+     "tube": [
+      [
+       700,
+       520
+      ],
+      [
+       486,
+       748
+      ]
+     ],
+     "r": 14
+    },
+    {
+     "tube": [
+      [
+       688,
+       480
+      ],
+      [
+       712,
+       548
+      ]
+     ],
+     "r": 15
+    },
+    {
+     "tube": [
+      [
+       712,
+       548
+      ],
+      [
+       778,
+       737
+      ]
+     ],
+     "r": 13
+    },
+    {
+     "tube": [
+      [
+       398,
+       498
+      ],
+      [
+       405,
+       520
+      ]
+     ],
+     "r": 8
+    },
+    {
+     "poly": [
+      [
+       332,
+       478
+      ],
+      [
+       350,
+       469
+      ],
+      [
+       395,
+       475
+      ],
+      [
+       411,
+       489
+      ],
+      [
+       406,
+       506
+      ],
+      [
+       380,
+       513
+      ],
+      [
+       344,
+       501
+      ]
+     ],
+     "name": "saddle"
+    },
+    {
+     "tube": [
+      [
+       690,
+       482
+      ],
+      [
+       683,
+       450
+      ]
+     ],
+     "r": 10
+    },
+    {
+     "tube": [
+      [
+       683,
+       450
+      ],
+      [
+       700,
+       438
+      ]
+     ],
+     "r": 10
+    },
+    {
+     "tube": [
+      [
+       700,
+       438
+      ],
+      [
+       745,
+       428
+      ]
+     ],
+     "r": 10
+    },
+    {
+     "tube": [
+      [
+       745,
+       428
+      ],
+      [
+       772,
+       428
+      ]
+     ],
+     "r": 11
+    },
+    {
+     "tube": [
+      [
+       232,
+       722
+      ],
+      [
+       486,
+       707
+      ]
+     ],
+     "r": 7,
+     "name": "chain"
+    },
+    {
+     "tube": [
+      [
+       236,
+       757
+      ],
+      [
+       486,
+       790
+      ]
+     ],
+     "r": 7,
+     "name": "chain"
+    },
+    {
+     "circle": [
+      234,
+      737
+     ],
+     "r": 22
+    }
+   ]
+  },
+  "03-chainring": {
+   "z": 3,
+   "classes": [
+    "dark",
+    "cap",
+    "grey"
+   ],
+   "shapes": [
+    {
+     "circle": [
+      486,
+      748
+     ],
+     "r": 43
+    }
+   ],
+   "origin": "bb",
+   "complete": "rotate"
+  },
+  "far-crank": {
+   "z": 3.5,
+   "drop": true,
+   "classes": [
+    "dark",
+    "cap",
+    "grey",
+    "navy"
+   ],
+   "shapes": [
+    {
+     "tube": [
+      [
+       486,
+       748
+      ],
+      [
+       480,
+       822
+      ]
+     ],
+     "r": 10
+    },
+    {
+     "poly": [
+      [
+       456,
+       815
+      ],
+      [
+       505,
+       815
+      ],
+      [
+       505,
+       840
+      ],
+      [
+       456,
+       840
+      ]
+     ]
+    },
+    {
+     "poly": [
+      [
+       420,
+       768
+      ],
+      [
+       532,
+       768
+      ],
+      [
+       532,
+       830
+      ],
+      [
+       420,
+       830
+      ]
+     ]
+    }
+   ],
+   "why": "The far crank, pedal and shoe: the rig draws them from the near ones, darkened."
+  },
+  "04-crank-arm": {
+   "z": 4,
+   "classes": [
+    "dark",
+    "cap",
+    "grey"
+   ],
+   "shapes": [
+    {
+     "tube": [
+      [
+       486,
+       748
+      ],
+      [
+       526,
+       693
+      ]
+     ],
+     "r": 9
+    }
+   ],
+   "origin": "bb",
+   "toward": "pedal",
+   "complete": "blend"
+  },
+  "05-pedal": {
+   "z": 4.5,
+   "classes": [
+    "dark",
+    "cap",
+    "grey"
+   ],
+   "shapes": [
+    {
+     "poly": [
+      [
+       524,
+       685
+      ],
+      [
+       568,
+       685
+      ],
+      [
+       568,
+       711
+      ],
+      [
+       524,
+       711
+      ]
+     ]
+    }
+   ],
+   "origin": "pedal",
+   "complete": "blend"
+  },
+  "10-thigh": {
+   "z": 5,
+   "classes": [
+    "navy",
+    "dark"
+   ],
+   "origin": "hip",
+   "toward": "knee",
+   "complete": "blend",
+   "shapes": [
+    {
+     "poly": [
+      [
+       350,
+       425
+      ],
+      [
+       420,
+       425
+      ],
+      [
+       500,
+       440
+      ],
+      [
+       560,
+       452
+      ],
+      [
+       598,
+       478
+      ],
+      [
+       605,
+       510
+      ],
+      [
+       590,
+       525
+      ],
+      [
+       560,
+       528
+      ],
+      [
+       505,
+       528
+      ],
+      [
+       470,
+       522
+      ],
+      [
+       420,
+       515
+      ],
+      [
+       360,
+       500
+      ],
+      [
+       348,
+       470
+      ]
+     ]
+    }
+   ],
+   "caps": [
+    {
+     "at": "knee",
+     "r": 30
+    },
+    {
+     "at": "hip",
+     "r": 34
+    }
+   ]
+  },
+  "07-torso": {
+   "z": 6,
+   "classes": [
+    "green",
+    "dark"
+   ],
+   "origin": "hip",
+   "toward": "shoulder",
+   "complete": "blend",
+   "shapes": [
+    {
+     "poly": [
+      [
+       356,
+       430
+      ],
+      [
+       360,
+       400
+      ],
+      [
+       385,
+       365
+      ],
+      [
+       430,
+       312
+      ],
+      [
+       480,
+       272
+      ],
+      [
+       530,
+       250
+      ],
+      [
+       560,
+       246
+      ],
+      [
+       590,
+       262
+      ],
+      [
+       600,
+       300
+      ],
+      [
+       580,
+       330
+      ],
+      [
+       557,
+       368
+      ],
+      [
+       530,
+       405
+      ],
+      [
+       500,
+       434
+      ],
+      [
+       430,
+       437
+      ]
+     ]
+    }
+   ]
+  },
+  "11-shin": {
+   "z": 7,
+   "classes": [
+    "navy",
+    "dark"
+   ],
+   "origin": "knee",
+   "toward": "ankle",
+   "complete": "blend",
+   "shapes": [
+    {
+     "poly": [
+      [
+       503,
+       523
+      ],
+      [
+       560,
+       525
+      ],
+      [
+       600,
+       505
+      ],
+      [
+       607,
+       520
+      ],
+      [
+       598,
+       540
+      ],
+      [
+       575,
+       580
+      ],
+      [
+       548,
+       640
+      ],
+      [
+       545,
+       652
+      ],
+      [
+       490,
+       652
+      ],
+      [
+       486,
+       640
+      ],
+      [
+       500,
+       600
+      ],
+      [
+       513,
+       552
+      ]
+     ]
+    }
+   ],
+   "caps": [
+    {
+     "at": "knee",
+     "r": 28
+    }
+   ]
+  },
+  "12-shoe": {
+   "z": 8,
+   "classes": [
+    "navy",
+    "dark"
+   ],
+   "origin": "ankle",
+   "shapes": [
+    {
+     "poly": [
+      [
+       478,
+       646
+      ],
+      [
+       520,
+       638
+      ],
+      [
+       548,
+       644
+      ],
+      [
+       587,
+       664
+      ],
+      [
+       593,
+       690
+      ],
+      [
+       570,
+       701
+      ],
+      [
+       540,
+       701
+      ],
+      [
+       478,
+       701
+      ]
+     ]
+    }
+   ],
+   "caps": [
+    {
+     "at": "ankle",
+     "r": 18
+    }
+   ]
+  },
+  "06-head": {
+   "z": 9,
+   "classes": [
+    "skin",
+    "brown",
+    "hair",
+    "dark",
+    "cap",
+    "grey"
+   ],
+   "origin": "neck",
+   "shapes": [
+    {
+     "poly": [
+      [
+       533,
+       168
+      ],
+      [
+       545,
+       115
+      ],
+      [
+       585,
+       95
+      ],
+      [
+       625,
+       92
+      ],
+      [
+       665,
+       100
+      ],
+      [
+       695,
+       125
+      ],
+      [
+       705,
+       165
+      ],
+      [
+       758,
+       180
+      ],
+      [
+       752,
+       205
+      ],
+      [
+       700,
+       207
+      ],
+      [
+       690,
+       215
+      ],
+      [
+       698,
+       240
+      ],
+      [
+       690,
+       262
+      ],
+      [
+       685,
+       295
+      ],
+      [
+       660,
+       309
+      ],
+      [
+       625,
+       305
+      ],
+      [
+       600,
+       296
+      ],
+      [
+       588,
+       293
+      ],
+      [
+       568,
+       262
+      ],
+      [
+       548,
+       250
+      ],
+      [
+       538,
+       230
+      ]
+     ]
+    }
+   ]
+  },
+  "08-upper-arm": {
+   "z": 10,
+   "classes": [
+    "green",
+    "dark"
+   ],
+   "origin": "shoulder",
+   "toward": "elbow",
+   "shapes": [
+    {
+     "poly": [
+      [
+       515,
+       325
+      ],
+      [
+       553,
+       268
+      ],
+      [
+       625,
+       368
+      ],
+      [
+       603,
+       412
+      ],
+      [
+       557,
+       368
+      ]
+     ]
+    }
+   ],
+   "complete": "blend",
+   "caps": [
+    {
+     "at": "elbow",
+     "r": 18
+    },
+    {
+     "at": "shoulder",
+     "r": 24
+    }
+   ]
+  },
+  "09-forearm-hand": {
+   "z": 11,
+   "classes": [
+    "green",
+    "dark",
+    "skin"
+   ],
+   "origin": "elbow",
+   "toward": "hand",
+   "shapes": [
+    {
+     "poly": [
+      [
+       615,
+       362
+      ],
+      [
+       728,
+       398
+      ],
+      [
+       770,
+       410
+      ],
+      [
+       780,
+       430
+      ],
+      [
+       765,
+       447
+      ],
+      [
+       735,
+       448
+      ],
+      [
+       700,
+       436
+      ],
+      [
+       598,
+       414
+      ]
+     ]
+    }
+   ],
+   "caps": [
+    {
+     "at": "elbow",
+     "r": 17
+    }
+   ]
+  },
+  "far-leg": {
+   "z": 0.5,
+   "drop": true,
+   "classes": [
+    "navy",
+    "dark"
+   ],
+   "shapes": [
+    {
+     "poly": [
+      [
+       415,
+       515
+      ],
+      [
+       505,
+       515
+      ],
+      [
+       513,
+       552
+      ],
+      [
+       486,
+       640
+      ],
+      [
+       478,
+       700
+      ],
+      [
+       530,
+       770
+      ],
+      [
+       420,
+       800
+      ],
+      [
+       420,
+       700
+      ],
+      [
+       430,
+       600
+      ]
+     ]
+    }
+   ],
+   "why": "The far leg: the rig draws it from the near leg, darkened."
+  }
+ },
+ "rig": {
+  "far_offset": [
+   -6,
+   -3
+  ],
+  "gear": 1.6,
+  "bob": 3,
+  "chain": false,
+  "far_shade": 0.3,
+  "background": "#F2D8B5",
+  "order": [
+   "far-crank",
+   "far-pedal",
+   "far-thigh",
+   "far-shin",
+   "far-shoe",
+   "far-upper",
+   "far-fore",
+   "wheel-r",
+   "wheel-f",
+   "frame",
+   "ring",
+   "crank",
+   "pedal",
+   "shin",
+   "thigh",
+   "torso",
+   "shoe",
+   "head",
+   "upper",
+   "fore"
+  ]
+ },
+ "credits": {
+  "cut": "Rider and bike made with Apple Image Playground, taken apart into parts in code \u00b7 BWS"
+ },
+ "grow": 3
+}

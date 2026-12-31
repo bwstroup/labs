@@ -1,0 +1,313 @@
+{
+ "frame-clay": {
+  "src": "source/frame-clay.png",
+  "kind": "points",
+  "points": {
+   "rear_axle": [
+    183,
+    688
+   ],
+   "bb": [
+    500,
+    685
+   ],
+   "front_axle": [
+    842,
+    682
+   ],
+   "saddle": [
+    400,
+    412
+   ],
+   "bar": [
+    805,
+    338
+   ]
+  }
+ },
+ "frame-race": {
+  "src": "source/frame-race.png",
+  "kind": "points",
+  "points": {
+   "rear_axle": [
+    185,
+    685
+   ],
+   "bb": [
+    465,
+    697
+   ],
+   "front_axle": [
+    834,
+    690
+   ],
+   "saddle": [
+    362,
+    290
+   ],
+   "bar": [
+    840,
+    382
+   ]
+  }
+ },
+ "frame-orange": {
+  "src": "source/frame-orange.png",
+  "kind": "frame"
+ },
+ "pg-wheel-a": {
+  "src": "source/pg-wheel-a.png",
+  "kind": "round",
+  "open_inside": true,
+  "edge": "dark",
+  "solid_inside": 0.82,
+  "lo_in": 6,
+  "hi_in": 20
+ },
+ "pg-frame-a": {
+  "src": "source/pg-frame-a.png",
+  "kind": "points",
+  "points": {
+   "rear_axle": [
+    155.7,
+    679.1
+   ],
+   "bb": [
+    483.8,
+    691.1
+   ],
+   "front_axle": [
+    868.2,
+    680.5
+   ],
+   "saddle": [
+    340,
+    330
+   ],
+   "bar": [
+    812,
+    278
+   ]
+  },
+  "note": "Axles: centres of the grey axle dots (measured). Saddle: top of the seat a quarter of the way from its back, as in the source picture; bar: centre of the grip."
+ },
+ "pg-chainring-a": {
+  "src": "source/pg-chainring-a.png",
+  "kind": "round",
+  "solid_inside": 1.0
+ },
+ "pg-wheel-b": {
+  "src": "source/pg-wheel-b.png",
+  "kind": "round",
+  "open_inside": true,
+  "edge": "dark",
+  "solid_inside": 0.8
+ },
+ "pg-frame-b": {
+  "src": "source/pg-frame-b.png",
+  "kind": "points",
+  "points": {
+   "rear_axle": [
+    157.7,
+    678.7
+   ],
+   "bb": [
+    486.2,
+    692.2
+   ],
+   "front_axle": [
+    870.2,
+    681.7
+   ],
+   "saddle": [
+    340,
+    333
+   ],
+   "bar": [
+    812,
+    280
+   ]
+  },
+  "note": "Axles: centres of the grey axle dots (measured). Saddle: top of the seat a quarter of the way from its back, as in the source picture; bar: centre of the grip."
+ },
+ "pg-chainring-b": {
+  "src": "source/pg-chainring-b.png",
+  "kind": "round",
+  "solid_inside": 1.0
+ },
+ "pg-crank-a": {
+  "src": "source/pg-crank-a.png",
+  "kind": "points",
+  "points": {
+   "bb": [
+    249,
+    512
+   ],
+   "pedal": [
+    773,
+    512
+   ]
+  }
+ },
+ "pg-crank-b": {
+  "src": "source/pg-crank-b.png",
+  "kind": "points",
+  "points": {
+   "bb": [
+    252,
+    511
+   ],
+   "pedal": [
+    774,
+    512
+   ]
+  }
+ },
+ "pg-pedal-a": {
+  "src": "source/pg-pedal-a.png",
+  "kind": "points",
+  "points": {
+   "pedal_l": [
+    219,
+    511
+   ],
+   "pedal_r": [
+    804,
+    511
+   ]
+  }
+ },
+ "pg-pedal-b": {
+  "src": "source/pg-pedal-b.png",
+  "kind": "points",
+  "points": {
+   "pedal_l": [
+    220,
+    511
+   ],
+   "pedal_r": [
+    803,
+    511
+   ]
+  }
+ },
+ "pg-head-2": {
+  "src": "source/pg-head-2.png",
+  "kind": "points",
+  "points": {
+   "cap_top": [
+    418.5,
+    139
+   ],
+   "brim_tip": [
+    891,
+    471
+   ]
+  },
+  "note": "Cap button top and brim tip (measured): the same landmarks as on the cut head."
+ },
+ "pg-shoe-2": {
+  "src": "source/pg-shoe-2.png",
+  "kind": "points",
+  "points": {
+   "heel": [
+    179,
+    557
+   ],
+   "toe": [
+    842,
+    641
+   ]
+  },
+  "note": "Back of heel and toe tip (measured), matched to the cut shoe's."
+ },
+ "pg-forearm-hand-2": {
+  "src": "source/pg-forearm-hand-2.png",
+  "kind": "limb",
+  "parent": "elbow",
+  "child": "hand",
+  "child_color": "skin",
+  "match": {
+   "from": [
+    100,
+    145,
+    62
+   ],
+   "to": [
+    88,
+    150,
+    50
+   ],
+   "note": "Playground's sleeve green shifted to the torso's shirt green"
+  }
+ },
+ "pg-shin-2": {
+  "src": "source/pg-shin-2.png",
+  "kind": "limb",
+  "parent": "knee",
+  "child": "ankle"
+ },
+ "pg-shin-3": {
+  "src": "source/pg-shin-3.png",
+  "kind": "points",
+  "points": {
+   "knee": [
+    270,
+    511.5
+   ],
+   "ankle": [
+    840,
+    512
+   ]
+  },
+  "note": "Knee: centre of the round end (measured). Ankle: just inside the cuff.",
+  "match": {
+   "from": [
+    30,
+    41,
+    91
+   ],
+   "to": [
+    20,
+    40,
+    77
+   ],
+   "within": 60,
+   "note": "Playground navy shifted to the thigh's trouser navy"
+  }
+ },
+ "pg-thigh-3a": {
+  "src": "source/pg-thigh-3a.png",
+  "kind": "points",
+  "points": {
+   "hip": [
+    192,
+    511
+   ],
+   "knee": [
+    769,
+    511.5
+   ]
+  },
+  "match": {
+   "from": [
+    28,
+    40,
+    92
+   ],
+   "to": [
+    20,
+    40,
+    77
+   ],
+   "within": 60,
+   "note": "Playground navy shifted to the trouser navy"
+  },
+  "note": "Knee: centre of the round end (measured). Hip: 50 px in from the flat end: thickness then matches the cut thigh (about 90 units) and the end stays under the torso.",
+  "round_end": {
+   "at": "hip",
+   "radius": 170,
+   "note": "A seat: round end at the hip, a little wider than the leg, so the trousers fill up to the shirt"
+  }
+ }
+}

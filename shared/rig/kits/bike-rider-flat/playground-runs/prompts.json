@@ -1,0 +1,91 @@
+{
+ "about": "Image Playground runs for the flat bike-and-rider kit. One part per run. Style: Illustration. Attach references/<file>.png. Two runs each; keep the better one, named <file>-1.png or <file>-2.png. Prompt = part words + the style tail, identical in every prompt. 2026-12-31: body-part prompts reworded as clothing and objects (no 'boy's', no bare body parts) after Playground answered 'Try describing something different'.",
+ "style": "Illustration",
+ "runs_each": 2,
+ "style_tail": "flat cartoon, thick dark outline, flat colors, plain cream background, nothing else, no shadow, no text.",
+ "parts": [
+  {
+   "file": "01-wheel",
+   "prompt": "bicycle wheel seen straight from the side, black tyre, thin grey rim, many thin grey spokes, small grey hub, perfect circle, flat cartoon, thick dark outline, flat colors, plain cream background, nothing else, no shadow, no text.",
+   "reference": "references/01-wheel.png",
+   "words": 37
+  },
+  {
+   "file": "02-frame",
+   "prompt": "brown child's bicycle frame only, no wheels, brown saddle, black handlebar grip, fork, small grey dot at each axle, side view facing right, flat cartoon, thick dark outline, flat colors, plain cream background, nothing else, no shadow, no text.",
+   "reference": "references/02-frame.png",
+   "words": 39
+  },
+  {
+   "file": "03-chainring",
+   "prompt": "dark grey bicycle chainring seen flat from the side, toothed edge, five spokes, round centre, perfect circle, no crank, flat cartoon, thick dark outline, flat colors, plain cream background, nothing else, no shadow, no text.",
+   "reference": "references/03-chainring.png",
+   "words": 35
+  },
+  {
+   "file": "04-crank-arm",
+   "prompt": "one dark grey bicycle crank arm, straight bar lying flat, round end at each side, flat cartoon, thick dark outline, flat colors, plain cream background, nothing else, no shadow, no text.",
+   "reference": "references/04-crank-arm.png",
+   "words": 31
+  },
+  {
+   "file": "05-pedal",
+   "prompt": "one dark grey bicycle pedal seen from the side, small flat rounded rectangle, flat cartoon, thick dark outline, flat colors, plain cream background, nothing else, no shadow, no text.",
+   "reference": "references/05-pedal.png",
+   "words": 29
+  },
+  {
+   "file": "06-head",
+   "prompt": "cartoon character head and neck in side profile facing right, navy baseball cap, short brown hair, calm face, flat cartoon, thick dark outline, flat colors, plain cream background, nothing else, no shadow, no text.",
+   "reference": "references/06-head.png",
+   "words": 34,
+   "prompt_v1": "boy's head in profile facing right, navy baseball cap, short brown hair, small ear, calm face, short neck, no body, flat cartoon, thick dark outline, flat colors, plain cream background, nothing else, no shadow, no text."
+  },
+  {
+   "file": "07-torso",
+   "prompt": "green sweatshirt seen from the side, facing right, leaning forward, empty clothing, no sleeves, flat cartoon, thick dark outline, flat colors, plain cream background, nothing else, no shadow, no text.",
+   "reference": "references/07-torso.png",
+   "words": 30,
+   "prompt_v1": "boy's torso in green long-sleeve shirt, no head, no arms, no legs, leaning forward, side view facing right, flat cartoon, thick dark outline, flat colors, plain cream background, nothing else, no shadow, no text."
+  },
+  {
+   "file": "08-upper-arm",
+   "prompt": "short straight green sweatshirt sleeve lying flat, rounded ends, empty clothing, flat cartoon, thick dark outline, flat colors, plain cream background, nothing else, no shadow, no text.",
+   "reference": "references/08-upper-arm.png",
+   "words": 27,
+   "prompt_v1": "boy's upper arm in green sleeve, lying straight and flat, rounded ends, no hand, flat cartoon, thick dark outline, flat colors, plain cream background, nothing else, no shadow, no text."
+  },
+  {
+   "file": "09-forearm-hand",
+   "prompt": "straight green sweatshirt sleeve lying flat with a cartoon fist at the right end, flat cartoon, thick dark outline, flat colors, plain cream background, nothing else, no shadow, no text.",
+   "reference": "references/09-forearm-hand.png",
+   "words": 30,
+   "prompt_v1": "boy's forearm in green sleeve, closed fist at the right end, lying straight and flat, no handlebar, flat cartoon, thick dark outline, flat colors, plain cream background, nothing else, no shadow, no text."
+  },
+  {
+   "file": "10-thigh",
+   "prompt": "thick straight navy blue trouser leg, wide at the left end, a little narrower at the right end, lying flat, rounded ends, empty clothing, flat cartoon, thick dark outline, flat colors, plain cream background, nothing else, no shadow, no text.",
+   "reference": "references/10-thigh-v2.png",
+   "words": 40,
+   "prompt_v1": "boy's thigh in navy trousers, lying straight and flat, rounded ends, flat cartoon, thick dark outline, flat colors, plain cream background, nothing else, no shadow, no text.",
+   "prompt_v2": "short straight piece of navy blue trouser leg lying flat, rounded ends, empty clothing, flat cartoon, thick dark outline, flat colors, plain cream background, nothing else, no shadow, no text.",
+   "why": "Run 2 was a lumpy blob. New reference is a drawn tapered bar shaped like the cut thigh (about 3 times as long as thick, hip end wider)."
+  },
+  {
+   "file": "11-shin",
+   "prompt": "thick straight navy blue trouser leg, as wide as a thigh, slightly narrower at the right end, lying flat, rounded ends, empty clothing, flat cartoon, thick dark outline, flat colors, plain cream background, nothing else, no shadow, no text.",
+   "reference": "references/11-shin-v2.png",
+   "words": 39,
+   "prompt_v1": "boy's lower leg in navy trousers, lying straight and flat, rounded ends, no shoe, flat cartoon, thick dark outline, flat colors, plain cream background, nothing else, no shadow, no text.",
+   "prompt_v2": "straight navy blue trouser leg lying flat, rounded ends, empty clothing, flat cartoon, thick dark outline, flat colors, plain cream background, nothing else, no shadow, no text.",
+   "why": "Run 2 drew a thin stick (half the thigh's thickness). New reference is a drawn tapered bar, about 3 times as long as it is wide."
+  },
+  {
+   "file": "12-shoe",
+   "prompt": "navy blue sneaker, side view facing right, flat white sole, flat cartoon, thick dark outline, flat colors, plain cream background, nothing else, no shadow, no text.",
+   "reference": "references/12-shoe.png",
+   "words": 26,
+   "prompt_v1": "boy's navy sneaker, side view facing right, flat sole, no leg, flat cartoon, thick dark outline, flat colors, plain cream background, nothing else, no shadow, no text."
+  }
+ ]
+}

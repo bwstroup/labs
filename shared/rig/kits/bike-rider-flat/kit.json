@@ -1,0 +1,417 @@
+{
+ "name": "Bike and rider, taken apart from one picture",
+ "about": "Made by tools/rig/disassemble.py from markers.json. Units are pixels of the source picture; the rear axle is at (0, 0).",
+ "source": "source/whole-rider.png",
+ "units_offset": [
+  234,
+  737
+ ],
+ "parts": {
+  "01-wheel": {
+   "cut": {
+    "file": "parts/01-wheel.webp",
+    "origin": [
+     162,
+     162
+    ],
+    "angle": 0.0
+   },
+   "joints": {},
+   "box": [
+    -162,
+    -162,
+    325,
+    323
+   ],
+   "radius": 159
+  },
+  "02-frame": {
+   "cut": {
+    "file": "parts/02-frame.webp",
+    "origin": [
+     27,
+     325
+    ],
+    "angle": 0.0
+   },
+   "joints": {
+    "rear_axle": [
+     0.0,
+     0.0
+    ],
+    "bb": [
+     252.0,
+     11.0
+    ],
+    "front_axle": [
+     544.0,
+     0.0
+    ],
+    "saddle": [
+     134.0,
+     -247.0
+    ],
+    "bar": [
+     506.0,
+     -309.0
+    ]
+   },
+   "box": [
+    -27,
+    -325,
+    590,
+    391
+   ]
+  },
+  "03-chainring": {
+   "cut": {
+    "file": "parts/03-chainring.webp",
+    "origin": [
+     47,
+     48
+    ],
+    "angle": 0.0
+   },
+   "joints": {},
+   "box": [
+    -47,
+    -48,
+    92,
+    96
+   ],
+   "radius": 43
+  },
+  "04-crank-arm": {
+   "cut": {
+    "file": "parts/04-crank-arm.webp",
+    "origin": [
+     14,
+     69
+    ],
+    "angle": -42.797
+   },
+   "joints": {
+    "bb": [
+     0.0,
+     0.0
+    ],
+    "pedal": [
+     73.59,
+     0.0
+    ]
+   },
+   "box": [
+    -20,
+    -60,
+    108,
+    109
+   ]
+  },
+  "05-pedal": {
+   "cut": {
+    "file": "parts/05-pedal.webp",
+    "origin": [
+     21,
+     18
+    ],
+    "angle": 0.0
+   },
+   "joints": {
+    "pedal": [
+     0.0,
+     0.0
+    ]
+   },
+   "box": [
+    -21,
+    -18,
+    55,
+    37
+   ]
+  },
+  "10-thigh": {
+   "cut": {
+    "file": "parts/10-thigh.webp",
+    "origin": [
+     47,
+     43
+    ],
+    "angle": 12.665
+   },
+   "joints": {
+    "hip": [
+     0.0,
+     0.0
+    ],
+    "knee": [
+     182.44,
+     0.0
+    ]
+   },
+   "box": [
+    -55,
+    -90,
+    285,
+    172
+   ]
+  },
+  "07-torso": {
+   "cut": {
+    "file": "parts/07-torso.webp",
+    "origin": [
+     39,
+     222
+    ],
+    "angle": -46.813
+   },
+   "joints": {
+    "hip": [
+     0.0,
+     0.0
+    ],
+    "shoulder": [
+     223.56,
+     0.0
+    ],
+    "neck": [
+     266.11,
+     19.03
+    ]
+   },
+   "box": [
+    -10,
+    -180,
+    319,
+    321
+   ]
+  },
+  "11-shin": {
+   "cut": {
+    "file": "parts/11-shin.webp",
+    "origin": [
+     87,
+     30
+    ],
+    "angle": 110.904
+   },
+   "joints": {
+    "knee": [
+     0.0,
+     -0.0
+    ],
+    "ankle": [
+     154.15,
+     0.0
+    ]
+   },
+   "box": [
+    -44,
+    -97,
+    220,
+    189
+   ]
+  },
+  "12-shoe": {
+   "cut": {
+    "file": "parts/12-shoe.webp",
+    "origin": [
+     40,
+     20
+    ],
+    "angle": 0.0
+   },
+   "joints": {
+    "ankle": [
+     0.0,
+     0.0
+    ]
+   },
+   "box": [
+    -40,
+    -20,
+    119,
+    80
+   ]
+  },
+  "06-head": {
+   "cut": {
+    "file": "parts/06-head.webp",
+    "origin": [
+     54,
+     194
+    ],
+    "angle": 0.0
+   },
+   "joints": {
+    "neck": [
+     0.0,
+     0.0
+    ]
+   },
+   "box": [
+    -54,
+    -194,
+    229,
+    225
+   ]
+  },
+  "08-upper-arm": {
+   "cut": {
+    "file": "parts/08-upper-arm.webp",
+    "origin": [
+     33,
+     37
+    ],
+    "angle": 52.524
+   },
+   "joints": {
+    "shoulder": [
+     0.0,
+     0.0
+    ],
+    "elbow": [
+     113.41,
+     0.0
+    ]
+   },
+   "box": [
+    -49,
+    -94,
+    195,
+    190
+   ]
+  },
+  "09-forearm-hand": {
+   "cut": {
+    "file": "parts/09-forearm-hand.webp",
+    "origin": [
+     19,
+     33
+    ],
+    "angle": 16.535
+   },
+   "joints": {
+    "elbow": [
+     0.0,
+     0.0
+    ],
+    "hand": [
+     133.52,
+     -0.0
+    ]
+   },
+   "box": [
+    -28,
+    -79,
+    206,
+    146
+   ]
+  }
+ },
+ "lengths": {
+  "thigh": 182.44,
+  "shin": 154.15,
+  "upper_arm": 113.41,
+  "forearm": 133.52,
+  "crank": 73.59
+ },
+ "rig": {
+  "far_offset": [
+   -6,
+   -3
+  ],
+  "gear": 1.6,
+  "bob": 3,
+  "chain": false,
+  "far_shade": 0.3,
+  "background": "#F2D8B5",
+  "order": [
+   "far-crank",
+   "far-pedal",
+   "far-thigh",
+   "far-shin",
+   "far-shoe",
+   "far-upper",
+   "far-fore",
+   "wheel-r",
+   "wheel-f",
+   "frame",
+   "ring",
+   "crank",
+   "pedal",
+   "shin",
+   "thigh",
+   "torso",
+   "shoe",
+   "head",
+   "upper",
+   "fore"
+  ],
+  "hip_from_saddle": [
+   22,
+   -27
+  ],
+  "torso_lean": -46.813,
+  "head_from_neck": [
+   0,
+   0
+  ],
+  "head_tilt": 0,
+  "hand_from_bar": [
+   0,
+   0
+  ],
+  "ankle_from_pedal": [
+   -27,
+   -51
+  ],
+  "theta0": -0.74696,
+  "ground": 159,
+  "elbow": "down",
+  "knee": "forward"
+ },
+ "view": [
+  -234,
+  -737,
+  1024,
+  1024
+ ],
+ "checks": {
+  "joint_tolerance": 0.03,
+  "follow_tolerance": 0.12,
+  "pair_tolerance": 0.02,
+  "max_inner_angle": {
+   "knee": 165,
+   "elbow": 172
+  },
+  "min_inner_angle": 25,
+  "pairs": [],
+  "note": "Both wheels are the one wheel part."
+ },
+ "credits": {
+  "cut": "Rider and bike made with Apple Image Playground, taken apart into parts in code \u00b7 BWS"
+ },
+ "report": [
+  "Unclaimed pixels (belong to no part): 12032",
+  "far-leg: dropped (6922 pixels). The far leg: the rig draws it from the near leg, darkened.",
+  "01-wheel: looks the same after a turn of 180.00 degrees (2 repeats; mismatch 18.6 of 255, best of any 18.6); filled 3940 covered pixels by turning",
+  "01-wheel: tyre was 304 wide and 315 tall; stretched by 1.036 across and 1.000 up to make it round",
+  "rear-wheel: dropped (34575 pixels). The rig draws both wheels from 01-wheel, the less covered one.",
+  "02-frame: filled 10710 covered pixels by continuing tubes, 4227 by blending",
+  "03-chainring: looks the same after a turn of 5.37 degrees (67 repeats; mismatch 16.5 of 255, best of any 13.6); filled 2597 covered pixels by turning",
+  "far-crank: dropped (5957 pixels). The far crank, pedal and shoe: the rig draws them from the near ones, darkened.",
+  "04-crank-arm: filled 562 covered pixels by blending",
+  "05-pedal: filled 724 covered pixels by blending",
+  "10-thigh: filled 1940 covered pixels by blending",
+  "10-thigh: round cap of radius 30 at knee, 53 pixels",
+  "10-thigh: round cap of radius 34 at hip, 80 pixels",
+  "07-torso: filled 6200 covered pixels by blending",
+  "11-shin: filled 986 covered pixels by blending",
+  "11-shin: round cap of radius 28 at knee, 1850 pixels",
+  "12-shoe: round cap of radius 18 at ankle, 140 pixels",
+  "08-upper-arm: filled 865 covered pixels by blending",
+  "08-upper-arm: round cap of radius 18 at elbow, 292 pixels",
+  "08-upper-arm: round cap of radius 24 at shoulder, 267 pixels",
+  "09-forearm-hand: round cap of radius 17 at elbow, 131 pixels"
+ ]
+}

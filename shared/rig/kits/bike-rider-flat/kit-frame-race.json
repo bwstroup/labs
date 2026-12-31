@@ -1,0 +1,25 @@
+{
+ "extends": "kit.json",
+ "name": "Bike and rider with the clay race frame",
+ "parts": {
+  "02-frame": {
+   "playground": {
+    "measured": "frame-race",
+    "fit": {
+     "rear_axle": [
+      0,
+      0
+     ],
+     "front_axle": [
+      544,
+      0
+     ]
+    },
+    "follow": [
+     "saddle",
+     "bar"
+    ]
+   }
+  }
+ }
+}

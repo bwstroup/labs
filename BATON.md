@@ -25,7 +25,7 @@ Code copies Version and Date into each app with `python3 tools/sync_versions.py`
 | Science Lab | WGT-114 | `science-exploration` | free | v1 | 2026-11-18 |
 | Body Lab | WGT-120 | `body-lab` | free | v14 | 2026-11-15 |
 | Chess Lab | WGT-126 | `chess-lab` | free | v6 | 2026-12-27 |
-| Energy Lab | WGT-115 | `energy-lab` | free | v1 | 2026-11-23 |
+| Energy Lab | WGT-115 | `energy-lab` | free | v2 | 2026-12-31 |
 | Earth Lab | WGT-116 | `earth-lab` | free | v9 | 2026-12-31 |
 | Behavior Lab | WGT-123 | `behavior-lab` | free | v1 | 2026-11-23 |
 | Money Lab | WGT-112 | `money-lab` | free | v3 | 2026-12-27 |
@@ -47,6 +47,7 @@ Code copies Version and Date into each app with `python3 tools/sync_versions.py`
 | Card Room | WGT-147 | `card-room` | free | v15 | 2026-12-31 |
 | Atlas Lab | WGT-148 | `atlas-lab` | free | v1 | 2026-12-28 |
 | Setup | WGT-149 | `setup` | free | v2 | 2026-12-30 |
+| Parts rig (animator) | — | `shared/rig` | free | v9 | 2026-12-31 |
 
 ## Where the starting versions came from (December 2, 2026)
 

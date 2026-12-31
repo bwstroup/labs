@@ -1,0 +1,21 @@
+Unclaimed pixels (belong to no part): 12032
+far-leg: dropped (6922 pixels). The far leg: the rig draws it from the near leg, darkened.
+01-wheel: looks the same after a turn of 180.00 degrees (2 repeats; mismatch 18.6 of 255, best of any 18.6); filled 3940 covered pixels by turning
+01-wheel: tyre was 304 wide and 315 tall; stretched by 1.036 across and 1.000 up to make it round
+rear-wheel: dropped (34575 pixels). The rig draws both wheels from 01-wheel, the less covered one.
+02-frame: filled 10710 covered pixels by continuing tubes, 4227 by blending
+03-chainring: looks the same after a turn of 5.37 degrees (67 repeats; mismatch 16.5 of 255, best of any 13.6); filled 2597 covered pixels by turning
+far-crank: dropped (5957 pixels). The far crank, pedal and shoe: the rig draws them from the near ones, darkened.
+04-crank-arm: filled 562 covered pixels by blending
+05-pedal: filled 724 covered pixels by blending
+10-thigh: filled 1940 covered pixels by blending
+10-thigh: round cap of radius 30 at knee, 53 pixels
+10-thigh: round cap of radius 34 at hip, 80 pixels
+07-torso: filled 6200 covered pixels by blending
+11-shin: filled 986 covered pixels by blending
+11-shin: round cap of radius 28 at knee, 1850 pixels
+12-shoe: round cap of radius 18 at ankle, 140 pixels
+08-upper-arm: filled 865 covered pixels by blending
+08-upper-arm: round cap of radius 18 at elbow, 292 pixels
+08-upper-arm: round cap of radius 24 at shoulder, 267 pixels
+09-forearm-hand: round cap of radius 17 at elbow, 131 pixels

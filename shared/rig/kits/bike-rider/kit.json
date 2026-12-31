@@ -1,0 +1,316 @@
+{
+ "name": "Bike and rider",
+ "about": "The Pedal Power rider: a child on a bike, side view facing right. Units: rear axle to front axle is 680. The rear axle is at (0, 0), y down.",
+ "parts": {
+  "01-wheel": {
+   "box": [
+    -180,
+    -180,
+    360,
+    360
+   ],
+   "joints": {},
+   "radius": 175,
+   "drawn": "drawn/01-wheel.svg",
+   "playground": {
+    "fit": "circle"
+   }
+  },
+  "02-frame": {
+   "box": [
+    -30,
+    -380,
+    740,
+    410
+   ],
+   "joints": {
+    "rear_axle": [
+     0,
+     0
+    ],
+    "bb": [
+     320,
+     0
+    ],
+    "front_axle": [
+     680,
+     0
+    ],
+    "saddle": [
+     200,
+     -345
+    ],
+    "bar": [
+     655,
+     -352
+    ]
+   },
+   "drawn": "drawn/02-frame.svg",
+   "playground": {
+    "fit": {
+     "rear_axle": [
+      0,
+      0
+     ],
+     "front_axle": [
+      680,
+      0
+     ]
+    },
+    "follow": [
+     "saddle",
+     "bar"
+    ]
+   }
+  },
+  "03-chainring": {
+   "box": [
+    -75,
+    -75,
+    150,
+    150
+   ],
+   "joints": {},
+   "radius": 67,
+   "drawn": "drawn/03-chainring.svg",
+   "playground": {
+    "fit": "circle"
+   }
+  },
+  "04-crank-arm": {
+   "box": [
+    -20,
+    -20,
+    130,
+    40
+   ],
+   "joints": {
+    "pedal": [
+     90,
+     0
+    ]
+   },
+   "drawn": "drawn/04-crank-arm.svg"
+  },
+  "05-pedal": {
+   "box": [
+    -34,
+    -14,
+    68,
+    28
+   ],
+   "joints": {},
+   "drawn": "drawn/05-pedal.svg"
+  },
+  "06-head": {
+   "box": [
+    -75,
+    -135,
+    150,
+    150
+   ],
+   "joints": {
+    "neck": [
+     0,
+     0
+    ]
+   },
+   "drawn": "drawn/06-head.svg"
+  },
+  "07-torso": {
+   "box": [
+    -55,
+    -70,
+    330,
+    140
+   ],
+   "joints": {
+    "hip": [
+     0,
+     0
+    ],
+    "shoulder": [
+     225,
+     0
+    ],
+    "neck": [
+     255,
+     0
+    ]
+   },
+   "drawn": "drawn/07-torso.svg"
+  },
+  "08-upper-arm": {
+   "box": [
+    -30,
+    -30,
+    210,
+    60
+   ],
+   "joints": {
+    "elbow": [
+     150,
+     0
+    ]
+   },
+   "drawn": "drawn/08-upper-arm.svg"
+  },
+  "09-forearm-hand": {
+   "box": [
+    -30,
+    -30,
+    220,
+    60
+   ],
+   "joints": {
+    "hand": [
+     160,
+     0
+    ]
+   },
+   "drawn": "drawn/09-forearm-hand.svg",
+   "playground": {
+    "fit": {
+     "elbow": [
+      0,
+      0
+     ],
+     "hand": [
+      160,
+      0
+     ]
+    }
+   }
+  },
+  "10-thigh": {
+   "box": [
+    -35,
+    -35,
+    300,
+    70
+   ],
+   "joints": {
+    "knee": [
+     230,
+     0
+    ]
+   },
+   "drawn": "drawn/10-thigh.svg"
+  },
+  "11-shin": {
+   "box": [
+    -30,
+    -30,
+    275,
+    60
+   ],
+   "joints": {
+    "ankle": [
+     215,
+     0
+    ]
+   },
+   "drawn": "drawn/11-shin.svg"
+  },
+  "12-shoe": {
+   "box": [
+    -40,
+    -40,
+    125,
+    70
+   ],
+   "joints": {
+    "ball": [
+     30,
+     22
+    ]
+   },
+   "drawn": "drawn/12-shoe.svg"
+  }
+ },
+ "lengths": {
+  "thigh": 230,
+  "shin": 215,
+  "upper_arm": 150,
+  "forearm": 160,
+  "crank": 90
+ },
+ "rig": {
+  "hip_from_saddle": [
+   0,
+   -15
+  ],
+  "torso_lean": -35,
+  "head_from_neck": [
+   6,
+   -4
+  ],
+  "head_tilt": 0,
+  "hand_from_bar": [
+   0,
+   0
+  ],
+  "ankle_from_pedal": [
+   -30,
+   -22
+  ],
+  "far_offset": [
+   -10,
+   -4
+  ],
+  "elbow": "down",
+  "gear": 1.6,
+  "bob": 4,
+  "rear_cog": 24,
+  "chain_ring": 62,
+  "chain_color": "#3C3A38",
+  "cog_color": "#7C8084",
+  "far_shade": 0.32,
+  "ground": 175
+ },
+ "checks": {
+  "joint_tolerance": 0.03,
+  "pair_tolerance": 0.02,
+  "max_inner_angle": {
+   "knee": 165,
+   "elbow": 172
+  },
+  "min_inner_angle": 25,
+  "pairs": [],
+  "note": "Both wheels are the one wheel part, so they are always the same size.",
+  "follow_tolerance": 0.08,
+  "note_follow": "Saddle and bar may follow the Playground art within 8%: the rider is posed onto them by IK. Axles and the bottom bracket must match within 3%, because wheels and chainring hang on them."
+ },
+ "cutout": {
+  "01-wheel": {
+   "src": "playground-src/01-wheel.png",
+   "kind": "round",
+   "open_inside": true,
+   "solid_inside": 0.77,
+   "edge": "dark"
+  },
+  "02-frame": {
+   "src": "playground-src/02-frame.png",
+   "kind": "frame"
+  },
+  "03-chainring": {
+   "src": "playground-src/03-chainring.png",
+   "kind": "round",
+   "solid_inside": 0.83,
+   "recolor": "silver"
+  },
+  "09-forearm-hand": {
+   "src": "playground-src/09-forearm-hand.png",
+   "kind": "limb",
+   "parent": "elbow",
+   "child": "hand",
+   "child_color": "skin",
+   "drop_neutral": true,
+   "drop_neutral_below_y": 560
+  }
+ },
+ "credits": {
+  "drawn": "Parts drawn in code by Claude \u00b7 BWS",
+  "playground": "Wheel, frame, chainring and forearm made with Apple Image Playground from the drawn parts \u00b7 BWS"
+ }
+}
