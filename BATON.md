@@ -35,7 +35,7 @@ Code copies Version and Date into each app with `python3 tools/sync_versions.py`
 | Vehicle Lot forward page | WGT-105 | `vehicle-lot` | free | v2 | 2026-12-12 |
 | Letter Lookout | WGT-101 | `alphabet-zoo` | free | v5 | 2026-12-20 |
 | Launchers | — | `launcher` | free | v9 | 2026-12-23 |
-| Matter and Motion | WGT-128 | `matter-and-motion` | free | v12 | 2026-12-22 |
+| Matter and Motion | WGT-128 | `matter-and-motion` | free | v13 | 2026-12-30 |
 | Shared engine | ENG-01 | `shared/engine` | free | v7 | 2026-12-30 |
 | Sound Atlas | WGT-135 | `sound-atlas` | free | v5 | 2026-12-09 |
 | Code Lab | WGT-129 | `code-lab` | free | v8 | 2026-12-23 |

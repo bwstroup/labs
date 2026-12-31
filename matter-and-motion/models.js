@@ -1,4 +1,4 @@
-/* Matter and Motion's own models (P1 Mechanics, P2 Thermodynamics, P3 Waves and electromagnetism, P4 Quantum physics, P5 Relativity and the limits of nature, C2 Energy, equilibrium and rate). Loaded through settings.json "scripts".
+/* Matter and Motion's own models (P1 Mechanics, P2 Thermodynamics, P3 Waves and electromagnetism, P4 Quantum physics, P5 Relativity and the limits of nature, C1 Atoms and bonds, C2 Energy, equilibrium and rate). Loaded through settings.json "scripts".
    Each model: init, controls, scene, drag (optional) and checks [what, got, want, tolerance],
    which node tools/check_numbers.js runs before publishing. */
 (function (root) {
@@ -1315,6 +1315,262 @@
       ['lowering the barrier 10 kJ/mol at 25 °C: 56 times as fast', ep.speed(10), 56.5, 0.1],
       ['an enzyme lowering it 10 kJ/mol at body heat (310 K): 48 times', ep.speed(10, 310), 48.4, 0.1],
       ['forward and back speed up by the same factor, so K = k forward over k back is unchanged', ep.speed(30) / ep.speed(30), 1, 1e-12]
+    ]
+  };
+
+  /* ======================= C1 Atoms and bonds ======================= */
+
+  /* ---------- Shells: first ionization energy across the first four rows of the periodic table. ---------- */
+  const EL = 'H Hydrogen,He Helium,Li Lithium,Be Beryllium,B Boron,C Carbon,N Nitrogen,O Oxygen,F Fluorine,Ne Neon,Na Sodium,Mg Magnesium,Al Aluminium,Si Silicon,P Phosphorus,S Sulfur,Cl Chlorine,Ar Argon,K Potassium,Ca Calcium,Sc Scandium,Ti Titanium,V Vanadium,Cr Chromium,Mn Manganese,Fe Iron,Co Cobalt,Ni Nickel,Cu Copper,Zn Zinc,Ga Gallium,Ge Germanium,As Arsenic,Se Selenium,Br Bromine,Kr Krypton'.split(',').map(s => s.split(' '));
+  // first ionization energies, eV (NIST)
+  const IE = [13.598, 24.587, 5.392, 9.323, 8.298, 11.260, 14.534, 13.618, 17.423, 21.565, 5.139, 7.646, 5.986, 8.152, 10.487, 10.360, 12.968, 15.760, 4.341, 6.113, 6.561, 6.828, 6.746, 6.767, 7.434, 7.902, 7.881, 7.640, 7.726, 9.394, 5.999, 7.900, 9.789, 9.752, 11.814, 13.999];
+  const RY = 13.606;
+  const shell = {
+    n: Z => (Z <= 2 ? 1 : Z <= 10 ? 2 : Z <= 18 ? 3 : 4),
+    conf(Z) {
+      const sub = [['1s', 2], ['2s', 2], ['2p', 6], ['3s', 2], ['3p', 6], ['4s', 2], ['3d', 10], ['4p', 6]], core = Z > 18 ? [18, 'Ar'] : Z > 10 ? [10, 'Ne'] : Z > 2 ? [2, 'He'] : [0, ''];
+      if (Z === 24) return '[Ar] 3d<sup>5</sup> 4s<sup>1</sup>';
+      if (Z === 29) return '[Ar] 3d<sup>10</sup> 4s<sup>1</sup>';
+      let left = Z, out = [], seen = 0;
+      for (const [s, cap] of sub) { const k = Math.min(cap, left); if (k <= 0) break; if (seen >= core[0]) out.push(`${s}<sup>${k}</sup>`); seen += k; left -= k; }
+      const i4 = out.findIndex(t => t.startsWith('4s')), i3 = out.findIndex(t => t.startsWith('3d'));
+      if (i4 >= 0 && i3 >= 0) [out[i4], out[i3]] = [out[i3], out[i4]]; // write 3d before 4s, as tables do
+      return (core[1] ? `[${core[1]}] ` : '') + out.join(' ');
+    },
+    zeff: Z => shell.n(Z) * Math.sqrt(IE[Z - 1] / RY)
+  };
+  MODELS['ionization'] = {
+    init: cfg => ({ Z: cfg.Z ?? 11 }),
+    controls: () => [{ key: 'Z', label: 'Atomic number', min: 1, max: 36, step: 1, d: 0 }],
+    scene(cfg, s) {
+      const Z = Math.round(s.Z), [sym, name] = EL[Z - 1], e = IE[Z - 1], n = shell.n(Z), zf = shell.zeff(Z);
+      const f = x => { const i = clamp(Math.floor(x), 1, 35), t = x - i; return IE[i - 1] * (1 - t) + IE[i] * t; };
+      return {
+        x: [0, 37.5], y: [0, 27], xticks: [[2, 'He'], [10, 'Ne'], [18, 'Ar'], [36, 'Kr']], yticks: [[10, '10'], [20, '20']],
+        curves: [{ f, cls: 'main', from: 1, to: 36 }],
+        lines: [{ x1: Z, y1: 0, x2: Z, y2: e, cls: 'height' }],
+        dots: [2, 10, 18, 36].map(x => ({ x, y: IE[x - 1], cls: 'fixed' })).concat([{ x: Z, y: e, cls: 'handle' }]),
+        readout: `<b>${name} (${sym}, ${Z}): ${fmt(e, 2)} eV</b> · ${shell.conf(Z)} · outer shell ${n}, feels a charge of about ${fmt(zf, 2)}`,
+        tex: `\\begin{gathered}E = 13.6\\ \\text{eV}\\times\\frac{Z_{\\text{eff}}^2}{n^2}\\\\ Z_{\\text{eff}} = ${n}\\sqrt{${fmt(e, 2)}/13.6} = ${fmt(zf, 2)}\\end{gathered}`
+      };
+    },
+    drag: (cfg, s, x) => ({ ...s, Z: clamp(Math.round(x), 1, 36) }),
+    checks: [
+      ['hydrogen: 13.6 eV times the reduced-mass factor gives 13.598 eV', RY / (1 + 1 / 1836.15), IE[0], 2e-3],
+      ['lithium\'s outer electron feels a charge of 1.26, not 3', shell.zeff(3), 1.259, 1e-3],
+      ['neon holds its electrons 4.2 times as hard as sodium', IE[9] / IE[10], 4.196, 1e-3],
+      ['oxygen dips below nitrogen (the first paired p electron)', IE[6] - IE[7], 0.916, 1e-3],
+      ['iron is [Ar] 3d6 4s2', shell.conf(26) === '[Ar] 3d<sup>6</sup> 4s<sup>2</sup>' ? 1 : 0, 1, 0]
+    ]
+  };
+
+  /* ---------- Bonding orbital: H2+ by adding two hydrogen 1s waves (atomic units inside). ---------- */
+  const A0 = 0.529177, HA = 27.2114;
+  const mo = {
+    S: R => Math.exp(-R) * (1 + R + (R * R) / 3), J: R => 1 / R - Math.exp(-2 * R) * (1 + 1 / R), K: R => Math.exp(-R) * (1 + R),
+    Eb: R => (1 / R - (mo.J(R) + mo.K(R)) / (1 + mo.S(R))) * HA, Ea: R => (1 / R - (mo.J(R) - mo.K(R)) / (1 - mo.S(R))) * HA, // eV, R in bohr
+    best() { let b = [0, 1e9]; for (let R = 1; R < 5; R += 0.001) { const e = mo.Eb(R); if (e < b[1]) b = [R, e]; } return b; }
+  };
+  MODELS['bond-orbitals'] = {
+    init: cfg => ({ R: cfg.R ?? 1.3 }),
+    controls: () => [{ key: 'R', label: 'Distance between the protons', min: 0.5, max: 4, step: 0.05, d: 2, unit: 'Å' }],
+    scene(cfg, s) {
+      const b = s.R / A0, eb = mo.Eb(b), ea = mo.Ea(b), [rb, emin] = mo.best();
+      return {
+        x: [0.3, 4.1], y: [-2.6, 4.2], xticks: [[1, '1'], [2, '2'], [3, '3'], [4, '4 Å']], yticks: [[-2, '−2'], [2, '2'], [4, '4 eV']].slice(0, 2),
+        curves: [{ f: R => mo.Ea(R / A0), cls: 'second', from: 0.45, to: 4 }, { f: R => mo.Eb(R / A0), cls: 'main', from: 0.45, to: 4 }],
+        lines: [{ x1: s.R, y1: eb, x2: s.R, y2: Math.min(ea, 4.2), cls: 'link' }],
+        dots: [{ x: rb * A0, y: emin, cls: 'fixed' }, { x: s.R, y: eb, cls: 'handle' }],
+        legend: [['main', 'waves added: bonding'], ['second', 'waves subtracted']],
+        readout: `<b>Bonding ${fmt(eb, 2)} eV</b>, antibonding ${ea > 9.99 ? 'above 10' : '+' + fmt(ea, 2)} eV (zero is a hydrogen atom and a bare proton far apart) · deepest at ${fmt(rb * A0, 2)} Å`,
+        tex: `\\begin{gathered}\\psi_\\pm = \\frac{\\phi_A \\pm \\phi_B}{\\sqrt{2(1\\pm S)}}\\\\ S = ${fmt(mo.S(b), 3)}\\end{gathered}`
+      };
+    },
+    drag: (cfg, s, x) => ({ ...s, R: clamp(Math.round(x * 20) / 20, 0.5, 4) }),
+    checks: [
+      ['the added waves bind deepest at 1.32 Å (exact answer 1.06 Å)', mo.best()[0] * A0, 1.319, 2e-3],
+      ['binding 1.76 eV (exact answer 2.79 eV)', -mo.best()[1], 1.764, 2e-3],
+      ['the subtracted waves never bind', Math.min(...[0.6, 1, 1.5, 2, 3, 4, 6].map(R => mo.Ea(R))) > 0 ? 1 : 0, 1, 0],
+      ['two 1s waves on top of each other overlap fully', mo.S(1e-9), 1, 1e-9]
+    ]
+  };
+  MODELS['orbital-density'] = {
+    init: cfg => ({ R: cfg.R ?? 1.3, w: cfg.w ?? 'add' }),
+    controls: () => [
+      { key: 'w', label: 'Waves', choices: [['add', 'Added'], ['sub', 'Subtracted']] },
+      { key: 'R', label: 'Distance between the protons', min: 0.5, max: 4, step: 0.05, d: 2, unit: 'Å' }],
+    scene(cfg, s) {
+      const b = s.R / A0, sg = s.w === 'add' ? 1 : -1, N = 2 * (1 + sg * mo.S(b));
+      const ph = (x, c) => Math.exp(-Math.abs(x / A0 - c)) / Math.sqrt(Math.PI);
+      const den = x => (ph(x, -b / 2) + sg * ph(x, b / 2)) ** 2 / N, mid = den(0), one = ph(0, 0) ** 2 / 2;
+      return {
+        x: [-3.2, 3.2], y: [-0.03, Math.max(0.42, 1.08 * Math.max(...Array.from({ length: 321 }, (_, i) => den(-3.2 + i * 0.02))))], xticks: [[-2, '−2'], [0, '0'], [2, '2 Å']], yticks: [],
+        curves: [{ f: x => (ph(x, -b / 2) ** 2 + ph(x, b / 2) ** 2) / 2, cls: 'ghost', from: -3.2, to: 3.2 }, { f: den, cls: 'main', from: -3.2, to: 3.2 }],
+        dots: [{ x: -s.R / 2, y: 0, cls: 'fixed' }, { x: s.R / 2, y: 0, cls: 'handle' }],
+        readout: `Electron density halfway between the protons: <b>${fmt(mid / Math.max(1e-9, (ph(0, -b / 2) ** 2 + ph(0, b / 2) ** 2) / 2), 2)} times</b> what two separate atoms would put there`,
+        tex: `\\rho = |\\psi_\\pm|^2 = \\frac{(\\phi_A \\pm \\phi_B)^2}{2(1\\pm S)}`
+      };
+    },
+    drag: (cfg, s, x) => ({ ...s, R: clamp(Math.round(Math.abs(x) * 40) / 20, 0.5, 4) }),
+    checks: [['subtracted waves put no electron exactly halfway', ((Math.exp(-1) - Math.exp(-1)) ** 2), 0, 1e-12]]
+  };
+
+  /* ---------- Ionic bonds: the energy of an ion pair against distance (Coulomb pull, Born-Mayer push). ---------- */
+  const KE2 = 1389.35, RHO = 0.3; // kJ/mol times Å, and the push's range in Å
+  const SALT = { nacl: { name: 'NaCl', r0: 2.361, IE: 496, EA: 349 }, kcl: { name: 'KCl', r0: 2.667, IE: 419, EA: 349 }, lif: { name: 'LiF', r0: 1.564, IE: 520, EA: 328 } };
+  const ip = { A: p => ((KE2 * RHO) / p.r0 ** 2) * Math.exp(p.r0 / RHO), E: (p, r) => p.IE - p.EA - KE2 / r + ip.A(p) * Math.exp(-r / RHO) };
+  MODELS['ion-pair'] = {
+    init: cfg => ({ salt: cfg.salt ?? 'nacl', r: cfg.r ?? 3.5 }),
+    controls: () => [
+      { key: 'salt', label: 'Pair', choices: [['nacl', 'NaCl'], ['kcl', 'KCl'], ['lif', 'LiF']] },
+      { key: 'r', label: 'Distance between the ions', min: 1.3, max: 8, step: 0.05, d: 2, unit: 'Å' }],
+    scene(cfg, s) {
+      const p = SALT[s.salt], e = ip.E(p, s.r), gap = p.IE - p.EA, d0 = ip.E(p, p.r0);
+      return {
+        x: [1.1, 8.2], y: [-620, 330], xticks: [[4, '4'], [6, '6'], [8, '8 Å']], yticks: [[-400, '−4'], [-200, '−2'], [200, '2']],
+        curves: [{ f: r => gap - KE2 / r, cls: 'ghost', from: 2.2, to: 8 }, { f: r => ip.E(p, r), cls: 'main', from: 1.2, to: 8 }],
+        lines: [{ x1: 1.1, y1: gap, x2: 8.2, y2: gap, cls: 'ghost' }],
+        dots: [{ x: p.r0, y: d0, cls: 'fixed' }, { x: s.r, y: clamp(e, -620, 330), cls: 'handle' }],
+        legend: [['ghost', 'pull alone, and the cost of making the ions']],
+        readout: `Making ${p.name}'s ions costs ${fmt(gap, 0)} kJ/mol · <b>at ${fmt(s.r, 2)} Å: ${fmt(e, 0)} kJ/mol</b> · bottom ${fmt(d0, 0)} at ${fmt(p.r0, 2)} Å`,
+        tex: `\\begin{gathered}E = ${fmt(gap, 0)} - \\frac{1389}{r} + A\\,e^{-r/0.3}\\\\ = ${fmt(e, 0)}\\ \\text{kJ/mol}\\end{gathered}`
+      };
+    },
+    drag: (cfg, s, x) => ({ ...s, r: clamp(Math.round(x * 20) / 20, 1.3, 8) }),
+    checks: [
+      ['making Na⁺ and Cl⁻ from atoms costs 496 − 349 = 147 kJ/mol', SALT.nacl.IE - SALT.nacl.EA, 147, 0],
+      ['the pull of the two ions at 2.36 Å is 589 kJ/mol', KE2 / 2.361, 588.5, 0.2],
+      ['the curve is flat at the measured distance', (ip.E(SALT.nacl, 2.361 + 1e-5) - ip.E(SALT.nacl, 2.361 - 1e-5)) / 2e-5, 0, 1e-4],
+      ['the pull pays for making the ions once they are within 9.5 Å', KE2 / 147, 9.45, 0.01],
+      ['HCl: a full electron charge across 1.275 Å is 6.12 debye, so 1.08 debye is 18% ionic', (1.602176634e-19 * 1.275e-10) / 3.33564e-30, 6.124, 2e-3],
+      ['Born-Haber: the salt crystal releases 787 kJ/mol', -411 - (107 + 496 + 122 - 349), -787, 0],
+      ['the model pair sits 367 kJ/mol below the separate atoms', ip.E(SALT.nacl, 2.361), -366.7, 0.2],
+      ['the electron charge squared over 4 pi epsilon zero, per mole, is 1389 kJ/mol times Å', (1.602176634e-19 ** 2 / (4 * PI * 8.8541878128e-12) / 1e-10) * 6.02214076e23 / 1000, 1389.35, 0.01]
+    ]
+  };
+
+  /* ---------- A bond as a spring: the Morse curve and the infrared colour of each bond. ---------- */
+  const MOL = { h2: { name: 'H₂', De: 4.747, r0: 0.741, a: 1.94, m: [1.008, 1.008] }, hcl: { name: 'HCl', De: 4.618, r0: 1.275, a: 1.869, m: [1.008, 34.969] }, n2: { name: 'N₂', De: 9.905, r0: 1.098, a: 2.69, m: [14.003, 14.003] } };
+  const ms = {
+    V: (p, r) => p.De * (1 - Math.exp(-p.a * (r - p.r0))) ** 2, k: p => 2 * p.De * 1.602176634e-19 * (p.a * 1e10) ** 2,
+    nu: p => { const mu = ((p.m[0] * p.m[1]) / (p.m[0] + p.m[1])) * 1.66053907e-27; return Math.sqrt(ms.k(p) / mu) / (2 * PI * 2.99792458e10); }
+  };
+  MODELS['morse'] = {
+    init: cfg => ({ mol: cfg.mol ?? 'hcl', r: cfg.r ?? 1.6 }),
+    controls: () => [
+      { key: 'mol', label: 'Molecule', choices: [['h2', 'H₂'], ['hcl', 'HCl'], ['n2', 'N₂']] },
+      { key: 'r', label: 'Bond length', min: 0.4, max: 3.5, step: 0.01, d: 2, unit: 'Å' }],
+    scene(cfg, s) {
+      const p = MOL[s.mol], v = ms.V(p, s.r), k = ms.k(p), top = p.De * 1.35, stp = niceStep(top), yt = [];
+      for (let y = stp; y < top; y += stp) yt.push([y, fmt(y, 0)]);
+      const spring = r => (0.5 * k * ((r - p.r0) * 1e-10) ** 2) / 1.602176634e-19;
+      return {
+        x: [0.3, 3.6], y: [-top * 0.04, top], xticks: [[1, '1'], [2, '2'], [3, '3 Å']], yticks: yt,
+        curves: [{ f: r => spring(r), cls: 'ghost', from: 0.3, to: 3.6 }, { f: r => ms.V(p, r), cls: 'main', from: Math.max(0.3, p.r0 - 0.45), to: 3.6 }],
+        lines: [{ x1: 0.3, y1: p.De, x2: 3.6, y2: p.De, cls: 'ghost' }],
+        dots: [{ x: p.r0, y: 0, cls: 'fixed' }, { x: s.r, y: Math.min(v, top), cls: 'handle' }],
+        legend: [['ghost', 'a perfect spring, and the energy to break the bond']],
+        readout: `${p.name}: <b>${fmt(v, 2)} eV</b> above the bottom · stiffness ${fmt(k, 0)} N/m · vibrates at ${fmt(ms.nu(p), 0)} waves per cm (infrared)`,
+        tex: `\\begin{gathered}V = D_e\\,(1 - e^{-a(r - r_0)})^2\\\\ k = 2D_e a^2 = ${fmt(k, 0)}\\ \\text{N/m}\\end{gathered}`
+      };
+    },
+    drag: (cfg, s, x) => ({ ...s, r: clamp(Math.round(x * 100) / 100, 0.4, 3.5) }),
+    checks: [
+      ['H₂ vibrates at 4391 waves per cm (measured 4401)', ms.nu(MOL.h2), 4391, 3],
+      ['HCl at 2992 (measured 2991)', ms.nu(MOL.hcl), 2992, 3],
+      ['N₂ at 2360 (measured 2359)', ms.nu(MOL.n2), 2360, 3],
+      ['H₂ is a 572 N/m spring', ms.k(MOL.h2), 572, 2],
+      ['breaking H₂ takes 458 kJ/mol', MOL.h2.De * 96.485, 458, 1]
+    ]
+  };
+
+  /* ---------- Shapes: electron pairs push apart (VSEPR). A molecule you can turn. ---------- */
+  const SHAPE = {
+    ch4: { name: 'CH₄', shape: 'tetrahedral', ang: 109.5, n: 3, lp: 0, top: 'H', o: 'C', t: 'H', why: 'four bonding pairs, spread as far apart as they go' },
+    nh3: { name: 'NH₃', shape: 'trigonal pyramid', ang: 106.7, n: 3, lp: 1, o: 'N', t: 'H', why: 'a lone pair pushes harder than a bond and squeezes the three N–H bonds' },
+    h2o: { name: 'H₂O', shape: 'bent', ang: 104.5, n: 2, lp: 2, o: 'O', t: 'H', why: 'two lone pairs squeeze the two O–H bonds more' },
+    bf3: { name: 'BF₃', shape: 'trigonal planar', ang: 120, n: 3, lp: 0, o: 'B', t: 'F', why: 'only three pairs on boron, so they lie flat' },
+    co2: { name: 'CO₂', shape: 'linear', ang: 180, n: 2, lp: 0, o: 'C', t: 'O', why: 'two double bonds act as two groups, opposite each other' }
+  };
+  const vs = {
+    dirs(m) { // unit vectors for bonds (b) and lone pairs (l); y is up
+      if (m.top) { const th = Math.acos(-1 / 3), b = [[0, 1, 0]]; for (let i = 0; i < 3; i++) { const f = (2 * PI * i) / 3; b.push([Math.sin(th) * Math.cos(f), Math.cos(th), Math.sin(th) * Math.sin(f)]); } return { b, l: [] }; }
+      const ca = Math.cos(m.ang * DEG), cn = Math.cos((2 * PI) / m.n), th = Math.acos(clamp(Math.sqrt(Math.max(0, (ca - cn) / (1 - cn))), -1, 1)); // cos a = sin^2 t cos(2pi/n) + cos^2 t, with t from straight down
+      const b = []; for (let i = 0; i < m.n; i++) { const f = (2 * PI * i) / m.n + (m.n === 2 ? 0 : PI / 6); b.push([Math.sin(th) * Math.cos(f), -Math.cos(th), Math.sin(th) * Math.sin(f)]); }
+      const l = m.lp === 1 ? [[0, 1, 0]] : m.lp === 2 ? [[0, 0.58, 0.82], [0, 0.58, -0.82]] : [];
+      return { b, l };
+    },
+    angle(u, v) { return Math.acos(u[0] * v[0] + u[1] * v[1] + u[2] * v[2]) / DEG; }
+  };
+  MODELS['vsepr'] = {
+    init: cfg => ({ mol: cfg.mol ?? 'nh3', turn: cfg.turn ?? 30 }),
+    controls: () => [
+      { key: 'mol', label: 'Molecule', choices: [['ch4', 'CH₄'], ['nh3', 'NH₃'], ['h2o', 'H₂O'], ['bf3', 'BF₃'], ['co2', 'CO₂']] },
+      { key: 'turn', label: 'Turn it', min: 0, max: 360, step: 1, d: 0, unit: '°' }],
+    scene(cfg, s) {
+      const m = SHAPE[s.mol], { b, l } = vs.dirs(m), a = s.turn * DEG, tilt = 18 * DEG, L = 88;
+      const P = ([x, y, z]) => { const x1 = x * Math.cos(a) + z * Math.sin(a), z1 = -x * Math.sin(a) + z * Math.cos(a), y2 = y * Math.cos(tilt) - z1 * Math.sin(tilt), z2 = y * Math.sin(tilt) + z1 * Math.cos(tilt); return [180 + x1 * L, 108 - y2 * L, z2]; };
+      const items = b.map(v => ({ k: 'b', p: P(v) })).concat(l.map(v => ({ k: 'l', p: P(v.map(c => c * 0.75)) }))).sort((u, v) => u.p[2] - v.p[2]);
+      let svg = '';
+      const centre = `<circle cx="180" cy="108" r="19" style="fill:var(--ink);stroke:var(--card);stroke-width:2"/><text x="180" y="114" text-anchor="middle" style="fill:var(--card);font-size:16px;font-weight:700">${m.o}</text>`;
+      const draw = it => it.k === 'b'
+        ? `<line x1="180" y1="108" x2="${it.p[0]}" y2="${it.p[1]}" ${st('--ink', 4)}/><circle cx="${it.p[0]}" cy="${it.p[1]}" r="${15 + it.p[2] * 3}" style="fill:var(--card);stroke:var(--ink);stroke-width:2"/><text x="${it.p[0]}" y="${it.p[1] + 5}" text-anchor="middle" style="fill:var(--ink);font-size:15px">${m.t}</text>`
+        : `<ellipse cx="${(180 + it.p[0]) / 2 + (it.p[0] - 180) * 0.15}" cy="${(108 + it.p[1]) / 2 + (it.p[1] - 108) * 0.15}" rx="17" ry="27" transform="rotate(${(Math.atan2(it.p[1] - 108, it.p[0] - 180) / DEG + 90).toFixed(1)} ${(180 + it.p[0]) / 2 + (it.p[0] - 180) * 0.15} ${(108 + it.p[1]) / 2 + (it.p[1] - 108) * 0.15})" style="fill:var(--a2);fill-opacity:.3;stroke:var(--a2);stroke-width:1.5"/>`;
+      items.filter(i => i.p[2] < 0).forEach(i => (svg += draw(i)));
+      svg += centre;
+      items.filter(i => i.p[2] >= 0).forEach(i => (svg += draw(i)));
+      return {
+        viewBox: '0 0 360 216', svg,
+        readout: `<b>${m.name}: ${m.shape}, bonds ${fmt(m.ang, 1)}° apart</b> · ${m.why}`,
+        tex: `\\text{${m.n + (m.top ? 1 : 0)} bonds} + \\text{${m.lp} lone pair${m.lp === 1 ? '' : 's'}} \\Rightarrow ${fmt(m.ang, 1)}^\\circ`
+      };
+    },
+    drag: (cfg, s, x) => ({ ...s, turn: clamp(Math.round(((x - 20) / 320) * 360), 0, 360) }),
+    checks: [
+      ['the tetrahedral angle is arccos(−1/3) = 109.47°', vs.angle(...vs.dirs(SHAPE.ch4).b.slice(0, 2)), 109.47, 0.01],
+      ['all four CH₄ bonds are equally apart', vs.angle(vs.dirs(SHAPE.ch4).b[1], vs.dirs(SHAPE.ch4).b[2]), 109.47, 0.01],
+      ['the drawn NH₃ bonds are 106.7° apart', vs.angle(...vs.dirs(SHAPE.nh3).b.slice(0, 2)), 106.7, 0.01],
+      ['the drawn H₂O bonds are 104.5° apart', vs.angle(...vs.dirs(SHAPE.h2o).b), 104.5, 0.01],
+      ['BF₃ lies flat at 120°', vs.angle(...vs.dirs(SHAPE.bf3).b.slice(1, 3)), 120, 0.01]
+    ]
+  };
+
+  /* ---------- Between molecules: boiling points of the hydrides, and hydrogen bonds. ---------- */
+  const HYD = {
+    14: { lab: 'CH₄ family', f: ['CH₄', 'SiH₄', 'GeH₄', 'SnH₄'], c: [-161.5, -111.9, -88.5, -51.8] },
+    15: { lab: 'NH₃ family', f: ['NH₃', 'PH₃', 'AsH₃', 'SbH₃'], c: [-33.3, -87.7, -62.5, -17.0] },
+    16: { lab: 'H₂O family', f: ['H₂O', 'H₂S', 'H₂Se', 'H₂Te'], c: [100.0, -60.3, -41.3, -2.2] },
+    17: { lab: 'HF family', f: ['HF', 'HCl', 'HBr', 'HI'], c: [19.5, -85.1, -66.8, -35.4] }
+  };
+  const hy1 = {
+    K: (g, p) => HYD[g].c[p - 2] + 273.15,
+    lin: (g, x) => { const i = clamp(Math.floor(x), 2, 4), t = x - i; return hy1.K(g, i) * (1 - t) + hy1.K(g, i + 1) * t; },
+    trend(g) { const ys = [3, 4, 5].map(p => hy1.K(g, p)), my = (ys[0] + ys[1] + ys[2]) / 3, sl = (ys[2] - ys[0]) / 2; return my + sl * (2 - 4); }
+  };
+  MODELS['boiling-points'] = {
+    init: cfg => ({ g: cfg.g ?? '16', p: cfg.p ?? 2 }),
+    controls: () => [
+      { key: 'g', label: 'Family', choices: [['14', 'CH₄'], ['15', 'NH₃'], ['16', 'H₂O'], ['17', 'HF']] },
+      { key: 'p', label: 'Row of the table', min: 2, max: 5, step: 1, d: 0 }],
+    scene(cfg, s) {
+      const g = +s.g, p = Math.round(s.p), k = hy1.K(g, p), tr = hy1.trend(g), name = HYD[g].f[p - 2];
+      return {
+        x: [1.7, 5.3], y: [80, 400], xticks: [[2, 'row 2'], [3, '3'], [4, '4'], [5, '5']], yticks: [[150, '150'], [273.15, '273'], [373.15, '373']],
+        curves: Object.keys(HYD).filter(q => q !== s.g).map(q => ({ f: x => hy1.lin(+q, x), cls: 'ghost', from: 2, to: 5 })).concat([
+          { f: x => tr + ((hy1.K(g, 5) - tr) * (x - 2)) / 3, cls: 'second', from: 2, to: 3 },
+          { f: x => hy1.lin(g, x), cls: 'main', from: 2, to: 5 }]),
+        dots: [{ x: 2, y: tr, cls: 'fixed' }, { x: p, y: k, cls: 'handle' }],
+        legend: [['second', 'the trend of the heavier ones, carried back']],
+        readout: `<b>${name} boils at ${fmt(k, 0)} K (${fmt(k - 273.15, 0)} °C)</b> · the trend predicts ${fmt(tr, 0)} K for row 2; ${HYD[g].f[0]} boils ${fmt(hy1.K(g, 2) - tr, 0)} K ${hy1.K(g, 2) > tr ? 'higher' : 'lower'}`,
+        tex: `T_b(\\mathrm{${HYD[g].f[0].replace(/₂/g, '_2').replace(/₃/g, '_3').replace(/₄/g, '_4')}}) - T_{\\text{trend}} = ${fmt(hy1.K(g, 2) - tr, 0)}\\ \\text{K}`
+      };
+    },
+    drag: (cfg, s, x) => ({ ...s, p: clamp(Math.round(x), 2, 5) }),
+    checks: [
+      ['water boils at 373 K', hy1.K(16, 2), 373.15, 1e-9],
+      ['carried back, the H₂S, H₂Se, H₂Te trend predicts 180 K (−93 °C) for water', hy1.trend(16), 180.4, 0.5],
+      ['so hydrogen bonds lift water\'s boiling point by about 193 K', hy1.K(16, 2) - hy1.trend(16), 192.7, 0.5],
+      ['methane needs no hydrogen bonds: it sits below its family\'s trend', hy1.K(14, 2) < hy1.trend(14) + 20 ? 1 : 0, 1, 0]
     ]
   };
 })(typeof window !== 'undefined' ? window : globalThis);
