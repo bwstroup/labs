@@ -1,0 +1,54 @@
+/* What Plant Is This? Big buttons for one hand and strong contrast for sunlight. Uses Wild Lab's own colors. */
+.pid{display:grid;gap:14px;min-width:0}
+.pid h3{font-size:clamp(24px,5vw,30px)} .pid h3:focus{outline:none}
+.pid h4{font:400 24px/1.15 var(--display);margin:0}
+.pid .muted{color:var(--ink);opacity:.86;font-size:17px}
+.pid-sci{font-size:18px;display:block}
+.pid-big{display:grid;gap:10px} .pid-big .btn{min-height:60px;line-height:1.25;padding:10px 18px;font-size:19px}
+.pid-rules{margin:0;padding-left:22px;display:grid;gap:4px}
+.pid-off{font-size:16px;font-weight:700}
+.pid-bottom{border-top:1px solid var(--line);padding-top:12px}
+.pid-opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pid-o{display:grid;justify-items:center;align-content:start;gap:4px;border:3px solid #20302A;border-radius:14px;background:#fff;color:#20302A;padding:10px;min-height:150px;text-align:center;position:relative;min-width:0}
+.pid-o svg{width:92px;height:92px} .pid-o b{font-size:19px;line-height:1.2} .pid-o small,.pid-w small{font-size:16px;line-height:1.3}
+.pid-o.ph{padding:0 0 10px;overflow:hidden} .pid-o.ph b{padding:4px 8px 0} .pid-o.ph .photo{width:100%;border:0;border-radius:0}
+.pid-o.unsure{background:#FFF8EA;border-style:dashed;border-color:#6B4508}
+.pid-tag{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;background:#8E2A1A;color:#fff;font-weight:700;font-size:16px;padding:6px 8px}
+.pid-tag svg,.pid-o .pid-tag svg{width:22px;height:22px;flex:none}
+.pid-warn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.pid-w{border:4px solid #8E2A1A;background:#fff;color:#20302A;border-radius:14px;padding:0;overflow:hidden;text-align:left;display:grid;align-content:start}
+.pid-w .photo{border:0;border-radius:0}
+.pid-wt{display:grid;grid-template-columns:40px minmax(0,1fr);gap:10px;padding:10px;align-items:start} .pid-wt svg{width:40px;height:40px} .pid-wt b,.pid-wt small{display:block}
+.pid-wt b{font-size:19px;line-height:1.2}
+.pid-stop,.pid-care{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:center;padding:12px;font-size:18px;line-height:1.35;border-radius:12px;margin:0}
+.pid-stop{background:#8E2A1A;color:#fff} .pid-stop b{display:block;font-size:20px}
+.pid-care{background:#FFF1D6;color:#20302A;border:2px solid #20302A}
+.pid-stop svg,.pid-care svg{width:40px;height:40px}
+.pid-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px} .pid-cards.n1{grid-template-columns:minmax(0,560px)}
+.pid-card{display:grid;align-content:start;gap:10px;background:#fff;color:#20302A;border:3px solid #20302A;border-radius:16px;padding:12px;min-width:0}
+.pid-card.bad{border-color:#8E2A1A;border-width:4px} .pid-card .btn{min-height:56px;font-size:19px}
+.pid-card .muted{color:#20302A} .pid-card .btn.alt{background:#E4EEE8;color:#20302A}
+.pid-pics{display:grid;gap:8px} .pid-pics.n2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pid-card .photo figcaption,.pid-pics .photo figcaption{font-size:16px;color:#20302A}
+.pid-clue{font-size:19px;background:#E2F2E8;color:#20302A;border-left:6px solid #1F5634;padding:10px 12px;border-radius:6px}
+.pid-mix{font-size:17px}
+.pid-help{font-size:17px;border:2px solid var(--ink);border-radius:12px;padding:10px 12px} .pid-help a,.pid-tel{color:inherit;font-weight:700;display:inline-block;padding:10px 4px;white-space:nowrap}
+.pid-chips{display:grid;gap:10px}
+.pid-chip{border:3px solid var(--ink);background:var(--sheet);color:var(--ink);border-radius:12px;min-height:56px;padding:10px 14px;text-align:left;font-weight:700;font-size:19px}
+.pid-chip[aria-pressed="true"]{background:#1F5634;color:#fff;border-color:#1F5634} .pid-chip[aria-pressed="true"]::before{content:"✓ "}
+.pid-own{display:grid;gap:8px;font-size:19px} .pid-own textarea{font:19px/1.4 var(--body);border:3px solid var(--ink);border-radius:12px;padding:10px;width:100%;background:var(--plate);color:var(--ink)}
+.pid-list{display:grid;gap:10px}
+.pid-row{display:grid;grid-template-columns:88px minmax(0,1fr) auto;gap:12px;align-items:center;background:#fff;color:#20302A;border:2px solid #20302A;border-radius:14px;padding:8px}
+.pid-th{width:88px} .pid-th .photo{border-radius:10px} .pid-th.q svg{width:72px;height:72px;margin:auto;display:block}
+.pid-rt{display:grid;gap:2px;font-size:17px;min-width:0;overflow-wrap:anywhere} .pid-rt b{font-size:20px;line-height:1.2} .pid-rt .pid-dont{font-size:16px;color:#8E2A1A}
+.pid-rm{min-height:44px;font-size:16px;padding:0 12px;background:#E4EEE8;color:#20302A}
+.pid-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pid-t{border:3px solid #20302A;border-radius:14px;background:#fff;color:#20302A;padding:0 0 10px;overflow:hidden;display:grid;align-content:start;gap:8px;text-align:center}
+.pid-t .photo{border:0;border-radius:0} .pid-t b{font-size:19px;padding:0 6px} .pid-t.yes{border-color:#1F5634;box-shadow:0 0 0 4px #1F5634}
+.pid-ten{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px} .pid-ten b{font-size:17px}
+.pid-hint{background:#FFF1D6;color:#20302A;border:2px solid #20302A}
+.pid-rev{display:grid;gap:12px;font-size:19px}
+.pid .choice{min-height:60px;font-size:19px}
+@media (max-width:640px){.pid-cards,.pid-warn{grid-template-columns:minmax(0,1fr)} .pid-row{grid-template-columns:72px minmax(0,1fr)} .pid-th{width:72px} .pid-rm{grid-column:1/-1}
+  .pid-w{grid-template-columns:minmax(0,42%) minmax(0,1fr);align-content:stretch} .pid-w .photo img{height:100%;aspect-ratio:1} }
+.pid-dot{width:18px;height:18px;vertical-align:-3px;margin-right:2px} .pid-credits summary{min-height:44px;padding:10px 0;font-size:16px}

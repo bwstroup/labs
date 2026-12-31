@@ -79,6 +79,12 @@ A geography lab for Felix, not built yet and not on his launcher. Stage 1 is a g
 
 Open the test at https://bwstroup.github.io/labs/atlas-lab/globe-test/
 
+# Setup
+
+Bryan's DIY app, phase 1. **Fastener finder:** up to four questions, safety first, then the fastener, its length with the sum shown, the hole, the tool and the coating. Jobs that could hurt someone stop with no size. **Set up the job:** his seven setup principles on a bench with seven troubles to spot and fix. Runs on the shared study engine. Sizes, loads and rules live in `setup/content/fasteners.json`, each with its source; a number with no source shows as "not checked". What he owns is a tick list saved on the device, never in this repository. Checks: `node setup/tests/check.js`. The plan is in `briefs/2026-12-30-setup-phase-1.md`.
+
+Open it at https://bwstroup.github.io/labs/setup/ or straight at the finder: https://bwstroup.github.io/labs/setup/#/c/f1-finder
+
 # Culture Lab
 
 The Pen Pal Club: nine kid pen pals plus Wren the pigeon share living cultures (China, India, Thailand, Israel, Morocco, Ghana, France, Mexico, USA). Ten zones: Say It, Write It, Wear It, Mark the Days, Taste It, Pattern It, Play It, Live It, Side by Side and Big Questions. The Mailbag drives it: 26 letters ask Felix for help, he writes back in each pal's script, pays postage, watches Wren fly the letter across the map and collects reply postcards, some with secret words to decode.
@@ -125,9 +131,13 @@ Open it at https://bwstroup.github.io/labs/science-exploration/
 
 # Wild Lab
 
-Felix's life-science lab in The Seven Domes, a glass conservatory with five keepers (Moss, Nell, Kiki, Teo and Leila). Nine zones: Tree of Life, Cells and Microscopes, Plants (with the Seed Vault Field Guide of 100 plants), Fungi and Microbes, Animals, Habitat Tour, Adaptations and Evolution, Food Webs and Wild Watch. 60 stations at three levels, 180 stars, a paper mission in every zone and a press-and-hold grown-ups reset. Every picture is a real photo from Wikimedia Commons, credited in the grown-ups area.
+Felix's life-science lab in The Seven Domes, a glass conservatory with five keepers (Moss, Nell, Kiki, Teo and Leila). Nine zones: Tree of Life, Cells and Microscopes, Plants (with the Seed Vault Field Guide of 100 plants), Fungi and Microbes, Animals, Habitat Tour, Adaptations and Evolution, Food Webs and Wild Watch. 61 stations at three levels, 183 stars, a paper mission in every zone and a press-and-hold grown-ups reset. Every picture is a real photo from Wikimedia Commons, credited in the grown-ups area.
 
 Open it at https://bwstroup.github.io/labs/wild-lab/
+
+The station "What Plant Is This?" (Plants zone) helps name a plant outdoors: 30 Ohio trees and 10 look-don't-touch plants so far. It has its own link and home-screen icon, and works without a signal after one visit on Wi-Fi: https://bwstroup.github.io/labs/wild-lab/?station=whatplant
+
+Its plants, questions and warnings are in `plant-data.js`, its photos and credits in `plant-photos.js`, its code in `plantid.js` and `plantid.css`, and the offline copy in `sw.js`. After any change to them, run `node wild-lab/tests/plantid.js` (every answer path) and `node wild-lab/tests/plantid-device.js` (phone, iPad and no signal).
 
 # Energy Lab
 

@@ -21,7 +21,7 @@ Code copies Version and Date into each app with `python3 tools/sync_versions.py`
 | History Lab | WGT-121 | `history-lab` | free | v9 | 2026-12-25 |
 | Data Lab | WGT-110 | `data-lab` | free | v2 | 2026-12-17 |
 | Time Lab | WGT-111 | `time-lab` | free | v4 | 2026-12-27 |
-| Wild Lab | WGT-119 | `wild-lab` | free | v11 | 2026-11-18 |
+| Wild Lab | WGT-119 | `wild-lab` | free | v12 | 2026-12-27 |
 | Science Lab | WGT-114 | `science-exploration` | free | v1 | 2026-11-18 |
 | Body Lab | WGT-120 | `body-lab` | free | v14 | 2026-11-15 |
 | Chess Lab | WGT-126 | `chess-lab` | free | v6 | 2026-12-27 |
@@ -44,8 +44,9 @@ Code copies Version and Date into each app with `python3 tools/sync_versions.py`
 | Engineering Lab | WGT-127 | `engineering-lab` | free | v3 | 2026-12-10 |
 | Life Lab | WGT-145 | `life-lab` | free | v5 | 2026-12-28 |
 | Pattern Lab | WGT-146 | `pattern-lab` | free | v2 | 2026-12-20 |
-| Card Room | WGT-147 | `card-room` | free | v14 | 2026-12-30 |
+| Card Room | WGT-147 | `card-room` | free | v15 | 2026-12-31 |
 | Atlas Lab | WGT-148 | `atlas-lab` | free | v1 | 2026-12-28 |
+| Setup | — | `setup` | free | v1 | 2026-12-30 |
 
 ## Where the starting versions came from (December 2, 2026)
 

@@ -23,7 +23,7 @@ The Systems Binder (SOP-012) holds the full register, including apps that are no
 | WGT-116 | Earth Lab | `earth-lab` | Felix | ES | v8 · 2026-12-27 | Active |
 | WGT-117 | Gizmo Lab | `gizmo-lab` | Felix | EN, PS | v5 · 2026-11-04 | Active |
 | WGT-118 | Build Lab | `build-lab` | Felix | EN, MA | v1 · 2026-11-08 | Active |
-| WGT-119 | Wild Lab | `wild-lab` | Felix | LS | v11 · 2026-11-18 | Active |
+| WGT-119 | Wild Lab | `wild-lab` | Felix | LS | v12 · 2026-12-27 | Active |
 | WGT-120 | Body Lab | `body-lab` | Felix | LS | v14 · 2026-11-15 | Active |
 | WGT-121 | History Lab | `history-lab` | Felix | HC | v9 · 2026-12-25 | Active |
 | WGT-122 | Culture Lab | `culture-lab` | Felix | HC, WL | v2 · 2026-12-24 | Active |
@@ -37,7 +37,7 @@ The Systems Binder (SOP-012) holds the full register, including apps that are no
 | WGT-135 | Sound Atlas | `sound-atlas` | Bryan | WL | v5 · 2026-12-09 | Active |
 | WGT-145 | Life Lab | `life-lab` | Bryan | LS | v5 · 2026-12-28 | Active |
 | WGT-146 | Pattern Lab | `pattern-lab` | Felix | MA | v2 · 2026-12-20 | Active |
-| WGT-147 | Card Room | `card-room` | Bryan | MA, WL, LA, AR, PS, LS, ES | v14 · 2026-12-30 | Active |
+| WGT-147 | Card Room | `card-room` | Bryan | MA, WL, LA, AR, PS, LS, ES | v15 · 2026-12-31 | Active |
 | WGT-148 | Atlas Lab | `atlas-lab` | Felix | HC, ES | v1 · 2026-12-28 | In test |
 
 ## Concept library

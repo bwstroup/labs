@@ -1,0 +1,193 @@
+{
+ "id": "f1-finder",
+ "module": "F1",
+ "title": "Fastener finder",
+ "level": "L1",
+ "prereqs": [],
+ "interactive": {
+  "tool": "finder"
+ },
+ "idea": [
+  "Four questions do most of the choosing: how bad would a failure be, will it come apart again, what are you fastening into, and how hard will it work?",
+  "Size is a sum: the top piece, anything in between, then enough depth in the base to hold."
+ ],
+ "mechanism": {
+  "text": [
+   "The depth in the base is the larger of two rules. The Wood Handbook asks for seven shank diameters. Your own shop rule asks for twice the top piece's thickness."
+  ],
+  "equations": [
+   {
+    "tex": "\\begin{gathered}L = t_{\\text{top}} + t_{\\text{between}} + d\\\\ d = \\max(7D,\\; 2\\,t_{\\text{top}})\\end{gathered}",
+    "caption": "Screw length L, with depth d in the base. D is the shank diameter. All in inches."
+   },
+   {
+    "tex": "p = 15{,}700\\,G^{2} D L_{\\text{thread}}",
+    "caption": "The pull, in pounds, that rips a wood screw out of side grain. It's a breaking load, never a planning load."
+   }
+  ],
+  "after": [
+   "In the second one, G is how dense the wood is compared with water. Twice the depth gives twice the hold, but denser wood helps by the square.",
+   "That's why the finder never shows a breaking load. It divides first, by the safety factor the maker names."
+  ]
+ },
+ "try": [
+  {
+   "q": "A ¾ in board goes straight onto a bare stud with a #8 screw. How long should the screw be?",
+   "a": [
+    "Seven shanks is 7 × 0.164, about 1.15 in. Twice the board is 1½ in, which is larger.",
+    "¾ + 1½ = 2¼ in."
+   ]
+  },
+  {
+   "q": "A row of coat hooks goes on ½ in drywall, and no stud lines up. What holds it?",
+   "a": [
+    "Toggle bolts. A screw alone has only paper and chalk to hold, and a coat rack gets tugged.",
+    "If you can shift the rack so two screws hit studs, that's better still."
+   ]
+  }
+ ],
+ "practice": {
+  "need": 3,
+  "bank": [
+   {
+    "q": "A ¾ in shelf board over ½ in drywall, into a stud, with a #8. How long is the screw?",
+    "opts": [
+     "1¼ in",
+     "2 in",
+     "2¾ in",
+     "4 in"
+    ],
+    "a": 2,
+    "why": "¾ + ½ + 1½ = 2¾. Twice the board beats seven shanks here.",
+    "check": {
+     "id": "8",
+     "top": 0.75,
+     "between": 0.5,
+     "length": 2.75
+    }
+   },
+   {
+    "q": "A ¼ in plywood back onto a stud, with a #8. Which rule sets the depth?",
+    "opts": [
+     "Seven shanks",
+     "Twice the top piece",
+     "Either one, they match"
+    ],
+    "a": 0,
+    "why": "Twice ¼ in is only ½ in. Seven shanks is about 1.15 in, so it wins on thin pieces.",
+    "check": {
+     "id": "8",
+     "top": 0.25,
+     "between": 0,
+     "length": 1.5
+    }
+   },
+   {
+    "q": "You're hanging a TV over the couch. What does the finder choose?",
+    "opts": [
+     "¼ in lag screws",
+     "Toggle bolts",
+     "Nothing. It stops"
+    ],
+    "a": 2,
+    "why": "Anything that could fall on someone follows the mount's own instructions and hardware."
+   },
+   {
+    "q": "A gate hinge gets swung all day, and you can reach both sides. What holds best?",
+    "opts": [
+     "Bolts with lock nuts",
+     "Longer wood screws",
+     "Drywall screws"
+    ],
+    "a": 0,
+    "why": "Repeated movement works screws loose. A bolt clamps both sides, and the lock nut stays put."
+   },
+   {
+    "q": "A planter shelf in pressure-treated wood. Which screw?",
+    "opts": [
+     "Bright zinc",
+     "Hot-dip galvanized or stainless",
+     "Any drywall screw"
+    ],
+    "a": 1,
+    "why": "The preservative corrodes plain steel and bright zinc. Pick one of the two, and don't let them touch each other."
+   },
+   {
+    "q": "A maker says its toggle breaks at 238 lb and to use a quarter of that. What do you plan for?",
+    "opts": [
+     "238 lb",
+     "119 lb",
+     "59 lb"
+    ],
+    "a": 2,
+    "why": "238 ÷ 4 is 59.5, and you round a load down."
+   },
+   {
+    "q": "Why drill a bigger hole through the top piece than into the base?",
+    "opts": [
+     "So the screw goes in faster",
+     "So the screw spins freely there and pulls the two pieces tight",
+     "So glue can get in"
+    ],
+    "a": 1,
+    "why": "If the threads bite both pieces, they hold the gap open instead of closing it."
+   },
+   {
+    "q": "A picture hangs flat on drywall with no stud, and weighs less than the hanger's rating. What's enough?",
+    "opts": [
+     "The rated picture hanger",
+     "A toggle bolt",
+     "A ¼ in lag screw"
+    ],
+    "a": 0,
+    "why": "It hangs flat and nothing tugs it. A toggle would hold too, but it leaves a ½ in hole."
+   }
+  ]
+ },
+ "mission": {
+  "pad": false,
+  "task": "Pick one real job at home. Before you open the finder, write down your guess: which fastener, how long, what coating. Then run the finder and compare.",
+  "solution": [
+   {
+    "t": "Where they differ, find the question that changed the answer. That's the one to remember."
+   },
+   {
+    "t": "Try the hole and the screw in a scrap of the same wood before you touch the real piece."
+   },
+   {
+    "t": "When it's up, press on it, then look again in a week. If it has moved, go one size up."
+   }
+  ]
+ },
+ "threads": [
+  {
+   "id": "setup/S1/s1-setup",
+   "label": "Set up the job"
+  },
+  {
+   "id": "engineering-lab/ME/me4",
+   "label": "Stress, strain and stiffness"
+  },
+  {
+   "id": "engineering-lab/SV/s11",
+   "label": "Risk and the factor of safety"
+  }
+ ],
+ "reading": [
+  {
+   "cite": "USDA Forest Products Laboratory, Wood Handbook, chapter 8, Fastenings.",
+   "url": "https://www.fpl.fs.usda.gov/documnts/fplgtr/fplgtr282/chapter_08_fpl_gtr282.pdf",
+   "note": "Shank sizes, depth, pull-out and lag holes."
+  },
+  {
+   "cite": "McFeely's screw drilling chart.",
+   "url": "https://www.mcfeelys.com/drilling_chart",
+   "note": "Pilot and clearance holes. The Handbook's own pilot rule gives smaller holes, so test in scrap."
+  },
+  {
+   "cite": "Bolt Depot, fastener type chart.",
+   "url": "https://www.boltdepot.com/fastener-information/Type-Chart",
+   "note": "What each kind is called, with pictures."
+  }
+ ]
+}
