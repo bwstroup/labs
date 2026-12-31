@@ -11,7 +11,7 @@
     "A study app for the physical sciences: mathematics, physics, chemistry, earth science, astronomy and cosmology.",
     "Each card opens on something to drag. Then comes the idea in two lines, then how it works with the equation boxed beside its graph, a question to try, a Pencil mission, threads to other modules and reading.",
     "Prerequisite chips are suggestions, never locks. Any module opens from any rung.",
-    "Stage 1 has the M2 Calculus cards and the P1 Mechanics, P2 Thermodynamics, P3 Waves and electromagnetism, P4 Quantum physics and P5 Relativity cards, and the C1 Atoms and bonds and C2 Energy, equilibrium and rate cards. Modules M1 and M3 to M5 open Math Lab, the home for all mathematics. The other modules arrive in later stages."
+    "Stage 1 has the M2 Calculus cards and the P1 Mechanics, P2 Thermodynamics, P3 Waves and electromagnetism, P4 Quantum physics and P5 Relativity cards, and the C1 Atoms and bonds, C2 Energy, equilibrium and rate, and C3 Solutions, electrochemistry and analytical methods cards. Modules M1 and M3 to M5 open Math Lab, the home for all mathematics. The other modules arrive in later stages."
   ],
   "rungs": [
     {
@@ -254,7 +254,16 @@
     },
     "C3": {
       "title": "Solutions, electrochemistry and analytical methods",
-      "start": "L3"
+      "start": "L3",
+      "intro": "Acids, bases and buffers, why salt melts ice, batteries and the Nernst equation, fuel cells against the Carnot limit, then reading molecules with infrared light and the Fourier transform.",
+      "cards": [
+        "c3-acids",
+        "c3-colligative",
+        "c3-cells",
+        "c3-fuel-cells",
+        "c3-ir-spectroscopy",
+        "c3-ft-spectroscopy"
+      ]
     },
     "C4": {
       "title": "Materials science",

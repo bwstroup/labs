@@ -1,0 +1,94 @@
+{
+ "id": "c3-ft-spectroscopy",
+ "module": "C3",
+ "title": "FT-IR and FT-NMR turn a time signal into a spectrum",
+ "level": "L3",
+ "prereqs": [
+  {
+   "id": "m2-fourier",
+   "label": "Fourier series and transform"
+  },
+  {
+   "id": "c3-ir-spectroscopy",
+   "label": "Infrared spectra: reading the bonds"
+  }
+ ],
+ "interactive": {
+  "tool": "graph",
+  "model": "ft-spectrum",
+  "view": "spec",
+  "T": 0.2,
+  "caption": "Fig. 1 · Two frequencies, 40 and 43 Hz: signal and spectrum. Lengthen the recording.",
+  "eqCaption": "The resolution: about one over the recording time."
+ },
+ "idea": [
+  "Instead of scanning one colour at a time, record everything at once as a signal in time, then let a Fourier transform sort it into frequencies.",
+  "To tell two frequencies apart you must record long enough for them to drift out of step: resolution is about one over the recording time."
+ ],
+ "mechanism": {
+  "text": [
+   "Multiplying by a wave of frequency f and summing measures how much f the signal holds. Recording for T blurs each line to about 1 over T."
+  ],
+  "equation": {
+   "tex": "\\begin{gathered}S(f) = \\int_0^T s(t)\\,e^{-2\\pi i f t}\\,dt\\\\ \\Delta f \\approx \\frac{1}{T}\\end{gathered}",
+   "caption": "The transform, and the resolution."
+  },
+  "figure": {
+   "tool": "graph",
+   "model": "ft-spectrum",
+   "view": "sig",
+   "T": 1.5,
+   "caption": "The recorded signal: the two frequencies beat in and out of step 3 times a second while dying away.",
+   "alt": "A decaying wave with beats"
+  }
+ },
+ "try": {
+  "q": "In FT-IR, a moving mirror changes the path difference, and resolution is about one over the largest path difference. How far must the mirror travel to resolve 0.5 waves per cm?",
+  "a": [
+   "Resolution 0.5 per cm needs a path difference of 1 over 0.5 = 2 cm.",
+   "The light goes to the mirror and back, so the mirror moves 1 cm."
+  ]
+ },
+ "mission": {
+  "task": "Show that a pure tone at f₀ recorded from 0 to T gives a spectrum line whose first zero lies 1/T away from f₀.",
+  "solution": [
+   {
+    "eq": {
+     "tex": "\\begin{gathered}\\left|\\int_0^T e^{2\\pi i (f_0 - f) t}\\,dt\\right|\\\\ = \\left|\\frac{\\sin \\pi (f_0 - f) T}{\\pi (f_0 - f)}\\right|\\end{gathered}",
+     "caption": "The integral of a rotating arrow over time T."
+    }
+   },
+   {
+    "t": "The sine first vanishes when (f₀ − f)T = 1, so the line's half-width is 1/T. Two lines closer than that blur into one. In the figure the lines are 3 Hz apart, so they separate once T passes about a third of a second."
+   }
+  ]
+ },
+ "threads": [
+  {
+   "id": "m2-fourier",
+   "label": "Fourier series and transform"
+  },
+  {
+   "id": "p4-uncertainty",
+   "label": "Position and momentum as a Fourier pair"
+  }
+ ],
+ "reading": [
+  {
+   "cite": "Daniel C. Harris, Quantitative Chemical Analysis.",
+   "note": "The standard analytical chemistry text; titrations, electrodes and spectroscopy. Any recent edition."
+  },
+  {
+   "cite": "Richard Ernst, Nobel lecture: Nuclear Magnetic Resonance Fourier Transform Spectroscopy (1991).",
+   "url": "https://www.nobelprize.org/prizes/chemistry/1991/ernst/lecture/",
+   "note": "Free to read online."
+  }
+ ],
+ "extend": {
+  "text": [
+   "Albert Michelson built his interferometer in the 1880s. Fourier spectroscopy became practical after James Cooley and John Tukey published the fast Fourier transform in 1965; Richard Ernst applied it to NMR and won the 1991 Nobel prize.",
+   "Recording everything at once is faster and quieter: Peter Fellgett showed in 1951 that a spectrum of N points can gain up to the square root of N in signal to noise.",
+   "MRI scanners use the same idea in space. Gradients make each place in the body ring at its own frequency, and a Fourier transform turns the recorded signal into a picture."
+  ]
+ }
+}

@@ -1,0 +1,100 @@
+{
+ "id": "c3-cells",
+ "module": "C3",
+ "title": "Cells and the Nernst equation",
+ "level": "L3",
+ "prereqs": [
+  {
+   "id": "c2-equilibrium",
+   "label": "Equilibrium: the bottom of the free-energy valley"
+  },
+  {
+   "id": "p3-fields",
+   "label": "Electric charge and the field"
+  }
+ ],
+ "interactive": {
+  "tool": "graph",
+  "model": "nernst",
+  "cell": "daniell",
+  "lq": 2,
+  "caption": "Fig. 1 · Cell voltage against log Q. Pick a cell; drag the dot.",
+  "eqCaption": "The Nernst equation at 25 °C."
+ },
+ "idea": [
+  "A battery separates a reaction into two halves, so the electrons must travel through the wire to get from one to the other. The voltage measures the reaction's free energy per electron.",
+  "As the reaction runs, Q rises and the voltage falls. When Q reaches K the cell is flat: equilibrium, nothing left to drive."
+ ],
+ "mechanism": {
+  "text": [
+   "Moving n moles of electrons through voltage E does work nFE, which must equal the free energy given up. The C2 formula for free energy then gives the voltage at any Q."
+  ],
+  "equation": {
+   "tex": "\\begin{gathered}\\Delta G = -nFE\\\\ E = E^\\circ - \\frac{RT}{nF}\\ln Q\\end{gathered}",
+   "caption": "F is Faraday's constant, 96 485 coulombs per mole of electrons."
+  },
+  "figure": {
+   "tool": "graph",
+   "model": "nernst",
+   "cell": "conc",
+   "lq": -2,
+   "caption": "Copper against copper still makes a voltage when one side is 100 times more dilute: 59 mV.",
+   "alt": "A falling line through zero"
+  }
+ },
+ "try": {
+  "q": "A Daniell cell (E° = 1.10 V, n = 2) has 1 M zinc ions and 0.01 M copper ions. What is its voltage?",
+  "a": [
+   "Q = 1 over 0.01 = 100, so log Q = 2.",
+   "E = 1.10 − (0.0592 over 2) × 2 = 1.04 V. A hundredfold change costs only 0.06 V."
+  ]
+ },
+ "mission": {
+  "task": "At equilibrium the voltage is zero. Show that log₁₀ K = nE°/0.0592 at 25 °C, then find K for the Daniell cell and say what it means.",
+  "solution": [
+   {
+    "eq": {
+     "tex": "\\begin{gathered}E^\\circ = \\frac{0.0592}{n}\\log_{10} K\\\\ \\log_{10} K = \\frac{nE^\\circ}{0.0592}\\end{gathered}",
+     "caption": "Set E to zero at Q = K."
+    }
+   },
+   {
+    "eq": {
+     "tex": "\\begin{gathered}\\log_{10} K = \\frac{2 \\times 1.10}{0.0592}\\\\ = 37.2\\end{gathered}",
+     "caption": "K is about 10 to the 37."
+    }
+   },
+   {
+    "t": "The cell runs until copper ions are 10 to the 37 times scarcer than zinc ions: effectively until the copper is gone. That is why a battery's voltage holds nearly steady and then drops."
+   }
+  ]
+ },
+ "threads": [
+  {
+   "id": "c3-fuel-cells",
+   "label": "Fuel cells: work from chemistry without the Carnot limit"
+  },
+  {
+   "id": "c2-gibbs",
+   "label": "Free energy: heat against spreading"
+  }
+ ],
+ "reading": [
+  {
+   "cite": "OpenStax, Chemistry 2e, chapters 11 (solutions), 14 (acid-base equilibria) and 17 (electrochemistry).",
+   "url": "https://openstax.org/details/books/chemistry-2e",
+   "note": "Free to read online."
+  },
+  {
+   "cite": "Daniel C. Harris, Quantitative Chemical Analysis.",
+   "note": "The standard analytical chemistry text; titrations, electrodes and spectroscopy. Any recent edition."
+  }
+ ],
+ "extend": {
+  "text": [
+   "Alessandro Volta built the first battery in 1800 from zinc and copper discs with brine between. John Daniell's two-solution cell of 1836 gave a steady voltage for telegraphs. Walther Nernst wrote the equation in 1889.",
+   "Nerve cells are concentration cells. Potassium is about 140 mM inside and 5 mM outside, so at body temperature the membrane sits near −89 mV, close to what is measured at rest.",
+   "Electroplating, aluminium smelting and charging a phone all run a cell backwards: push the voltage above E and the reaction reverses."
+  ]
+ }
+}

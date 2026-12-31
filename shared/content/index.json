@@ -481,6 +481,42 @@
    "level": "L2",
    "app": "Matter and Motion"
   },
+  "matter-and-motion/C3/c3-acids": {
+   "file": "matter-and-motion/content/topics/c3-acids.json",
+   "title": "Acids, bases and pH",
+   "level": "L2",
+   "app": "Matter and Motion"
+  },
+  "matter-and-motion/C3/c3-cells": {
+   "file": "matter-and-motion/content/topics/c3-cells.json",
+   "title": "Cells and the Nernst equation",
+   "level": "L3",
+   "app": "Matter and Motion"
+  },
+  "matter-and-motion/C3/c3-colligative": {
+   "file": "matter-and-motion/content/topics/c3-colligative.json",
+   "title": "Salt on ice: freezing points",
+   "level": "L2",
+   "app": "Matter and Motion"
+  },
+  "matter-and-motion/C3/c3-ft-spectroscopy": {
+   "file": "matter-and-motion/content/topics/c3-ft-spectroscopy.json",
+   "title": "FT-IR and FT-NMR turn a time signal into a spectrum",
+   "level": "L3",
+   "app": "Matter and Motion"
+  },
+  "matter-and-motion/C3/c3-fuel-cells": {
+   "file": "matter-and-motion/content/topics/c3-fuel-cells.json",
+   "title": "Fuel cells: work from chemistry without the Carnot limit",
+   "level": "L3",
+   "app": "Matter and Motion"
+  },
+  "matter-and-motion/C3/c3-ir-spectroscopy": {
+   "file": "matter-and-motion/content/topics/c3-ir-spectroscopy.json",
+   "title": "Infrared spectra: reading the bonds",
+   "level": "L3",
+   "app": "Matter and Motion"
+  },
   "matter-and-motion/M2/m2-derivative": {
    "file": "matter-and-motion/content/topics/m2-derivative.json",
    "title": "The derivative as slope",
