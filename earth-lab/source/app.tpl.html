@@ -1657,7 +1657,7 @@ function showBadges() {
   const o = document.createElement('div'); o.className = 'over';
   o.innerHTML = `<div class="box" role="dialog" aria-modal="true" aria-label="Stars and badges">
     <div class="row" style="justify-content:space-between"><h2>${starCount()} stars</h2><button class="btn alt" data-close>Close</button></div>
-    <p class="muted">Each station gives one star per level, so there are ${total} stars in the zones built so far.</p>
+    <p class="muted">Each station gives one star per level, so there are ${total} stars in all eight zones.</p>
     ${open.map(z => `<h3>${esc(z.name)} badges <span class="muted" style="font-size:15px">· ${zoneStars(z.id)} of ${W[z.id].stations.length * 3} stars</span></h3>
     <div class="badges">${W[z.id].stations.map(s => s.badge).map(b => `<div class="bdg ${S.badges[b] ? '' : 'off'}">${badgeSvg(b)}<span>${esc(b)}</span></div>`).join('')}</div>`).join('')}</div>`;
   o.addEventListener('click', e => { if (e.target === o || e.target.closest('[data-close]')) o.remove(); });
@@ -1672,7 +1672,7 @@ function showAdults() {
     <div class="row" style="justify-content:space-between"><h2>Grown-ups</h2><button class="btn alt" data-close>Close</button></div>
     <div class="card" style="display:grid;gap:4px"><b>Progress on this device</b><span>${starCount()} stars · ${Object.keys(S.badges).length} badges</span><span>Quiz best: ${qz}</span></div>
     <div style="display:grid;gap:6px"><b>Levels</b><span>1 Deckhand: what happens. 2 Navigator: how it works. 3 Officer: the whole system, with real numbers. Felix picks the level in the top bar.</span></div>
-    <div style="display:grid;gap:6px"><b>Zones</b><span>Built: Cycles (Cloud Deck), Weather and Climate (Weather Bridge), Soil (Sample Winch) and Food and Farming (Flyover Gallery). Coming: Energy, Water, Waste and Recycling, Conservation. Night episodes will use the Night Orbit colors, as does dark mode.</span></div>
+    <div style="display:grid;gap:6px"><b>Zones</b><span>All eight are built: Cycles (Cloud Deck), Weather and Climate (Weather Bridge), Soil (Sample Winch), Food and Farming (Flyover Gallery), Energy (Engine Room), Water (Map Room), Waste and Recycling (Cargo Hold) and Conservation (Rescue Log). Night episodes will use the Night Orbit colors, as does dark mode.</span></div>
     ${W.zones.filter(z => z.open && W[z.id].mission.grownups).map(z => { const G = W[z.id].mission.grownups; return `<div style="display:grid;gap:6px"><b>For the ${esc(W[z.id].mission.title)} mission</b><a href="${G.url}" target="_blank" rel="noopener">${esc(G.text)}</a></div>`; }).join('')}
     <div style="display:grid;gap:6px"><b>Reset progress</b><span class="muted">Press and hold for 3 seconds. This clears stars, badges and mission photos on this device.</span>
       <button class="holdreset" id="resetBtn"><i></i><span style="position:relative">Hold to reset</span></button></div>
