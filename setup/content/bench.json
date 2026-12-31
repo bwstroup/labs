@@ -1,0 +1,25 @@
+{
+ "about": "The bench scene in Set up the job. Each trouble has the principle in Bryan's words (December 24, 2026) and what the fix changed. bench.js draws the scene.",
+ "intro": "Seven things on this bench are about to go wrong. Tap one.",
+ "ask": "Which principle does it break?",
+ "done": "All seven fixed. Now pick up the driver.",
+ "principles": {
+  "tools": { "name": "Use the correct tools", "words": "Almost all frustration comes from improper or poor-quality tools. That includes the ones that come in the box." },
+  "comfort": { "name": "Get comfortable", "words": "Avoid pain and discomfort. Use proper posture, on a seat or on the floor, and wear your PPE: shoes, gloves and safety glasses." },
+  "see": { "name": "Make sure you can see", "words": "Have adequate lighting. Use hands-free lights, and glasses as needed." },
+  "gravity": { "name": "Don't fight gravity", "words": "Whenever possible, make the default position one where things don't fall. If you're screwing something in, screw from the top." },
+  "stage": { "name": "Stage everything first", "words": "Stage all your materials before you start putting anything together. Stage all your tools before you start, too." },
+  "symmetry": { "name": "Check the symmetry", "words": "Before you join anything, look for small differences, like welds, holes, labels and handedness." },
+  "time": { "name": "Plan plenty of time", "words": "Don't be in a hurry. Rushing is the root cause of most mistakes." }
+ },
+ "troubles": [
+  { "id": "tools", "see": "The only tool out is the little bent key from the box.", "fixed": "A full-size driver that fits." },
+  { "id": "comfort", "see": "The glasses and gloves are still on the pegboard, and the stool is across the room.", "fixed": "Glasses and gloves within reach, stool pulled up. Gloves come off near a spinning bit, where they can catch." },
+  { "id": "see", "see": "The lamp is off.", "fixed": "Lamp on, both hands free." },
+  { "id": "gravity", "see": "The screw is going up into the underside, and one has already dropped.", "fixed": "Board flipped. The screw goes in from the top and stays there." },
+  { "id": "stage", "see": "Screws and brackets are all over the floor.", "fixed": "Every part sorted on the shelf, where you can count it." },
+  { "id": "symmetry", "see": "These two side panels should match. Look at the holes.", "fixed": "One panel was upside down. Now the holes line up." },
+  { "id": "time", "see": "It's ten to six, and guests come at six.", "fixed": "Moved to Saturday morning, with nothing after it." }
+ ],
+ "fine": { "mug": "The coffee is not the problem." }
+}

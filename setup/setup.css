@@ -1,0 +1,93 @@
+/* Setup's own parts: the finder, the bench scene and the home button. Colours come only from the theme's variables. */
+/* One rung for now, so its name shows once, on the tab. */
+.home .rungsec .rungname{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);margin:0}
+.home .rungtabs{margin-bottom:12px}
+.f-go{margin:0 0 16px}
+.framed .f-go .btn{width:100%;min-height:60px;font-size:20px;background:var(--a1);border-color:var(--a1);color:var(--a1-ink)}
+@media (min-width:700px){.framed .f-go .btn{max-width:360px}}
+
+/* ---------- Finder ---------- */
+.finder h3{font-size:22px;line-height:1.25;margin:0 0 8px;outline:none}
+.f-count,.f-note,.f-why{font-size:16px;color:var(--ink-2)}
+.finder p{margin:0 0 8px}
+.f-srcs{margin:10px 0 0;font-size:16px}
+.f-srcs ul{margin:0;padding:4px 12px 10px 28px}.f-srcs li{margin:4px 0;line-height:1.35}
+.f-opts,.b-opts{display:grid;gap:8px;margin:10px 0}
+.f-opts button,.b-opts button,.f-tabs button,.f-step button,.f-ticks button{border:1.5px solid var(--line);background:var(--card);border-radius:var(--t-radius-control)}
+.f-opts button{min-height:56px;padding:10px 14px;text-align:left}
+.f-bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.f-bar:empty{display:none}
+.finder .f-shelfbtn{margin-top:8px}
+.f-tabs{display:flex;gap:6px;margin:0 0 12px}
+.f-tabs button{flex:1 1 auto;min-height:44px;padding:0 8px;font-size:16px}
+.f-tabs button[aria-selected=true]{border-color:var(--a1);box-shadow:inset 0 -3px 0 var(--a1);font-weight:700}
+.f-big{font-size:22px;font-weight:700;line-height:1.25}
+.f-big b{color:var(--a1)}
+.f-step{display:grid;grid-template-columns:1fr 52px 84px 52px;align-items:center;gap:6px;margin:0 0 6px}
+.f-step .f-lab{font-size:16px;font-weight:700}
+.f-step button{height:48px;font-size:24px;line-height:1;padding:0}
+.f-step button:disabled{opacity:.4;cursor:default}
+.f-step output{text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+.finder .f-seg{margin:0 0 10px;gap:6px}
+.finder .f-seg .seglab{flex:0 0 100%}
+.finder .f-seg button{min-width:0;padding:0 12px;font-size:16px}
+.f-fig{margin:6px 0 10px}
+.f-fig svg{touch-action:auto}
+.f-verdict{border-left:3px solid var(--good);padding:4px 10px;font-weight:700}
+.f-verdict.no{border-left-color:var(--not-yet)}
+.f-rows{margin:0 0 8px}
+.f-rows div{padding:7px 0;border-bottom:1px solid var(--rule)}
+.f-rows dt{font-weight:700;font-size:16px}
+.f-rows dd{margin:0}
+.f-stop{border:2px solid var(--a1);background:var(--card);padding:14px}
+.f-own{font-size:16px}
+.f-group{font-weight:700;font-size:16px;margin:12px 0 6px!important}
+.f-ticks{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+@media (min-width:700px){.f-ticks{grid-template-columns:1fr 1fr 1fr}}
+.f-ticks button{min-height:44px;padding:4px 10px;text-align:left;font-size:16px}
+.f-ticks button[aria-pressed=true]{font-weight:700}
+.f-wood{fill:var(--a1);fill-opacity:.28;stroke:var(--ink);stroke-width:1}
+.f-wall{fill:var(--rule);fill-opacity:.6;stroke:var(--ink);stroke-width:1}
+.f-base{fill:var(--a1);fill-opacity:.12;stroke:var(--ink);stroke-width:1}
+.f-air{fill:none}
+.f-grain{stroke:var(--a1);stroke-opacity:.35;stroke-width:1;fill:none}
+.f-metal{fill:var(--ink-2);stroke:var(--ink);stroke-width:1}
+.f-thread{stroke:var(--ink);stroke-width:1.2;fill:none}
+.f-num{font-size:15px;font-weight:700;fill:var(--ink)}
+
+/* ---------- Bench scene ---------- */
+.b-fig svg{touch-action:manipulation}
+.b-wall{fill:var(--mat);fill-opacity:.55}.b-floor{fill:var(--rule);fill-opacity:.55}
+.b-peg{fill:var(--card);stroke:var(--ink);stroke-width:1}.b-dots{fill:var(--rule)}
+.b-bench{fill:var(--t-copper);stroke:var(--ink);stroke-width:1}.b-leg{fill:var(--t-copper);fill-opacity:.7;stroke:var(--ink);stroke-width:1}
+.b-wood{fill:var(--t-brass);stroke:var(--ink);stroke-width:1}
+.b-hole{fill:var(--ink)}.b-label{fill:var(--card);stroke:var(--ink);stroke-width:.8}
+.b-paper{fill:var(--card);stroke:var(--ink);stroke-width:1.2}
+.b-ink{stroke:var(--ink);stroke-width:2;fill:none;stroke-linecap:round}
+.b-line{stroke:var(--ink);stroke-width:1.5;fill:none}.b-line2{stroke:var(--ink-2);stroke-width:4;fill:none}
+.b-glass{fill:var(--card);stroke:var(--ink);stroke-width:1.8}
+.b-glove{fill:var(--t-brass);stroke:var(--ink);stroke-width:1.2}
+.b-stool{fill:var(--t-patina);stroke:var(--ink);stroke-width:1}
+.b-shade{fill:var(--t-patina);stroke:var(--ink);stroke-width:1.2}
+.b-bulb{fill:var(--card);stroke:var(--ink);stroke-width:1}.b-bulb.lit{fill:var(--t-glow)}
+.b-glow{fill:var(--t-glow);fill-opacity:.22}
+.b-metal{fill:var(--ink-2);stroke:var(--ink);stroke-width:.8}
+.b-key{fill:none;stroke:var(--ink);stroke-width:4;stroke-linejoin:round}
+.b-handle{fill:var(--t-patina);stroke:var(--ink);stroke-width:1}
+.b-mug{fill:var(--card);stroke:var(--ink);stroke-width:1.5}
+.b-box{fill:var(--t-copper);stroke:var(--ink);stroke-width:1}
+.b-tray{fill:var(--card);stroke:var(--ink);stroke-width:1}
+.b-t{font-size:14px;fill:var(--ink)}
+.b-hit{fill:transparent;cursor:pointer;outline:none}
+.b-hit.at{stroke:var(--a1);stroke-width:2.5}
+.b-hit:focus-visible{stroke:var(--a1);stroke-width:3}
+.b-part.fresh{animation:b-place 280ms ease-out}
+@keyframes b-place{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.b-part.fresh{animation:none}}
+.b-msg{margin-top:10px;min-height:96px}
+.b-see{margin:0 0 6px;outline:none}
+.b-note{font-size:16px;color:var(--ink-2);margin:0 0 6px}
+.b-opts button{min-height:48px;padding:6px 12px;text-align:left}
+.b-opts button:disabled{opacity:.45;cursor:default}
+.b-stat{display:flex;align-items:center;gap:8px;font-size:16px;color:var(--ink-2);margin:8px 0 0}
+.b-stat .tiles{margin:0}.b-stat .btn{margin-left:auto}

@@ -79,6 +79,12 @@ A geography lab for Felix, not built yet and not on his launcher. Stage 1 is a g
 
 Open the test at https://bwstroup.github.io/labs/atlas-lab/globe-test/
 
+# Setup
+
+Bryan's DIY app, phase 1. **Fastener finder:** up to four questions, safety first, then the fastener, its length with the sum shown, the hole, the tool and the coating. Jobs that could hurt someone stop with no size. **Set up the job:** his seven setup principles on a bench with seven troubles to spot and fix. Runs on the shared study engine. Sizes, loads and rules live in `setup/content/fasteners.json`, each with its source; a number with no source shows as "not checked". What he owns is a tick list saved on the device, never in this repository. Checks: `node setup/tests/check.js`. The plan is in `briefs/2026-12-30-setup-phase-1.md`.
+
+Open it at https://bwstroup.github.io/labs/setup/ or straight at the finder: https://bwstroup.github.io/labs/setup/#/c/f1-finder
+
 # Culture Lab
 
 The Pen Pal Club: nine kid pen pals plus Wren the pigeon share living cultures (China, India, Thailand, Israel, Morocco, Ghana, France, Mexico, USA). Ten zones: Say It, Write It, Wear It, Mark the Days, Taste It, Pattern It, Play It, Live It, Side by Side and Big Questions. The Mailbag drives it: 26 letters ask Felix for help, he writes back in each pal's script, pays postage, watches Wren fly the letter across the map and collects reply postcards, some with secret words to decode.
