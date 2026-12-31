@@ -64,10 +64,12 @@
   },
   {
    "file": "10-thigh",
-   "prompt": "short straight piece of navy blue trouser leg lying flat, rounded ends, empty clothing, flat cartoon, thick dark outline, flat colors, plain cream background, nothing else, no shadow, no text.",
-   "reference": "references/10-thigh.png",
-   "words": 30,
-   "prompt_v1": "boy's thigh in navy trousers, lying straight and flat, rounded ends, flat cartoon, thick dark outline, flat colors, plain cream background, nothing else, no shadow, no text."
+   "prompt": "thick straight navy blue trouser leg, wide at the left end, a little narrower at the right end, lying flat, rounded ends, empty clothing, flat cartoon, thick dark outline, flat colors, plain cream background, nothing else, no shadow, no text.",
+   "reference": "references/10-thigh-v2.png",
+   "words": 40,
+   "prompt_v1": "boy's thigh in navy trousers, lying straight and flat, rounded ends, flat cartoon, thick dark outline, flat colors, plain cream background, nothing else, no shadow, no text.",
+   "prompt_v2": "short straight piece of navy blue trouser leg lying flat, rounded ends, empty clothing, flat cartoon, thick dark outline, flat colors, plain cream background, nothing else, no shadow, no text.",
+   "why": "Run 2 was a lumpy blob. New reference is a drawn tapered bar shaped like the cut thigh (about 3 times as long as thick, hip end wider)."
   },
   {
    "file": "11-shin",
