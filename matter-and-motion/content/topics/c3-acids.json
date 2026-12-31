@@ -1,0 +1,96 @@
+{
+ "id": "c3-acids",
+ "module": "C3",
+ "title": "Acids, bases and pH",
+ "level": "L2",
+ "prereqs": [
+  {
+   "id": "c2-equilibrium",
+   "label": "Equilibrium: the bottom of the free-energy valley"
+  }
+ ],
+ "interactive": {
+  "tool": "graph",
+  "model": "titration",
+  "acid": "acetic",
+  "Vb": 12.5,
+  "caption": "Fig. 1 · pH of 25 mL of 0.1 M acid as 0.1 M sodium hydroxide is added. Pick the acid; drag the dot.",
+  "eqCaption": "The pH at the chosen point."
+ },
+ "idea": [
+  "An acid gives up hydrogen ions; pH counts them on a log scale, so each step of 1 is a factor of 10.",
+  "A weak acid only partly lets go. Halfway through a titration, acid and partner are equal, pH equals the pKa, and the mixture resists change: a buffer."
+ ],
+ "mechanism": {
+  "text": [
+   "The acid's equilibrium sets the ratio of partner to acid at each pH. Take logs and the pH follows the ratio, which barely moves while both are plentiful."
+  ],
+  "equation": {
+   "tex": "\\begin{gathered}K_a = \\frac{[\\text{H}^+][\\text{A}^-]}{[\\text{HA}]}\\\\ \\text{pH} = \\text{p}K_a + \\log\\frac{[\\text{A}^-]}{[\\text{HA}]}\\end{gathered}",
+   "caption": "The acid constant, and Henderson-Hasselbalch."
+  },
+  "figure": {
+   "tool": "graph",
+   "model": "titration",
+   "acid": "hcl",
+   "Vb": 25,
+   "caption": "A strong acid: flat, then a cliff of six pH units at the equivalence point.",
+   "alt": "A titration curve with a steep rise at 25 mL"
+  }
+ },
+ "try": {
+  "q": "Vinegar is about 0.83 M acetic acid (pKa 4.76). Estimate its pH. Assume only a small share lets go.",
+  "a": [
+   "[H⁺] squared ≈ Ka times the concentration: 10 to the −4.76 times 0.83, so [H⁺] ≈ 0.0038 M.",
+   "pH ≈ 2.4. Less than 1% of the acid has let go."
+  ]
+ },
+ "mission": {
+  "task": "A buffer holds 0.10 M acetic acid and 0.05 M sodium acetate. Find its pH. Then add 0.01 M of strong acid and find the new pH; compare with adding it to pure water.",
+  "solution": [
+   {
+    "eq": {
+     "tex": "\\begin{gathered}\\text{pH} = 4.76 + \\log\\frac{0.05}{0.10}\\\\ = 4.46\\end{gathered}",
+     "caption": "Henderson-Hasselbalch."
+    }
+   },
+   {
+    "eq": {
+     "tex": "\\begin{gathered}4.76 + \\log\\frac{0.04}{0.11} = 4.32\\end{gathered}",
+     "caption": "The added acid turns 0.01 M of acetate into acetic acid."
+    }
+   },
+   {
+    "t": "The buffer moves 0.14 pH units. Pure water would go from 7 to 2, five units. Blood is buffered the same way, by carbonic acid and bicarbonate, and holds between pH 7.35 and 7.45."
+   }
+  ]
+ },
+ "threads": [
+  {
+   "id": "c3-cells",
+   "label": "Cells and the Nernst equation"
+  },
+  {
+   "id": "c2-equilibrium",
+   "label": "Equilibrium: the bottom of the free-energy valley"
+  }
+ ],
+ "reading": [
+  {
+   "cite": "OpenStax, Chemistry 2e, chapters 11 (solutions), 14 (acid-base equilibria) and 17 (electrochemistry).",
+   "url": "https://openstax.org/details/books/chemistry-2e",
+   "note": "Free to read online."
+  },
+  {
+   "cite": "Daniel C. Harris, Quantitative Chemical Analysis.",
+   "note": "The standard analytical chemistry text; titrations, electrodes and spectroscopy. Any recent edition."
+  }
+ ],
+ "extend": {
+  "text": [
+   "Søren Sørensen defined pH in 1909 while working on beer at the Carlsberg laboratory. Johannes Brønsted and Thomas Lowry defined acids as proton givers in 1923.",
+   "Ammonium is so weak an acid (pKa 9.25) that its equivalence point barely shows: try it. Weak-acid titrations need an indicator that changes colour near the equivalence pH, phenolphthalein near 8 to 10 for acetic acid.",
+   "A pH meter is an electrochemical cell: its glass membrane develops 59 mV for each pH unit at 25 °C, the Nernst slope of the next cards."
+  ]
+ }
+}

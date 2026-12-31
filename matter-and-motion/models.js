@@ -1,4 +1,4 @@
-/* Matter and Motion's own models (P1 Mechanics, P2 Thermodynamics, P3 Waves and electromagnetism, P4 Quantum physics, P5 Relativity and the limits of nature, C1 Atoms and bonds, C2 Energy, equilibrium and rate). Loaded through settings.json "scripts".
+/* Matter and Motion's own models (P1 Mechanics, P2 Thermodynamics, P3 Waves and electromagnetism, P4 Quantum physics, P5 Relativity and the limits of nature, C1 Atoms and bonds, C2 Energy, equilibrium and rate, C3 Solutions, electrochemistry and analytical methods). Loaded through settings.json "scripts".
    Each model: init, controls, scene, drag (optional) and checks [what, got, want, tolerance],
    which node tools/check_numbers.js runs before publishing. */
 (function (root) {
@@ -1571,6 +1571,212 @@
       ['carried back, the H₂S, H₂Se, H₂Te trend predicts 180 K (−93 °C) for water', hy1.trend(16), 180.4, 0.5],
       ['so hydrogen bonds lift water\'s boiling point by about 193 K', hy1.K(16, 2) - hy1.trend(16), 192.7, 0.5],
       ['methane needs no hydrogen bonds: it sits below its family\'s trend', hy1.K(14, 2) < hy1.trend(14) + 20 ? 1 : 0, 1, 0]
+    ]
+  };
+
+  /* ======================= C3 Solutions, electrochemistry and analytical methods ======================= */
+  const F = 96485.33212, KW = 1e-14;
+
+  /* ---------- Acids and bases: titrating 25 mL of 0.1 M acid with 0.1 M NaOH (exact charge balance). ---------- */
+  const ACID = { hcl: { name: 'hydrochloric acid', pKa: null }, acetic: { name: 'acetic acid (vinegar)', pKa: 4.76 }, nh4: { name: 'ammonium', pKa: 9.25 } };
+  const ti = {
+    V0: 25, C: 0.1, Cb: 0.1,
+    pH(acid, Vb) {
+      const p = ACID[acid], V = ti.V0 + Vb, CA = (ti.C * ti.V0) / V, Na = (ti.Cb * Vb) / V, Ka = p.pKa === null ? Infinity : 10 ** -p.pKa;
+      const bal = h => h + Na - KW / h - (Ka === Infinity ? CA : (CA * Ka) / (Ka + h)); // rises with h
+      let lo = -15, hi = 1; for (let i = 0; i < 80; i++) { const m = (lo + hi) / 2; bal(10 ** m) > 0 ? (hi = m) : (lo = m); }
+      return -(lo + hi) / 2;
+    }
+  };
+  MODELS['titration'] = {
+    init: cfg => ({ acid: cfg.acid ?? 'acetic', Vb: cfg.Vb ?? 12.5 }),
+    controls: () => [
+      { key: 'acid', label: 'Acid', choices: [['hcl', 'HCl'], ['acetic', 'Acetic'], ['nh4', 'Ammonium']] },
+      { key: 'Vb', label: 'NaOH added', min: 0, max: 50, step: 0.1, d: 1, unit: 'mL' }],
+    scene(cfg, s) {
+      const p = ACID[s.acid], ph = ti.pH(s.acid, s.Vb), weak = p.pKa !== null, buf = weak && s.Vb > 1 && s.Vb < 24;
+      const zone = s.Vb < 24.9 ? (buf ? 'buffer zone: acid and its partner both present' : 'acid in excess') : s.Vb <= 25.1 ? 'equivalence: all the acid used up' : 'excess base';
+      return {
+        x: [-1, 51], y: [0, 14], xticks: [[12.5, '12.5'], [25, '25'], [50, '50 mL']], yticks: [[4, '4'], [7, '7'], [10, '10']],
+        curves: [{ f: v => ti.pH(s.acid, v), cls: 'main', from: 0, to: 50 }],
+        lines: [{ x1: -1, y1: 7, x2: 51, y2: 7, cls: 'ghost' }],
+        dots: (weak ? [{ x: 12.5, y: ti.pH(s.acid, 12.5), cls: 'fixed' }] : []).concat([{ x: 25, y: ti.pH(s.acid, 25), cls: 'fixed' }, { x: s.Vb, y: ph, cls: 'handle' }]),
+        readout: `<b>pH ${fmt(ph, 2)}</b> after ${fmt(s.Vb, 1)} mL · ${zone} · at equivalence pH ${fmt(ti.pH(s.acid, 25), 2)}`,
+        tex: buf ? `\\begin{gathered}\\text{pH} = \\text{p}K_a + \\log\\frac{[\\text{A}^-]}{[\\text{HA}]}\\\\ = ${fmt(p.pKa, 2)} + \\log\\frac{${fmt(s.Vb, 1)}}{${fmt(25 - s.Vb, 1)}} = ${fmt(p.pKa + Math.log10(s.Vb / (25 - s.Vb)), 2)}\\end{gathered}` : `\\text{pH} = -\\log_{10}[\\text{H}^+] = ${fmt(ph, 2)}`
+      };
+    },
+    drag: (cfg, s, x) => ({ ...s, Vb: clamp(Math.round(x * 10) / 10, 0, 50) }),
+    checks: [
+      ['0.1 M HCl has pH 1', ti.pH('hcl', 0), 1, 1e-3],
+      ['0.1 M acetic acid has pH 2.88', ti.pH('acetic', 0), 2.88, 0.01],
+      ['halfway, pH equals the pKa, 4.76', ti.pH('acetic', 12.5), 4.76, 0.01],
+      ['acetic acid\'s equivalence point is at pH 8.72', ti.pH('acetic', 25), 8.72, 0.01],
+      ['a strong acid\'s equivalence point is neutral, pH 7', ti.pH('hcl', 25), 7, 1e-6],
+      ['by hand: 0.05 M acetate, [OH⁻] = √(0.05 × 10⁻¹⁴/10⁻⁴·⁷⁶), pH 8.72', 14 + Math.log10(Math.sqrt((0.05 * KW) / 10 ** -4.76)), 8.72, 0.01]
+    ]
+  };
+
+  /* ---------- Colligative properties: freezing point against how much is dissolved (ideal, dilute). ---------- */
+  const SOLUTE = { nacl: { name: 'table salt (NaCl)', M: 58.44, i: 2 }, cacl2: { name: 'calcium chloride (CaCl₂)', M: 110.98, i: 3 }, sugar: { name: 'sugar (sucrose)', M: 342.3, i: 1 } };
+  const KF = 1.86, KB = 0.512;
+  const cg = { m: (k, g) => g / SOLUTE[k].M, dT: (k, g) => SOLUTE[k].i * KF * cg.m(k, g) };
+  MODELS['freezing-point'] = {
+    init: cfg => ({ sol: cfg.sol ?? 'nacl', g: cfg.g ?? 50 }),
+    controls: () => [
+      { key: 'sol', label: 'Dissolve', choices: [['nacl', 'Salt'], ['cacl2', 'CaCl₂'], ['sugar', 'Sugar']] },
+      { key: 'g', label: 'Grams per kg of water', min: 0, max: 150, step: 1, d: 0, unit: 'g' }],
+    scene(cfg, s) {
+      const p = SOLUTE[s.sol], d = cg.dT(s.sol, s.g), m = cg.m(s.sol, s.g);
+      return {
+        x: [-4, 154], y: [-16, 1.4], xticks: [[50, '50'], [100, '100'], [150, '150 g']], yticks: [[-5, '−5'], [-10, '−10'], [-15, '−15']],
+        curves: Object.keys(SOLUTE).filter(k => k !== s.sol).map(k => ({ f: g => Math.max(-cg.dT(k, g), -16), cls: 'ghost', from: 0, to: 150 })).concat([{ f: g => -cg.dT(s.sol, g), cls: 'main', from: 0, to: Math.min(150, (16 * p.M) / (p.i * KF)) }]),
+        dots: [{ x: s.g, y: Math.max(-d, -16), cls: 'handle' }],
+        readout: `${p.name}: ${fmt(m, 3)} mol per kg, ${fmt(m * p.i, 3)} mol of particles · <b>freezes at ${fmt(-d, 2)} °C</b> · boils ${fmt(p.i * KB * m, 2)} °C higher`,
+        tex: `\\begin{gathered}\\Delta T_f = i\\,K_f\\,m\\\\ = ${p.i}\\times 1.86\\times ${fmt(m, 3)} = ${fmt(d, 2)}\\ \\text{K}\\end{gathered}`
+      };
+    },
+    drag: (cfg, s, x) => ({ ...s, g: clamp(Math.round(x), 0, 150) }),
+    checks: [
+      ['one mole of sugar per kg lowers the freezing point 1.86 K', cg.dT('sugar', 342.3), 1.86, 1e-9],
+      ['the same mass of salt does 11.7 times as much as sugar', cg.dT('nacl', 100) / cg.dT('sugar', 100), 11.71, 0.01],
+      ['Kf from water\'s melting heat: R T² M / ΔH = 1.86 K kg/mol', (R * 273.15 ** 2 * 0.018015) / 6010, 1.86, 0.01],
+      ['10 g of salt in 1 kg of pasta water boils only 0.18 K hotter', 2 * KB * (10 / 58.44), 0.175, 1e-3]
+    ]
+  };
+
+  /* ---------- Cells: the Nernst equation, cell voltage against the reaction quotient. ---------- */
+  const CELL = {
+    daniell: { name: 'Zn | Cu (Daniell)', E0: 1.10, n: 2, q: '[Zn^{2+}]/[Cu^{2+}]' },
+    agcu: { name: 'Cu | Ag', E0: 0.46, n: 2, q: '[Cu^{2+}]/[Ag^+]^2' },
+    conc: { name: 'Cu | Cu (concentration cell)', E0: 0, n: 2, q: '[Cu^{2+}]_{\\text{dilute}}/[Cu^{2+}]_{\\text{strong}}' }
+  };
+  const ne = { slope: (n, T = 298.15) => (R * T * Math.LN10) / (n * F), E: (c, lq) => c.E0 - ne.slope(c.n) * lq };
+  MODELS['nernst'] = {
+    init: cfg => ({ cell: cfg.cell ?? 'daniell', lq: cfg.lq ?? 2 }),
+    controls: () => [
+      { key: 'cell', label: 'Cell', choices: [['daniell', 'Zn | Cu'], ['agcu', 'Cu | Ag'], ['conc', 'Cu | Cu']] },
+      { key: 'lq', label: 'log₁₀ Q', min: -8, max: 8, step: 0.1, d: 1 }],
+    scene(cfg, s) {
+      const c = CELL[s.cell], e = ne.E(c, s.lq), dG = (-c.n * F * e) / 1000, lK = (c.n * c.E0) / ne.slope(1);
+      return {
+        x: [-8.4, 8.4], y: [-0.6, 1.5], xticks: [[-8, '−8'], [-4, '−4'], [4, '4'], [8, '8']], yticks: [[0.5, '0.5'], [1, '1 V']],
+        curves: [{ f: q => ne.E(c, q), cls: 'main', from: -8, to: 8 }],
+        dots: [{ x: 0, y: c.E0, cls: 'fixed' }, { x: s.lq, y: e, cls: 'handle' }],
+        readout: `<b>${fmt(e, 3)} V</b> · free energy ${fmt(dG, 1)} kJ/mol · flat at Q = K = 10<sup>${fmt(lK, 1)}</sup>`,
+        tex: `\\begin{gathered}E = ${fmt(c.E0, 2)} - ${fmt(ne.slope(c.n), 4)}\\log_{10} Q\\\\ = ${fmt(e, 3)}\\ \\text{V}\\end{gathered}`
+      };
+    },
+    drag: (cfg, s, x) => ({ ...s, lq: clamp(Math.round(x * 10) / 10, -8, 8) }),
+    checks: [
+      ['RT ln 10 / F at 25 °C is 0.0592 V', ne.slope(1), 0.05916, 1e-5],
+      ['Daniell cell: free energy −nFE° = −212 kJ/mol', (-2 * F * 1.1) / 1000, -212.3, 0.1],
+      ['Daniell cell: K = 10^(2 × 1.10 / 0.0592) = 10^37.2', (2 * 1.1) / ne.slope(1), 37.19, 0.01],
+      ['a copper concentration cell 10 times diluted on one side gives 29.6 mV', ne.E(CELL.conc, -1), 0.0296, 1e-4]
+    ]
+  };
+
+  /* ---------- Fuel cells against heat engines: the most each can turn into work. ---------- */
+  const FC = { dH: -241.8, dS: -44.4, Tc: 300 }; // H2 + 1/2 O2 -> H2O (gas), kJ and J/K per mole
+  const fcl = { eff: T => 1 - (T * FC.dS) / 1000 / FC.dH, carnot: T => 1 - FC.Tc / T, E: T => -(FC.dH - (T * FC.dS) / 1000) * 1000 / (2 * F), cross: () => Math.sqrt((FC.Tc * -FC.dH * 1000) / -FC.dS) };
+  MODELS['fuel-cell'] = {
+    init: cfg => ({ T: cfg.T ?? 350 }),
+    controls: () => [{ key: 'T', label: 'Operating temperature', min: 300, max: 1500, step: 10, d: 0, unit: 'K' }],
+    scene(cfg, s) {
+      const e = fcl.eff(s.T), c = fcl.carnot(s.T);
+      return {
+        x: [260, 1540], y: [-4, 105], xticks: [[300, '300'], [600, '600'], [900, '900'], [1200, '1200'], [1500, '1500 K']], yticks: [[50, '50'], [90, '90']],
+        curves: [{ f: T => 100 * fcl.carnot(T), cls: 'second', from: 300, to: 1500 }, { f: T => 100 * fcl.eff(T), cls: 'main', from: 300, to: 1500 }],
+        dots: [{ x: s.T, y: 100 * c, cls: 'fixed' }, { x: s.T, y: 100 * e, cls: 'handle' }],
+        readout: `<b>Fuel cell at most ${fmt(e * 100, 1)}%</b> (ideal ${fmt(fcl.E(s.T), 3)} V) · heat engine at most ${fmt(Math.max(0, c) * 100, 1)}%`,
+        tex: `\\begin{gathered}\\eta_{\\max} = \\frac{\\Delta G}{\\Delta H} = 1 - \\frac{T\\Delta S}{\\Delta H}\\\\ = ${fmt(e, 3)}\\end{gathered}`
+      };
+    },
+    drag: (cfg, s, x) => ({ ...s, T: clamp(Math.round(x / 10) * 10, 300, 1500) }),
+    checks: [
+      ['with liquid water at 25 °C: 237.1 / 285.8 = 83%', 237.1 / 285.8, 0.83, 0.001],
+      ['and an ideal voltage of 1.229 V', (237.1e3) / (2 * F), 1.229, 0.001],
+      ['with steam at 25 °C: 1.185 V', fcl.E(298.15), 1.185, 0.001],
+      ['fuel cell and heat engine limits meet at 1280 K', fcl.cross(), 1278, 2],
+      ['a real cell at 0.7 V delivers 0.7 / 1.48 = 47% of the heat of burning', 0.7 / (285.8e3 / (2 * F)), 0.473, 0.002]
+    ]
+  };
+
+  /* ---------- Infrared spectra: dips where bonds vibrate (typical positions). ---------- */
+  const IRS = {
+    hexane: { name: 'hexane', pk: [[2960, 35, 70, 'C–H stretch'], [2870, 30, 50, 'C–H stretch'], [1465, 18, 35, 'C–H bend'], [1378, 14, 25, 'CH₃ bend'], [725, 14, 15, 'CH₂ rock']] },
+    ethanol: { name: 'ethanol', pk: [[3350, 160, 70, 'O–H stretch, broadened by hydrogen bonds'], [2975, 35, 55, 'C–H stretch'], [2890, 28, 30, 'C–H stretch'], [1380, 18, 25, 'C–H bend'], [1050, 25, 75, 'C–O stretch'], [880, 18, 30, 'C–C stretch']] },
+    acetone: { name: 'acetone', pk: [[3000, 30, 20, 'C–H stretch'], [1715, 22, 90, 'C=O stretch'], [1360, 18, 50, 'CH₃ bend'], [1220, 22, 60, 'C–C–C stretch']] },
+    acetic: { name: 'acetic acid', pk: [[3000, 330, 55, 'O–H stretch, very broad in acid pairs'], [1710, 22, 90, 'C=O stretch'], [1290, 22, 55, 'C–O stretch'], [940, 28, 35, 'O–H bend']] }
+  };
+  const irs = {
+    T: (m, nu) => { let a = 0; for (const [c, w, d] of IRS[m].pk) a += (d / 100) * Math.exp(-(((nu - c) / w) ** 2)); return 100 * Math.exp(-a * 1.2); },
+    near: (m, nu) => IRS[m].pk.filter(([c, w]) => Math.abs(nu - c) < Math.max(40, w)).sort((a, b) => Math.abs(nu - a[0]) - Math.abs(nu - b[0]))[0]
+  };
+  MODELS['ir-spectrum'] = {
+    init: cfg => ({ mol: cfg.mol ?? 'acetone', nu: cfg.nu ?? 1715 }),
+    controls: () => [
+      { key: 'mol', label: 'Sample', choices: [['hexane', 'Hexane'], ['ethanol', 'Ethanol'], ['acetone', 'Acetone'], ['acetic', 'Acetic acid']] },
+      { key: 'nu', label: 'Wavenumber', min: 500, max: 4000, step: 5, d: 0, unit: '/cm' }],
+    scene(cfg, s) {
+      const X = nu => 4000 - nu, t = irs.T(s.mol, s.nu), pk = irs.near(s.mol, s.nu), lam = 1e4 / s.nu;
+      return {
+        x: [-60, 3560], y: [0, 108], xticks: [[0, '4000'], [1000, '3000'], [2000, '2000'], [2500, '1500'], [3000, '1000'], [3500, '500']], yticks: [[50, '50'], [100, '100']],
+        curves: [{ f: x => irs.T(s.mol, 4000 - x), cls: 'main', from: 0, to: 3500 }],
+        lines: [{ x1: X(s.nu), y1: 0, x2: X(s.nu), y2: 108, cls: 'tool' }],
+        dots: [{ x: X(s.nu), y: t, cls: 'handle' }],
+        readout: `${fmt(s.nu, 0)} waves per cm (${fmt(lam, 2)} µm) · ${fmt(t, 0)}% let through · <b>${pk ? pk[3] + ' (near ' + pk[0] + ')' : 'no strong absorption here'}</b>`,
+        tex: `\\begin{gathered}A = -\\log_{10}\\frac{I}{I_0} = ${fmt(-Math.log10(t / 100), 2)}\\\\ A = \\varepsilon\\,c\\,\\ell\\end{gathered}`
+      };
+    },
+    drag: (cfg, s, x) => ({ ...s, nu: clamp(Math.round((4000 - x) / 5) * 5, 500, 4000) }),
+    checks: [
+      ['acetone lets through only 34% at its C=O band', irs.T('acetone', 1715), 34.0, 0.5],
+      ['hexane has no C=O band', irs.T('hexane', 1715), 100, 0.5],
+      ['1715 waves per cm is 5.83 micrometres', 1e4 / 1715, 5.831, 1e-3],
+      ['the C=O stretch is stiffer than C–O: (1715/1050)² = 2.7 times, with similar masses', (1715 / 1050) ** 2, 2.67, 0.01]
+    ]
+  };
+
+  /* ---------- Fourier-transform spectroscopy: record a signal in time, turn it into a spectrum. ---------- */
+  const ft = {
+    f1: 40, f2: 43, T2: 0.8, dt: 1 / 512,
+    sig: t => (Math.cos(2 * PI * ft.f1 * t) + 0.7 * Math.cos(2 * PI * ft.f2 * t)) * Math.exp(-t / ft.T2),
+    spec(T) { // |integral of sig(t) e^(-2 pi i f t) dt| from 0 to T, on a 0.05 Hz grid from 30 to 53 Hz
+      const n = Math.max(2, Math.round(T / ft.dt)), xs = [], ys = [], sv = []; for (let k = 0; k <= n; k++) sv.push(ft.sig(k * ft.dt) * (k === 0 || k === n ? 0.5 : 1));
+      for (let f = 30; f <= 53.0001; f += 0.05) { let re = 0, im = 0; for (let k = 0; k <= n; k++) { const a = 2 * PI * f * k * ft.dt; re += sv[k] * Math.cos(a); im -= sv[k] * Math.sin(a); } xs.push(f); ys.push(Math.hypot(re, im) * ft.dt); }
+      const mx = Math.max(...ys); return { xs, ys: ys.map(y => y / mx) };
+    },
+    at: (sp, f) => { const i = clamp(Math.floor((f - 30) / 0.05), 0, sp.xs.length - 2), t = (f - sp.xs[i]) / 0.05; return sp.ys[i] * (1 - t) + sp.ys[i + 1] * t; },
+    resolved(T) { const sp = ft.spec(T); return ft.at(sp, 41.6) < 0.9 * Math.min(ft.at(sp, 40), ft.at(sp, 43)); }
+  };
+  MODELS['ft-spectrum'] = {
+    init: cfg => ({ view: cfg.view ?? 'spec', T: cfg.T ?? 0.2 }),
+    controls: () => [
+      { key: 'view', label: 'Show', choices: [['sig', 'Signal'], ['spec', 'Spectrum']] },
+      { key: 'T', label: 'Recording time', min: 0.05, max: 2, step: 0.01, d: 2, unit: 's' }],
+    scene(cfg, s) {
+      const ok = ft.resolved(s.T), rd = `<b>40 and 43 Hz ${ok ? 'resolved' : 'not yet resolved'}</b> after ${fmt(s.T, 2)} s`;
+      if (s.view === 'sig') return {
+        x: [-0.05, 2.05], y: [0.05, 3.85], xticks: [[0.5, '0.5'], [1, '1'], [1.5, '1.5'], [2, '2 s']], yticks: [],
+        curves: [{ f: t => 1.9 + ft.sig(t), cls: 'ghost', from: 0, to: 2 }, { f: t => 1.9 + ft.sig(t), cls: 'main', from: 0, to: s.T }],
+        lines: [{ x1: s.T, y1: 0.05, x2: s.T, y2: 3.85, cls: 'tool' }],
+        dots: [{ x: s.T, y: 1.9 + ft.sig(s.T), cls: 'handle' }],
+        readout: rd, tex: `\\begin{gathered}s(t) = [\\cos 2\\pi f_1 t + 0.7\\cos 2\\pi f_2 t]\\\\ \\times e^{-t/0.8}\\end{gathered}`
+      };
+      const sp = ft.spec(s.T);
+      return {
+        x: [29.5, 53.5], y: [0, 1.15], xticks: [[30, '30'], [40, '40'], [50, '50 Hz']], yticks: [],
+        curves: [{ f: f => ft.at(sp, f), cls: 'main', from: 30, to: 53 }],
+        dots: [{ x: 40, y: ft.at(sp, 40), cls: 'fixed' }, { x: 43, y: ft.at(sp, 43), cls: 'fixed' }],
+        readout: rd, tex: `\\Delta f \\approx \\frac{1}{T} = ${fmt(1 / s.T, 1)}\\ \\text{Hz}`
+      };
+    },
+    drag: (cfg, s, x) => (s.view === 'sig' ? { ...s, T: clamp(Math.round(x * 100) / 100, 0.05, 2) } : s),
+    checks: [
+      ['after 2 s the spectrum peaks at 40 Hz', (() => { const sp = ft.spec(2); return sp.xs[sp.ys.indexOf(1)]; })(), 40, 0.06],
+      ['0.2 s is too short to separate lines 3 Hz apart', ft.resolved(0.2) ? 1 : 0, 0, 0],
+      ['0.5 s separates them', ft.resolved(0.5) ? 1 : 0, 1, 0],
+      ['an FT-IR mirror moving 1 cm (2 cm of path difference) resolves 0.5 waves per cm', 1 / (2 * 1), 0.5, 0]
     ]
   };
 })(typeof window !== 'undefined' ? window : globalThis);

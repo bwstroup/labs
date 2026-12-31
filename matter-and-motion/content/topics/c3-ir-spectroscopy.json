@@ -1,0 +1,92 @@
+{
+ "id": "c3-ir-spectroscopy",
+ "module": "C3",
+ "title": "Infrared spectra: reading the bonds",
+ "level": "L3",
+ "prereqs": [
+  {
+   "id": "c1-bond-spring",
+   "label": "A bond as a spring"
+  }
+ ],
+ "interactive": {
+  "tool": "graph",
+  "model": "ir-spectrum",
+  "mol": "acetone",
+  "nu": 1715,
+  "caption": "Fig. 1 · Infrared light let through (%) against wavenumber, typical positions. Pick a sample; drag along the spectrum.",
+  "eqCaption": "Absorbance, and Beer-Lambert: it grows with concentration and path length."
+ },
+ "idea": [
+  "Each kind of bond vibrates at its own frequency and absorbs infrared light there. A spectrum is a list of the bonds a molecule contains.",
+  "The left half shows stretches of bonds to hydrogen (O–H, C–H) and the strong C=O band near 1700. The right half is a fingerprint, unique to each molecule."
+ ],
+ "mechanism": {
+  "text": [
+   "Stiff bonds and light atoms vibrate fast. Hydrogen is light, so its stretches sit high; double bonds are stiff, so C=O sits above C–O."
+  ],
+  "equation": {
+   "tex": "\\begin{gathered}\\tilde\\nu = \\frac{1}{2\\pi c}\\sqrt{\\frac{k}{\\mu}}\\\\ A = \\varepsilon\\,c\\,\\ell\\end{gathered}",
+   "caption": "The spring frequency, and absorbance from concentration and path."
+  },
+  "figure": {
+   "tool": "graph",
+   "model": "ir-spectrum",
+   "mol": "ethanol",
+   "nu": 3350,
+   "caption": "Ethanol: the broad O–H band, smeared by hydrogen bonds, and the C–O band near 1050.",
+   "alt": "A spectrum with a broad dip at the left and a sharp one near 1050"
+  }
+ },
+ "try": {
+  "q": "An unknown liquid absorbs strongly at 1715 waves per cm and shows no broad band near 3300. Is it an alcohol, a carboxylic acid or a ketone?",
+  "a": [
+   "The 1715 band is a C=O. An alcohol would show the broad O–H near 3350 and no C=O.",
+   "An acid has the C=O plus a very broad O–H from 2500 to 3300. With no O–H at all, it is a ketone, such as acetone."
+  ]
+ },
+ "mission": {
+  "task": "C=O absorbs near 1715 waves per cm and C–O near 1050. With nearly the same reduced mass, how much stiffer is the double bond? Then use Beer-Lambert: a 1 mm cell lets 34% through at 1715. What would a 2 mm cell let through?",
+  "solution": [
+   {
+    "eq": {
+     "tex": "\\begin{gathered}\\frac{k_{C=O}}{k_{C-O}} = \\left(\\frac{1715}{1050}\\right)^2\\\\ = 2.7\\end{gathered}",
+     "caption": "Frequency goes as the square root of stiffness."
+    }
+   },
+   {
+    "eq": {
+     "tex": "\\begin{gathered}A = -\\log 0.34 = 0.47\\\\ 2A = 0.94\\\\ 10^{-0.94} = 11\\%\\end{gathered}",
+     "caption": "Doubling the path doubles the absorbance."
+    }
+   }
+  ]
+ },
+ "threads": [
+  {
+   "id": "c3-ft-spectroscopy",
+   "label": "FT-IR and FT-NMR turn a time signal into a spectrum"
+  },
+  {
+   "id": "p3-spectra",
+   "label": "Standing waves, harmonics and spectra"
+  }
+ ],
+ "reading": [
+  {
+   "cite": "Daniel C. Harris, Quantitative Chemical Analysis.",
+   "note": "The standard analytical chemistry text; titrations, electrodes and spectroscopy. Any recent edition."
+  },
+  {
+   "cite": "Robert Silverstein, Francis Webster and David Kiemle, Spectrometric Identification of Organic Compounds (Wiley).",
+   "note": "The classic for reading IR and NMR spectra."
+  }
+ ],
+ "extend": {
+  "text": [
+   "William Herschel found infrared in 1800 by putting a thermometer beyond the red end of a prism's spectrum.",
+   "The spectra here are drawn from typical band positions and strengths, not measured traces. Real ones have many more small bands in the fingerprint region.",
+   "Breath testers for alcohol often read the C–H band near 2950 or the C–O band near 1050 through a cell of exhaled air; Beer-Lambert turns the absorbance into a concentration."
+  ]
+ }
+}

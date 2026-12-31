@@ -1,0 +1,93 @@
+{
+ "id": "c3-colligative",
+ "module": "C3",
+ "title": "Salt on ice: freezing points",
+ "level": "L2",
+ "prereqs": [
+  {
+   "id": "c2-gibbs",
+   "label": "Free energy: heat against spreading"
+  }
+ ],
+ "interactive": {
+  "tool": "graph",
+  "model": "freezing-point",
+  "sol": "nacl",
+  "g": 50,
+  "caption": "Fig. 1 · Freezing point (°C) against grams dissolved in 1 kg of water, ideal dilute solution. Faint: the other two.",
+  "eqCaption": "The freezing-point drop from the number of dissolved particles."
+ },
+ "idea": [
+  "Dissolved particles lower water's freezing point and raise its boiling point. What counts is how many particles, not what they are.",
+  "Salt splits into two ions and calcium chloride into three, so gram for gram they beat sugar many times over. That is why roads are salted."
+ ],
+ "mechanism": {
+  "text": [
+   "Dissolved particles add mixing entropy to the liquid but not to the ice, which stays pure. The liquid's free energy falls, so ice must get colder before it wins."
+  ],
+  "equation": {
+   "tex": "\\begin{gathered}\\Delta T_f = i\\,K_f\\,m\\\\ K_f = \\frac{R T_f^2 M}{\\Delta H_{\\text{fus}}}\\end{gathered}",
+   "caption": "i particles per formula unit, m moles per kg of water."
+  },
+  "figure": {
+   "tool": "graph",
+   "model": "freezing-point",
+   "sol": "sugar",
+   "g": 150,
+   "caption": "Sugar: 150 g per kg lowers the freezing point by less than 1 K.",
+   "alt": "A shallow sloping line for sugar"
+  }
+ },
+ "try": {
+  "q": "Ideally, how much table salt per kg of water lowers the freezing point by 10 K? Why does road salt stop working on very cold nights?",
+  "a": [
+   "10 over (2 × 1.86) is 2.69 mol of salt, 157 g per kg of water.",
+   "Salt water cannot stay liquid below −21 °C, the eutectic point, and on a road the salt never dissolves that strongly. In practice salt stops helping near −10 °C; calcium chloride works much colder."
+  ]
+ },
+ "mission": {
+  "task": "Show where Kf comes from: at the new freezing point, ice and solution must have equal chemical potential. Use a small mole fraction x of solute and the heat of fusion (6.01 kJ/mol) to get Kf for water.",
+  "solution": [
+   {
+    "eq": {
+     "tex": "\\begin{gathered}\\ln(1 - x) \\approx -x\\\\ = -\\frac{\\Delta H_{\\text{fus}}}{R}\\left(\\frac{1}{T_f} - \\frac{1}{T}\\right)\\\\ \\approx -\\frac{\\Delta H_{\\text{fus}}\\,\\Delta T}{R T_f^2}\\end{gathered}",
+     "caption": "The solvent's mole fraction is lowered; the melting balance shifts."
+    }
+   },
+   {
+    "eq": {
+     "tex": "\\begin{gathered}K_f = \\frac{R T_f^2 M}{\\Delta H_{\\text{fus}}}\\\\ = 8.314 \\times 273.15^2\\\\ \\times 0.018 / 6010 = 1.86\\end{gathered}",
+     "caption": "With x ≈ m M, in K kg/mol."
+    }
+   }
+  ]
+ },
+ "threads": [
+  {
+   "id": "c3-acids",
+   "label": "Acids, bases and pH"
+  },
+  {
+   "id": "c1-between",
+   "label": "Between molecules: hydrogen bonds"
+  }
+ ],
+ "reading": [
+  {
+   "cite": "OpenStax, Chemistry 2e, chapters 11 (solutions), 14 (acid-base equilibria) and 17 (electrochemistry).",
+   "url": "https://openstax.org/details/books/chemistry-2e",
+   "note": "Free to read online."
+  },
+  {
+   "cite": "Peter Atkins, Four Laws That Drive the Universe (Oxford, 2007).",
+   "note": "The chapter on free energy explains why mixing changes melting and boiling."
+  }
+ ],
+ "extend": {
+  "text": [
+   "François-Marie Raoult measured the effect for many solutes in the 1880s. Jacobus van 't Hoff explained it with osmotic pressure and won the first Nobel prize in chemistry, 1901.",
+   "Real ions cling to water and to each other, so salt acts like about 1.9 particles, not 2, and strong solutions depart further. The ideal line is the dilute limit.",
+   "Osmotic pressure is the same effect. Seawater would push about 27 bar to pull fresh water through a membrane, which is the pressure reverse-osmosis plants must beat to make drinking water."
+  ]
+ }
+}
