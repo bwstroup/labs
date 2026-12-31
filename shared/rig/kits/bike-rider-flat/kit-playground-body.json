@@ -1,0 +1,117 @@
+{
+ "extends": "kit.json",
+ "name": "Bike and rider: Playground bike (run B) plus Playground head, forearm and shoe",
+ "parts": {
+  "01-wheel": {
+   "playground": {
+    "measured": "pg-wheel-b",
+    "fit": "circle"
+   }
+  },
+  "02-frame": {
+   "playground": {
+    "measured": "pg-frame-b",
+    "fit": {
+     "rear_axle": [
+      0,
+      0
+     ],
+     "front_axle": [
+      544,
+      0
+     ]
+    },
+    "follow": [
+     "saddle",
+     "bar"
+    ]
+   }
+  },
+  "03-chainring": {
+   "playground": {
+    "measured": "pg-chainring-b",
+    "fit": "circle"
+   }
+  },
+  "04-crank-arm": {
+   "playground": {
+    "measured": "pg-crank-b",
+    "fit": {
+     "bb": [
+      0,
+      0
+     ],
+     "pedal": [
+      73.59,
+      0
+     ]
+    }
+   }
+  },
+  "05-pedal": {
+   "playground": {
+    "measured": "pg-pedal-b",
+    "fit": {
+     "pedal_l": [
+      -27,
+      0
+     ],
+     "pedal_r": [
+      27,
+      0
+     ]
+    }
+   }
+  },
+  "06-head": {
+   "playground": {
+    "measured": "pg-head-2",
+    "fit": {
+     "cap_top": [
+      32.5,
+      -192
+     ],
+     "brim_tip": [
+      169,
+      -94.1
+     ]
+    }
+   }
+  },
+  "09-forearm-hand": {
+   "playground": {
+    "measured": "pg-forearm-hand-2",
+    "fit": {
+     "elbow": [
+      0,
+      0
+     ],
+     "hand": [
+      133.52,
+      0
+     ]
+    }
+   }
+  },
+  "12-shoe": {
+   "playground": {
+    "measured": "pg-shoe-2",
+    "fit": {
+     "heel": [
+      -38,
+      24
+     ],
+     "toe": [
+      76,
+      38
+     ]
+    }
+   }
+  }
+ },
+ "credits": {
+  "cut": "Rider made with Apple Image Playground, taken apart into parts in code · BWS",
+  "playground": "Bike parts (run B, 2026-12-13) and head, forearm and shoe (2026-12-31) made separately with Apple Image Playground · BWS"
+ },
+ "note": "Playground shin (pg-shin-2) refused by eye: drawn as a thin stick, half the thigh's thickness, gap at the knee."
+}

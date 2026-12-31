@@ -190,5 +190,61 @@
     511
    ]
   }
+ },
+ "pg-head-2": {
+  "src": "source/pg-head-2.png",
+  "kind": "points",
+  "points": {
+   "cap_top": [
+    418.5,
+    139
+   ],
+   "brim_tip": [
+    891,
+    471
+   ]
+  },
+  "note": "Cap button top and brim tip (measured): the same landmarks as on the cut head."
+ },
+ "pg-shoe-2": {
+  "src": "source/pg-shoe-2.png",
+  "kind": "points",
+  "points": {
+   "heel": [
+    179,
+    557
+   ],
+   "toe": [
+    842,
+    641
+   ]
+  },
+  "note": "Back of heel and toe tip (measured), matched to the cut shoe's."
+ },
+ "pg-forearm-hand-2": {
+  "src": "source/pg-forearm-hand-2.png",
+  "kind": "limb",
+  "parent": "elbow",
+  "child": "hand",
+  "child_color": "skin",
+  "match": {
+   "from": [
+    100,
+    145,
+    62
+   ],
+   "to": [
+    88,
+    150,
+    50
+   ],
+   "note": "Playground's sleeve green shifted to the torso's shirt green"
+  }
+ },
+ "pg-shin-2": {
+  "src": "source/pg-shin-2.png",
+  "kind": "limb",
+  "parent": "knee",
+  "child": "ankle"
  }
 }

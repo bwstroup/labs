@@ -276,6 +276,14 @@ def main():
         im = np.array(Image.open(kit_dir / r["src"]).convert("RGB")).astype(np.float32)
         report = []
         a, meas = KINDS[r["kind"]](im, r, report)
+        if r.get("match"):
+            # Shift one colour to the rest of the kit's: pixels near "from" are scaled channel by channel
+            # toward "to", fading out with distance so outlines and edges stay as they were.
+            f, t = np.array(r["match"]["from"], float), np.array(r["match"]["to"], float)
+            d = np.sqrt(((im - f) ** 2).sum(2))
+            w = np.clip(1 - d / r["match"].get("within", 70), 0, 1)[..., None]
+            im = im * (1 - w) + np.clip(im * (t / f), 0, 255) * w
+            report.append(f"matched colour {r['match']['from']} to {r['match']['to']}")
         if r.get("recolor") == "silver":
             im = recolor_silver(im, a)
             report.append("recoloured blue metal to silver")

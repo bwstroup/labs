@@ -272,5 +272,77 @@
   },
   "file": "playground/pg-pedal-b.webp",
   "src": "source/pg-pedal-b.png"
+ },
+ "pg-head-2": {
+  "size": [
+   640,
+   633
+  ],
+  "points": {
+   "cap_top": [
+    241.5,
+    5.8
+   ],
+   "brim_tip": [
+    634.2,
+    281.8
+   ]
+  },
+  "file": "playground/pg-head-2.webp",
+  "src": "source/pg-head-2.png"
+ },
+ "pg-shoe-2": {
+  "size": [
+   640,
+   301
+  ],
+  "points": {
+   "heel": [
+    4.7,
+    178.0
+   ],
+   "toe": [
+    632.4,
+    257.5
+   ]
+  },
+  "file": "playground/pg-shoe-2.webp",
+  "src": "source/pg-shoe-2.png"
+ },
+ "pg-forearm-hand-2": {
+  "size": [
+   640,
+   199
+  ],
+  "points": {
+   "elbow": [
+    71.4,
+    108.6
+   ],
+   "hand": [
+    520.6,
+    107.2
+   ]
+  },
+  "file": "playground/pg-forearm-hand-2.webp",
+  "src": "source/pg-forearm-hand-2.png"
+ },
+ "pg-shin-2": {
+  "size": [
+   640,
+   118
+  ],
+  "points": {
+   "knee": [
+    26.5,
+    58.7
+   ],
+   "ankle": [
+    610.4,
+    58.6
+   ]
+  },
+  "file": "playground/pg-shin-2.webp",
+  "src": "source/pg-shin-2.png"
  }
 }
