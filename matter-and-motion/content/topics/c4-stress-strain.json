@@ -1,0 +1,88 @@
+{
+ "id": "c4-stress-strain",
+ "module": "C4",
+ "title": "Stretching: stiff, strong and tough",
+ "level": "L2",
+ "prereqs": [
+  {
+   "id": "c1-bond-spring",
+   "label": "A bond as a spring"
+  }
+ ],
+ "interactive": {
+  "tool": "graph",
+  "model": "stress-strain",
+  "mat": "steel",
+  "view": "all",
+  "e": 10,
+  "caption": "Fig. 1 · Stress (MPa) against stretch (%) until the bar breaks; faint: the others; shaded: energy absorbed.",
+  "eqCaption": "Toughness: the area under the curve, the energy absorbed per cubic metre before breaking."
+ },
+ "idea": [
+  "Three different words: stiff means hard to stretch at all, strong means a high stress before it gives, tough means a lot of energy absorbed before it breaks.",
+  "At first the bonds stretch like springs and the bar springs back. Past the yield point, planes of atoms slide, the bar stays longer, and it gets harder to stretch further."
+ ],
+ "mechanism": {
+  "text": [
+   "Stiffness is the bonds' springiness summed over many atoms, so it barely changes with processing. Strength and toughness depend on flaws and on how easily planes slide."
+  ],
+  "equation": {
+   "tex": "\\begin{gathered}\\sigma = \\frac{F}{A},\\quad \\varepsilon = \\frac{\\Delta L}{L}\\\\ \\sigma = E\\,\\varepsilon\\end{gathered}",
+   "caption": "Stress, strain and Young's modulus."
+  },
+  "figure": {
+   "tool": "graph",
+   "model": "stress-strain",
+   "mat": "steel",
+   "view": "start",
+   "e": 0.1,
+   "caption": "The first half percent: steel's straight springy line ends at 0.125% stretch.",
+   "alt": "A steep straight line then a flat yield"
+  }
+ },
+ "try": {
+  "q": "A steel rod 1 m long with a 1 cm² cross-section holds up a tonne. How much does it stretch? Will it spring back?",
+  "a": [
+   "Stress = 9810 N over 10⁻⁴ m² = 98 MPa; strain = 98 MPa over 200 GPa = 0.049%, so it stretches 0.49 mm.",
+   "98 MPa is well below the 250 MPa yield, so it springs back fully."
+  ]
+ },
+ "mission": {
+  "task": "The aluminium alloy is stronger at yield than mild steel (276 against 250 MPa). Use the toughness figures in the equation box to say which you would choose for a car's crash structure, and why.",
+  "solution": [
+   {
+    "t": "Steel absorbs about 90 MJ/m³ before breaking, the aluminium alloy about 35. A crash structure must soak up energy while crumpling, so toughness matters more than yield strength."
+   },
+   {
+    "t": "Aluminium is a third as dense, so per kilogram the gap narrows; real cars use both, and design the shape to fold in a controlled way."
+   }
+  ]
+ },
+ "threads": [
+  {
+   "id": "c4-strength",
+   "label": "Why small grains make strong steel"
+  },
+  {
+   "id": "c1-bond-spring",
+   "label": "A bond as a spring"
+  }
+ ],
+ "reading": [
+  {
+   "cite": "Michael Ashby and David Jones, Engineering Materials 1 (Butterworth-Heinemann).",
+   "note": "Stiffness, strength, toughness and why; clear and practical."
+  },
+  {
+   "cite": "J. E. Gordon, The New Science of Strong Materials, or Why You Don't Fall Through the Floor (Penguin, 1968; Princeton reprint).",
+   "note": "The classic popular book on strength, cracks and dislocations."
+  }
+ ],
+ "extend": {
+  "text": [
+   "Robert Hooke hid his law in an anagram in 1676, ceiiinosssttuv, and gave the answer in 1678: ut tensio, sic vis, as the extension, so the force.",
+   "The curves here are smooth sketches built from each material's stiffness, yield strength, top strength and stretch at breaking. Real steels often show a sharp drop at yield, and values vary with the exact grade.",
+   "A rubber band is not stiff but can stretch 5 times; glass is stiff and strong but hardly tough, because one crack runs right through it."
+  ]
+ }
+}

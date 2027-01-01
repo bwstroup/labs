@@ -1,4 +1,4 @@
-/* Matter and Motion's own models (P1 Mechanics, P2 Thermodynamics, P3 Waves and electromagnetism, P4 Quantum physics, P5 Relativity and the limits of nature, C1 Atoms and bonds, C2 Energy, equilibrium and rate, C3 Solutions, electrochemistry and analytical methods). Loaded through settings.json "scripts".
+/* Matter and Motion's own models (P1 Mechanics, P2 Thermodynamics, P3 Waves and electromagnetism, P4 Quantum physics, P5 Relativity and the limits of nature, C1 Atoms and bonds, C2 Energy, equilibrium and rate, C3 Solutions, electrochemistry and analytical methods, C4 Materials science). Loaded through settings.json "scripts".
    Each model: init, controls, scene, drag (optional) and checks [what, got, want, tolerance],
    which node tools/check_numbers.js runs before publishing. */
 (function (root) {
@@ -1777,6 +1777,215 @@
       ['0.2 s is too short to separate lines 3 Hz apart', ft.resolved(0.2) ? 1 : 0, 0, 0],
       ['0.5 s separates them', ft.resolved(0.5) ? 1 : 0, 1, 0],
       ['an FT-IR mirror moving 1 cm (2 cm of path difference) resolves 0.5 waves per cm', 1 / (2 * 1), 0.5, 0]
+    ]
+  };
+
+  /* ======================= C4 Materials science ======================= */
+  const NAV = 6.02214076e23, KBEV = 8.617333262e-5;
+
+  /* ---------- Crystals: atoms packed in a unit cell you can turn (simple, body-centred, face-centred cubic). ---------- */
+  const LAT = {
+    sc: { name: 'simple cubic', n: 1, pf: PI / 6, ex: ['polonium', 208.98, 3.359], pos: [] },
+    bcc: { name: 'body-centred cubic', n: 2, pf: (PI * Math.sqrt(3)) / 8, ex: ['iron', 55.845, 2.8665], pos: [[0.5, 0.5, 0.5]] },
+    fcc: { name: 'face-centred cubic', n: 4, pf: PI / (3 * Math.sqrt(2)), ex: ['copper', 63.546, 3.6149], pos: [[0.5, 0.5, 0], [0.5, 0.5, 1], [0.5, 0, 0.5], [0.5, 1, 0.5], [0, 0.5, 0.5], [1, 0.5, 0.5]] }
+  };
+  const xt = { rho: L => (L.n * L.ex[1]) / (NAV * (L.ex[2] * 1e-8) ** 3) };
+  MODELS['unit-cell'] = {
+    init: cfg => ({ lat: cfg.lat ?? 'fcc', turn: cfg.turn ?? 25 }),
+    controls: () => [
+      { key: 'lat', label: 'Packing', choices: [['sc', 'Simple'], ['bcc', 'Body-centred'], ['fcc', 'Face-centred']] },
+      { key: 'turn', label: 'Turn it', min: 0, max: 90, step: 1, d: 0, unit: '°' }],
+    scene(cfg, s) {
+      const L = LAT[s.lat], a = s.turn * DEG, tilt = 22 * DEG, S = 105;
+      const P = ([x, y, z]) => { x -= 0.5; y -= 0.5; z -= 0.5; const x1 = x * Math.cos(a) + z * Math.sin(a), z1 = -x * Math.sin(a) + z * Math.cos(a), y2 = y * Math.cos(tilt) - z1 * Math.sin(tilt), z2 = y * Math.sin(tilt) + z1 * Math.cos(tilt); return [180 + x1 * S, 110 - y2 * S, z2]; };
+      const corners = []; for (const x of [0, 1]) for (const y of [0, 1]) for (const z of [0, 1]) corners.push([x, y, z]);
+      let svg = '';
+      for (const c of corners) for (const d of corners) { const diff = c.reduce((t, v, i) => t + Math.abs(v - d[i]), 0); if (diff === 1 && c < d) { const p = P(c), q = P(d); svg += `<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" ${st('--rule', 1.5)}/>`; } }
+      const atoms = corners.map(c => ({ p: P(c), k: 'c' })).concat(L.pos.map(c => ({ p: P(c), k: 'i' }))).sort((u, v) => u.p[2] - v.p[2]);
+      for (const t of atoms) svg += `<circle cx="${t.p[0].toFixed(1)}" cy="${t.p[1].toFixed(1)}" r="${(12 + t.p[2] * 4).toFixed(1)}" style="fill:var(${t.k === 'c' ? '--a1' : '--a2'});stroke:var(--card);stroke-width:2"/>`;
+      return {
+        viewBox: '0 0 360 220', svg,
+        readout: `${L.name}: <b>${L.n} atom${L.n > 1 ? 's' : ''} per cell, ${fmt(L.pf * 100, 1)}% of the space filled</b> · ${L.ex[0]}: cell ${fmt(L.ex[2], 3)} Å, density ${fmt(xt.rho(L), 2)} g/cm³`,
+        tex: `\\begin{gathered}\\rho = \\frac{n\\,M}{N_A\\,a^3}\\\\ = \\frac{${L.n}\\times ${fmt(L.ex[1], 2)}}{6.022\\times 10^{23}\\,(${fmt(L.ex[2], 3)}\\times 10^{-8})^3}\\end{gathered}`
+      };
+    },
+    drag: (cfg, s, x) => ({ ...s, turn: clamp(Math.round(((x - 40) / 280) * 90), 0, 90) }),
+    checks: [
+      ['face-centred packing fills 74.0% of space, the most possible for equal spheres', LAT.fcc.pf, 0.7405, 1e-4],
+      ['body-centred fills 68.0%', LAT.bcc.pf, 0.6802, 1e-4],
+      ['iron from its cell: 7.87 g/cm³ (measured 7.87)', xt.rho(LAT.bcc), 7.874, 0.005],
+      ['copper from its cell: 8.93 g/cm³ (measured 8.96)', xt.rho(LAT.fcc), 8.935, 0.005],
+      ['polonium from its cell: 9.16 g/cm³ (measured 9.20)', xt.rho(LAT.sc), 9.16, 0.01]
+    ]
+  };
+
+  /* ---------- X-ray diffraction: Bragg peaks from a cubic metal with copper K-alpha X-rays. ---------- */
+  const XMET = { cu: { name: 'copper', a: 3.6149, t: 'fcc' }, al: { name: 'aluminium', a: 4.0495, t: 'fcc' }, fe: { name: 'iron', a: 2.8665, t: 'bcc' } };
+  const XLAM = 1.5406;
+  const xr = {
+    peaks(m) {
+      const M = XMET[m], out = [], seen = {};
+      for (let h = 0; h <= 4; h++) for (let k = 0; k <= h; k++) for (let l = 0; l <= k; l++) {
+        const q = h * h + k * k + l * l; if (!q || seen[q]) continue;
+        const ok = M.t === 'fcc' ? (h % 2 === k % 2 && k % 2 === l % 2) : (h + k + l) % 2 === 0; if (!ok) continue;
+        const d = M.a / Math.sqrt(q), sn = XLAM / (2 * d); if (sn >= 1) continue;
+        const th = Math.asin(sn), tt = (2 * th) / DEG; if (tt > 100) continue;
+        const mult = [h, k, l].every(v => v) ? (h === k && k === l ? 8 : h === k || k === l ? 24 : 48) : [h, k, l].filter(v => v).length === 1 ? 6 : (h === k ? 12 : 24);
+        const I = (mult * (1 + Math.cos(2 * th) ** 2)) / (Math.sin(th) ** 2 * Math.cos(th)) * Math.exp(-2 * (sn / XLAM) ** 2 * 1.2);
+        seen[q] = 1; out.push({ hkl: `${h}${k}${l}`, d, tt, I });
+      }
+      const mx = Math.max(...out.map(p => p.I)); out.forEach(p => (p.I /= mx)); return out.sort((p, q) => p.tt - q.tt);
+    },
+    I: (pk, x) => pk.reduce((t, p) => t + p.I * Math.exp(-(((x - p.tt) / 0.35) ** 2)), 0)
+  };
+  MODELS['xrd'] = {
+    init: cfg => ({ met: cfg.met ?? 'cu', tt: cfg.tt ?? 43.3 }),
+    controls: () => [
+      { key: 'met', label: 'Metal', choices: [['cu', 'Copper'], ['al', 'Aluminium'], ['fe', 'Iron']] },
+      { key: 'tt', label: 'Detector angle 2θ', min: 20, max: 100, step: 0.05, d: 2, unit: '°' }],
+    scene(cfg, s) {
+      const pk = xr.peaks(s.met), near = pk.slice().sort((p, q) => Math.abs(p.tt - s.tt) - Math.abs(q.tt - s.tt))[0], on = Math.abs(near.tt - s.tt) < 0.6;
+      const d = XLAM / (2 * Math.sin((s.tt / 2) * DEG));
+      return {
+        x: [19, 101], y: [0, 1.25], xticks: [[20, '20'], [40, '40'], [60, '60'], [80, '80'], [100, '100°']], yticks: [],
+        curves: [{ f: x => xr.I(pk, x), cls: 'main', from: 20, to: 100 }],
+        lines: [{ x1: s.tt, y1: 0, x2: s.tt, y2: 1.25, cls: 'tool' }],
+        dots: [{ x: s.tt, y: xr.I(pk, s.tt), cls: 'handle' }],
+        readout: `2θ = ${fmt(s.tt, 2)}° · <b>${on ? `(${near.hkl}) planes, ${fmt(near.d, 3)} Å apart` : 'no planes reflect here'}</b>`,
+        tex: `\\begin{gathered}\\lambda = 2d\\sin\\theta\\\\ d_{hkl} = \\frac{a}{\\sqrt{h^2 + k^2 + l^2}}\\end{gathered}`
+      };
+    },
+    drag: (cfg, s, x) => ({ ...s, tt: clamp(Math.round(x * 20) / 20, 20, 100) }),
+    checks: [
+      ['copper\'s first peak, (111), at 43.3°', xr.peaks('cu')[0].tt, 43.30, 0.02],
+      ['then (200) at 50.4°', xr.peaks('cu')[1].tt, 50.45, 0.02],
+      ['iron\'s first peak, (110), at 44.7°', xr.peaks('fe')[0].tt, 44.67, 0.02],
+      ['aluminium\'s (111) at 38.5°', xr.peaks('al')[0].tt, 38.47, 0.02],
+      ['face-centred cubic skips (100) and (110): copper\'s peaks run 111, 200, 220, 311, 222', xr.peaks('cu').slice(0, 5).map(p => p.hkl).join(' ') === '111 200 220 311 222' ? 1 : 0, 1, 0]
+    ]
+  };
+
+  /* ---------- Stress and strain: stretch a bar until it breaks. ---------- */
+  const MAT = {
+    steel: { name: 'mild steel', E: 200, y: 250, u: 400, eu: 0.18, ef: 0.25 },
+    al: { name: 'aluminium alloy 6061-T6', E: 69, y: 276, u: 310, eu: 0.08, ef: 0.12 },
+    cu: { name: 'annealed copper', E: 117, y: 70, u: 220, eu: 0.35, ef: 0.45 }
+  };
+  const ss = {
+    sig(m, e) { // stress in MPa at strain e (a fraction)
+      const M = MAT[m], ey = M.y / (M.E * 1000);
+      if (e <= ey) return M.E * 1000 * e;
+      if (e <= M.eu) { const c = (M.eu - ey) / 3; return M.y + ((M.u - M.y) * (1 - Math.exp(-(e - ey) / c))) / (1 - Math.exp(-3)); }
+      if (e <= M.ef) return M.u - 0.25 * M.u * ((e - M.eu) / (M.ef - M.eu)) ** 2;
+      return 0;
+    },
+    tough: m => simpson(e => ss.sig(m, e), 0, MAT[m].ef, 4000) // MJ per cubic metre
+  };
+  MODELS['stress-strain'] = {
+    init: cfg => ({ mat: cfg.mat ?? 'steel', view: cfg.view ?? 'all', e: cfg.e ?? 10 }),
+    controls: () => [
+      { key: 'mat', label: 'Material', choices: [['steel', 'Steel'], ['al', 'Aluminium'], ['cu', 'Copper']] },
+      { key: 'view', label: 'Show', choices: [['all', 'To breaking'], ['start', 'First 0.5%']] },
+      { key: 'e', label: 'Stretch', min: 0, max: 50, step: 0.05, d: 2, unit: '%' }],
+    scene(cfg, s) {
+      const M = MAT[s.mat], zoom = s.view === 'start', xm = zoom ? 0.5 : 50, e = Math.min(s.e, xm), sg = ss.sig(s.mat, e / 100), broke = e / 100 > M.ef;
+      const stage = broke ? 'broken' : e / 100 <= M.y / (M.E * 1000) ? 'springs back when let go' : e / 100 <= M.eu ? 'stretched for good, and harder now' : 'necking: thinning at one spot';
+      return {
+        x: [-xm * 0.02, xm * 1.02], y: [-15, 450], xticks: zoom ? [[0.1, '0.1'], [0.25, '0.25'], [0.5, '0.5%']] : [[10, '10'], [25, '25'], [50, '50%']], yticks: [[100, '100'], [200, '200'], [400, '400']],
+        curves: Object.keys(MAT).filter(k => k !== s.mat).map(k => ({ f: x => ss.sig(k, x / 100), cls: 'ghost', from: 0, to: Math.min(xm, MAT[k].ef * 100) })).concat([{ f: x => ss.sig(s.mat, x / 100), cls: 'main', from: 0, to: Math.min(xm, M.ef * 100) }]),
+        dots: [{ x: e, y: broke ? 0 : sg, cls: 'handle' }],
+        area: broke || zoom ? undefined : { f: x => ss.sig(s.mat, x / 100), a: 0, b: e },
+        readout: `${M.name} at ${fmt(e, 2)}%: <b>${broke ? 'broken' : fmt(sg, 0) + ' MPa'}</b>, ${stage} · yields at ${M.y}, strongest ${M.u} MPa`,
+        tex: `\\int_0^{\\varepsilon_f}\\sigma\\,d\\varepsilon = ${fmt(ss.tough(s.mat), 0)}\\ \\text{MJ/m}^3`
+      };
+    },
+    drag: (cfg, s, x) => ({ ...s, e: clamp(Math.round(x * (s.view === 'start' ? 2000 : 20)) / (s.view === 'start' ? 2000 : 20), 0, 50) }),
+    checks: [
+      ['steel yields at a stretch of only 0.125%', MAT.steel.y / (MAT.steel.E * 1000), 0.00125, 1e-9],
+      ['the curve is continuous at the yield point', ss.sig('steel', 0.00125 + 1e-9) - ss.sig('steel', 0.00125), 0, 1e-3],
+      ['it reaches its strongest, 400 MPa, at 18%', ss.sig('steel', 0.18), 400, 1e-6],
+      ['copper stores more energy before breaking than the stronger aluminium alloy', ss.tough('cu') > ss.tough('al') ? 1 : 0, 1, 0],
+      ['a 1 m steel bar 1 cm² in section stretches 0.5 mm under 1 tonne', (9.81e3 / 1e-4) / 200e9 * 1000, 0.49, 0.005]
+    ]
+  };
+
+  /* ---------- Grain size and strength: Hall-Petch for mild steel. ---------- */
+  const HPT = { s0: 70, k: 0.74 }; // MPa, MPa m^(1/2)
+  const hp = { sy: d => HPT.s0 + HPT.k / Math.sqrt(d * 1e-6) };
+  MODELS['hall-petch'] = {
+    init: cfg => ({ d: cfg.d ?? 20 }),
+    controls: () => [{ key: 'd', label: 'Grain size', min: 1, max: 200, step: 0.5, d: 1, unit: 'µm', scale: 'log' }],
+    scene(cfg, s) {
+      const x = 1 / Math.sqrt(s.d), y = hp.sy(s.d);
+      return {
+        x: [0, 1.05], y: [0, 900], xticks: [[0.1, '100 µm'], [1 / Math.sqrt(10), '10'], [0.5, '4'], [1, '1 µm']], yticks: [[200, '200'], [400, '400'], [800, '800']],
+        curves: [{ f: q => HPT.s0 + HPT.k * 1000 * q, cls: 'main', from: 1 / Math.sqrt(200), to: 1 }],
+        lines: [{ x1: 0, y1: HPT.s0, x2: 1.05, y2: HPT.s0, cls: 'ghost' }],
+        dots: [{ x: 0, y: HPT.s0, cls: 'fixed' }, { x, y, cls: 'handle' }],
+        readout: `Grains ${fmt(s.d, 1)} µm across: <b>yields at ${fmt(y, 0)} MPa</b> · with no grain boundaries: about ${HPT.s0} MPa`,
+        tex: `\\begin{gathered}\\sigma_y = ${HPT.s0} + \\frac{0.74}{\\sqrt{${fmt(s.d, 1)}\\times 10^{-6}}}\\\\ = ${fmt(y, 0)}\\ \\text{MPa}\\end{gathered}`
+      };
+    },
+    drag: (cfg, s, x) => ({ ...s, d: clamp(Math.round(1 / Math.max(x, 0.07) ** 2 * 2) / 2, 1, 200) }),
+    checks: [
+      ['10 µm grains: 304 MPa', hp.sy(10), 304, 1],
+      ['refining grains from 100 to 10 µm doubles the yield strength', hp.sy(10) / hp.sy(100), 2.1, 0.02],
+      ['iron\'s ideal shear strength, G over 2π with G = 82 GPa, is 13 GPa', 82 / (2 * PI), 13.05, 0.01]
+    ]
+  };
+
+  /* ---------- Semiconductors: carriers across the band gap against temperature. ---------- */
+  const SEMI = { si: { name: 'silicon', Eg: 1.12, Nc: 2.8e19, Nv: 1.04e19 }, ge: { name: 'germanium', Eg: 0.66, Nc: 1.04e19, Nv: 6.0e18 }, gaas: { name: 'gallium arsenide', Eg: 1.42, Nc: 4.7e17, Nv: 9.0e18 } };
+  const sc = { ni: (m, T) => { const p = SEMI[m], f = (T / 300) ** 1.5; return Math.sqrt(p.Nc * f * p.Nv * f) * Math.exp(-p.Eg / (2 * KBEV * T)); }, lam: m => 1239.84 / SEMI[m].Eg };
+  MODELS['band-gap'] = {
+    init: cfg => ({ m: cfg.m ?? 'si', T: cfg.T ?? 300 }),
+    controls: () => [
+      { key: 'm', label: 'Crystal', choices: [['si', 'Silicon'], ['ge', 'Germanium'], ['gaas', 'GaAs']] },
+      { key: 'T', label: 'Temperature', min: 200, max: 600, step: 5, d: 0, unit: 'K' }],
+    scene(cfg, s) {
+      const n = sc.ni(s.m, s.T), L = Math.log10(n), e = Math.floor(L);
+      return {
+        x: [190, 610], y: [-1, 19], xticks: [[200, '200'], [300, '300'], [400, '400'], [600, '600 K']], yticks: [[5, '10⁵'], [10, '10¹⁰'], [15, '10¹⁵']],
+        curves: Object.keys(SEMI).filter(k => k !== s.m).map(k => ({ f: T => Math.log10(sc.ni(k, T)), cls: 'ghost', from: 200, to: 600 })).concat([{ f: T => Math.log10(sc.ni(s.m, T)), cls: 'main', from: 200, to: 600 }]),
+        lines: [{ x1: 190, y1: 16, x2: 610, y2: 16, cls: 'ghost' }],
+        dots: [{ x: s.T, y: L, cls: 'handle' }],
+        readout: `Gap ${SEMI[s.m].Eg} eV: <b>${fmt(n / 10 ** e, 1)} × 10<sup>${e}</sup> per cm³</b> at ${fmt(s.T, 0)} K · absorbs light below ${fmt(sc.lam(s.m), 0)} nm`,
+        tex: `\\begin{gathered}n_i = \\sqrt{N_c N_v}\\;e^{-E_g/2k_BT}\\\\ = ${fmt(n / 10 ** e, 1)}\\times 10^{${e}}\\ \\text{cm}^{-3}\\end{gathered}`
+      };
+    },
+    drag: (cfg, s, x) => ({ ...s, T: clamp(Math.round(x / 5) * 5, 200, 600) }),
+    checks: [
+      ['silicon at 300 K: about 10¹⁰ free electrons per cm³ (measured 1.0 × 10¹⁰)', Math.log10(sc.ni('si', 300)), 9.83, 0.02],
+      ['germanium: about 2.3 × 10¹³ (measured 2.4 × 10¹³)', Math.log10(sc.ni('ge', 300)), 13.35, 0.02],
+      ['gallium arsenide: about 2.4 × 10⁶ (measured 2.1 × 10⁶)', Math.log10(sc.ni('gaas', 300)), 6.39, 0.02],
+      ['warming silicon from 300 to 350 K multiplies them by about 28', sc.ni('si', 350) / sc.ni('si', 300), 27.8, 0.5],
+      ['silicon absorbs light shorter than 1107 nm', sc.lam('si'), 1107, 1]
+    ]
+  };
+
+  /* ---------- Rubber: elasticity from entropy. Ideal network stress against stretch. ---------- */
+  const RB = { G300: 0.5 }; // MPa at 300 K
+  const rb = { G: T => (RB.G300 * T) / 300, s: (T, l) => rb.G(T) * (l - 1 / (l * l)) };
+  MODELS['rubber'] = {
+    init: cfg => ({ l: cfg.l ?? 2, T: cfg.T ?? 300 }),
+    controls: () => [
+      { key: 'l', label: 'Stretch ratio', min: 1, max: 4, step: 0.05, d: 2, unit: '×' },
+      { key: 'T', label: 'Temperature', min: 250, max: 370, step: 5, d: 0, unit: 'K' }],
+    scene(cfg, s) {
+      const sg = rb.s(s.T, s.l);
+      return {
+        x: [0.9, 4.1], y: [-0.08, 2.5], xticks: [[1, '1×'], [2, '2×'], [3, '3×'], [4, '4×']], yticks: [[1, '1'], [2, '2']],
+        curves: [{ f: l => rb.s(300, l), cls: 'ghost', from: 1, to: 4 }, { f: l => rb.s(s.T, l), cls: 'main', from: 1, to: 4 }],
+        dots: [{ x: s.l, y: sg, cls: 'handle' }],
+        readout: `<b>${fmt(sg, 3)} MPa</b> at ${fmt(s.l, 2)}× and ${fmt(s.T, 0)} K`,
+        tex: `\\begin{gathered}\\sigma = nk_BT\\left(\\lambda - \\frac{1}{\\lambda^2}\\right)\\\\ = ${fmt(rb.G(s.T), 3)}\\times ${fmt(s.l - 1 / (s.l * s.l), 3)} = ${fmt(sg, 3)}\\ \\text{MPa}\\end{gathered}`
+      };
+    },
+    drag: (cfg, s, x) => ({ ...s, l: clamp(Math.round(x * 20) / 20, 1, 4) }),
+    checks: [
+      ['doubling the length of rubber with G = 0.5 MPa takes 0.875 MPa', rb.s(300, 2), 0.875, 1e-9],
+      ['warming from 300 to 360 K raises the pull by a fifth', rb.s(360, 2) / rb.s(300, 2), 1.2, 1e-9],
+      ['a shear modulus of 0.5 MPa at 300 K means 1.2 × 10²⁶ chain pieces per cubic metre', (0.5e6 / (1.380649e-23 * 300)) / 1e26, 1.207, 0.002]
     ]
   };
 })(typeof window !== 'undefined' ? window : globalThis);

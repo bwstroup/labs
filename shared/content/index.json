@@ -517,6 +517,42 @@
    "level": "L3",
    "app": "Matter and Motion"
   },
+  "matter-and-motion/C4/c4-crystals": {
+   "file": "matter-and-motion/content/topics/c4-crystals.json",
+   "title": "Crystals: how atoms pack",
+   "level": "L2",
+   "app": "Matter and Motion"
+  },
+  "matter-and-motion/C4/c4-rubber": {
+   "file": "matter-and-motion/content/topics/c4-rubber.json",
+   "title": "Rubber: elasticity from entropy",
+   "level": "L3",
+   "app": "Matter and Motion"
+  },
+  "matter-and-motion/C4/c4-semiconductors": {
+   "file": "matter-and-motion/content/topics/c4-semiconductors.json",
+   "title": "Band gaps and semiconductors",
+   "level": "L2",
+   "app": "Matter and Motion"
+  },
+  "matter-and-motion/C4/c4-strength": {
+   "file": "matter-and-motion/content/topics/c4-strength.json",
+   "title": "Why small grains make strong steel",
+   "level": "L3",
+   "app": "Matter and Motion"
+  },
+  "matter-and-motion/C4/c4-stress-strain": {
+   "file": "matter-and-motion/content/topics/c4-stress-strain.json",
+   "title": "Stretching: stiff, strong and tough",
+   "level": "L2",
+   "app": "Matter and Motion"
+  },
+  "matter-and-motion/C4/c4-xray": {
+   "file": "matter-and-motion/content/topics/c4-xray.json",
+   "title": "X-rays read the crystal",
+   "level": "L2",
+   "app": "Matter and Motion"
+  },
   "matter-and-motion/M2/m2-derivative": {
    "file": "matter-and-motion/content/topics/m2-derivative.json",
    "title": "The derivative as slope",

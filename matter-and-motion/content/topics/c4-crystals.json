@@ -1,0 +1,93 @@
+{
+ "id": "c4-crystals",
+ "module": "C4",
+ "title": "Crystals: how atoms pack",
+ "level": "L2",
+ "prereqs": [
+  {
+   "id": "c1-ionic",
+   "label": "Ionic and polar bonds"
+  }
+ ],
+ "interactive": {
+  "tool": "graph",
+  "model": "unit-cell",
+  "lat": "fcc",
+  "turn": 25,
+  "caption": "Fig. 1 · One repeating cube of a metal crystal. Patina: atoms at the corners; copper: atoms inside or on faces. Drag to turn.",
+  "eqCaption": "Density from the cell: atoms per cell times their mass, over the cell's volume."
+ },
+ "idea": [
+  "Most metals are crystals: one small cube of atoms repeated billions of times in every direction.",
+  "Three ways of packing cover most metals. Face-centred cubic fills 74% of space, the most equal spheres can; body-centred fills 68%, simple cubic only 52%."
+ ],
+ "mechanism": {
+  "text": [
+   "Count the atoms that belong to one cube: a corner is shared by eight cubes, a face by two. Then the cube's size from X-rays gives the density."
+  ],
+  "equation": {
+   "tex": "\\begin{gathered}\\rho = \\frac{n\\,M}{N_A\\,a^3}\\\\ \\text{fcc}: 4r = \\sqrt2\\,a\\end{gathered}",
+   "caption": "In face-centred packing, atoms touch along the face diagonal."
+  },
+  "figure": {
+   "tool": "graph",
+   "model": "unit-cell",
+   "lat": "bcc",
+   "turn": 40,
+   "caption": "Iron at room temperature: body-centred, two atoms per cell, 7.87 g/cm³.",
+   "alt": "A cube with an atom at each corner and one in the centre"
+  }
+ },
+ "try": {
+  "q": "In body-centred packing the atoms touch along the cube's long diagonal, so 4r = √3 a. Show the packing fraction is about 68%.",
+  "a": [
+   "Two atoms per cell, each 4/3 π r³, with r = √3 a / 4.",
+   "Volume share = 2 × (4/3) π (√3/4)³ = π√3/8 = 0.680."
+  ]
+ },
+ "mission": {
+  "task": "Copper is face-centred cubic with a cell 3.615 Å on a side and an atomic mass of 63.55 g/mol. Find its density, and the radius of a copper atom.",
+  "solution": [
+   {
+    "eq": {
+     "tex": "\\begin{gathered}\\rho = \\frac{4 \\times 63.55}{6.022\\times 10^{23}\\times a^3}\\\\ a = 3.615\\times 10^{-8}\\ \\text{cm}\\\\ \\rho = 8.93\\ \\text{g/cm}^3\\end{gathered}",
+     "caption": "Measured: 8.96 g/cm³."
+    }
+   },
+   {
+    "eq": {
+     "tex": "r = \\frac{\\sqrt2\\,a}{4} = 1.28\\ \\text{Å}",
+     "caption": "From atoms touching along the face diagonal."
+    }
+   }
+  ]
+ },
+ "threads": [
+  {
+   "id": "c4-xray",
+   "label": "X-rays read the crystal"
+  },
+  {
+   "id": "c4-strength",
+   "label": "Why small grains make strong steel"
+  }
+ ],
+ "reading": [
+  {
+   "cite": "William Callister and David Rethwisch, Materials Science and Engineering: An Introduction (Wiley).",
+   "note": "The standard first course; any recent edition."
+  },
+  {
+   "cite": "Richard Feynman, The Feynman Lectures on Physics, Volume II, chapter 30: The Internal Geometry of Crystals.",
+   "url": "https://www.feynmanlectures.caltech.edu/II_30.html",
+   "note": "Free to read online."
+  }
+ ],
+ "extend": {
+  "text": [
+   "Johannes Kepler guessed in 1611 that face-centred packing, the grocer's stack of oranges, is the densest possible. Thomas Hales proved it in 1998.",
+   "Iron switches from body-centred to face-centred cubic at 912 °C. Carbon dissolves far better in the hot form; quenching traps it, which is how steel is hardened.",
+   "Real crystals are not perfect: missing atoms, extra atoms and mis-stacked rows. The next cards show that these flaws, not the perfect lattice, decide how metals bend."
+  ]
+ }
+}

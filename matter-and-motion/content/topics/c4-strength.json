@@ -1,0 +1,91 @@
+{
+ "id": "c4-strength",
+ "module": "C4",
+ "title": "Why small grains make strong steel",
+ "level": "L3",
+ "prereqs": [
+  {
+   "id": "c4-stress-strain",
+   "label": "Stretching: stiff, strong and tough"
+  },
+  {
+   "id": "c4-crystals",
+   "label": "Crystals: how atoms pack"
+  }
+ ],
+ "interactive": {
+  "tool": "graph",
+  "model": "hall-petch",
+  "d": 20,
+  "caption": "Fig. 1 · Yield strength of mild steel (MPa) against grain size, plotted against one over its square root. Drag the dot.",
+  "eqCaption": "The Hall-Petch relation."
+ },
+ "idea": [
+  "A perfect crystal would be about a hundred times stronger than real metal. Metals yield early because of dislocations: lines where a row of atoms is missing, which slip one row at a time, like moving a rug by pushing a ruck along it.",
+  "A metal is made of many small crystals, grains. Their boundaries block dislocations, so smaller grains make a stronger metal."
+ ],
+ "mechanism": {
+  "text": [
+   "Dislocations pile up against a boundary until the pile's stress sets off slip in the next grain. A small grain holds a short pile, so it needs a larger applied stress."
+  ],
+  "equation": {
+   "tex": "\\begin{gathered}\\sigma_y = \\sigma_0 + \\frac{k}{\\sqrt d}\\end{gathered}",
+   "caption": "k is about 0.74 MPa m^½ for mild steel."
+  },
+  "figure": {
+   "tool": "graph",
+   "model": "hall-petch",
+   "d": 2,
+   "caption": "2 µm grains: over 600 MPa from the same iron and carbon.",
+   "alt": "A straight rising line with the dot near the top"
+  }
+ },
+ "try": {
+  "q": "Iron's ideal shear strength is about G over 2π, with G = 82 GPa. How does that compare with a real yield strength of a few hundred MPa?",
+  "a": [
+   "82 GPa over 2π is about 13 GPa.",
+   "That is 40 to 100 times what real iron reaches. Whole planes never slide at once; dislocations let them slip a row at a time."
+  ]
+ },
+ "mission": {
+  "task": "A steelmaker refines the grains from 100 µm to 10 µm. Use the figure's numbers (σ₀ = 70 MPa, k = 0.74 MPa m^½) to find the gain, and say why this is better than adding more carbon.",
+  "solution": [
+   {
+    "eq": {
+     "tex": "\\begin{gathered}70 + \\frac{0.74}{\\sqrt{10^{-4}}} = 144\\\\ 70 + \\frac{0.74}{\\sqrt{10^{-5}}} = 304\\ \\text{MPa}\\end{gathered}",
+     "caption": "More than twice the yield strength."
+    }
+   },
+   {
+    "t": "Smaller grains also make steel tougher, because cracks must turn at every boundary. More carbon makes it stronger but more brittle. Grain refining is one of the few ways to gain both."
+   }
+  ]
+ },
+ "threads": [
+  {
+   "id": "c4-stress-strain",
+   "label": "Stretching: stiff, strong and tough"
+  },
+  {
+   "id": "c4-semiconductors",
+   "label": "Band gaps and semiconductors"
+  }
+ ],
+ "reading": [
+  {
+   "cite": "J. E. Gordon, The New Science of Strong Materials, or Why You Don't Fall Through the Floor (Penguin, 1968; Princeton reprint).",
+   "note": "The classic popular book on strength, cracks and dislocations."
+  },
+  {
+   "cite": "Michael Ashby and David Jones, Engineering Materials 1 (Butterworth-Heinemann).",
+   "note": "Stiffness, strength, toughness and why; clear and practical."
+  }
+ ],
+ "extend": {
+  "text": [
+   "Geoffrey Taylor, Egon Orowan and Michael Polanyi each proposed dislocations in 1934 to explain the gap between ideal and real strength. They were first seen in electron microscopes in 1956.",
+   "Eric Hall (1951) and Norman Petch (1953) found the square-root law. It fails below about 20 nanometres, where grains are too small to hold a pile-up at all.",
+   "Work hardening is the same story: bending a paper clip back and forth tangles the dislocations until they jam, which is why it stiffens and then snaps."
+  ]
+ }
+}

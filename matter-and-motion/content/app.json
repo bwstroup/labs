@@ -11,7 +11,7 @@
     "A study app for the physical sciences: mathematics, physics, chemistry, earth science, astronomy and cosmology.",
     "Each card opens on something to drag. Then comes the idea in two lines, then how it works with the equation boxed beside its graph, a question to try, a Pencil mission, threads to other modules and reading.",
     "Prerequisite chips are suggestions, never locks. Any module opens from any rung.",
-    "Stage 1 has the M2 Calculus cards and the P1 Mechanics, P2 Thermodynamics, P3 Waves and electromagnetism, P4 Quantum physics and P5 Relativity cards, and the C1 Atoms and bonds, C2 Energy, equilibrium and rate, and C3 Solutions, electrochemistry and analytical methods cards. Modules M1 and M3 to M5 open Math Lab, the home for all mathematics. The other modules arrive in later stages."
+    "Stage 1 has the M2 Calculus cards and the P1 Mechanics, P2 Thermodynamics, P3 Waves and electromagnetism, P4 Quantum physics and P5 Relativity cards, and the C1 Atoms and bonds, C2 Energy, equilibrium and rate, C3 Solutions, electrochemistry and analytical methods, and C4 Materials science cards: the whole chemistry rung. Modules M1 and M3 to M5 open Math Lab, the home for all mathematics. The other modules arrive in later stages."
   ],
   "rungs": [
     {
@@ -267,7 +267,16 @@
     },
     "C4": {
       "title": "Materials science",
-      "start": "L2"
+      "start": "L2",
+      "intro": "How atoms pack into crystals and how X-rays read them, then stiffness, strength and toughness, why small grains make strong steel, semiconductors, and rubber's entropy spring.",
+      "cards": [
+        "c4-crystals",
+        "c4-xray",
+        "c4-stress-strain",
+        "c4-strength",
+        "c4-semiconductors",
+        "c4-rubber"
+      ]
     },
     "E1": {
       "title": "Geology and plate tectonics",
