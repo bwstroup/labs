@@ -1,0 +1,90 @@
+{
+ "id": "c4-rubber",
+ "module": "C4",
+ "title": "Rubber: elasticity from entropy",
+ "level": "L3",
+ "prereqs": [
+  {
+   "id": "p2-entropy",
+   "label": "Entropy counts the ways"
+  },
+  {
+   "id": "c4-stress-strain",
+   "label": "Stretching: stiff, strong and tough"
+  }
+ ],
+ "interactive": {
+  "tool": "graph",
+  "model": "rubber",
+  "l": 2,
+  "T": 300,
+  "caption": "Fig. 1 · Stress (MPa) against stretch; faint: at 300 K. Change the temperature; drag the dot.",
+  "eqCaption": "The ideal rubber network."
+ },
+ "idea": [
+  "A metal resists stretching because its bonds stretch. Rubber resists for a different reason: its long chains are tangled in countless ways, and stretching straightens them into far fewer.",
+  "The pull is entropy trying to come back. So warm rubber pulls harder, the opposite of a metal spring."
+ ],
+ "mechanism": {
+  "text": [
+   "Each chain segment adds k T times a factor from how far it is pulled straight. Summed over the network, the stress grows with temperature and with the number of linked chains."
+  ],
+  "equation": {
+   "tex": "\\begin{gathered}\\sigma = n k_B T\\left(\\lambda - \\frac{1}{\\lambda^2}\\right)\\end{gathered}",
+   "caption": "n chain strands per volume, stretched to lambda times their length."
+  },
+  "figure": {
+   "tool": "graph",
+   "model": "rubber",
+   "l": 3,
+   "T": 360,
+   "caption": "60 K warmer, the same stretch pulls a fifth harder.",
+   "alt": "Two rising curves, the warm one above"
+  }
+ },
+ "try": {
+  "q": "Hang a weight on a rubber band and warm it with a hair dryer. Does the band get longer or shorter?",
+  "a": [
+   "Shorter. At the higher temperature the network pulls harder for the same stretch, so it contracts until the pull matches the weight again.",
+   "A steel wire under the same test gets longer. Rubber's opposite answer is the sign that its spring is entropy."
+  ]
+ },
+ "mission": {
+  "task": "Stretch a rubber band quickly and touch it to your lip: it warms. Explain why using the first and second laws, and say what happens when it relaxes quickly.",
+  "solution": [
+   {
+    "t": "A quick stretch leaves no time to exchange heat. Straightening the chains lowers their entropy, so to keep the total entropy from falling, the energy goes into jiggling the atoms: the band warms."
+   },
+   {
+    "t": "A quick relaxation does the reverse: the chains re-tangle, take energy from the jiggling, and the band cools. Rubber bands have been tested as tiny refrigerators on exactly this effect."
+   }
+  ]
+ },
+ "threads": [
+  {
+   "id": "p2-entropy",
+   "label": "Entropy counts the ways"
+  },
+  {
+   "id": "c4-crystals",
+   "label": "Crystals: how atoms pack"
+  }
+ ],
+ "reading": [
+  {
+   "cite": "Peter Atkins, Four Laws That Drive the Universe (Oxford, 2007).",
+   "note": "Entropy in everyday things."
+  },
+  {
+   "cite": "William Callister and David Rethwisch, Materials Science and Engineering: An Introduction (Wiley).",
+   "note": "The standard first course; any recent edition."
+  }
+ ],
+ "extend": {
+  "text": [
+   "John Gough noticed in 1805 that stretched rubber warms and shortens when heated; James Joule measured it in 1859. Rubber elasticity was one of the first successes of statistical mechanics.",
+   "Vulcanising, Charles Goodyear's 1839 discovery, links the chains with sulphur bridges so they cannot slide apart. More links raise n, and the rubber gets stiffer.",
+   "The ideal formula fails beyond about 4 times the length: the chains run out of slack and stiffen sharply, which is why a band snaps rather than stretching forever."
+  ]
+ }
+}

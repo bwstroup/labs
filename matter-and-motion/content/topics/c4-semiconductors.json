@@ -1,0 +1,94 @@
+{
+ "id": "c4-semiconductors",
+ "module": "C4",
+ "title": "Band gaps and semiconductors",
+ "level": "L2",
+ "prereqs": [
+  {
+   "id": "c1-bonds",
+   "label": "Why atoms bond: electrons in a bigger box"
+  },
+  {
+   "id": "p2-boltzmann",
+   "label": "The Boltzmann factor and reaction rates"
+  }
+ ],
+ "interactive": {
+  "tool": "graph",
+  "model": "band-gap",
+  "m": "si",
+  "T": 300,
+  "caption": "Fig. 1 · Free electrons per cm³ (log scale) against temperature; flat line: a typical doped chip. Drag the dot.",
+  "eqCaption": "Electrons lifted across the gap by heat."
+ },
+ "idea": [
+  "In a crystal, the atoms' electron levels merge into bands. In a semiconductor the filled band is separated from the empty one by a gap of about 1 eV.",
+  "Heat lifts a few electrons across by a Boltzmann factor, so conduction rises steeply with temperature. Adding a few impurity atoms, doping, gives far more carriers and makes chips possible."
+ ],
+ "mechanism": {
+  "text": [
+   "Each electron lifted leaves a hole behind, so the pair needs the whole gap and each carrier half of it: hence the 2 in the exponent."
+  ],
+  "equation": {
+   "tex": "\\begin{gathered}n_i = \\sqrt{N_c N_v}\\;e^{-E_g/2k_BT}\\\\ \\lambda_{\\max} = \\frac{hc}{E_g} = \\frac{1240\\ \\text{nm eV}}{E_g}\\end{gathered}",
+   "caption": "Carriers from heat, and the longest wavelength of light that can lift one."
+  },
+  "figure": {
+   "tool": "graph",
+   "model": "band-gap",
+   "m": "ge",
+   "T": 300,
+   "caption": "Germanium's smaller gap gives thousands of times more free electrons than silicon.",
+   "alt": "Three rising lines, germanium highest"
+  }
+ },
+ "try": {
+  "q": "Pure silicon at room temperature has about 10¹⁰ free electrons per cm³. A chip is doped with 10¹⁶ phosphorus atoms per cm³, each giving one electron. How do they compare?",
+  "a": [
+   "10¹⁶ over 10¹⁰ is a million: the dopants supply nearly all the carriers.",
+   "So the chip's conduction is set by how it was made, not by the temperature. That control is what makes transistors possible."
+  ]
+ },
+ "mission": {
+  "task": "A silicon solar cell can use only photons with more than the gap's energy, 1.12 eV. Find the longest wavelength it can use, and explain why a cell made of a wider-gap material would give a higher voltage but less current.",
+  "solution": [
+   {
+    "eq": {
+     "tex": "\\lambda_{\\max} = \\frac{1240}{1.12} = 1107\\ \\text{nm}",
+     "caption": "Near infrared: all visible light qualifies."
+    }
+   },
+   {
+    "t": "Each absorbed photon gives one electron raised by about the gap energy, so a wider gap raises the voltage. But fewer of the Sun's photons have enough energy, so fewer electrons flow. Silicon's gap sits near the best balance for sunlight, about 1.1 to 1.4 eV."
+   }
+  ]
+ },
+ "threads": [
+  {
+   "id": "c4-rubber",
+   "label": "Rubber: elasticity from entropy"
+  },
+  {
+   "id": "p4-quanta",
+   "label": "Energy in whole units: Planck and Einstein"
+  }
+ ],
+ "reading": [
+  {
+   "cite": "William Callister and David Rethwisch, Materials Science and Engineering: An Introduction (Wiley).",
+   "note": "The standard first course; any recent edition."
+  },
+  {
+   "cite": "Richard Feynman, The Feynman Lectures on Physics, Volume III, chapter 14: Semiconductors.",
+   "url": "https://www.feynmanlectures.caltech.edu/III_14.html",
+   "note": "Free to read online."
+  }
+ ],
+ "extend": {
+  "text": [
+   "John Bardeen, Walter Brattain and William Shockley built the first transistor at Bell Labs in 1947 from germanium. Silicon took over because its wider gap keeps it working when hot.",
+   "The model keeps the gap fixed; in fact it narrows slightly as the crystal warms. The computed numbers land within about 35% of measurement, good for a formula across a factor of 10 million.",
+   "LEDs run a cell backwards: electrons fall across the gap and emit its energy as light. Gallium nitride's 3.4 eV gap led to the blue LED, and the 2014 Nobel prize."
+  ]
+ }
+}

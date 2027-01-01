@@ -1,0 +1,91 @@
+{
+ "id": "c4-xray",
+ "module": "C4",
+ "title": "X-rays read the crystal",
+ "level": "L2",
+ "prereqs": [
+  {
+   "id": "p3-interference",
+   "label": "Interference: light through two slits"
+  },
+  {
+   "id": "c4-crystals",
+   "label": "Crystals: how atoms pack"
+  }
+ ],
+ "interactive": {
+  "tool": "graph",
+  "model": "xrd",
+  "met": "cu",
+  "tt": 43.3,
+  "caption": "Fig. 1 · X-ray signal against detector angle, copper K-alpha X-rays (1.54 Å). Drag across the peaks.",
+  "eqCaption": "Bragg's law, and the spacing of the (hkl) planes in a cubic crystal."
+ },
+ "idea": [
+  "X-rays are as short as the gaps between atoms, so a crystal acts as a three-dimensional grating. Reflections from stacked planes add up only at angles where their paths differ by whole wavelengths.",
+  "Each peak names a set of planes. From the angles you get the cell size; from which peaks are missing, the packing."
+ ],
+ "mechanism": {
+  "text": [
+   "Two neighbouring planes d apart reflect with a path difference 2d sin θ. When that is a whole number of wavelengths the reflections add; elsewhere they cancel."
+  ],
+  "equation": {
+   "tex": "\\begin{gathered}n\\lambda = 2d\\sin\\theta\\end{gathered}",
+   "caption": "Bragg's law: the detector sits at twice theta."
+  },
+  "figure": {
+   "tool": "graph",
+   "model": "xrd",
+   "met": "fe",
+   "tt": 44.7,
+   "caption": "Iron, body-centred: its first peak is (110), because (100) reflections cancel.",
+   "alt": "A diffraction pattern with a first peak near 44.7 degrees"
+  }
+ },
+ "try": {
+  "q": "Copper's first peak is at 2θ = 43.3° with 1.5406 Å X-rays, from the (111) planes. Find the plane spacing and the cell size.",
+  "a": [
+   "d = 1.5406 over (2 sin 21.65°) = 2.087 Å.",
+   "For (111), d = a over √3, so a = 2.087 × √3 = 3.615 Å."
+  ]
+ },
+ "mission": {
+  "task": "Face-centred cubic crystals show peaks only when h, k and l are all odd or all even. List the first five allowed (hkl) and their values of h² + k² + l², and say how that tells fcc from bcc (where h + k + l must be even).",
+  "solution": [
+   {
+    "t": "fcc: (111) 3, (200) 4, (220) 8, (311) 11, (222) 12. The ratios 3 : 4 : 8 : 11 : 12 come in pairs with a gap."
+   },
+   {
+    "t": "bcc: (110) 2, (200) 4, (211) 6, (220) 8, (310) 10. The ratios 2 : 4 : 6 : 8 : 10 are evenly spaced. Reading the squares of sin θ off a pattern tells them apart at once."
+   }
+  ]
+ },
+ "threads": [
+  {
+   "id": "c4-crystals",
+   "label": "Crystals: how atoms pack"
+  },
+  {
+   "id": "c3-ft-spectroscopy",
+   "label": "FT-IR and FT-NMR turn a time signal into a spectrum"
+  }
+ ],
+ "reading": [
+  {
+   "cite": "William Callister and David Rethwisch, Materials Science and Engineering: An Introduction (Wiley).",
+   "note": "The standard first course; any recent edition."
+  },
+  {
+   "cite": "Richard Feynman, The Feynman Lectures on Physics, Volume II, chapter 30: The Internal Geometry of Crystals.",
+   "url": "https://www.feynmanlectures.caltech.edu/II_30.html",
+   "note": "Free to read online."
+  }
+ ],
+ "extend": {
+  "text": [
+   "Max von Laue showed in 1912 that crystals diffract X-rays. William Henry and Lawrence Bragg, father and son, turned it into a way to measure crystals in 1913 and shared the 1915 Nobel prize; Lawrence was 25.",
+   "Rosalind Franklin's X-ray photograph 51 of DNA, in 1952, showed the helix that Watson and Crick built their model on.",
+   "The peak heights here are only rough; real heights depend on how strongly each atom scatters and how the grains lie. The positions are exact for each cell size."
+  ]
+ }
+}
