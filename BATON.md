@@ -47,6 +47,7 @@ Code copies Version and Date into each app with `python3 tools/sync_versions.py`
 | Card Room | WGT-147 | `card-room` | free | v15 | 2026-12-31 |
 | Atlas Lab | WGT-148 | `atlas-lab` | free | v2 | 2027-01-01 |
 | Setup | WGT-149 | `setup` | free | v2 | 2026-12-30 |
+| Systems Lab | — | `systems-lab` | free | v1 | 2027-01-01 |
 | Parts rig (animator) | — | `shared/rig` | free | v9 | 2026-12-31 |
 
 ## Where the starting versions came from (December 2, 2026)
