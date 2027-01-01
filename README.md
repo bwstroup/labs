@@ -75,9 +75,13 @@ Open it at https://bwstroup.github.io/labs/gizmo-lab/
 
 # Atlas Lab (in test)
 
-A geography lab for Felix, not built yet and not on his launcher. Stage 1 is a globe test page that answers one question: are Esri's pictures sharp and fast enough on the iPad? The plan is in `briefs/atlas-lab-build-note.md`. Checks: `node atlas-lab/tests/check.js` (add `--live` for the real picture servers).
+A geography lab for Felix, not on his launcher yet. Case 1, The Whole Hole (Mammoth Cave), is built: find it on a real globe, date it, read the park map, trace the way, write the plate. The plan is in `briefs/atlas-lab-build-note.md`.
 
-Open the test at https://bwstroup.github.io/labs/atlas-lab/globe-test/
+Open it at https://bwstroup.github.io/labs/atlas-lab/ (the globe test is at `globe-test/`).
+
+- Each case is a data file in `atlas-lab/cases/`, with its clues, answers, hints, records and sources. `app.js` runs a case; `globe.js` runs the globe, the pictures and the Esri key.
+- With no internet it shows a plain Natural Earth map. `sw.js` keeps the lab's own files on the iPad; a new file must be added to its list. It never stores Esri's pictures.
+- Checks: `node atlas-lab/tests/check-case.js` plays the case at every level, and `node atlas-lab/tests/check.js` checks the globe test page. Add `--live` for the real free pictures.
 
 # Setup
 
