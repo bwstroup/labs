@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Specks preview</title>
+<style>
+/* Lab Design Sheet, Dusk (design/tokens.json) */
+:root{color-scheme:dark;--mat:#0E1A21;--paper:#14222B;--ink:#ECE7DC;--muted:#A9B5B0;--line:#2E434E;--brass:#D9C58A;--copper:#D9925F}
+*{box-sizing:border-box}
+body{margin:0;background:var(--mat);color:var(--ink);font:18px/27px "Atkinson Hyperlegible",system-ui,sans-serif}
+main{max-width:980px;margin:0 auto;padding:24px 16px 36px}
+h1{margin:0 0 12px;font:700 34px/38px "Zilla Slab",Georgia,serif}
+p{margin:12px 0 0;max-width:66ch}
+#box{position:relative;height:min(56vh,560px);background:var(--paper);border:1px solid var(--ink);overflow:hidden}
+.plate{display:inline-block;margin-top:12px;border:1px solid var(--brass);background:var(--paper);padding:6px 12px;color:var(--muted);font-size:16px;line-height:24px}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+button{min-height:48px;padding:10px 18px;border:1px solid var(--ink);border-radius:8px;background:var(--paper);color:var(--ink);font:inherit;font-weight:700}
+button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+label{flex:1 1 240px;font-weight:700}
+input{display:block;width:100%;height:44px;margin:0;accent-color:var(--copper)}
+:focus-visible{outline:3px solid var(--copper);outline-offset:2px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<h1>Specks preview</h1>
+<div id="box"></div>
+<div class="plate" id="plate" aria-live="polite"></div>
+<div class="row" id="pick"></div>
+<div class="row" id="tune">
+  <label>How many <input id="amount" type="range" min="0.1" max="1" step="0.05" value="1"></label>
+  <label>How fast <input id="speed" type="range" min="0.25" max="2" step="0.05" value="1"></label>
+</div>
+<div class="row" id="stops" hidden></div>
+<div class="row"><button id="still" type="button">Hold still</button></div>
+<p>For grown-ups: this page shows every preset in the shared speck tool. New presets added to <b>presets.js</b> appear here by themselves.</p>
+</main>
+<script src="v1/specks.js"></script>
+<script src="presets.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id), SHAPES = ['cloud', 'ball', 'spiral', 'ring'], NAMES = ['Cloud', 'Ball', 'Spiral', 'Ring'];
+let live = null, calm = matchMedia('(prefers-reduced-motion: reduce)').matches, now = '';
+const button = (text, go) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = text; b.onclick = go; return b; };
+const plate = () => { if (live) { const s = live.state(); $('plate').textContent = `${now === 'morph' ? 'Changing shape' : Specks.presets[now].name} · Specks ${Specks.VERSION} · ${s.mode === 'chip' ? 'drawn by the graphics chip' : 'plain version'}`; } };
+const press = () => { $('still').textContent = calm ? 'Let it move' : 'Hold still'; };
+function show(k) {
+  if (live) live.stop(); now = k; const morph = k === 'morph';
+  live = morph ? Specks.morph($('box'), { shapes: SHAPES, colors: ['#B79CE0', '#F4A259', '#6FB59A', '#D9C58A'], calm })
+    : Specks.effect($('box'), k, { amount: +$('amount').value, speed: +$('speed').value, calm });
+  $('tune').hidden = morph; $('stops').hidden = !morph;
+  for (const b of $('pick').children) b.setAttribute('aria-pressed', b.dataset.k === k);
+  window.__specks = live; plate();
+}
+for (const k of [...Object.keys(Specks.presets), 'morph']) { const b = button(k === 'morph' ? 'Changing shape' : Specks.presets[k].name, () => show(k)); b.dataset.k = k; $('pick').append(b); }
+SHAPES.forEach((s, i) => $('stops').append(button(NAMES[i], () => live.go(i))));
+$('amount').oninput = e => live.amount(+e.target.value); $('speed').oninput = e => live.speed(+e.target.value);
+$('still').onclick = () => { calm = !calm; live.calm(calm); press(); };
+press(); const want = new URLSearchParams(location.search).get('show'); show(want === 'morph' || Specks.presets[want] ? want : 'fire');
+}
+</script>
+</body>
+</html>

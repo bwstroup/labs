@@ -289,7 +289,7 @@ function mr(n) { if (n < 2) return false; for (const p of [2, 3, 5, 7, 11, 13]) 
   }
   /* 9. Stardust */
   { const sd = await page.evaluate(async () => {
-      await loadPart('stardust-data.js'); await loadPart('stardust.js');
+      for (const f of STARDUST_FILES) await loadPart(f);
       const r = { sums: [], back: 0, before: [], end: sdCounts(3), names: [0, 1, 2, 3].map(i => sdStop4(sdStar(4), i)[0]).join(), sun: [0, 1, 2, 3].map(i => sdStop4(sdStar(4), i)[1]) };
       let last = 0; for (let v = 0; v <= 1000; v++) { const t = v / 1000 * 3, c = sdCounts(t); if (c.stayed + c.away !== 100) r.sums.push(v); if (c.away < last) r.back++; last = c.away; if (t <= 2 && c.away) r.before.push(v); }
       const P = sdBuild(20000), R = (i, o) => Math.hypot(P[i * 12 + o], P[i * 12 + o + 1], P[i * 12 + o + 2]);

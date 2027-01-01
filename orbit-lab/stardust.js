@@ -7,9 +7,12 @@
    The graphics chip holds all four places once; each frame only changes the time value. The same formula is written
    twice, in the shader and in sdPlace(), so a tap finds the speck that is really under the finger.
 
+   The drawing set-up, the random numbers and the easing are the shared speck tool (shared/specks), which was lifted from here.
+
    Nothing is drawn unless something changed. SD_STATS counts what was made, freed and drawn, for the tests. */
-const SD_STEPS=[20000,10000,5000],SD_STRIDE=12,SD_DPR=1.5,SD_SLOW=20,SD_TWEEN=700,SD_ASPECT=1.5;
-const SD_STATS={made:0,freed:0,draws:0,mode:'',count:0};
+const SD_STEPS=[20000,10000,5000],SD_STRIDE=12,SD_DPR=Specks.DPR,SD_SLOW=Specks.SLOW,SD_TWEEN=700,SD_ASPECT=1.5;
+const SD_STATS={get made(){return Specks.stats.made;},get freed(){return Specks.stats.freed;},draws:0,mode:'',count:0};
+const sdRandom=Specks.random,sdEase=Specks.ease,sdRgb=Specks.rgb,sdChip=Specks.chip;   // also used by Big Bang and the star endings
 let sdCountStep=0;      // stays lowered for the rest of the visit once this iPad has shown it needs it
 let sdLive=null;        // the open scene, or null
 let SDMODE='sun',SD_I=SD_DATA.sun;   // which part of the tab, and which star the mass slider is on
@@ -23,7 +26,6 @@ function sdStar(k){
 function sdStop4(K,i){const D=SD_DATA,y=D.say;return [[D.names.cloud,y.cloud],[D.names.star,y.star(K.sun,K.life)],[K.kind==='small'?D.names.low:D.names.giant,y.giant[K.kind]],[D.names.ending,y.ending[K.kind==='bh'&&K.m<30?'maybe':K.kind]]][i];}
 
 /* ---------- where every speck goes ---------- */
-function sdRandom(seed){return ()=>{seed=(seed+0x6D2B79F5)|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/4294967296;};}
 /* 12 numbers a speck: x, y, z in each of the four shapes. The scene is 2 tall and 3 wide, with 0,0 in the middle. */
 function sdBuild(n,K=sdStar(SD_DATA.sun)){
   const rnd=sdRandom(1009),out=new Float32Array(n*SD_STRIDE),N=SD_DATA.shares,stay=K.stay;
@@ -44,7 +46,6 @@ function sdBuild(n,K=sdStar(SD_DATA.sun)){
   }
   return out;
 }
-const sdEase=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x);};
 /* how far a share has gone from red giant to ending, 0 to 1. The outermost shares leave first. */
 function sdLeave(s,e,stay){const N=SD_DATA.shares;if(s<stay)return e;return Math.max(0,Math.min(1,(e-.5*(N-1-s)/(N-stay))/.5));}
 /* a speck's place at time t */
@@ -57,7 +58,6 @@ function sdCounts(t,stay=SD_DATA.keeps[SD_DATA.sun]){let away=0;const e=Math.max
 function sdNearest(P,count,t,x,y,stay){let best=0,bd=Infinity;for(let i=0;i<count;i++){const p=sdPlace(P,i,t,stay),d=(p[0]-x)**2+(p[1]-y)**2;if(d<bd){bd=d;best=i;}}return best;}
 /* move speck i into the first `limit` places by trading with one from the same share, so its share never changes */
 function sdKeep(P,i,limit){if(i<limit)return i;const j=i%SD_DATA.shares;for(let k=0;k<SD_STRIDE;k++){const a=i*SD_STRIDE+k,b=j*SD_STRIDE+k,v=P[a];P[a]=P[b];P[b]=v;}return j;}
-const sdRgb=h=>[1,3,5].map(k=>parseInt(h.slice(k,k+2),16)/255);
 /* the color of a stay or drift speck: the star's color until the last stretch of the ending */
 function sdColor(stays,t,K=sdStar(SD_DATA.sun)){const m=(a,b,u)=>a.map((v,k)=>v+(b[k]-v)*u);return m(m(K.c[0],K.c[1],sdEase(t-1)),K.c[stays?2:3],sdEase((t-2.8)/.2));}
 
@@ -86,33 +86,6 @@ void main(){
   if(vPick>.5){o=vec4(r<.5||r>.76?uCyan:vec3(.02,.03,.1),1.);return;}
   float a=vCol.a*(1.-r*r);o=vec4(vCol.rgb*a,a*.75);
 }`;
-/* sets up one buffer of 12-number specks (four sets of three) and one pair of shaders, and frees it all again. Used by Stardust and the Big Bang. */
-function sdChip(canvas,{vert,frag,P,names},onLost){
-  const gl=canvas.getContext('webgl2',{alpha:false,antialias:false,depth:true,stencil:false,powerPreference:'low-power'});if(!gl)return null;
-  const made=[],keep=(o,del)=>{if(!o)throw new Error('Stardust: no graphics memory');SD_STATS.made++;made.push([o,del]);return o;};
-  SD_STATS.made++; // the context itself
-  const lost=e=>{e.preventDefault();onLost();};canvas.addEventListener('webglcontextlost',lost);
-  let open=true;
-  const free=()=>{if(!open)return;open=false;canvas.removeEventListener('webglcontextlost',lost);
-    for(const [o,del] of made){gl[del](o);SD_STATS.freed++;}made.length=0;
-    const x=gl.getExtension('WEBGL_lose_context');if(x&&!gl.isContextLost())x.loseContext();canvas.width=canvas.height=1;SD_STATS.freed++;};
-  try{
-    const prog=keep(gl.createProgram(),'deleteProgram');
-    for(const [type,src] of [[gl.VERTEX_SHADER,vert],[gl.FRAGMENT_SHADER,frag]]){
-      const sh=keep(gl.createShader(type),'deleteShader');gl.shaderSource(sh,src);gl.compileShader(sh);
-      if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw new Error('Stardust shader: '+gl.getShaderInfoLog(sh));gl.attachShader(prog,sh);}
-    gl.linkProgram(prog);if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw new Error('Stardust program: '+gl.getProgramInfoLog(prog));
-    gl.useProgram(prog);
-    const vao=keep(gl.createVertexArray(),'deleteVertexArray');gl.bindVertexArray(vao);
-    const buf=keep(gl.createBuffer(),'deleteBuffer');gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,P,gl.DYNAMIC_DRAW);
-    for(let k=0;k<4;k++){gl.enableVertexAttribArray(k);gl.vertexAttribPointer(k,3,gl.FLOAT,false,SD_STRIDE*4,k*12);}
-    const U={};for(const n of names)U[n]=gl.getUniformLocation(prog,n);
-    /* the picked speck sits in front of the rest, so it stays plain to see even inside the white dwarf */
-    gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);
-    return {gl,U,free,
-      size(w,h){const r=Math.min(SD_DPR,window.devicePixelRatio||1),W=Math.max(1,Math.round(w*r)),H=Math.max(1,Math.round(h*r));if(canvas.width!==W||canvas.height!==H){canvas.width=W;canvas.height=H;}gl.viewport(0,0,W,H);}};
-  }catch(e){free();return null;}
-}
 function sdGL(canvas,P,onLost){
   const chip=sdChip(canvas,{vert:SD_VERT.replace(/SD_N/g,SD_DATA.shares),frag:SD_FRAG,P,names:['uT','uPx','uGlow','uPick','uKeep','uStay','uDrift','uCyan']},onLost);if(!chip)return null;
   const {gl,U}=chip;gl.clearColor(.027,.039,.122,1);gl.uniform3fv(U.uCyan,sdRgb(SD_DATA.colors.pick));

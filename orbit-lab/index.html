@@ -1102,7 +1102,7 @@ function lazyStart(files,fn){return ()=>{
     .then(()=>{if(Z===z&&!$('#v-zone').hidden)window[fn]();})
     .catch(()=>{if(Z!==z)return;st.textContent='';st.append(el('div',{class:'panel',style:'padding:20px'},'This zone could not load. Check the connection, then go back to the star map and open it again.'));});
 };}
-const NT_FILES=['number-telescope-data.js','number-facts-data.js','big-numbers-data.js','number-telescope.js','big-numbers.js'],SPACE_FILES=['space-zones.js'],STARDUST_FILES=['stardust-data.js','stardust.js'],ENDS_FILES=['star-ends-data.js','star-ends.js','dust-log-data.js','dust-log.js'],BANG_FILES=[...STARDUST_FILES,'big-bang-data.js','big-bang.js'],WAVES_FILES=['two-waves-data.js','two-waves.js','two-waves-sound.js','pond-data.js','pond.js'];
+const NT_FILES=['number-telescope-data.js','number-facts-data.js','big-numbers-data.js','number-telescope.js','big-numbers.js'],SPACE_FILES=['space-zones.js'],STARDUST_FILES=['../shared/specks/v1/specks.js','stardust-data.js','stardust.js'],ENDS_FILES=['star-ends-data.js','star-ends.js','dust-log-data.js','dust-log.js'],BANG_FILES=[...STARDUST_FILES,'big-bang-data.js','big-bang.js'],WAVES_FILES=['two-waves-data.js','two-waves.js','two-waves-sound.js','pond-data.js','pond.js'];
 
 /* ---------- zones ---------- */
 const LEVEL_LABELS=['4','4+','5','5+','6★'];
@@ -2481,7 +2481,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#overlay').hidd
 
 <!-- app-version: start -->
 <!-- Kept in step with BATON.md. To change it, change BATON.md and run tools/sync_versions.py. -->
-<script>window.APP_VERSION={"app": "Orbit Lab", "code": "WGT-109", "version": "v28", "date": "2026-12-31"};</script>
+<script>window.APP_VERSION={"app": "Orbit Lab", "code": "WGT-109", "version": "v29", "date": "2027-01-01"};</script>
 <!-- app-version: end -->
 </body>
 </html>
