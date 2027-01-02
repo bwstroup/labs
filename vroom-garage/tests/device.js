@@ -90,8 +90,8 @@ async function run(browser, base, size, first) {
   }
   await page.tap('#numbers [data-go="home"]'); await page.waitForSelector('#home.on');
   const tilesOk = await page.evaluate(() => { const t = [...document.querySelectorAll('#tiles .tile')], g = document.querySelector('#tiles').getBoundingClientRect();
-    return t.length === 10 && t.every(x => { const r = x.getBoundingClientRect(); return r.height > 80 && r.bottom <= g.bottom + 1; }); });
-  if (!tilesOk) fail(W, 'home should show 10 tiles, all inside the screen');
+    return t.length === 11 && t.every(x => { const r = x.getBoundingClientRect(); return r.height > 80 && r.bottom <= g.bottom + 1; }); });
+  if (!tilesOk) fail(W, 'home should show 11 tiles, all inside the screen');
   await shot(page, size, '0-home');
   if (errors.length) fail(W, 'errors: ' + errors.join(' | '));
   await ctx.close();

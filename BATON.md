@@ -29,7 +29,7 @@ Code copies Version and Date into each app with `python3 tools/sync_versions.py`
 | Earth Lab | WGT-116 | `earth-lab` | free | v9 | 2026-12-31 |
 | Behavior Lab | WGT-123 | `behavior-lab` | free | v1 | 2026-11-23 |
 | Money Lab | WGT-112 | `money-lab` | free | v3 | 2026-12-27 |
-| Vroom Garage | WGT-103 | `vroom-garage` | free | v5 | 2026-12-20 |
+| Vroom Garage | WGT-103 | `vroom-garage` | free | v6 | 2027-01-01 |
 | Dino World | WGT-104 | `dino-world` | free | v6 | 2026-12-12 |
 | Observatory forward page | WGT-102 | `everetts-observatory` | free | v2 | 2026-12-12 |
 | Vehicle Lot forward page | WGT-105 | `vehicle-lot` | free | v2 | 2026-12-12 |
