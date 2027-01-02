@@ -1,25 +1,37 @@
 <!doctype html>
-<html lang="en" data-theme="dusk">
+<html lang="en" data-theme="day">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="robots" content="noindex">
-<title>Globe test</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
-<style>
-/* Dusk values from design/tokens.json. */
-:root{--t-mat:#0E1A21;--t-paper:#14222B;--t-ink:#ECE7DC;--t-patina:#6FB59A;--t-space-6:24px;--t-space-9:36px}
-body{margin:0;padding:var(--t-space-9);background:var(--t-mat);color:var(--t-ink);font:18px/27px "Atkinson Hyperlegible",system-ui,sans-serif}
-main{background:var(--t-paper);border:1px solid var(--t-ink);padding:var(--t-space-6);max-width:36em}
-a{color:var(--t-patina);display:inline-block;padding:9px 0}
-</style>
+<title>Atlas Lab</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=National+Park:wght@700&family=Zilla+Slab:wght@700&display=swap">
+<link rel="stylesheet" href="../shared/vendor/maplibre/maplibre-gl.css?v=1.4.0">
+<link rel="stylesheet" href="atlas.css?v=v2-2027-01-01">
 </head>
 <body>
-<main><p>This lab is not built yet. The globe is being tested first.</p><a href="globe-test/">Open the globe test</a></main>
+<div id="mat">
+  <div id="top"><button id="left"></button><ol id="steps" aria-label="Steps"></ol><button id="passport">Passport</button></div>
+  <div id="say" hidden><p role="status"></p><button id="again" hidden>Try again</button></div>
+  <div id="stage">
+    <div id="window">
+      <div id="globe"></div>
+      <div id="park" hidden></div>
+      <div id="zoomers" hidden><button id="bigger">Bigger</button><button id="smaller">Smaller</button></div>
+    </div>
+    <section id="card" aria-live="polite"><div id="body"></div><div id="foot"></div></section>
+    <button id="tuck" hidden>Show the card</button>
+  </div>
+  <!-- The credits have their own row, so no panel can cover them. -->
+  <div id="under"><div id="plate"><b></b><div class="small"></div></div><div id="credits"><p></p><button aria-expanded="false">All credits</button></div></div>
+</div>
 <!-- app-version: start -->
 <!-- Kept in step with BATON.md. To change it, change BATON.md and run tools/sync_versions.py. -->
-<script>window.APP_VERSION={"app": "Atlas Lab", "code": "WGT-148", "version": "v1", "date": "2026-12-28"};</script>
+<script>window.APP_VERSION={"app": "Atlas Lab", "code": "WGT-148", "version": "v2", "date": "2027-01-01"};</script>
 <!-- app-version: end -->
-<script>document.title = window.APP_VERSION.app;</script>
+<script type="module" src="app.js?v=v2-2027-01-01"></script>
 </body>
 </html>

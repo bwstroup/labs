@@ -1,0 +1,783 @@
+{
+ "id": "mammoth-cave",
+ "number": 1,
+ "title": "The Whole Hole",
+ "plate": "Limestone, mostly missing.",
+ "landmark": {
+  "name": "Mammoth Cave, Kentucky",
+  "short": "Mammoth Cave",
+  "lat": 37.187,
+  "lon": -86.1005,
+  "within": 50
+ },
+ "home": {
+  "name": "Cincinnati",
+  "lat": 39.1,
+  "lon": -84.51,
+  "miles": 158
+ },
+ "intro": "The next exhibit has not arrived, because it is a hole. It has been measured for more than fifty years, and it is still not finished. Nobody has seen the whole hole. Your job is to put it on the map.",
+ "stamp": "158 miles from home",
+ "upClose": {
+  "view": {
+   "lat": 37.1888,
+   "lon": -86.1048,
+   "zoom": 15
+  },
+  "labels": [
+   {
+    "name": "Visitor Center",
+    "lat": 37.187,
+    "lon": -86.1005,
+    "dot": true
+   },
+   {
+    "name": "Green River",
+    "lat": 37.1928,
+    "lon": -86.1052
+   }
+  ],
+  "text": "This is the longest known cave on Earth, and you can’t see any of it. It’s under the trees.",
+  "lookCloser": "Find the island in the river. Then find the biggest parking lot.",
+  "photo": {
+   "src": "images/mammoth-cave-broadway.jpg",
+   "alt": "A paved trail runs through a wide cave passage, past a slope of fallen rock.",
+   "caption": "Under the trees: Broadway, one of the upper passages.",
+   "credit": "NPS Photo / Jackie Wheet",
+   "source": "https://www.nps.gov/maca/learn/nature/how-mammoth-cave-formed.htm"
+  },
+  "googleEarth": "https://earth.google.com/web/search/Mammoth+Cave+National+Park"
+ },
+ "parkMap": {
+  "src": "images/visitor-center-area-map.png",
+  "width": 1600,
+  "height": 1471,
+  "alt": "Map of the Visitor Center area at Mammoth Cave National Park. North is up. A scale bar shows a quarter mile.",
+  "title": "Visitor Center Area, Mammoth Cave National Park",
+  "credit": "Map: National Park Service, March 2014. Title bar removed.",
+  "source": "https://www.nps.gov/maca/planyourvisit/upload/Mammoth-Cave-National-Park-Visitor-Center-Area-Map.pdf",
+  "strip": {
+   "from": [
+    845,
+    649
+   ],
+   "to": [
+    495,
+    633
+   ],
+   "bar": 274
+  }
+ },
+ "steps": [
+  {
+   "key": "find",
+   "name": "Find it",
+   "title": "Put it on the globe",
+   "say": "Use two clues.",
+   "surface": "globe",
+   "levels": {
+    "easy": {
+     "clues": [
+      "It’s in the United States. Cross the Ohio River from Cincinnati and you’re in the right state.",
+      "Now find Louisville at the top of that state, and slide your finger south, a bit more than halfway to the bottom edge."
+     ],
+     "marks": {
+      "states": true,
+      "cities": [
+       "Cincinnati",
+       "Louisville"
+      ],
+      "rivers": [
+       "Ohio River"
+      ]
+     },
+     "parts": [
+      {
+       "type": "pin"
+      }
+     ],
+     "hints": [
+      {
+       "text": "Which clue rules out the most places? Start with that one.",
+       "view": {
+        "lat": 38,
+        "lon": -89,
+        "zoom": 3.7
+       }
+      },
+      {
+       "text": "How to find “a bit more than halfway”: put one finger on Louisville and one straight below it, on the bottom edge of the state. Bring them together and they meet halfway. Then go a little lower.",
+       "view": {
+        "lat": 38,
+        "lon": -85.6,
+        "zoom": 5.4
+       }
+      },
+      {
+       "text": "The state is Kentucky."
+      }
+     ]
+    },
+    "usual": {
+     "clues": [
+      "It’s about 158 miles southwest of Cincinnati.",
+      "It’s also halfway between two big cities: Louisville, Kentucky, and Nashville, Tennessee."
+     ],
+     "marks": {
+      "states": true,
+      "cities": [
+       "Cincinnati",
+       "Louisville",
+       "Nashville"
+      ]
+     },
+     "parts": [
+      {
+       "type": "pin"
+      }
+     ],
+     "hints": [
+      {
+       "text": "Which clue rules out the most places? Start with that one.",
+       "view": {
+        "lat": 38,
+        "lon": -89,
+        "zoom": 3.7
+       }
+      },
+      {
+       "text": "How to find halfway, with two other cities: put one finger on Cincinnati and one on Nashville. Slide them toward each other at the same speed. Where they meet is halfway.",
+       "view": {
+        "lat": 37.6,
+        "lon": -85.6,
+        "zoom": 5.4
+       }
+      },
+      {
+       "text": "It’s in Kentucky, nearer the bottom edge than the top."
+      }
+     ]
+    },
+    "tough": {
+     "clues": [
+      "Latitude 37 degrees north.",
+      "Longitude 86 degrees west. You get nothing else."
+     ],
+     "marks": {
+      "grid": true
+     },
+     "parts": [
+      {
+       "type": "pin"
+      }
+     ],
+     "hints": [
+      {
+       "text": "Which clue rules out the most places? Start with that one. Latitude lines run side to side. Longitude lines run top to bottom.",
+       "view": {
+        "lat": 36,
+        "lon": -88,
+        "zoom": 2.6
+       }
+      },
+      {
+       "text": "Try it with 40 north, 90 west: follow the 40°N line until it crosses the 90°W line. That’s Illinois. Your numbers fall between the lines, so go close and judge the gap.",
+       "view": {
+        "lat": 38,
+        "lon": -88,
+        "zoom": 4
+       }
+      },
+      {
+       "text": "37 is a little less than halfway from the 35°N line to the 40°N line."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "key": "date",
+   "name": "Date it",
+   "title": "Two ages",
+   "say": "The rock is one age. The hole in the rock is another.",
+   "surface": "globe",
+   "road": true,
+   "levels": {
+    "easy": {
+     "ask": "The tunnels started forming about 10 million years ago. T. rex lived about 66 million years ago. Which came first?",
+     "parts": [
+      {
+       "type": "choice",
+       "question": "Which came first?",
+       "options": [
+        "The tunnels",
+        "T. rex"
+       ],
+       "answer": 1,
+       "notYet": "Look at the two numbers again. More years ago means earlier."
+      }
+     ],
+     "answer": "T. rex, by about 56 million years. No T. rex ever saw this cave.",
+     "hints": [
+      {
+       "text": "Look at the two numbers in the question: 10 million and 66 million."
+      },
+      {
+       "text": "Try it with small numbers. One tree was planted 50 years ago and another 8 years ago. 50 is more years ago, so that tree came first."
+      },
+      {
+       "text": "66 million is the bigger number."
+      }
+     ]
+    },
+    "usual": {
+     "ask": "Put these in order, oldest first.",
+     "parts": [
+      {
+       "type": "order",
+       "question": "Tap them, oldest first.",
+       "items": [
+        "The first people explore the cave",
+        "T. rex",
+        "The rock",
+        "The tunnels"
+       ],
+       "answer": [
+        2,
+        1,
+        3,
+        0
+       ]
+      }
+     ],
+     "answer": "The rock (about 330 million years ago), T. rex (66 to 68 million), the tunnels (about 10 million), the first people in the cave (about 5,000).",
+     "hints": [
+      {
+       "text": "Which has to exist first, a doughnut or a bite out of the doughnut?"
+      },
+      {
+       "text": "Here is one already sorted, oldest first: you were born, you learned to walk, you learned to read. Each one needs the one before it."
+      },
+      {
+       "text": "The rock goes first."
+      }
+     ]
+    },
+    "tough": {
+     "ask": "The limestone is about 330 million years old. The tunnels started about 10 million years ago. How much older is the rock than the hole in it? And how can a hole be younger than the thing it’s in?",
+     "parts": [
+      {
+       "type": "number",
+       "question": "How much older is the rock?",
+       "fields": [
+        {
+         "label": "million years",
+         "answer": 320
+        }
+       ],
+       "notYet": "You want the gap between the two ages."
+      },
+      {
+       "type": "compare",
+       "question": "How can a hole be younger than the thing it’s in?",
+       "answer": "The rock had to be there before water could dissolve a hole in it."
+      }
+     ],
+     "answer": "About 320 million years. The rock had to be there before water could dissolve a hole in it.",
+     "hints": [
+      {
+       "text": "Which has to exist first, a doughnut or a bite out of the doughnut?"
+      },
+      {
+       "text": "A street is 30 years old. Its pothole is 2 years old. 30 − 2 = 28, so the street is 28 years older than its hole."
+      },
+      {
+       "text": "Start with 330 and take away 10."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "key": "read",
+   "name": "Read it",
+   "title": "Read the park map",
+   "say": "First, find the north arrow.",
+   "surface": "parkMap",
+   "levels": {
+    "easy": {
+     "ask": "Put your finger on the Visitor Center. Which way do you walk to reach the Green River: east or west?",
+     "parts": [
+      {
+       "type": "choice",
+       "question": "Which way to the Green River?",
+       "options": [
+        "East",
+        "West"
+       ],
+       "answer": 1,
+       "notYet": "Check the north arrow, then find the wide blue river."
+      }
+     ],
+     "answer": "West.",
+     "hints": [
+      {
+       "text": "Look for the wide blue river, then for the Visitor Center. Which side is the river on?"
+      },
+      {
+       "text": "Try it with the campground. It’s below the Visitor Center on the map. North is up, so below is south."
+      },
+      {
+       "text": "When north is up, west is on the left."
+      }
+     ]
+    },
+    "usual": {
+     "ask": "Find Cave Island in the river. Use the scale bar. Is it about a quarter mile, half a mile or a whole mile from the Visitor Center?",
+     "parts": [
+      {
+       "type": "choice",
+       "question": "How far is Cave Island?",
+       "options": [
+        "A quarter mile",
+        "Half a mile",
+        "A whole mile"
+       ],
+       "answer": 1,
+       "notYet": "Measure with the scale bar: how many bars fit between them?"
+      }
+     ],
+     "answer": "About half a mile. It measures 0.46.",
+     "hints": [
+      {
+       "text": "Mark the scale bar on the edge of a piece of paper, then slide the paper along the map."
+      },
+      {
+       "text": "See the strip on the map, from the Visitor Center to Sunset Point. One bar is a quarter mile. It takes one bar and a bit more, so Sunset Point is a little over a quarter mile away.",
+       "strip": true
+      },
+      {
+       "text": "Cave Island is almost two bars away."
+      }
+     ]
+    },
+    "tough": {
+     "ask": "You’re at the Visitor Center. A friend is driving to you from the far side of the river. How does her car get across? Which direction is that crossing from you, and about how far in a straight line?",
+     "parts": [
+      {
+       "type": "choice",
+       "question": "How does her car get across?",
+       "options": [
+        "Over a bridge",
+        "By boat",
+        "Through a tunnel"
+       ],
+       "answer": 1,
+       "notYet": "Find where a road meets the river, and read the label."
+      },
+      {
+       "type": "choice",
+       "question": "Which direction is the crossing from you?",
+       "options": [
+        "Northwest",
+        "Northeast",
+        "Southwest",
+        "Southeast"
+       ],
+       "answer": 2,
+       "notYet": "Start at the Visitor Center and check the north arrow."
+      },
+      {
+       "type": "choice",
+       "question": "About how far, in a straight line?",
+       "options": [
+        "A little over a quarter mile",
+        "A little over half a mile",
+        "A little over three quarters of a mile",
+        "A little over a mile"
+       ],
+       "answer": 2,
+       "notYet": "Measure with the scale bar: how many bars fit?"
+      }
+     ],
+     "answer": "By boat, on the Green River Ferry. It’s southwest, a little over three quarters of a mile away (0.83). The park has no bridge between its north and south sides.",
+     "hints": [
+      {
+       "text": "Find the place where a road meets the river. To measure, mark the scale bar on the edge of a piece of paper, then slide the paper along the map."
+      },
+      {
+       "text": "See the strip on the map, from the Visitor Center to Sunset Point. One bar is a quarter mile. It takes one bar and a bit more, so Sunset Point is a little over a quarter mile away.",
+       "strip": true
+      },
+      {
+       "text": "The label says Green River Ferry. It’s a bit more than three bars away."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "key": "trace",
+   "name": "Trace it",
+   "title": "The straight way",
+   "say": "Draw the straight way from Cincinnati to the cave with your finger.",
+   "surface": "globe",
+   "levels": {
+    "easy": {
+     "parts": [
+      {
+       "type": "trace"
+      },
+      {
+       "type": "choice",
+       "question": "Are you going mostly north or mostly south?",
+       "options": [
+        "Mostly north",
+        "Mostly south"
+       ],
+       "answer": 1,
+       "notYet": "North is up on this globe. Did your line go up or down?"
+      },
+      {
+       "type": "choice",
+       "question": "What big river do you cross right at the start?",
+       "options": [
+        "The Mississippi River",
+        "The Ohio River",
+        "The Green River"
+       ],
+       "answer": 1,
+       "notYet": "It’s the river from the first clue."
+      }
+     ],
+     "answer": "South, across the Ohio River.",
+     "hints": [
+      {
+       "text": "Look at both ends of the line. Which end is higher on the globe?"
+      },
+      {
+       "text": "Try it the other way round. From the cave to Cincinnati you go up, and up is north."
+      },
+      {
+       "text": "That river makes the top edge of Kentucky."
+      }
+     ]
+    },
+    "usual": {
+     "parts": [
+      {
+       "type": "trace"
+      },
+      {
+       "type": "choice",
+       "question": "Name the in-between direction.",
+       "options": [
+        "Northwest",
+        "Northeast",
+        "Southwest",
+        "Southeast"
+       ],
+       "answer": 2,
+       "notYet": "Did your line go up or down? Then left or right?"
+      },
+      {
+       "type": "pick",
+       "question": "Name the two states your line touches.",
+       "count": 2,
+       "options": [
+        "Indiana",
+        "Kentucky",
+        "Ohio",
+        "Tennessee"
+       ],
+       "answer": [
+        1,
+        2
+       ],
+       "notYet": "Follow the line from one end to the other, and look at the very start."
+      }
+     ],
+     "answer": "Southwest. Ohio and Kentucky.",
+     "hints": [
+      {
+       "text": "Look at where the line starts and where it ends."
+      },
+      {
+       "text": "Try Louisville to Cincinnati: you go up and to the right. Up is north and right is east, so that’s northeast."
+      },
+      {
+       "text": "One of the states is Ohio. You start in it."
+      }
+     ]
+    },
+    "tough": {
+     "parts": [
+      {
+       "type": "trace"
+      },
+      {
+       "type": "number",
+       "question": "Your line is 158 miles long. The cave has 426 miles of mapped tunnels. If you pulled the tunnels out straight, how many times could they make this trip?",
+       "fields": [
+        {
+         "label": "whole trips",
+         "answer": 2
+        },
+        {
+         "label": "miles left over",
+         "answer": 110
+        }
+       ],
+       "notYet": "Add up whole trips until the next one would go past 426."
+      },
+      {
+       "type": "choice",
+       "question": "You also cross a river just before you arrive. Which one?",
+       "options": [
+        "The Ohio River",
+        "The Green River",
+        "The Mississippi River"
+       ],
+       "answer": 1,
+       "notYet": "You saw it on the park map."
+      }
+     ],
+     "answer": "There, back, and more than halfway there again. 158 + 158 = 316, and 426 − 316 = 110 miles left over. The river is the Green River.",
+     "hints": [
+      {
+       "text": "Add 158 and 158, then see how much of 426 is left."
+      },
+      {
+       "text": "Try a smaller one. The trip is 10 miles and you have 26 miles of tunnel. 10 + 10 = 20, so that’s 2 whole trips, and 26 − 20 = 6 miles left over."
+      },
+      {
+       "text": "158 + 158 = 316."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "key": "label",
+   "name": "Label it",
+   "title": "Write the plate",
+   "say": "Every exhibit needs a plate. Someone has to write it, and everyone else has gone home.",
+   "surface": "globe",
+   "levels": {
+    "easy": {
+     "ask": "Pick the true one each time.",
+     "parts": [
+      {
+       "type": "choice",
+       "question": "Made by nature or made by people?",
+       "options": [
+        "Made by nature",
+        "Made by people"
+       ],
+       "answer": 0,
+       "notYet": "It was there long before anyone explored it."
+      },
+      {
+       "type": "choice",
+       "question": "Carved by water or dug by miners?",
+       "options": [
+        "Carved by water",
+        "Dug by miners"
+       ],
+       "answer": 0,
+       "notYet": "The tunnels started about 10 million years ago. Nobody was mining then."
+      },
+      {
+       "type": "choice",
+       "question": "Longest known cave or deepest known cave?",
+       "options": [
+        "Longest known cave",
+        "Deepest known cave"
+       ],
+       "answer": 0,
+       "notYet": "Think of the miles of tunnels."
+      }
+     ],
+     "answer": "Nature, water, longest.",
+     "hints": [
+      {
+       "text": "The tunnels are older than people. What was around to make them?"
+      },
+      {
+       "text": "Here is a plate for a snowman: “Made by people. Shaped by hand. The tallest one on the street.” It says who made it, how, and what its record is."
+      },
+      {
+       "text": "Water slowly dissolved the rock."
+      }
+     ]
+    },
+    "usual": {
+     "ask": "Fill the blanks from the list.",
+     "parts": [
+      {
+       "type": "blanks",
+       "text": "Mammoth Cave, Kentucky. Made by {}. {} slowly dissolved the {}. The {} known cave on Earth, with {} miles mapped so far.",
+       "words": [
+        "water",
+        "nature",
+        "426",
+        "limestone",
+        "longest"
+       ],
+       "answer": [
+        "nature",
+        "water",
+        "limestone",
+        "longest",
+        "426"
+       ]
+      }
+     ],
+     "answer": "Mammoth Cave, Kentucky. Made by nature. Water slowly dissolved the limestone. The longest known cave on Earth, with 426 miles mapped so far.",
+     "hints": [
+      {
+       "text": "Only one of the words is a number. Where does a number fit?"
+      },
+      {
+       "text": "Try this one: “____ melted the ____.” The words are ice and sunshine. Sunshine does the melting, so it goes first."
+      },
+      {
+       "text": "Limestone is the rock, so it’s the thing that got dissolved."
+      }
+     ]
+    },
+    "tough": {
+     "ask": "Write the plate yourself, in 20 words or fewer.",
+     "parts": [
+      {
+       "type": "write",
+       "question": "Your plate",
+       "max": 20,
+       "checks": [
+        "It says what made it.",
+        "It says what its record is."
+       ]
+      },
+      {
+       "type": "compare",
+       "question": "Why does it say longest known cave?",
+       "emphasis": "known",
+       "answer": "“Known” matters because people are still finding tunnels, here and in other caves."
+      }
+     ],
+     "answer": "Any true plate that says what made it and what its record is.",
+     "hints": [
+      {
+       "text": "A plate answers two questions. What made it? What is its record?"
+      },
+      {
+       "text": "Here is a plate for a snowman: “Made by people, from one good snowfall. The tallest on the street, until Tuesday.” That’s 14 words."
+      },
+      {
+       "text": "Water slowly dissolved the limestone."
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "timeRoad": {
+  "from": 330,
+  "items": [
+   {
+    "name": "The rock",
+    "ago": 330,
+    "label": "330 million years ago"
+   },
+   {
+    "name": "T. rex",
+    "ago": 67,
+    "label": "66 to 68 million"
+   },
+   {
+    "name": "The tunnels",
+    "ago": 10,
+    "label": "10 million"
+   },
+   {
+    "name": "People in the cave",
+    "ago": 0.005,
+    "label": "5,000 years ago"
+   }
+  ]
+ },
+ "records": {
+  "name": "Longest known cave",
+  "holder": "Mammoth Cave",
+  "entries": [
+   {
+    "value": "426 miles",
+    "when": "2022",
+    "whenNote": "The park’s page is dated September 2022. Its FAQ still said 426 in November 2024.",
+    "source": "Exploring the world’s longest known cave, National Park Service",
+    "url": "https://www.nps.gov/articles/000/exploring-the-worlds-longest-known-cave.htm"
+   },
+   {
+    "value": "144 miles",
+    "when": "1972",
+    "beaten": true,
+    "source": "Exploring the world’s longest known cave, National Park Service",
+    "url": "https://www.nps.gov/articles/000/exploring-the-worlds-longest-known-cave.htm"
+   }
+  ],
+  "text": "In 1972, explorers found that two caves were really one. It’s the same cave with a bigger number, because people kept looking.",
+  "question": "People are still finding tunnels. Could this record be broken next?"
+ },
+ "mission": {
+  "title": "Survey your own cave",
+  "text": "Map the way from your bed to the kitchen. Use one square for one step, and add a title, a north arrow and a scale. Then someone else has to follow it."
+ },
+ "watchFor": "Watch for three things while he plays: which step he hurries to, which he wants to skip, and whether he asks for Case 2.",
+ "sources": [
+  [
+   "426 miles mapped",
+   "Park statistics",
+   "https://www.nps.gov/maca/learn/management/statistics.htm"
+  ],
+  [
+   "Tunnels began about 10 million years ago. Another park page says 10 to 15 million",
+   "Park FAQ",
+   "https://www.nps.gov/maca/faqs.htm"
+  ],
+  [
+   "Limestone about 330 million years old. Another park page says 320 to 360 million",
+   "Rocks of Mammoth Cave",
+   "https://www.nps.gov/maca/learn/nature/rocks-of-mammoth-cave.htm"
+  ],
+  [
+   "Water dissolved the limestone",
+   "How Mammoth Cave formed",
+   "https://www.nps.gov/maca/learn/nature/how-mammoth-cave-formed.htm"
+  ],
+  [
+   "First people about 5,000 years ago; 144.4 miles in 1972",
+   "Exploring the world’s longest known cave",
+   "https://www.nps.gov/articles/000/exploring-the-worlds-longest-known-cave.htm"
+  ],
+  [
+   "T. rex, 66 to 68 million years ago",
+   "Smithsonian fact sheet",
+   "https://si.edu/es/newsdesk/factsheets/tyrannosaurus-rex"
+  ],
+  [
+   "River, ferry and distances in step 3",
+   "Measured on the Visitor Center Area map",
+   "https://www.nps.gov/maca/planyourvisit/upload/Mammoth-Cave-National-Park-Visitor-Center-Area-Map.pdf"
+  ],
+  [
+   "No bridge inside the park",
+   "Directions page",
+   "https://www.nps.gov/maca/planyourvisit/directions.htm/index.htm"
+  ],
+  [
+   "158 miles, southwest; Louisville 76 miles and Nashville 80 miles away",
+   "Worked out in a straight line from the Cincinnati point History Lab uses",
+   ""
+  ]
+ ]
+}

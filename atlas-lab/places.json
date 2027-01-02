@@ -1,0 +1,6 @@
+[
+  {"name": "Cincinnati", "lat": 39.10, "lon": -84.51},
+  {"name": "Louisville", "lat": 38.2527, "lon": -85.7585},
+  {"name": "Nashville", "lat": 36.1627, "lon": -86.7816},
+  {"name": "Ohio River", "lat": 37.98, "lon": -87.1, "river": true}
+]
