@@ -184,7 +184,7 @@ Open it at https://bwstroup.github.io/labs/engineering-lab/
 
 # Systems Lab
 
-Bryan's study app for systems thinking, the Toyota Way, Lean and Six Sigma: 17 units and 100 lessons, one short screen at a time (predict, idea, hands-on lab, worked case, traps, practice until three in a row are right, and a task away from the screen), with a unit task, spaced review cards, a reading list and an interview track of 12 ideas to explain out loud. Lessons live in one file per unit (`primer.js`, `tway.js`, `kata.js`, then `u4.js` to `u17.js`); `kit.js` holds the shared lab and figure types, `data.js` the plan, reading list and glossary, and `index.html` the engine and the map. Progress is saved in the browser. Two things work only in the Claude artifact: feedback from Claude on written answers, and syncing progress between devices. It has no WGT code yet.
+Bryan's study app for systems thinking, the Toyota Way, Lean and Six Sigma: 17 units and 100 lessons, one short screen at a time (predict, idea, hands-on lab, worked case, traps, practice until three in a row are right, and a task away from the screen), with a unit task, spaced review cards, a reading list and an interview track of 12 ideas to explain out loud. Lessons live in one file per unit (`primer.js`, `tway.js`, `kata.js`, then `u4.js` to `u17.js`); `kit.js` holds the shared lab and figure types, `data.js` the plan, reading list and glossary, and `index.html` the engine and the map. Progress is saved in the browser. Two things work only in the Claude artifact: feedback from Claude on written answers, and syncing progress between devices.
 
 Open it at https://bwstroup.github.io/labs/systems-lab/
 
