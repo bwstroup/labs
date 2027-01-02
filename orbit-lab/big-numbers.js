@@ -5,6 +5,10 @@
 const BN_SUP = '⁰¹²³⁴⁵⁶⁷⁸⁹';
 function bnSup(n) { return String(n).replace(/\d/g, d => BN_SUP[d]); }
 function bnCommas(s) { return String(s).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+/* a long number written out: each group of three is kept whole, and a line may break only after a comma */
+function bnDigitsEl(s, cls = '', attrs = {}) { const g = bnCommas(s).split(','), out = [];
+  g.forEach((x, i) => { if (i) out.push('\u200B'); out.push(el('span', { class: 'bn-g' }, x + (i < g.length - 1 ? ',' : ''))); });
+  return el('div', { class: 'bn-digits' + (cls ? ' ' + cls : ''), ...attrs }, out); }
 function bnS() { return NTS().big; }
 /* round to a few significant figures, then write with commas */
 function bnSig(x, p) { if (x >= 1e21) return x.toPrecision(p); const r = Number(x.toPrecision(p)); return r.toLocaleString('en-US', { maximumFractionDigits: 3 }); }
@@ -77,7 +81,7 @@ function bnCard(i) {
     el('h2', { class: 'bn-head' }, bnLabelEl(it)),
     el('div', { class: 'nf-kinds', 'aria-label': 'What kind of number' }, bnKinds(it).map(x => el('span', { class: 'nf-kind' }, x))),
     el('dl', { class: 'nf-rows' },
-      it.pow && str ? [el('dt', {}, 'Written out'), el('dd', {}, el('div', { class: 'bn-digits' }, bnCommas(str)))] : null,
+      it.pow && str ? [el('dt', {}, 'Written out'), el('dd', {}, bnDigitsEl(str))] : null,
       el('dt', {}, 'Digits'), el('dd', {}, `${bnCommas(digits)} ${digits === 1 ? 'digit' : 'digits'}`),
       factors ? [el('dt', {}, 'Factors'), el('dd', {}, factors)] : null,
       ds != null ? [el('dt', {}, 'Digit sum'), el('dd', {}, String(ds))] : null,
@@ -192,7 +196,7 @@ function bnZeros(box) {
   }
   box.append(el('div', { class: 'panel nt-ctl' },
     el('div', { class: 'label' }, `Number ${Z.q + 1} of ${Z.qs.length}${s.zerosDone ? ` · best round: ${s.zerosBest} wrong` : ''}`),
-    el('div', { class: 'bn-digits bn-big', 'aria-label': `1 followed by ${Q.z} zeros` }, bnCommas(digits)),
+    bnDigitsEl(digits, 'bn-big', { 'aria-label': `1 followed by ${Q.z} zeros` }),
     el('h3', { class: 'bn-q' }, Q.type === 'name' ? 'What is this number called?' : `This is a ${Q.name}. How many zeros does it have?`),
     opts, after));
   if (Z.answered) showAfter();
@@ -219,7 +223,7 @@ function bnSand(box) {
       el('h2', { class: 'bn-head' }, bnPowEl(k)),
       nm ? el('div', { class: 'nf-kinds' }, el('span', { class: 'nf-kind' }, 'a ' + nm[0])) : null,
       el('p', { class: 'label nt-note' }, k === 0 ? '1, with no zeros at all.' : `1 followed by ${k} ${k === 1 ? 'zero' : 'zeros'}. Ten times the step below.`),
-      el('div', { class: 'bn-digits' }, bnCommas(digits)),
+      bnDigitsEl(digits),
       lm.at ? el('p', { class: 'nf-fun' }, lm.at.text) : el('p', { class: 'nf-fun bn-between' }, `Between landmarks. Below: 10${bnSup(lm.below.k)}, ${bnLow(lm.below.s)}.${lm.above ? ` Above: 10${bnSup(lm.above.k)}, ${bnLow(lm.above.s)}.` : ''}`),
       el('div', { class: 'row' }, ntDadButton(() => ({ kind: 'fact', title: `10${bnSup(k)}: 1 and ${k} zeros`, lines: [lm.at ? lm.at.text : `Between ${bnLow(lm.below.s)} and ${lm.above ? bnLow(lm.above.s) : 'a googol'}.`] })))));
 }

@@ -418,6 +418,8 @@ async function run(browser, base, size) {
   if ((await page.textContent('.bn-card h2')).trim() !== '1,000,000') fail(W, 'Big Numbers should open on a million');
   await page.click('.bn-rung[aria-label^="10¹⁰⁰"]'); await page.waitForTimeout(150);
   { const t = await page.textContent('.bn-card'); if (!/googol/.test(t) || !/101 digits/.test(t) || !/2¹⁰⁰ × 5¹⁰⁰/.test(t)) fail(W, 'the googol card: ' + t.slice(0, 200)); }
+  { const broken = await page.$$eval('.bn-card .bn-g', gs => gs.filter(g => g.getClientRects().length !== 1).map(g => g.textContent)); const lines = await page.$eval('.bn-card .bn-digits', d => new Set([...d.querySelectorAll('.bn-g')].map(g => Math.round(g.getBoundingClientRect().top))).size);
+    if (broken.length || lines < 2) fail(W, `googol written out: every group of three should stay on one line (${lines} lines, broken: ${broken.join(' ')})`); }
   await audit(page, W + ' / Big Numbers ladder'); await shot(page, size, '14-bigladder');
   await page.click('button:has-text("Bigger ▶")'); await page.waitForTimeout(150);
   if (!/centillion/.test(await page.textContent('.bn-card'))) fail(W, 'Bigger from a googol should be a centillion');
@@ -439,7 +441,7 @@ async function run(browser, base, size) {
   await page.click('.bn-parts button:has-text("Name the zeros")'); await page.waitForSelector('.bn-choice');
   await audit(page, W + ' / Name the zeros'); await shot(page, size, '16-zeros');
   for (let q = 0; q < 8; q++) {
-    const Q = await page.evaluate(() => { const d = document.querySelector('.bn-digits.bn-big').textContent.replace(/,/g, ''); const z = d.length - 1; const n = window.BN_DATA.names.find(x => x[1] === z); return { z, name: n[0], askName: /called/.test(document.querySelector('.bn-q').textContent) }; });
+    const Q = await page.evaluate(() => { const d = document.querySelector('.bn-digits.bn-big').textContent.replace(/[,\u200B]/g, ''); const z = d.length - 1; const n = window.BN_DATA.names.find(x => x[1] === z); return { z, name: n[0], askName: /called/.test(document.querySelector('.bn-q').textContent) }; });
     if (q === 0) { const wrong = await page.$$eval('.bn-choice', (bs, Q) => bs.findIndex(b => Q.askName ? b.textContent !== Q.name : b.textContent !== Q.z + ' zeros'), Q); await (await page.$$('.bn-choice'))[wrong].click(); await page.waitForTimeout(450); }
     await page.click(Q.askName ? `.bn-choice:text-is("${Q.name}")` : `.bn-choice:text-is("${Q.z} zeros")`); await page.waitForSelector('.bn-after .btn');
     await page.click(q === 7 ? '.bn-after .btn:has-text("Finish")' : '.bn-after .btn:has-text("Next number")');
